@@ -1899,6 +1899,16 @@
     "tool"
    ],
    "accept": "on a new project an agent that follows only what card 7 prints ends with building cards open and 7-first-cards done, with no unrelated edit (issue 48)"
+  },
+  {
+   "id": "the-real-git-on-a-mac",
+   "module": "tool-gitio",
+   "title": "on macOS p8 starts the real git and not the stand-in at /usr/bin/git",
+   "surface": [
+    "tool-gitio",
+    "tool-stories"
+   ],
+   "accept": "with only /usr/bin first on PATH the suite costs what it costs with the real git first, and python3 is still the one the person has (issue 57)"
   }
  ]
 }
