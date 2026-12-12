@@ -13,7 +13,6 @@ def asked(tmp_path) -> tuple[str, str]:
     subprocess.run(["git", "clone", "-q", os.path.join(str(tmp_path), "origin.git"), b], check=True, capture_output=True)
     p8(a, "need", FILE, "--agent", "Ada", "--why", "a total on an order")
     p8(a, "say", "need", "--agent", "Eve", "--text", "a need with words only")  # any record reads, whatever fields it has
-    p8(a, "sync")
     p8(b, "need", FILE, "--agent", "Bram", "--why", "the total as text")
     return a, b
 
@@ -33,9 +32,9 @@ def named(a: str) -> dict[str, str]:
     return {n["why"]: n["id"] for g in json.loads(p8(a, "needs", "--json")) for n in g["needs"]}
 
 
-def said(a: str, why: str) -> str:
+def said(everything: str, why: str) -> str:
     """Where the record says one need stands, as p8 needs --all prints it in brackets after what the need asked for."""
-    return next(l.split(why, 1)[1].strip() for l in p8(a, "needs", "--all").splitlines() if why in l)
+    return next(l.split(why, 1)[1].strip() for l in everything.splitlines() if why in l)
 
 
 def answer(a: str, agent: str, message: str) -> None:
@@ -53,15 +52,17 @@ def apart(a: str) -> None:
     ids = named(a)
     took = p8(a, "take", FILE, "--agent", "Ada", "--need", ids["the total rounded"])
     assert "took 1 needs on %s for Ada: %s" % (FILE, ids["the total rounded"]) in took  # one need, not every need on the file
-    assert ids["the total in words"] in p8(a, "needs") and ids["the total rounded"] not in p8(a, "needs")
+    left = p8(a, "needs")
+    assert ids["the total in words"] in left and ids["the total rounded"] not in left
     assert run(a, "take", FILE, "--agent", "Ada", "--need", "n-000000").returncode != 0
     p8(a, "take", FILE, "--agent", "Ada")  # the rest of them, so both of Eve's needs are taken on the one card
     answer(a, "Ada", "orders: the total is money\n\nAnswers: Eve (%s): the total in words: refused, words belong to the client"
            % ids["the total in words"])
-    assert said(a, "the total in words").endswith(": refused]")  # the line named the newer need, and refused that one
-    assert said(a, "the total rounded") == "[taken by Ada on card needs-contracts]"  # one line closed one need
+    everything = p8(a, "needs", "--all")
+    assert said(everything, "the total in words").endswith(": refused]")  # the line named the newer need, and refused that one
+    assert said(everything, "the total rounded") == "[taken by Ada on card needs-contracts]"  # one line closed one need
     answer(a, "Ada", "orders: the total is rounded to the penny\n\nAnswers: Eve: the total rounded: taken in")
-    assert said(a, "the total rounded").endswith(": taken in]")
+    assert said(p8(a, "needs", "--all"), "the total rounded").endswith(": taken in]")
 
 
 def test_needs_on_a_file_are_taken_once_and_closed_by_an_answer(tmp_path):

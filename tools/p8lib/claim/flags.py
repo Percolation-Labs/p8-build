@@ -1,10 +1,12 @@
 """What the board raises by itself: every fault line, so a flag never waits on someone's memory."""
 from __future__ import annotations
 
+from p8lib.gitio import schematic
 from p8lib.record import Card
 from p8lib.record.needs import Need
 from p8lib.settings import raw_config
 from p8lib.jurisdiction import module_of_path, nested_in, owner_of, taken_at
+from p8lib.claim.founding import founding_ahead
 from p8lib.claim.holding import fault_lines, held_elsewhere
 from p8lib.delivery.finished import in_place_lines
 
@@ -42,9 +44,10 @@ def notes(cid: str, c: Card, cards: dict[str, Card], accept: str | None) -> list
 
 def idle_cards(cards: dict[str, Card]) -> list[str]:
     """One line for each open card that no agent has and no card in play stands before, and one for each waiting
-    card whose wait is over."""
+    card whose wait is over. The founding cards are worked in order, so only the next of them can be idle."""
+    ahead = founding_ahead(cards, schematic())
     return ["fault line: the card %s is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park." % cid
-            for cid, c in sorted(cards.items()) if c.get("status") == "open" and not queued_behind(c, cards)] + [
+            for cid, c in sorted(cards.items()) if c.get("status") == "open" and cid not in ahead and not queued_behind(c, cards)] + [
             "fault line: the card %s waited on %s and all of them are done. Take it up again: p8 claim %s --agent %s" % (
                 cid, ", ".join(c.get("waits_on", [])), cid, c.get("owner") or "<agent>")
             for cid, c in sorted(cards.items()) if c.get("status") == "waiting" and not still_waits(c, cards)]

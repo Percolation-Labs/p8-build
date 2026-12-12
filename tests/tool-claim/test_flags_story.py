@@ -1,14 +1,20 @@
 """The story of flags: the board itself says what waits on someone, so no flag depends on a person remembering it."""
-import os, subprocess, sys
+import os, runpy, subprocess, sys
 
 from story_kit import ENV, P8, designed, git, p8, schematic
 
 LATER = ("import sys, time; sys.path.insert(0, %r); from p8lib.record import all_cards; from p8lib.record.needs import needs; "
          "from p8lib.claim.flags import flags; print('\\n'.join(flags(all_cards(), needs(), time.time() + 1800)))" % os.path.dirname(P8))
 
+TURNS = ("import sys; sys.path.insert(0, %r); from p8lib.gitio import schematic; from p8lib.claim.flags import flags\n"
+         "new = {c['id']: {**c, 'status': 'open'} for c in schematic()['cards']}\n"
+         "def idle(**now): print(*[l.split()[4] for l in flags({k: {**c, 'status': now.get(k, 'open')} for k, c in new.items()}, [], 0) if 'in nobody' in l])\n"
+         "idle(); idle(**{'1-brief': 'doing', 'till': 'done'}); idle(**{'1-brief': 'done'})" % os.path.dirname(P8))
+
 
 def test_the_board_raises_every_flag_itself(tmp_path):
-    """FLAG-1: p8 board prints a fault line for every card in hand past flow.card_minutes, every open card nobody has and every need unclaimed past them.
+    """FLAG-2: p8 board and p8 status print a fault line for every card in hand past flow.card_minutes, every need unclaimed past them and every open
+    card nobody has, except a founding card whose turn has not come: of the founding cards only the first that is not done can be one.
     With JOIN-1, merged here because both catch work that waits with nobody on it: a changed contract opens the card of the join."""
     a = designed(tmp_path, "store,orders,api")
     schematic(a, lambda s: s["arrows"].append(["api", "orders"]))
@@ -41,3 +47,8 @@ def test_the_board_raises_every_flag_itself(tmp_path):
         f.write("# changed again\n")
     out = p8(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "orders: the total is in pence")
     assert "The join app is on card join-orders, open, so put an agent on it." in out and "join-orders-2" not in p8(a, "board")
+    # the seven founding cards and a building card: all open, then with the first in hand, then with the first done
+    founding = runpy.run_path(os.path.join(os.path.dirname(P8), "p8_founding.py"))["founding_cards"]()
+    schematic(a, lambda s: s.update(cards=founding + [{"id": "till", "title": "Build the till", "surface": ["app"]}]))
+    turns = subprocess.run([sys.executable, "-c", TURNS], cwd=a, capture_output=True, text=True, env=ENV)
+    assert turns.stdout.splitlines() == ["1-brief till", "", "2-settings till"], turns.stderr
