@@ -1,7 +1,7 @@
 """Stories of the delivery module: pull requests as decisions, tracing a break, and following main."""
 import os, subprocess, sys
 
-from story_kit import adr, designed, git, p8, run, status
+from story_kit import ENV, P8, adr, designed, git, p8, run, status
 
 
 def test_settings_are_enforced(tmp_path):
@@ -18,6 +18,13 @@ def test_settings_are_enforced(tmp_path):
     assert "not been verified" in run(a, *pr, adr(tmp_path)).stderr
     assert "verified in" in p8(a, "verify")
     assert "pushed pr/more" in p8(a, *pr, adr(tmp_path))
+    # BLD-12: a commit over the budget answers for what it adds. Inside it, over it like the trunk, much slower than the trunk, and nothing to compare with
+    ask = ("import sys; sys.path.insert(0, %r); from p8lib.delivery.budget import weighed as w; "
+           "print(w(59, 60, lambda: 1 / 0)); print(*w(65, 60, lambda: 61.0)); print(*w(90, 60, lambda: 61.0)); print(*w(65, 60, lambda: None))" % os.path.dirname(P8))
+    said = subprocess.run([sys.executable, "-c", ask], cwd=a, capture_output=True, text=True, env=ENV).stdout.splitlines()
+    assert said[0] == "(None, None)" and said[1].startswith("None ") and "not refused" in said[1]
+    assert "took 90s" in said[2] and "it took 61s, and the budget is 60s" in said[2] and said[2].endswith("None")
+    assert "took 65s" in said[3] and said[3].endswith("None")
     p8(a, "set", "testing.local_budget_secs", "0", ok=False)  # a budget is a positive whole number
     p8(a, "set", "testing.mode", "sometimes", ok=False)  # not one of the choices
     assert 'testing.mode = "after-interfaces"' in p8(a, "settings")  # a refused value never reached the file
