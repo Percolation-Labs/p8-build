@@ -46,7 +46,7 @@ Each stage also runs alone: `p8b check`, `p8b test`, `p8b faults`, `p8b trunk`, 
 | `test` | yes | pack | Runs the project's tests. |
 | `faults` | no | pack plants, core judges | Plants one fault at a time and records which tests catch it. The core then lists the faults no test caught and the tests that catch nothing of their own. About three minutes on the shop, so `build` skips it unless `--faults` is given. |
 | `trunk` | no | core | Counts the merges since the last clean trunk and, when a gate has failed, traces the break to a commit, a card and an agent. |
-| `book` | no | core | Regenerates the book from Git history into `<project>/.p8/book/`: an index, the schematic, the live clauses grouped by prefix, and the acceptance stories (clauses whose id starts with `STORY` or `ACC`). |
+| `book` | no | core | Regenerates the book from Git history into `<project>/.p8/book/`: an index, the schematic, the live clauses grouped by prefix, the acceptance stories (clauses whose id starts with `STORY` or `ACC`) and the decisions, read from the `Decision:` blocks of commit messages. A repository can hold several projects in one history. The book of one holds only its own clauses: a clause belongs to the project whose schematic lists its prefix, else to the project that holds the files its commit touched, else to the root project. The Decisions chapter is the same in every book of a repository, because a decision names no project. |
 | `db` | no | core | Rebuilds the facts file from Git history. |
 | `site` | no | core | Writes a static, read-only view of the project into `<project>/.p8/site/`: one data file and one page that draws it. |
 
@@ -167,6 +167,7 @@ Verified on a laptop, in a temporary repository with a bare repository as its or
         registry          where stages announce themselves: build order, commands and options are read from it
         contract          the rules of the check, judged from facts a pack reports (pure but for one call)
         stages            what stages share (asking the pack, keeping a result), and the check and test stages
+        decisions         decision blocks in commit messages, and which project a clause belongs to (pure)
         book              the chapters (pure), writing them, and the book stage
         db                the facts (pure), writing them, and the db stage
         trunk             merges since the last clean trunk, the trace of a break, the record of a build, and the trunk stage
@@ -203,5 +204,4 @@ Thin, to be replaced:
 Not here:
 
 - Board writes of any kind: claims, commits, sync. They stay in `tools/p8.py`.
-- Clauses are read from the whole trunk, so a book for one project lists the clauses of every project in the repository.
 - Test timings in the facts come from board events only. `p8b test` does not record its own run.
