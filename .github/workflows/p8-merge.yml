@@ -1,0 +1,28 @@
+name: p8-merge
+
+# A pull request from a pr/ branch of this repository merges itself by rebase as soon as it is opened. Nothing is
+# built or tested here: tests never run on a pull request. The trunk build is then started on main, because a
+# merge made by the runner's own token does not start it.
+# Plain Git half: fetch the branch and fast-forward main by hand.
+on:
+  pull_request:
+    types: [opened, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  merge:
+    # Never for a fork: only a branch pushed to this repository by someone who may push here.
+    if: github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'pr/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Merge by rebase
+        run: gh pr merge "${{ github.event.pull_request.number }}" --rebase --repo "${{ github.repository }}"
+      - name: Start the trunk build
+        run: gh workflow run p8-build.yml --repo "${{ github.repository }}" --ref main
