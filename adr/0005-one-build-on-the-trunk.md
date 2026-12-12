@@ -13,7 +13,8 @@ It is never necessary to run tests on a pull request or on a branch. Pull reques
 - A pull request merges as soon as it is pushed. Nothing waits on a runner.
 - The build runs on the trunk only. While one build runs, later merges collapse into a single waiting build.
 - When a trunk build fails, the tool traces the break to the commit, the card and the agent with bisect, starting from the last trunk that built clean. That becomes a postmortem and counts against the boundary that was predicted independent.
-- An agent still runs its own box's contract tests in its own workspace before it closes a card. That is local work and costs no central build.
+- Local verification is the contributor's responsibility. `p8 verify` runs the schematic check and the project's tests on the contributor's own machine, and it must finish in under a minute (`testing.local_budget_secs`). `p8 pr` refuses work that was not verified. That costs no central build.
+- The trunk build exists to find what could not be seen from one box. A break that local verification would have caught is counted separately, as a failure of the contributor and not of the schematic.
 
 ## Consequences
 

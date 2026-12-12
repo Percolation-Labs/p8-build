@@ -33,6 +33,7 @@ The process is parametric. A team chooses some things and the tool enforces the 
 - `delivery.merge`, default rebase. A pull request lands as its own commits on one line of history. `p8 follow` brings the workspace in step afterwards without touching a working file.
 - `delivery.pull_requests`, default true. Main on origin moves only through a pull request written as an ADR. A pre-push hook refuses a direct push. `p8 pr` pushes the branch and refuses an ADR with a missing section.
 - `testing.mode`, default after-interfaces. The other value is as-you-go.
+- `testing.local_budget_secs`, default 60. `p8 verify` runs the check and the tests on your own machine inside that budget, and `p8 pr` refuses work that was not verified.
 - `testing.cap_per_surface` and the `quality` limits.
 
 ## Supervising
