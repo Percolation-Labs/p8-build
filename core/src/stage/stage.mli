@@ -21,6 +21,16 @@ val skip : string -> outcome
 val run : ?earlier:report list -> t -> report
 (** Time the stage, on the clock and on the processor. An exception raised by the stage is a Fail, never a crash. *)
 
+val tick : float
+(** The coarsest tick a processor clock is read in, one hundredth of a second: what [Unix.times] counts in on
+    darwin-arm64. Linux answers finer. Anything that judges a processor reading against a floor uses this. *)
+
+val cpu_word : ?unit:string -> ran:bool -> float -> string
+(** Pure. A processor reading as it is printed. A stage that ran ([ran]) and read under one {!tick} prints
+    [<0.01c], because on a clock of that tick real work reads as none; above a tick it prints two decimals, and a
+    stage that did not run prints [0.00c]. [unit] is the letter after the figure, ["c"] in the table of stages and
+    ["s"] in the words of a build. *)
+
 val processor : unit -> float
 (** Processor seconds this program and the commands it has waited for have spent so far. *)
 

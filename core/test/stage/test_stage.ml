@@ -11,7 +11,7 @@ let stage_tests () =
    darwin-arm64 and finer on Linux. Nothing below assumes a size. The busy stage works until the clock has moved by
    two ticks of the coarsest we know of, so one tick of quantisation cannot swallow the reading, and each check
    states the relation the clause is about rather than a number a fast or a coarse machine would undercut. *)
-let tick = 0.01
+let tick = Stage.tick
 
 (* Work until the processor clock reads [target], or until the wall clock says to give up. The clock is read every
    few thousand turns, because reading it is itself a call into the system. *)
@@ -35,6 +35,11 @@ let time_tests () =
   check "STG-2 time a stage spends waiting is on the clock and not on the processor"
     (idle.seconds > 0.25 && idle.cpu *. 2. < idle.seconds);
   check "STG-3 a skipped stage took no time at all" (let s = Stage.skipped idle.stage "skipped" in s.seconds = 0. && s.cpu = 0.);
+  check "STG-5 processor time under one tick reads as less than a tick, and a stage that did not run as none"
+    (Stage.cpu_word ~ran:true 0.004 = "<0.01c" && Stage.cpu_word ~ran:true 0.62 = "0.62c" && Stage.cpu_word ~ran:false 0. = "0.00c"
+    && Stage.times ~seconds:0.004 ~cpu:0.0 = "0.00s clock, <0.01s cpu"
+    && has "<0.01c" (Stage.line { busy with cpu = 0.; seconds = 0.5 })
+    && has "| 0.00 | 0.00 |" (Stage.markdown [ Stage.skipped busy.stage "skipped" ]));
   check "STG-4 both times are on the line, in the table and in the words of a build"
     (has "s " (Stage.line busy) && has "c " (Stage.line busy)
     && has "| clock | cpu |" (Stage.markdown [ busy ])
