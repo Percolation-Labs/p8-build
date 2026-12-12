@@ -35,6 +35,13 @@ def _field(body: Any, name: str, kind: type) -> Any:
     return value
 
 
+def _line(body: Any) -> Line:
+    qty = _field(body, "qty", int)
+    if qty <= 0:
+        raise _BadRequest("field qty must be positive")
+    return Line(sku=_field(body, "sku", str), qty=qty, price=_field(body, "price", int))
+
+
 def _level(level: Level) -> dict[str, Any]:
     return {"sku": level.sku, "on_hand": level.on_hand, "reserved": level.reserved}
 
@@ -111,10 +118,7 @@ class _Api:
     def _place(self, body: Any) -> Response:
         order_id = _field(body, "id", str)
         raw = _field(body, "lines", list)
-        lines = [
-            Line(sku=_field(l, "sku", str), qty=_field(l, "qty", int), price=_field(l, "price", int))
-            for l in raw
-        ]
+        lines = [_line(l) for l in raw]
         try:
             order = self._orders.place(order_id, lines)
         except OrderError as exc:
