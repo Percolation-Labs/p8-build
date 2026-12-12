@@ -1,12 +1,13 @@
 """Plant one small fault at a time in the built code and record which tests catch it. No model involved.
 
-Runs on a temporary copy, so the working directory is never touched. Usage: python3 tools/plant_faults.py"""
+Runs on a temporary copy, so the working directory is never touched. Python is run with -B so that no
+stale bytecode from one planted fault can be reused for the next. Usage: python3 tools/plant_faults.py"""
 import ast, copy, json, os, re, subprocess, sys
 import shutil, tempfile
 SRC = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
 ROOT = tempfile.mkdtemp(prefix="p8-faults-")
 for d in ("shop", "fakes", "tests"):
-    shutil.copytree(os.path.join(SRC, d), os.path.join(ROOT, d))
+    shutil.copytree(os.path.join(SRC, d), os.path.join(ROOT, d), ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
 FILES = ["shop/%s/_impl/__init__.py" % m for m in ["store", "stock", "payments", "orders", "api"]]
 CMP = {ast.Lt: ast.LtE, ast.LtE: ast.Lt, ast.Gt: ast.GtE, ast.GtE: ast.Gt, ast.Eq: ast.NotEq, ast.NotEq: ast.Eq,
        ast.Is: ast.IsNot, ast.IsNot: ast.Is, ast.In: ast.NotIn, ast.NotIn: ast.In}
@@ -44,7 +45,7 @@ def apply(n, kind):
 
 def run():
     try:
-        r = subprocess.run([sys.executable, "-m", "pytest", "-q", "--tb=no", "-p", "no:cacheprovider", "-rfE", "tests"],
+        r = subprocess.run([sys.executable, "-B", "-m", "pytest", "-q", "--tb=no", "-p", "no:cacheprovider", "-rfE", "tests"],
                            cwd=ROOT, capture_output=True, text=True, timeout=20)
     except subprocess.TimeoutExpired:
         return None
@@ -70,7 +71,9 @@ for f in FILES:
         failed = run()
         results.append({"file": f.split("/")[1], "kind": kind, "line": line, "killed_by": failed if failed is not None else ["TIMEOUT"]})
     open(path, "w").write(src)
-out = os.path.join(SRC, ".git", "p8", "faults.json")
+gitdir = subprocess.run(["git", "rev-parse", "--absolute-git-dir"], capture_output=True, text=True).stdout.strip()
+os.makedirs(os.path.join(gitdir, "p8"), exist_ok=True)
+out = os.path.join(gitdir, "p8", "faults.json")
 json.dump(results, open(out, "w"))
 for r in results:
     if not r["killed_by"]:
