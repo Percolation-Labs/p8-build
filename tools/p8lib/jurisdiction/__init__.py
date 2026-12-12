@@ -95,13 +95,13 @@ def lost_to(cid: str, cards: dict[str, Card]) -> dict[str, Hold]:
     return {m: hs[0] for m, hs in overlaps(cards).items() if hs[0].card != cid and any(h.card == cid for h in hs)}
 
 def owner_of(path: str, cards: dict[str, Card]) -> tuple[str | None, str | None]:
-    """The card whose box takes in a file, and who holds it. A card in someone's hands comes before one that is not,
-    and where two cards in play have the module, the one that took it first."""
+    """The card in someone's hands whose box takes in a file, and who holds it. A card that is open, waiting or done
+    holds nothing, whoever its last holder was. Where two cards in play have the module, it is the one that took it first."""
     first = overlaps(cards).get(module_of_path(path) or "")
     if first:
         return first[0].card, first[0].holder
-    for cid, c in sorted(cards.items(), key=lambda kc: kc[1].get("status") != "doing"):
-        if in_box(path, c):
+    for cid, c in sorted(cards.items()):
+        if c.get("status") == "doing" and in_box(path, c):
             return cid, c.get("owner")
     return None, None
 

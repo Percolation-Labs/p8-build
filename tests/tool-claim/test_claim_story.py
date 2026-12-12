@@ -84,7 +84,13 @@ def test_a_commit_that_fails_from_a_clean_copy_is_taken_back(tmp_path):
     p8(a, "commit", "wire", "--agent", "Cy", "-m", "app: wired")
     p8(a, "done", "wire", "--agent", "Cy")
     assert '"secs": 0.0' in p8(a, "hear", "--kind", "test", "--last", "1")
-    p8(a, "cut", "more", "--module", "app", "--title", "More", "--surface", "app", "--agent", "Cy"); p8(a, "claim", "more", "--agent", "Cy")
+    # DONE-2: the last holder cannot claim the finished card again by accident, and its module reads as free
+    r = run(a, "claim", "wire", "--agent", "Cy")
+    assert r.returncode == 1 and "wire is done, closed by Cy" in r.stderr and "p8 cut <new-card> --module app" in r.stderr and "--surface app --agent Cy" in r.stderr
+    assert p8(a, "who", "demo/app.py") == "demo/app.py: module app, no card in hand\n"
+    assert "demo/app.py is in the module app, which nobody holds." in p8(a, "need", "demo/app.py", "--agent", "Ada", "--why", "a second word")
+    p8(a, "cut", "more", "--module", "app", "--title", "More", "--surface", "app", "--agent", "Cy")
+    p8(a, "park", "more", "--why", "later"); p8(a, "claim", "more", "--agent", "Cy")  # a parked card is not done, so it is taken up again
     with open(os.path.join(a, "demo", "app.py"), "a") as f:
         f.write("MORE = True\n")
     p8(a, "commit", "more", "--agent", "Cy", "--no-verify", "-m", "app: more"); p8(a, "done", "more", "--agent", "Cy")  # never verified, so the tests run
