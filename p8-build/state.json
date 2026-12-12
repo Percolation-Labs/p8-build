@@ -5,7 +5,7 @@
    "card": "init-names-missing-pytest",
    "claimed": 1797092662.435,
    "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 14.4,
+   "minutes_in_hand": 14.5,
    "minutes_left": null,
    "module": "tool",
    "note": "committed ead72c7, running acceptance",
@@ -39,14 +39,14 @@
    "agent": "Dara",
    "card": "registry-entry-complete",
    "claimed": 1797092757.223,
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.0,
    "minutes_in_hand": 12.9,
    "minutes_left": null,
    "module": "registry",
    "note": "entry fields, then stages and Cli",
    "of": 4,
-   "reason": "its need on core/README.md is unanswered",
-   "state": "working",
+   "reason": "its need on tools/p8lib/delivery/__init__.py is unanswered",
+   "state": "blocked",
    "step": 2,
    "surface": [
     "registry",
@@ -66,7 +66,7 @@
    "card": "release-acceptance",
    "claimed": 1797091180.644,
    "last_sign_minutes_ago": 3.0,
-   "minutes_in_hand": 39.1,
+   "minutes_in_hand": 39.2,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -100,7 +100,7 @@
    "card": "scratch-then-put",
    "claimed": 1797092398.442,
    "last_sign_minutes_ago": 2.8,
-   "minutes_in_hand": 18.8,
+   "minutes_in_hand": 18.9,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "follow fix put, committing it first",
@@ -138,7 +138,7 @@
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
    "last_sign_minutes_ago": 4.7,
-   "minutes_in_hand": 4.8,
+   "minutes_in_hand": 4.9,
    "minutes_left": null,
    "module": "tool-stories",
    "note": "measuring where verify's time goes",
@@ -173,7 +173,7 @@
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Dara. Take it: p8 take core/README.md --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 10,
+  "count": 11,
   "oldest_minutes": 52.7
  },
  "open_unheld": [
@@ -190,12 +190,11 @@
  },
  "working": [
   "Abe",
-  "Dara",
   "Fay",
   "Gus",
   "Hal",
   "Ivy"
  ],
- "written": 1797093529.3,
+ "written": 1797093529.8,
  "written_at": "2026-12-12 16:38:49 UTC"
 }
