@@ -6,6 +6,8 @@ Parallel development for hyperactive repositories. Many agents build in one work
 
 **Tests never run on a pull request or a branch. Pull requests merge without a build. The trunk is built once, centrally, and a break is traced back to the commit that caused it. That is the hypothesis this project is trying to break.**
 
+**No patterns. Who may touch what is never a hand-written list of file patterns. The schematic gives every file exactly one module, by its full path or by the folder it sits in. A card names modules and its box is those modules. A file that belongs to no module is a hole in the schematic and cannot be committed by anyone.**
+
 This is v0. The core is a Python stand-in so the process can be tried today. The real core will not depend on Python.
 
 ## What is here

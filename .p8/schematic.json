@@ -1,7 +1,7 @@
 {
  "name": "p8-build",
  "package": "tools",
- "about": "The schematic of P8 Build itself. Every tracked file belongs to exactly one module, through that module's paths. A card's box is the paths of the modules it works on. Nothing about who may touch what is written by hand anywhere else.",
+ "about": "The schematic of P8 Build itself. NO PATTERNS. Every tracked file belongs to exactly one module, by an exact rule: the module lists the file by its full path, or the file sits under one of the module's home folders, deepest folder first. A card names the modules it works on and its box is those modules. No wildcard is written anywhere.",
  "status": "draft, not signed off",
  "modules": [
   {
@@ -10,8 +10,10 @@
    "layer": "aspect",
    "tier": null,
    "prefix": "PRC",
-   "paths": [
-    "core/src/proc.ml*"
+   "homes": [],
+   "files": [
+    "core/src/proc.ml",
+    "core/src/proc.mli"
    ]
   },
   {
@@ -20,8 +22,10 @@
    "layer": "aspect",
    "tier": null,
    "prefix": "JX",
-   "paths": [
-    "core/src/jx.ml*"
+   "homes": [],
+   "files": [
+    "core/src/jx.ml",
+    "core/src/jx.mli"
    ]
   },
   {
@@ -30,8 +34,10 @@
    "layer": "utility",
    "tier": null,
    "prefix": "SCH",
-   "paths": [
-    "core/src/schematic.ml*"
+   "homes": [],
+   "files": [
+    "core/src/schematic.ml",
+    "core/src/schematic.mli"
    ]
   },
   {
@@ -40,8 +46,10 @@
    "layer": "utility",
    "tier": null,
    "prefix": "CLS",
-   "paths": [
-    "core/src/clause.ml*"
+   "homes": [],
+   "files": [
+    "core/src/clause.ml",
+    "core/src/clause.mli"
    ]
   },
   {
@@ -50,8 +58,10 @@
    "layer": "utility",
    "tier": null,
    "prefix": "GIT",
-   "paths": [
-    "core/src/git.ml*"
+   "homes": [],
+   "files": [
+    "core/src/git.ml",
+    "core/src/git.mli"
    ]
   },
   {
@@ -60,10 +70,13 @@
    "layer": "utility",
    "tier": null,
    "prefix": "PCK",
-   "paths": [
-    "core/src/pack.ml*",
-    "core/packs/*",
-    "core/PROTOCOL.md"
+   "homes": [
+    "core/packs"
+   ],
+   "files": [
+    "core/PROTOCOL.md",
+    "core/src/pack.ml",
+    "core/src/pack.mli"
    ]
   },
   {
@@ -72,8 +85,10 @@
    "layer": "domain",
    "tier": null,
    "prefix": "FLT",
-   "paths": [
-    "core/src/faults.ml*"
+   "homes": [],
+   "files": [
+    "core/src/faults.ml",
+    "core/src/faults.mli"
    ]
   },
   {
@@ -82,8 +97,10 @@
    "layer": "domain",
    "tier": null,
    "prefix": "BOK",
-   "paths": [
-    "core/src/book.ml*"
+   "homes": [],
+   "files": [
+    "core/src/book.ml",
+    "core/src/book.mli"
    ]
   },
   {
@@ -92,8 +109,10 @@
    "layer": "domain",
    "tier": null,
    "prefix": "DB",
-   "paths": [
-    "core/src/db.ml*"
+   "homes": [],
+   "files": [
+    "core/src/db.ml",
+    "core/src/db.mli"
    ]
   },
   {
@@ -102,9 +121,12 @@
    "layer": "domain",
    "tier": null,
    "prefix": "SITE",
-   "paths": [
-    "core/src/site.ml*",
-    "core/site/*",
+   "homes": [
+    "core/site"
+   ],
+   "files": [
+    "core/src/site.ml",
+    "core/src/site.mli",
     "core/src/site_page.mli"
    ]
   },
@@ -114,8 +136,10 @@
    "layer": "composition",
    "tier": null,
    "prefix": "STG",
-   "paths": [
-    "core/src/stage.ml*"
+   "homes": [],
+   "files": [
+    "core/src/stage.ml",
+    "core/src/stage.mli"
    ]
   },
   {
@@ -124,8 +148,10 @@
    "layer": "composition",
    "tier": null,
    "prefix": "PRJ",
-   "paths": [
-    "core/src/project.ml*"
+   "homes": [],
+   "files": [
+    "core/src/project.ml",
+    "core/src/project.mli"
    ]
   },
   {
@@ -134,8 +160,10 @@
    "layer": "composition",
    "tier": null,
    "prefix": "STS",
-   "paths": [
-    "core/src/stages.ml*"
+   "homes": [],
+   "files": [
+    "core/src/stages.ml",
+    "core/src/stages.mli"
    ]
   },
   {
@@ -144,9 +172,12 @@
    "layer": "composition",
    "tier": null,
    "prefix": "CLI",
-   "paths": [
-    "core/src/cli.ml*",
-    "core/bin/*"
+   "homes": [
+    "core/bin"
+   ],
+   "files": [
+    "core/src/cli.ml",
+    "core/src/cli.mli"
    ]
   },
   {
@@ -155,11 +186,12 @@
    "layer": "group",
    "tier": null,
    "prefix": "CORE",
-   "paths": [
+   "homes": [],
+   "files": [
+    "core/.gitignore",
     "core/README.md",
     "core/dune-project",
     "core/p8b.opam",
-    "core/.gitignore",
     "core/src/dune",
     "core/test/dune",
     "core/test/test_p8core.ml"
@@ -171,10 +203,12 @@
    "layer": "group",
    "tier": null,
    "prefix": "P8",
-   "paths": [
-    "tools/*",
-    "p8",
-    "tests/*"
+   "homes": [
+    "tools",
+    "tests"
+   ],
+   "files": [
+    "p8"
    ]
   },
   {
@@ -183,9 +217,10 @@
    "layer": "group",
    "tier": null,
    "prefix": "SKL",
-   "paths": [
-    "skills/*"
-   ]
+   "homes": [
+    "skills"
+   ],
+   "files": []
   },
   {
    "id": "ci",
@@ -193,10 +228,11 @@
    "layer": "group",
    "tier": null,
    "prefix": "BLD",
-   "paths": [
-    ".github/*",
-    "core/ci/*"
-   ]
+   "homes": [
+    ".github",
+    "core/ci"
+   ],
+   "files": []
   },
   {
    "id": "process",
@@ -204,11 +240,13 @@
    "layer": "group",
    "tier": null,
    "prefix": "ADR",
-   "paths": [
-    ".p8/*",
-    "README.md",
+   "homes": [
+    ".p8",
+    "docs"
+   ],
+   "files": [
     ".gitignore",
-    "docs/*"
+    "README.md"
    ]
   },
   {
@@ -217,8 +255,10 @@
    "layer": "composition",
    "tier": null,
    "prefix": "REG",
-   "paths": [
-    "core/src/registry.ml*",
+   "homes": [],
+   "files": [
+    "core/src/registry.ml",
+    "core/src/registry.mli",
     "core/test/test_registry.ml"
    ]
   },
@@ -228,8 +268,10 @@
    "layer": "domain",
    "tier": null,
    "prefix": "TRK",
-   "paths": [
-    "core/src/trunk.ml*"
+   "homes": [],
+   "files": [
+    "core/src/trunk.ml",
+    "core/src/trunk.mli"
    ]
   },
   {
@@ -238,9 +280,12 @@
    "layer": "domain",
    "tier": null,
    "prefix": "DEC",
-   "paths": [
-    "core/src/decisions.ml*",
-    "core/test/decisions/*"
+   "homes": [
+    "core/test/decisions"
+   ],
+   "files": [
+    "core/src/decisions.ml",
+    "core/src/decisions.mli"
    ]
   },
   {
@@ -249,9 +294,12 @@
    "layer": "domain",
    "tier": null,
    "prefix": "CHK",
-   "paths": [
-    "core/src/contract.ml*",
-    "core/test/contract/*"
+   "homes": [
+    "core/test/contract"
+   ],
+   "files": [
+    "core/src/contract.ml",
+    "core/src/contract.mli"
    ]
   },
   {
@@ -260,9 +308,10 @@
    "layer": "group",
    "tier": null,
    "prefix": "EX",
-   "paths": [
-    "examples/*"
-   ]
+   "homes": [
+    "examples"
+   ],
+   "files": []
   }
  ],
  "arrows": [
@@ -408,200 +457,192 @@
    "id": "board-branch",
    "module": "tool",
    "title": "Board on a branch, shared across devices",
-   "box": [
-    "tools/p8.py"
+   "surface": [
+    "tool"
    ]
   },
   {
    "id": "settings",
    "module": "tool",
    "title": "Settings, pull requests as ADRs, rebase and follow",
-   "box": [
-    "tools/*",
-    "skills/*",
-    "adr/*"
+   "surface": [
+    "tool",
+    "skills"
    ]
   },
   {
    "id": "supervision",
    "module": "process",
    "title": "The developer supervises, agents decide and never wait",
-   "box": [
-    "skills/supervision.md",
-    "adr/0004*"
+   "surface": [
+    "skills"
    ]
   },
   {
    "id": "core-v0",
    "module": "core",
    "title": "OCaml master builder v0: one command builds everything",
-   "box": [
-    "core/*"
+   "surface": [
+    "core"
    ]
   },
   {
    "id": "runner",
    "module": "ci",
    "title": "The build runs on a runner in about a minute",
-   "box": [
-    ".github/*",
-    "core/ci/*"
+   "surface": [
+    "ci"
    ]
   },
   {
    "id": "site",
    "module": "site",
    "title": "Static site stage and tappable page from build data",
-   "box": [
-    "core/src/site*",
-    "core/site/*",
-    "core/test/*site*"
+   "surface": [
+    "site"
    ]
   },
   {
    "id": "verify-trunk",
    "module": "process",
    "title": "Local verify under a minute, and one build on the trunk (ADR 0005)",
-   "box": [
-    "adr/0005*",
-    "tools/p8.py",
-    "skills/testing.md"
+   "surface": [
+    "tool",
+    "skills"
    ]
   },
   {
    "id": "builder-schematic",
    "module": "process",
    "title": "The builder's own schematic and board",
-   "box": [
-    ".p8/*"
+   "surface": [
+    "process"
    ]
   },
   {
    "id": "trunk-build",
    "module": "ci",
    "title": "Trunk-only build, last good branch and break tracing on the runner",
-   "box": [
-    ".github/*",
-    "core/ci/*",
-    "core/src/trace*"
+   "surface": [
+    "ci",
+    "trunk"
    ]
   },
   {
    "id": "stage-registry",
    "module": "stages",
    "title": "Every stage registers itself, so a new stage touches no shared file",
-   "box": [
-    "core/src/stages*",
-    "core/src/cli.ml*",
-    "core/src/stage.ml*",
-    "core/src/book.ml",
-    "core/src/db.ml",
-    "core/src/faults.ml",
-    "core/src/site.ml",
-    "core/src/trunk.ml",
-    "core/bin/*",
-    "core/test/test_p8core.ml",
-    "core/README.md"
+   "surface": [
+    "stages",
+    "cli",
+    "stage",
+    "book",
+    "db",
+    "faults",
+    "site",
+    "trunk",
+    "core"
    ]
   },
   {
    "id": "check-in-core",
    "module": "core",
    "title": "Move the contract judgement from Python into the core",
-   "box": [
-    "core/src/contract.ml*",
-    "core/packs/*",
-    "core/PROTOCOL.md",
-    "core/test/contract/*"
+   "surface": [
+    "contract",
+    "pack"
    ]
   },
   {
    "id": "tool-typed",
    "module": "tool",
    "title": "Type the Python stand-in, and clear its small smells",
-   "box": [
-    "tools/*"
+   "surface": [
+    "tool"
    ]
   },
   {
    "id": "round-two",
    "module": "process",
    "title": "Second round: five agents and a forced contract change",
-   "box": [
-    "examples/round-two/*"
+   "surface": [
+    "shop"
    ]
   },
   {
    "id": "pages",
    "module": "ci",
    "title": "Serve the site and the board from a static host, always current",
-   "box": [
-    ".github/workflows/site*",
-    "docs/hosts/*"
+   "surface": [
+    "ci",
+    "process"
    ]
   },
   {
    "id": "release",
    "module": "ci",
    "title": "Release binaries and a brew install",
-   "box": [
-    ".github/workflows/release*",
-    "core/ci/release*"
+   "surface": [
+    "ci"
    ]
   },
   {
    "id": "signoff",
    "module": "schematic",
    "title": "Sign off a schematic with a signed tag",
-   "box": [
-    "tools/signoff*",
-    "core/src/signoff*"
+   "surface": [
+    "tool"
    ]
   },
   {
    "id": "shop-gaps",
    "module": "process",
    "title": "Close the test gaps the fault planter and the agents found in the shop",
-   "box": [
-    "examples/shop/tests/*"
+   "surface": [
+    "shop"
    ]
   },
   {
    "id": "book-decisions",
    "module": "book",
    "title": "The book gets a decisions chapter from decision commits, and clauses by project",
-   "box": [
-    "core/src/decisions.ml*",
-    "core/test/decisions/*"
+   "surface": [
+    "decisions"
    ]
   },
   {
    "id": "heliograph",
    "module": "process",
    "title": "Heliograph: one message bus in Git, with live progress on every card",
-   "box": [
-    "skills/heliograph.md",
-    ".gitignore",
-    ".p8/*",
-    "skills/working-in-a-box.md"
+   "surface": [
+    "skills",
+    "process"
    ]
   },
   {
    "id": "verifier",
    "module": "process",
    "title": "A verifier agent checks the project against its own rules",
-   "box": [
-    "skills/verifier.md",
-    ".p8/*"
+   "surface": [
+    "skills",
+    "process"
    ]
   },
   {
    "id": "postmortem-b2732db",
    "module": "process",
    "title": "Postmortem: a commit that did not build reached the shared trunk",
-   "box": [
-    ".p8/*",
-    "skills/working-in-a-box.md"
+   "surface": [
+    "process",
+    "skills"
+   ]
+  },
+  {
+   "id": "core-layout",
+   "module": "core",
+   "title": "Each module of the core lives in its own folder, so its home is a folder and no file is listed one by one",
+   "surface": [
+    "core"
    ]
   }
  ]

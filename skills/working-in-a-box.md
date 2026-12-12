@@ -14,6 +14,12 @@ You share one working directory and one trunk with other agents. Nobody has a pr
 
 ## Your box
 
+**No patterns.** Your box is the modules named in your card's surface. The schematic gives every file exactly one module, by its full path or by the folder it sits in. Nobody writes a list of file patterns, in a card, a brief or anywhere else.
+
+- `p8 who <path>` says which module and card a path belongs to. Ask before you create a file.
+- A path that belongs to no module is a hole in the schematic. You cannot commit it. Record a need on `.p8/schematic.json` and say which module should own it.
+- If your work needs a module you do not hold, grow your surface with `p8 extend`. Never work around it.
+
 - You may create and edit files only inside the paths your claim printed.
 - You read other modules through `<package>/<module>/interface.py` only. Never read or import another module's `_impl`.
 - You never edit an `interface.py`, anything in `fakes/`, any `test_contract.py`, `.p8/`, `tools/` or another module's files.
@@ -33,7 +39,7 @@ You share one working directory and one trunk with other agents. Nobody has a pr
 
 - Never run `git add`, `git commit`, `git push`, `git checkout`, `git stash`, `git reset` or `git clean` yourself. Other agents' unfinished work is in the same directory.
 - Commit with `p8 commit <card> --agent <you> -m "<spec message>" --clauses "<ids>"`. It commits only the files in your box.
-- A new file must match a pattern of your box before you create it. Check with `p8 who <path>`. A file outside every box is not committed, and the commit you make without it will not build for anyone else.
+- A new file must belong to a module in your surface before you create it. A file outside it is not committed, and the commit you make without it will not build for anyone else.
 - Every commit must build and pass from a clean copy of exactly what was committed, never only in the shared folder.
 - Finish with `p8 done <card> --agent <you>`. It runs your contract tests and closes the card only if they pass.
 
