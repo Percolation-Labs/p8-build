@@ -4,8 +4,8 @@
    "agent": "Ivy",
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 10.6,
-   "minutes_in_hand": 21.9,
+   "last_sign_minutes_ago": 10.8,
+   "minutes_in_hand": 22.2,
    "minutes_left": null,
    "module": "tool-record",
    "note": "measured: the event log is read whole 3-4 times per state; acceptance aging did not reproduce (1.07s, 0.82s)",
@@ -22,8 +22,8 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 0.5,
-   "minutes_in_hand": 91.1,
+   "last_sign_minutes_ago": 0.7,
+   "minutes_in_hand": 91.3,
    "minutes_left": null,
    "module": "ci",
    "note": "14 of 14 against the published 0.0.3",
@@ -39,8 +39,8 @@
    "agent": "Dara",
    "card": "stage-times-in-cpu",
    "claimed": 1797096586.897,
-   "last_sign_minutes_ago": 0.3,
-   "minutes_in_hand": 1.0,
+   "last_sign_minutes_ago": 0.6,
+   "minutes_in_hand": 1.2,
    "minutes_left": null,
    "module": "stage",
    "note": null,
@@ -57,8 +57,8 @@
    "agent": "Fay",
    "card": "verifier-reads-skills",
    "claimed": 1797096596.858,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 0.8,
+   "last_sign_minutes_ago": 0.2,
+   "minutes_in_hand": 1.0,
    "minutes_left": null,
    "module": "skills",
    "note": null,
@@ -73,18 +73,18 @@
   {
    "agent": "Eli",
    "card": "build-in-a-second",
-   "minutes_ago": 8.0,
+   "minutes_ago": 8.2,
    "state": "finished"
   },
   {
    "agent": "bootstrap",
    "card": "refuse-in-place",
-   "minutes_ago": 2.6,
+   "minutes_ago": 2.9,
    "state": "finished"
   }
  ],
  "faults": [
-  "fault line: the card cost-flat-with-age has been in the hands of Ivy for 21 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card cost-flat-with-age has been in the hands of Ivy for 22 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-acceptance has been in the hands of Abe for 91 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 104 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 14 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/README.md --agent <you>",
@@ -96,7 +96,7 @@
  ],
  "needs_unclaimed": {
   "count": 11,
-  "oldest_minutes": 104.6
+  "oldest_minutes": 104.8
  },
  "open_unheld": [],
  "project": "p8-build",
@@ -109,6 +109,6 @@
   "Abe",
   "Dara"
  ],
- "written": 1797096644.8,
- "written_at": "2026-12-12 17:30:44 UTC"
+ "written": 1797096658.2,
+ "written_at": "2026-12-12 17:30:58 UTC"
 }
