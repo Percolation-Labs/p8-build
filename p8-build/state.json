@@ -4,7 +4,7 @@
    "agent": "Nia",
    "card": "clauses-of-one-module",
    "claimed": 1797106078.43,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": -0.0,
    "machine": 0.0,
    "minutes_in_hand": 18.5,
    "minutes_left": null,
@@ -13,7 +13,7 @@
    "of": 5,
    "reason": "its need on tools/p8lib/gitio/__init__.py is unanswered",
    "staffed": 0.8,
-   "state": "blocked",
+   "state": "working",
    "step": 3,
    "surface": [
     "tool-clauses",
@@ -25,9 +25,9 @@
    "agent": "Tam",
    "card": "first-cards-are-cut-by-the-tool",
    "claimed": 1797106969.194,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "machine": 0.0,
-   "minutes_in_hand": 3.6,
+   "minutes_in_hand": 3.7,
    "minutes_left": null,
    "module": "tool",
    "note": "accept line proved in a throwaway project; committing",
@@ -40,15 +40,15 @@
     "tool",
     "tool-stories"
    ],
-   "worked": 3.6
+   "worked": 3.7
   },
   {
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797106384.977,
-   "last_sign_minutes_ago": 10.9,
+   "last_sign_minutes_ago": 11.0,
    "machine": 2.9,
-   "minutes_in_hand": 13.3,
+   "minutes_in_hand": 13.4,
    "minutes_left": null,
    "module": "ci",
    "note": "install.sh bare path proved against the real v0.0.7, formula delivery proved against a bare origin, acceptance 14 of 14, branch pr/install-without-a-version pushed",
@@ -66,7 +66,7 @@
    "agent": "trial-pr",
    "card": "pr-takes-a-bare-name",
    "claimed": 1797106826.458,
-   "last_sign_minutes_ago": 1.6,
+   "last_sign_minutes_ago": 1.7,
    "machine": 0.0,
    "minutes_in_hand": 6.0,
    "minutes_left": null,
@@ -100,7 +100,7 @@
    "surface": [
     "tool-claim"
    ],
-   "worked": 17.5
+   "worked": 17.6
   },
   {
    "agent": "trial-paths",
@@ -144,7 +144,7 @@
   "fault line: 1 need on tools/p8lib/claim/__init__.py, held by Oz on card the-next-founding-card-is-the-only-fault, unclaimed for 88 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 76 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 85 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: the card install-without-a-version is in the hands of Ida, with no sign from Ida for 10 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
+  "fault line: the card install-without-a-version is in the hands of Ida, with no sign from Ida for 11 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
   "count": 15,
@@ -173,11 +173,12 @@
   "subject": "tool: the card 7-first-cards names p8 cut and closes on the cuts alone"
  },
  "working": [
+  "Nia",
   "Oz",
   "Tam",
   "trial-paths",
   "trial-pr"
  ],
- "written": 1797107186.0,
- "written_at": "2026-12-12 20:26:25 UTC"
+ "written": 1797107188.8,
+ "written_at": "2026-12-12 20:26:28 UTC"
 }
