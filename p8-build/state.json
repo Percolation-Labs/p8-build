@@ -1,11 +1,28 @@
 {
  "agents": [
   {
+   "agent": "Eli",
+   "card": "book-opens-on-founding",
+   "claimed": 1797095665.853,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "book",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "book"
+   ]
+  },
+  {
    "agent": "Ivy",
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 5.5,
-   "minutes_in_hand": 5.5,
+   "last_sign_minutes_ago": 5.6,
+   "minutes_in_hand": 5.6,
    "minutes_left": null,
    "module": "tool-record",
    "note": null,
@@ -22,8 +39,8 @@
    "agent": "Gus",
    "card": "fewer-git-starts",
    "claimed": 1797095432.546,
-   "last_sign_minutes_ago": 0.1,
-   "minutes_in_hand": 3.8,
+   "last_sign_minutes_ago": 0.2,
+   "minutes_in_hand": 3.9,
    "minutes_left": null,
    "module": "tool-gitio",
    "note": "measured; putting the remembered reads into gitio",
@@ -39,8 +56,8 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 2.1,
-   "minutes_in_hand": 74.7,
+   "last_sign_minutes_ago": 2.2,
+   "minutes_in_hand": 74.8,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -56,8 +73,8 @@
    "agent": "Cy",
    "card": "rules-ask-the-tool",
    "claimed": 1797095375.413,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 4.7,
+   "last_sign_minutes_ago": 0.1,
+   "minutes_in_hand": 4.8,
    "minutes_left": null,
    "module": "process",
    "note": null,
@@ -71,36 +88,27 @@
    ]
   },
   {
-   "agent": "Eli",
-   "card": "pack-sees-untracked",
-   "minutes_ago": 1.0,
-   "state": "finished"
-  },
-  {
    "agent": "Fay",
    "card": "founding-delivered",
-   "minutes_ago": 6.1,
+   "minutes_ago": 6.2,
    "state": "finished"
   },
   {
    "agent": "Hal",
    "card": "cut-is-a-command",
-   "minutes_ago": 0.3,
+   "minutes_ago": 0.4,
    "state": "finished"
   }
  ],
  "faults": [
   "fault line: the card release-acceptance has been in the hands of Abe for 74 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card book-opens-on-founding is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 88 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae."
  ],
  "needs_unclaimed": {
   "count": 3,
-  "oldest_minutes": 88.2
+  "oldest_minutes": 88.3
  },
- "open_unheld": [
-  "book-opens-on-founding"
- ],
+ "open_unheld": [],
  "project": "p8-build",
  "trunk": {
   "build": null,
@@ -110,9 +118,10 @@
  "working": [
   "Abe",
   "Cy",
+  "Eli",
   "Gus",
   "Ivy"
  ],
- "written": 1797095660.0,
- "written_at": "2026-12-12 17:14:19 UTC"
+ "written": 1797095665.9,
+ "written_at": "2026-12-12 17:14:25 UTC"
 }
