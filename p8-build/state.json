@@ -4,8 +4,8 @@
    "agent": "Fay",
    "card": "founding-cards",
    "claimed": 1797093754.258,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 11.7,
+   "last_sign_minutes_ago": 0.3,
+   "minutes_in_hand": 12.0,
    "minutes_left": null,
    "module": "tool",
    "note": "dry run through seven cards to green build; running stories",
@@ -23,14 +23,14 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 12.4,
-   "minutes_in_hand": 54.6,
+   "last_sign_minutes_ago": 12.8,
+   "minutes_in_hand": 54.9,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
    "of": 5,
-   "reason": "its need on core/src/site/site.ml is unanswered",
-   "state": "blocked",
+   "reason": null,
+   "state": "silent",
    "step": 5,
    "surface": [
     "ci"
@@ -40,8 +40,8 @@
    "agent": "Hal",
    "card": "release-in-the-docs",
    "claimed": 1797094319.255,
-   "last_sign_minutes_ago": 1.5,
-   "minutes_in_hand": 2.3,
+   "last_sign_minutes_ago": 1.8,
+   "minutes_in_hand": 2.6,
    "minutes_left": null,
    "module": "process",
    "note": "install followed, committing",
@@ -57,8 +57,8 @@
    "agent": "Eli",
    "card": "site-acceptance",
    "claimed": 1797094037.474,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 7.0,
+   "last_sign_minutes_ago": 0.3,
+   "minutes_in_hand": 7.3,
    "minutes_left": null,
    "module": "site",
    "note": "committing, then the acceptance",
@@ -74,14 +74,14 @@
    "agent": "Ivy",
    "card": "state-in-one-file",
    "claimed": 1797092688.872,
-   "last_sign_minutes_ago": 0.4,
-   "minutes_in_hand": 29.5,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 29.8,
    "minutes_left": null,
    "module": "tool-record",
    "note": "built and committed 350508f; waits on Nia for two cli lines, then acceptance of p8 status",
    "of": 6,
-   "reason": "its need on .p8/schematic.json is unanswered",
-   "state": "working",
+   "reason": "its need on tools/p8lib/claim/__init__.py is unanswered",
+   "state": "blocked",
    "step": 5,
    "surface": [
     "tool-record",
@@ -94,8 +94,8 @@
    "agent": "Gus",
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
-   "last_sign_minutes_ago": 2.2,
-   "minutes_in_hand": 20.3,
+   "last_sign_minutes_ago": 2.5,
+   "minutes_in_hand": 20.6,
    "minutes_left": null,
    "module": "tool-stories",
    "note": "kit runs the tool in-process from a prepared project: 48-56s cpu down to 33s",
@@ -110,46 +110,45 @@
   {
    "agent": "Cy",
    "card": "scratch-then-put",
-   "minutes_ago": 1.0,
+   "minutes_ago": 1.3,
    "state": "finished"
   },
   {
    "agent": "Dara",
    "card": "core-readme-live-page",
-   "minutes_ago": 0.1,
+   "minutes_ago": 0.5,
    "state": "finished"
   }
  ],
  "faults": [
-  "fault line: 10 files of the module site were edited in place in the shared folder and never put: core/site/board.js, core/site/index.html, core/site/main.js and 7 more. Its holder Eli opens them as they stand: p8 open site-acceptance <path>.",
   "fault line: 1 files of the module tool-cli were edited in place in the shared folder and never put: tools/p8lib/cli/__init__.py. Its holder Ivy opens them as they stand: p8 open state-in-one-file <path>.",
   "fault line: 1 files of the module tool-stories were edited in place in the shared folder and never put: tests/story_kit.py. Its holder Gus opens them as they stand: p8 open verify-in-budget <path>.",
   "fault line: 1 files of the module tool-sync were edited in place in the shared folder and never put: tests/tool-sync/test_state_story.py. Its holder Ivy opens them as they stand: p8 open state-in-one-file <path>.",
-  "fault line: the card founding-cards has been in the hands of Fay for 11 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card founding-cards has been in the hands of Fay for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-acceptance has been in the hands of Abe for 54 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card state-in-one-file has been in the hands of Ivy for 29 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card verify-in-budget has been in the hands of Gus for 20 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 68 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take .p8/contracts/philosophy.md --agent <you>"
+  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 14 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: the card release-acceptance is in the hands of Abe, with no sign from Abe for 12 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
-  "count": 7,
-  "oldest_minutes": 68.1
+  "count": 8,
+  "oldest_minutes": 68.5
  },
  "open_unheld": [],
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "025971e21d9a835e2cc99507105583b2df15d435",
-  "subject": "tool: a project made from a name alone opens with its founding as seven cards, and the person accepts it before any building card is claimed"
+  "commit": "5fdc5cafb6534270dcccd53f11dedf3f47033b91",
+  "subject": "site: the page opens on who is working now, read live from the board, and shows every card the board holds"
  },
  "working": [
   "Eli",
   "Fay",
   "Gus",
-  "Hal",
-  "Ivy"
+  "Hal"
  ],
- "written": 1797094457.1,
- "written_at": "2026-12-12 16:54:17 UTC"
+ "written": 1797094476.3,
+ "written_at": "2026-12-12 16:54:36 UTC"
 }
