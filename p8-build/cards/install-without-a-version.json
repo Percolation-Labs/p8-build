@@ -1,9 +1,18 @@
 {
  "accept": "A stranger runs sh install.sh with no arguments, or brew install p8, and gets the newest published release rather than a 404 or 0.0.2",
+ "handed_back": {
+  "by": "Ida",
+  "held_by": "Ida",
+  "note": "install.sh bare path proved against the real v0.0.7, formula delivery proved against a bare origin, acceptance 14 of 14, branch pr/install-without-a-version pushed",
+  "of": 5,
+  "silent_minutes": 34.0,
+  "step": 5,
+  "why": "the install path and the formula mechanism are delivered and merged; the one accept item left, brew installing the current version, moves on the next release run and no work remains in the box"
+ },
  "id": "install-without-a-version",
  "module": "ci",
- "owner": "Ida",
- "status": "doing",
+ "owner": null,
+ "status": "open",
  "surface": [
   "ci"
  ],
