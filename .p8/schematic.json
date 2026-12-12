@@ -2121,6 +2121,16 @@
     "tool-export"
    ],
    "accept": "after a rebase merge and p8 follow every commit in p8 export-board is on main and has its subject (53)"
+  },
+  {
+   "id": "the-site-reads-the-facts-once",
+   "module": "site",
+   "title": "the site reads the board and the facts once for all cards",
+   "surface": [
+    "site",
+    "db"
+   ],
+   "accept": "the site stage of a project with 320 cards takes about a second and not 18 (38)"
   }
  ]
 }
