@@ -1,3 +1,5 @@
+(** The registered stage summary reports a count, never a local output path: summaries are published on the site. *)
+
 (** The book: Markdown chapters regenerated from the schematic and from Git history. Nothing here is written by hand. *)
 
 type chapter = { file : string; title : string; body : string }

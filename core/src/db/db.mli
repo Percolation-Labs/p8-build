@@ -1,3 +1,5 @@
+(** The registered stage summary reports a count, never a local output path: summaries are published on the site. *)
+
 (** The local database of learned facts. In v0 it is one file of JSON lines, rebuilt whole from Git history
     on every build. Nothing is ever edited in place. *)
 

@@ -34,6 +34,21 @@ let db_tests () =
   check "a recorded build becomes a trunk_build fact"
     (List.map Jx.to_line facts = [ {|{"fact":"trunk_build","t":1.0,"commit":"h","good":"g","covered":5,"broke":true,"trace":"found","first_bad":"0123456789abcdef","card":"stock","agent":"Bram"}|} ])
 
+let public_summary_test () =
+  let root = Filename.temp_file "private-project-" "" in
+  Sys.remove root;
+  Proc.mkdir_p (Filename.concat root ".p8");
+  Proc.write_file (Filename.concat root ".p8/schematic.json") schematic_text;
+  ignore (Proc.run "git" [ "-C"; root; "init"; "-q" ]);
+  let project = Result.get_ok (Project.load root) in
+  let context = { Registry.project; option = (fun _ -> None); flag = (fun _ -> false) } in
+  let outcome = ((Option.get (Registry.find "db")).make context).run [] in
+  check "DB-1 published summary omits the facts output path while retaining board status"
+    (outcome.summary = "0 facts, no board branch found"
+    && Sys.file_exists (Db.path ~git_dir:project.git_dir ~project:project.schematic.name));
+  ignore (Proc.run "rm" [ "-rf"; root ])
+
 let () =
+  public_summary_test ();
   db_tests ();
   finish ()

@@ -80,7 +80,7 @@ let stage (c : Registry.context) _ =
   let file = path ~git_dir:p.git_dir ~project:name in
   write file facts;
   let board = if Git.board_ref p.root = None then ", no board branch found" else "" in
-  Stage.pass (Printf.sprintf "%d facts in %s%s" (List.length facts) file board)
+  Stage.pass (Printf.sprintf "%d facts%s" (List.length facts) board)
 
 (* The facts include the build the trunk stage has just looked at, and the book comes first to keep the printed order. *)
 let () =

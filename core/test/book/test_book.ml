@@ -38,7 +38,29 @@ let whole_book_tests () =
     (has "no recorded founding" unfounded && has "### 1. No patterns" unfounded && has "History holds no decision yet." (Book.founding_chapter []).body);
   check "BOK-5 the brief is the first paragraph under the title" (Book.first_paragraph "# tally\n\nTally counts\nthings.\n\n- more\n" = "Tally counts things.")
 
+let public_summary_test () =
+  let root = Filename.temp_file "private-project-" "" in
+  Sys.remove root;
+  Proc.mkdir_p (Filename.concat root ".p8");
+  Proc.write_file (Filename.concat root ".p8/schematic.json") schematic_text;
+  ignore (Proc.run "git" [ "-C"; root; "init"; "-q" ]);
+  let project = Result.get_ok (Project.load root) in
+  let outside = Filename.temp_file "private-external-" "" in
+  Sys.remove outside;
+  let run option =
+    let context = { Registry.project; option; flag = (fun _ -> false) } in
+    ((Option.get (Registry.find "book")).make context).run []
+  in
+  let ordinary = run (fun _ -> None) in
+  let external_output = run (fun name -> if name = "book-dir" then Some outside else None) in
+  check "BOK-19 published summaries omit default and external output paths"
+    (ordinary.summary = "6 chapters" && external_output.summary = ordinary.summary
+    && Sys.file_exists (Filename.concat root ".p8/book/00-index.md")
+    && Sys.file_exists (Filename.concat outside "00-index.md"));
+  ignore (Proc.run "rm" [ "-rf"; root; outside ])
+
 let () =
+  public_summary_test ();
   book_tests ();
   whole_book_tests ();
   finish ()
