@@ -24,9 +24,9 @@ Plain Git half: `p8 follow` brings a workspace in step with main after a pull re
 
 ## 3. Open a pull request
 
-`p8 pr <name> --title "ADR: ..." --adr adr/<file>` pushes the branch `pr/<name>` and prints the link. The body of the pull request is the ADR file.
+`p8 pr <name> --title "ADR: ..." --body <file>` pushes the branch `pr/<name>` and prints the link. The file holds the description in ADR language. It is pasted into the pull request and is not kept in the repository.
 
-Plain Git half: the branch and the ADR file are the record. With no host the branch is merged by hand.
+Plain Git half: the branch is pushed and merged by hand. With no host there is no pull request to hold the description, which is an open point for teams off GitHub.
 
 ## 4. Build the trunk on a runner
 

@@ -9,7 +9,7 @@ Read the setting `delivery.pull_requests` with `p8 settings`.
 **true** (the default)
 
 - Nothing is pushed to main on origin. The pre-push hook refuses it.
-- Work is committed in the workspace as usual and delivered with `p8 pr <name> --title "ADR: <the decision>" --adr <file>`. That pushes a branch and prints the link to open the pull request.
+- Work is committed in the workspace as usual and delivered with `p8 pr <name> --title "ADR: <the decision>" --body <file>`. That pushes a branch and prints the link to open the pull request.
 - Every pull request is an ADR. For work that stays inside one box and keeps its contract the ADR is short. For a change to an interface, to the schematic or to a clause it is full.
 - The setting `delivery.merge` says how it lands. The default is `rebase`, which keeps one line of history and every spec commit. Never squash. A squash destroys the clauses.
 - No tests run on a pull request or a branch. Merge it as soon as it is pushed. The trunk is built centrally, and a break is traced back to its commit afterwards.
@@ -18,7 +18,7 @@ Read the setting `delivery.pull_requests` with `p8 settings`.
 **false**
 
 - Work inside one box that keeps its contract is pushed straight to main.
-- A change to an `interface.py`, to `.p8/schematic.json` or a superseded clause still gets an ADR, as a file in `adr/`.
+- A change to an `interface.py`, to `.p8/schematic.json` or a superseded clause still goes through a pull request written in ADR language.
 
 ## Shape
 
@@ -40,7 +40,11 @@ What else was considered and why it lost.
 
 `p8 pr` refuses a title that does not start with `ADR: ` and a body with any of the four sections missing or empty.
 
-## The record
+## Where a decision lives
 
-- Every ADR is also a file in `adr/`, numbered in order, committed with the change it decides. The pull request body is that file.
-- A decision that changes no code still gets an ADR file and a pull request. Decisions are part of the history the book is built from.
+Git is the only record. There are no ADR files, no `adr/` folder and no other document that restates what Git holds.
+
+- Commits are written at the grain of a spec. A pull request is written at the grain of a decision: ADR language and the acceptance it serves. The two are the same kind of thing at different grains.
+- `p8 pr` puts the description into Git as a commit at the tip of the pull request. That commit changes no file. Its subject is the title and its message is the description. The same text is pasted as the pull request's description on the host.
+- The book is rebuilt from history: decisions from those commits, acceptance from the story clauses, specs from the other commits. If something is not in Git or in the code and its interfaces, it is not documented, and that is the intent.
+- Write the description to a scratch file outside the repository and pass it with `--body`.

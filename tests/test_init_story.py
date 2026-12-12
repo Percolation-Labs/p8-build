@@ -4,8 +4,11 @@ import os, subprocess, sys
 P8 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "p8.py")
 
 
+ENV = {k: v for k, v in os.environ.items() if k != "P8_OFFLINE"}  # the stories need a board that syncs
+
+
 def p8(cwd, *args, ok=True):
-    r = subprocess.run([sys.executable, P8, *args], cwd=cwd, capture_output=True, text=True)
+    r = subprocess.run([sys.executable, P8, *args], cwd=cwd, capture_output=True, text=True, env=ENV)
     assert (r.returncode == 0) == ok, r.stdout + r.stderr
     return r.stdout
 
@@ -55,7 +58,7 @@ def test_two_devices_share_one_board(tmp_path):
     p8(a, "sync")
     _git(str(tmp_path), "clone", "-q", origin, b)
     assert "open" in p8(b, "board")  # a fresh clone reads the board with no setup
-    offline = dict(os.environ, P8_OFFLINE="1")
+    offline = dict(ENV, P8_OFFLINE="1")
     for where, who in ((a, "Ada"), (b, "Bram")):  # both claim the same card before either has synced
         r = subprocess.run([sys.executable, P8, "claim", "store", "--agent", who], cwd=where, env=offline, capture_output=True, text=True)
         assert r.returncode == 0, r.stdout + r.stderr
@@ -85,12 +88,12 @@ def test_settings_are_enforced(tmp_path):
     adr = str(tmp_path / "adr.md")
     with open(adr, "w") as f:
         f.write("## Context\nwhy\n## Decision\nwhat\n## Consequences\n\n## Alternatives rejected\nnone\n")
-    assert "Consequences" in subprocess.run([sys.executable, P8, "pr", "more", "--title", "ADR: more", "--adr", adr], cwd=a, capture_output=True, text=True).stderr
+    assert "Consequences" in subprocess.run([sys.executable, P8, "pr", "more", "--title", "ADR: more", "--body", adr], cwd=a, capture_output=True, text=True).stderr
     with open(adr, "w") as f:
         f.write("## Context\nwhy\n## Decision\nwhat\n## Consequences\nthis\n## Alternatives rejected\nnone\n")
-    assert "not been verified" in subprocess.run([sys.executable, P8, "pr", "more", "--title", "ADR: more", "--adr", adr], cwd=a, capture_output=True, text=True).stderr
+    assert "not been verified" in subprocess.run([sys.executable, P8, "pr", "more", "--title", "ADR: more", "--body", adr], cwd=a, capture_output=True, text=True).stderr
     assert "verified in" in p8(a, "verify")
-    assert "pushed pr/more" in p8(a, "pr", "more", "--title", "ADR: more", "--adr", adr)
+    assert "pushed pr/more" in p8(a, "pr", "more", "--title", "ADR: more", "--body", adr)
     p8(a, "set", "testing.local_budget_secs", "0", ok=False)  # a budget is a positive whole number
     p8(a, "set", "testing.mode", "sometimes", ok=False)  # not one of the choices
     p8(a, "set", "testing.mode", "after-interfaces")
@@ -136,18 +139,18 @@ def test_the_workspace_follows_a_rebased_pull_request(tmp_path):
     with open(adr, "w") as f:
         f.write("## Context\nc\n## Decision\nd\n## Consequences\ne\n## Alternatives rejected\nf\n")
     p8(a, "verify")
-    p8(a, "pr", "work", "--title", "ADR: work", "--adr", adr)
+    p8(a, "pr", "work", "--title", "ADR: work", "--body", adr)
     change("three\n", "later, not yet delivered")
     with open(os.path.join(a, "unfinished.txt"), "w") as f:
         f.write("another agent's half-built file\n")
     # the host lands the pull request by rebase: the same changes as new commits with a new committer
     _git(str(tmp_path), "clone", "-q", origin, host)
     subprocess.run(["git", "-c", "user.name=host", "-c", "user.email=host@x", "pull", "-q", "--rebase", "origin", "pr/work"], cwd=host, check=True, capture_output=True)
-    subprocess.run(["git", "-c", "user.name=host", "-c", "user.email=host@x", "commit", "-q", "--amend", "--no-edit", "--reset-author"], cwd=host, check=True, capture_output=True)
+    subprocess.run(["git", "-c", "user.name=host", "-c", "user.email=host@x", "commit", "-q", "--amend", "--allow-empty", "--no-edit", "--reset-author"], cwd=host, check=True, capture_output=True)
     subprocess.run(["git", "push", "-q", "--no-verify", "origin", "main"], cwd=host, check=True, capture_output=True)
     assert "1 local commits replayed" in p8(a, "follow")
     log = subprocess.run(["git", "log", "--format=%s"], cwd=a, capture_output=True, text=True).stdout.split("\n")
-    assert log[:3] == ["later, not yet delivered", "second", "first"]
+    assert log[:4] == ["later, not yet delivered", "ADR: work", "second", "first"]  # the decision is a commit
     assert subprocess.run(["git", "merge-base", "--is-ancestor", "origin/main", "HEAD"], cwd=a).returncode == 0
     status = subprocess.run(["git", "status", "--porcelain"], cwd=a, capture_output=True, text=True).stdout
     assert status.strip() == "?? unfinished.txt"  # nothing else in the shared directory moved
