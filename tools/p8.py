@@ -356,10 +356,14 @@ def box_of(card: Card) -> list[str]:
     mods = {m["id"]: m for m in schematic()["modules"]}
     return [h + "/" for i in card["surface"] for h in mods.get(i, {}).get("homes", [])] + [f for i in card["surface"] for f in mods.get(i, {}).get("files", [])]
 
+def matches(path: str, patterns: list[str]) -> bool:
+    """The old rule, kept only for a schematic that still writes boxes as patterns."""
+    return any(fnmatch.fnmatch(path, pat) for pat in patterns)
+
 def in_box(path: str, card: Card) -> bool:
     if "surface" in card:  # derived from the schematic, never written by hand
         return module_of_path(path) in card["surface"]
-    return any(fnmatch.fnmatch(path, pat) for pat in card["box"])  # a project whose schematic has no homes yet
+    return matches(path, card["box"])  # a project whose schematic has no homes yet
 
 def owner_of(path: str, cards: dict[str, Card]) -> tuple[str | None, str | None]:
     """The card whose box takes in a file, and who holds it. A card in someone's hands comes before one that is not."""
@@ -762,23 +766,41 @@ def quality_problems() -> list[str]:
                 bad += function_problems("%s:%d %s" % (rel, f.lineno, f.name), f, q)
     return bad
 
+def schematic_at(commit: str) -> Json | None:
+    """The schematic as it stood at a commit, or None if the project had none there."""
+    r = git("show", "%s:%s.p8/schematic.json" % (commit, PREFIX), check=False)
+    return json.loads(r.stdout) if r.returncode == 0 else None
+
+def in_box_at(path: str, card: Card, then: Json | None) -> bool:
+    """Whether a card's box took in a file when a commit was made. A file may have moved to another module since,
+    so the commit is judged by the schematic it was made under, with the modules the card was extended into."""
+    drawn = next((c for c in (then or {}).get("cards", []) if c["id"] == card["id"]), None)
+    if then is None or drawn is None:
+        return in_box(path, card)
+    if "surface" not in drawn:
+        return matches(path, drawn.get("box", []))
+    found = owners(path, then["modules"])
+    return bool(found) and found[0] in drawn["surface"] + card.get("extended", [])
+
 def box_leaks() -> tuple[int, list[tuple[str, str, str]]]:
-    """Files committed outside the box of the card the commit names. Only commits made through p8 commit carry a
-    Card line, so only those are judged. Returns (files judged, list of leaks)."""
+    """Files committed outside the box of the card the commit names, as that box stood at the commit. Only commits
+    made through p8 commit carry a Card line, so only those are judged. Returns (files judged, list of leaks)."""
     cards = all_cards()
     log = git("log", "--reverse", "--name-only", "--format=@@%h|%an|%(trailers:key=Card,valueonly,separator=%x2C)").stdout
     total = 0
     leaks: list[tuple[str, str, str]] = []
     card: Card | None = None
+    then: Json | None = None
     sha = author = ""
     for line in log.splitlines():
         path = local(line)
         if line.startswith("@@"):
             sha, author, cid = line[2:].split("|", 2)
             card = cards.get(cid.strip())
+            then = schematic_at(sha) if card else None
         elif line.strip() and card and path is not None:
             total += 1
-            if not in_box(path, card):
+            if not in_box_at(path, card, then):
                 leaks.append((sha, author, line))
     return total, leaks
 
