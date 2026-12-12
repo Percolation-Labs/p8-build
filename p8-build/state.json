@@ -4,8 +4,8 @@
    "agent": "Ivy",
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 13.5,
-   "minutes_in_hand": 24.9,
+   "last_sign_minutes_ago": 13.9,
+   "minutes_in_hand": 25.2,
    "minutes_left": null,
    "module": "tool-record",
    "note": "measured: the event log is read whole 3-4 times per state; acceptance aging did not reproduce (1.07s, 0.82s)",
@@ -22,8 +22,8 @@
    "agent": "bootstrap",
    "card": "refuse-in-place",
    "claimed": 1797096777.441,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 0.7,
+   "last_sign_minutes_ago": 0.4,
+   "minutes_in_hand": 1.1,
    "minutes_left": null,
    "module": "process",
    "note": null,
@@ -40,8 +40,8 @@
    "agent": "Dara",
    "card": "stage-times-in-cpu",
    "claimed": 1797096586.897,
-   "last_sign_minutes_ago": 0.2,
-   "minutes_in_hand": 3.9,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 4.3,
    "minutes_left": null,
    "module": "stage",
    "note": null,
@@ -60,18 +60,18 @@
   {
    "agent": "Abe",
    "card": "release-acceptance",
-   "minutes_ago": 2.7,
+   "minutes_ago": 3.1,
    "state": "finished"
   },
   {
    "agent": "Fay",
    "card": "verifier-reads-skills",
-   "minutes_ago": 1.2,
+   "minutes_ago": 1.6,
    "state": "finished"
   }
  ],
  "faults": [
-  "fault line: the card cost-flat-with-age has been in the hands of Ivy for 24 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card cost-flat-with-age has been in the hands of Ivy for 25 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card mac-acceptance is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 107 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on core/README.md, held by Dara on card stage-times-in-cpu, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/README.md --agent <you>",
@@ -84,7 +84,7 @@
  ],
  "needs_unclaimed": {
   "count": 13,
-  "oldest_minutes": 107.5
+  "oldest_minutes": 107.9
  },
  "open_unheld": [
   "mac-acceptance"
@@ -99,6 +99,6 @@
   "Dara",
   "bootstrap"
  ],
- "written": 1797096821.8,
- "written_at": "2026-12-12 17:33:41 UTC"
+ "written": 1797096842.9,
+ "written_at": "2026-12-12 17:34:02 UTC"
 }
