@@ -155,7 +155,9 @@ publish() {
   if gh release view "$tag" --repo "$host_repo" >/dev/null 2>&1; then
     gh release upload "$tag" "$@" --repo "$host_repo" --clobber
   else
-    gh release create "$tag" "$@" --repo "$host_repo" --verify-tag --title "p8 $v" \
+    # Versions 0.0.x are pre-releases: published so the acceptance can run against the real download.
+    pre=""; case "$v" in 0.0.*) pre="--prerelease" ;; esac
+    gh release create "$tag" "$@" --repo "$host_repo" --verify-tag --title "p8 $v" $pre \
       --notes "Install: brew tap percolation-labs/p8 https://github.com/$host_repo && brew install p8. Without Homebrew: see core/ci/install.sh."
   fi
   echo "publish: release $tag is out"
