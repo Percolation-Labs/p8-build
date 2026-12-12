@@ -1771,6 +1771,15 @@
     "tool-settings"
    ],
    "accept": "A person who runs p8 init gets a project where the shared folder never holds a half-edited file, without changing a setting first"
+  },
+  {
+   "id": "find-break-names-nobody-it-cannot-prove",
+   "module": "tool-delivery",
+   "title": "find-break proves the tests run at the good commit, and names nobody when they cannot",
+   "surface": [
+    "tool-delivery"
+   ],
+   "accept": "A person running find-break is never handed an innocent commit and an innocent agent: when the runner is missing or the good commit is already red, it says so and names no card"
   }
  ]
 }
