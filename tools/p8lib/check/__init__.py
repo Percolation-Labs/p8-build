@@ -70,8 +70,10 @@ def arrow_problems(s: Json) -> list[str]:
     return bad
 
 def own_files(found: list[str]) -> list[str]:
-    """The tracked files the caps of this project judge. A folder with a schematic of its own is another project,
-    with its own modules and settings, and its files are judged by the check run there."""
+    """The files this project's check judges, from the files a commit holds or could take. A folder with a schematic
+    of its own is another project, with its own modules and settings, and its files are judged by the check run there."""
+    # own_files(tracked()) is the one list of files the check judges. cmd_check takes it once for every rule, and the
+    # Python pack of the core calls this same expression, so p8 check and p8b check cannot disagree on what they saw.
     mark = "/.p8/schematic.json"
     inner = tuple(f[:-len(mark)] + "/" for f in found if f.endswith(mark))
     return [f for f in found if not f.startswith(inner) and os.path.isfile(os.path.join(ROOT, f))]
@@ -117,13 +119,14 @@ def written_by_hand(s: Json) -> list[str]:
            for m in s["modules"] for w in m.get("files", []) + m.get("homes", []) if any(ch in w for ch in "*?[")]
     return bad + [".p8/schematic.json: card %s has a box written by hand" % c["id"] for c in s["cards"] if "box" in c]
 
-def jurisdiction_problems(s: Json) -> list[str]:
-    """Tracked files that belong to no module or to more than one, and anything in the schematic written as a pattern."""
+def jurisdiction_problems(s: Json, files: list[str]) -> list[str]:
+    """Files that belong to no module or to more than one, and anything in the schematic written as a pattern. A new
+    file no commit holds yet is judged like a tracked one: a stray file is a hole, since no card can commit it."""
     if not declares_jurisdiction(s):
         print("finding: this schematic still uses pattern boxes, so no file is checked against a module")
         return []
     bad = []
-    for f in tracked():
+    for f in files:
         found = owners(f, s["modules"])
         if not found:
             bad.append("%s: in no module" % f)
@@ -131,14 +134,20 @@ def jurisdiction_problems(s: Json) -> list[str]:
             bad.append("%s: in more than one module (%s)" % (f, " and ".join(found)))
     return bad + written_by_hand(s)
 
+HOLE = ("p8: a file in no module is a hole in the schematic, whether a commit holds it or it is new in the folder, because no "
+        "card can commit it. Move it into a module's folder, or ask for a module to own it: p8 need .p8/schematic.json "
+        '--agent <you> --why "...". ' "If it is not the project's, delete it or name it in .gitignore.")
+
 def cmd_check(a: Args) -> None:
     """Judge the project against its schematic and settings: jurisdiction, arrows, the cap on gating tests and code quality."""
     files = own_files(tracked())
     s = schematic()
-    bad = jurisdiction_problems(s) + arrow_problems(s) + cap_problems(s, files) + file_problems(files) + quality_problems()
+    bad = jurisdiction_problems(s, files) + arrow_problems(s) + cap_problems(s, files) + file_problems(files) + quality_problems()
     if not os.environ.get("P8_NO_RECORD"):  # a build or a bisect step checks many times and must not fill the board
         event("check", violations=len(bad))
     print("\n".join(bad) if bad else "schematic and imports agree")
+    if any(b.endswith(": in no module") for b in bad):
+        print(HOLE, file=sys.stderr)
     sys.exit(1 if bad else 0)
 
 BRANCHES = (ast.If, ast.For, ast.While, ast.Try, ast.With, ast.BoolOp, ast.IfExp, ast.ExceptHandler, ast.comprehension)
