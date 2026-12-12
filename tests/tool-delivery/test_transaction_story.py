@@ -21,7 +21,8 @@ def passes(a: str, *cmd: str) -> bool:
 
 def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
     """TXN-1: an agent edits in its card's scratch space, and p8 put brings every finished file into the shared folder in one step.
-    With TXN-2, only the one holder of a file's module opens or puts it, and a shared file that changed since it was opened stops the put."""
+    With TXN-2, only the one holder of a file's module opens or puts it, and a shared file that changed since it was opened stops the put.
+    With TXN-11, a file a p8 command wrote counts as put, and with TXN-12, a commit prints the p8 open line for the files it closed."""
     a = designed(tmp_path, "store,orders")
     impl, words, theirs = "demo/store/_impl/__init__.py", "demo/store/_impl/words.py", "demo/orders/_impl/__init__.py"
     p8(a, "claim", "store", "--agent", "Ada"); p8(a, "claim", "orders", "--agent", "Bob")
@@ -44,6 +45,26 @@ def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
     r = run(a, "put", "store", "--agent", "Ada")
     assert r.returncode == 4 and "changed since you opened it" in r.stdout and "again" not in open(os.path.join(a, words)).read()
     assert "edited in place in the shared folder and never put: " + words in p8(a, "board")  # TXN-4 has its own story; the board already says it
+    files = [".p8/config.json", ".p8/schematic.json"]  # TXN-11: one written by p8 set alone, one open while p8 cut writes it
+    p8(a, "cut", "setup", "--module", "project", "--title", "Set up", "--surface", "project", "--agent", "Cy")
+    p8(a, "claim", "setup", "--agent", "Cy")
+    p8(a, "set", "edit.in_place", "refuse"); p8(a, "set", "flow.agents", "5")
+    p8(a, "open", "setup", files[1], "--agent", "Cy")
+    with open(scratch(a, "setup", files[1])) as f:
+        mine = f.read().replace("draft, not signed off", "nearly")
+    scratch(a, "setup", files[1], mine)
+    p8(a, "cut", "later", "--module", "project", "--title", "Later", "--surface", "project", "--agent", "Cy")
+    assert "put 1 files" in p8(a, "put", "setup", "--agent", "Cy") and os.path.exists(os.path.join(a, files[0]))  # the put takes away nothing p8 wrote
+    out = p8(a, "commit", "setup", "--agent", "Cy", "--no-verify", "-m", "project: set up")
+    drawn = subprocess.run(["git", "show", "--name-only", "--format=", "HEAD"], cwd=a, capture_output=True, text=True).stdout.split()
+    assert drawn == files and "in place" not in out
+    assert "p8 open setup %s --agent Cy" % files[1] in out  # TXN-12
+    with open(os.path.join(a, files[1])) as f:
+        kept = f.read()
+    assert '"nearly"' in kept and '"later"' in kept
+    p8(a, "open", "setup", files[0], "--agent", "Cy")
+    scratch(a, "setup", files[0], "{")
+    assert run(a, "set", "flow.agents", "6").returncode == 1 and open(scratch(a, "setup", files[0])).read() == "{"  # an edit nobody put is never written over
 
 
 def test_a_commit_takes_what_was_put_and_a_follow_lands_the_trunk(tmp_path):

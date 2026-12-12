@@ -3,18 +3,19 @@ from __future__ import annotations
 
 import fcntl, os, sys
 
-from p8lib.gitio import Args, P8DIR, PREFIX, ROOT, blob_at, commit_at, git, new_commit, schematic
+from p8lib.gitio import Args, P8DIR, PREFIX, blob_at, commit_at, git, new_commit, schematic
 from p8lib.record import Card, all_cards, write_card
 from p8lib.sync import sync
 from p8lib.delivery.drawing import PATH, with_card
-from p8lib.delivery.landing import Arrival, land, landing
+from p8lib.delivery.landing import landing
+from p8lib.delivery.written import put_change
 from p8lib.claim.holding import held_elsewhere
 
 def draw(card: Card, after: str | None, agent: str) -> str:
     """Draw a card in the schematic and commit that one change, whatever else lies uncommitted in the shared folder.
     The commit is made from the schematic of the last commit, so it carries the card and nothing more. The shared
     file gets the same card through the landing every put uses, whole or not at all, and keeps what others changed
-    in it. It waits for a commit that is being verified, so it never lands on one that may be taken back."""
+    in it, and so does the copy of any card that has the schematic open. It waits for a commit that is being verified, so it never lands on one that may be taken back."""
     with open(os.path.join(P8DIR, "commit.lock"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         head = commit_at("HEAD")
@@ -27,8 +28,7 @@ def draw(card: Card, after: str | None, agent: str) -> str:
             git("update-ref", "-m", "p8 cut", "HEAD", commit, head)
             if git("ls-files", "-s", "--", PATH).stdout.split()[1:2] == [was]:  # nothing of the schematic was staged
                 git("update-index", "--cacheinfo", "100644,%s,%s" % (new, PREFIX + PATH))
-            with open(os.path.join(ROOT, PATH)) as f:
-                land([Arrival(PATH, with_card(f.read(), card, after).encode())])
+            put_change(PATH, lambda text: with_card(text, card, after))
     return commit[:7]
 
 def refuse_undrawn(a: Args, surface: list[str]) -> None:

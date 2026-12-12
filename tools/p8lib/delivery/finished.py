@@ -1,23 +1,24 @@
 """Finished files: what a commit takes from the shared folder, what a take-back leaves, and who edited in place."""
 from __future__ import annotations
 
-import os, shutil, sys
+import os, shlex, shutil, sys
 
 from p8lib.gitio import ROOT, ZERO, git
 from p8lib.record import Card, event
 from p8lib.jurisdiction import changed_paths, module_of_path, owner_of
 from p8lib.delivery.landing import hashes
 from p8lib.delivery.scratch import GONE, Open, in_place, keep, ledger, space
+from p8lib.delivery.written import by_command, written
 
 def was_put(book: dict[str, Open], path: str, now: str | None) -> bool:
     """Whether the shared file is what its holder's card last put there."""
     return path in book and book[path].put == (now or GONE)
 
 def put_only(card: str, agent: str, paths: list[str]) -> list[str]:
-    """The files a commit takes: the ones the card put. A changed file that was never put was edited in place. It
+    """The files a commit takes: the ones the card put and the ones a command of the tool wrote. Any other changed file that was never put was edited in place. It
     is named, and edit.in_place decides: flag lets its holder's commit take it this time, refuse stops the commit."""
-    book, now = ledger(card), hashes(paths)
-    loose = [p for p in paths if not was_put(book, p, now[p])]
+    book, now, ours = ledger(card), hashes(paths), written()
+    loose = [p for p in paths if not was_put(book, p, now[p]) and not by_command(ours, p, now[p])]
     if loose:
         stop = in_place() == "refuse"
         for p in loose:
@@ -32,19 +33,23 @@ def put_only(card: str, agent: str, paths: list[str]) -> list[str]:
             sys.exit(4)
     return paths
 
-def closed(card: str, paths: list[str]) -> None:
+def closed(card: str, agent: str, paths: list[str]) -> None:
     """A commit ends the transaction of each file it took: the file is closed and its copy leaves the scratch space.
-    A copy that was edited again after the put stays open."""
+    A copy that was edited again after the put stays open. The card may go on, so the line that opens them again is printed."""
     book = ledger(card)
     mine = hashes(list(book), space(card))
+    shut: list[str] = []
     for p in [p for p in paths if p in book]:
         if mine[p] == book[p].base:
             del book[p]
             if mine[p]:
                 os.unlink(os.path.join(space(card), p))
+                shut.append(p)
         else:
             book[p] = Open(book[p].base, None)
     keep(card, book)
+    if shut:
+        print("closed %d files. To go on with them: p8 open %s %s --agent %s" % (len(shut), card, shlex.join(shut), agent))
 
 def returned(card: str, paths: list[str], before: str) -> None:
     """What a commit that was taken back leaves: nothing staged in the shared folder, and every file of the commit
@@ -67,9 +72,9 @@ def in_place_lines(cards: dict[str, Card]) -> list[str]:
     somebody edited them in place, so the shared folder may hold a file in the middle of an edit."""
     doing = {k: c for k, c in cards.items() if c.get("status") == "doing"}
     dirty = changed_paths()
-    now = hashes(dirty)
+    now, ours = hashes(dirty), written()
     found: dict[tuple[str, str], list[str]] = {}
-    for p in dirty:
+    for p in [p for p in dirty if not by_command(ours, p, now[p])]:
         cid, holder = owner_of(p, doing)
         if not (cid and was_put(ledger(cid), p, now[p])):
             who = "Its holder %s opens them as they stand: p8 open %s <path>." % (holder, cid) if cid else "Nobody holds it."
