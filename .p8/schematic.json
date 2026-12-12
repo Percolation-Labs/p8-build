@@ -1909,6 +1909,16 @@
     "tool-stories"
    ],
    "accept": "with only /usr/bin first on PATH the suite costs what it costs with the real git first, and python3 is still the one the person has (issue 57)"
+  },
+  {
+   "id": "a-commit-answers-for-its-own-cost",
+   "module": "tool-delivery",
+   "title": "a commit over the time budget is refused only for the time it adds",
+   "surface": [
+    "tool-delivery",
+    "tool-settings"
+   ],
+   "accept": "on a trunk already over its budget a commit that adds nothing stands and says what the trunk costs, and one that makes the tests much slower is taken back with both figures (issue 57)"
   }
  ]
 }
