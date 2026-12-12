@@ -17,7 +17,7 @@ let file ?(module_id = Some "stock") ?unparsed imports = { path = "shop/stock/_i
 let func ?(untyped = []) ?(return_typed = true) ?(lines = 5) ?(branches = 1) () =
   { file = "shop/stock/_impl/__init__.py"; line = 7; name = "reserve"; untyped; return_typed; lines; branches }
 
-let nothing = { files = []; tests = []; texts = []; functions = [] }
+let nothing = { paths = []; files = []; tests = []; texts = []; functions = [] }
 let said ?(settings = settings) facts = List.map message (judge schematic settings facts)
 let of_files files = said { nothing with files }
 let of_funcs ?settings functions = said ?settings { nothing with functions }
@@ -72,6 +72,18 @@ let cap () =
     (of_tests [ gates; contract; test_file ~tests:2 "tests/test_story.py"; test_file ~tests:9 "elsewhere/test_x.py" ])
     [ "tests/stock/test_contract.py, tests/stock/test_gates.py: 3 gating tests on module stock, the cap is 2. Remove or merge one." ]
 
+let jurisdiction () =
+  let of_paths ?(schematic = schematic) paths = List.map message (judge schematic settings { nothing with paths }) in
+  check "CHK-21 a file in a home, a listed file under another module's home, and a hole"
+    (of_paths [ "shop/stock/a.py"; "tests/stock/test_contract.py"; "tests/x.py"; "README.md" ]) [ "README.md: in no module" ];
+  let s text = match Schematic.of_string ~default_name:"x" text with Ok s -> s | Error e -> failwith e in
+  let two = s {|{"name":"x","package":"x","modules":[{"id":"a","layer":"domain","prefix":"A","homes":["src"],"files":["x/*.py"]},{"id":"b","layer":"domain","prefix":"B","homes":["src"]}],
+                 "arrows":[],"cards":[{"id":"c","module":"a","title":"t","box":["src/*"]}]}|} in
+  check "CHK-21 two owners, a pattern and a box written by hand" (of_paths ~schematic:two [ "src/m.py" ])
+    [ "src/m.py: in more than one module (a and b)"; ".p8/schematic.json: module a owns by a pattern (x/*.py)"; ".p8/schematic.json: card c has a box written by hand" ];
+  check "CHK-21 a schematic that names no file and no home is not judged"
+    (of_paths ~schematic:(s {|{"name":"x","package":"x","modules":[{"id":"a","layer":"domain","prefix":"A"}],"arrows":[]}|}) [ "anything" ]) []
+
 let file_lines () =
   check "CHK-13 at the cap on lines" (of_text "shop/stock/_impl/long.py" 5) [];
   check "CHK-13 a text file over the cap, whatever it holds" (of_text "docs/page.html" 6) [ "docs/page.html: 6 lines, the cap is 5. Split it." ];
@@ -97,7 +109,7 @@ let unparsed () =
 
 let order () =
   let facts =
-    { files = [ file [ import ~fake:true "fakes" ] ]; tests = [ test_file ~tests:9 "tests/stock/test_contract.py" ];
+    { paths = []; files = [ file [ import ~fake:true "fakes" ] ]; tests = [ test_file ~tests:9 "tests/stock/test_contract.py" ];
       texts = [ { text_path = "a.md"; text_lines = 6 } ];
       functions = [ func ~untyped:[ "x" ] ~return_typed:false ~lines:99 ~branches:99 () ] }
   in
@@ -127,7 +139,7 @@ let defaults () =
 let reading () =
   let read text = Result.bind (Jx.parse text) facts_of_json in
   let whole =
-    {|{"ok": true,
+    {|{"ok": true, "paths": ["shop/stock/_impl/__init__.py"],
        "files": [{"path": "shop/stock/_impl/__init__.py", "module": "stock", "unparsed": null,
                   "imports": [{"name": "shop.api._impl", "target": "api", "interface": false, "fake": false},
                               {"name": "json", "target": null, "interface": false, "fake": false}]}],
@@ -144,13 +156,13 @@ let reading () =
           "tests/stock/test_contract.py: 3 gating tests on module stock, the cap is 2. Remove or merge one.";
           "README.md: 6 lines, the cap is 5. Split it."; fn ^ ": no type on n" ]);
   incr checks;
-  assert (read {|{"files": [], "tests": [], "texts": [], "functions": []}|} = Ok nothing);
+  assert (read {|{"paths": [], "files": [], "tests": [], "texts": [], "functions": []}|} = Ok nothing);
   incr checks;
   assert (Result.is_error (read {|{"files": [], "functions": []}|}));
   incr checks;
-  assert (Result.is_error (read {|{"files": [], "tests": [], "texts": [], "functions": [{"file": "a.py", "name": "f"}]}|}));
+  assert (Result.is_error (read {|{"paths": [], "files": [], "tests": [], "texts": [], "functions": [{"file": "a.py", "name": "f"}]}|}));
   incr checks;
-  assert (Result.is_error (read {|{"files": [{"path": "a.py", "imports": [{"name": "x"}]}], "tests": [], "texts": [], "functions": []}|}))
+  assert (Result.is_error (read {|{"files": [{"path": "a.py", "imports": [{"name": "x"}]}], "paths": [], "tests": [], "texts": [], "functions": []}|}))
 
 let outcomes () =
   incr checks;
@@ -160,5 +172,5 @@ let outcomes () =
   assert (outcome [ v; v ] = Stage.fail ~detail:[ "a.py: imports a fake (fakes)"; "a.py: imports a fake (fakes)" ] "2 problems")
 
 let () =
-  List.iter (fun f -> f ()) [ arrows; interfaces; fakes; cap; file_lines; typing; size; unparsed; order; defaults; reading; outcomes ];
+  List.iter (fun f -> f ()) [ jurisdiction; arrows; interfaces; fakes; cap; file_lines; typing; size; unparsed; order; defaults; reading; outcomes ];
   Printf.printf "contract: %d checks pass\n" !checks

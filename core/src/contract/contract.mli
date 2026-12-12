@@ -39,11 +39,14 @@ type func = {
   branches : int;
 }
 
-type facts = { files : file list; tests : test_file list; texts : text list; functions : func list }
+type facts = {
+  paths : string list;  (** every file the check judges, relative to the project root *)
+  files : file list; tests : test_file list; texts : text list; functions : func list;
+}
 
 val facts_of_json : Jx.t -> (facts, string) result
 (** Pure. Reads the response of a pack's [facts] verb. Fails on an entry that lacks a field the rules need, and on facts that
-    lack one of the four lists: a pack that reports no test files or no text files would pass every cap. *)
+    lack one of the five lists: a pack that reports no test files or no text files would pass every cap. *)
 
 (** {1 Settings} *)
 
@@ -67,6 +70,9 @@ val settings_of_config : Schematic.config -> settings
 (** {1 The judgement} *)
 
 type rule =
+  | No_module  (** a judged file that no module owns, when the schematic says which module owns which file *)
+  | Two_modules  (** a judged file that two modules own *)
+  | By_hand  (** a pattern in a module's files or homes, or a card with a box written by hand *)
   | Unparsed  (** a file the pack could not read *)
   | Fake  (** built code imports a fake *)
   | Missing_arrow  (** an import of another module with no arrow for it in the schematic *)
@@ -83,12 +89,15 @@ val message : violation -> string
 (** [where ^ ": " ^ what]: the line a person reads, worded as [tools/p8.py check] words it. *)
 
 val judge : Schematic.t -> settings -> facts -> violation list
-(** Pure, no I/O. The violations in a fixed order: files in the order given, each with its imports in the order
+(** Pure, no I/O. The violations in a fixed order: paths in the order given, then the patterns and boxes of the
+    schematic; then files in the order given, each with its imports in the order
     given; then modules over the test cap in order of id; then text files in the order given; then functions in the order given, and for one function untyped
     parameters, untyped return, length, branches.
 
     - Imports are judged only for a file that belongs to a module. An import of the file's own module is free.
     - A module whose layer is [aspect] may be imported by any module with no arrow, through its interface only.
+    - A file belongs to the module that lists it by its path, or else to the module whose home folder it sits in,
+      the deepest home winning. A schematic that gives no module a file or a home is not judged for jurisdiction.
     - A test file gates the module whose home folder it sits in, the deepest home winning, or else the module that
       lists it by its path. A test file in no module gates nothing.
     - An import across a missing arrow is reported as that alone, whatever path it takes. *)
