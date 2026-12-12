@@ -4,9 +4,9 @@
    "agent": "coord",
    "card": "a-lease-expires-and-can-be-taken",
    "claimed": 1797113967.617,
-   "last_sign_minutes_ago": 7.4,
+   "last_sign_minutes_ago": 7.7,
    "machine": 1.3,
-   "minutes_in_hand": 12.0,
+   "minutes_in_hand": 12.2,
    "minutes_left": null,
    "module": "tool-claim",
    "note": null,
@@ -19,15 +19,15 @@
     "tool-claim",
     "tool-settings"
    ],
-   "worked": 10.7
+   "worked": 10.9
   },
   {
    "agent": "mapper",
    "card": "imports-follow-the-schematic",
    "claimed": 1797114353.856,
-   "last_sign_minutes_ago": 3.1,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 5.6,
+   "minutes_in_hand": 5.8,
    "minutes_left": null,
    "module": "tool-check",
    "note": "Ownership, private import and composition regression passes",
@@ -40,15 +40,15 @@
     "tool-check",
     "tool-stories"
    ],
-   "worked": 5.6
+   "worked": 5.8
   },
   {
    "agent": "Tam",
    "card": "the-workspace-tidies-what-ended",
    "claimed": 1797113977.307,
-   "last_sign_minutes_ago": 1.7,
+   "last_sign_minutes_ago": 1.9,
    "machine": 1.4,
-   "minutes_in_hand": 11.8,
+   "minutes_in_hand": 12.1,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -60,12 +60,12 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 10.4
+   "worked": 10.7
   }
  ],
  "faults": [
-  "fault line: the card a-lease-expires-and-can-be-taken has been in the hands of coord for 11 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card the-workspace-tidies-what-ended has been in the hands of Tam for 11 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card a-lease-expires-and-can-be-taken has been in the hands of coord for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card the-workspace-tidies-what-ended has been in the hands of Tam for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-new-project-gets-rules-that-can-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card docs-say-what-the-tool-does is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -88,12 +88,12 @@
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by coord on card a-lease-expires-and-can-be-taken, unclaimed for 213 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Tam on card the-workspace-tidies-what-ended, unclaimed for 119 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 125 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/settings/__init__.py, held by coord on card a-lease-expires-and-can-be-taken, unclaimed for 201 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/settings/__init__.py, held by coord on card a-lease-expires-and-can-be-taken, unclaimed for 202 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 210 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 22,
-  "oldest_minutes": 405.3
+  "oldest_minutes": 405.5
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -126,6 +126,6 @@
   "Tam",
   "mapper"
  ],
- "written": 1797114687.3,
- "written_at": "2026-12-12 22:31:27 UTC"
+ "written": 1797114701.9,
+ "written_at": "2026-12-12 22:31:41 UTC"
 }
