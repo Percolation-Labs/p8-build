@@ -13,7 +13,7 @@ from p8lib.claim import (
     cmd_audit, cmd_board, cmd_claim, cmd_commit, cmd_decide, cmd_delta, cmd_done, cmd_extend, cmd_init_board, cmd_need,
     cmd_test, cmd_who)
 from p8lib.claim.cutting import cmd_cut
-from p8lib.claim.parking import cmd_park, cmd_roadmap
+from p8lib.claim.parking import cmd_park, cmd_roadmap, hand_back
 from p8lib.claim.taking import cmd_needs, cmd_take
 from p8lib.delivery import cmd_find_break, cmd_guard, cmd_pr, cmd_verify
 from p8lib.delivery.following import cmd_follow
@@ -21,7 +21,7 @@ from p8lib.delivery.scratch import cmd_drop, cmd_open, cmd_put
 from p8lib.delivery.view import cmd_try
 from p8lib.heliograph import cmd_hear, cmd_progress, cmd_say
 from p8lib.export import cmd_events, cmd_export_board, cmd_retro
-from p8lib.export.state import cmd_status
+from p8lib.export.state import cmd_status, state
 
 Option = tuple[str, dict[str, Json]]  # one argument of a command, as argparse takes it
 
@@ -29,12 +29,20 @@ Command = tuple[str, Callable[[Args], None], list[Option]]
 
 A: Option = ("--agent", {"required": True})
 
+def cmd_hand_back(a: Args) -> None:
+    """Hand a card back to the board, by its holder at any time or by anyone once that holder has given no sign past
+    flow.card_minutes. The card returns to open and its modules are free, so one stopped agent cannot hold a module for
+    good. The next agent to claim it is told who handed it back, why, and the step its holder last flashed."""
+    held = [h for h in state()["agents"] if h.get("card") == a.card and h.get("state") != "finished"]
+    hand_back(a, held[0] if held else {})
+
 def board_commands() -> list[Command]:
     """The board: cards, boxes and what agents do on them."""
     return [
         ("init-board", cmd_init_board, []),
         ("board", cmd_board, []),
         ("cut", cmd_cut, [("card", {}), A, ("--module", {"required": True}), ("--title", {"required": True}), ("--surface", {"required": True}), ("--accept", {"default": None}), ("--after", {"default": None})]),
+        ("hand-back", cmd_hand_back, [("card", {}), A, ("--why", {"required": True})]),
         ("park", cmd_park, [("card", {}), ("--why", {"required": True}), ("--on", {"default": None}), ("--agent", {"default": None})]),
         ("roadmap", cmd_roadmap, []),
         ("claim", cmd_claim, [("card", {}), A]),
