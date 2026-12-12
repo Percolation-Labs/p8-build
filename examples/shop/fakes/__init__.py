@@ -50,19 +50,25 @@ class FakeStock:
     def level(self, sku):
         return Level(sku, self.on_hand.get(sku, 0), self.reserved.get(sku, 0))
 
-    def receive(self, sku, qty):
+    @staticmethod
+    def _positive(qty):
         if qty <= 0:
             raise ValueError("qty must be positive")
+
+    def receive(self, sku, qty):
+        self._positive(qty)
         self.on_hand[sku] = self.on_hand.get(sku, 0) + qty
         return self.level(sku)
 
     def reserve(self, sku, qty):
+        self._positive(qty)
         if qty > self.level(sku).available:
             raise OutOfStock(sku)
         self.reserved[sku] = self.reserved.get(sku, 0) + qty
         return self.level(sku)
 
     def release(self, sku, qty):
+        self._positive(qty)
         self.reserved[sku] = max(0, self.reserved.get(sku, 0) - qty)
         return self.level(sku)
 
@@ -101,6 +107,10 @@ class FakeOrders:
     def get(self, order_id):
         return self.by_id.get(order_id)
 
+    def _release(self, lines):
+        for line in lines:
+            self.stock.release(line.sku, line.qty)
+
     def place(self, order_id, lines):
         if not lines:
             raise OrderError("an order needs at least one line")
@@ -111,12 +121,15 @@ class FakeOrders:
             for line in lines:
                 self.stock.reserve(line.sku, line.qty)
                 done.append(line)
-        except OutOfStock as e:
-            for line in done:
-                self.stock.release(line.sku, line.qty)
-            raise OrderError("out of stock: %s" % e)
+        except (OutOfStock, ValueError) as e:
+            self._release(done)
+            raise OrderError("cannot reserve: %s" % e)
         total = sum(l.qty * l.price for l in lines)
-        payment = self.payments.charge(order_id, total)
+        try:
+            payment = self.payments.charge(order_id, total)
+        except PaymentError as e:
+            self._release(done)
+            raise OrderError("cannot charge: %s" % e)
         self.by_id[order_id] = Order(order_id, tuple(lines), total, "placed", payment.id)
         return self.by_id[order_id]
 
@@ -126,8 +139,7 @@ class FakeOrders:
             raise OrderError("unknown order " + order_id)
         if o.status == "cancelled":
             return o
-        for line in o.lines:
-            self.stock.release(line.sku, line.qty)
+        self._release(o.lines)
         if o.payment_id:
             self.payments.refund(o.payment_id)
         self.by_id[order_id] = Order(o.id, o.lines, o.total, "cancelled", o.payment_id)
