@@ -4,8 +4,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 0.2,
-   "minutes_in_hand": 48.2,
+   "last_sign_minutes_ago": 0.3,
+   "minutes_in_hand": 48.3,
    "minutes_left": null,
    "module": "ci",
    "note": "macOS 12 of 14; browser home fixed, trunk trace carded",
@@ -20,13 +20,13 @@
   {
    "agent": "Dara",
    "card": "trunk-bad-from-refs",
-   "minutes_ago": 0.1,
+   "minutes_ago": 0.2,
    "state": "finished"
   },
   {
    "agent": "Jun",
    "card": "needs-tool-claim",
-   "minutes_ago": 4.5,
+   "minutes_ago": 4.6,
    "state": "finished"
   }
  ],
@@ -41,14 +41,13 @@
   "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 61 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/stage/stage.ml --agent <you>",
   "fault line: 1 need on core/test/stage/test_stage.ml, in the module stage, which nobody holds, unclaimed for 26 minutes, past the 10 of flow.card_minutes. Asked by Abe. Take it: p8 take core/test/stage/test_stage.ml --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 65 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 66 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 26 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/record/__init__.py, in the module tool-record, which nobody holds, unclaimed for 65 minutes, past the 10 of flow.card_minutes. Asked by Fay, Gus. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/record/__init__.py, in the module tool-record, which nobody holds, unclaimed for 66 minutes, past the 10 of flow.card_minutes. Asked by Fay, Gus. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 52 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 17,
-  "oldest_minutes": 156.8
+  "count": 16,
+  "oldest_minutes": 156.9
  },
  "open_unheld": [
   "needs-tool-delivery"
@@ -56,12 +55,12 @@
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "2f88af365c76200f207bb43a1c19643c1a2a5289",
-  "subject": "ci: the next pre-release is 0.0.6, with the trace read from Git's bisect ref"
+  "commit": "845c6e65d7b8279fd9363dedd849040d44947ab5",
+  "subject": "card: Answer the needs on tools/p8lib/delivery/cheap.py: Jun: cheap_findings(head) works the files out from a commit, so p8 commit cannot ask the same judgement be..."
  },
  "working": [
   "Abe"
  ],
- "written": 1797099778.8,
- "written_at": "2026-12-12 18:22:58 UTC"
+ "written": 1797099784.9,
+ "written_at": "2026-12-12 18:23:04 UTC"
 }
