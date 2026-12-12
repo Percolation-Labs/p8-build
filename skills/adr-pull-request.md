@@ -37,3 +37,8 @@ What else was considered and why it lost.
 ```
 
 `p8 pr` refuses a title that does not start with `ADR: ` and a body with any of the four sections missing or empty.
+
+## The record
+
+- Every ADR is also a file in `adr/`, numbered in order, committed with the change it decides. The pull request body is that file.
+- A decision that changes no code still gets an ADR file and a pull request. Decisions are part of the history the book is built from.
