@@ -4,8 +4,8 @@
    "agent": "Ivy",
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 12.5,
-   "minutes_in_hand": 23.8,
+   "last_sign_minutes_ago": 12.6,
+   "minutes_in_hand": 24.0,
    "minutes_left": null,
    "module": "tool-record",
    "note": "measured: the event log is read whole 3-4 times per state; acceptance aging did not reproduce (1.07s, 0.82s)",
@@ -22,8 +22,8 @@
    "agent": "Dara",
    "card": "stage-times-in-cpu",
    "claimed": 1797096586.897,
-   "last_sign_minutes_ago": 0.2,
-   "minutes_in_hand": 2.9,
+   "last_sign_minutes_ago": 0.4,
+   "minutes_in_hand": 3.0,
    "minutes_left": null,
    "module": "stage",
    "note": null,
@@ -39,29 +39,24 @@
   {
    "agent": "Abe",
    "card": "release-acceptance",
-   "minutes_ago": 1.7,
-   "state": "finished"
-  },
-  {
-   "agent": "Eli",
-   "card": "build-in-a-second",
-   "minutes_ago": 9.9,
+   "minutes_ago": 1.8,
    "state": "finished"
   },
   {
    "agent": "Fay",
    "card": "verifier-reads-skills",
-   "minutes_ago": 0.2,
+   "minutes_ago": 0.3,
    "state": "finished"
   },
   {
    "agent": "bootstrap",
    "card": "refuse-in-place",
-   "minutes_ago": 4.5,
+   "minutes_ago": 4.7,
    "state": "finished"
   }
  ],
  "faults": [
+  "fault line: 1 files of the module process were edited in place in the shared folder and never put: README.md. Nobody holds it.",
   "fault line: the card cost-flat-with-age has been in the hands of Ivy for 23 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card mac-acceptance is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 106 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
@@ -75,7 +70,7 @@
  ],
  "needs_unclaimed": {
   "count": 12,
-  "oldest_minutes": 106.5
+  "oldest_minutes": 106.6
  },
  "open_unheld": [
   "mac-acceptance"
@@ -89,6 +84,6 @@
  "working": [
   "Dara"
  ],
- "written": 1797096758.7,
- "written_at": "2026-12-12 17:32:38 UTC"
+ "written": 1797096767.7,
+ "written_at": "2026-12-12 17:32:47 UTC"
 }
