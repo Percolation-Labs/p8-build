@@ -1,5 +1,6 @@
 (** The site: a static, read-only view of one project. One data file holds everything the core knows,
-    and one page draws it. The page runs nothing. Opened from disk it asks no server for anything. Served over http
+    and one page draws it. The page is kept in [core/site] as a shell and its parts, each a file
+    under the cap, and written as one file. The page runs nothing. Opened from disk it asks no server for anything. Served over http
     it also reads the progress agents flash onto the signal branch, named in the [signal] field of the data. *)
 
 type inputs = {
@@ -15,6 +16,7 @@ type inputs = {
   faults : (string list * Faults.fault list) option;  (** every gating test, and the latest planted faults *)
   trunk_builds : Git.event list;  (** every recorded build of the trunk, from the [p8-builds] branch *)
   last_trunk : Jx.t option;  (** what the trunk stage found in this build *)
+  flashed : string list;  (** the agents with a file on the signal branch, the only ones the page reads *)
 }
 
 val data : inputs -> Jx.t
@@ -25,5 +27,12 @@ val files : string list
 
 val data_js : Jx.t -> string
 (** Pure. The same value as a script that assigns it to [window.P8_DATA], for a page opened from disk. *)
+
+val inline : shell:string -> parts:(string * string) list -> string
+(** Pure. The shell with each part it names as a file set inside it: a stylesheet as a style element, a script as
+    an inline script. A file the shell names that is not a part, such as [data.js], is left named. *)
+
+val page : string
+(** The page written as [index.html]: the shell of [core/site] with every part inside it, so it is one file. *)
 
 val write : dir:string -> Jx.t -> unit

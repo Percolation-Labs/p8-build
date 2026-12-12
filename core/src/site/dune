@@ -1,10 +1,29 @@
-; The page template is compiled into the executable, so p8b needs no file beside it to write a site.
+; The page and its parts are compiled into the executable, so p8b needs no file beside it to write a site.
+; A part is one file of core/site that index.html names. Adding one is a line in deps and a line below.
 (rule
- (deps ../../site/index.html)
+ (deps
+  ../../site/index.html
+  ../../site/styles.css
+  ../../site/base.js
+  ../../site/schematic.js
+  ../../site/detail.js
+  ../../site/board.js
+  ../../site/progress.js
+  ../../site/sections.js
+  ../../site/main.js)
  (action
   (with-stdout-to
    site_page.ml
    (progn
-    (echo "let html = {sitepage|")
+    (echo "let shell = {sitepage|")
     (cat ../../site/index.html)
-    (echo "|sitepage}\n")))))
+    (echo "|sitepage}\nlet parts = [\n")
+    (progn (echo "(\"styles.css\", {sitepage|") (cat ../../site/styles.css) (echo "|sitepage});\n"))
+    (progn (echo "(\"base.js\", {sitepage|") (cat ../../site/base.js) (echo "|sitepage});\n"))
+    (progn (echo "(\"schematic.js\", {sitepage|") (cat ../../site/schematic.js) (echo "|sitepage});\n"))
+    (progn (echo "(\"detail.js\", {sitepage|") (cat ../../site/detail.js) (echo "|sitepage});\n"))
+    (progn (echo "(\"board.js\", {sitepage|") (cat ../../site/board.js) (echo "|sitepage});\n"))
+    (progn (echo "(\"progress.js\", {sitepage|") (cat ../../site/progress.js) (echo "|sitepage});\n"))
+    (progn (echo "(\"sections.js\", {sitepage|") (cat ../../site/sections.js) (echo "|sitepage});\n"))
+    (progn (echo "(\"main.js\", {sitepage|") (cat ../../site/main.js) (echo "|sitepage});\n"))
+    (echo "]\n")))))

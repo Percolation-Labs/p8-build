@@ -1,0 +1,116 @@
+/* The styles of the page. The values are those of the design contract, .p8/contracts/design/board.html. */
+:root {
+  --bg: #f6f6f3; --panel: #ffffff; --ink: #1c1d1f; --soft: #5d6066; --line: #cfd1d4;
+  --open: #e4e5e7; --open-ink: #33363b; --doing: #f6d98a; --doing-ink: #4a3600;
+  --done: #b9e3c2; --done-ink: #0d3f1c; --none: #ffffff; --bad: #b3261e; --good: #1b6e33; --pick: #2456c7; --by: #b8560f; --parked: #dddaea; --parked-ink: #2f2a4a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131416; --panel: #1d1f22; --ink: #e9eaec; --soft: #a2a6ad; --line: #3a3d42;
+    --open: #34373c; --open-ink: #e3e4e6; --doing: #6b5210; --doing-ink: #ffeebd;
+    --done: #1f5230; --done-ink: #d5f3dc; --none: #1d1f22; --bad: #ff8a80; --good: #7ddc97; --pick: #8fb0ff; --by: #ffab6b; --parked: #3a3550; --parked-ink: #e2def5;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header, main { max-width: 1500px; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 16px; }
+h1 { font-size: 1.4rem; margin: 0; }
+h2 { font-size: 1.05rem; margin: 0 0 10px; }
+h3 { font-size: 0.95rem; margin: 14px 0 6px; }
+p { margin: 0 0 8px; }
+.soft { color: var(--soft); }
+.small { font-size: 0.85rem; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin: 14px 0; }
+.top { display: grid; gap: 14px; grid-template-columns: 1fr; }
+.top section { margin: 0; }
+@media (min-width: 1000px) { .top { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; } }
+#drawing svg { display: block; width: 100%; height: auto; }
+svg text { fill: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13px; }
+svg .name { font-weight: 600; }
+svg .tier { fill: var(--soft); font-size: 13px; text-transform: capitalize; }
+svg .box .face rect { stroke: var(--soft); stroke-width: 1.2; }
+svg .box, svg .arrow { cursor: pointer; }
+svg .box.open .face rect { fill: var(--open); } svg .box.open text { fill: var(--open-ink); }
+svg .box.doing .face rect { fill: var(--doing); } svg .box.doing text { fill: var(--doing-ink); }
+svg .box.done .face rect { fill: var(--done); } svg .box.done text { fill: var(--done-ink); }
+svg .box.none .face rect, svg .box.parked .face rect { fill: var(--none); stroke-dasharray: 4 3; }
+svg .box.none .who, svg .box.parked .who { fill: var(--soft); }
+/* Arrows are faint until a box is in play. Then its arrows out and in are drawn strong, in two colours. */
+svg .arrow .seen { stroke: var(--soft); stroke-width: 1.2; fill: none; opacity: 0.28; }
+svg .arrow .hit { stroke: transparent; stroke-width: 12; fill: none; }
+svg .arrow .head { fill: var(--soft); opacity: 0.28; }
+svg.focused .arrow .seen, svg.focused .arrow .head { opacity: 0.07; }
+/* A box out of play fades over an opaque back, so no arrow shows through it. */
+svg .box rect.back { fill: var(--panel); stroke: none; }
+svg.focused .box .face { opacity: 0.45; }
+svg.focused .box.picked .face, svg.focused .box.uses .face, svg.focused .box.usedby .face { opacity: 1; }
+svg .arrow.uses .seen, svg .arrow.usedby .seen { stroke-width: 2.4; opacity: 1; }
+svg .arrow.uses .head, svg .arrow.usedby .head { opacity: 1; }
+svg .arrow.uses .seen { stroke: var(--pick); } svg .arrow.uses .head { fill: var(--pick); }
+svg .arrow.usedby .seen { stroke: var(--by); } svg .arrow.usedby .head { fill: var(--by); }
+svg .box.picked .face rect { stroke: var(--ink); stroke-width: 3; stroke-dasharray: none; }
+svg .box.uses .face rect { stroke: var(--pick); stroke-width: 3; stroke-dasharray: none; }
+svg .box.usedby .face rect { stroke: var(--by); stroke-width: 3; stroke-dasharray: none; }
+svg a:focus { outline: none; } svg a:focus-visible .face rect { stroke: var(--ink); stroke-width: 3; }
+.swatch { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 5px; background: var(--pick); }
+.swatch.by { background: var(--by); }
+.uses-line { border-left: 3px solid var(--pick); padding-left: 8px; }
+.usedby-line { border-left: 3px solid var(--by); padding-left: 8px; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; }
+.chip { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--line); }
+.chip.open { background: var(--open); color: var(--open-ink); }
+.chip.doing { background: var(--doing); color: var(--doing-ink); }
+.chip.done { background: var(--done); color: var(--done-ink); }
+.chip.parked { background: var(--parked); color: var(--parked-ink); }
+.chip.none { border-style: dashed; color: var(--soft); }
+.chip.PASS { color: var(--good); border-color: var(--good); }
+.chip.FAIL { color: var(--bad); border-color: var(--bad); }
+.board { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 720px) {
+  .board { grid-template-columns: var(--columns); align-items: start; }
+  .cards { display: grid; gap: 0 12px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); align-items: start; }
+}
+.cap::first-letter { text-transform: uppercase; }
+.column { border: 1px solid var(--line); border-radius: 8px; padding: 10px; min-height: 70px; }
+.card { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 12px; margin-top: 8px; min-height: 48px; cursor: pointer; }
+.card:focus-visible { outline: 3px solid var(--pick); }
+.card b { display: block; margin-bottom: 4px; }
+.card { border-left: 6px solid var(--soft); }
+.card.doing { border-left-color: var(--doing); } .card.done { border-left-color: var(--done); } .card.parked { border-left-color: var(--parked); }
+.card > span, .sys > span, .hand { display: block; }
+.sys { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); }
+.cap { display: block; }
+.card [data-slot], .progress, .progress > span { display: block; }
+.progress { margin-top: 8px; }
+.bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin-bottom: 4px; }
+.bar i { display: block; height: 100%; background: var(--ink); }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.82rem; color: var(--soft); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+.scroll table { min-width: 520px; }
+ul { margin: 0; padding-left: 20px; }
+ul.plain { list-style: none; padding-left: 0; }
+li { margin: 3px 0; }
+/* A clause may hold a long address with no space in it. It breaks and never widens the page. */
+li, p, .card { overflow-wrap: anywhere; }
+code, pre { font: 0.85rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre { margin: 0; overflow-x: auto; }
+del { color: var(--soft); }
+.empty { color: var(--soft); font-style: italic; }
+/* A fold is a section, or the done cards, shut to one line that carries its count. */
+details > summary { cursor: pointer; padding: 6px 0; }
+details > summary:focus-visible { outline: 3px solid var(--pick); }
+summary h2 { display: inline; }
+details[open] > summary { margin-bottom: 8px; }
+.count { color: var(--soft); font-weight: 400; }
+#done-fold { margin-top: 12px; }
+#done-fold > summary { font-weight: 600; }
+#done { display: grid; gap: 0 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); align-items: start; }
+.more { grid-column: 1 / -1; justify-self: start; font: inherit; color: var(--ink); background: var(--panel);
+  border: 1px solid var(--soft); border-radius: 6px; padding: 8px 16px; margin-top: 12px; min-height: 44px; cursor: pointer; }
+.more:focus-visible { outline: 3px solid var(--pick); }
