@@ -22,26 +22,6 @@
    "worked": 7.7
   },
   {
-   "agent": "Jo",
-   "card": "find-break-names-nobody-it-cannot-prove",
-   "claimed": 1797105604.565,
-   "last_sign_minutes_ago": 0.3,
-   "machine": 2.6,
-   "minutes_in_hand": 15.6,
-   "minutes_left": null,
-   "module": "tool-delivery",
-   "note": "delivered as pr/find-break-names-nobody",
-   "of": 5,
-   "reason": "its need on core/src/trunk/trunk.ml is unanswered",
-   "staffed": 1.1,
-   "state": "working",
-   "step": 5,
-   "surface": [
-    "tool-delivery"
-   ],
-   "worked": 13.0
-  },
-  {
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797106384.977,
@@ -67,7 +47,7 @@
    "claimed": 1797106087.716,
    "last_sign_minutes_ago": 4.0,
    "machine": 0.0,
-   "minutes_in_hand": 7.5,
+   "minutes_in_hand": 7.6,
    "minutes_left": null,
    "module": "tool",
    "note": "put, committing",
@@ -80,7 +60,7 @@
     "tool",
     "tool-stories"
    ],
-   "worked": 7.5
+   "worked": 7.6
   },
   {
    "agent": "Oz",
@@ -103,6 +83,16 @@
    "worked": 7.7
   },
   {
+   "agent": "Jo",
+   "card": "find-break-names-nobody-it-cannot-prove",
+   "machine": 2.6,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 15.6,
+   "staffed": 1.1,
+   "state": "finished",
+   "worked": 13.0
+  },
+  {
    "agent": "Kit",
    "card": "the-site-stays-fast-as-cards-grow",
    "machine": 2.0,
@@ -114,10 +104,11 @@
   }
  ],
  "faults": [
-  "fault line: the card find-break-names-nobody-it-cannot-prove has been in the hands of Jo for 15 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card install-without-a-version has been in the hands of Ida for 70 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card a-file-p8-wrote-is-not-an-edit is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card docs-say-what-the-tool-does is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card pr-takes-a-bare-name is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-site-carries-no-home-folder is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -127,10 +118,10 @@
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, held by Oz on card the-next-founding-card-is-the-only-fault, unclaimed for 77 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Jo on card find-break-names-nobody-it-cannot-prove, unclaimed for 71 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 71 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 66 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 74 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 14,
@@ -162,11 +153,10 @@
  },
  "working": [
   "Ida",
-  "Jo",
   "Nia",
   "Oz",
   "Tam"
  ],
- "written": 1797106540.7,
+ "written": 1797106540.9,
  "written_at": "2026-12-12 20:15:40 UTC"
 }
