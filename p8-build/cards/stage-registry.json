@@ -1,20 +1,12 @@
 {
- "box": [
-  "core/src/stages.ml*",
-  "core/src/cli.ml*",
-  "core/src/stage.ml*",
-  "core/src/book.ml",
-  "core/src/db.ml",
-  "core/src/faults.ml",
-  "core/src/site.ml",
-  "core/src/trunk.ml",
-  "core/bin/*",
-  "core/test/test_p8core.ml",
-  "core/README.md"
- ],
  "id": "stage-registry",
  "module": "stages",
  "owner": "Fen",
  "status": "done",
+ "surface": [
+  "stages",
+  "cli",
+  "stage"
+ ],
  "title": "A new stage touches no shared file"
 }
