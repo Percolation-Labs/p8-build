@@ -2,6 +2,8 @@
 
 Parallel development for hyperactive repositories. Many agents build in one workspace and push to one trunk without a queue.
 
+**The developer is a supervisor. Agents work on their own, on the basis of decisions already made. The default is never to wait. A wrong decision becomes a postmortem, not a reason to ask permission.**
+
 This is v0. The core is a Python stand-in so the process can be tried today. The real core will not depend on Python.
 
 ## What is here
@@ -30,6 +32,10 @@ The process is parametric. A team chooses some things and the tool enforces the 
 - `delivery.pull_requests`, default true. Main on origin moves only through a pull request written as an ADR. A pre-push hook refuses a direct push. `p8 pr` pushes the branch and refuses an ADR with a missing section.
 - `testing.mode`, default after-interfaces. The other value is as-you-go.
 - `testing.cap_per_surface` and the `quality` limits.
+
+## Supervising
+
+An agent that meets something unclear decides, records it with `p8 decide` and carries on. `p8 retro` lists what to bring to the meeting between the supervisor and the agents: decisions made, requests outside a box, cards found occupied and breaks traced.
 
 ## When the tests break
 
