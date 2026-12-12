@@ -19,6 +19,12 @@ let first_bad output =
       if n > m && String.sub l (n - m) m = marker then Some (String.sub l 0 (n - m)) else None)
     (String.split_on_char '\n' output)
 
+(* Bisect leaves its answer in a ref, refs/bisect/bad, which is data. Its report is prose, and which stream that
+   prose goes to is up to the version: Git 2.43 on Linux writes it to standard output and 2.56.1 on macOS to
+   standard error. The ref is asked first and the words are read only if the ref is not there. *)
+let bad_commit dir (ran : Proc.result) =
+  match Git.resolve dir "refs/bisect/bad" with Some sha -> Some sha | None -> first_bad (ran.out ^ "\n" ^ ran.err)
+
 let short s = if String.length s > 8 then String.sub s 0 8 else s
 
 let summary r =
@@ -68,7 +74,7 @@ let bisect (p : Project.t) ~good ~gate =
         else begin
           ignore (Git.git work [ "bisect"; "start"; "HEAD"; good ]);
           let ran = Git.git work ([ "bisect"; "run" ] @ command) in
-          match first_bad ran.out with
+          match bad_commit work ran with
           | Some sha -> Found (culprit p.repo sha)
           | None -> Lost (match List.rev (String.split_on_char '\n' (String.trim (ran.out ^ ran.err))) with l :: _ -> l | [] -> "no output")
         end)
