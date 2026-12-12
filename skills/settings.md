@@ -13,6 +13,7 @@ Run `p8 settings` before you start. It prints every setting, its value, what it 
 - `testing.local_budget_secs`, default `60`. The project's tests must run locally inside it.
 - `verify.commands`, default the Python tests. What verification runs, each command in a clean copy of the committed work.
 - `verify.on_commit`, default `true`. `p8 commit` checks every commit from a clean copy and takes it back if that fails.
+- `edit.in_place`, default `flag`. A file changed in the shared folder without `p8 put` is flagged and still committed. The other value is `refuse`: only files that were put are committed.
 - `quality.typed`, default `true`; `quality.max_function_lines`, default `40`; `quality.max_branches`, default `10`. See `code-quality.md`.
 - `quality.max_file_lines`, default `300`. The longest any text file may be.
 - `quality.uncapped_kinds`, default `["json", "lock"]`. The kinds of file that cap leaves out, from a closed list.
