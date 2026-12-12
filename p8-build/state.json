@@ -4,7 +4,7 @@
    "agent": "Dara",
    "card": "core-readme-live-page",
    "claimed": 1797094029.74,
-   "last_sign_minutes_ago": 1.9,
+   "last_sign_minutes_ago": 2.0,
    "minutes_in_hand": 4.8,
    "minutes_left": null,
    "module": "core",
@@ -55,10 +55,27 @@
    ]
   },
   {
+   "agent": "Hal",
+   "card": "release-in-the-docs",
+   "claimed": 1797094319.255,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "process",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "process"
+   ]
+  },
+  {
    "agent": "Cy",
    "card": "scratch-then-put",
    "claimed": 1797092398.442,
-   "last_sign_minutes_ago": 1.9,
+   "last_sign_minutes_ago": 2.0,
    "minutes_in_hand": 32.0,
    "minutes_left": null,
    "module": "tool-delivery",
@@ -77,8 +94,8 @@
    "agent": "Eli",
    "card": "site-acceptance",
    "claimed": 1797094037.474,
-   "last_sign_minutes_ago": 1.1,
-   "minutes_in_hand": 4.6,
+   "last_sign_minutes_ago": 1.2,
+   "minutes_in_hand": 4.7,
    "minutes_left": null,
    "module": "site",
    "note": "committing, then the acceptance",
@@ -94,8 +111,8 @@
    "agent": "Ivy",
    "card": "state-in-one-file",
    "claimed": 1797092688.872,
-   "last_sign_minutes_ago": 4.8,
-   "minutes_in_hand": 27.1,
+   "last_sign_minutes_ago": 4.9,
+   "minutes_in_hand": 27.2,
    "minutes_left": null,
    "module": "tool-record",
    "note": "committing; p8 status waits on two lines in cli",
@@ -113,7 +130,7 @@
    "agent": "Gus",
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
-   "last_sign_minutes_ago": 17.8,
+   "last_sign_minutes_ago": 17.9,
    "minutes_in_hand": 18.0,
    "minutes_left": null,
    "module": "tool-stories",
@@ -125,12 +142,6 @@
    "surface": [
     "tool-stories"
    ]
-  },
-  {
-   "agent": "Hal",
-   "card": "schematic-matches-tool",
-   "minutes_ago": 0.0,
-   "state": "finished"
   }
  ],
  "faults": [
@@ -141,10 +152,9 @@
   "fault line: 1 files of the module tool-settings were edited in place in the shared folder and never put: tools/p8lib/settings/__init__.py. Its holder Fay opens them as they stand: p8 open founding-cards <path>.",
   "fault line: 1 files of the module tool-stories were edited in place in the shared folder and never put: tests/story_kit.py. Its holder Gus opens them as they stand: p8 open verify-in-budget <path>.",
   "fault line: the card release-acceptance has been in the hands of Abe for 52 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card scratch-then-put has been in the hands of Cy for 31 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card scratch-then-put has been in the hands of Cy for 32 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card state-in-one-file has been in the hands of Ivy for 27 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card verify-in-budget has been in the hands of Gus for 17 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card release-in-the-docs is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card verify-in-budget has been in the hands of Gus for 18 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 65 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: the card verify-in-budget is in the hands of Gus, with no sign from Gus for 17 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
@@ -153,9 +163,7 @@
   "count": 7,
   "oldest_minutes": 65.8
  },
- "open_unheld": [
-  "release-in-the-docs"
- ],
+ "open_unheld": [],
  "project": "p8-build",
  "trunk": {
   "build": null,
@@ -167,8 +175,9 @@
   "Dara",
   "Eli",
   "Fay",
+  "Hal",
   "Ivy"
  ],
- "written": 1797094316.3,
- "written_at": "2026-12-12 16:51:56 UTC"
+ "written": 1797094319.3,
+ "written_at": "2026-12-12 16:51:59 UTC"
 }
