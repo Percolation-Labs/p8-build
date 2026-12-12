@@ -28,6 +28,26 @@ let log dir rev =
 let trunk dir = log dir "HEAD"
 let clauses dir = Clause.of_commits (List.map (fun c -> (c.sha, c.message)) (trunk dir))
 
+(* A path names a project when it is a .p8/schematic.json; the project's folder is two levels up. *)
+let roots_of_listing out =
+  let root file =
+    if Filename.basename file <> "schematic.json" || Filename.basename (Filename.dirname file) <> ".p8" then None
+    else match Filename.dirname (Filename.dirname file) with "." -> Some "" | r -> Some r
+  in
+  List.sort_uniq compare (List.filter_map root (String.split_on_char '\n' out))
+
+let project_roots dir = roots_of_listing (git dir [ "ls-files"; ".p8/schematic.json"; "*/.p8/schematic.json" ]).out
+
+let parse_touched out =
+  let commit block =
+    match List.filter (( <> ) "") (List.map String.trim (String.split_on_char '\n' block)) with
+    | sha :: files -> Some (sha, files)
+    | [] -> None
+  in
+  List.filter_map commit (String.split_on_char '\x1e' out)
+
+let touched dir = parse_touched (git dir [ "log"; "--name-only"; "--format=%x1e%H" ]).out
+
 let find_ref dir name =
   let exists r = (git dir [ "rev-parse"; "-q"; "--verify"; r ]).code = 0 in
   List.find_opt exists [ "refs/heads/" ^ name; "refs/remotes/origin/" ^ name ]

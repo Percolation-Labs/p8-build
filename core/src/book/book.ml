@@ -71,7 +71,10 @@ let stories_chapter (st : Clause.state) =
   { file = "03-acceptance-stories.md"; title = "Acceptance stories";
     body = para ([ "# Acceptance stories"; ""; "What the system must do, seen from outside."; "" ] @ lines) }
 
-let assemble ?head s st more =
+let keep own (st : Clause.state) = { Clause.live = List.filter own st.live; dead = List.filter own st.dead }
+
+let chapters ?head ?(more = []) ?(own = fun _ -> true) s st =
+  let st = keep own st in
   let rest = [ schematic_chapter s; clauses_chapter s st; stories_chapter st ] @ more in
   let from = match head with Some h -> [ ""; "Compiled from commit `" ^ h ^ "`. Do not edit, it is rebuilt on every build." ] | None -> [] in
   let index =
@@ -80,8 +83,6 @@ let assemble ?head s st more =
   in
   index :: rest
 
-let chapters ?head s st = assemble ?head s st []
-
 let write ~dir chapters =
   Proc.mkdir_p dir;
   List.iter (fun c -> Proc.write_file (Filename.concat dir c.file) c.body) chapters
@@ -89,33 +90,24 @@ let write ~dir chapters =
 let decisions_chapter commits =
   { file = "04-decisions.md"; title = "Decisions"; body = Decisions.chapter (Decisions.of_commits commits) }
 
-(* Every project the repository tracks: each folder with a .p8/schematic.json of its own. *)
+(* One history holds every project of the repository, so the book of one leaves out the clauses of the others. *)
+let own_clauses ~name projects touched (c : Clause.t) =
+  let paths = Option.map snd (List.find_opt (fun (sha, _) -> String.starts_with ~prefix:c.commit sha) touched) in
+  Decisions.project_of ?paths projects c.id = Some name
+
+(* Every project the repository tracks, read from its own schematic. One that does not load is left out. *)
 let projects repo =
-  let project file =
-    let root = Filename.dirname (Filename.dirname file) in
-    let root = if root = "." then "" else root in
+  let project root =
     match Schematic.load (Filename.concat repo root) with
     | Ok (s, _) -> Some { Decisions.name = s.name; root; prefixes = List.map (fun (m : Schematic.module_) -> m.prefix) s.modules }
     | Error _ -> None
   in
-  let tracked = (Git.git repo [ "ls-files"; ".p8/schematic.json"; "*/.p8/schematic.json" ]).out in
-  List.filter_map project (List.filter (( <> ) "") (String.split_on_char '\n' tracked))
-
-(* The files each commit touched, by full hash. One walk of the history answers for every clause. *)
-let touched repo =
-  let commit block = match String.split_on_char '\n' (String.trim block) with sha :: files -> Some (sha, List.filter (( <> ) "") files) | [] -> None in
-  List.filter_map commit (String.split_on_char '\x1e' (Git.git repo [ "log"; "--name-only"; "--format=%x1e%H" ]).out)
-
-(* One history holds every project of the repository, so the book of one leaves out the clauses of the others. *)
-let own (p : Project.t) (st : Clause.state) =
-  let projects = projects p.repo and touched = touched p.repo in
-  let paths (c : Clause.t) = Option.map snd (List.find_opt (fun (sha, _) -> String.starts_with ~prefix:c.commit sha) touched) in
-  let mine (c : Clause.t) = Decisions.project_of ?paths:(paths c) projects c.id = Some p.schematic.name in
-  { Clause.live = List.filter mine st.live; dead = List.filter mine st.dead }
+  List.filter_map project (Git.project_roots repo)
 
 let stage (c : Registry.context) _ =
   let p = c.project in
-  let chapters = assemble ?head:(Git.head p.root) p.schematic (own p (Git.clauses p.root)) [ decisions_chapter (Git.trunk p.root) ] in
+  let own = own_clauses ~name:p.schematic.name (projects p.repo) (Git.touched p.repo) in
+  let chapters = chapters ?head:(Git.head p.root) ~more:[ decisions_chapter (Git.trunk p.root) ] ~own p.schematic (Git.clauses p.root) in
   let n = List.length chapters in
   if c.flag "print" then Stage.pass ~detail:(List.map (fun ch -> ch.body) chapters) (Printf.sprintf "%d chapters" n)
   else begin
