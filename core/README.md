@@ -52,9 +52,9 @@ Each stage also runs alone: `p8b check`, `p8b test`, `p8b faults`, `p8b trunk`, 
 
 ### Adding a stage
 
-A stage is one file. It needs no edit to any other file: no list of stages, no command list, no shared record of options and no shared test file.
+A stage is one file. `check` and `test` are the exception: they only ask the pack, and both register from `stages.ml`. A new stage needs no edit to any other file: no list of stages, no command list, no shared record of options and no shared test file.
 
-1. Write `core/src/<name>.ml` with an `.mli`. At its top level it calls `Registry.register` once, with its name, the stages it runs after, one line for the help, the options and flags it reads, and `make`, which is given the project and the command line and returns the `Stage.t`. `core/src/stages_check.ml` is the shortest example.
+1. Write `core/src/<name>.ml` with an `.mli`. At its top level it calls `Registry.register` once, with its name, the stages it runs after, one line for the help, the options and flags it reads, and `make`, which is given the project and the command line and returns the `Stage.t`. The last lines of `core/src/db.ml` are a short example.
 2. Put its tests in `core/test/<name>/` with a `dune` file of their own:
 
         (test
@@ -165,9 +165,7 @@ Verified on a laptop, in a temporary repository with a bare repository as its or
         faults            test redundancy from planted faults (pure), and the faults stage
         stage             what a stage is, how it is timed and printed
         registry          where stages announce themselves: build order, commands and options are read from it
-        stages            what stages share: asking the pack, keeping a result
-        stages_check      the check stage
-        stages_test       the test stage
+        stages            what stages share (asking the pack, keeping a result), and the check and test stages
         book              the chapters (pure), writing them, and the book stage
         db                the facts (pure), writing them, and the db stage
         trunk             merges since the last clean trunk, the trace of a break, the record of a build, and the trunk stage
