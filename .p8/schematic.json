@@ -10,11 +10,10 @@
    "layer": "aspect",
    "tier": null,
    "prefix": "PRC",
-   "homes": [],
-   "files": [
-    "core/src/proc.ml",
-    "core/src/proc.mli"
-   ]
+   "homes": [
+    "core/src/proc"
+   ],
+   "files": []
   },
   {
    "id": "jx",
@@ -22,11 +21,10 @@
    "layer": "aspect",
    "tier": null,
    "prefix": "JX",
-   "homes": [],
-   "files": [
-    "core/src/jx.ml",
-    "core/src/jx.mli"
-   ]
+   "homes": [
+    "core/src/jx"
+   ],
+   "files": []
   },
   {
    "id": "schematic",
@@ -34,11 +32,11 @@
    "layer": "utility",
    "tier": null,
    "prefix": "SCH",
-   "homes": [],
-   "files": [
-    "core/src/schematic.ml",
-    "core/src/schematic.mli"
-   ]
+   "homes": [
+    "core/src/schematic",
+    "core/test/schematic"
+   ],
+   "files": []
   },
   {
    "id": "clause",
@@ -46,11 +44,11 @@
    "layer": "utility",
    "tier": null,
    "prefix": "CLS",
-   "homes": [],
-   "files": [
-    "core/src/clause.ml",
-    "core/src/clause.mli"
-   ]
+   "homes": [
+    "core/src/clause",
+    "core/test/clause"
+   ],
+   "files": []
   },
   {
    "id": "git",
@@ -58,11 +56,11 @@
    "layer": "utility",
    "tier": null,
    "prefix": "GIT",
-   "homes": [],
-   "files": [
-    "core/src/git.ml",
-    "core/src/git.mli"
-   ]
+   "homes": [
+    "core/src/git",
+    "core/test/git"
+   ],
+   "files": []
   },
   {
    "id": "pack",
@@ -71,12 +69,12 @@
    "tier": null,
    "prefix": "PCK",
    "homes": [
-    "core/packs"
+    "core/packs",
+    "core/src/pack",
+    "core/test/pack"
    ],
    "files": [
-    "core/PROTOCOL.md",
-    "core/src/pack.ml",
-    "core/src/pack.mli"
+    "core/PROTOCOL.md"
    ]
   },
   {
@@ -85,11 +83,11 @@
    "layer": "domain",
    "tier": null,
    "prefix": "FLT",
-   "homes": [],
-   "files": [
-    "core/src/faults.ml",
-    "core/src/faults.mli"
-   ]
+   "homes": [
+    "core/src/faults",
+    "core/test/faults"
+   ],
+   "files": []
   },
   {
    "id": "book",
@@ -97,11 +95,11 @@
    "layer": "domain",
    "tier": null,
    "prefix": "BOK",
-   "homes": [],
-   "files": [
-    "core/src/book.ml",
-    "core/src/book.mli"
-   ]
+   "homes": [
+    "core/src/book",
+    "core/test/book"
+   ],
+   "files": []
   },
   {
    "id": "db",
@@ -109,11 +107,11 @@
    "layer": "domain",
    "tier": null,
    "prefix": "DB",
-   "homes": [],
-   "files": [
-    "core/src/db.ml",
-    "core/src/db.mli"
-   ]
+   "homes": [
+    "core/src/db",
+    "core/test/db"
+   ],
+   "files": []
   },
   {
    "id": "site",
@@ -122,13 +120,11 @@
    "tier": null,
    "prefix": "SITE",
    "homes": [
-    "core/site"
+    "core/site",
+    "core/src/site",
+    "core/test/site"
    ],
-   "files": [
-    "core/src/site.ml",
-    "core/src/site.mli",
-    "core/src/site_page.mli"
-   ]
+   "files": []
   },
   {
    "id": "stage",
@@ -136,11 +132,11 @@
    "layer": "composition",
    "tier": null,
    "prefix": "STG",
-   "homes": [],
-   "files": [
-    "core/src/stage.ml",
-    "core/src/stage.mli"
-   ]
+   "homes": [
+    "core/src/stage",
+    "core/test/stage"
+   ],
+   "files": []
   },
   {
    "id": "project",
@@ -148,11 +144,10 @@
    "layer": "composition",
    "tier": null,
    "prefix": "PRJ",
-   "homes": [],
-   "files": [
-    "core/src/project.ml",
-    "core/src/project.mli"
-   ]
+   "homes": [
+    "core/src/project"
+   ],
+   "files": []
   },
   {
    "id": "stages",
@@ -160,11 +155,10 @@
    "layer": "composition",
    "tier": null,
    "prefix": "STS",
-   "homes": [],
-   "files": [
-    "core/src/stages.ml",
-    "core/src/stages.mli"
-   ]
+   "homes": [
+    "core/src/stages"
+   ],
+   "files": []
   },
   {
    "id": "cli",
@@ -173,12 +167,11 @@
    "tier": null,
    "prefix": "CLI",
    "homes": [
-    "core/bin"
+    "core/bin",
+    "core/src/cli",
+    "core/test/cli"
    ],
-   "files": [
-    "core/src/cli.ml",
-    "core/src/cli.mli"
-   ]
+   "files": []
   },
   {
    "id": "core",
@@ -186,16 +179,10 @@
    "layer": "group",
    "tier": null,
    "prefix": "CORE",
-   "homes": [],
-   "files": [
-    "core/.gitignore",
-    "core/README.md",
-    "core/dune-project",
-    "core/p8b.opam",
-    "core/src/dune",
-    "core/test/dune",
-    "core/test/test_p8core.ml"
-   ]
+   "homes": [
+    "core"
+   ],
+   "files": []
   },
   {
    "id": "tool",
@@ -255,12 +242,11 @@
    "layer": "composition",
    "tier": null,
    "prefix": "REG",
-   "homes": [],
-   "files": [
-    "core/src/registry.ml",
-    "core/src/registry.mli",
-    "core/test/test_registry.ml"
-   ]
+   "homes": [
+    "core/src/registry",
+    "core/test/registry"
+   ],
+   "files": []
   },
   {
    "id": "trunk",
@@ -268,11 +254,11 @@
    "layer": "domain",
    "tier": null,
    "prefix": "TRK",
-   "homes": [],
-   "files": [
-    "core/src/trunk.ml",
-    "core/src/trunk.mli"
-   ]
+   "homes": [
+    "core/src/trunk",
+    "core/test/trunk"
+   ],
+   "files": []
   },
   {
    "id": "decisions",
@@ -281,12 +267,10 @@
    "tier": null,
    "prefix": "DEC",
    "homes": [
+    "core/src/decisions",
     "core/test/decisions"
    ],
-   "files": [
-    "core/src/decisions.ml",
-    "core/src/decisions.mli"
-   ]
+   "files": []
   },
   {
    "id": "contract",
@@ -295,12 +279,10 @@
    "tier": null,
    "prefix": "CHK",
    "homes": [
+    "core/src/contract",
     "core/test/contract"
    ],
-   "files": [
-    "core/src/contract.ml",
-    "core/src/contract.mli"
-   ]
+   "files": []
   },
   {
    "id": "shop",
@@ -312,6 +294,28 @@
     "examples"
    ],
    "files": []
+  },
+  {
+   "id": "check",
+   "homes": [
+    "core/src/check"
+   ],
+   "files": [],
+   "name": "Check",
+   "layer": "composition",
+   "tier": null,
+   "prefix": "CHE"
+  },
+  {
+   "id": "test",
+   "homes": [
+    "core/src/test"
+   ],
+   "files": [],
+   "name": "Test",
+   "layer": "composition",
+   "tier": null,
+   "prefix": "TES"
   }
  ],
  "arrows": [
@@ -321,7 +325,43 @@
   ],
   [
    "book",
+   "decisions"
+  ],
+  [
+   "book",
+   "git"
+  ],
+  [
+   "book",
+   "project"
+  ],
+  [
+   "book",
+   "registry"
+  ],
+  [
+   "book",
    "schematic"
+  ],
+  [
+   "book",
+   "stage"
+  ],
+  [
+   "check",
+   "contract"
+  ],
+  [
+   "check",
+   "registry"
+  ],
+  [
+   "check",
+   "stage"
+  ],
+  [
+   "check",
+   "stages"
   ],
   [
    "cli",
@@ -330,6 +370,10 @@
   [
    "cli",
    "project"
+  ],
+  [
+   "cli",
+   "registry"
   ],
   [
    "cli",
@@ -344,8 +388,32 @@
    "trunk"
   ],
   [
+   "contract",
+   "pack"
+  ],
+  [
+   "contract",
+   "project"
+  ],
+  [
+   "contract",
+   "schematic"
+  ],
+  [
+   "contract",
+   "stage"
+  ],
+  [
    "db",
    "git"
+  ],
+  [
+   "db",
+   "registry"
+  ],
+  [
+   "db",
+   "stage"
   ],
   [
    "decisions",
@@ -354,6 +422,22 @@
   [
    "decisions",
    "git"
+  ],
+  [
+   "faults",
+   "db"
+  ],
+  [
+   "faults",
+   "registry"
+  ],
+  [
+   "faults",
+   "stage"
+  ],
+  [
+   "faults",
+   "stages"
   ],
   [
    "git",
@@ -401,6 +485,10 @@
   ],
   [
    "site",
+   "registry"
+  ],
+  [
+   "site",
    "schematic"
   ],
   [
@@ -409,39 +497,31 @@
   ],
   [
    "stages",
-   "book"
-  ],
-  [
-   "stages",
-   "db"
-  ],
-  [
-   "stages",
-   "faults"
-  ],
-  [
-   "stages",
-   "git"
-  ],
-  [
-   "stages",
    "pack"
   ],
   [
    "stages",
-   "project"
-  ],
-  [
-   "stages",
-   "site"
+   "registry"
   ],
   [
    "stages",
    "stage"
   ],
   [
-   "stages",
-   "trunk"
+   "test",
+   "registry"
+  ],
+  [
+   "test",
+   "stage"
+  ],
+  [
+   "test",
+   "stages"
+  ],
+  [
+   "trunk",
+   "db"
   ],
   [
    "trunk",
@@ -450,6 +530,18 @@
   [
    "trunk",
    "project"
+  ],
+  [
+   "trunk",
+   "registry"
+  ],
+  [
+   "trunk",
+   "stage"
+  ],
+  [
+   "trunk",
+   "stages"
   ]
  ],
  "cards": [
@@ -642,7 +734,27 @@
    "module": "core",
    "title": "Each module of the core lives in its own folder, so its home is a folder and no file is listed one by one",
    "surface": [
-    "core"
+    "core",
+    "book",
+    "check",
+    "clause",
+    "cli",
+    "contract",
+    "db",
+    "decisions",
+    "faults",
+    "git",
+    "jx",
+    "pack",
+    "proc",
+    "project",
+    "registry",
+    "schematic",
+    "site",
+    "stage",
+    "stages",
+    "test",
+    "trunk"
    ]
   },
   {
