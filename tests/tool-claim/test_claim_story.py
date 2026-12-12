@@ -4,11 +4,13 @@ import os, subprocess, sys
 from story_kit import adr, designed, git, head, p8, project, run, status
 
 
-def test_a_box_grows_only_by_a_recorded_extension(tmp_path):
-    """SRF-1: an agent grows its box only with p8 extend, which is granted at once when no other card in play holds that surface."""
+def test_delta_shows_where_every_changed_file_falls(tmp_path):
+    """SRF-8: p8 delta shows every changed file with the module and card it falls under."""
     a = designed(tmp_path, "store,orders,api")
     p8(a, "claim", "store", "--agent", "Ada")
     p8(a, "claim", "orders", "--agent", "Bram")
+    # SRF-1: an agent grows its box only with p8 extend, granted at once when no other card in play holds that surface.
+    # Merged here: both stories catch a file taken for the wrong card, the extension by moving a module and delta by showing where each file falls.
     out = p8(a, "extend", "store", "api", "--agent", "Ada", "--why", "the store needs a route to seed it")
     assert "demo/api/" in out and "tests/api/" in out  # granted at once, and the box is the modules' homes
     assert "module api, card store, held by Ada" in p8(a, "who", "demo/api/_impl/__init__.py")
@@ -20,13 +22,6 @@ def test_a_box_grows_only_by_a_recorded_extension(tmp_path):
     assert "held by Ada" in p8(a, "who", "demo/api/_impl/__init__.py")  # an extension outlives a reading of the schematic
     assert "Boxes drawn too small: 2" in p8(a, "retro")  # SRF-2: granted or refused, every extension is counted
     assert '"surface_extensions": 2' in p8(a, "export-board")
-
-
-def test_delta_shows_where_every_changed_file_falls(tmp_path):
-    """SRF-8: p8 delta shows every changed file with the module and card it falls under."""
-    a = designed(tmp_path, "store,orders,api")
-    p8(a, "claim", "store", "--agent", "Ada")
-    p8(a, "claim", "orders", "--agent", "Bram")
     assert run(a, "delta", "--agent", "Ada").returncode == 0  # nothing changed, nothing in the way
     for path, text in (("tests/store/__init__.py", "# changed\n"), ("tests/orders/__init__.py", "# changed\n"),
                        ("demo/api/interface.py", "# changed\n"), ("notes.txt", "a hole\n"), ("tests/store/words.txt", "new\n")):

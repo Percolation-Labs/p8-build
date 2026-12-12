@@ -5,7 +5,7 @@ from p8lib.record import Card
 from p8lib.record.needs import Need
 from p8lib.settings import raw_config
 from p8lib.jurisdiction import module_of_path, nested_in, owner_of, taken_at
-from p8lib.claim.holding import fault_lines
+from p8lib.claim.holding import fault_lines, held_elsewhere
 from p8lib.delivery.finished import in_place_lines
 
 def limit() -> int:
@@ -17,16 +17,37 @@ def late_cards(cards: dict[str, Card], now: float) -> list[str]:
     """One line for each card in someone's hands longer than the limit, with the holder and the minutes."""
     out: list[str] = []
     for cid, c in sorted(cards.items()):
-        since = taken_at().get((cid, "")) if c.get("status") == "doing" else None
+        since = max(taken_at().get((cid, ""), 0.0), c.get("resumed", 0.0)) or None if c.get("status") == "doing" else None
         if since is not None and (now - float(since)) / 60 > limit():
             out.append("fault line: the card %s has been in the hands of %s for %d minutes, past the %d of flow.card_minutes. Cut it "
                        "smaller, or record what blocks it with p8 need." % (cid, c.get("owner"), (now - float(since)) / 60, limit()))
     return out
 
+def queued_behind(c: Card, cards: dict[str, Card]) -> list[str]:
+    """The cards in play that hold a module an open card names. It cannot be claimed before they close."""
+    return [h.card for h in held_elsewhere("", c.get("surface", []), cards)] if c.get("status") == "open" else []
+
+def still_waits(c: Card, cards: dict[str, Card]) -> list[str]:
+    """The cards a waiting card named that are not done yet."""
+    return [w for w in c.get("waits_on", []) if cards.get(w, {}).get("status") != "done"]
+
+def notes(cid: str, c: Card, cards: dict[str, Card], accept: str | None) -> list[str]:
+    """What the board says under a card: what closes a card in play, the card an open one is queued behind, and
+    the cards a waiting one waits on. None of these is a fault."""
+    out = ["Accept: %s" % accept] if accept and c.get("status") == "doing" else []
+    out += ["queued behind %s" % ", ".join(dict.fromkeys(queued_behind(c, cards)))] if queued_behind(c, cards) else []
+    if c.get("status") == "waiting" and still_waits(c, cards):
+        out.append("waiting on %s: %s" % (", ".join(still_waits(c, cards)), c.get("waits_why")))
+    return out
+
 def idle_cards(cards: dict[str, Card]) -> list[str]:
-    """One line for each open card that no agent has."""
+    """One line for each open card that no agent has and no card in play stands before, and one for each waiting
+    card whose wait is over."""
     return ["fault line: the card %s is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park." % cid
-            for cid, c in sorted(cards.items()) if c.get("status") == "open"]
+            for cid, c in sorted(cards.items()) if c.get("status") == "open" and not queued_behind(c, cards)] + [
+            "fault line: the card %s waited on %s and all of them are done. Take it up again: p8 claim %s --agent %s" % (
+                cid, ", ".join(c.get("waits_on", [])), cid, c.get("owner") or "<agent>")
+            for cid, c in sorted(cards.items()) if c.get("status") == "waiting" and not still_waits(c, cards)]
 
 def unclaimed(found: list[Need], now: float) -> dict[str, list[Need]]:
     """The needs nobody took within the limit, under the file each asks for. A need that names no file is under ""."""
