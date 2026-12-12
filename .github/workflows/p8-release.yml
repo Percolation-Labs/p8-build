@@ -92,3 +92,39 @@ jobs:
           merge-multiple: true
       - name: Tag, release, and deliver the formula
         run: core/ci/release.sh publish dist
+
+  # Nobody should be the first to install a release. Each platform the release holds installs its own
+  # published package here and carries out core/ci/acceptance.sh against the release address. It runs only
+  # on a release, as one job per platform with a short timeout, because the macOS minutes are the dear ones.
+  # Two machines are two clones of a bare repository inside the script, so every item runs on one runner.
+  accept:
+    needs: [plan, publish]
+    if: ${{ needs.publish.result == 'success' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      P8_VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # What the install itself says a machine needs: git and a python3 with pytest. The page of item 10 is
+      # read with Playwright's chromium. A step that cannot install one of them leaves its items FAILING.
+      - name: What a stranger's machine needs
+        run: |
+          python3 -m pip install --quiet pytest || python3 -m pip install --quiet --break-system-packages pytest
+          npm install --global --no-fund --no-audit playwright@1.49.1
+          npx --yes playwright@1.49.1 install chromium
+          echo "NODE_PATH=$(npm root --global)" >> "$GITHUB_ENV"
+
+      - name: Install the published package and carry out the acceptance
+        run: core/ci/acceptance.sh "https://github.com/${{ github.repository }}/releases/download/v$P8_VERSION"
+
+      # A release that an item did not accept on a platform it holds is a pre-release and says which.
+      - name: This platform did not accept the release
+        if: failure()
+        run: core/ci/release.sh unaccepted "$P8_VERSION" "$(core/ci/release.sh platform)"

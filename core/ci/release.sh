@@ -10,6 +10,7 @@
 #   release.sh place <tree> <prefix> [<home>]   put an unpacked tarball on a machine
 #   release.sh formula <out>           write the version and the sums of <out> into Formula/p8.rb
 #   release.sh publish <out>           tag the commit, make the release on the host, deliver the formula
+#   release.sh unaccepted <v> <plat>   mark release v a pre-release because the acceptance failed on <plat>
 #
 # The plain Git half: `pack`, `sums` and `place` need Git and a shell and nothing else. Only `publish` talks
 # to a host, through its `gh` command, and what it publishes is the files `pack` and `sums` wrote.
@@ -181,10 +182,20 @@ publish() {
   deliver_formula "$v"
 }
 
+# A release is accepted only when core/ci/acceptance.sh passed against its own published package on every
+# platform it holds. One that did not is a pre-release again, and its notes say which platform failed.
+unaccepted() {
+  v="$1"; plat="$2"; tag="v$v"
+  body="$(gh release view "$tag" --repo "$host_repo" --json body -q .body)"
+  gh release edit "$tag" --repo "$host_repo" --prerelease --notes "ACCEPTANCE FAILED on $plat: core/ci/acceptance.sh did not pass against this release's $plat package, so $tag is a pre-release. $body"
+  echo "unaccepted: $tag is a pre-release, because the acceptance failed on $plat"
+}
+
 cmd="${1:-}"; [ $# -gt 0 ] && shift
 case "$cmd" in
   version|platform|plan) "$cmd" ;;
   pack|sums|formula|publish) [ $# -eq 1 ] || die "usage: release.sh $cmd <out>"; "$cmd" "$1" ;;
+  unaccepted) [ $# -eq 2 ] || die "usage: release.sh unaccepted <version> <platform>"; unaccepted "$1" "$2" ;;
   place) [ $# -ge 2 ] || die "usage: release.sh place <tree> <prefix> [<home>]"; place "$@" ;;
-  *) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+  *) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac
