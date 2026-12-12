@@ -4,30 +4,30 @@
    "agent": "Nia",
    "card": "clauses-of-one-module",
    "claimed": 1797106078.43,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 0.0,
+   "minutes_in_hand": 0.2,
    "minutes_left": null,
    "module": "tool-clauses",
-   "note": null,
-   "of": null,
+   "note": "reading the clauses code",
+   "of": 5,
    "reason": null,
    "staffed": 0.8,
    "state": "working",
-   "step": null,
+   "step": 1,
    "surface": [
     "tool-clauses",
     "tool-cli"
    ],
-   "worked": 0.0
+   "worked": 0.2
   },
   {
    "agent": "Jo",
    "card": "find-break-names-nobody-it-cannot-prove",
    "claimed": 1797105604.565,
-   "last_sign_minutes_ago": 4.5,
+   "last_sign_minutes_ago": 4.6,
    "machine": 0.0,
-   "minutes_in_hand": 7.9,
+   "minutes_in_hand": 8.1,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "fault reproduced on 0.0.7, three cases",
@@ -39,35 +39,55 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 7.9
+   "worked": 8.1
+  },
+  {
+   "agent": "Tam",
+   "card": "modules-wait-for-their-card",
+   "claimed": 1797106087.716,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "tool",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.9,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "tool"
+   ],
+   "worked": 0.0
   },
   {
    "agent": "Oz",
    "card": "the-next-founding-card-is-the-only-fault",
    "claimed": 1797106078.776,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 0.0,
+   "minutes_in_hand": 0.1,
    "minutes_left": null,
    "module": "tool-claim",
-   "note": null,
-   "of": null,
+   "note": "claimed, reading how founding cards are made",
+   "of": 5,
    "reason": null,
    "staffed": 0.8,
    "state": "working",
-   "step": null,
+   "step": 1,
    "surface": [
     "tool-claim"
    ],
-   "worked": 0.0
+   "worked": 0.1
   },
   {
    "agent": "Kit",
    "card": "the-site-stays-fast-as-cards-grow",
    "claimed": 1797105601.442,
-   "last_sign_minutes_ago": 1.4,
+   "last_sign_minutes_ago": 1.5,
    "machine": 0.0,
-   "minutes_in_hand": 8.0,
+   "minutes_in_hand": 8.1,
    "minutes_left": null,
    "module": "site",
    "note": "both fixes written: facts read once, board read in one git process; tests pass",
@@ -81,13 +101,13 @@
     "db",
     "git"
    ],
-   "worked": 8.0
+   "worked": 8.1
   },
   {
    "agent": "coord",
    "card": "coordinator-cuts-one-decision",
    "machine": 1.8,
-   "minutes_ago": 9.3,
+   "minutes_ago": 9.4,
    "minutes_in_hand": 29.8,
    "staffed": 0.0,
    "state": "finished",
@@ -96,16 +116,11 @@
  ],
  "faults": [
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card a-new-project-gets-rules-that-can-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card docs-say-what-the-tool-does is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card first-cards-are-cut-by-the-tool is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card init-in-a-folder-with-work-in-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card install-without-a-version is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card mac-acceptance is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card modules-wait-for-their-card is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card one-count-of-the-founding-cards is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card the-launcher-refuses-an-old-python is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 261 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 157 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
@@ -119,7 +134,7 @@
  ],
  "needs_unclaimed": {
   "count": 12,
-  "oldest_minutes": 261.8
+  "oldest_minutes": 262.0
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -130,7 +145,6 @@
   "init-in-a-folder-with-work-in-it",
   "install-without-a-version",
   "mac-acceptance",
-  "modules-wait-for-their-card",
   "one-count-of-the-founding-cards",
   "pr-takes-a-bare-name",
   "refuse-is-the-default",
@@ -151,8 +165,9 @@
   "Jo",
   "Kit",
   "Nia",
-  "Oz"
+  "Oz",
+  "Tam"
  ],
- "written": 1797106079.4,
- "written_at": "2026-12-12 20:07:59 UTC"
+ "written": 1797106087.7,
+ "written_at": "2026-12-12 20:08:07 UTC"
 }
