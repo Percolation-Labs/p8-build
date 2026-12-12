@@ -58,6 +58,7 @@ What is true of the code, with no judgement. The pack reports. The core judges, 
 
 ```json
 {"ok": true,
+ "paths": ["shop/api/_impl/__init__.py", "tests/stock/test_contract.py"],
  "files": [
    {"path": "shop/api/_impl/__init__.py", "module": "api", "unparsed": null,
     "imports": [
@@ -79,6 +80,8 @@ What is true of the code, with no judgement. The pack reports. The core judges, 
 
 `ok` is true whenever the pack could do its work. All paths are relative to the project root.
 
+`paths` names every file the check judges, source or not. The core finds the module of each from the schematic.
+
 `files` has one entry for each source file under `<project>/<package>/`:
 
 - `module` is the id of the schematic module the file belongs to, or `null` for a file of the package that lies in no module.
@@ -89,16 +92,17 @@ What is true of the code, with no judgement. The pack reports. The core judges, 
 
 `texts` has one entry for each judged text file of the project, whatever it holds, with its number of lines. A file that is not text has no entry.
 
-Both lists are drawn from one set of files: the files the project's own tool judges in its check. The Python pack asks `tools/p8lib` for that set and builds none of its own, so `p8b check` and `p8 check` cannot judge different files. A folder below the root with a `.p8/schematic.json` of its own is another project, and its files are left out. `core/test/contract/equivalence.sh` runs with the core's tests and fails when the two verdicts differ.
+`paths`, `tests` and `texts` are drawn from one set of files: the files the project's own tool judges in its check. The Python pack asks `tools/p8lib` for that set and builds none of its own, so `p8b check` and `p8 check` cannot judge different files. A folder below the root with a `.p8/schematic.json` of its own is another project, and its files are left out. `core/test/contract/equivalence.sh` runs with the core's tests and fails when the two verdicts differ.
 
 `functions` has one entry for each function or method in the source files: `untyped` names the parameters that carry no type (empty when all do; a receiver such as `self` is not a parameter), `return_typed` says whether the return is typed, `lines` is the length from the first line of the definition to the last, and `branches` counts the places where control can go more than one way.
 
-All four lists are always sent, empty when there is nothing to report. The core refuses facts that lack one, because a rule with no facts would pass everything.
+All five lists are always sent, empty when there is nothing to report. The core refuses facts that lack one, because a rule with no facts would pass everything.
 
-The pack reports files, tests, texts and functions sorted by path, and functions within a file in the order of the source. The core keeps that order in its answer.
+The pack reports paths, files, tests, texts and functions sorted by path, and functions within a file in the order of the source. The core keeps that order in its answer.
 
 From these facts the core finds:
 
+- a file that no module owns or that two own, and a schematic that gives files by a pattern,
 - an import across a missing arrow,
 - an import that reaches behind an interface,
 - an import of a fake from built code,

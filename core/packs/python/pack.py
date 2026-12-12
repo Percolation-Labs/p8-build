@@ -104,17 +104,18 @@ def file_facts(root: str, path: str, package: str) -> tuple[dict[str, object], l
     return fact, [function_fact(path, f) for f in sorted(functions, key=lambda f: (f.lineno, f.col_offset))]
 
 
-JUDGED = ("import sys; sys.path.insert(0, sys.argv[1]); from p8lib.check import own_files; from p8lib.jurisdiction import tracked; "
-          "sys.stdout.write('\\0'.join(own_files(tracked())))")
+JUDGED = ("import json, sys; sys.path.insert(0, sys.argv[1]); from p8lib.check import own_files; from p8lib.jurisdiction import tracked; "
+          "print(json.dumps({'paths': tracked(), 'own': own_files(tracked())}))")
 
 
-def judged(root: str) -> list[str]:
-    """The files the caps are judged on, relative to the project root, sorted. The list is asked of the tool, which
-    builds it for its own check, so `p8b check` and `p8 check` can never judge different files."""
+def judged(root: str) -> dict[str, list[str]]:
+    """The files the tool's own check judges, relative to the project root, sorted: `paths` for jurisdiction and
+    `own`, the ones that are this project's files on disk, for the caps. They are asked of the tool, so `p8b check`
+    and `p8 check` can never judge different files."""
     r = run([sys.executable, "-c", JUDGED, TOOLS], root)
     if r.returncode:
         raise RuntimeError("the tool could not say which files its check judges: %s" % (r.stderr.strip() or r.stdout.strip())[-400:])
-    return sorted(f for f in r.stdout.split("\0") if f)
+    return {k: sorted(v) for k, v in json.loads(r.stdout).items()}
 
 
 def tests_in(root: str, path: str) -> int:
@@ -161,8 +162,9 @@ def facts(req: dict) -> dict:
         files.append(fact)
         functions += found
     tool("p8.py")
-    paths = judged(root)
-    return {"ok": True, "files": files, "tests": test_facts(root, paths), "texts": text_facts(root, paths), "functions": functions}
+    found = judged(root)
+    return {"ok": True, "paths": found["paths"], "files": files, "tests": test_facts(root, found["own"]),
+            "texts": text_facts(root, found["own"]), "functions": functions}
 
 
 def pytest(extra: list[str], root: str) -> subprocess.CompletedProcess:

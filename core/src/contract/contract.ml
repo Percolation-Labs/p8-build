@@ -13,7 +13,7 @@ type func = {
   branches : int;
 }
 
-type facts = { files : file list; tests : test_file list; texts : text list; functions : func list }
+type facts = { paths : string list; files : file list; tests : test_file list; texts : text list; functions : func list }
 
 type settings = {
   cap_per_surface : int;
@@ -25,6 +25,9 @@ type settings = {
 }
 
 type rule =
+  | No_module
+  | Two_modules
+  | By_hand
   | Unparsed
   | Fake
   | Missing_arrow
@@ -88,11 +91,12 @@ let whole read j key =
   match Jx.field j key with `List _ -> each read j key | _ -> Error (Printf.sprintf "the facts have no list of %s, so nothing can be judged on them" key)
 
 let facts_of_json j =
+  let* paths = whole (fun p -> match p with `String s -> Ok s | _ -> Error "a path in the facts is not text") j "paths" in
   let* files = whole file_of_json j "files" in
   let* tests = whole test_of_json j "tests" in
   let* texts = whole text_of_json j "texts" in
   let* functions = whole func_of_json j "functions" in
-  Ok { files; tests; texts; functions }
+  Ok { paths; files; tests; texts; functions }
 
 (* ---- settings ---- *)
 
@@ -139,13 +143,35 @@ let file_violations s (f : file) =
 
 let under path home = String.starts_with ~prefix:(home ^ "/") path
 
-let gated_module (s : Schematic.t) path =
-  let modules = List.map (fun m -> (Jx.str m "id", Jx.strings m "homes", Jx.strings m "files")) (Jx.list s.raw "modules") in
-  let homes = List.concat_map (fun (id, homes, _) -> List.filter_map (fun h -> if under path h then Some (String.length h, id) else None) homes) modules in
+(* What the schematic says each module owns: its id, its home folders and the files it lists by their path. *)
+let claims (s : Schematic.t) = List.map (fun m -> (Jx.str m "id", Jx.strings m "homes", Jx.strings m "files")) (Jx.list s.raw "modules")
+
+let by_home claims path =
+  let homes = List.concat_map (fun (id, homes, _) -> List.filter_map (fun h -> if under path h then Some (String.length h, id) else None) homes) claims in
   let deepest = List.fold_left (fun best (n, _) -> max best n) 0 homes in
-  match List.find_opt (fun (n, _) -> n = deepest) homes with
-  | Some (_, id) -> Some id
-  | None -> List.find_map (fun (id, _, files) -> if List.mem path files then Some id else None) modules
+  List.filter_map (fun (n, id) -> if n = deepest then Some id else None) homes
+
+let listing claims path = List.filter_map (fun (id, _, files) -> if List.mem path files then Some id else None) claims
+
+let gated_module s path =
+  match (by_home (claims s) path, listing (claims s) path) with id :: _, _ | [], id :: _ -> Some id | [], [] -> None
+
+(* Jurisdiction: every judged file has one module, a listing winning over a home, and nothing is written as a pattern. *)
+let jurisdiction_violations (s : Schematic.t) paths =
+  let claims = claims s and plan = ".p8/schematic.json" in
+  let of_path path =
+    match (match listing claims path with [] -> by_home claims path | listed -> listed) with
+    | [] -> [ { rule = No_module; where = path; what = "in no module" } ]
+    | [ _ ] -> []
+    | many -> [ { rule = Two_modules; where = path; what = Printf.sprintf "in more than one module (%s)" (String.concat " and " many) } ]
+  in
+  let pattern w = String.exists (fun ch -> String.contains "*?[" ch) w in
+  let patterns (id, homes, files) =
+    List.filter_map (fun w -> if pattern w then Some { rule = By_hand; where = plan; what = Printf.sprintf "module %s owns by a pattern (%s)" id w } else None) (files @ homes)
+  in
+  let boxed c = if Jx.field c "box" = `Null then None else Some { rule = By_hand; where = plan; what = Printf.sprintf "card %s has a box written by hand" (Jx.str c "id") } in
+  if List.for_all (fun (_, homes, files) -> homes = [] && files = []) claims then []
+  else List.concat_map of_path paths @ List.concat_map patterns claims @ List.filter_map boxed (Jx.list s.raw "cards")
 
 let cap_violations s settings tests =
   let gated = List.filter_map (fun t -> Option.map (fun id -> (id, t)) (gated_module s t.test_path)) tests in
@@ -177,7 +203,8 @@ let func_violations settings (f : func) =
       (Printf.sprintf "%d branches, the limit is %d" f.branches settings.max_branches)
 
 let judge s settings facts =
-  List.concat_map (file_violations s) facts.files
+  jurisdiction_violations s facts.paths
+  @ List.concat_map (file_violations s) facts.files
   @ cap_violations s settings facts.tests
   @ List.concat_map (text_violations settings) facts.texts
   @ List.concat_map (func_violations settings) facts.functions
