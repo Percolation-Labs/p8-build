@@ -4,7 +4,7 @@
    "agent": "Fay",
    "card": "founding-cards",
    "claimed": 1797093754.258,
-   "last_sign_minutes_ago": 2.5,
+   "last_sign_minutes_ago": 0.0,
    "minutes_in_hand": 3.4,
    "minutes_left": null,
    "module": "tool",
@@ -14,14 +14,15 @@
    "state": "working",
    "step": 1,
    "surface": [
-    "tool"
+    "tool",
+    "tool-settings"
    ]
   },
   {
    "agent": "Eli",
    "card": "pack-facts-whole-project",
    "claimed": 1797092510.83,
-   "last_sign_minutes_ago": 2.5,
+   "last_sign_minutes_ago": 2.6,
    "minutes_in_hand": 24.2,
    "minutes_left": null,
    "module": "pack",
@@ -40,7 +41,7 @@
    "card": "registry-entry-complete",
    "claimed": 1797092757.223,
    "last_sign_minutes_ago": 0.7,
-   "minutes_in_hand": 20.0,
+   "minutes_in_hand": 20.1,
    "minutes_left": null,
    "module": "registry",
    "note": "entry fields, then stages and Cli",
@@ -65,7 +66,7 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 4.1,
+   "last_sign_minutes_ago": 4.2,
    "minutes_in_hand": 46.3,
    "minutes_left": null,
    "module": "ci",
@@ -167,13 +168,14 @@
   "fault line: the card site-acceptance is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 59 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/schematic.json, held by Hal on card schematic-matches-tool, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Ivy. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on skills/working-in-a-box.md, in the module skills, which nobody holds, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take skills/working-in-a-box.md --agent <you>",
   "fault line: 1 need on tools/p8lib/cli/__init__.py, held by Cy on card scratch-then-put, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Ivy. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, held by Ivy on card state-in-one-file, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Ivy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
   "fault line: the card verify-in-budget is in the hands of Gus, with no sign from Gus for 11 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
   "count": 11,
-  "oldest_minutes": 59.8
+  "oldest_minutes": 59.9
  },
  "open_unheld": [
   "core-readme-live-page",
@@ -194,6 +196,6 @@
   "Hal",
   "Ivy"
  ],
- "written": 1797093959.8,
- "written_at": "2026-12-12 16:45:59 UTC"
+ "written": 1797093960.7,
+ "written_at": "2026-12-12 16:46:00 UTC"
 }
