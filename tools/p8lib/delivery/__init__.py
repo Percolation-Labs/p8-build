@@ -1,5 +1,5 @@
 """Delivery: verify locally, deliver as a pull request written as an ADR, trace a break. Its other parts are
-landing, scratch, view, finished, following, cheap and tracing."""
+landing, scratch, view, finished, following, tidying, cheap and tracing."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, replace

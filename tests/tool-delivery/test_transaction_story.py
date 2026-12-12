@@ -48,7 +48,8 @@ def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
 
 def test_a_commit_takes_what_was_put_and_a_follow_lands_the_trunk(tmp_path):
     """TXN-3: a commit takes the files its card put, a take-back leaves nothing staged, and a file edited in place is a fault line no commit takes while edit.in_place is refuse.
-    With TXN-5, p8 follow puts the trunk's files into the shared folder of any machine in one step and replays what was not delivered."""
+    With TXN-5, p8 follow puts the trunk's files into the shared folder of any machine in one step and replays what was not delivered.
+    With LEASE-1, it first gives up the view checkout and the scratch space of every card that has ended, and touches nothing of a card in hand."""
     a, two = designed(tmp_path, "store,orders", origin=True), str(tmp_path / "two")
     impl, config = "demo/store/_impl/__init__.py", os.path.join(a, ".p8", "config.json")
     with open(config) as f:
@@ -82,6 +83,18 @@ def test_a_commit_takes_what_was_put_and_a_follow_lands_the_trunk(tmp_path):
     assert "committed" in p8(a, "commit", "store", "--agent", "Ada", "-m", "store: build") and not os.path.exists(scratch(a, "store", impl))
     assert subprocess.run(["git", "show", "--name-only", "--format=", "HEAD"], cwd=a, capture_output=True, text=True).stdout.split() == [impl]
     git(a, "push", "-q", "origin", "main")
+    # LEASE-1: a long-lived workspace keeps no checkout and no scratch space for a card that has ended
+    p8(a, "try", "store", "--agent", "Ada"); p8(a, "try", "orders", "--agent", "Bob")  # a view checkout each
+    p8(a, "done", "store", "--agent", "Ada")
+    view, stale = os.path.join(a, ".git", "p8", "view"), os.path.join(a, ".git", "p8", "scratch", "store")
+    os.makedirs(stale, exist_ok=True)  # the space an older p8 left behind when the card closed
+    with open(os.path.join(stale, "snapshot.py"), "w") as f:
+        f.write("# a copy of work the card's own commit already holds\n")
+    assert "1 view checkout(s) and 1 scratch space(s)" in p8(a, "follow")
+    assert not os.path.exists(stale) and not os.path.exists(os.path.join(view, "store"))
+    assert os.path.isdir(os.path.join(view, "orders"))  # Bob holds orders, so nothing of his is touched whatever its age
+    worktrees = subprocess.run(["git", "worktree", "list"], cwd=a, capture_output=True, text=True).stdout
+    assert "view/orders" in worktrees and "view/store" not in worktrees  # Git gave the checkout up, so no administrative file is stale
     readme = os.path.join(two, "README.md")  # TXN-5: the second machine has a commit of its own and the trunk has moved
     with open(readme, "a") as f:
         f.write("a line from the second machine\n")
