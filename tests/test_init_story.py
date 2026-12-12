@@ -113,3 +113,37 @@ def test_a_break_is_traced_to_its_commit(tmp_path):
         p8(a, "commit", "store", "--agent", "Ada", "-m", msg)
     out = p8(a, "find-break", "--good", "HEAD~3")
     assert "store: renamed by mistake" in out and "Agent: Ada" in out and "Card: store" in out
+
+
+def test_the_workspace_follows_a_rebased_pull_request(tmp_path):
+    """STORY-6: after a pull request lands by rebase, the workspace follows main without touching a working file."""
+    origin, a, host = str(tmp_path / "origin.git"), str(tmp_path / "a"), str(tmp_path / "host")
+    _git(str(tmp_path), "init", "-q", "--bare", "-b", "main", origin)
+    p8(str(tmp_path), "init", a, "--package", "demo", "--modules", "store")
+    _git(a, "add", "-A"); _git(a, "commit", "-q", "-m", "design")
+    _git(a, "remote", "add", "origin", origin); _git(a, "push", "-q", "origin", "main")
+
+    def change(text, msg):
+        with open(os.path.join(a, "README.md"), "a") as f:
+            f.write(text)
+        _git(a, "commit", "-q", "-am", msg)
+
+    change("one\n", "first"); change("two\n", "second")
+    adr = str(tmp_path / "adr.md")
+    with open(adr, "w") as f:
+        f.write("## Context\nc\n## Decision\nd\n## Consequences\ne\n## Alternatives rejected\nf\n")
+    p8(a, "pr", "work", "--title", "ADR: work", "--adr", adr)
+    change("three\n", "later, not yet delivered")
+    with open(os.path.join(a, "unfinished.txt"), "w") as f:
+        f.write("another agent's half-built file\n")
+    # the host lands the pull request by rebase: the same changes as new commits with a new committer
+    _git(str(tmp_path), "clone", "-q", origin, host)
+    subprocess.run(["git", "-c", "user.name=host", "-c", "user.email=host@x", "pull", "-q", "--rebase", "origin", "pr/work"], cwd=host, check=True, capture_output=True)
+    subprocess.run(["git", "-c", "user.name=host", "-c", "user.email=host@x", "commit", "-q", "--amend", "--no-edit", "--reset-author"], cwd=host, check=True, capture_output=True)
+    subprocess.run(["git", "push", "-q", "--no-verify", "origin", "main"], cwd=host, check=True, capture_output=True)
+    assert "1 local commits replayed" in p8(a, "follow")
+    log = subprocess.run(["git", "log", "--format=%s"], cwd=a, capture_output=True, text=True).stdout.split("\n")
+    assert log[:3] == ["later, not yet delivered", "second", "first"]
+    assert subprocess.run(["git", "merge-base", "--is-ancestor", "origin/main", "HEAD"], cwd=a).returncode == 0
+    status = subprocess.run(["git", "status", "--porcelain"], cwd=a, capture_output=True, text=True).stdout
+    assert status.strip() == "?? unfinished.txt"  # nothing else in the shared directory moved
