@@ -18,7 +18,7 @@ PARAMS: dict[str, dict[str, Json]] = {
         "enforced": "p8 follow brings the workspace in step after either kind and refuses a main it cannot match to the work it delivered"},
     "testing.mode": {"default": "after-interfaces", "choices": ["after-interfaces", "as-you-go"],
         "means": "after-interfaces: no gating tests until the schematic is proven at its interfaces, then harden where there is risk. as-you-go: gating tests may be added while building.",
-        "enforced": "boxes keep gating tests out of an agent's reach, and p8 check holds the cap"},
+        "enforced": "a gating test and a contract belong to their module, so p8 commit takes a change to either only from the holder of a card on that module, and p8 check holds the cap"},
     "testing.local_budget_secs": {"default": 60, "choices": "a whole number",
         "means": "the longest the project's tests may take on a contributor's own machine. Local verification is the contributor's job, so it has to be quick.",
         "enforced": "p8 verify fails over the budget, and p8 pr refuses work that was not verified"},
@@ -44,6 +44,21 @@ PARAMS: dict[str, dict[str, Json]] = {
     "quality.uncapped_kinds": {"default": ["json", "lock"], "choices": KINDS,
         "means": "the kinds of file the cap on lines leaves out, because a tool writes them as data and nobody splits them by hand. An empty list caps every text file",
         "enforced": "p8 check reads it, and p8 set refuses a kind outside the closed list"},
+    "verification.agent": {"default": True, "choices": [True, False],
+        "means": "true: one agent writes no code and judges the project against .p8/rules.json, reporting what it observes. false: no verifier is started, and the machine rules are still there to run",
+        "enforced": "whoever starts the agents reads it before starting a verifier (skills/verifier.md). The tool's own checks run either way"},
+    "flow.card_minutes": {"default": 10, "choices": "a whole number",
+        "means": "how many minutes a card may stay in one agent's hands, and a need may wait unclaimed. A card over it is cut smaller and owes a postmortem",
+        "enforced": "p8 board prints a fault line for every card in hand and every need unclaimed past it, and the verifier judges it as rule R20"},
+    "process.max_rules": {"default": 25, "choices": "a whole number",
+        "means": "the most rules .p8/rules.json may hold. At the cap a new rule replaces or merges with one that never caught anything",
+        "enforced": "rule R22, a machine rule the verifier runs"},
+    "process.max_skills": {"default": 12, "choices": "a whole number",
+        "means": "the most skills the project may have, counted as the files directly in skills/. Language packs are not counted",
+        "enforced": "rule R22, a machine rule the verifier runs"},
+    "process.max_skill_lines": {"default": 60, "choices": "a whole number",
+        "means": "the longest a skill may be, in lines. A skill at the cap says less or hands a part to another skill",
+        "enforced": "rule R22, a machine rule the verifier runs"},
 }
 
 def config_path(root: str | None = None) -> str:
@@ -78,6 +93,14 @@ def setting(key: str, root: str | None = None) -> Json:
     value = raw_config(root).get(group, {}).get(name, PARAMS[key]["default"])
     require_allowed(key, value)
     return value
+
+def defaults() -> dict[str, dict[str, Json]]:
+    """The settings file of a new project: every setting at its default, grouped as .p8/config.json is written."""
+    out: dict[str, dict[str, Json]] = {}
+    for key, p in PARAMS.items():
+        group, name = key.split(".")
+        out.setdefault(group, {})[name] = p["default"]
+    return out
 
 def cmd_settings(a: Args) -> None:
     """Every setting with its value, what it means and what enforces it."""

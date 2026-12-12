@@ -8,13 +8,21 @@ Run `p8 settings` before you start. It prints every setting, its value, what it 
 
 - `delivery.pull_requests`, default `true`. Work reaches main on origin only through a pull request written as an ADR. When `false`, work is pushed straight to main.
 - `delivery.merge`, default `rebase`. The other value is `merge`. Squashing is never allowed.
-- `testing.mode`, default `after-interfaces`. See `testing.md`. The other value is `as-you-go`.
+- `testing.mode`, default `after-interfaces`. See `testing.md`. The other value is `as-you-go`. A contract and a gating test belong to their module: the holder of a card on that module may change them, and nobody else.
 - `testing.cap_per_surface`, default `6`.
 - `testing.local_budget_secs`, default `60`. The project's tests must run locally inside it.
-- `quality.typed`, `quality.max_function_lines`, `quality.max_branches`. See `code-quality.md`.
+- `verify.commands`, default the Python tests. What verification runs, each command in a clean copy of the committed work.
+- `verify.on_commit`, default `true`. `p8 commit` checks every commit from a clean copy and takes it back if that fails.
+- `quality.typed`, default `true`; `quality.max_function_lines`, default `40`; `quality.max_branches`, default `10`. See `code-quality.md`.
+- `quality.max_file_lines`, default `300`. The longest any text file may be.
+- `quality.uncapped_kinds`, default `["json", "lock"]`. The kinds of file that cap leaves out, from a closed list.
+- `verification.agent`, default `true`. See `verifier.md`. When `false`, no verifier is started.
+- `flow.card_minutes`, default `10`. How long a card may stay in hand and a need may wait. `p8 board` prints a fault line past it.
+- `process.max_rules`, default `25`; `process.max_skills`, default `12`; `process.max_skill_lines`, default `60`. The caps on the process itself.
 
 ## Rules
 
+- The tool's settings module is the one reader of `.p8/config.json`. Code asks it for a value and gets the default when the file is silent. Nothing else reads the file.
 - You never change a setting. A person does, with `p8 set <key> <value>`, and commits the file.
 - If a setting stops you from doing something, do not work around it. Report it.
 - If a skill and a setting disagree, the setting wins.
