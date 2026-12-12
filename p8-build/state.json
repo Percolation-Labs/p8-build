@@ -4,8 +4,8 @@
    "agent": "bootstrap",
    "card": "cost-is-processor-seconds",
    "claimed": 1797097948.086,
-   "last_sign_minutes_ago": 0.4,
-   "minutes_in_hand": 0.6,
+   "last_sign_minutes_ago": 0.5,
+   "minutes_in_hand": 0.7,
    "minutes_left": null,
    "module": "contracts",
    "note": null,
@@ -21,8 +21,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 8.5,
-   "minutes_in_hand": 18.3,
+   "last_sign_minutes_ago": 8.6,
+   "minutes_in_hand": 18.4,
    "minutes_left": null,
    "module": "ci",
    "note": "job added, proven only by a real release run",
@@ -37,7 +37,7 @@
   {
    "agent": "Jun",
    "card": "cost-flat-with-age",
-   "minutes_ago": 3.6,
+   "minutes_ago": 3.7,
    "state": "finished"
   }
  ],
@@ -51,15 +51,15 @@
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 36 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/README.md --agent <you>",
   "fault line: 1 need on core/src/git/git.mli, in the module git, which nobody holds, unclaimed for 36 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/git/git.mli --agent <you>",
   "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 31 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/stage/stage.ml --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 35 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 36 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, which nobody holds, unclaimed for 19 minutes, past the 10 of flow.card_minutes. Asked by Jun. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 36 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/record/__init__.py, in the module tool-record, which nobody holds, unclaimed for 35 minutes, past the 10 of flow.card_minutes. Asked by Gus, Hal. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/record/__init__.py, in the module tool-record, which nobody holds, unclaimed for 36 minutes, past the 10 of flow.card_minutes. Asked by Gus, Hal. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 22 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 16,
-  "oldest_minutes": 126.9
+  "oldest_minutes": 127.0
  },
  "open_unheld": [
   "agents-per-machine",
@@ -75,6 +75,6 @@
   "Abe",
   "bootstrap"
  ],
- "written": 1797097982.5,
- "written_at": "2026-12-12 17:53:02 UTC"
+ "written": 1797097987.4,
+ "written_at": "2026-12-12 17:53:07 UTC"
 }
