@@ -4,9 +4,9 @@
    "agent": "coord",
    "card": "a-lease-expires-and-can-be-taken",
    "claimed": 1797113967.617,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.2,
    "machine": 0.0,
-   "minutes_in_hand": 2.6,
+   "minutes_in_hand": 2.8,
    "minutes_left": null,
    "module": "tool-claim",
    "note": null,
@@ -19,15 +19,15 @@
     "tool-claim",
     "tool-settings"
    ],
-   "worked": 2.6
+   "worked": 2.8
   },
   {
    "agent": "Tam",
    "card": "the-workspace-tidies-what-ended",
    "claimed": 1797113977.307,
-   "last_sign_minutes_ago": 2.4,
+   "last_sign_minutes_ago": 2.6,
    "machine": 0.0,
-   "minutes_in_hand": 2.4,
+   "minutes_in_hand": 2.6,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -39,7 +39,7 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 2.4
+   "worked": 2.6
   }
  ],
  "faults": [
@@ -55,10 +55,10 @@
   "fault line: the card the-launcher-refuses-an-old-python is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card where-the-macos-minutes-go is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 5 needs on no named file, in no module, unclaimed for 395 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
+  "fault line: 5 needs on no named file, in no module, unclaimed for 396 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 291 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 3 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 196 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 180 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
+  "fault line: 3 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 197 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 181 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 131 minutes, past the 10 of flow.card_minutes. Asked by Jo. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 180 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
   "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 133 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
@@ -70,7 +70,7 @@
  ],
  "needs_unclaimed": {
   "count": 20,
-  "oldest_minutes": 395.9
+  "oldest_minutes": 396.1
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -102,6 +102,6 @@
   "Tam",
   "coord"
  ],
- "written": 1797114121.6,
- "written_at": "2026-12-12 22:22:01 UTC"
+ "written": 1797114135.7,
+ "written_at": "2026-12-12 22:22:15 UTC"
 }
