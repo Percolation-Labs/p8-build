@@ -50,6 +50,16 @@ After each build of the trunk the runner writes the read-only site of every proj
 
 Plain Git half: the branch holds plain files. Check it out and open `index.html`, or point any static host at it.
 
+## 7. Release
+
+Change the one line in the file `VERSION` on main. `.github/workflows/p8-release.yml` then builds `p8b` for macOS arm64 and Linux x86_64, packs each with the Python tool, the pack and the skills, pushes the tag `v<version>`, makes a release that holds the two tarballs, `install.sh` and `SHA256SUMS`, and carries the new sums into `Formula/p8.rb` through the pull request `pr/release-<version>`, which it merges by rebase. Nothing runs on a pull request, and nothing runs when origin already has the tag.
+
+- Settings, Actions, General: allow GitHub Actions to create pull requests. Without it the branch is pushed and a person opens the pull request, which then merges itself.
+- A version 0.0.x is published as a pre-release. An install names it: `sh install.sh --version <version>`.
+- Install: `brew tap percolation-labs/p8 https://github.com/Percolation-Labs/p8-build`, then `brew install p8`.
+
+Plain Git half: `core/ci/setup.sh`, then `core/ci/release.sh pack <out>` and `core/ci/release.sh sums <out>`, then `git tag v<version>`. Serve the folder `<out>` from anywhere. `core/ci/install.sh` reads it from the address in `P8_RELEASE_URL`, checks the sha256 and places it under `~/.local`.
+
 ## Other hosts
 
 GitLab, Gitea and a bare Git server all take steps 3 and 5 as they are. Steps 1, 2 and 4 use that host's own settings and runner, or the hook alone.
