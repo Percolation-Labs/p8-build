@@ -34,7 +34,7 @@ From inside a project, which is any folder at or below one that holds `.p8/schem
 
 Every stage runs even when an earlier one fails, so one build shows everything that is wrong. The exit code is 0 when every gating stage passed, 1 when one failed, 2 when the command could not start. A failed stage prints its details under its line.
 
-Each stage also runs alone: `p8b check`, `p8b test`, `p8b faults`, `p8b trunk`, `p8b book`, `p8b db`, `p8b site`. Two more commands are not stages: `p8b gate` runs only the gating stages, and `p8b mark` records a build of the trunk in Git. Options: `--faults`, `--project DIR`, `--pack NAME`, `--book-dir DIR`, `--site-dir DIR`, and `--print` for `book`. `p8b --help` lists them. The stage commands and every option except `--project` are read from the stages themselves, so the help is always the list of what is built in.
+Each stage also runs alone: `p8b check`, `p8b test`, `p8b faults`, `p8b trunk`, `p8b book`, `p8b db`, `p8b site`. Two more commands are not stages: `p8b gate` runs only the gating stages, and `p8b mark` records a build of the trunk in Git. Options: `--faults`, `--project DIR`, `--pack NAME`, `--book-dir DIR`, `--site-dir DIR`, and `--print` for `book`. `p8b --help` lists them, and so does `--help` after any command, as in `p8b build --help`. The stage commands and every option except `--project` are read from the stages themselves, so the help is always the list of what is built in.
 
 `P8_OFFLINE=1` is read by the Python tool under the pack. It stops that tool from talking to origin. The core itself never uses the network.
 
@@ -42,19 +42,19 @@ Each stage also runs alone: `p8b check`, `p8b test`, `p8b faults`, `p8b trunk`, 
 
 | stage | gates | who does the work | what it does |
 |---|---|---|---|
-| `check` | yes | pack reports facts, core judges | The contract checks: no import across a missing arrow, no reaching behind an interface, the test cap for each surface, the quality limits. |
+| `check` | yes | pack reports facts, core judges | The contract checks: no import across a missing arrow, no reaching behind an interface, the test cap for each module, the cap on the lines of every tracked text file, the quality limits for functions. |
 | `test` | yes | pack | Runs the project's tests. |
 | `faults` | no | pack plants, core judges | Plants one fault at a time and records which tests catch it. The core then lists the faults no test caught and the tests that catch nothing of their own. About three minutes on the shop, so `build` skips it unless `--faults` is given. |
 | `trunk` | no | core | Counts the merges since the last clean trunk and, when a gate has failed, traces the break to a commit, a card and an agent. |
 | `book` | no | core | Regenerates the book from Git history into `<project>/.p8/book/`: an index, the schematic, the live clauses grouped by prefix, the acceptance stories (clauses whose id starts with `STORY` or `ACC`) and the decisions, read from the `Decision:` blocks of commit messages. A repository can hold several projects in one history. The book of one holds only its own clauses: a clause belongs to the project whose schematic lists its prefix, else to the project that holds the files its commit touched, else to the root project. The Decisions chapter is the same in every book of a repository, because a decision names no project. |
 | `db` | no | core | Rebuilds the facts file from Git history. |
-| `site` | no | core | Writes a static, read-only view of the project into `<project>/.p8/site/`: one data file and one page that draws it. |
+| `site` | no | core | Writes a static, read-only view of the project into `<project>/.p8/site/`: one data file and one page that draws it. Served from its site, the page also follows the agents' progress live. |
 
 ### Adding a stage
 
 A stage is one folder. It needs no edit to any other file of the core: no list of stages, no command list, no shared record of options and no shared test file.
 
-1. Make the folder `core/src/<name>/` and write `<name>.ml` with an `.mli` in it. At its top level it calls `Registry.register` once, with its name, the stages it runs after, one line for the help, the options and flags it reads, and `make`, which is given the project and the command line and returns the `Stage.t`. `core/src/check/check.ml` is the shortest example.
+1. Make the folder `core/src/<name>/` and write `<name>.ml` with an `.mli` in it. At its top level it calls `Registry.register` once, with its name, the stages it runs after, one line for the help, the options and flags it reads, whether it is opt-in, the flag under which its detail is its output, and `make`, which is given the project and the command line and returns the `Stage.t`. `core/src/check/check.ml` is the shortest example.
 2. Put its tests in `core/test/<name>/` with a `dune` file of their own:
 
         (test
@@ -68,8 +68,10 @@ That is all. `p8b <name>` now runs it, `p8b build` runs it in its place, and `p8
 
 - Order comes from `after` and never from where a file sits. Where `after` leaves a choice, stages run in order of name.
 - An option is read with `context.option "book-dir"` and a flag with `context.flag "print"`. Two stages may declare the same one, as `check`, `test`, `faults` and `trunk` all declare `--pack`. `Stages` holds what stages share, such as asking the language pack.
-- A stage that declares a flag with its own name is opt-in: `p8b build` skips it unless the flag is given. That is how `--faults` works.
-- A stage run alone with `--print` prints its detail and nothing else, and should write nothing. That is how `p8b book --print` works.
+- An option is declared as three words: its name, what its value is called, and one line of help. `("book-dir", "DIR", "write the book here")` reads `--book-dir DIR` in the help. A flag is a name and a line of help.
+- A stage whose entry says `opt_in = true` is skipped by `p8b build` unless the flag with the stage's name is given. The stage declares no such flag: it exists because the entry says opt-in. Asked for alone, the stage always runs. That is how `--faults` works.
+- An entry names one of its flags as `raw`, or none. Run alone with that flag, the stage prints its detail and nothing else, so the output can be piped, and it should write nothing. `book` says `raw = Some "print"`, and that is how `p8b book --print` works. A stage that names none prints its line as always.
+- The command line holds no convention about any stage. Everything it knows of one is in that stage's entry (`core/src/registry/registry.mli`).
 - `p8b` is linked with `-linkall` (`core/bin/dune`), because nothing refers to a stage by name. Without it OCaml would leave the stage's file out of the executable and it would never register.
 
 ### The facts file
@@ -88,11 +90,27 @@ The database is one plain file of JSON lines in v0: `<git dir>/p8/facts/<project
 
 - `data.json` holds everything the core knows about the project.
 - `data.js` assigns the same value to `window.P8_DATA`. A page opened from disk cannot fetch a local JSON file, so the page loads this one with a script tag.
-- `index.html` is the page. It is one file with its styles and script inside it. It loads no library and asks no server for anything. It is read-only and runs nothing.
+- `index.html` is the page. It is written as one file with its styles and scripts inside it. It loads no library, it is read-only and it runs nothing.
 
 The page draws the schematic from the data, with each box coloured by the status of its card and labelled with its owner. A tap on a box shows its card, owner, clauses, tests and fault score. A tap on an arrow shows the two modules and the clauses of the contract being depended on. Below that are the board in three columns, the stages of the last build, the fault results, the agents, the acceptance stories, the clauses and the settings.
 
-The page is kept as `core/site/index.html` and compiled into `p8b`, so the executable needs no file beside it to write a site.
+The first line of the page says when the data was built and from which commit. The second says whether progress is live.
+
+Each card on the board shows its status, its holder, its module with layer and tier, what that module uses and what uses it, and its surface: the modules the schematic names for the card, or its own module when it names none. A card in progress shows how long it has been in hand and its newest progress as a bar of step out of total, with the note, who flashed it and how long ago. Cards in play are shown in full. Done cards are folded into one line with their count.
+
+#### Live progress
+
+Agents flash where they are with `p8 progress`. Each flash is one small file for the agent on the signal branch, `p8-now`, in the project's folder. The data names that branch, the folder and the agents to read in its `signal` field.
+
+- Opened from disk, the page asks for nothing beyond its own `data.js`. It shows the progress the build recorded.
+- Served over http or https from `<owner>.github.io/<repo>/`, it reads `https://raw.githubusercontent.com/<owner>/<repo>/p8-now/<project>/<agent>.json` for each agent of the signal, at once and then every 30 seconds.
+- Served from anywhere else, add `?signal=<base url>` to the address. The page then reads `<base url>/<project>/<agent>.json` in the same way. Without it the page behaves as it does from disk.
+
+Only progress is live. Everything else on the page is as of the build, and the second line says so. A read that fails changes nothing on the page.
+
+#### The page in the source
+
+The page is kept in `core/site/` as several files, each under the cap on lines: `index.html` is the shell, `styles.css` the styles, and `base.js`, `schematic.js`, `detail.js`, `board.js`, `progress.js`, `sections.js` and `main.js` the script in parts. The rule in `core/src/site/dune` compiles them all into `p8b`, and the stage sets each part inside the shell, so what is written is still one file and the executable needs no file beside it. A new part is one line in the shell and two in that rule.
 
 The fields of the data:
 
@@ -102,18 +120,19 @@ The fields of the data:
 | `project` | name, package, about, status and tiers from the schematic |
 | `modules` | each module with layer, tier and prefix, and with its card, status and owner, its live clause ids, its recorded test runs, its tests and its fault score |
 | `arrows` | each allowed dependency as `from` and `to` |
-| `cards` | each card with its box, its status and owner from the board, when it was claimed and closed, and its commits |
+| `cards` | each card with its box, its `surface` as module names, its status and owner from the board, when it was claimed and closed, its commits, and `progress`: the last progress recorded for it (time, agent, step, of, note), or `null` |
 | `agents` | each agent with commits on the trunk, claims, closed cards, test runs and when it was last seen on the board |
 | `events` | the board's event log counted by kind, and every recorded test run |
 | `clauses` | live clauses grouped by prefix with the module that owns each prefix, superseded clauses, and acceptance stories |
 | `settings` | `.p8/config.json` as read |
 | `build.stages` | the stages that ran before `site` in this build, with result, seconds, role and summary. Empty when `p8b site` runs alone |
 | `trunk` | every recorded build of the trunk, the totals `merges` and `breaks`, and `last`, what this build found |
+| `signal` | what the page needs to follow progress: `branch` (`p8-now`), `project`, the folder on that branch, and `agents`, those with a file there when the site was built. The page asks for no other file |
 | `faults` | the latest fault results: planted and caught for each module, the faults no test caught and the tests that catch nothing of their own. `null` until `p8b faults` has run |
 
 The faults stage keeps its latest answer in `<git dir>/p8/facts/<project>.faults.json`. That file is what the site reads, so a build that skips the faults stage still shows the last results.
 
-To serve the site, copy the folder to any static host. Nothing in it depends on GitHub. A team that wants it on GitHub Pages adds two steps to its own workflow after the build: `actions/upload-pages-artifact` with `path: <project>/.p8/site`, and `actions/deploy-pages` in a job with `pages: write` and `id-token: write`. This repository's workflow does not deploy it. It uploads the folder as a build artifact with the book and the facts.
+To serve the site, copy the folder to any static host. Nothing in it depends on GitHub: on another host, live progress is turned on with `?signal=`. A team that wants it on GitHub Pages adds two steps to its own workflow after the build: `actions/upload-pages-artifact` with `path: <project>/.p8/site`, and `actions/deploy-pages` in a job with `pages: write` and `id-token: write`. This repository's workflow does not deploy it. It uploads the folder as a build artifact with the book and the facts.
 
 ## The one build of the trunk
 
@@ -179,7 +198,7 @@ Verified on a laptop, in a temporary repository with a bare repository as its or
         cli/              arguments read against the registry, build, job summary
       test/               one folder for each module that has tests, each with its own dune file
         support/          what the test programs share. It holds no test
-      site/index.html     the page of the site
+      site/               the page of the site: index.html, the shell, and its parts
       packs/python/       the Python pack
       ci/setup.sh         make a machine ready
       ci/publish.sh       after the central build: record it and push p8-builds and p8-good
@@ -196,7 +215,7 @@ Real, in OCaml:
 - Reading board events from the `p8-board` branch. The core only reads the board. The branches it writes are `p8-builds` and `p8-good`, and only through `p8b mark`. It uses the local branch, or `origin/p8-board` when there is no local one.
 - `book`, `db`, `site` and `trunk`, with the trace by bisect.
 - Running stages, timing them, gating, the exit code and the job summary.
-- The check. The pack reports plain facts about the code through its `facts` verb: imports, gating tests for each surface, functions. `Contract` judges them against the schematic and the settings, so the arrow rule, the interface rule, the test cap and the quality limits are written once for every language. `p8b check` writes nothing to the board. `core/test/contract/equivalence.sh` compares its verdict with `tools/p8.py check`.
+- The check. The pack reports plain facts about the code through its `facts` verb: each source file with its imports, each tracked test file with its count of tests, each tracked text file with its count of lines, and each function. `Contract` judges them against the schematic and the settings, so the arrow rule, the interface rule and the caps are written once for every language. The caps it judges, with what holds when a project sets nothing: six gating tests for a module, counted over every tracked test file in its homes (`testing.cap_per_surface`); 300 lines for any tracked text file, source or not, except the kinds `json` and `lock` (`quality.max_file_lines`, `quality.uncapped_kinds`); 40 lines and 10 branches for a function (`quality.max_function_lines`, `quality.max_branches`); typed parameters and returns (`quality.typed`). Facts that lack one of the four lists are refused, never judged as empty. `p8b check` writes nothing to the board. `core/test/contract/equivalence.sh` compares its verdict with `tools/p8.py check`.
 - The redundancy report from planted faults.
 
 Thin, to be replaced:
