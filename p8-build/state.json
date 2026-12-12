@@ -4,7 +4,7 @@
    "agent": "Kit",
    "card": "a-file-p8-wrote-is-not-an-edit",
    "claimed": 1797116081.471,
-   "last_sign_minutes_ago": 4.0,
+   "last_sign_minutes_ago": 4.1,
    "machine": 0.0,
    "minutes_in_hand": 16.2,
    "minutes_left": null,
@@ -27,7 +27,7 @@
    "claimed": 1797116089.298,
    "last_sign_minutes_ago": 4.9,
    "machine": 0.0,
-   "minutes_in_hand": 16.0,
+   "minutes_in_hand": 16.1,
    "minutes_left": null,
    "module": "process",
    "note": null,
@@ -39,13 +39,13 @@
    "surface": [
     "process"
    ],
-   "worked": 16.0
+   "worked": 16.1
   },
   {
    "agent": "Joss",
    "card": "one-count-of-the-founding-cards",
    "claimed": 1797116085.121,
-   "last_sign_minutes_ago": 4.6,
+   "last_sign_minutes_ago": 4.7,
    "machine": 0.0,
    "minutes_in_hand": 16.1,
    "minutes_left": null,
@@ -87,9 +87,9 @@
    "agent": "coord2",
    "card": "the-skills-say-what-agents-do",
    "claimed": 1797116088.762,
-   "last_sign_minutes_ago": 12.8,
+   "last_sign_minutes_ago": 12.9,
    "machine": 0.0,
-   "minutes_in_hand": 16.0,
+   "minutes_in_hand": 16.1,
    "minutes_left": null,
    "module": "skills",
    "note": null,
@@ -103,35 +103,35 @@
     "tool-cli",
     "tool-sync"
    ],
-   "worked": 16.0
+   "worked": 16.1
   },
   {
    "agent": "Vera",
    "card": "the-suite-costs-less",
    "claimed": 1797116067.578,
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.0,
    "machine": 2.8,
    "minutes_in_hand": 16.4,
    "minutes_left": null,
    "module": "tool-gitio",
    "note": "measured; git starts per board event and repeated fetches are the cost",
    "of": 4,
-   "reason": "the module tool-sync is held by coord2",
+   "reason": "its need on tools/p8lib/sync/__init__.py is unanswered",
    "staffed": 3.1,
-   "state": "working",
+   "state": "blocked",
    "step": 1,
    "surface": [
     "tool-gitio",
     "tool-record",
     "tool-stories"
    ],
-   "worked": 13.5
+   "worked": 13.6
   },
   {
    "agent": "Noa",
    "card": "the-core-tracer-names-nobody-it-cannot-prove",
    "machine": 1.3,
-   "minutes_ago": 0.4,
+   "minutes_ago": 0.5,
    "minutes_in_hand": 19.8,
    "staffed": 151.5,
    "state": "finished",
@@ -163,7 +163,7 @@
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 41 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/rules.json, held by Joss on card docs-say-what-the-tool-does, unclaimed for 340 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 3 needs on .p8/schematic.json, held by Joss on card docs-say-what-the-tool-does, unclaimed for 245 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 2 needs on tests/test_tool_story.py, held by Vera on card the-suite-costs-less, unclaimed for 181 minutes, past the 10 of flow.card_minutes. Asked by Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
+  "fault line: 2 needs on tests/test_tool_story.py, held by Vera on card the-suite-costs-less, unclaimed for 182 minutes, past the 10 of flow.card_minutes. Asked by Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, held by Joss on card one-count-of-the-founding-cards, unclaimed for 46 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 1 need on tools/p8_init.py, held by Joss on card one-count-of-the-founding-cards, unclaimed for 14 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Kit on card a-file-p8-wrote-is-not-an-edit, unclaimed for 253 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
@@ -177,7 +177,7 @@
   "fault line: the card the-skills-say-what-agents-do is in the hands of coord2, with no sign from coord2 for 12 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
-  "count": 29,
+  "count": 30,
   "oldest_minutes": 444.7
  },
  "open_unheld": [
@@ -214,9 +214,8 @@
  "working": [
   "Joss",
   "Kit",
-  "Lars",
-  "Vera"
+  "Lars"
  ],
- "written": 1797117050.7,
- "written_at": "2026-12-12 23:10:50 UTC"
+ "written": 1797117053.5,
+ "written_at": "2026-12-12 23:10:53 UTC"
 }
