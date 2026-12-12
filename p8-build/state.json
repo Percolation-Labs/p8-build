@@ -4,8 +4,8 @@
    "agent": "Eli",
    "card": "culprit-and-stale-needs",
    "claimed": 1797101578.296,
-   "last_sign_minutes_ago": 0.7,
-   "minutes_in_hand": 5.6,
+   "last_sign_minutes_ago": 0.8,
+   "minutes_in_hand": 5.8,
    "minutes_left": null,
    "module": "trunk",
    "note": "committed 5d866e9, verifying",
@@ -25,8 +25,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 10.9,
-   "minutes_in_hand": 83.8,
+   "last_sign_minutes_ago": 11.1,
+   "minutes_in_hand": 84.0,
    "minutes_left": null,
    "module": "ci",
    "note": "waiting on a dispatch I may not send",
@@ -42,8 +42,8 @@
    "agent": "Fay",
    "card": "minutes-and-git-starts",
    "claimed": 1797101819.888,
-   "last_sign_minutes_ago": 0.8,
-   "minutes_in_hand": 1.6,
+   "last_sign_minutes_ago": 0.9,
+   "minutes_in_hand": 1.7,
    "minutes_left": null,
    "module": "tool-record",
    "note": null,
@@ -62,8 +62,8 @@
    "agent": "Cy",
    "card": "workflows-and-single-reads",
    "claimed": 1797101585.42,
-   "last_sign_minutes_ago": 2.3,
-   "minutes_in_hand": 5.5,
+   "last_sign_minutes_ago": 2.5,
+   "minutes_in_hand": 5.6,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "needs taken, files opening",
@@ -78,16 +78,13 @@
   }
  ],
  "faults": [
-  "fault line: 1 files of the module ci were edited in place in the shared folder and never put: .github/workflows/p8-build.yml. Its holder Abe opens them as they stand: p8 open mac-acceptance <path>.",
-  "fault line: 1 files of the module tool-check were edited in place in the shared folder and never put: tools/p8lib/check/__init__.py. Its holder Cy opens them as they stand: p8 open workflows-and-single-reads <path>.",
-  "fault line: 2 files of the module tool-claim were edited in place in the shared folder and never put: tools/p8lib/claim/__init__.py, tools/p8lib/claim/cheaply.py. Its holder Cy opens them as they stand: p8 open workflows-and-single-reads <path>.",
   "fault line: the card mac-acceptance has been in the hands of Abe for 83 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 192 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
-  "fault line: 1 need on .p8/rules.json, held by Eli on card culprit-and-stale-needs, unclaimed for 87 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>"
+  "fault line: 1 need on .p8/rules.json, held by Eli on card culprit-and-stale-needs, unclaimed for 88 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 5,
-  "oldest_minutes": 192.4
+  "oldest_minutes": 192.6
  },
  "open_unheld": [],
  "project": "p8-build",
@@ -100,6 +97,6 @@
   "Cy",
   "Eli"
  ],
- "written": 1797101914.8,
- "written_at": "2026-12-12 18:58:34 UTC"
+ "written": 1797101923.6,
+ "written_at": "2026-12-12 18:58:43 UTC"
 }
