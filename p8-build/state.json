@@ -41,7 +41,7 @@
    "card": "release-in-the-docs",
    "claimed": 1797094319.255,
    "last_sign_minutes_ago": 1.8,
-   "minutes_in_hand": 2.6,
+   "minutes_in_hand": 2.7,
    "minutes_left": null,
    "module": "process",
    "note": "install followed, committing",
@@ -58,7 +58,7 @@
    "card": "site-acceptance",
    "claimed": 1797094037.474,
    "last_sign_minutes_ago": 0.4,
-   "minutes_in_hand": 7.3,
+   "minutes_in_hand": 7.4,
    "minutes_left": null,
    "module": "site",
    "note": "committing, then the acceptance",
@@ -123,6 +123,8 @@
  "faults": [
   "fault line: 1 files of the module contracts were edited in place in the shared folder and never put: .p8/contracts/philosophy.md. Nobody holds it.",
   "fault line: 1 files of the module process were edited in place in the shared folder and never put: .p8/schematic.json. Its holder Hal opens them as they stand: p8 open release-in-the-docs <path>.",
+  "fault line: 1 files of the module skills were edited in place in the shared folder and never put: skills/working-in-a-box.md. Its holder Fay opens them as they stand: p8 open founding-cards <path>.",
+  "fault line: 2 files of the module tool were edited in place in the shared folder and never put: tools/p8_founding.py, tools/plant_faults.py. Its holder Fay opens them as they stand: p8 open founding-cards <path>.",
   "fault line: 1 files of the module tool-cli were edited in place in the shared folder and never put: tools/p8lib/cli/__init__.py. Its holder Ivy opens them as they stand: p8 open state-in-one-file <path>.",
   "fault line: 1 files of the module tool-stories were edited in place in the shared folder and never put: tests/story_kit.py. Its holder Gus opens them as they stand: p8 open verify-in-budget <path>.",
   "fault line: 1 files of the module tool-sync were edited in place in the shared folder and never put: tests/tool-sync/test_state_story.py. Its holder Ivy opens them as they stand: p8 open state-in-one-file <path>.",
@@ -156,6 +158,6 @@
   "Gus",
   "Hal"
  ],
- "written": 1797094478.1,
+ "written": 1797094478.8,
  "written_at": "2026-12-12 16:54:38 UTC"
 }
