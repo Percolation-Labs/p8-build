@@ -4,9 +4,9 @@
    "agent": "Pim",
    "card": "a-new-project-gets-rules-that-can-fail",
    "claimed": 1797115841.187,
-   "last_sign_minutes_ago": 1.1,
+   "last_sign_minutes_ago": 1.2,
    "machine": 0.0,
-   "minutes_in_hand": 1.1,
+   "minutes_in_hand": 1.2,
    "minutes_left": null,
    "module": "tool",
    "note": null,
@@ -18,7 +18,7 @@
    "surface": [
     "tool"
    ],
-   "worked": 1.1
+   "worked": 1.2
   },
   {
    "agent": "Noa",
@@ -59,6 +59,7 @@
   "fault line: the card the-budget-is-really-load-proof is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-export-follows-a-rebase is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-first-join-waits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card the-schematic-holds-open-cards is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-site-reads-the-facts-once is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-suite-costs-less is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -70,9 +71,9 @@
   "fault line: 3 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 226 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 210 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 210 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
-  "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 162 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
+  "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 163 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, held by Pim on card a-new-project-gets-rules-that-can-fail, unclaimed for 27 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 233 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 234 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 139 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 145 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
@@ -104,6 +105,7 @@
   "the-export-follows-a-rebase",
   "the-first-join-waits",
   "the-launcher-refuses-an-old-python",
+  "the-schematic-holds-open-cards",
   "the-site-reads-the-facts-once",
   "the-suite-costs-less",
   "the-tool-judges-its-own-modules",
@@ -115,13 +117,13 @@
  "serves": 10,
  "trunk": {
   "build": null,
-  "commit": "91b32ce887273427c23f9108c95f31a6d9e47fd2",
-  "subject": "card: the site reads the board and the facts once for all cards"
+  "commit": "0a2bbd8b90a41ebd8e01c333228fd7c3d3eef8c1",
+  "subject": "card: the schematic holds the cards still to be done, and Git and the board hold the rest"
  },
  "working": [
   "Noa",
   "Pim"
  ],
- "written": 1797115908.6,
- "written_at": "2026-12-12 22:51:48 UTC"
+ "written": 1797115911.4,
+ "written_at": "2026-12-12 22:51:51 UTC"
 }
