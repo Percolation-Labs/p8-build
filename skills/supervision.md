@@ -18,7 +18,7 @@
 
 ## When a decision was wrong
 
-- A wrong decision becomes a postmortem. It says why the decision was made, what information was missing and what changes so the next agent decides better.
+- A wrong decision becomes a postmortem with five whys. See `postmortem.md`. It says why the decision was made, what information was missing and what changes so the next agent decides better.
 - It is never a reason to start asking permission. Asking all the time is friction, and friction is what this process removes.
 
 ## What still holds
