@@ -4,9 +4,9 @@
    "agent": "Nia",
    "card": "clauses-of-one-module",
    "claimed": 1797106078.43,
-   "last_sign_minutes_ago": 4.7,
+   "last_sign_minutes_ago": 4.8,
    "machine": 0.0,
-   "minutes_in_hand": 14.2,
+   "minutes_in_hand": 14.3,
    "minutes_left": null,
    "module": "tool-clauses",
    "note": "commit taken back on the 60s budget with two other suites running (109s); retrying once they end, with the story",
@@ -19,15 +19,15 @@
     "tool-clauses",
     "tool-cli"
    ],
-   "worked": 14.2
+   "worked": 14.3
   },
   {
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797106384.977,
-   "last_sign_minutes_ago": 6.7,
+   "last_sign_minutes_ago": 6.8,
    "machine": 2.9,
-   "minutes_in_hand": 9.1,
+   "minutes_in_hand": 9.2,
    "minutes_left": null,
    "module": "ci",
    "note": "install.sh bare path proved against the real v0.0.7, formula delivery proved against a bare origin, acceptance 14 of 14, branch pr/install-without-a-version pushed",
@@ -39,7 +39,7 @@
    "surface": [
     "ci"
    ],
-   "worked": 6.2
+   "worked": 6.3
   },
   {
    "agent": "Tam",
@@ -60,13 +60,13 @@
     "tool",
     "tool-stories"
    ],
-   "worked": 13.0
+   "worked": 13.1
   },
   {
    "agent": "trial-pr",
    "card": "pr-takes-a-bare-name",
    "claimed": 1797106826.458,
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "machine": 0.0,
    "minutes_in_hand": 1.8,
    "minutes_left": null,
@@ -88,7 +88,7 @@
    "claimed": 1797106078.776,
    "last_sign_minutes_ago": 0.6,
    "machine": 0.0,
-   "minutes_in_hand": 14.2,
+   "minutes_in_hand": 14.3,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "accept line proved in a throwaway project; committing",
@@ -100,7 +100,7 @@
    "surface": [
     "tool-claim"
    ],
-   "worked": 14.2
+   "worked": 14.3
   },
   {
    "agent": "trial-paths",
@@ -128,7 +128,7 @@
    "agent": "Jo",
    "card": "find-break-names-nobody-it-cannot-prove",
    "machine": 2.6,
-   "minutes_ago": 6.5,
+   "minutes_ago": 6.6,
    "minutes_in_hand": 15.6,
    "staffed": 1.1,
    "state": "finished",
@@ -138,7 +138,7 @@
    "agent": "Kit",
    "card": "the-site-stays-fast-as-cards-grow",
    "machine": 2.0,
-   "minutes_ago": 7.3,
+   "minutes_ago": 7.4,
    "minutes_in_hand": 14.8,
    "staffed": 1.1,
    "state": "finished",
@@ -158,7 +158,7 @@
   "fault line: 3 needs on no named file, in no module, unclaimed for 276 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 171 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 77 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 60 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
+  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 61 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Jo. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 60 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
   "fault line: 1 need on tests/test_tool_story.py, held by Tam on card modules-wait-for-their-card, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
@@ -201,6 +201,6 @@
   "trial-paths",
   "trial-pr"
  ],
- "written": 1797106932.4,
- "written_at": "2026-12-12 20:22:12 UTC"
+ "written": 1797106936.1,
+ "written_at": "2026-12-12 20:22:16 UTC"
 }
