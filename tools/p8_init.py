@@ -1,0 +1,141 @@
+"""p8 init: set up a new project that follows the P8 Build process.
+
+    p8 init DIR --package NAME --modules a,b,c
+
+Writes the schematic, the settings, the skills, one contract stub and one box for each module, and the board.
+The contracts are stubs. The design stage fills them in before any agent claims a card.
+"""
+import argparse, json, os, re, shutil, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+HOME = os.path.dirname(HERE)
+
+INTERFACE = '''"""Contract for {name}. The design stage writes this file. Agents read it and never change it.
+
+Build signature: {pkg}.{mod}._impl.build() -> {name}
+"""
+from typing import Protocol
+
+
+class {name}(Protocol):
+    """Replace this with the operations {name} offers. Each one needs a clause in the commit that adds it."""
+'''
+
+UTIL = '''import importlib
+import os
+
+import pytest
+
+# Gating runs test the real parts only. Set P8_FAKES=1 to check the fakes against the contracts as well.
+KINDS = ["fake", "real"] if os.environ.get("P8_FAKES") else ["real"]
+
+
+def real(module: str):
+    """The real build function of a module, or skip the test if that module is not built yet."""
+    try:
+        impl = importlib.import_module("{pkg}.%s._impl" % module)
+    except ModuleNotFoundError as e:
+        if e.name and e.name.startswith("{pkg}.%s" % module):
+            pytest.skip("%s is not built yet" % module)
+        raise
+    if not hasattr(impl, "build"):
+        pytest.skip("%s has no build() yet" % module)
+    return impl.build
+'''
+
+CONTRACT_TEST = '''"""Contract tests for {name}. Each docstring starts with the clause it tests."""
+from tests.util import real
+
+
+def test_{mod}_is_built():
+    """{prefix}-0: {mod} exposes build()."""
+    assert callable(real("{mod}"))
+'''
+
+README = '''# {project}
+
+A P8 Build project.
+
+- `.p8/schematic.json` is the source: modules, arrows and the cards on the board.
+- `.p8/skills/` holds the rules agents follow.
+- `{pkg}/<module>/interface.py` is a contract. `{pkg}/<module>/_impl/` is a box that one agent builds.
+
+Order of work: fill in the contracts and the arrows, write the fakes, then let agents claim cards.
+'''
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        f.write(text)
+
+
+def prefixes(mods):
+    out, seen = {}, set()
+    for m in mods:
+        p = re.sub(r"[^A-Z]", "", m.upper())[:3] or "MOD"
+        base, n = p, 2
+        while p in seen:
+            p, n = "%s%d" % (base, n), n + 1
+        seen.add(p)
+        out[m] = p
+    return out
+
+
+def main(argv):
+    ap = argparse.ArgumentParser(prog="p8 init")
+    ap.add_argument("dir")
+    ap.add_argument("--package", required=True)
+    ap.add_argument("--modules", required=True, help="comma separated, for example store,orders,api")
+    a = ap.parse_args(argv)
+    mods = [m.strip() for m in a.modules.split(",") if m.strip()]
+    ident = re.compile(r"^[a-z][a-z0-9_]*$")
+    for word in [a.package] + mods:
+        if not ident.match(word):
+            sys.exit("p8 init: %r is not a usable name. Use lower case letters, digits and underscores." % word)
+    if len(set(mods)) != len(mods):
+        sys.exit("p8 init: a module is listed twice")
+    root = os.path.abspath(a.dir)
+    if os.path.exists(os.path.join(root, ".p8")):
+        sys.exit("p8 init: %s is already a project" % root)
+    os.makedirs(root, exist_ok=True)
+    project = os.path.basename(root)
+    pre = prefixes(mods)
+    schematic = {
+        "name": project, "package": a.package,
+        "about": "This file is the source. Boxes are modules, arrows are allowed dependencies. Nothing may import across a missing arrow.",
+        "status": "draft, not signed off",
+        "modules": [{"id": m, "name": m.capitalize(), "layer": "domain", "tier": None, "prefix": pre[m]} for m in mods],
+        "arrows": [],
+        "cards": [{"id": m, "module": m, "title": "Build %s" % m,
+                   "box": ["%s/%s/_impl/*" % (a.package, m), "tests/%s/scratch_*" % m]} for m in mods],
+    }
+    write(os.path.join(root, ".p8", "schematic.json"), json.dumps(schematic, indent=2) + "\n")
+    write(os.path.join(root, ".p8", "config.json"), json.dumps({"testing": {
+        "mode": "after-interfaces",
+        "modes": {"as-you-go": "Agents may add gating tests while they build, inside the cap.",
+                  "after-interfaces": "Agents add no gating tests until the schematic is proven at its interfaces. Tests are then added to harden, only where there is risk."},
+        "cap_per_surface": 6}}, indent=2) + "\n")
+    shutil.copytree(os.path.join(HOME, "skills"), os.path.join(root, ".p8", "skills"))
+    write(os.path.join(root, a.package, "__init__.py"), "")
+    write(os.path.join(root, "fakes", "__init__.py"), '"""In-memory fakes, written from the contracts. Built code never imports this."""\n')
+    write(os.path.join(root, "tests", "__init__.py"), "")
+    write(os.path.join(root, "tests", "util.py"), UTIL.replace("{pkg}", a.package))
+    for m in mods:
+        write(os.path.join(root, a.package, m, "__init__.py"), "")
+        write(os.path.join(root, a.package, m, "interface.py"), INTERFACE.format(name=m.capitalize(), pkg=a.package, mod=m))
+        write(os.path.join(root, "tests", m, "__init__.py"), "")
+        write(os.path.join(root, "tests", m, "test_contract.py"), CONTRACT_TEST.format(name=m.capitalize(), mod=m, prefix=pre[m]))
+    write(os.path.join(root, ".gitignore"), "__pycache__/\n.pytest_cache/\n*.pyc\n")
+    if not os.path.exists(os.path.join(root, "README.md")):
+        write(os.path.join(root, "README.md"), README.format(project=project, pkg=a.package))
+    inside = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=root, capture_output=True, text=True)
+    if inside.returncode:
+        subprocess.run(["git", "init", "-q", "-b", "main"], cwd=root, check=True)
+    subprocess.run([sys.executable, os.path.join(HERE, "p8.py"), "init-board"], cwd=root, check=True)
+    print("project %s is ready in %s" % (project, root))
+    print("next: fill in the contracts under %s/, add the arrows to .p8/schematic.json, then commit the design." % a.package)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

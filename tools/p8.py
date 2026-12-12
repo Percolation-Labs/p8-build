@@ -6,6 +6,12 @@ The event log (.git/p8/events.jsonl) is the only state outside Git's object stor
 """
 import argparse, ast, fcntl, fnmatch, json, os, subprocess, sys, time
 
+if len(sys.argv) > 1 and sys.argv[1] == "init":  # the one command that runs before a project exists
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import p8_init
+    p8_init.main(sys.argv[2:])
+    sys.exit(0)
+
 def _git_out(*a):
     r = subprocess.run(["git", *a], capture_output=True, text=True)
     if r.returncode:
@@ -209,6 +215,9 @@ def cmd_done(a):
     if rc:
         print("\n".join(out.strip().splitlines()[-25:]))
         sys.exit("p8: contract tests fail, card stays open")
+    summary = out.strip().splitlines()[-1] if out.strip() else ""
+    if "skipped" in summary or "passed" not in summary:
+        sys.exit("p8: contract tests did not all run (%s). A skipped test proves nothing, card stays open" % summary)
     card["status"] = "done"
     write_card(a.card, card, sha)
     event("done", agent=a.agent, card=a.card)

@@ -12,6 +12,12 @@ This is v0. The core is a Python stand-in so the process can be tried today. The
 - `skills/` holds the rules agents follow: working in a box, spec commits, ADR pull requests and testing.
 - `examples/shop/` is the first project built under the process. Five agents built its five modules at once in one working directory.
 
+## Start a project
+
+    p8 init my-project --package myapp --modules store,orders,api
+
+This writes the schematic, the settings, the skills, a contract stub and a box for each module, and the board. Fill in the contracts and the arrows, commit the design, then let agents claim cards.
+
 ## Try it
 
     cd examples/shop
@@ -22,6 +28,8 @@ This is v0. The core is a Python stand-in so the process can be tried today. The
     python3 -m pytest tests
     python3 ../../tools/plant_faults.py
 
+The acceptance story for P8 Build itself runs from the top: `python3 -m pytest tests`.
+
 ## A project
 
 - `.p8/schematic.json` is the source. It names the package, the modules, the arrows between them and the cards on the board.
@@ -31,7 +39,6 @@ This is v0. The core is a Python stand-in so the process can be tried today. The
 
 ## Not here yet
 
-- An init command that sets up a new project from a template.
 - The book compiled from Git history.
 - The schematic as a signed-off drawing.
 - Boards for more than one project in a repository. Cards live under `refs/p8/cards/` for the whole repository.
