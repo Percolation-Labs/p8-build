@@ -57,8 +57,13 @@ val touched : string -> (string * string list) list
 val board_ref : string -> string option
 (** [refs/heads/p8-board] if it exists, else [refs/remotes/origin/p8-board], else none. Read only. *)
 
+val parse_batch : string -> string option list
+(** Pure. Reads the output of [git cat-file --batch]: one entry for each name the batch was asked about, in the
+    order asked, the contents of the object or none for a name it could not read. *)
+
 val board_cards : string -> project:string -> Jx.t list
-(** Each card file of one project as it stands at the tip of the board, sorted by path. Empty when there is no board. *)
+(** Each card file of one project as it stands at the tip of the board, sorted by path. Empty when there is no
+    board. Every card is read in one Git process, so a board of four hundred cards costs what one card costs. *)
 
 val event_of_body : string -> event option
 (** Pure. A board commit carries its event as one line of JSON at the start of the body. *)
