@@ -1717,6 +1717,15 @@
     "db"
    ],
    "accept": "A person serves the built site from GitHub Pages and it shows nothing of their user name or folder layout"
+  },
+  {
+   "id": "pr-takes-a-bare-name",
+   "module": "tool-delivery",
+   "title": "p8 pr refuses a branch name that already begins with pr/ instead of doubling it",
+   "surface": [
+    "tool-delivery"
+   ],
+   "accept": "An agent that passes pr/<name> is told to pass <name>, rather than pushing a branch called pr/pr/<name> that nobody can delete"
   }
  ]
 }
