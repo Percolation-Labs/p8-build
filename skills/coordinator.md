@@ -12,10 +12,10 @@ The coordinator is an agent. It builds nothing. It reads the record, cuts cards,
 Every few minutes, and after every agent reports:
 
 1. Read `p8 needs` and the fault lines of `p8 board`.
-2. Cut the smallest set of cards that covers the needs. This is judgement, so the tool does not do it. Several needs with one root are one card for the root. A need that is stale is closed with the reason.
+2. Cut the smallest set of cards that covers the needs. This is judgement, so the tool does not do it. Several needs with one root are one card for the root, and one need naming two roots is two cards, one decision each: a card with two decisions in it runs past its minutes and the fault reads as the agent's. A need that is stale is closed with the reason.
 3. Take the needs onto their cards with `p8 take`.
 4. Put an agent on every open card. An open card with no agent is a fault.
-5. Deliver what is finished.
+5. Deliver what is finished. A round of work in one workspace is one delivery, not one per agent: the agents share a trunk, so every branch carries the commits before it and a second branch asks the host to apply them twice. Nothing is cut while a branch is in flight, because a cut writes the schematic every branch touches.
 
 When a contract changes, cut the card for the join in the same step.
 
