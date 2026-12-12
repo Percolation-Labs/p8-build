@@ -1835,6 +1835,15 @@
     "trunk"
    ],
    "accept": "A person whose trunk goes red is never handed an innocent commit by the build itself, the way find-break no longer hands them one"
+  },
+  {
+   "id": "where-the-macos-minutes-go",
+   "module": "ci",
+   "title": "the acceptance says what each item cost, so the four minutes on macOS are read and not guessed",
+   "surface": [
+    "ci"
+   ],
+   "accept": "A person looking at a slow release run can see which acceptance item spent the time and on what, instead of being told a theory about process costs"
   }
  ]
 }
