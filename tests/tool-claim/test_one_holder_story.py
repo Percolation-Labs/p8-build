@@ -5,14 +5,15 @@ import os, subprocess, sys
 from story_kit import ENV, P8, designed, git, p8, run, schematic, status
 
 SILENT = ("import sys; sys.path.insert(0, %r); from p8lib.gitio import Args; from p8lib.claim.parking import hand_back; "
-          "hand_back(Args(card='root', agent='Jun', why='Cy was stopped mid-card'), {'state': 'silent', "
+          "hand_back(Args(card='root', agent='Jun', why='Cy was stopped mid-card'), {'state': 'blocked', "
           "'last_sign_minutes_ago': 26, 'step': 2, 'of': 5, 'note': 'measuring the event log'})" % os.path.dirname(P8))
 
 
 def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     """HOLD-1: a module has one holder at a time: claim and extend refuse a module that a card in play holds, and say who holds it.
     With HOLD-2, a nested project's files are never an outer card's, HOLD-3, a card with no commit does not close, and BACK-1,
-    the one escape from the rule: a card whose holder gave no sign past the target is handed back and its modules are free."""
+    the one escape from the rule: a card whose holder gave no sign past the target is handed back and its modules are free,
+    which with BACK-2 holds too for one that said what blocks it and then stopped."""
     a = designed(tmp_path, "store,orders")
     shop = os.path.join(a, "examples", "shop")
     p8(a, "init", shop, "--package", "shop", "--modules", "stock")
@@ -39,7 +40,6 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     assert status(a) == "M  examples/shop/tests/stock/__init__.py\n"  # Dee's staged file is still Dee's to commit
     assert "1 files" in p8(shop, "commit", "stock", "--agent", "Dee", "--no-verify", "-m", "stock: Dee's work")
     assert "no commit carries" not in run(a, "done", "root", "--agent", "Cy").stderr  # the card has its commit now
-    p8(a, "need", "README.md", "--agent", "Cy", "--why", "a line about the examples")  # BACK-2: Cy says what blocks it, and then stops
     # BACK-1: while Cy is being heard from, nobody takes its card from it
     r = run(a, "hand-back", "root", "--agent", "Jun", "--why", "Cy was stopped mid-card")
     assert r.returncode == 1 and "Cy holds root and gave a sign" in r.stderr and "p8 status measures it" in r.stderr
