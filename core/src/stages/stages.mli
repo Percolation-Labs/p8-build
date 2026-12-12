@@ -1,5 +1,5 @@
-(** What stages share, and the check and test stages, which register from here.
-    There is no list of stages: every stage registers itself, and the build is read from {!Registry}. *)
+(** What stages share. There is no list of stages and no stage here: every stage registers itself from its own
+    folder, and the build is read from {!Registry}. *)
 
 val pack_option : string * string
 (** The [--pack] option, declared by every stage that asks the language pack. *)

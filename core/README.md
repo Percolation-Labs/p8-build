@@ -52,16 +52,17 @@ Each stage also runs alone: `p8b check`, `p8b test`, `p8b faults`, `p8b trunk`, 
 
 ### Adding a stage
 
-A stage is one file. `check` and `test` are the exception: both register from `stages.ml`. A new stage needs no edit to any other file: no list of stages, no command list, no shared record of options and no shared test file.
+A stage is one folder. It needs no edit to any other file of the core: no list of stages, no command list, no shared record of options and no shared test file.
 
-1. Write `core/src/<name>.ml` with an `.mli`. At its top level it calls `Registry.register` once, with its name, the stages it runs after, one line for the help, the options and flags it reads, and `make`, which is given the project and the command line and returns the `Stage.t`. The last lines of `core/src/db.ml` are a short example.
+1. Make the folder `core/src/<name>/` and write `<name>.ml` with an `.mli` in it. At its top level it calls `Registry.register` once, with its name, the stages it runs after, one line for the help, the options and flags it reads, and `make`, which is given the project and the command line and returns the `Stage.t`. `core/src/check/check.ml` is the shortest example.
 2. Put its tests in `core/test/<name>/` with a `dune` file of their own:
 
         (test
          (name test_<name>)
-         (libraries p8core))
+         (libraries p8core support))
 
-   `core/test/decisions/` and `core/test/contract/` are built this way. `dune test --root core` finds the folder by itself.
+   Every module's tests are built this way. `support` is `core/test/support/`: one way to check and one way to end. `dune test --root core` finds the folder by itself.
+3. Draw the module in `.p8/schematic.json` with its two homes, `core/src/<name>` and `core/test/<name>`, and its arrows. Until then its files belong to no module and cannot be committed.
 
 That is all. `p8b <name>` now runs it, `p8b build` runs it in its place, and `p8b --help` lists it with its options.
 
@@ -155,32 +156,36 @@ Verified on a laptop, in a temporary repository with a bare repository as its or
 
     core/
       bin/main.ml         the executable
-      src/                the library, every module with its .mli
-        jx                small JSON readers
-        proc              run a command, read and write files
-        schematic         .p8/schematic.json and .p8/config.json
-        clause            clause lines and supersession (pure)
-        git               the trunk's commits and the board's events
-        pack              find a language pack and call it
-        faults            test redundancy from planted faults (pure), and the faults stage
-        stage             what a stage is, how it is timed and printed
-        registry          where stages announce themselves: build order, commands and options are read from it
-        contract          the rules of the check, judged from facts a pack reports (pure but for one call)
-        stages            what stages share (asking the pack, keeping a result), and the check and test stages
-        decisions         decision blocks in commit messages, and which project a clause belongs to (pure)
-        book              the chapters (pure), writing them, and the book stage
-        db                the facts (pure), writing them, and the db stage
-        trunk             merges since the last clean trunk, the trace of a break, the record of a build, and the trunk stage
-        site              the data of the site (pure), writing it, and the site stage
-        site_page         the page, compiled in from site/index.html
-        project           one project on disk
-        cli               arguments read against the registry, build, job summary
-      test/               tests for the pure parts, run by dune test. A stage's own tests are in test/<name>/
+      src/                the library. Each module is a folder holding its .ml and its .mli
+        jx/               small JSON readers
+        proc/             run a command, read and write files
+        schematic/        .p8/schematic.json and .p8/config.json
+        clause/           clause lines and supersession (pure)
+        git/              the trunk's commits and the board's events
+        pack/             find a language pack and call it
+        stage/            what a stage is, how it is timed and printed
+        project/          one project on disk
+        registry/         where stages announce themselves: build order, commands and options are read from it
+        stages/           what stages share: asking the pack, keeping a result
+        contract/         the rules of the check, judged from facts a pack reports (pure but for one call)
+        decisions/        decision blocks in commit messages, and which project a clause belongs to (pure)
+        check/            the check stage
+        test/             the test stage
+        faults/           test redundancy from planted faults (pure), and the faults stage
+        trunk/            merges since the last clean trunk, the trace of a break, the record of a build, and the trunk stage
+        book/             the chapters (pure), writing them, and the book stage
+        db/               the facts (pure), writing them, and the db stage
+        site/             the data of the site (pure), writing it, the site stage, and the rule that compiles the page in
+        cli/              arguments read against the registry, build, job summary
+      test/               one folder for each module that has tests, each with its own dune file
+        support/          what the test programs share. It holds no test
       site/index.html     the page of the site
       packs/python/       the Python pack
       ci/setup.sh         make a machine ready
       ci/publish.sh       after the central build: record it and push p8-builds and p8-good
       PROTOCOL.md         the pack protocol
+
+The folders under `src/` are not namespaces. `src/dune` says `(include_subdirs unqualified)`, so a module keeps its plain name wherever its folder is, and `Book` is still `Book`. A folder is there so that the schematic can give a module its files by naming one folder, with no file listed one by one.
 
 ## Real and stub
 
