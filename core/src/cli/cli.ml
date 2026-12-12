@@ -68,7 +68,7 @@ let summarise title reports =
   | _ -> ()
 
 let build entries (c : command) project =
-  let t0 = Unix.gettimeofday () in
+  let t0 = Unix.gettimeofday () and p0 = Stage.processor () in
   let context = context c project in
   let run earlier (e : Registry.entry) =
     let s = e.make context in
@@ -82,7 +82,8 @@ let build entries (c : command) project =
   let reports = List.fold_left run [] entries in
   let failed = Stage.gate_failed reports in
   let verdict = if failed = [] then "PASS" else "FAIL (" ^ String.concat ", " failed ^ ")" in
-  let title = Printf.sprintf "build %s %s in %.2fs" project.Project.schematic.name verdict (Unix.gettimeofday () -. t0) in
+  let times = Stage.times ~seconds:(Unix.gettimeofday () -. t0) ~cpu:(Stage.processor () -. p0) in
+  let title = Printf.sprintf "build %s %s in %s" project.Project.schematic.name verdict times in
   print_endline title;
   summarise title reports;
   if failed = [] then 0 else 1
