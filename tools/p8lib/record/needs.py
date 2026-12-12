@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from urllib.parse import quote
 
 from p8lib.gitio import Json, PROJECT, blob_at, git, tip
-from p8lib.record import Event, events
+from p8lib.record import Event, events, folder
 
 Taken = dict[str, dict[str, Json]]   # the needs taken on one path: the key of each need, with who took it, for which card and when
 
@@ -72,19 +72,13 @@ def read(e: Event, taken: Taken, given: list[Answer]) -> Need:
     verdict = ("refused" if "refused" in a.text else "taken in") if a else None
     return Need(key, agent, e.get("path"), str(e.get("why") or e.get("text") or ""), t, take.get("by"), take.get("card"), a.commit if a else None, verdict)
 
-def needs() -> list[Need]:
-    """Every need on the record, oldest first, with who took it and the commit that answered it. A need with no path
-    and one written before needs could be taken read the same as any other."""
+def needs(at: str | None = None) -> list[Need]:
+    """Every need on the record, oldest first, with who took it and the commit that answered it, as the board stands
+    now or stood at a commit. A need with no path and one written before needs could be taken read the same as any other."""
     given = answers()
-    takes: dict[str, Taken] = {}
-    out: list[Need] = []
-    for e in events():
-        path = e.get("path")
-        if e.get("kind") == "need":
-            if path and path not in takes:
-                takes[path] = taken_on(path)[1]
-            out.append(read(e, takes.get(path, {}) if path else {}, given))
-    return out
+    takes: dict[str, Taken] = {name: kept.get("taken", {}) for name, kept in folder(at or tip(), "%s/needs" % PROJECT).items()}
+    return [read(e, takes.get(quote(str(e["path"]), safe=""), {}) if e.get("path") else {}, given)
+            for e in events(at) if e.get("kind") == "need"]
 
 def tally(found: list[Need]) -> dict[str, tuple[int, int]]:
     """For each card, how many needs are attached to it and how many of those are answered."""

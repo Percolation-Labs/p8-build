@@ -12,6 +12,7 @@ from p8lib.sync import sync
 from p8lib.jurisdiction import box_leaks, box_of, in_box, tracked
 from p8lib.clauses import Clause, clauses
 from p8lib.heliograph import signals
+from p8lib.export.state import cmd_status as cmd_status  # the state file follows the board from the moment the tool is loaded
 
 def cmd_events(a: Args) -> None:
     """The record counted by kind, with the requests, collisions and commit waits."""
