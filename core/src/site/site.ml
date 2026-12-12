@@ -11,8 +11,10 @@ type inputs = {
   faults : (string list * Faults.fault list) option;
   trunk_builds : Git.event list;
   last_trunk : Jx.t option;
+  flashed : string list;
 }
 
+let signal_branch = "p8-now"
 let str s = `String s
 let strs l = `List (List.map str l)
 let opt_str = function Some s -> `String s | None -> `Null
@@ -42,12 +44,10 @@ let progress_json i card_id =
         [ ("t", `Float e.t); ("agent", opt_str e.agent); ("card", str card_id); ("step", of_flash "step"); ("of", of_flash "of");
           ("note", of_flash "note") ]
 
-(* What the page needs to follow the signal: the branch, the folder of this project on it, and one file name per agent.
-   An agent is anyone who has spoken on the board or holds a card. *)
+(* What the page needs to follow the signal: the branch, the folder of this project on it, and the agents to read.
+   Only an agent that has a file on the signal is named, so the page never asks for a file that is not there. *)
 let signal_json i =
-  let spoke = List.filter_map (fun (e : Git.event) -> e.agent) i.events in
-  let holds = List.filter_map (fun b -> Jx.str_opt b "owner") i.board in
-  `Assoc [ ("branch", str "p8-now"); ("project", str i.schematic.name); ("agents", strs (List.sort_uniq compare (spoke @ holds))) ]
+  `Assoc [ ("branch", str signal_branch); ("project", str i.schematic.name); ("agents", strs (List.sort_uniq compare i.flashed)) ]
 
 (* The modules a card works on, as the schematic file names them. A card that names none works on its own module. *)
 let surface_json (s : Schematic.t) (c : Schematic.card) =
@@ -152,6 +152,24 @@ let data i =
       ("clauses", clauses_json s i.clauses); ("settings", i.config.raw_config);
       ("build", `Assoc [ ("stages", `List (List.map stage_json i.stages)) ]); ("faults", faults_json i.faults); ("trunk", trunk_json i); ("signal", signal_json i) ]
 
+(* [s] with the first [sub] in it replaced by [by]. *)
+let replace_first ~sub ~by s =
+  let n = String.length sub in
+  let rec find i = if i + n > String.length s then None else if String.sub s i n = sub then Some i else find (i + 1) in
+  match find 0 with None -> s | Some i -> String.sub s 0 i ^ by ^ String.sub s (i + n) (String.length s - i - n)
+
+(* The shell names each part as a file, which is how the page is worked on. The page written holds them inside it. *)
+let inline ~shell ~parts =
+  let set page (name, text) =
+    let named, held =
+      if Filename.check_suffix name ".css" then (Printf.sprintf {|<link rel="stylesheet" href="%s">|} name, "<style>\n" ^ text ^ "</style>")
+      else (Printf.sprintf {|<script src="%s"></script>|} name, "<script>\n" ^ text ^ "</script>")
+    in
+    replace_first ~sub:named ~by:held page
+  in
+  List.fold_left set shell parts
+
+let page = inline ~shell:Site_page.shell ~parts:Site_page.parts
 let files = [ "data.json"; "data.js"; "index.html" ]
 let data_js j = "window.P8_DATA = " ^ Jx.to_line j ^ ";\n"
 
@@ -159,11 +177,21 @@ let write ~dir j =
   Proc.mkdir_p dir;
   Proc.write_file (Filename.concat dir "data.json") (Yojson.Safe.pretty_to_string j ^ "\n");
   Proc.write_file (Filename.concat dir "data.js") (data_js j);
-  Proc.write_file (Filename.concat dir "index.html") Site_page.html
+  Proc.write_file (Filename.concat dir "index.html") page
 
 let now_utc () =
   let t = Unix.gmtime (Unix.time ()) in
   Printf.sprintf "%04d-%02d-%02dT%02d:%02d:%02dZ" (t.tm_year + 1900) (t.tm_mon + 1) t.tm_mday t.tm_hour t.tm_min t.tm_sec
+
+(* The agents with a file in the project's folder on the signal branch. None when there is no signal. *)
+let flashed root ~project =
+  match Git.find_ref root signal_branch with
+  | None -> []
+  | Some r ->
+      let listing = Git.git root [ "ls-tree"; "--full-tree"; "--name-only"; r; project ^ "/" ] in
+      String.split_on_char '\n' listing.out
+      |> List.filter (fun p -> Filename.check_suffix p ".json")
+      |> List.map (fun p -> Filename.chop_suffix (Filename.basename p) ".json")
 
 let kept file = if Sys.file_exists file then Result.to_option (Jx.parse (Proc.read_file file)) else None
 
@@ -177,7 +205,7 @@ let stage (c : Registry.context) earlier =
         clauses = Git.clauses p.root; stages = earlier;
         faults = Option.map Faults.of_json (kept (Db.faults_path ~git_dir:p.git_dir ~project:name));
         trunk_builds = Git.events ~branch:"p8-builds" p.root ~project:name;
-        last_trunk = kept (Db.trunk_path ~git_dir:p.git_dir ~project:name) }
+        last_trunk = kept (Db.trunk_path ~git_dir:p.git_dir ~project:name); flashed = flashed p.root ~project:name }
   in
   let dir = Option.value (c.option "site-dir") ~default:(List.fold_left Filename.concat p.root [ ".p8"; "site" ]) in
   write ~dir j;

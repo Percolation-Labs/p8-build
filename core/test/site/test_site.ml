@@ -2,6 +2,11 @@
 open P8core
 open Support
 
+let has s sub =
+  let n = String.length sub in
+  let rec from i = i + n <= String.length s && (String.sub s i n = sub || from (i + 1)) in
+  from 0
+
 let site_tests () =
   let s = Result.get_ok (Schematic.of_string ~default_name:"x" schematic_text) in
   let ev body = Option.get (Git.event_of_body body) in
@@ -18,7 +23,7 @@ let site_tests () =
       stages = [ Stage.run stage ];
       faults = Some ([ "tests/stock/test_contract.py::test_a"; "tests/store/test_contract.py::test_b" ], [ fault "stock" [ "tests/stock/test_contract.py::test_a" ]; fault "stock" [] ]);
       trunk_builds = [ ev {|{"kind":"build","t":3.0,"commit":"c1","covered":4,"broke":false}|}; ev {|{"kind":"build","t":4.0,"commit":"c2","covered":6,"broke":true}|} ];
-      last_trunk = None }
+      last_trunk = None; flashed = [ "Mia"; "Bram" ] }
   in
   let d = Site.data inputs in
   let at path = List.fold_left Jx.field d path in
@@ -43,9 +48,14 @@ let site_tests () =
   check "a card carries the surface the schematic names for it"
     (Jx.strings (nth (Jx.field (Site.data { inputs with schematic = wide }) "cards") 0) "surface" = [ "a"; "b" ]);
   check "a card with no progress recorded has none" (Jx.field (nth (Jx.field (Site.data { inputs with events = [] }) "cards") 0) "progress" = `Null);
-  check "the signal names its branch, the project and every agent who spoke or holds a card"
-    (Jx.to_line (at [ "signal" ]) = {|{"branch":"p8-now","project":"shop","agents":["Bram"]}|}
-    && Jx.strings (Jx.field (Site.data { inputs with events = [] }) "signal") "agents" = [ "Bram" ]);
+  check "the signal names its branch, the project and only the agents with a file on it"
+    (Jx.to_line (at [ "signal" ]) = {|{"branch":"p8-now","project":"shop","agents":["Bram","Mia"]}|}
+    && Jx.strings (Jx.field (Site.data { inputs with flashed = [] }) "signal") "agents" = []);
+  check "a part the shell names is set inside the page, and a file that is no part stays named"
+    (Site.inline ~shell:{|<link rel="stylesheet" href="a.css"><script src="data.js"></script><script src="b.js"></script>|} ~parts:[ ("a.css", "p {}\n"); ("b.js", "go();\n") ]
+    = "<style>\np {}\n</style><script src=\"data.js\"></script><script>\ngo();\n</script>");
+  check "the page written names its data and none of its parts"
+    (has Site.page {|src="data.js"|} && List.for_all (fun (name, _) -> not (has Site.page ("\"" ^ name ^ "\""))) Site_page.parts);
   check "clauses are grouped by prefix with the module that owns each"
     (List.map (fun g -> (Jx.str g "prefix", Jx.str_opt g "module")) (Jx.list (at [ "clauses" ]) "live") = [ ("STK", Some "stock"); ("STO", Some "store"); ("STORY", None) ]);
   check "superseded clauses and stories are listed"
