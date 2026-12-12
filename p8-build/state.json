@@ -23,7 +23,7 @@
    "card": "release-acceptance",
    "claimed": 1797091180.644,
    "last_sign_minutes_ago": 6.9,
-   "minutes_in_hand": 79.4,
+   "minutes_in_hand": 79.5,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -56,7 +56,7 @@
   {
    "agent": "Gus",
    "card": "fewer-git-starts",
-   "minutes_ago": 0.8,
+   "minutes_ago": 0.9,
    "state": "finished"
   },
   {
@@ -69,23 +69,26 @@
  "faults": [
   "fault line: the card cost-flat-with-age has been in the hands of Ivy for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-acceptance has been in the hands of Abe for 79 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 3 needs on no named file, in no module, unclaimed for 92 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
+  "fault line: the card build-in-a-second is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: 3 needs on no named file, in no module, unclaimed for 93 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: the card cost-flat-with-age is in the hands of Ivy, with no sign from Ivy for 10 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
   "count": 9,
   "oldest_minutes": 93.0
  },
- "open_unheld": [],
+ "open_unheld": [
+  "build-in-a-second"
+ ],
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "77f3bca7e52ad39b3e4bceee8c7b134b870c5c09",
-  "subject": "tool-settings: edit.in_place is a declared setting, flag by default, and p8 set changes it"
+  "commit": "4c76cbec727476a76a81276facc4eeb121504aa6",
+  "subject": "card: The build of the shop takes about a second again"
  },
  "working": [
   "Abe"
  ],
- "written": 1797095946.9,
- "written_at": "2026-12-12 17:19:06 UTC"
+ "written": 1797095949.5,
+ "written_at": "2026-12-12 17:19:09 UTC"
 }
