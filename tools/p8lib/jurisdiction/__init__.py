@@ -161,8 +161,10 @@ def delta(agent: str | None) -> dict[str, list[Change]]:
     return out
 
 def tracked() -> list[str]:
-    """Every file of the project that Git tracks, as a path from the project root."""
-    found = [local(f) for f in git("ls-files", "--full-name").stdout.splitlines()]
+    """Every file of the project a commit holds or could take, as a path from the project root: the ones Git tracks
+    and the new ones it does not ignore. A file that no commit holds yet, a taken-back commit's among them, is
+    judged like any other, so no cap is dodged by a file that was never staged."""
+    found = [local(f) for f in git("ls-files", "--full-name", "--cached", "--others", "--exclude-standard").stdout.splitlines()]
     return [f for f in found if f is not None and nested_in(f) is None]
 
 def schematic_at(commit: str) -> Json | None:

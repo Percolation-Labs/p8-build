@@ -24,6 +24,9 @@ def put_only(card: str, agent: str, paths: list[str]) -> list[str]:
             print("%s: edited in place in the shared folder, never put%s" % (p, ", not committed" if stop else ""))
         event("in_place", agent=agent, card=card, paths=loose)
         print("p8: the shared folder holds finished files only. Open a file with p8 open %s <path>, edit the copy and p8 put it." % card)
+        if not stop:
+            print("p8: this is a warning and the commit goes ahead with these files, because edit.in_place is flag. "
+                  "When the project sets it to refuse, a commit takes only files that were put.")
         if stop:
             print("p8: nothing was committed, because edit.in_place is refuse. p8 open takes each of these as it stands.")
             sys.exit(4)

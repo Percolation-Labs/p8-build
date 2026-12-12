@@ -71,6 +71,8 @@ def test_a_commit_takes_what_was_put_and_a_follow_lands_the_trunk(tmp_path):
     assert r.returncode == 4 and "never put, not committed" in r.stdout
     scratch(a, "store", impl, BUILD % ("Store", "store"))
     p8(a, "put", "store", "--agent", "Ada")
+    with open(os.path.join(a, ".git", "index.lock"), "w"):  # TXN-9: another agent's Git command holds the index for a moment
+        subprocess.Popen(["sh", "-c", "sleep 1; rm -f .git/index.lock"], cwd=a)
     assert "committed" in p8(a, "commit", "store", "--agent", "Ada", "-m", "store: build") and not os.path.exists(scratch(a, "store", impl))
     assert subprocess.run(["git", "show", "--name-only", "--format=", "HEAD"], cwd=a, capture_output=True, text=True).stdout.split() == [impl]
     git(a, "push", "-q", "origin", "main")

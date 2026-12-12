@@ -1,18 +1,18 @@
 """Story of the jurisdiction module: every file has one module, by a path or a folder and never a pattern."""
 import os
 
-from story_kit import git, p8, project, schematic
+from story_kit import p8, project, schematic
 
 
 def test_every_file_belongs_to_one_module(tmp_path):
-    """SRF-5: p8 check fails when a tracked file belongs to no module or to more than one."""
+    """SRF-5: p8 check fails when a tracked file belongs to no module or to more than one.
+    With TXN-8, a new file no commit holds yet is judged like a tracked one, so a file that was never staged dodges nothing."""
     a = project(tmp_path)
     p8(a, "check")  # a new project has no hole and no pattern
     assert "module store, card store, held by Ada" in p8(a, "who", "demo/store/_impl/__init__.py")
     assert "a hole in the schematic" in p8(a, "who", "notes.txt")
     with open(os.path.join(a, "notes.txt"), "w") as f:
         f.write("a file the schematic does not know\n")
-    git(a, "add", "notes.txt")
     assert "notes.txt: in no module" in p8(a, "check", ok=False)
     schematic(a, lambda s: s["modules"][0]["files"].append("notes.txt"))
     p8(a, "check")
