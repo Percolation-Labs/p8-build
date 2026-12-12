@@ -16,7 +16,7 @@ def card_path(cid: str) -> str:
 
 SAY: dict[str, str] = {
     "claim": "{agent} claimed {card}", "done": "{agent} closed {card}", "commit": "{agent} committed {commit} on {card}",
-    "need": "{agent} asked for {path}", "occupied": "{agent} found {holder} already on {card}",
+    "need": "{agent} asked for {path}", "take": "{agent} took {needs} needs on {path} for card {card}", "occupied": "{agent} found {holder} already on {card}",
     "test": "{agent} ran the {module} tests", "check": "schematic check, {violations} problems",
     "unowned_dirty": "{agent} saw changes in no box", "open": "card {card} opened",
     "setting": "setting {key} is now {value}", "pr": "pull request {name}: {title}",

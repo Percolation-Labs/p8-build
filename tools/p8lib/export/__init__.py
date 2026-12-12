@@ -7,6 +7,7 @@ from typing import Callable
 
 from p8lib.gitio import Args, Json, PROJECT, git, schematic
 from p8lib.record import Card, Event, all_cards, event, events
+from p8lib.record.needs import needs, tally
 from p8lib.sync import sync
 from p8lib.jurisdiction import box_leaks, box_of, in_box, tracked
 from p8lib.clauses import Clause, clauses
@@ -69,6 +70,7 @@ class BoardData:
     overlaps: dict[str, list[dict[str, Json]]]
     flashes: dict[str, Json]
     t0: float | None
+    needs: dict[str, tuple[int, int]]
 
     def rel(self, t: float) -> float | None:
         """A time as seconds since the first claim on the board."""
@@ -120,6 +122,7 @@ def card_view(cid: str, c: Card, d: BoardData) -> dict[str, Json]:
         "commits": [{"sha": e["commit"], "subject": d.subjects.get(e["commit"], ""), "files": e["files"]} for e in mine if e["kind"] == "commit"],
         "clauses": sorted(k for k in d.live_clauses if k.startswith(module.get("prefix", "?") + "-")),
         "tests": test_runs(c["module"], d.events),
+        "needs": {"attached": d.needs.get(cid, (0, 0))[0], "answered": d.needs.get(cid, (0, 0))[1]},
     }
 
 def agents_view(cards: dict[str, Card]) -> list[dict[str, Json]]:
@@ -150,7 +153,7 @@ def cmd_export_board(a: Args) -> None:
     cards = {k: c for k, c in all_cards().items() if c["status"] != "parked"}
     subjects = dict(l.split("|", 1) for l in git("log", "--format=%h|%s").stdout.splitlines())
     claims = [e["t"] for e in ev if e["kind"] == "claim"]
-    d = BoardData(schematic(), ev, clauses()[0], subjects, box_overlaps(cards), signals(), min(claims) if claims else None)
+    d = BoardData(schematic(), ev, clauses()[0], subjects, box_overlaps(cards), signals(), min(claims) if claims else None, tally(needs()))
     print(json.dumps({
         "project": PROJECT, "generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
         "columns": [{"status": "open", "name": "Open"}, {"status": "doing", "name": "In progress"}, {"status": "done", "name": "Done"}],

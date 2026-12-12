@@ -12,6 +12,7 @@ from p8lib.check import cmd_check
 from p8lib.claim import (
     cmd_audit, cmd_board, cmd_claim, cmd_commit, cmd_decide, cmd_delta, cmd_done, cmd_extend, cmd_init_board, cmd_need,
     cmd_park, cmd_roadmap, cmd_test, cmd_who)
+from p8lib.claim.taking import cmd_needs, cmd_take
 from p8lib.delivery import cmd_find_break, cmd_follow, cmd_guard, cmd_pr, cmd_verify
 from p8lib.heliograph import cmd_hear, cmd_progress, cmd_say
 from p8lib.export import cmd_events, cmd_export_board, cmd_retro
@@ -34,6 +35,8 @@ def board_commands() -> list[Command]:
         ("who", cmd_who, [("path", {})]),
         ("delta", cmd_delta, [("--agent", {"default": None})]),
         ("need", cmd_need, [("path", {}), A, ("--why", {"required": True})]),
+        ("needs", cmd_needs, [("--all", {"action": "store_true"}), ("--json", {"action": "store_true"})]),
+        ("take", cmd_take, [("path", {}), A, ("--card", {"default": None})]),
         ("commit", cmd_commit, [("card", {}), A, ("-m", {"dest": "message", "required": True}), ("--clauses", {"default": ""}), ("--verify", {"action": argparse.BooleanOptionalAction, "default": None}), ("--leave-unowned", {"action": "store_true"})]),
         ("test", cmd_test, [("module", {}), A]),
         ("done", cmd_done, [("card", {}), A]),
