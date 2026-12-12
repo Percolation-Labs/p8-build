@@ -49,13 +49,18 @@ let signal_json i =
   let holds = List.filter_map (fun b -> Jx.str_opt b "owner") i.board in
   `Assoc [ ("branch", str "p8-now"); ("project", str i.schematic.name); ("agents", strs (List.sort_uniq compare (spoke @ holds))) ]
 
+(* The modules a card works on, as the schematic file names them. A card that names none works on its own module. *)
+let surface_json (s : Schematic.t) (c : Schematic.card) =
+  let drawn = List.find_opt (fun j -> Jx.str_opt j "id" = Some c.card_id) (Jx.list s.raw "cards") in
+  match Option.map (fun j -> Jx.strings j "surface") drawn with Some (_ :: _ as named) -> strs named | _ -> strs [ c.module_id ]
+
 (* A card as the schematic draws it, with its state from the board and its times from the event log. *)
 let card_json i (c : Schematic.card) =
   let on_board = List.find_opt (fun b -> Jx.str_opt b "id" = Some c.card_id) i.board in
   let fact = List.find_opt (fun f -> Jx.str_opt f "card" = Some c.card_id) (facts_of "card" (Db.facts ~trunk:[] ~events:i.events ())) in
   let from src key = match src with Some j -> Jx.field j key | None -> `Null in
   `Assoc
-    [ ("id", str c.card_id); ("module", str c.module_id); ("title", str c.title); ("box", strs c.box);
+    [ ("id", str c.card_id); ("module", str c.module_id); ("title", str c.title); ("box", strs c.box); ("surface", surface_json i.schematic c);
       ("status", str (match on_board with Some b -> Jx.str ~default:"open" b "status" | None -> "open"));
       ("owner", from on_board "owner"); ("claimed", from fact "claimed"); ("done", from fact "done");
       ("secs", from fact "secs"); ("commits", match fact with Some f -> Jx.field f "commits" | None -> `Int 0);
