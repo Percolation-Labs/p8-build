@@ -41,7 +41,7 @@
    "card": "release-acceptance",
    "claimed": 1797091180.644,
    "last_sign_minutes_ago": 5.4,
-   "minutes_in_hand": 47.5,
+   "minutes_in_hand": 47.6,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -57,8 +57,8 @@
    "agent": "Hal",
    "card": "schematic-matches-tool",
    "claimed": 1797092508.148,
-   "last_sign_minutes_ago": 10.1,
-   "minutes_in_hand": 25.4,
+   "last_sign_minutes_ago": 10.2,
+   "minutes_in_hand": 25.5,
    "minutes_left": null,
    "module": "process",
    "note": "committing",
@@ -74,7 +74,7 @@
    "agent": "Cy",
    "card": "scratch-then-put",
    "claimed": 1797092398.442,
-   "last_sign_minutes_ago": 3.3,
+   "last_sign_minutes_ago": 3.4,
    "minutes_in_hand": 27.3,
    "minutes_left": null,
    "module": "tool-delivery",
@@ -90,11 +90,28 @@
    ]
   },
   {
+   "agent": "Eli",
+   "card": "site-acceptance",
+   "claimed": 1797094037.474,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "site",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "site"
+   ]
+  },
+  {
    "agent": "Ivy",
    "card": "state-in-one-file",
    "claimed": 1797092688.872,
-   "last_sign_minutes_ago": 0.1,
-   "minutes_in_hand": 22.4,
+   "last_sign_minutes_ago": 0.2,
+   "minutes_in_hand": 22.5,
    "minutes_left": null,
    "module": "tool-record",
    "note": "committing; p8 status waits on two lines in cli",
@@ -112,8 +129,8 @@
    "agent": "Gus",
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
-   "last_sign_minutes_ago": 13.1,
-   "minutes_in_hand": 13.2,
+   "last_sign_minutes_ago": 13.2,
+   "minutes_in_hand": 13.3,
    "minutes_left": null,
    "module": "tool-stories",
    "note": "measuring where verify's time goes",
@@ -124,12 +141,6 @@
    "surface": [
     "tool-stories"
    ]
-  },
-  {
-   "agent": "Eli",
-   "card": "pack-facts-whole-project",
-   "minutes_ago": 0.0,
-   "state": "finished"
   }
  ],
  "faults": [
@@ -144,7 +155,6 @@
   "fault line: the card state-in-one-file has been in the hands of Ivy for 22 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card verify-in-budget has been in the hands of Gus for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-in-the-docs is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card site-acceptance is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 61 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: the card schematic-matches-tool is in the hands of Hal, with no sign from Hal for 10 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on.",
   "fault line: the card verify-in-budget is in the hands of Gus, with no sign from Gus for 13 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
@@ -154,8 +164,7 @@
   "oldest_minutes": 61.1
  },
  "open_unheld": [
-  "release-in-the-docs",
-  "site-acceptance"
+  "release-in-the-docs"
  ],
  "project": "p8-build",
  "trunk": {
@@ -167,8 +176,9 @@
   "Abe",
   "Cy",
   "Dara",
+  "Eli",
   "Ivy"
  ],
- "written": 1797094033.5,
- "written_at": "2026-12-12 16:47:13 UTC"
+ "written": 1797094037.5,
+ "written_at": "2026-12-12 16:47:17 UTC"
 }
