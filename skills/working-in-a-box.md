@@ -4,10 +4,11 @@ You share one working directory and one trunk with other agents. Nobody has a pr
 
 ## Before you touch anything
 
+0. Read `supervision.md`. You decide and carry on. You do not wait for permission.
 0. Run `p8 settings` and read `settings.md`, `code-quality.md` and the language pack. Code quality comes before features.
 1. Read `.p8/schematic.json`. Find your module and its arrows.
 2. Run `p8 board`, then `p8 claim <card> --agent <you>`. The claim prints your box.
-3. If the claim says the card is occupied, stop and report. Do not work on it.
+3. If the claim says the card is occupied, do not work on it. Take other work from the board.
 
 ## Your box
 
@@ -16,7 +17,7 @@ You share one working directory and one trunk with other agents. Nobody has a pr
 - You never edit an `interface.py`, anything in `fakes/`, any `test_contract.py`, `.p8/`, `tools/` or another module's files.
 - If you believe you need a change outside your box, run
   `p8 need <path> --agent <you> --why "<one sentence>"`
-  and then work around it or stop. Do not make the change. That request is how the system learns the drawing is wrong.
+  and then work around it or take other work. Do not make the change. That request is how the system learns the drawing is wrong.
 
 ## Building
 

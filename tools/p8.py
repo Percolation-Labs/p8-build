@@ -159,7 +159,8 @@ SAY = {"claim": "{agent} claimed {card}", "done": "{agent} closed {card}", "comm
        "unowned_dirty": "{agent} saw changes in no box", "open": "card {card} opened",
        "setting": "setting {key} is now {value}", "pr": "pull request {name}: {title}",
        "break_found": "the break was traced to commit {commit}",
-       "follow": "the workspace followed main on origin to {onto}"}
+       "follow": "the workspace followed main on origin to {onto}",
+       "decision": "{agent} decided: {what}", "retro": "retro held, {items} items reviewed"}
 
 def record(kind, _files=None, _guard=None, **fields):
     """Add one event to the board, with any card files it changes. guard(tip) may refuse. Returns False if refused."""
@@ -642,6 +643,32 @@ def cmd_follow(a):
     event("follow", onto=theirs[:8], replayed=len(later))
     print("main now sits on origin (%s) with %d local commits replayed on top" % (theirs[:8], len(later)))
 
+def cmd_decide(a):
+    """An agent records a choice it made on its own, so the supervisor can review it at the retro."""
+    event("decision", agent=a.agent, what=a.what, why=a.why)
+    sync()
+    print("recorded. Carry on.")
+
+def cmd_retro(a):
+    """What to bring to the meeting between the supervisor and the agents: everything since the last retro."""
+    ev = events()
+    last = max([i for i, e in enumerate(ev) if e["kind"] == "retro"], default=-1)
+    since = ev[last + 1:]
+    groups = [("Decisions agents made", "decision", lambda e: "%s: %s. Why: %s" % (e["agent"], e["what"], e["why"])),
+              ("Requests outside a box", "need", lambda e: "%s wanted %s. Why: %s" % (e["agent"], e["path"], e["why"])),
+              ("Cards found occupied", "occupied", lambda e: "%s found %s on %s" % (e["agent"], e.get("holder"), e["card"])),
+              ("Breaks traced", "break_found", lambda e: "commit %s, card %s" % (e["commit"], e.get("card"))),
+              ("Settings changed", "setting", lambda e: "%s = %s" % (e["key"], json.dumps(e["value"])))]
+    for title, kind, line in groups:
+        rows = [line(e) for e in since if e["kind"] == kind]
+        print("%s: %d" % (title, len(rows)))
+        for r in rows:
+            print("  - " + r)
+    if a.close:
+        event("retro", items=sum(e["kind"] in [g[1] for g in groups] for e in since))
+        sync()
+        print("retro closed. The next one starts from here.")
+
 def cmd_sync(a):
     dropped = sync()
     for d in dropped:
@@ -726,6 +753,8 @@ def main():
     add("sync", cmd_sync)
     add("find-break", cmd_find_break, ("--good", {"default": None}), ("--tests", {"default": "tests"}))
     add("follow", cmd_follow)
+    add("decide", cmd_decide, A, ("--what", {"required": True}), ("--why", {"required": True}))
+    add("retro", cmd_retro, ("--close", {"action": "store_true"}))
     add("settings", cmd_settings)
     add("set", cmd_set, ("key", {}), ("value", {}))
     add("guard", cmd_guard)
