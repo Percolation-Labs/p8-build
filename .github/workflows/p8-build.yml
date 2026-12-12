@@ -3,10 +3,11 @@ name: p8-build
 # The runner does what a developer does: core/ci/setup.sh, then `p8b build` in the project.
 # There is no build logic in this file. If the runner needs something, it goes in the tool or in core/ci.
 
+# Cost: runs only for pull requests, never twice for the same branch, never for text-only changes,
+# and stops at ten minutes. OCaml comes from the runner's own package manager, which takes seconds.
 on:
-  push:
-    branches: [main]
   pull_request:
+    paths-ignore: ["**.md", "adr/**", "docs/**", "skills/**"]
   workflow_dispatch:
 
 permissions:
@@ -20,20 +21,11 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0   # the book and the facts are rebuilt from the whole history
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - uses: ocaml/setup-ocaml@v3   # caches the opam switch between runs
-        with:
-          ocaml-compiler: "4.14"
-          dune-cache: true
 
       - name: Set up (build p8b, pytest, board branch)
         run: core/ci/setup.sh
@@ -51,6 +43,7 @@ jobs:
           name: p8-book-and-facts
           include-hidden-files: true
           if-no-files-found: warn
+          retention-days: 3
           path: |
             examples/shop/.p8/book/
             .git/p8/facts/

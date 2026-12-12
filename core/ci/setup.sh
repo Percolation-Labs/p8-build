@@ -6,18 +6,25 @@ set -eu
 core="$(cd "$(dirname "$0")/.." && pwd)"
 repo="$(cd "$core/.." && pwd)"
 
-# OCaml: through opam when opam is there (the runner), else whatever dune is on the path (apt on a laptop).
-if command -v opam >/dev/null 2>&1; then
+# OCaml and pytest come from the system package manager when they are missing. That takes seconds,
+# where building a compiler through opam takes minutes of paid runner time. opam is used only if it is
+# already there and dune is not.
+if ! command -v dune >/dev/null 2>&1 && ! command -v opam >/dev/null 2>&1 && command -v apt-get >/dev/null 2>&1; then
+  sudo="" ; [ "$(id -u)" -eq 0 ] || sudo="sudo"
+  $sudo apt-get update -qq
+  $sudo apt-get install -y -qq --no-install-recommends ocaml-nox ocaml-dune ocaml-findlib libyojson-ocaml-dev python3-pytest
+fi
+if command -v dune >/dev/null 2>&1; then
+  dune="dune"
+else
   opam install --yes --deps-only "$core"
   dune="opam exec -- dune"
-else
-  dune="dune"
 fi
 $dune build --root "$core" @install
 $dune test --root "$core"
 
 # The Python pack runs the project's tests with pytest.
-python3 -c "import pytest" 2>/dev/null || python3 -m pip install --quiet pytest
+python3 -c "import pytest" 2>/dev/null || python3 -m pip install --quiet pytest || python3 -m pip install --quiet --break-system-packages pytest
 
 # The book and the facts are rebuilt from the board branch. A fresh clone has it only on origin.
 if [ -z "${P8_OFFLINE:-}" ] && git -C "$repo" remote get-url origin >/dev/null 2>&1; then
