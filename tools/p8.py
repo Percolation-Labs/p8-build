@@ -27,6 +27,7 @@ def _pre_push() -> None:
     sys.exit(0)
 
 OUTSIDE = """usage: p8 init DIR --package NAME --modules a,b,c
+       p8 init DIR             a project from a name alone, with its founding as the first cards
        p8 <command> ...        from inside a project
 
 This folder is not inside a P8 Build project, so only init can run here. It makes one in DIR: the schematic,
@@ -55,6 +56,8 @@ def main() -> None:
         import p8_init
         p8_init.main(sys.argv[2:])
         sys.exit(0)
+    from p8_founding import gate
+    gate(sys.argv[1:])
     _the_tool()
 
 if __name__ == "__main__":
