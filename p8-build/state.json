@@ -1,11 +1,28 @@
 {
  "agents": [
   {
+   "agent": "Dara",
+   "card": "core-readme-live-page",
+   "claimed": 1797094029.74,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "core",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "core"
+   ]
+  },
+  {
    "agent": "Fay",
    "card": "founding-cards",
    "claimed": 1797093754.258,
-   "last_sign_minutes_ago": 0.5,
-   "minutes_in_hand": 4.5,
+   "last_sign_minutes_ago": 0.6,
+   "minutes_in_hand": 4.6,
    "minutes_left": null,
    "module": "tool",
    "note": "designing: name-only init, six cards in schematic",
@@ -23,8 +40,8 @@
    "agent": "Eli",
    "card": "pack-facts-whole-project",
    "claimed": 1797092510.83,
-   "last_sign_minutes_ago": 3.6,
-   "minutes_in_hand": 25.2,
+   "last_sign_minutes_ago": 3.7,
+   "minutes_in_hand": 25.3,
    "minutes_left": null,
    "module": "pack",
    "note": "acceptance rerun",
@@ -41,8 +58,8 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 5.2,
-   "minutes_in_hand": 47.4,
+   "last_sign_minutes_ago": 5.3,
+   "minutes_in_hand": 47.5,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -59,13 +76,13 @@
    "card": "schematic-matches-tool",
    "claimed": 1797092508.148,
    "last_sign_minutes_ago": 10.0,
-   "minutes_in_hand": 25.3,
+   "minutes_in_hand": 25.4,
    "minutes_left": null,
    "module": "process",
    "note": "committing",
    "of": 4,
    "reason": null,
-   "state": "working",
+   "state": "silent",
    "step": 3,
    "surface": [
     "process"
@@ -75,8 +92,8 @@
    "agent": "Cy",
    "card": "scratch-then-put",
    "claimed": 1797092398.442,
-   "last_sign_minutes_ago": 3.2,
-   "minutes_in_hand": 27.1,
+   "last_sign_minutes_ago": 3.3,
+   "minutes_in_hand": 27.2,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "transaction put, committing the commit side",
@@ -94,7 +111,7 @@
    "agent": "Ivy",
    "card": "state-in-one-file",
    "claimed": 1797092688.872,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "minutes_in_hand": 22.3,
    "minutes_left": null,
    "module": "tool-record",
@@ -114,7 +131,7 @@
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
    "last_sign_minutes_ago": 13.0,
-   "minutes_in_hand": 13.1,
+   "minutes_in_hand": 13.2,
    "minutes_left": null,
    "module": "tool-stories",
    "note": "measuring where verify's time goes",
@@ -125,12 +142,6 @@
    "surface": [
     "tool-stories"
    ]
-  },
-  {
-   "agent": "Dara",
-   "card": "registry-entry-complete",
-   "minutes_ago": 0.3,
-   "state": "finished"
   }
  ],
  "faults": [
@@ -145,18 +156,17 @@
   "fault line: the card scratch-then-put has been in the hands of Cy for 27 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card state-in-one-file has been in the hands of Ivy for 22 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card verify-in-budget has been in the hands of Gus for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card core-readme-live-page is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card release-in-the-docs is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card site-acceptance is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 3 needs on no named file, in no module, unclaimed for 60 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
+  "fault line: 3 needs on no named file, in no module, unclaimed for 61 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
+  "fault line: the card schematic-matches-tool is in the hands of Hal, with no sign from Hal for 10 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on.",
   "fault line: the card verify-in-budget is in the hands of Gus, with no sign from Gus for 13 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
   "count": 7,
-  "oldest_minutes": 60.9
+  "oldest_minutes": 61.0
  },
  "open_unheld": [
-  "core-readme-live-page",
   "release-in-the-docs",
   "site-acceptance"
  ],
@@ -169,10 +179,10 @@
  "working": [
   "Abe",
   "Cy",
+  "Dara",
   "Eli",
-  "Hal",
   "Ivy"
  ],
- "written": 1797094025.6,
- "written_at": "2026-12-12 16:47:05 UTC"
+ "written": 1797094029.8,
+ "written_at": "2026-12-12 16:47:09 UTC"
 }
