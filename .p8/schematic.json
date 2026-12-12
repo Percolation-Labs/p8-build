@@ -1689,6 +1689,15 @@
     "ci"
    ],
    "accept": "A stranger runs sh install.sh with no arguments, or brew install p8, and gets the newest published release rather than a 404 or 0.0.2"
+  },
+  {
+   "id": "init-in-a-folder-with-work-in-it",
+   "module": "tool",
+   "title": "p8 init never takes files it did not write into the first commit",
+   "surface": [
+    "tool"
+   ],
+   "accept": "A person runs p8 init in a folder that already holds their work and their files and nested repositories stay out of the project's history"
   }
  ]
 }
