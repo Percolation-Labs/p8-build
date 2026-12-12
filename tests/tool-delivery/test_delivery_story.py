@@ -1,5 +1,5 @@
 """Stories of the delivery module: pull requests as decisions, tracing a break, and following main."""
-import os, subprocess, sys
+import json, os, subprocess, sys
 
 from story_kit import ENV, P8, adr, designed, git, p8, run, status
 
@@ -88,4 +88,12 @@ def test_the_workspace_follows_a_rebased_pull_request(tmp_path):
     body = subprocess.run(["git", "log", "-1", "--format=%B", "HEAD~1"], cwd=a, capture_output=True, text=True).stdout
     assert "Decision: work" in body and "## Alternatives rejected" in body  # the decision is in Git, on the last commit
     assert subprocess.run(["git", "merge-base", "--is-ancestor", "origin/main", "HEAD"], cwd=a).returncode == 0
+    assert status(a).strip() == "?? unfinished.txt"
+    # TXN-10: both teams cut a card before either delivers, which writes one place in the schematic twice, and both cards are kept
+    p8(a, "cut", "ours", "--module", "store", "--title", "Ours", "--surface", "store", "--agent", "Ada")
+    p8(host, "cut", "theirs", "--module", "store", "--title", "Theirs", "--surface", "store", "--agent", "Bo")
+    subprocess.run(["git", "push", "-q", "--no-verify", "origin", "main"], cwd=host, check=True, capture_output=True)
+    assert "2 local commits replayed" in p8(a, "follow")
+    with open(os.path.join(a, ".p8", "schematic.json")) as f:
+        assert [c["id"] for c in json.load(f)["cards"]][-2:] == ["theirs", "ours"]
     assert status(a).strip() == "?? unfinished.txt"

@@ -3,9 +3,10 @@ from __future__ import annotations
 
 import os, subprocess, sys
 
-from p8lib.gitio import Args, PREFIX, TOP, commit_at, git, identity_of, is_ancestor
+from p8lib.gitio import Args, PREFIX, TOP, commit_at, git, identity_of, is_ancestor, new_tree
 from p8lib.record import event
 from p8lib.sync import has_origin
+from p8lib.delivery.drawing import PATH, cards_kept
 from p8lib.delivery.landing import Arrival, hashes, land, landing
 from p8lib.delivery.scratch import SCRATCH, ledger
 
@@ -16,12 +17,16 @@ def waiting(mine: str, theirs: str) -> list[str]:
 
 def replayed_on(onto: str, later: list[str]) -> str:
     """Each waiting commit made again on top of the trunk, in Git alone, with no working file touched. Where one
-    and the trunk changed the same lines, two finished files disagree: nothing moves and the files are named."""
+    and the trunk changed the same lines, two finished files disagree: nothing moves and the files are named. Cards
+    that both drew in the schematic are no disagreement, and all of them are kept."""
     new = onto
     for c in later:
         r = git("merge-tree", "--write-tree", "--name-only", "--merge-base", c + "^", new, c, check=False)
         out = r.stdout.split("\n\n")[0].splitlines()
-        if r.returncode:
+        both = cards_kept(c, new) if r.returncode and set(out[1:]) == {PREFIX + PATH} else None
+        if both:
+            out = [new_tree(out[0], {PREFIX + PATH: both})]
+        elif r.returncode:
             sys.exit("p8: nothing was moved. The local commit %s and main on origin both changed %s. Two finished files "
                      "disagree, so a contract is missing a line. Fix it there, then follow." % (c[:8], ", ".join(out[1:]) or "the same file"))
         msg = git("log", "-1", "--format=%B", c).stdout
