@@ -12,6 +12,7 @@ type inputs = {
   trunk_builds : Git.event list;
   last_trunk : Jx.t option;
   flashed : string list;
+  stated : bool;
 }
 
 let signal_branch = "p8-now"
@@ -49,18 +50,35 @@ let progress_json i card_id =
 let signal_json i =
   `Assoc [ ("branch", str signal_branch); ("project", str i.schematic.name); ("agents", strs (List.sort_uniq compare i.flashed)) ]
 
-(* The modules a card works on, as the schematic file names them. A card that names none works on its own module. *)
-let surface_json (s : Schematic.t) (c : Schematic.card) =
-  let drawn = List.find_opt (fun j -> Jx.str_opt j "id" = Some c.card_id) (Jx.list s.raw "cards") in
-  match Option.map (fun j -> Jx.strings j "surface") drawn with Some (_ :: _ as named) -> strs named | _ -> strs [ c.module_id ]
+(* Where the page reads the live state of the board, and whether that file was there when the site was built.
+   The page asks for it only then, so a project whose tool writes no state makes no request that fails. *)
+let state_json i = `Assoc [ ("branch", str "p8-board"); ("project", str i.schematic.name); ("written", `Bool i.stated) ]
 
-(* A card as the schematic draws it, with its state from the board and its times from the event log. *)
+(* The modules a card works on, as the schematic file names them, or else as the board does. A card that names none
+   works on its own module. *)
+let surface_json (s : Schematic.t) (c : Schematic.card) on_board =
+  let named j = match Jx.strings j "surface" with [] -> None | l -> Some l in
+  let drawn = List.find_opt (fun j -> Jx.str_opt j "id" = Some c.card_id) (Jx.list s.raw "cards") in
+  strs (Option.value ~default:[ c.module_id ] (List.find_map (fun j -> Option.bind j named) [ drawn; on_board ]))
+
+(* The cards the board holds that the schematic does not draw: a card opened on the board, by p8 take or by a
+   contract change, is a card of the project like any other. *)
+let board_only i =
+  let drawn id = List.exists (fun (c : Schematic.card) -> c.card_id = id) i.schematic.cards in
+  let card b =
+    match Jx.str_opt b "id" with
+    | Some id when not (drawn id) -> Some { Schematic.card_id = id; module_id = Jx.str b "module"; title = Jx.str ~default:id b "title"; box = [] }
+    | _ -> None
+  in
+  List.filter_map card i.board
+
+(* A card, drawn in the schematic or opened on the board, with its state from the board and its times from the event log. *)
 let card_json i (c : Schematic.card) =
   let on_board = List.find_opt (fun b -> Jx.str_opt b "id" = Some c.card_id) i.board in
   let fact = List.find_opt (fun f -> Jx.str_opt f "card" = Some c.card_id) (facts_of "card" (Db.facts ~trunk:[] ~events:i.events ())) in
   let from src key = match src with Some j -> Jx.field j key | None -> `Null in
   `Assoc
-    [ ("id", str c.card_id); ("module", str c.module_id); ("title", str c.title); ("box", strs c.box); ("surface", surface_json i.schematic c);
+    [ ("id", str c.card_id); ("module", str c.module_id); ("title", str c.title); ("box", strs c.box); ("surface", surface_json i.schematic c on_board);
       ("status", str (match on_board with Some b -> Jx.str ~default:"open" b "status" | None -> "open"));
       ("owner", from on_board "owner"); ("claimed", from fact "claimed"); ("done", from fact "done");
       ("secs", from fact "secs"); ("commits", match fact with Some f -> Jx.field f "commits" | None -> `Int 0);
@@ -148,9 +166,10 @@ let data i =
       ("project", `Assoc [ ("name", str s.name); ("package", str s.package); ("about", str s.about); ("status", str s.status); ("tiers", strs s.tiers) ]);
       ("modules", `List (List.map (module_json i) s.modules));
       ("arrows", `List (List.map (fun (a, b) -> `Assoc [ ("from", str a); ("to", str b) ]) s.arrows));
-      ("cards", `List (List.map (card_json i) s.cards)); ("agents", agents_json i); ("events", events_json i);
+      ("cards", `List (List.map (card_json i) (s.cards @ board_only i))); ("agents", agents_json i); ("events", events_json i);
       ("clauses", clauses_json s i.clauses); ("settings", i.config.raw_config);
-      ("build", `Assoc [ ("stages", `List (List.map stage_json i.stages)) ]); ("faults", faults_json i.faults); ("trunk", trunk_json i); ("signal", signal_json i) ]
+      ("build", `Assoc [ ("stages", `List (List.map stage_json i.stages)) ]); ("faults", faults_json i.faults); ("trunk", trunk_json i); ("signal", signal_json i);
+      ("state", state_json i) ]
 
 (* [s] with the first [sub] in it replaced by [by]. *)
 let replace_first ~sub ~by s =
@@ -193,6 +212,11 @@ let flashed root ~project =
       |> List.filter (fun p -> Filename.check_suffix p ".json")
       |> List.map (fun p -> Filename.chop_suffix (Filename.basename p) ".json")
 
+let stated root ~project =
+  match Git.board_ref root with
+  | None -> false
+  | Some r -> String.trim (Git.git root [ "ls-tree"; "--full-tree"; "--name-only"; r; project ^ "/state.json" ]).out <> ""
+
 let kept file = if Sys.file_exists file then Result.to_option (Jx.parse (Proc.read_file file)) else None
 
 let stage (c : Registry.context) earlier =
@@ -205,7 +229,8 @@ let stage (c : Registry.context) earlier =
         clauses = Git.clauses p.root; stages = earlier;
         faults = Option.map Faults.of_json (kept (Db.faults_path ~git_dir:p.git_dir ~project:name));
         trunk_builds = Git.events ~branch:"p8-builds" p.root ~project:name;
-        last_trunk = kept (Db.trunk_path ~git_dir:p.git_dir ~project:name); flashed = flashed p.root ~project:name }
+        last_trunk = kept (Db.trunk_path ~git_dir:p.git_dir ~project:name); flashed = flashed p.root ~project:name;
+        stated = stated p.root ~project:name }
   in
   let dir = Option.value (c.option "site-dir") ~default:(List.fold_left Filename.concat p.root [ ".p8"; "site" ]) in
   write ~dir j;

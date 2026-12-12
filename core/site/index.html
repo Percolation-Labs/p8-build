@@ -8,9 +8,9 @@
   The read-only view of one project. p8b writes this page beside data.js and data.json, with the stylesheet and
   the scripts named below set inside it, so the page written is one file.
   Everything shown comes from window.P8_DATA, so the page opens from disk and from any static host and runs nothing.
-  Opened from disk it asks no server for anything. Served over http it also reads the progress agents flash
-  onto the signal branch, and nothing else.
-  The page opens on the schematic and the cards in play. Everything that grows with the project is folded to one line.
+  Opened from disk it asks no server for anything. Served over http it also reads the live state of the board and
+  the progress agents flash onto the signal branch, and nothing else.
+  The page opens on who is working now, then the schematic and the cards in play. Everything that grows with the project is folded to one line.
 -->
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -21,6 +21,11 @@
   <p class="soft small" id="live"></p>
 </header>
 <main id="main">
+  <section>
+    <h2>Working now <span class="count" id="now-count"></span></h2>
+    <p class="soft small" id="now-age"></p>
+    <div id="now"></div>
+  </section>
   <div class="top">
     <section>
       <h2>Schematic</h2>
@@ -52,6 +57,7 @@
 <script src="detail.js"></script>
 <script src="board.js"></script>
 <script src="progress.js"></script>
+<script src="now.js"></script>
 <script src="sections.js"></script>
 <script src="main.js"></script>
 </body>

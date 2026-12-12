@@ -9,7 +9,7 @@ function cardView(c) {
     el("span", { "data-slot": c.id }),
     c.done ? el("span", { class: "small" }, [el("span", { class: "soft", text: "Closed: " }), when(c.done) + (c.secs !== null ? ", took " + secs(c.secs) : "")]) : null,
     el("span", { class: "sys small" }, [
-      fact("Module", m.name + ", " + m.layer + (m.tier ? ", tier " + m.tier : "")),
+      fact("Module", m ? m.name + ", " + m.layer + (m.tier ? ", tier " + m.tier : "") : c.module + ", not drawn in the schematic"),
       fact("Uses", names(uses(c.module))), fact("Used by", names(usedBy(c.module))), fact("Surface", names(surface))])]);
   b.addEventListener("click", function () {
     pick("box", c.module);

@@ -23,7 +23,7 @@ let site_tests () =
       stages = [ Stage.run stage ];
       faults = Some ([ "tests/stock/test_contract.py::test_a"; "tests/store/test_contract.py::test_b" ], [ fault "stock" [ "tests/stock/test_contract.py::test_a" ]; fault "stock" [] ]);
       trunk_builds = [ ev {|{"kind":"build","t":3.0,"commit":"c1","covered":4,"broke":false}|}; ev {|{"kind":"build","t":4.0,"commit":"c2","covered":6,"broke":true}|} ];
-      last_trunk = None; flashed = [ "Mia"; "Bram" ] }
+      last_trunk = None; flashed = [ "Mia"; "Bram" ]; stated = true }
   in
   let d = Site.data inputs in
   let at path = List.fold_left Jx.field d path in
@@ -38,6 +38,12 @@ let site_tests () =
   check "a module has its recorded test runs" (Jx.to_line (Jx.field stock "test_runs") = {|{"runs":1,"last_secs":0.4,"last_rc":0}|});
   check "arrows name both ends" (Jx.to_line (at [ "arrows" ]) = {|[{"from":"stock","to":"store"}]|});
   check "a card has its claim time and no done time" (Jx.float_opt (nth (at [ "cards" ]) 0) "claimed" = Some 1.0 && Jx.field (nth (at [ "cards" ]) 0) "done" = `Null);
+  let taken = Result.get_ok (Jx.parse {|{"id":"needs-store","module":"store","status":"open","owner":null,"surface":["store","stock"],"title":"Needs on store"}|}) in
+  let held = Jx.list (Site.data { inputs with board = inputs.board @ [ taken ] }) "cards" in
+  check "SITE-35 a card opened on the board that the schematic does not draw is in the data, with its title, module, status and surface"
+    (List.map (fun c -> Jx.str c "id") held = [ "stock"; "needs-store" ]
+    && Jx.to_line (`List [ Jx.field (List.nth held 1) "title"; Jx.field (List.nth held 1) "module"; Jx.field (List.nth held 1) "status"; Jx.field (List.nth held 1) "surface" ])
+       = {|["Needs on store","store","open",["store","stock"]]|});
   check "a card missing from the board is open"
     (Jx.str (nth (Jx.field (Site.data { inputs with board = [] }) "cards") 0) "status" = "open");
   check "an agent has its activity" (Jx.to_line (nth (at [ "agents" ]) 0) = {|{"agent":"Bram","trunk_commits":1,"claims":1,"closed":0,"test_runs":1,"events":4,"last_seen":3.5}|});
@@ -51,6 +57,9 @@ let site_tests () =
   check "the signal names its branch, the project and only the agents with a file on it"
     (Jx.to_line (at [ "signal" ]) = {|{"branch":"p8-now","project":"shop","agents":["Bram","Mia"]}|}
     && Jx.strings (Jx.field (Site.data { inputs with flashed = [] }) "signal") "agents" = []);
+  check "SITE-36 the state names the board branch and the project, and says whether the file was there at the build"
+    (Jx.to_line (at [ "state" ]) = {|{"branch":"p8-board","project":"shop","written":true}|}
+    && not (Jx.bool (Jx.field (Site.data { inputs with stated = false }) "state") "written"));
   check "a part the shell names is set inside the page, and a file that is no part stays named"
     (Site.inline ~shell:{|<link rel="stylesheet" href="a.css"><script src="data.js"></script><script src="b.js"></script>|} ~parts:[ ("a.css", "p {}\n"); ("b.js", "go();\n") ]
     = "<style>\np {}\n</style><script src=\"data.js\"></script><script>\ngo();\n</script>");

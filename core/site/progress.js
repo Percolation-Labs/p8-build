@@ -50,7 +50,9 @@ function refresh() {
     : clock ? "Progress is live: last read at " + clock + " from " + live.heard + " of " + D.signal.agents.length + " agents, and read again every 30 seconds."
     : live.tried ? "Progress could not be read from the signal, so it is as of that build too. Trying again every 30 seconds."
     : "Progress is live: reading now.";
-  document.getElementById("live").textContent = words + (following() ? " Everything else on this page is as of that build." : "");
+  if (now.state) words = "The cards, who holds them and their progress are live, from the state of the board. The rest of this page is as of that build.";
+  else if (following()) words += " Everything else on this page is as of that build.";
+  document.getElementById("live").textContent = words;
 }
 
 function hear(agent) {
