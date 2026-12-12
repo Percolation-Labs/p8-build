@@ -28,6 +28,12 @@ Plain Git half: `p8 follow` brings a workspace in step with main after a pull re
 
 Plain Git half: the branch is pushed and merged by hand. With no host there is no pull request to hold the description, which is an open point for teams off GitHub.
 
+## 3b. Pull requests merge themselves
+
+`.github/workflows/p8-merge.yml` merges a pull request from a `pr/` branch of the repository by rebase as soon as it is opened, then starts the trunk build. Nothing is tested on the pull request. A pull request from a fork is never merged this way. No person and no agent has to press a button.
+
+Plain Git half: fetch the branch and fast-forward main.
+
 ## 4. Build the trunk on a runner
 
 `.github/workflows/p8-build.yml` runs the same single command a developer runs, `p8b build`, on main only. It never runs for a pull request. While one build runs, later merges collapse into one waiting build, so the cost does not grow with the number of pull requests.
