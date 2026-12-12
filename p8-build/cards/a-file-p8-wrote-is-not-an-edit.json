@@ -1,11 +1,15 @@
 {
  "accept": "A person sets edit.in_place to refuse, runs p8 set or p8 init, and the commit goes through instead of being refused over a file p8 wrote itself",
+ "extended": [
+  "tool-claim"
+ ],
  "id": "a-file-p8-wrote-is-not-an-edit",
  "module": "tool-delivery",
  "owner": "Kit",
  "status": "doing",
  "surface": [
-  "tool-delivery"
+  "tool-delivery",
+  "tool-claim"
  ],
  "title": "a file a p8 command wrote is recorded as put, so only a person's own in-place edit is named"
 }
