@@ -38,6 +38,10 @@ let site_tests () =
   check "an agent has its activity" (Jx.to_line (nth (at [ "agents" ]) 0) = {|{"agent":"Bram","trunk_commits":1,"claims":1,"closed":0,"test_runs":1,"events":4,"last_seen":3.5}|});
   check "a card carries the last progress recorded for it"
     (Jx.to_line (Jx.field (nth (at [ "cards" ]) 0) "progress") = {|{"t":3.5,"agent":"Bram","card":"stock","step":2,"of":3,"note":"tables"}|});
+  check "a card that names no surface works on its own module" (Jx.strings (nth (at [ "cards" ]) 0) "surface" = [ "stock" ]);
+  let wide = Result.get_ok (Schematic.of_string ~default_name:"x" {|{"name":"w","package":"w","modules":[{"id":"a","name":"A","layer":"domain","prefix":"A"},{"id":"b","name":"B","layer":"domain","prefix":"B"}],"arrows":[],"cards":[{"id":"c","module":"a","title":"t","surface":["a","b"]}]}|}) in
+  check "a card carries the surface the schematic names for it"
+    (Jx.strings (nth (Jx.field (Site.data { inputs with schematic = wide }) "cards") 0) "surface" = [ "a"; "b" ]);
   check "a card with no progress recorded has none" (Jx.field (nth (Jx.field (Site.data { inputs with events = [] }) "cards") 0) "progress" = `Null);
   check "the signal names its branch, the project and every agent who spoke or holds a card"
     (Jx.to_line (at [ "signal" ]) = {|{"branch":"p8-now","project":"shop","agents":["Bram"]}|}
