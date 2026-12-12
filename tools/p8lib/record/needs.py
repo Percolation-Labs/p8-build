@@ -45,11 +45,15 @@ class Answer:
     text: str
     need: str | None = None
 
-def needs_file(path: str) -> str:
-    """Where the board keeps who took the needs on one path. Two takers change the same file, so only one wins."""
-    return "%s/needs/%s.json" % (PROJECT, quote(path, safe=""))
+def need_slot(path: str | None) -> str:
+    """A named path keeps its old key. The raw @ key cannot collide with a real path, whose @ is escaped."""
+    return quote(str(path), safe="") if path else "@unfiled"
 
-def taken_on(path: str, at: str | None = None) -> tuple[str | None, Taken]:
+def needs_file(path: str | None) -> str:
+    """Where the board keeps who took the needs on one path. Two takers change the same file, so only one wins."""
+    return "%s/needs/%s.json" % (PROJECT, need_slot(path))
+
+def taken_on(path: str | None, at: str | None = None) -> tuple[str | None, Taken]:
     """The needs taken on one path, with the blob they were read from."""
     sha = blob_at(at or tip(), needs_file(path))
     if not sha:
@@ -105,7 +109,7 @@ def read(e: Event, taken: Taken) -> Need:
     """One need event as a need, with the take that matches it. An event may lack any field."""
     agent, t = str(e.get("agent") or "?"), float(e.get("t") or 0)
     take: dict[str, Json] = taken.get("%s|%s" % (t, agent), {})
-    return Need("%s|%s" % (t, agent), agent, e.get("path"), str(e.get("why") or e.get("text") or ""), t,
+    return Need("%s|%s" % (t, agent), agent, str(e["path"]) if e.get("path") else None, str(e.get("why") or e.get("text") or ""), t,
                 take.get("by"), take.get("card"))
 
 def verdict(text: str) -> str:
@@ -122,7 +126,7 @@ def needs(at: str | None = None, changed: dict[str, str] | None = None, added: E
     now or stood at a commit, with the files and the event of a commit not made yet read on top. A need with no path
     and one written before needs could be taken read the same as any other."""
     takes: dict[str, Taken] = {name: kept.get("taken", {}) for name, kept in folder(at or tip(), "%s/needs" % PROJECT, changed).items()}
-    found = [read(e, takes.get(quote(str(e["path"]), safe=""), {}) if e.get("path") else {})
+    found = [read(e, takes.get(need_slot(e.get("path")), {}))
              for e in events(at, added) if e.get("kind") == "need"]
     given = answered(found, answers())
     return [closed(n, given.get(n.id)) for n in found]
