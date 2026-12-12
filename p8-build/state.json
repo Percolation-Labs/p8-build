@@ -5,7 +5,7 @@
    "card": "founding-cards",
    "claimed": 1797093754.258,
    "last_sign_minutes_ago": 3.9,
-   "minutes_in_hand": 15.6,
+   "minutes_in_hand": 15.7,
    "minutes_left": null,
    "module": "tool",
    "note": "dry run through seven cards to green build; running stories",
@@ -23,7 +23,7 @@
    "agent": "bootstrap",
    "card": "philosophy-founding",
    "claimed": 1797094480.991,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "minutes_in_hand": 3.5,
    "minutes_left": null,
    "module": "contracts",
@@ -40,7 +40,7 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 16.3,
+   "last_sign_minutes_ago": 16.4,
    "minutes_in_hand": 58.5,
    "minutes_left": null,
    "module": "ci",
@@ -57,7 +57,7 @@
    "agent": "Eli",
    "card": "site-acceptance",
    "claimed": 1797094037.474,
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.3,
    "minutes_in_hand": 10.9,
    "minutes_left": null,
    "module": "site",
@@ -74,8 +74,8 @@
    "agent": "Ivy",
    "card": "state-in-one-file",
    "claimed": 1797092688.872,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 33.3,
+   "last_sign_minutes_ago": 0.1,
+   "minutes_in_hand": 33.4,
    "minutes_left": null,
    "module": "tool-record",
    "note": "built and committed 350508f; waits on Nia for two cli lines, then acceptance of p8 status",
@@ -94,7 +94,7 @@
    "agent": "Gus",
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
-   "last_sign_minutes_ago": 2.0,
+   "last_sign_minutes_ago": 2.1,
    "minutes_in_hand": 24.2,
    "minutes_left": null,
    "module": "tool-stories",
@@ -110,24 +110,23 @@
   {
    "agent": "Cy",
    "card": "scratch-then-put",
-   "minutes_ago": 4.9,
+   "minutes_ago": 5.0,
    "state": "finished"
   },
   {
    "agent": "Dara",
    "card": "core-readme-live-page",
-   "minutes_ago": 4.0,
+   "minutes_ago": 4.1,
    "state": "finished"
   },
   {
    "agent": "Hal",
    "card": "release-in-the-docs",
-   "minutes_ago": 0.0,
+   "minutes_ago": 0.1,
    "state": "finished"
   }
  ],
  "faults": [
-  "fault line: 1 files of the module contracts were edited in place in the shared folder and never put: .p8/contracts/philosophy.md. Its holder bootstrap opens them as they stand: p8 open philosophy-founding <path>.",
   "fault line: 1 files of the module skills were edited in place in the shared folder and never put: skills/working-in-a-box.md. Its holder Fay opens them as they stand: p8 open founding-cards <path>.",
   "fault line: 2 files of the module tool were edited in place in the shared folder and never put: tools/p8_founding.py, tools/plant_faults.py. Its holder Fay opens them as they stand: p8 open founding-cards <path>.",
   "fault line: the card founding-cards has been in the hands of Fay for 15 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
@@ -136,12 +135,12 @@
   "fault line: the card state-in-one-file has been in the hands of Ivy for 33 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card verify-in-budget has been in the hands of Gus for 24 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card claim-shows-card is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 3 needs on no named file, in no module, unclaimed for 71 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
+  "fault line: 3 needs on no named file, in no module, unclaimed for 72 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: the card release-acceptance is in the hands of Abe, with no sign from Abe for 16 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
   "count": 4,
-  "oldest_minutes": 72.0
+  "oldest_minutes": 72.1
  },
  "open_unheld": [
   "claim-shows-card"
@@ -149,8 +148,8 @@
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "8869065b45c67265041b5f51ac19ea0696c73706",
-  "subject": "tool-cli: p8 status answers from local refs, and every event reaches origin whichever command made it"
+  "commit": "dc89ca6019a772f3e700d407b324b73c496a67f5",
+  "subject": "philosophy: the founding is the one place a person formally accepts, and the manifesto has a cap"
  },
  "working": [
   "Fay",
@@ -158,6 +157,6 @@
   "Ivy",
   "bootstrap"
  ],
- "written": 1797094688.8,
- "written_at": "2026-12-12 16:58:08 UTC"
+ "written": 1797094693.3,
+ "written_at": "2026-12-12 16:58:13 UTC"
 }
