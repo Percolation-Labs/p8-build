@@ -60,14 +60,14 @@ The database is one plain file of JSON lines in v0: `<git dir>/p8/facts/<project
 `.github/workflows/p8-build.yml` runs on every push to main, on every pull request and by hand. The runner does this, in order:
 
 1. Checks out the repository with its whole history.
-2. Installs Python 3.12 and OCaml 4.14. The OCaml install is cached between runs by the `ocaml/setup-ocaml` action.
+2. `core/ci/setup.sh` installs OCaml, dune and pytest from the runner's own package manager when they are missing. That takes seconds. No compiler is built on the runner.
 3. Runs `core/ci/setup.sh`, the script a developer runs. It installs the core's OCaml dependencies and pytest if they are missing, builds `p8b`, runs the core's tests, makes sure the `p8-board` branch exists locally, and puts `p8b` on the path.
 4. Runs `p8b build` in `examples/shop` with `P8_OFFLINE=1`. This is the command a developer runs.
 5. Uploads the book and the facts file as build artifacts.
 
 What differs from a local run is installation and nothing else. The stage table is printed in the job log because `p8b` prints it everywhere. It also appears in the job summary because `p8b` appends the same table as Markdown to the file named by `GITHUB_STEP_SUMMARY` whenever that variable is set. Set it on a laptop and the same file is written.
 
-The workflow has not run on GitHub yet. Verified on a laptop: the YAML parses, `core/ci/setup.sh` runs without opam, `p8b build` passes on the shop, and the summary file is written. First exercised on GitHub: the three actions, the opam branch of the setup script, the fetch of `p8-board` into a fresh clone, and the upload of the two artifact paths, both of which sit in hidden folders.
+The workflow has not run on GitHub yet. Verified on a laptop: the YAML parses, `core/ci/setup.sh` runs without opam, `p8b build` passes on the shop, and the summary file is written. First exercised on GitHub: the checkout and upload actions, the package install in the setup script, the fetch of `p8-board` into a fresh clone, and the upload of the two artifact paths, both of which sit in hidden folders.
 
 ## Layout
 

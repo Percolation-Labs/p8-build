@@ -32,6 +32,8 @@ Plain Git half: the branch and the ADR file are the record. With no host the bra
 
 `.github/workflows/p8-build.yml` runs the same single command a developer runs, `p8b build`.
 
+Cost is kept low on purpose. The workflow runs only for pull requests, a newer push cancels the run before it, text-only changes start no run, and a run stops at ten minutes. OCaml comes from the runner's package manager, so no compiler is built.
+
 Plain Git half: run `p8b build` anywhere.
 
 ## 5. Read the board on a phone
