@@ -5,7 +5,7 @@
    "card": "founding-cards",
    "claimed": 1797093754.258,
    "last_sign_minutes_ago": 0.3,
-   "minutes_in_hand": 4.2,
+   "minutes_in_hand": 4.3,
    "minutes_left": null,
    "module": "tool",
    "note": "designing: name-only init, six cards in schematic",
@@ -23,7 +23,7 @@
    "agent": "Eli",
    "card": "pack-facts-whole-project",
    "claimed": 1797092510.83,
-   "last_sign_minutes_ago": 3.3,
+   "last_sign_minutes_ago": 3.4,
    "minutes_in_hand": 25.0,
    "minutes_left": null,
    "module": "pack",
@@ -154,12 +154,17 @@
   }
  ],
  "faults": [
+  "fault line: 3 files of the module process were edited in place in the shared folder and never put: .p8/partition.py, .p8/rules.json, .p8/schematic.json. Its holder Hal opens them as they stand: p8 open schematic-matches-tool <path>.",
+  "fault line: 1 files of the module skills were edited in place in the shared folder and never put: skills/settings.md. Its holder Fay opens them as they stand: p8 open founding-cards <path>.",
+  "fault line: 4 files of the module tool were edited in place in the shared folder and never put: tools/p8_init.py, tools/p8_rules.json, tools/p8_founding.py and 1 more. Its holder Fay opens them as they stand: p8 open founding-cards <path>.",
+  "fault line: 1 files of the module tool-settings were edited in place in the shared folder and never put: tools/p8lib/settings/__init__.py. Its holder Fay opens them as they stand: p8 open founding-cards <path>.",
+  "fault line: 1 files of the module tool-stories were edited in place in the shared folder and never put: tests/story_kit.py. Its holder Gus opens them as they stand: p8 open verify-in-budget <path>.",
   "fault line: the card pack-facts-whole-project has been in the hands of Eli for 24 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card registry-entry-complete has been in the hands of Dara for 20 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-acceptance has been in the hands of Abe for 47 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card schematic-matches-tool has been in the hands of Hal for 25 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card scratch-then-put has been in the hands of Cy for 26 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card state-in-one-file has been in the hands of Ivy for 21 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card state-in-one-file has been in the hands of Ivy for 22 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card verify-in-budget has been in the hands of Gus for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card core-readme-live-page is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card release-in-the-docs is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -179,8 +184,8 @@
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "350508f6612b04a4096736fd5ab268c795c7ba84",
-  "subject": "tool-record: the whole live state of a project is one file on the board, written in the commit of every event"
+  "commit": "5b31bb2b11c3a1a7be11672a7ceac3dfb2e646ef",
+  "subject": "tool-delivery: the shared folder holds finished files only, edited in a scratch space and put in one step"
  },
  "working": [
   "Abe",
@@ -189,6 +194,6 @@
   "Hal",
   "Ivy"
  ],
- "written": 1797094008.3,
- "written_at": "2026-12-12 16:46:48 UTC"
+ "written": 1797094009.4,
+ "written_at": "2026-12-12 16:46:49 UTC"
 }
