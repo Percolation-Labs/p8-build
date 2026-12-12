@@ -2,9 +2,15 @@
 from __future__ import annotations
 
 import json, os, sys
+from typing import Callable
 
 from p8lib.gitio import Args, Json, ROOT
 from p8lib.record import event
+
+Put = Callable[[str, bytes], None]   # given a path and what the file must hold, put it into the shared folder whole, in one step
+
+PUT: list[Put] = []   # how a file this module writes reaches the shared folder. The delivery module registers the one
+# way of putting a finished file, because the settings cannot call a module that already reads them [TOOL-11].
 
 COMMANDS = "a list of shell commands"
 FILE_KINDS: list[str] = ["json", "lock"]  # the closed list of kinds of file that may be left out of the cap on lines
@@ -126,8 +132,18 @@ def cmd_settings(a: Args) -> None:
         print("    %s" % p["means"])
         print("    enforced by: %s" % p["enforced"])
 
+def put_config(cfg: Json) -> None:
+    """Put the settings file into the shared folder the way every other finished file is put: whole, in one step, and
+    recorded against the card that holds it. A setting written in place leaves the one card that asked for it unable
+    to commit it where edit.in_place is refuse, so p8 set would contradict the project it is setting up."""
+    if not PUT:
+        sys.exit("p8: nothing registered how a finished file is put, so no setting was written.")
+    PUT[-1](config_path(), (json.dumps(cfg, indent=2) + "\n").encode())
+
 def cmd_set(a: Args) -> None:
-    """Change one setting. A value outside its choices stops the tool and leaves the settings file as it was."""
+    """Change one setting. A value outside its choices stops the tool and leaves the settings file as it was. The new
+    file is put into the shared folder in one step, as a finished file of whichever card holds it, so the card that
+    asked for the setting commits it and nothing records it as an edit made in place."""
     if a.key not in PARAMS:
         sys.exit("p8: no such setting. Known settings: " + ", ".join(PARAMS))
     try:
@@ -138,7 +154,6 @@ def cmd_set(a: Args) -> None:
     cfg = raw_config()
     group, name = a.key.split(".")
     cfg.setdefault(group, {})[name] = value
-    with open(config_path(), "w") as f:
-        f.write(json.dumps(cfg, indent=2) + "\n")
+    put_config(cfg)
     event("setting", key=a.key, value=value)
     print("%s = %s. Commit .p8/config.json so every agent sees it." % (a.key, json.dumps(value)))
