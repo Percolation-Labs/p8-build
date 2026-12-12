@@ -11,7 +11,7 @@ The developer is a supervisor. Agents work on their own, on the basis of decisio
 - An agent that meets something unclear decides, records the decision with `p8 decide` and carries on.
 - Ambiguity is raised at the retro, the meeting between the supervisor and the agents. `p8 retro` lists what to bring.
 - A decision that turns out wrong becomes a postmortem. It does not become a reason to ask permission next time.
-- Agents open, check and merge their own pull requests once the build passes.
+- Agents open and merge their own pull requests. Nothing waits on a build (ADR 0005).
 
 ## Consequences
 
