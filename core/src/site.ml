@@ -1,0 +1,127 @@
+type inputs = {
+  generated : string;
+  commit : string option;
+  schematic : Schematic.t;
+  config : Schematic.config;
+  board : Jx.t list;
+  events : Git.event list;
+  trunk : Git.commit list;
+  clauses : Clause.state;
+  stages : Stage.report list;
+  faults : (string list * Faults.fault list) option;
+}
+
+let str s = `String s
+let strs l = `List (List.map str l)
+let opt_str = function Some s -> `String s | None -> `Null
+let count p l = List.length (List.filter p l)
+let facts_of kind facts = List.filter (fun f -> Jx.str_opt f "fact" = Some kind) facts
+
+let clause_json (c : Clause.t) = `Assoc [ ("id", str c.id); ("text", str c.text); ("commit", str c.commit) ]
+
+let clauses_json (s : Schematic.t) (st : Clause.state) =
+  let group (prefix, cs) =
+    let owner = Option.map (fun (m : Schematic.module_) -> m.id) (Schematic.module_of_prefix s prefix) in
+    `Assoc [ ("prefix", str prefix); ("module", opt_str owner); ("clauses", `List (List.map clause_json cs)) ]
+  in
+  `Assoc
+    [ ("live", `List (List.map group (Book.by_prefix st.live))); ("superseded", `List (List.map clause_json st.dead));
+      ("stories", `List (List.map clause_json (List.filter Clause.is_story st.live))) ]
+
+(* A card as the schematic draws it, with its state from the board and its times from the event log. *)
+let card_json i (c : Schematic.card) =
+  let on_board = List.find_opt (fun b -> Jx.str_opt b "id" = Some c.card_id) i.board in
+  let fact = List.find_opt (fun f -> Jx.str_opt f "card" = Some c.card_id) (facts_of "card" (Db.facts ~trunk:[] ~events:i.events)) in
+  let from src key = match src with Some j -> Jx.field j key | None -> `Null in
+  `Assoc
+    [ ("id", str c.card_id); ("module", str c.module_id); ("title", str c.title); ("box", strs c.box);
+      ("status", str (match on_board with Some b -> Jx.str ~default:"open" b "status" | None -> "open"));
+      ("owner", from on_board "owner"); ("claimed", from fact "claimed"); ("done", from fact "done");
+      ("secs", from fact "secs"); ("commits", match fact with Some f -> Jx.field f "commits" | None -> `Int 0) ]
+
+let test_runs_json i module_id =
+  let runs = List.filter (fun (e : Git.event) -> e.kind = "test" && Jx.str_opt e.json "module" = Some module_id) i.events in
+  let last key = match List.rev runs with e :: _ -> Jx.field e.json key | [] -> `Null in
+  `Assoc [ ("runs", `Int (List.length runs)); ("last_secs", last "secs"); ("last_rc", last "rc") ]
+
+let module_faults_json i module_id =
+  match i.faults with
+  | None -> `Null
+  | Some (_, planted) -> (
+      match List.find_opt (fun (id, _, _) -> id = module_id) (Faults.per_module planted) with
+      | Some (_, n, caught) -> `Assoc [ ("planted", `Int n); ("caught", `Int caught) ]
+      | None -> `Null)
+
+(* A test belongs to a module when it sits in tests/<module>/, the layout every project shares. *)
+let module_tests i module_id =
+  let prefix = "tests/" ^ module_id ^ "/" in
+  let mine t = String.length t > String.length prefix && String.sub t 0 (String.length prefix) = prefix in
+  match i.faults with Some (tests, _) -> List.filter mine tests | None -> []
+
+let module_json i (m : Schematic.module_) =
+  let card = List.find_opt (fun (c : Schematic.card) -> c.module_id = m.id) i.schematic.cards in
+  let state = Option.map (card_json i) card in
+  let of_card key = match state with Some j -> Jx.field j key | None -> `Null in
+  let mine = List.filter (fun (c : Clause.t) -> m.prefix <> "" && Clause.prefix c.id = m.prefix) i.clauses.live in
+  `Assoc
+    [ ("id", str m.id); ("name", str m.name); ("layer", str m.layer); ("tier", opt_str m.tier); ("prefix", str m.prefix);
+      ("card", of_card "id"); ("status", of_card "status"); ("owner", of_card "owner");
+      ("clauses", strs (List.map (fun (c : Clause.t) -> c.id) mine)); ("test_runs", test_runs_json i m.id);
+      ("tests", strs (module_tests i m.id)); ("faults", module_faults_json i m.id) ]
+
+let agents_json i =
+  let named = List.filter_map (fun (e : Git.event) -> e.agent) i.events @ List.map (fun (c : Git.commit) -> c.author) i.trunk in
+  let agent a =
+    let mine = List.filter (fun (e : Git.event) -> e.agent = Some a) i.events in
+    let kind k = `Int (count (fun (e : Git.event) -> e.kind = k) mine) in
+    let last = List.fold_left (fun acc (e : Git.event) -> max acc e.t) 0. mine in
+    `Assoc
+      [ ("agent", str a); ("trunk_commits", `Int (count (fun (c : Git.commit) -> c.author = a) i.trunk)); ("claims", kind "claim");
+        ("closed", kind "done"); ("test_runs", kind "test"); ("events", `Int (List.length mine));
+        ("last_seen", if mine = [] then `Null else `Float last) ]
+  in
+  `List (List.map agent (List.sort_uniq compare named))
+
+let events_json i =
+  let kinds = List.sort_uniq compare (List.map (fun (e : Git.event) -> e.kind) i.events) in
+  let by_kind = List.map (fun k -> (k, `Int (count (fun (e : Git.event) -> e.kind = k) i.events))) kinds in
+  `Assoc
+    [ ("count", `Int (List.length i.events)); ("by_kind", `Assoc by_kind);
+      ("test_runs", `List (facts_of "test_run" (Db.facts ~trunk:[] ~events:i.events))) ]
+
+let stage_json (r : Stage.report) =
+  let detail = if r.outcome.status = Stage.Fail then List.filteri (fun n _ -> n < 50) r.outcome.detail else [] in
+  `Assoc
+    [ ("name", str r.stage.name); ("result", str (Stage.word r.outcome.status)); ("seconds", `Float (Float.round (r.seconds *. 100.) /. 100.));
+      ("gates", `Bool r.stage.gates); ("summary", str r.outcome.summary); ("detail", strs detail) ]
+
+let faults_json = function
+  | None -> `Null
+  | Some (tests, planted) ->
+      let r = Faults.analyse ~tests planted in
+      let per (id, n, caught) = `Assoc [ ("module", str id); ("planted", `Int n); ("caught", `Int caught) ] in
+      let lost (f : Faults.fault) = `Assoc [ ("module", str f.module_id); ("kind", str f.kind); ("line", `Int f.line) ] in
+      let test (id, caught, own) = `Assoc [ ("id", str id); ("caught", `Int caught); ("own", `Int own) ] in
+      `Assoc
+        [ ("planted", `Int r.planted); ("caught", `Int r.caught); ("modules", `List (List.map per (Faults.per_module planted)));
+          ("uncaught", `List (List.map lost r.uncaught)); ("idle_tests", strs r.idle); ("tests", `List (List.map test r.per_test)) ]
+
+let data i =
+  let s = i.schematic in
+  `Assoc
+    [ ("format", `Int 1); ("generated", str i.generated); ("commit", opt_str i.commit);
+      ("project", `Assoc [ ("name", str s.name); ("package", str s.package); ("about", str s.about); ("status", str s.status); ("tiers", strs s.tiers) ]);
+      ("modules", `List (List.map (module_json i) s.modules));
+      ("arrows", `List (List.map (fun (a, b) -> `Assoc [ ("from", str a); ("to", str b) ]) s.arrows));
+      ("cards", `List (List.map (card_json i) s.cards)); ("agents", agents_json i); ("events", events_json i);
+      ("clauses", clauses_json s i.clauses); ("settings", i.config.raw_config);
+      ("build", `Assoc [ ("stages", `List (List.map stage_json i.stages)) ]); ("faults", faults_json i.faults) ]
+
+let files = [ "data.json"; "data.js"; "index.html" ]
+let data_js j = "window.P8_DATA = " ^ Jx.to_line j ^ ";\n"
+
+let write ~dir j =
+  Proc.mkdir_p dir;
+  Proc.write_file (Filename.concat dir "data.json") (Yojson.Safe.pretty_to_string j ^ "\n");
+  Proc.write_file (Filename.concat dir "data.js") (data_js j);
+  Proc.write_file (Filename.concat dir "index.html") Site_page.html

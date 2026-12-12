@@ -12,6 +12,12 @@ type report = {
 }
 
 val fault_of_json : Jx.t -> fault
+val of_json : Jx.t -> string list * fault list
+(** Reads [{"tests": [...], "faults": [...]}], the shape a pack answers with and the faults stage keeps. *)
+
+val per_module : fault list -> (string * int * int) list
+(** module, faults planted, faults caught, in order of first appearance. *)
+
 val analyse : tests:string list -> fault list -> report
 (** [tests] is every gating test the pack collected, so a test that catches no fault at all is still seen. *)
 

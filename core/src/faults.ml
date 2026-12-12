@@ -12,6 +12,16 @@ let fault_of_json j =
   { module_id = Jx.str j "module"; kind = Jx.str j "kind"; line = Option.value (Jx.int_opt j "line") ~default:0;
     killed_by = Jx.strings j "killed_by" }
 
+let of_json j = (Jx.strings j "tests", List.map fault_of_json (Jx.list j "faults"))
+
+let per_module faults =
+  let ids = List.fold_left (fun acc f -> if List.mem f.module_id acc then acc else f.module_id :: acc) [] faults in
+  List.rev_map
+    (fun id ->
+      let mine = List.filter (fun f -> f.module_id = id) faults in
+      (id, List.length mine, List.length (List.filter (fun f -> f.killed_by <> []) mine)))
+    ids
+
 let analyse ~tests faults =
   let seen = List.concat_map (fun f -> f.killed_by) faults in
   let all = List.sort_uniq compare (tests @ seen) in

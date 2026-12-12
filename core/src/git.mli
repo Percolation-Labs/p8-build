@@ -28,6 +28,9 @@ val clauses : string -> Clause.state
 val board_ref : string -> string option
 (** [refs/heads/p8-board] if it exists, else [refs/remotes/origin/p8-board], else none. Read only. *)
 
+val board_cards : string -> project:string -> Jx.t list
+(** Each card file of one project as it stands at the tip of the board, sorted by path. Empty when there is no board. *)
+
 val event_of_body : string -> event option
 (** Pure. A board commit carries its event as one line of JSON at the start of the body. *)
 

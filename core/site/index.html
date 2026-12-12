@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P8 Build</title>
+<!--
+  The read-only view of one project. p8b writes this file beside data.js and data.json.
+  Everything shown comes from window.P8_DATA. The page runs nothing and asks no server for anything,
+  so it opens from disk and from any static host.
+-->
+<style>
+:root {
+  --bg: #f6f6f3; --panel: #ffffff; --ink: #1c1d1f; --soft: #5d6066; --line: #cfd1d4;
+  --open: #e4e5e7; --open-ink: #33363b; --doing: #f6d98a; --doing-ink: #4a3600;
+  --done: #b9e3c2; --done-ink: #0d3f1c; --none: #ffffff; --bad: #b3261e; --good: #1b6e33; --pick: #2456c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131416; --panel: #1d1f22; --ink: #e9eaec; --soft: #a2a6ad; --line: #3a3d42;
+    --open: #34373c; --open-ink: #e3e4e6; --doing: #6b5210; --doing-ink: #ffeebd;
+    --done: #1f5230; --done-ink: #d5f3dc; --none: #1d1f22; --bad: #ff8a80; --good: #7ddc97; --pick: #8fb0ff;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header, main { max-width: 1500px; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 16px; }
+h1 { font-size: 1.4rem; margin: 0; }
+h2 { font-size: 1.05rem; margin: 0 0 10px; }
+h3 { font-size: 0.95rem; margin: 14px 0 6px; }
+p { margin: 0 0 8px; }
+.soft { color: var(--soft); }
+.small { font-size: 0.85rem; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin: 14px 0; }
+.top { display: grid; gap: 14px; grid-template-columns: 1fr; }
+.top section { margin: 0; }
+@media (min-width: 1000px) { .top { grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr); align-items: start; } }
+#drawing svg { display: block; width: 100%; height: auto; }
+svg text { fill: var(--ink); font: 13px system-ui, -apple-system, "Segoe UI", sans-serif; }
+svg .tier { fill: var(--soft); font-size: 12px; }
+svg .who { font-size: 12px; }
+svg .box rect { stroke: var(--soft); stroke-width: 1.2; }
+svg .box, svg .arrow { cursor: pointer; }
+svg .box.open rect { fill: var(--open); } svg .box.open text { fill: var(--open-ink); }
+svg .box.doing rect { fill: var(--doing); } svg .box.doing text { fill: var(--doing-ink); }
+svg .box.done rect { fill: var(--done); } svg .box.done text { fill: var(--done-ink); }
+svg .box.none rect { fill: var(--none); stroke-dasharray: 4 3; }
+svg .arrow .seen { stroke: var(--soft); stroke-width: 1.6; fill: none; }
+svg .arrow .hit { stroke: transparent; stroke-width: 26; fill: none; }
+svg .arrow .head { fill: var(--soft); }
+svg .picked rect { stroke: var(--pick); stroke-width: 3.5; }
+svg .picked .seen { stroke: var(--pick); stroke-width: 3.5; }
+svg .picked .head { fill: var(--pick); }
+svg a:focus { outline: none; } svg a:focus-visible rect, svg a:focus-visible .seen { stroke: var(--pick); stroke-width: 3.5; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; }
+.chip { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--line); }
+.chip.open { background: var(--open); color: var(--open-ink); }
+.chip.doing { background: var(--doing); color: var(--doing-ink); }
+.chip.done { background: var(--done); color: var(--done-ink); }
+.chip.PASS { color: var(--good); border-color: var(--good); }
+.chip.FAIL { color: var(--bad); border-color: var(--bad); }
+.board { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .board { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.column { border: 1px solid var(--line); border-radius: 8px; padding: 10px; min-height: 70px; }
+.card { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 12px; margin-top: 8px; min-height: 48px; cursor: pointer; }
+.card:focus-visible { outline: 3px solid var(--pick); }
+.card b { display: block; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.82rem; color: var(--soft); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+.scroll table { min-width: 520px; }
+ul { margin: 0; padding-left: 20px; }
+li { margin: 3px 0; }
+code, pre { font: 0.85rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre { margin: 0; overflow-x: auto; }
+del { color: var(--soft); }
+.empty { color: var(--soft); font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">P8 Build</h1>
+  <p class="soft small" id="stamp"></p>
+</header>
+<main id="main">
+  <div class="top">
+    <section>
+      <h2>Schematic</h2>
+      <div id="drawing"></div>
+      <div class="key small" id="key"></div>
+    </section>
+    <section aria-live="polite">
+      <h2 id="detail-title">Details</h2>
+      <div id="detail"><p class="empty">Tap a box or an arrow.</p></div>
+    </section>
+  </div>
+  <section><h2>Board</h2><div class="board" id="board"></div></section>
+  <section><h2>Last build</h2><div class="scroll" id="build"></div></section>
+  <section><h2>Planted faults</h2><div class="scroll" id="faults"></div></section>
+  <section><h2>Agents</h2><div class="scroll" id="agents"></div></section>
+  <section><h2>Acceptance stories</h2><div id="stories"></div></section>
+  <section><h2>Clauses</h2><div id="clauses"></div></section>
+  <section><h2>Settings</h2><pre id="settings"></pre></section>
+</main>
+<script src="data.js"></script>
+<script>
+"use strict";
+(function () {
+  var D = window.P8_DATA;
+  var SVG = "http://www.w3.org/2000/svg";
+  var picked = null; // {kind: "box" | "arrow", key: string}
+
+  // ---- small helpers. Text always goes in as text, never as markup.
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return e;
+  }
+  function svg(tag, attrs, kids) {
+    var e = document.createElementNS(SVG, tag);
+    for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c) e.appendChild(c); });
+    return e;
+  }
+  function fill(id, kids) { var e = document.getElementById(id); e.replaceChildren.apply(e, kids.filter(Boolean)); return e; }
+  function empty(words) { return el("p", { class: "empty", text: words }); }
+  function table(heads, rows) {
+    var numeric = heads.map(function (h) { return h.charAt(0) === "#"; });
+    var head = el("tr", {}, heads.map(function (h, i) { return el("th", numeric[i] ? { class: "num", text: h.slice(1) } : { text: h }); }));
+    var body = rows.map(function (r) {
+      return el("tr", {}, r.map(function (c, i) {
+        var td = el("td", numeric[i] ? { class: "num" } : {});
+        td.appendChild(typeof c === "object" && c !== null ? c : document.createTextNode(c === null || c === undefined ? "-" : String(c)));
+        return td;
+      }));
+    });
+    return el("table", {}, [el("thead", {}, [head]), el("tbody", {}, body)]);
+  }
+  function chip(word) { return el("span", { class: "chip " + word, text: STATUS[word] || word }); }
+  function when(t) { return t ? new Date(t * 1000).toISOString().slice(0, 16).replace("T", " ") + " UTC" : "-"; }
+  function secs(s) { return s === null || s === undefined ? "-" : (s < 120 ? s.toFixed(1) + " s" : (s / 60).toFixed(1) + " min"); }
+  var STATUS = { open: "open", doing: "in progress", done: "done", none: "no card" };
+
+  if (!D) {
+    fill("main", [el("section", {}, [el("p", { text: "No data. This page reads data.js from its own folder. Run p8b site, or p8b build, to write it." })])]);
+    return;
+  }
+
+  var moduleById = {}, cardById = {}, clauseById = {};
+  D.modules.forEach(function (m) { moduleById[m.id] = m; });
+  D.cards.forEach(function (c) { cardById[c.id] = c; });
+  D.clauses.live.forEach(function (g) { g.clauses.forEach(function (c) { clauseById[c.id] = c; }); });
+
+  function clauseList(ids) {
+    if (!ids.length) return empty("No live clauses.");
+    return el("ul", {}, ids.map(function (id) {
+      var c = clauseById[id] || { id: id, text: "" };
+      return el("li", {}, [el("b", { text: c.id + " " }), c.text]);
+    }));
+  }
+
+  // ---- the schematic, drawn from the data. Rows are tiers, in the order the schematic gives them.
+  // A module with no tier goes in a last row under the name of its layer.
+  function rows() {
+    var names = D.project.tiers.slice(), byRow = {};
+    D.modules.forEach(function (m) {
+      var row = m.tier || m.layer || "other";
+      if (names.indexOf(row) < 0) names.push(row);
+      (byRow[row] = byRow[row] || []).push(m);
+    });
+    return names.filter(function (n) { return byRow[n]; }).map(function (n) { return { name: n, modules: byRow[n] }; });
+  }
+
+  function layout(width) {
+    var W = Math.max(320, width), label = 14, top = 66, // room above the first row for arrows that arc over it
+        gapY = 74, boxH = 62, at = {};
+    var widest = Math.max.apply(null, rows().map(function (r) { return r.modules.length; }));
+    var gapX = W < 520 ? 12 : 36;
+    var boxW = Math.min(190, (W - label - gapX * (widest + 1)) / widest);
+    rows().forEach(function (r, ri) {
+      var n = r.modules.length, span = n * boxW + (n - 1) * gapX, x0 = label + (W - label - span) / 2;
+      r.modules.forEach(function (m, i) {
+        at[m.id] = { x: x0 + i * (boxW + gapX), y: top + ri * (boxH + gapY), w: boxW, h: boxH, row: ri };
+      });
+    });
+    return { W: W, H: top + rows().length * (boxH + gapY) - gapY + 16, at: at, boxH: boxH, gapY: gapY, top: top };
+  }
+
+  // The point where the line from the middle of box a towards the middle of box b leaves box a.
+  function edge(a, b) {
+    var ax = a.x + a.w / 2, ay = a.y + a.h / 2, dx = b.x + b.w / 2 - ax, dy = b.y + b.h / 2 - ay;
+    var s = Math.min(dx ? (a.w / 2) / Math.abs(dx) : Infinity, dy ? (a.h / 2) / Math.abs(dy) : Infinity);
+    return { x: ax + dx * s, y: ay + dy * s };
+  }
+
+  function arrowPath(a, b, L) {
+    if (a.row !== b.row) {
+      var p = edge(a, b), q = edge(b, a);
+      return { d: "M" + p.x + " " + p.y + " L" + q.x + " " + q.y, tip: q, from: p };
+    }
+    // Two boxes in one row: the arrow arcs over the row, clear of any box between them.
+    var x1 = a.x + a.w / 2, x2 = b.x + b.w / 2, y = a.y, lift = Math.min(L.gapY - 26, 22 + Math.abs(x2 - x1) / 9);
+    var c = { x: (x1 + x2) / 2, y: y - lift * 2 };
+    return { d: "M" + x1 + " " + y + " Q" + c.x + " " + c.y + " " + x2 + " " + y, tip: { x: x2, y: y }, from: c };
+  }
+
+  function head(tip, from) {
+    var ang = Math.atan2(tip.y - from.y, tip.x - from.x), s = 9, w = 0.45;
+    var p1 = [tip.x - s * Math.cos(ang - w), tip.y - s * Math.sin(ang - w)], p2 = [tip.x - s * Math.cos(ang + w), tip.y - s * Math.sin(ang + w)];
+    return svg("polygon", { class: "head", points: tip.x + "," + tip.y + " " + p1.join(",") + " " + p2.join(",") });
+  }
+
+  function link(kind, key, label, cls, kids) {
+    var a = svg("a", { class: cls, tabindex: "0", role: "button", "aria-label": label, "data-kind": kind, "data-key": key }, kids);
+    function go(e) { e.preventDefault(); pick(kind, key); }
+    a.addEventListener("click", go);
+    a.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") go(e); });
+    return a;
+  }
+
+  function clip(words, width) { var max = Math.max(4, Math.floor(width / 7.4)); return words.length > max ? words.slice(0, max - 1) + "…" : words; }
+
+  function draw() {
+    var host = document.getElementById("drawing"), L = layout(host.clientWidth || 800);
+    var root = svg("svg", { viewBox: "0 0 " + L.W + " " + L.H, role: "group", "aria-label": "Schematic of " + D.project.name });
+    rows().forEach(function (r, ri) {
+      root.appendChild(svg("text", { class: "tier", x: 4, y: L.top + ri * (L.boxH + L.gapY) - 10, text: r.name }));
+    });
+    D.arrows.forEach(function (ar) {
+      var a = L.at[ar.from], b = L.at[ar.to];
+      if (!a || !b) return;
+      var p = arrowPath(a, b, L), key = ar.from + ">" + ar.to;
+      root.appendChild(link("arrow", key, ar.from + " depends on " + ar.to, "arrow", [
+        svg("path", { class: "seen", d: p.d }), head(p.tip, p.from), svg("path", { class: "hit", d: p.d })]));
+    });
+    D.modules.forEach(function (m) {
+      var b = L.at[m.id], status = m.status || "none", cx = b.x + b.w / 2;
+      var who = m.card ? (m.owner || "unclaimed") + ", " + STATUS[status] : m.layer;
+      root.appendChild(link("box", m.id, m.name + ", " + who, "box " + status, [
+        svg("rect", { x: b.x, y: b.y, width: b.w, height: b.h, rx: 6 }),
+        svg("text", { x: cx, y: b.y + 26, "text-anchor": "middle", "font-weight": "600", text: clip(m.name, b.w - 8) }),
+        svg("text", { class: "who", x: cx, y: b.y + 46, "text-anchor": "middle", text: clip(who, b.w - 8) })]));
+    });
+    host.replaceChildren(root);
+    mark();
+  }
+
+  function mark() {
+    document.querySelectorAll("#drawing a").forEach(function (a) {
+      var on = picked && a.getAttribute("data-kind") === picked.kind && a.getAttribute("data-key") === picked.key;
+      a.classList.toggle("picked", !!on);
+    });
+  }
+
+  // ---- details of what was tapped
+  function line(name, value) { return el("p", {}, [el("span", { class: "soft", text: name + ": " }), value]); }
+
+  function boxDetail(m) {
+    var card = m.card ? cardById[m.card] : null, runs = m.test_runs || {}, kids = [];
+    kids.push(line("Module", m.id + " (" + m.layer + (m.tier ? ", tier " + m.tier : "") + ")"));
+    if (card) {
+      kids.push(line("Card", card.title));
+      kids.push(el("p", {}, [el("span", { class: "soft", text: "Owner: " }), (card.owner || "nobody") + " ", chip(card.status)]));
+      kids.push(line("Claimed", when(card.claimed) + ", closed " + when(card.done) + (card.secs !== null ? ", " + secs(card.secs) : "")));
+      kids.push(line("Box", card.box.join(", ")));
+    } else kids.push(line("Card", "none. This module belongs to the design stage."));
+    kids.push(el("h3", { text: "Clauses" }), clauseList(m.clauses));
+    kids.push(el("h3", { text: "Tests" }));
+    kids.push(line("Recorded runs", runs.runs ? runs.runs + ", last " + (runs.last_rc === 0 ? "passed" : "failed") + " in " + secs(runs.last_secs) : "none"));
+    if (m.tests.length) kids.push(el("ul", { class: "small" }, m.tests.map(function (t) { return el("li", { text: t.split("::").pop() }); })));
+    kids.push(el("h3", { text: "Fault score" }));
+    kids.push(m.faults ? el("p", { text: m.faults.caught + " of " + m.faults.planted + " planted faults caught" })
+                       : empty(D.faults ? "No faults were planted in this module." : "No fault results yet. Run p8b faults."));
+    return { title: m.name, kids: kids };
+  }
+
+  function arrowDetail(key) {
+    var ids = key.split(">"), a = moduleById[ids[0]], b = moduleById[ids[1]];
+    return { title: a.name + " depends on " + b.name, kids: [
+      el("p", { text: a.name + " may import the interface of " + b.name + " and nothing behind it." }),
+      line("From", a.id + (a.owner ? ", built by " + a.owner : "")),
+      line("To", b.id + (b.owner ? ", built by " + b.owner : "")),
+      el("h3", { text: "The contract of " + b.name + (b.prefix ? " (" + b.prefix + ")" : "") }), clauseList(b.clauses)] };
+  }
+
+  function pick(kind, key) {
+    picked = { kind: kind, key: key };
+    var d = kind === "box" ? boxDetail(moduleById[key]) : arrowDetail(key);
+    document.getElementById("detail-title").textContent = d.title;
+    fill("detail", d.kids);
+    mark();
+  }
+
+  // ---- the board
+  function board() {
+    var columns = [["open", "Open"], ["doing", "In progress"], ["done", "Done"]];
+    fill("board", columns.map(function (col) {
+      var mine = D.cards.filter(function (c) { return c.status === col[0]; });
+      var cards = mine.map(function (c) {
+        var b = el("button", { class: "card", type: "button", "data-card": c.id }, [
+          el("b", { text: c.title }), el("span", { class: "soft small", text: c.id + ", " + (c.owner || "nobody") })]);
+        b.addEventListener("click", function () {
+          pick("box", c.module);
+          document.getElementById("detail-title").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+        return b;
+      });
+      return el("div", { class: "column", "data-status": col[0] }, [el("b", { text: col[1] + " (" + mine.length + ")" })].concat(cards));
+    }));
+  }
+
+  // ---- the rest: tables and lists
+  function build() {
+    var st = D.build.stages;
+    if (!st.length) return fill("build", [empty("This site was written on its own, not as part of a build. Run p8b build to see the stages here.")]);
+    var rows = st.map(function (s) { return [s.name, chip(s.result), s.seconds.toFixed(2), s.gates ? "gates" : "reports", s.summary]; });
+    var bad = st.filter(function (s) { return s.detail.length; }).map(function (s) {
+      return el("div", {}, [el("h3", { text: s.name }), el("pre", { text: s.detail.join("\n") })]);
+    });
+    fill("build", [table(["Stage", "Result", "#Seconds", "Role", "Summary"], rows)].concat(bad));
+  }
+
+  function faults() {
+    var f = D.faults;
+    if (!f) return fill("faults", [empty("No fault results yet. Run p8b faults.")]);
+    var per = f.modules.map(function (m) { return [m.module, m.planted, m.caught, m.planted - m.caught]; });
+    fill("faults", [
+      el("p", { text: f.caught + " of " + f.planted + " planted faults were caught." }),
+      table(["Module", "#Planted", "#Caught", "#Uncaught"], per),
+      el("h3", { text: "Tests that catch nothing of their own (" + f.idle_tests.length + " of " + f.tests.length + ")" }),
+      f.idle_tests.length ? el("ul", { class: "small" }, f.idle_tests.map(function (t) { return el("li", { text: t }); })) : empty("None.")]);
+  }
+
+  function agents() {
+    var rows = D.agents.map(function (a) { return [a.agent, a.trunk_commits, a.claims, a.closed, a.test_runs, when(a.last_seen)]; });
+    var kinds = Object.keys(D.events.by_kind).map(function (k) { return D.events.by_kind[k] + " " + k; }).join(", ");
+    fill("agents", [table(["Agent", "#Commits on trunk", "#Claims", "#Closed", "#Test runs", "Last seen on the board"], rows),
+      el("p", { class: "soft small", text: D.events.count + " board events" + (kinds ? ": " + kinds + "." : ".") })]);
+  }
+
+  function clauses() {
+    var c = D.clauses;
+    fill("stories", [c.stories.length ? clauseList(c.stories.map(function (s) { return s.id; })) : empty("No acceptance story has been written yet.")]);
+    var groups = c.live.map(function (g) {
+      var owner = g.module && moduleById[g.module] ? ": " + moduleById[g.module].name : "";
+      return el("div", {}, [el("h3", { text: g.prefix + owner }), clauseList(g.clauses.map(function (x) { return x.id; }))]);
+    });
+    var dead = c.superseded.length ? el("div", {}, [el("h3", { text: "Superseded" }), el("ul", {}, c.superseded.map(function (x) {
+      return el("li", {}, [el("del", { text: x.id + " " + x.text })]); }))]) : null;
+    fill("clauses", groups.length || dead ? groups.concat([dead]) : [empty("No clauses yet.")]);
+  }
+
+  document.title = D.project.name + " · P8 Build";
+  document.getElementById("title").textContent = D.project.name;
+  document.getElementById("stamp").textContent = "Built from commit " + (D.commit || "unknown") + " at " + D.generated.replace("T", " ").replace("Z", " UTC") +
+    (D.project.status ? ". Schematic: " + D.project.status + "." : ".");
+  fill("key", ["open", "doing", "done"].map(chip).concat([el("span", { class: "soft", text: "Dashed: no card. Arrow: may import the interface of." })]));
+  document.getElementById("settings").textContent = JSON.stringify(D.settings, null, 2);
+  draw(); board(); build(); faults(); agents(); clauses();
+  var timer = null;
+  window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(draw, 120); });
+})();
+</script>
+</body>
+</html>

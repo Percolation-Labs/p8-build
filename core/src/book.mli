@@ -9,6 +9,9 @@ val clauses_chapter : Schematic.t -> Clause.state -> chapter
 val stories_chapter : Clause.state -> chapter
 (** Acceptance stories: live clauses whose prefix is STORY or ACC. *)
 
+val by_prefix : Clause.t list -> (string * Clause.t list) list
+(** Group a list sorted by id into (prefix, clauses), keeping the order. *)
+
 val chapters : ?head:string -> Schematic.t -> Clause.state -> chapter list
 (** All chapters, an index first. [head] is the commit the book was compiled from. *)
 
