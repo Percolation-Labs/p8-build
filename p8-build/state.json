@@ -46,7 +46,7 @@
    "claimed": 1797116089.298,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 0.3,
+   "minutes_in_hand": 0.4,
    "minutes_left": null,
    "module": "process",
    "note": null,
@@ -58,15 +58,15 @@
    "surface": [
     "process"
    ],
-   "worked": 0.3
+   "worked": 0.4
   },
   {
    "agent": "Joss",
    "card": "one-count-of-the-founding-cards",
    "claimed": 1797116085.121,
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "machine": 0.0,
-   "minutes_in_hand": 0.4,
+   "minutes_in_hand": 0.5,
    "minutes_left": null,
    "module": "ci",
    "note": null,
@@ -78,15 +78,15 @@
    "surface": [
     "ci"
    ],
-   "worked": 0.4
+   "worked": 0.5
   },
   {
    "agent": "Noa",
    "card": "the-core-tracer-names-nobody-it-cannot-prove",
    "claimed": 1797115838.233,
-   "last_sign_minutes_ago": 4.4,
+   "last_sign_minutes_ago": 4.5,
    "machine": 0.0,
-   "minutes_in_hand": 4.5,
+   "minutes_in_hand": 4.6,
    "minutes_left": null,
    "module": "trunk",
    "note": null,
@@ -98,7 +98,7 @@
    "surface": [
     "trunk"
    ],
-   "worked": 4.5
+   "worked": 4.6
   },
   {
    "agent": "coord2",
@@ -126,9 +126,9 @@
    "agent": "Vera",
    "card": "the-suite-costs-less",
    "claimed": 1797116067.578,
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.8,
    "machine": 0.0,
-   "minutes_in_hand": 0.7,
+   "minutes_in_hand": 0.8,
    "minutes_left": null,
    "module": "tool-gitio",
    "note": null,
@@ -141,7 +141,7 @@
     "tool-gitio",
     "tool-record"
    ],
-   "worked": 0.7
+   "worked": 0.8
   }
  ],
  "faults": [
@@ -160,7 +160,6 @@
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 26 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 1 need on .p8/rules.json, held by Joss on card docs-say-what-the-tool-does, unclaimed for 324 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 3 needs on .p8/schematic.json, held by Joss on card docs-say-what-the-tool-does, unclaimed for 230 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on docs/hosts/github.md, held by Joss on card docs-say-what-the-tool-does, unclaimed for 213 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
   "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 166 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, held by Pim on card a-new-project-gets-rules-that-can-fail, unclaimed for 31 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 237 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
@@ -172,8 +171,8 @@
   "fault line: verifying the trunk takes 91s of processor time, past the 90 of testing.local_budget_secs. Cut a card to make the tests faster."
  ],
  "needs_unclaimed": {
-  "count": 21,
-  "oldest_minutes": 429.0
+  "count": 20,
+  "oldest_minutes": 429.1
  },
  "open_unheld": [
   "a-clause-names-its-test",
@@ -215,6 +214,6 @@
   "Vera",
   "coord2"
  ],
- "written": 1797116109.9,
- "written_at": "2026-12-12 22:55:09 UTC"
+ "written": 1797116112.8,
+ "written_at": "2026-12-12 22:55:12 UTC"
 }
