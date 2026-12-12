@@ -85,21 +85,11 @@
   {
    "agent": "Rex",
    "card": "two-teams-can-cut-cards",
-   "claimed": 1797108916.569,
-   "last_sign_minutes_ago": 0.4,
    "machine": 1.4,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 2.8,
-   "minutes_left": null,
-   "module": "tool-delivery",
-   "note": null,
-   "of": null,
-   "reason": null,
    "staffed": 15.2,
-   "state": "working",
-   "step": null,
-   "surface": [
-    "tool-delivery"
-   ],
+   "state": "finished",
    "worked": 1.4
   }
  ],
@@ -108,9 +98,12 @@
   "fault line: the card done-takes-the-verification-it-has has been in the hands of Sid for 17 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card install-without-a-version has been in the hands of Ida for 113 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-site-carries-no-home-folder has been in the hands of trial-paths for 37 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card a-file-p8-wrote-is-not-an-edit is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-new-project-gets-rules-that-can-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card init-in-a-folder-with-work-in-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card pr-takes-a-bare-name is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card the-budget-is-really-load-proof is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-core-tracer-names-nobody-it-cannot-prove is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-launcher-refuses-an-old-python is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -122,8 +115,8 @@
   "fault line: 1 need on docs/hosts/github.md, held by coord on card a-default-matches-its-skill, unclaimed for 96 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
   "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Sid on card done-takes-the-verification-it-has, unclaimed for 120 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Rex on card two-teams-can-cut-cards, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/following.py, held by Rex on card two-teams-can-cut-cards, unclaimed for 22 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 22 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 31 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 108 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 116 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
@@ -160,9 +153,8 @@
   "subject": "tool-delivery: p8 follow keeps the cards two teams drew apart"
  },
  "working": [
-  "Rex",
   "coord"
  ],
- "written": 1797109084.2,
+ "written": 1797109084.5,
  "written_at": "2026-12-12 20:58:04 UTC"
 }
