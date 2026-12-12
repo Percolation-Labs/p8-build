@@ -4,9 +4,9 @@
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797106384.977,
-   "last_sign_minutes_ago": 16.7,
+   "last_sign_minutes_ago": 16.8,
    "machine": 2.9,
-   "minutes_in_hand": 19.1,
+   "minutes_in_hand": 19.2,
    "minutes_left": null,
    "module": "ci",
    "note": "install.sh bare path proved against the real v0.0.7, formula delivery proved against a bare origin, acceptance 14 of 14, branch pr/install-without-a-version pushed",
@@ -18,13 +18,13 @@
    "surface": [
     "ci"
    ],
-   "worked": 16.2
+   "worked": 16.3
   },
   {
    "agent": "trial-pr",
    "card": "pr-takes-a-bare-name",
    "claimed": 1797106826.458,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
    "minutes_in_hand": 11.8,
    "minutes_left": null,
@@ -44,7 +44,7 @@
    "agent": "trial-paths",
    "card": "the-site-carries-no-home-folder",
    "claimed": 1797106809.072,
-   "last_sign_minutes_ago": 2.1,
+   "last_sign_minutes_ago": 2.2,
    "machine": 0.0,
    "minutes_in_hand": 12.1,
    "minutes_left": null,
@@ -66,7 +66,7 @@
    "agent": "Nia",
    "card": "clauses-of-one-module",
    "machine": 2.0,
-   "minutes_ago": 0.3,
+   "minutes_ago": 0.4,
    "minutes_in_hand": 23.9,
    "staffed": 0.8,
    "state": "finished",
@@ -76,7 +76,7 @@
    "agent": "Oz",
    "card": "the-next-founding-card-is-the-only-fault",
    "machine": 1.9,
-   "minutes_ago": 5.1,
+   "minutes_ago": 5.2,
    "minutes_in_hand": 19.2,
    "staffed": 0.8,
    "state": "finished",
@@ -109,17 +109,17 @@
   "fault line: 4 needs on no named file, in no module, unclaimed for 286 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 181 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 87 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 70 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
+  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 71 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 21 minutes, past the 10 of flow.card_minutes. Asked by Jo. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
-  "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 70 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
+  "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 71 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
   "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 23 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 94 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 82 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 90 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 91 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
   "fault line: the card install-without-a-version is in the hands of Ida, with no sign from Ida for 16 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
-  "count": 17,
+  "count": 18,
   "oldest_minutes": 286.1
  },
  "open_unheld": [
@@ -142,13 +142,13 @@
  "serves": 10,
  "trunk": {
   "build": null,
-  "commit": "bcf1482f0e67921c397118c6a1b62af1d251da6b",
-  "subject": "tool-clauses: p8 clauses takes a module or a prefix and prints only its clauses"
+  "commit": "80a03b9183df4241f18f09797f45dcdcb9d35ac3",
+  "subject": "tool-delivery: a pull request takes a bare name before any delivery work"
  },
  "working": [
   "trial-paths",
   "trial-pr"
  ],
- "written": 1797107532.4,
- "written_at": "2026-12-12 20:32:12 UTC"
+ "written": 1797107537.2,
+ "written_at": "2026-12-12 20:32:17 UTC"
 }
