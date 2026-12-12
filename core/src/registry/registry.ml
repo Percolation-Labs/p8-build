@@ -4,8 +4,10 @@ type entry = {
   name : string;
   after : string list;
   summary : string;
-  options : (string * string) list;
+  options : (string * string * string) list;
   flags : (string * string) list;
+  opt_in : bool;
+  raw : string option;
   make : context -> Stage.t;
 }
 

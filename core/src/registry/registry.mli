@@ -14,8 +14,16 @@ type entry = {
   name : string;  (** the stage's name and its subcommand *)
   after : string list;  (** stages that must run before this one. Order comes from these, never from position *)
   summary : string;  (** one line for the usage text *)
-  options : (string * string) list;  (** options this stage reads, each with one line of help *)
+  options : (string * string * string) list;
+      (** options this stage reads: the name without dashes, what its value is called in the usage text, such as
+          [DIR], and one line of help *)
   flags : (string * string) list;  (** flags this stage reads, each with one line of help *)
+  opt_in : bool;
+      (** a build skips this stage unless the flag with the stage's own name is given. The stage does not declare
+          that flag: it exists because the stage is opt-in. Asked for alone, the stage always runs *)
+  raw : string option;
+      (** one of [flags]. When the stage is run alone with it, its detail is its output: printed as it is, with no
+          stage line and nothing added. None for a stage whose detail is only ever an explanation *)
   make : context -> Stage.t;
 }
 

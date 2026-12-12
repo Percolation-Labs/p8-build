@@ -1,7 +1,7 @@
 (** What stages share. There is no list of stages and no stage here: every stage registers itself from its own
     folder, and the build is read from {!Registry}. *)
 
-val pack_option : string * string
+val pack_option : string * string * string
 (** The [--pack] option, declared by every stage that asks the language pack. *)
 
 val pack : Registry.context -> (Pack.t, string) result
@@ -12,9 +12,6 @@ val with_pack : Registry.context -> string -> (Jx.t -> Stage.outcome) -> Stage.o
 
 val keep : string -> Jx.t -> unit
 (** Keep what a stage found as one line of JSON in this file, for a later stage or a later build. *)
-
-val opt_in : Registry.entry -> bool
-(** A stage that declares a flag with its own name runs in a build only when that flag is given. *)
 
 val gates : Registry.context -> Stage.t list
 (** The gating stages, in build order. *)

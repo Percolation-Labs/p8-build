@@ -6,13 +6,20 @@ let project_option = ("project", "run against the project at or above DIR (defau
 let declared pick (entries : Registry.entry list) =
   List.fold_left (fun acc d -> if List.mem_assoc (fst d) acc then acc else acc @ [ d ]) [] (List.concat_map pick entries)
 
-let options entries = declared (fun (e : Registry.entry) -> e.options) entries
-let flags entries = declared (fun (e : Registry.entry) -> e.flags) entries
+let options entries = declared (fun (e : Registry.entry) -> List.map (fun (n, value, help) -> (n, (value, help))) e.options) entries
+
+(* An opt-in stage has a flag of its own name. The entry says so, and the flag is made here from that. *)
+let flags entries =
+  let own (e : Registry.entry) = if e.opt_in then [ (e.name, "build: include the " ^ e.name ^ " stage, which is skipped otherwise") ] else [] in
+  declared (fun e -> own e @ e.flags) entries
+
+let skips (e : Registry.entry) (c : command) = e.opt_in && not (List.mem e.name c.flags)
+let raw (e : Registry.entry) (c : command) = match e.raw with Some f -> List.mem f c.flags | None -> false
 let names (entries : Registry.entry list) = List.map (fun (e : Registry.entry) -> e.name) entries
 
 let usage entries =
   let command (name, help) = Printf.sprintf "  %-8s %s" name help in
-  let option ~value (name, help) = Printf.sprintf "  %-17s %s" ("--" ^ name ^ if value then " VALUE" else "") help in
+  let option (name, value, help) = Printf.sprintf "  %-17s %s" (String.trim ("--" ^ name ^ " " ^ value)) help in
   String.concat "\n"
     ([ "p8b: the P8 Build master builder"; ""; "usage: p8b <command> [options]"; ""; "commands:";
        command ("build", "run every stage in order: " ^ String.concat ", " (names entries)) ]
@@ -20,8 +27,8 @@ let usage entries =
     @ [ command ("gate", "run only the gating stages. Exit 0 pass, 1 fail, 125 could not start. Bisect runs this");
         command ("mark", "record the last build here in Git: one commit on p8-builds, and p8-good moves if it was clean"); "";
         "options:"; "  --project DIR     " ^ snd project_option ]
-    @ List.map (option ~value:true) (options entries)
-    @ List.map (option ~value:false) (flags entries)
+    @ List.map (fun (n, (value, help)) -> option (n, value, help)) (options entries)
+    @ List.map (fun (n, help) -> option (n, "", help)) (flags entries)
     @ [ "" ])
 
 let parse entries args =
@@ -66,7 +73,7 @@ let build entries (c : command) project =
   let run earlier (e : Registry.entry) =
     let s = e.make context in
     let r =
-      if Stages.opt_in e && not (context.flag e.name) then Stage.skipped s ("skipped, slow. Run p8b build --" ^ e.name)
+      if skips e c then Stage.skipped s ("skipped, slow. Run p8b build --" ^ e.name)
       else Stage.run ~earlier s
     in
     show ~all:false r;
@@ -92,13 +99,13 @@ let mark project =
   | Ok said -> print_endline said; 0
   | Error e -> prerr_endline ("p8b: " ^ e); 2
 
-(* A stage run alone with --print gives what it made and nothing else, so the output can be piped. *)
+(* A stage that says its detail is raw under a flag gives, with that flag, what it made and nothing else, so it can be piped. *)
 let single (c : command) project =
   match Registry.find c.name with
   | None -> 2
   | Some e ->
       let r = Stage.run (e.make (context c project)) in
-      if List.mem "print" c.flags then List.iter print_string r.outcome.detail else show ~all:true r;
+      if raw e c then List.iter print_string r.outcome.detail else show ~all:true r;
       if r.outcome.status = Stage.Fail then 1 else 0
 
 let run entries args =

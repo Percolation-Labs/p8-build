@@ -122,5 +122,5 @@ let () =
   Registry.register
     { name = "trunk"; after = [ "check"; "test" ];
       summary = "count the merges since the last clean trunk (p8-good) and, if a gate fails, trace the break with bisect";
-      options = [ Stages.pack_option ]; flags = [];
+      options = [ Stages.pack_option ]; flags = []; opt_in = false; raw = None;
       make = (fun c -> { Stage.name = "trunk"; gates = false; run = stage c }) }

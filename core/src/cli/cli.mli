@@ -13,5 +13,12 @@ type command = {
 val parse : Registry.entry list -> string list -> (command, string) result
 (** Pure. Reads the arguments after the program name against the stages given. *)
 
+val skips : Registry.entry -> command -> bool
+(** Pure. Whether a build leaves this stage out: its entry says it is opt-in and the flag with its name was not given. *)
+
+val raw : Registry.entry -> command -> bool
+(** Pure. Whether this stage, run alone, gives its detail as its whole output: its entry names a flag for that and
+    the flag was given. *)
+
 val main : string array -> int
 (** Run and return the exit code: 0 all gates passed, 1 a gating stage failed, 2 the command could not start. *)
