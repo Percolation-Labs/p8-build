@@ -19,23 +19,6 @@
    ]
   },
   {
-   "agent": "Abe",
-   "card": "release-acceptance",
-   "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 0.7,
-   "minutes_in_hand": 91.3,
-   "minutes_left": null,
-   "module": "ci",
-   "note": "14 of 14 against the published 0.0.3",
-   "of": 5,
-   "reason": null,
-   "state": "working",
-   "step": 5,
-   "surface": [
-    "ci"
-   ]
-  },
-  {
    "agent": "Dara",
    "card": "stage-times-in-cpu",
    "claimed": 1797096586.897,
@@ -71,6 +54,12 @@
    ]
   },
   {
+   "agent": "Abe",
+   "card": "release-acceptance",
+   "minutes_ago": 0.0,
+   "state": "finished"
+  },
+  {
    "agent": "Eli",
    "card": "build-in-a-second",
    "minutes_ago": 8.2,
@@ -85,7 +74,6 @@
  ],
  "faults": [
   "fault line: the card cost-flat-with-age has been in the hands of Ivy for 22 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card release-acceptance has been in the hands of Abe for 91 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 104 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 14 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/README.md --agent <you>",
   "fault line: 1 need on core/src/git/git.mli, in the module git, which nobody holds, unclaimed for 14 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/git/git.mli --agent <you>",
@@ -106,9 +94,8 @@
   "subject": "card: The verifier reads the skills against the clauses, so a skill cannot contradict a decision unnoticed"
  },
  "working": [
-  "Abe",
   "Dara"
  ],
- "written": 1797096658.6,
+ "written": 1797096658.7,
  "written_at": "2026-12-12 17:30:58 UTC"
 }
