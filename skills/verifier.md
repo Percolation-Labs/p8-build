@@ -8,33 +8,22 @@ Agents forget rules and drift from decisions, and they do not always report on t
 
 Be frugal. Run the mechanical checks first. They are commands with a yes or no answer and cost almost nothing. Read text only where a check fails, and for the short judgement pass at the end. Never read a whole file to check one rule. Stop when the routine is done.
 
+## What a machine can judge
+
+The rules are declared in `.p8/rules.json`. Each one says who judges it.
+
+- `"judge": "machine"`: the rule is a command with an expected answer. Run it and compare. No reading, no opinion.
+- `"judge": "agent"`: no command can settle it yet. You read and judge, following its `how`.
+
+A rule belongs to the machine as soon as someone can write its command. Moving a rule from agent to machine is always progress. A decision is not finished until the opposite can be refused, by the tool where possible.
+
 ## The routine
 
-Run it from the top of the repository, over the commits since the last `verification` message on the bus (`p8 hear --kind verification --last 1`), or the last 30 commits on the first run.
+Run it from the top of the repository, over the work since the last `verification` message on the bus (`p8 hear --kind verification --last 1`), or the last 30 commits on the first run.
 
-**Mechanical checks**
-
-1. No decision files. `adr/` does not exist and no folder of written decisions has appeared.
-2. The signal channel keeps nothing. `git rev-list --count origin/p8-now` is 1.
-3. No idle cards. `p8 board` prints no `idle:` line.
-4. No file left a box. `p8 audit` reports 0 outside.
-5. No test ran on a pull request or a branch. The workflow has no `pull_request` trigger, and every recent run on the host was for `main`.
-6. Every pull request delivered a decision into Git. For each merged `pr/*` branch, some commit it delivered has a `Decision:` block with all four sections.
-7. Nothing was delivered unverified. Every `pr` message on the bus follows a `verified` message for the same work.
-8. The settings hold. `p8 settings` runs, and each default that was loosened for this project is named as a finding with the card that will tighten it.
-9. Commits are specs. No subject in range is `fix`, `wip`, `update` or similar, and each commit names a clause, introduces one or carries a decision.
-10. Agents commit through the tool. Each commit by a named agent has `Card:` and `Agent:` lines.
-11. One name for one thing. Words that were replaced do not survive in skills, code or settings. Check each renamed term in `language.md`, and today `Trickle`.
-12. Skills point at things that exist. Every command and path a skill names is real.
-13. Soft contracts are present. `.p8/contracts/` holds a philosophy, a language and at least one mockup, each signed off, before any card builds something a person sees.
-
-**Judgement pass**
-
-Read the subjects and messages of the commits in range, and the `decision` and `need` messages on the bus. Do not read diffs unless one of these looks wrong.
-
-- Does each recorded decision name the contract that should have answered it? Is that line now in a contract?
-- Was any request outside a box left unanswered?
-- Did anything get built that no clause or decision asked for?
+1. Run every machine rule. Compare the answer with `expect`. A mismatch is a finding. Look closer only at the ones that failed, and only far enough to say what was seen.
+2. Judge every agent rule, in order, reading as little as its `how` allows.
+3. For each agent rule, ask whether a command could now settle it. If so, say so in a finding of its own.
 
 ## Reporting
 
