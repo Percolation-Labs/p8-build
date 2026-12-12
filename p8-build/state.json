@@ -4,8 +4,8 @@
    "agent": "Cy",
    "card": "fail-at-the-cheapest-point",
    "claimed": 1797098097.721,
-   "last_sign_minutes_ago": 1.4,
-   "minutes_in_hand": 4.9,
+   "last_sign_minutes_ago": 1.7,
+   "minutes_in_hand": 5.2,
    "minutes_left": null,
    "module": "contracts",
    "note": "measured before: 0.38s processor for a cap failure; writing the cheap pass",
@@ -22,8 +22,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 1.7,
-   "minutes_in_hand": 25.1,
+   "last_sign_minutes_ago": 2.0,
+   "minutes_in_hand": 25.4,
    "minutes_left": null,
    "module": "ci",
    "note": "job added, proven only by a real release run",
@@ -39,8 +39,8 @@
    "agent": "Jun",
    "card": "needs-answered-truly",
    "claimed": 1797098079.368,
-   "last_sign_minutes_ago": 4.0,
-   "minutes_in_hand": 5.3,
+   "last_sign_minutes_ago": 4.3,
+   "minutes_in_hand": 5.5,
    "minutes_left": null,
    "module": "tool-record",
    "note": null,
@@ -58,8 +58,8 @@
    "agent": "Dara",
    "card": "stage-test-on-any-clock",
    "claimed": 1797098339.582,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 0.9,
+   "last_sign_minutes_ago": 0.3,
+   "minutes_in_hand": 1.2,
    "minutes_left": null,
    "module": "stage",
    "note": null,
@@ -74,41 +74,41 @@
   {
    "agent": "Fay",
    "card": "agents-per-machine",
-   "minutes_ago": 1.7,
+   "minutes_ago": 1.9,
    "state": "finished"
   },
   {
    "agent": "bootstrap",
    "card": "cost-is-processor-seconds",
-   "minutes_ago": 5.7,
+   "minutes_ago": 6.0,
    "state": "finished"
   }
  ],
  "faults": [
   "fault line: the card mac-acceptance has been in the hands of Abe for 25 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 3 needs on no named file, in no module, unclaimed for 133 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
+  "fault line: 3 needs on no named file, in no module, unclaimed for 134 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 29 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 43 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/README.md --agent <you>",
   "fault line: 1 need on core/src/git/git.mli, in the module git, which nobody holds, unclaimed for 43 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/git/git.mli --agent <you>",
-  "fault line: 1 need on core/src/stage/stage.ml, held by Dara on card stage-test-on-any-clock, unclaimed for 38 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/stage/stage.ml --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/__init__.py, held by Jun on card needs-answered-truly, unclaimed for 42 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on core/src/stage/stage.ml, held by Dara on card stage-test-on-any-clock, unclaimed for 39 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/stage/stage.ml --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/__init__.py, held by Jun on card needs-answered-truly, unclaimed for 43 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, held by Jun on card needs-answered-truly, unclaimed for 26 minutes, past the 10 of flow.card_minutes. Asked by Jun. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/taking.py, held by Jun on card needs-answered-truly, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Jun. Take it: p8 take tools/p8lib/claim/taking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/scratch.py, held by Cy on card fail-at-the-cheapest-point, unclaimed for 43 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/record/__init__.py, held by Jun on card needs-answered-truly, unclaimed for 42 minutes, past the 10 of flow.card_minutes. Asked by Gus, Hal. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/scratch.py, held by Cy on card fail-at-the-cheapest-point, unclaimed for 44 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/record/__init__.py, held by Jun on card needs-answered-truly, unclaimed for 43 minutes, past the 10 of flow.card_minutes. Asked by Gus, Hal. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 29 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 20,
-  "oldest_minutes": 133.8
+  "oldest_minutes": 134.0
  },
  "open_unheld": [],
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "fd786eac38c7aff3e358c2ff2a373960b9c5fa71",
-  "subject": "card: The timing test is true on any processor clock, however coarse its tick"
+  "commit": "aaeee88eb043afc38add3a742c4030e23d65b46d",
+  "subject": "stage: the timing test holds on a processor clock of any tick"
  },
  "working": [
   "Abe",
@@ -116,6 +116,6 @@
   "Dara",
   "Jun"
  ],
- "written": 1797098394.6,
- "written_at": "2026-12-12 17:59:54 UTC"
+ "written": 1797098409.8,
+ "written_at": "2026-12-12 18:00:09 UTC"
 }
