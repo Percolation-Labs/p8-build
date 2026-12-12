@@ -35,7 +35,7 @@ PARAMS: dict[str, dict[str, Json]] = {
         "enforced": "a gating test and a contract belong to their module, so p8 commit takes a change to either only from the holder of a card on that module, and p8 check holds the cap"},
     "testing.local_budget_secs": {"default": 60, "choices": "a whole number",
         "means": "the longest the project's tests may take on a contributor's own machine. Local verification is the contributor's job, so it has to be quick.",
-        "enforced": "p8 verify fails over the budget, and p8 pr refuses work that was not verified"},
+        "enforced": "p8 commit and p8 verify refuse a commit over the budget that costs a fifth more than the trunk before it, and p8 board prints a fault line while the trunk itself is over"},
     "testing.cap_per_surface": {"default": 6, "choices": "a whole number",
         "means": "how many tests may gate one surface. A test gates the module whose home folder it sits in",
         "enforced": "p8 check fails every module with more tracked tests than the cap, wherever its tests are kept"},

@@ -2,7 +2,7 @@
 landing, scratch, view, finished, following, cheap and tracing."""
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 
 import json, os, re, subprocess, sys, tempfile
 
@@ -11,6 +11,7 @@ from p8lib.record import event, events, held_now
 from p8lib.settings import setting
 from p8lib.sync import has_origin, sync
 from p8lib.jurisdiction import changed_paths
+from p8lib.delivery.budget import cost_here, keep_cost, weighed
 from p8lib.delivery.cheap import TOOL_FIRST, cheap_findings
 from p8lib.delivery.tracing import trace
 
@@ -114,10 +115,11 @@ class Verdict:
     detail: str
     secs: float
     summary: str
+    budget: float = 0.0  # the setting in that clean copy, for whoever weighs the seconds. A copy that names none is not weighed
 
 def run_commands(where: str, env: dict[str, str]) -> Verdict:
-    """Run every command of verify.commands in a clean copy, inside the time budget in total. The first that fails ends
-    it. The time is the processor time the commands used, so a machine busy with other agents' work fails nobody."""
+    """Run every command of verify.commands in a clean copy. The first that fails ends it. What they cost in total is
+    reported with the budget and weighed by the caller, who knows what the trunk cost before. The time is the processor time the commands used, so a machine busy with other agents' work fails nobody."""
     budget = setting("testing.local_budget_secs", where)  # the settings are read from the clean copy too
     secs, summary = 0.0, ""
     for cmd in setting("verify.commands", where):
@@ -128,10 +130,8 @@ def run_commands(where: str, env: dict[str, str]) -> Verdict:
         if r.returncode:
             tail = "\n".join((r.stdout.strip() or r.stderr.strip()).splitlines()[-15:])
             return Verdict("p8: `%s` fails on the committed work, so this is not verified" % cmd, tail, secs, "")
-        if secs > budget:
-            return Verdict("p8: verification took %.0fs of processor time and the budget is %ds. Make it faster or do less before you deliver." % (secs, budget), "", secs, "")
         summary = (r.stdout.strip().splitlines() or [""])[-1]
-    return Verdict(None, "", secs, summary)
+    return Verdict(None, "", secs, summary, budget)
 
 def judge() -> None:
     """Run inside a clean copy, by the tool that judges it: the schematic check, then every command of
@@ -172,12 +172,33 @@ def clean_copy_verdict(head: str) -> Verdict:
     finally:
         git("worktree", "remove", "--force", work, check=False)
 
+def cost_before(head: str) -> float | None:
+    """What verification cost before a commit, on this machine: what the last commit that stood cost here, or a run
+    of the commit's parent when this machine has verified nothing yet. None when the parent does not pass either."""
+    known = cost_here()
+    if known is not None:
+        return known
+    parent = git("rev-parse", "-q", "--verify", head + "^", check=False).stdout.strip()
+    v = clean_copy_verdict(parent) if parent else None
+    return v.secs if v and v.failure is None else None
+
+def in_budget(v: Verdict, head: str) -> Verdict:
+    """The verdict with its seconds weighed. One that stands is what the next commit on this machine is weighed against."""
+    if v.failure or not v.budget:
+        return v
+    refused, note = weighed(v.secs, v.budget, lambda: cost_before(head))
+    if note:
+        print(note)
+    if refused is None:
+        keep_cost(v.secs)
+    return replace(v, failure=refused)
+
 def verified(agent: str, head: str) -> Verdict:
     """The verdict on one commit: what a clean copy of exactly that commit said. The judgements that need no build
     are made before this, by each command at its own cheapest point, so nothing here is spent on work a cap or a
     boundary has already answered. [PHIL-22] A commit that passes is recorded as verified, with the card its agent
     holds, so the processor seconds this run spent are read off that card and not matched by a name and a window."""
-    v = clean_copy_verdict(head)
+    v = in_budget(clean_copy_verdict(head), head)
     if v.failure is None:
         event("verified", agent=agent, card=held_now(agent), tree=tree_of(head), commit=head[:8], secs=v.secs, summary=v.summary)
     return v
