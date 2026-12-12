@@ -58,7 +58,7 @@
    "agent": "Hal",
    "card": "release-in-the-docs",
    "claimed": 1797094319.255,
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "minutes_in_hand": 1.3,
    "minutes_left": null,
    "module": "process",
@@ -69,25 +69,6 @@
    "step": 3,
    "surface": [
     "process"
-   ]
-  },
-  {
-   "agent": "Cy",
-   "card": "scratch-then-put",
-   "claimed": 1797092398.442,
-   "last_sign_minutes_ago": 1.1,
-   "minutes_in_hand": 33.3,
-   "minutes_left": null,
-   "module": "tool-delivery",
-   "note": "transaction put, committing the commit side",
-   "of": 6,
-   "reason": "its need on skills/working-in-a-box.md is unanswered",
-   "state": "working",
-   "step": 5,
-   "surface": [
-    "tool-delivery",
-    "tool-cli",
-    "tool-claim"
    ]
   },
   {
@@ -130,7 +111,7 @@
    "agent": "Gus",
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
-   "last_sign_minutes_ago": 1.1,
+   "last_sign_minutes_ago": 1.2,
    "minutes_in_hand": 19.3,
    "minutes_left": null,
    "module": "tool-stories",
@@ -142,6 +123,12 @@
    "surface": [
     "tool-stories"
    ]
+  },
+  {
+   "agent": "Cy",
+   "card": "scratch-then-put",
+   "minutes_ago": 0.0,
+   "state": "finished"
   }
  ],
  "faults": [
@@ -152,7 +139,6 @@
   "fault line: 1 files of the module tool-stories were edited in place in the shared folder and never put: tests/story_kit.py. Its holder Gus opens them as they stand: p8 open verify-in-budget <path>.",
   "fault line: the card founding-cards has been in the hands of Fay for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-acceptance has been in the hands of Abe for 53 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card scratch-then-put has been in the hands of Cy for 33 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card state-in-one-file has been in the hands of Ivy for 28 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card verify-in-budget has been in the hands of Gus for 19 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 67 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
@@ -170,7 +156,6 @@
   "subject": "cli: --help after a command prints the usage and exits 0"
  },
  "working": [
-  "Cy",
   "Dara",
   "Eli",
   "Fay",
@@ -178,6 +163,6 @@
   "Hal",
   "Ivy"
  ],
- "written": 1797094395.9,
- "written_at": "2026-12-12 16:53:15 UTC"
+ "written": 1797094396.2,
+ "written_at": "2026-12-12 16:53:16 UTC"
 }
