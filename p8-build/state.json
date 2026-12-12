@@ -4,8 +4,8 @@
    "agent": "Eli",
    "card": "book-opens-on-founding",
    "claimed": 1797095665.853,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 2.7,
+   "last_sign_minutes_ago": 1.1,
+   "minutes_in_hand": 3.8,
    "minutes_left": null,
    "module": "book",
    "note": null,
@@ -21,8 +21,8 @@
    "agent": "Ivy",
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 8.3,
-   "minutes_in_hand": 8.3,
+   "last_sign_minutes_ago": 9.4,
+   "minutes_in_hand": 9.4,
    "minutes_left": null,
    "module": "tool-record",
    "note": null,
@@ -39,8 +39,8 @@
    "agent": "Fay",
    "card": "edit-in-place-declared",
    "claimed": 1797095747.999,
-   "last_sign_minutes_ago": 1.0,
-   "minutes_in_hand": 1.3,
+   "last_sign_minutes_ago": 2.1,
+   "minutes_in_hand": 2.4,
    "minutes_left": null,
    "module": "tool-settings",
    "note": null,
@@ -57,8 +57,8 @@
    "agent": "Gus",
    "card": "fewer-git-starts",
    "claimed": 1797095432.546,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 6.6,
+   "last_sign_minutes_ago": 1.1,
+   "minutes_in_hand": 7.7,
    "minutes_left": null,
    "module": "tool-gitio",
    "note": "measured; putting the remembered reads into gitio",
@@ -74,8 +74,8 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 4.9,
-   "minutes_in_hand": 77.5,
+   "last_sign_minutes_ago": 6.0,
+   "minutes_in_hand": 78.5,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -90,36 +90,36 @@
   {
    "agent": "Cy",
    "card": "rules-ask-the-tool",
-   "minutes_ago": 1.8,
+   "minutes_ago": 2.9,
    "state": "finished"
   },
   {
    "agent": "Hal",
    "card": "cut-is-a-command",
-   "minutes_ago": 3.1,
+   "minutes_ago": 4.2,
    "state": "finished"
   }
  ],
  "faults": [
-  "fault line: the card release-acceptance has been in the hands of Abe for 77 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 3 needs on no named file, in no module, unclaimed for 90 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae."
+  "fault line: the card release-acceptance has been in the hands of Abe for 78 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: 3 needs on no named file, in no module, unclaimed for 92 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae."
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 91.0
+  "oldest_minutes": 92.1
  },
  "open_unheld": [],
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "eecedf7e5d573bbd32ae851f7dfda5d5bd02f7af",
-  "subject": "book: the first chapter of the book is the founding of the project"
+  "commit": "77f3bca7e52ad39b3e4bceee8c7b134b870c5c09",
+  "subject": "tool-settings: edit.in_place is a declared setting, flag by default, and p8 set changes it"
  },
  "working": [
   "Abe",
   "Eli",
   "Ivy"
  ],
- "written": 1797095828.9,
- "written_at": "2026-12-12 17:17:08 UTC"
+ "written": 1797095892.4,
+ "written_at": "2026-12-12 17:18:12 UTC"
 }
