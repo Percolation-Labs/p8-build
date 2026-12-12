@@ -18,25 +18,6 @@
    ]
   },
   {
-   "agent": "Jun",
-   "card": "needs-answered-truly",
-   "claimed": 1797098079.368,
-   "last_sign_minutes_ago": 1.0,
-   "minutes_in_hand": 14.5,
-   "minutes_left": null,
-   "module": "tool-record",
-   "note": null,
-   "of": null,
-   "reason": null,
-   "state": "working",
-   "step": null,
-   "surface": [
-    "tool-record",
-    "tool-claim",
-    "tool-cli"
-   ]
-  },
-  {
    "agent": "Cy",
    "card": "fail-at-the-cheapest-point",
    "minutes_ago": 5.8,
@@ -47,11 +28,16 @@
    "card": "stage-cpu-under-a-tick",
    "minutes_ago": 4.2,
    "state": "finished"
+  },
+  {
+   "agent": "Jun",
+   "card": "needs-answered-truly",
+   "minutes_ago": 0.0,
+   "state": "finished"
   }
  ],
  "faults": [
   "fault line: the card mac-acceptance has been in the hands of Abe for 34 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card needs-answered-truly has been in the hands of Jun for 14 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 143 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 38 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 37 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take README.md --agent <you>",
@@ -59,10 +45,10 @@
   "fault line: 1 need on core/src/git/git.mli, in the module git, which nobody holds, unclaimed for 52 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/git/git.mli --agent <you>",
   "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 48 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/stage/stage.ml --agent <you>",
   "fault line: 1 need on core/test/stage/test_stage.ml, in the module stage, which nobody holds, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by Abe. Take it: p8 take core/test/stage/test_stage.ml --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Jun on card needs-answered-truly, unclaimed for 52 minutes, past the 10 of flow.card_minutes. Asked by Cy, Gus. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 52 minutes, past the 10 of flow.card_minutes. Asked by Cy, Gus. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/record/__init__.py, held by Jun on card needs-answered-truly, unclaimed for 52 minutes, past the 10 of flow.card_minutes. Asked by Fay, Gus. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/record/__init__.py, in the module tool-record, which nobody holds, unclaimed for 52 minutes, past the 10 of flow.card_minutes. Asked by Fay, Gus. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 38 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
@@ -77,9 +63,8 @@
   "subject": "record: an Answers line answers the need it names, a line that names none answers one need, and a need no line reached stays open"
  },
  "working": [
-  "Abe",
-  "Jun"
+  "Abe"
  ],
- "written": 1797098949.3,
+ "written": 1797098949.4,
  "written_at": "2026-12-12 18:09:09 UTC"
 }
