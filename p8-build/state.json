@@ -1,28 +1,11 @@
 {
  "agents": [
   {
-   "agent": "Abe",
-   "card": "mac-acceptance",
-   "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 3.8,
-   "minutes_in_hand": 89.5,
-   "minutes_left": null,
-   "module": "ci",
-   "note": "waiting on a dispatch I may not send",
-   "of": 3,
-   "reason": null,
-   "state": "working",
-   "step": 3,
-   "surface": [
-    "ci"
-   ]
-  },
-  {
    "agent": "Fay",
    "card": "minutes-and-git-starts",
    "claimed": 1797101819.888,
-   "last_sign_minutes_ago": 5.1,
-   "minutes_in_hand": 7.2,
+   "last_sign_minutes_ago": 5.2,
+   "minutes_in_hand": 7.3,
    "minutes_left": null,
    "module": "tool-record",
    "note": null,
@@ -41,8 +24,8 @@
    "agent": "Cy",
    "card": "workflows-and-single-reads",
    "claimed": 1797101585.42,
-   "last_sign_minutes_ago": 1.5,
-   "minutes_in_hand": 11.1,
+   "last_sign_minutes_ago": 1.6,
+   "minutes_in_hand": 11.2,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "committed e33d46f, verifying",
@@ -58,26 +41,28 @@
   {
    "agent": "Eli",
    "card": "culprit-and-stale-needs",
-   "minutes_ago": 3.6,
+   "minutes_ago": 3.7,
    "state": "finished"
   }
  ],
  "faults": [
-  "fault line: the card mac-acceptance has been in the hands of Abe for 89 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card workflows-and-single-reads has been in the hands of Cy for 11 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card init-in-a-folder-with-work-in-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card install-without-a-version is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card mac-acceptance is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-site-carries-no-home-folder is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 198 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 93 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 198.1
+  "oldest_minutes": 198.2
  },
  "open_unheld": [
   "a-file-p8-wrote-is-not-an-edit",
   "init-in-a-folder-with-work-in-it",
   "install-without-a-version",
+  "mac-acceptance",
   "pr-takes-a-bare-name",
   "the-site-carries-no-home-folder"
  ],
@@ -88,10 +73,9 @@
   "subject": "card: p8 pr refuses a branch name that already begins with pr/ instead of doubling it"
  },
  "working": [
-  "Abe",
   "Cy",
   "Fay"
  ],
- "written": 1797102253.6,
- "written_at": "2026-12-12 19:04:13 UTC"
+ "written": 1797102258.9,
+ "written_at": "2026-12-12 19:04:18 UTC"
 }
