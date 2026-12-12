@@ -6,8 +6,9 @@
 <title>P8 Build</title>
 <!--
   The read-only view of one project. p8b writes this file beside data.js and data.json.
-  Everything shown comes from window.P8_DATA. The page runs nothing and asks no server for anything,
-  so it opens from disk and from any static host.
+  Everything shown comes from window.P8_DATA, so the page opens from disk and from any static host and runs nothing.
+  Opened from disk it asks no server for anything. Served over http it also reads the progress agents flash
+  onto the signal branch, and nothing else.
 -->
 <style>
 :root {
@@ -84,6 +85,10 @@ svg a:focus { outline: none; } svg a:focus-visible rect { stroke: var(--ink); st
   border: 1px solid var(--line); border-radius: 6px; padding: 12px; margin-top: 8px; min-height: 48px; cursor: pointer; }
 .card:focus-visible { outline: 3px solid var(--pick); }
 .card b { display: block; }
+.card [data-slot], .progress, .progress > span { display: block; }
+.progress { margin-top: 8px; }
+.bar { height: 8px; border-radius: 4px; background: var(--open); border: 1px solid var(--line); overflow: hidden; margin-bottom: 4px; }
+.bar i { display: block; height: 100%; background: var(--good); }
 table { border-collapse: collapse; width: 100%; }
 th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-size: 0.82rem; color: var(--soft); font-weight: 600; }
@@ -103,6 +108,7 @@ del { color: var(--soft); }
 <header>
   <h1 id="title">P8 Build</h1>
   <p class="soft small" id="stamp"></p>
+  <p class="soft small" id="live"></p>
 </header>
 <main id="main">
   <div class="top">
@@ -372,7 +378,7 @@ del { color: var(--soft); }
   // ---- the board. Every status has a column: the four the board knows, then any other the data holds.
   function cardView(c) {
     var b = el("button", { class: "card", type: "button", "data-card": c.id }, [
-      el("b", { text: c.title }), el("span", { class: "soft small", text: c.id + ", " + (c.owner || "nobody") })]);
+      el("b", { text: c.title }), el("span", { class: "soft small", text: c.id + ", " + (c.owner || "nobody") }), el("span", { "data-slot": c.id })]);
     b.addEventListener("click", function () {
       pick("box", c.module);
       document.getElementById("detail-title").scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -389,6 +395,73 @@ del { color: var(--soft); }
       var title = (STATUS[status] || status) + " (" + mine.length + ")";
       return el("div", { class: "column", "data-status": status }, [el("b", { class: "cap", text: title })].concat(mine.map(cardView)));
     }));
+  }
+
+  // ---- live progress. Agents flash where they are onto the signal branch, one small file each.
+  // Served from <owner>.github.io/<repo>/ the page reads those files from the same repository every 30 seconds.
+  // ?signal=<base url> points it elsewhere. Opened from disk it asks for nothing and shows the progress the build knew.
+  var flashes = {}; // card id -> the latest flash for it: {t, agent, card, step, of, note}
+  var live = { base: null, tried: false, at: null, heard: 0 };
+  D.cards.forEach(function (c) { if (c.progress) flashes[c.id] = c.progress; });
+
+  function signalBase() {
+    if (!/^https?:$/.test(location.protocol) || !D.signal) return null;
+    var asked = new URLSearchParams(location.search).get("signal");
+    if (asked) return asked.replace(/\/+$/, "");
+    var host = /^([^.]+)\.github\.io$/.exec(location.hostname), repo = location.pathname.split("/")[1];
+    return host && repo ? "https://raw.githubusercontent.com/" + host[1] + "/" + repo + "/" + D.signal.branch : null;
+  }
+
+  function ago(t) {
+    var s = Math.max(0, Date.now() / 1000 - t);
+    return s < 60 ? "just now" : s < 5400 ? Math.round(s / 60) + " min ago" : s < 172800 ? Math.round(s / 3600) + " h ago" : Math.round(s / 86400) + " days ago";
+  }
+
+  // A flash is shown on a card in progress, and on a card the build saw waiting if the flash is newer than the build.
+  function shows(c) {
+    var f = flashes[c.id];
+    return !!f && (c.status === "doing" || (c.status !== "done" && f.t * 1000 > Date.parse(D.generated)));
+  }
+  function progressView(c) {
+    var f = flashes[c.id], of = Math.max(1, Number(f.of) || 1), step = Math.max(0, Math.min(of, Number(f.step) || 0));
+    var bar = el("span", { class: "bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(of), "aria-valuenow": String(step) },
+      [el("i", { style: "width:" + (100 * step / of) + "%" })]);
+    return el("span", { class: "progress" }, [bar,
+      el("span", { class: "small" }, [el("b", { text: "Step " + step + " of " + of }), f.note ? " " + f.note : ""]),
+      el("span", { class: "soft small", text: (f.agent || c.owner || "someone") + " flashed " + ago(f.t) })]);
+  }
+  function refresh() {
+    document.querySelectorAll("[data-slot]").forEach(function (slot) {
+      var c = cardById[slot.getAttribute("data-slot")];
+      slot.replaceChildren.apply(slot, shows(c) ? [progressView(c)] : []);
+    });
+    var clock = live.at ? new Date(live.at).toTimeString().slice(0, 8) : null;
+    document.getElementById("live").textContent = !live.base ? "Progress is as the build saw it. Served from its site, this page follows progress live."
+      : clock ? "Progress is live: last checked at " + clock + ", " + live.heard + " of " + D.signal.agents.length + " agents have flashed. Checked every 30 seconds."
+      : live.tried ? "Progress could not be read from the signal, so it is shown as the build saw it. Trying again every 30 seconds."
+      : "Progress is live: checking now.";
+  }
+
+  function hear(agent) {
+    var url = live.base + "/" + encodeURIComponent(D.signal.project) + "/" + encodeURIComponent(agent) + ".json";
+    return fetch(url, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  // A fetch that fails changes nothing: the card keeps the last flash the page has.
+  function poll() {
+    Promise.all(D.signal.agents.map(hear)).then(function (heard) {
+      var good = heard.filter(function (f) { return f && typeof f.t === "number" && typeof f.card === "string"; });
+      good.forEach(function (f) { if (cardById[f.card] && (!flashes[f.card] || f.t >= flashes[f.card].t)) flashes[f.card] = f; });
+      live.tried = true;
+      if (good.length) { live.at = Date.now(); live.heard = good.length; }
+      refresh();
+    });
+  }
+  function follow() {
+    live.base = signalBase();
+    refresh();
+    if (!live.base) return;
+    poll();
+    setInterval(poll, 30000);
   }
 
   // ---- the rest: tables and lists
@@ -461,7 +534,7 @@ del { color: var(--soft); }
     el("span", {}, [el("i", { class: "swatch" }), "uses"]), el("span", {}, [el("i", { class: "swatch by" }), "used by"]),
     el("span", { class: "soft", text: "An arrow means: may import the interface of. Aspects are open to every module and have no arrows." })]));
   document.getElementById("settings").textContent = JSON.stringify(D.settings, null, 2);
-  draw(); board(); build(); trunk(); faults(); agents(); clauses();
+  draw(); board(); build(); trunk(); faults(); agents(); clauses(); follow();
   var timer = null;
   var drawnAt = window.innerWidth; // a phone fires resize when its bars hide; only a new width needs a new drawing
   window.addEventListener("resize", function () {

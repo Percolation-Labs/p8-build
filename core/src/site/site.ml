@@ -30,6 +30,25 @@ let clauses_json (s : Schematic.t) (st : Clause.state) =
     [ ("live", `List (List.map group (Book.by_prefix st.live))); ("superseded", `List (List.map clause_json st.dead));
       ("stories", `List (List.map clause_json (List.filter Clause.is_story st.live))) ]
 
+(* Where a card had got to when the site was built: the last progress message for it on the record.
+   The page shows this until a newer flash on the signal branch replaces it. *)
+let progress_json i card_id =
+  let mine (e : Git.event) = e.kind = "progress" && Jx.str_opt e.json "card" = Some card_id in
+  match List.rev (List.filter mine i.events) with
+  | [] -> `Null
+  | e :: _ ->
+      let of_flash key = Jx.field e.json key in
+      `Assoc
+        [ ("t", `Float e.t); ("agent", opt_str e.agent); ("card", str card_id); ("step", of_flash "step"); ("of", of_flash "of");
+          ("note", of_flash "note") ]
+
+(* What the page needs to follow the signal: the branch, the folder of this project on it, and one file name per agent.
+   An agent is anyone who has spoken on the board or holds a card. *)
+let signal_json i =
+  let spoke = List.filter_map (fun (e : Git.event) -> e.agent) i.events in
+  let holds = List.filter_map (fun b -> Jx.str_opt b "owner") i.board in
+  `Assoc [ ("branch", str "p8-now"); ("project", str i.schematic.name); ("agents", strs (List.sort_uniq compare (spoke @ holds))) ]
+
 (* A card as the schematic draws it, with its state from the board and its times from the event log. *)
 let card_json i (c : Schematic.card) =
   let on_board = List.find_opt (fun b -> Jx.str_opt b "id" = Some c.card_id) i.board in
@@ -39,7 +58,8 @@ let card_json i (c : Schematic.card) =
     [ ("id", str c.card_id); ("module", str c.module_id); ("title", str c.title); ("box", strs c.box);
       ("status", str (match on_board with Some b -> Jx.str ~default:"open" b "status" | None -> "open"));
       ("owner", from on_board "owner"); ("claimed", from fact "claimed"); ("done", from fact "done");
-      ("secs", from fact "secs"); ("commits", match fact with Some f -> Jx.field f "commits" | None -> `Int 0) ]
+      ("secs", from fact "secs"); ("commits", match fact with Some f -> Jx.field f "commits" | None -> `Int 0);
+      ("progress", progress_json i c.card_id) ]
 
 let test_runs_json i module_id =
   let runs = List.filter (fun (e : Git.event) -> e.kind = "test" && Jx.str_opt e.json "module" = Some module_id) i.events in
@@ -125,7 +145,7 @@ let data i =
       ("arrows", `List (List.map (fun (a, b) -> `Assoc [ ("from", str a); ("to", str b) ]) s.arrows));
       ("cards", `List (List.map (card_json i) s.cards)); ("agents", agents_json i); ("events", events_json i);
       ("clauses", clauses_json s i.clauses); ("settings", i.config.raw_config);
-      ("build", `Assoc [ ("stages", `List (List.map stage_json i.stages)) ]); ("faults", faults_json i.faults); ("trunk", trunk_json i) ]
+      ("build", `Assoc [ ("stages", `List (List.map stage_json i.stages)) ]); ("faults", faults_json i.faults); ("trunk", trunk_json i); ("signal", signal_json i) ]
 
 let files = [ "data.json"; "data.js"; "index.html" ]
 let data_js j = "window.P8_DATA = " ^ Jx.to_line j ^ ";\n"
