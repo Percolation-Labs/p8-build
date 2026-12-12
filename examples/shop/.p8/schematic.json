@@ -2,16 +2,19 @@
   "name": "shop",
   "package": "shop",
   "moved_from": [""],
-  "about": "Schematic for the shop example. This file is the source. Boxes are modules, arrows are allowed dependencies. Nothing may import across a missing arrow.",
+  "about": "Schematic for the shop example. This file is the source. Boxes are modules, arrows are allowed dependencies. Nothing may import across a missing arrow. NO PATTERNS. Every tracked file belongs to exactly one module: the module lists the file by its full path in files, or the file sits under one of the module's homes, and a listed file wins over a home. A built module owns its implementation folder shop/<module>/_impl and its test folder tests/<module>, and nothing else. The module contracts belongs to the design stage: it lists every interface.py, every test_contract.py and every package marker by full path, and its home is fakes. So an interface and its implementation are never in the same module, and the agent that builds a module cannot commit a change to its contract, its fake or its gating tests. The module app belongs to the join stage: the composition root and the acceptance tests. The module project holds this folder and the README. A card names modules in surface and its box is exactly those modules. No box is written by hand.",
   "status": "draft, not signed off",
   "tiers": ["app", "api", "data"],
   "modules": [
-    {"id": "aspects",  "name": "Aspects",  "layer": "aspect",  "tier": null,   "prefix": "ASP", "table": null},
-    {"id": "store",    "name": "Store",    "layer": "utility", "tier": "data", "prefix": "STO", "table": null},
-    {"id": "stock",    "name": "Stock",    "layer": "domain",  "tier": "app",  "prefix": "STK", "table": "stock"},
-    {"id": "payments", "name": "Payments", "layer": "domain",  "tier": "app",  "prefix": "PAY", "table": "payments"},
-    {"id": "orders",   "name": "Orders",   "layer": "domain",  "tier": "app",  "prefix": "ORD", "table": "orders"},
-    {"id": "api",      "name": "API",      "layer": "domain",  "tier": "api",  "prefix": "API", "table": null}
+    {"id": "aspects", "name": "Aspects", "layer": "aspect", "tier": null, "prefix": "ASP", "table": null, "homes": ["shop/aspects/_impl"], "files": []},
+    {"id": "store", "name": "Store", "layer": "utility", "tier": "data", "prefix": "STO", "table": null, "homes": ["shop/store/_impl", "tests/store"], "files": []},
+    {"id": "stock", "name": "Stock", "layer": "domain", "tier": "app", "prefix": "STK", "table": "stock", "homes": ["shop/stock/_impl", "tests/stock"], "files": []},
+    {"id": "payments", "name": "Payments", "layer": "domain", "tier": "app", "prefix": "PAY", "table": "payments", "homes": ["shop/payments/_impl", "tests/payments"], "files": []},
+    {"id": "orders", "name": "Orders", "layer": "domain", "tier": "app", "prefix": "ORD", "table": "orders", "homes": ["shop/orders/_impl", "tests/orders"], "files": []},
+    {"id": "api", "name": "API", "layer": "domain", "tier": "api", "prefix": "API", "table": null, "homes": ["shop/api/_impl", "tests/api"], "files": []},
+    {"id": "contracts", "name": "Contracts", "layer": "group", "tier": null, "prefix": "SHC", "table": null, "homes": ["fakes"], "files": ["shop/aspects/__init__.py", "shop/aspects/interface.py", "shop/store/__init__.py", "shop/store/interface.py", "shop/stock/__init__.py", "shop/stock/interface.py", "shop/payments/__init__.py", "shop/payments/interface.py", "shop/orders/__init__.py", "shop/orders/interface.py", "shop/api/__init__.py", "shop/api/interface.py", "tests/store/test_contract.py", "tests/stock/test_contract.py", "tests/payments/test_contract.py", "tests/orders/test_contract.py", "tests/api/test_contract.py", "tests/__init__.py", "tests/util.py"]},
+    {"id": "app", "name": "Composition root", "layer": "composition", "tier": null, "prefix": "ACC", "table": null, "homes": ["tests/acceptance"], "files": ["shop/__init__.py", "shop/app.py"]},
+    {"id": "project", "name": "Project", "layer": "group", "tier": null, "prefix": "SHP", "table": null, "homes": [".p8"], "files": ["README.md"]}
   ],
   "arrows": [
     ["stock", "store"],
@@ -24,10 +27,10 @@
     ["api", "payments"]
   ],
   "cards": [
-    {"id": "store",    "module": "store",    "title": "Build the data store on sqlite",          "box": ["shop/store/_impl/*", "tests/store/scratch_*"]},
-    {"id": "stock",    "module": "stock",    "title": "Build stock levels and reservations",     "box": ["shop/stock/_impl/*", "tests/stock/scratch_*"]},
-    {"id": "payments", "module": "payments", "title": "Build charge, refund and status",         "box": ["shop/payments/_impl/*", "tests/payments/scratch_*"]},
-    {"id": "orders",   "module": "orders",   "title": "Build place and cancel",                  "box": ["shop/orders/_impl/*", "tests/orders/scratch_*"]},
-    {"id": "api",      "module": "api",      "title": "Build the request handler",               "box": ["shop/api/_impl/*", "tests/api/scratch_*"]}
+    {"id": "store", "module": "store", "title": "Build the data store on sqlite", "surface": ["store"]},
+    {"id": "stock", "module": "stock", "title": "Build stock levels and reservations", "surface": ["stock"]},
+    {"id": "payments", "module": "payments", "title": "Build charge, refund and status", "surface": ["payments"]},
+    {"id": "orders", "module": "orders", "title": "Build place and cancel", "surface": ["orders"]},
+    {"id": "api", "module": "api", "title": "Build the request handler", "surface": ["api"]}
   ]
 }
