@@ -4,8 +4,8 @@
    "agent": "Ivy",
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 4.5,
-   "minutes_in_hand": 4.5,
+   "last_sign_minutes_ago": 4.6,
+   "minutes_in_hand": 4.6,
    "minutes_left": null,
    "module": "tool-record",
    "note": null,
@@ -54,29 +54,10 @@
    ]
   },
   {
-   "agent": "Eli",
-   "card": "pack-sees-untracked",
-   "claimed": 1797094819.42,
-   "last_sign_minutes_ago": 4.8,
-   "minutes_in_hand": 13.0,
-   "minutes_left": null,
-   "module": "pack",
-   "note": "acceptance from the trunk",
-   "of": 3,
-   "reason": "its need on tools/p8lib/check/__init__.py is unanswered",
-   "state": "working",
-   "step": 3,
-   "surface": [
-    "pack",
-    "core",
-    "contract"
-   ]
-  },
-  {
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 1.1,
+   "last_sign_minutes_ago": 1.2,
    "minutes_in_hand": 73.7,
    "minutes_left": null,
    "module": "ci",
@@ -108,6 +89,12 @@
    ]
   },
   {
+   "agent": "Eli",
+   "card": "pack-sees-untracked",
+   "minutes_ago": 0.0,
+   "state": "finished"
+  },
+  {
    "agent": "Fay",
    "card": "founding-delivered",
    "minutes_ago": 5.2,
@@ -116,7 +103,6 @@
  ],
  "faults": [
   "fault line: 1 files of the module process were edited in place in the shared folder and never put: .p8/schematic.json. Its holder Cy opens them as they stand: p8 open rules-ask-the-tool <path>.",
-  "fault line: the card pack-sees-untracked has been in the hands of Eli for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-acceptance has been in the hands of Abe for 73 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 87 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae."
  ],
@@ -134,11 +120,10 @@
  "working": [
   "Abe",
   "Cy",
-  "Eli",
   "Gus",
   "Hal",
   "Ivy"
  ],
- "written": 1797095601.8,
- "written_at": "2026-12-12 17:13:21 UTC"
+ "written": 1797095602.3,
+ "written_at": "2026-12-12 17:13:22 UTC"
 }
