@@ -1,15 +1,32 @@
 """What every story of the tool starts from: a scratch project, the tool run inside it, and Git as the designer."""
-import json, os, subprocess, sys
+import atexit, contextlib, io, json, os, runpy, shutil, subprocess, sys, tempfile
 from typing import Callable
 
 P8 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "p8.py")
 ENV = {k: v for k, v in os.environ.items() if k != "P8_OFFLINE"}  # the stories need a board that syncs
+PREPARED: dict[tuple[str, bool], str] = {}  # the prepared project of each kind, by its modules and whether it has an origin
 ADR = "## Context\nc\n## Decision\nd\n## Consequences\n%s\n## Alternatives rejected\nf\n"
 
 
 def run(cwd: str, *args: str) -> "subprocess.CompletedProcess[str]":
-    """The tool, run in a folder, with whatever it answered."""
-    return subprocess.run([sys.executable, P8, *args], cwd=cwd, capture_output=True, text=True, env=ENV)
+    """The tool, run in a folder, with whatever it answered. The entry script is run inside the test's own process,
+    from a fresh import of the tool each time, because starting Python was most of what a story cost. Whatever the
+    tool starts itself, the clean copy of a commit and the push hook, is still a process of its own."""
+    was, out, err, code = (os.getcwd(), sys.argv, sys.path[:], dict(os.environ), sys.dont_write_bytecode), io.StringIO(), io.StringIO(), 0
+    for name in [m for m in sys.modules if m.split(".")[0] in ("p8lib", "p8_init")]:
+        del sys.modules[name]  # the tool finds its project as it is imported, so every run imports it again
+    os.chdir(cwd); sys.argv = [P8, *args]; os.environ.pop("P8_OFFLINE", None)
+    sys.dont_write_bytecode = False  # as when the tool is its own process: compiled once, then read back on every import
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            runpy.run_path(P8, run_name="__main__")
+    except SystemExit as stop:
+        code = stop.code if isinstance(stop.code, int) else 0 if stop.code is None else 1
+        err.write("" if isinstance(stop.code, int) or stop.code is None else "%s\n" % stop.code)
+    finally:
+        os.chdir(was[0]); sys.argv, sys.path[:], sys.dont_write_bytecode = was[1], was[2], was[4]
+        os.environ.clear(); os.environ.update(was[3])
+    return subprocess.CompletedProcess([P8, *args], code, out.getvalue(), err.getvalue())
 
 
 def p8(cwd: str, *args: str, ok: bool = True) -> str:
@@ -31,15 +48,28 @@ def status(a: str) -> str:
     return subprocess.run(["git", "status", "--porcelain"], cwd=a, capture_output=True, text=True).stdout
 
 
+def prepared(modules: str, origin: bool) -> str:
+    """A folder holding a new project with its design committed, and with origin a bare origin beside it that already
+    has main. It is made once for each kind and every story starts from a copy, so no story pays for init again."""
+    key = (modules, origin)
+    if key not in PREPARED:
+        PREPARED[key] = there = tempfile.mkdtemp(prefix="p8-story-")
+        atexit.register(shutil.rmtree, there, True)
+        a = os.path.join(there, "a")
+        p8(there, "init", a, "--package", "demo", "--modules", modules)
+        git(a, "add", "-A"); git(a, "commit", "-q", "-m", "design")
+        if origin:
+            git(there, "init", "-q", "--bare", "-b", "main", os.path.join(there, "origin.git"))
+            git(a, "remote", "add", "origin", os.path.join(there, "origin.git")); git(a, "push", "-q", "origin", "main")
+    return PREPARED[key]
+
+
 def designed(tmp_path: "os.PathLike[str]", modules: str = "store", origin: bool = False) -> str:
     """A new project with its design committed. With origin, a bare origin beside it that already has main."""
+    shutil.copytree(prepared(modules, origin), str(tmp_path), dirs_exist_ok=True)
     a = os.path.join(str(tmp_path), "a")
-    p8(str(tmp_path), "init", a, "--package", "demo", "--modules", modules)
-    git(a, "add", "-A"); git(a, "commit", "-q", "-m", "design")
     if origin:
-        there = os.path.join(str(tmp_path), "origin.git")
-        git(str(tmp_path), "init", "-q", "--bare", "-b", "main", there)
-        git(a, "remote", "add", "origin", there); git(a, "push", "-q", "origin", "main")
+        git(a, "remote", "set-url", "origin", os.path.join(str(tmp_path), "origin.git"))
     return a
 
 
