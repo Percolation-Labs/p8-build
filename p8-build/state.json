@@ -4,8 +4,8 @@
    "agent": "Cy",
    "card": "acceptance-eleven-twelve",
    "claimed": 1797094819.795,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 4.1,
+   "last_sign_minutes_ago": 0.4,
+   "minutes_in_hand": 4.5,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -23,8 +23,8 @@
    "agent": "Hal",
    "card": "cut-is-a-command",
    "claimed": 1797095026.435,
-   "last_sign_minutes_ago": 0.7,
-   "minutes_in_hand": 0.7,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 1.0,
    "minutes_left": null,
    "module": "tool-claim",
    "note": null,
@@ -33,15 +33,16 @@
    "state": "working",
    "step": null,
    "surface": [
-    "tool-claim"
+    "tool-claim",
+    "tool-cli"
    ]
   },
   {
    "agent": "Fay",
    "card": "founding-delivered",
    "claimed": 1797094978.698,
-   "last_sign_minutes_ago": 0.5,
-   "minutes_in_hand": 1.4,
+   "last_sign_minutes_ago": 0.9,
+   "minutes_in_hand": 1.8,
    "minutes_left": null,
    "module": "tool",
    "note": null,
@@ -57,8 +58,8 @@
    "agent": "Eli",
    "card": "pack-sees-untracked",
    "claimed": 1797094819.42,
-   "last_sign_minutes_ago": 1.0,
-   "minutes_in_hand": 4.1,
+   "last_sign_minutes_ago": 1.4,
+   "minutes_in_hand": 4.5,
    "minutes_left": null,
    "module": "pack",
    "note": "cross-check under dune",
@@ -76,8 +77,8 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 22.6,
-   "minutes_in_hand": 64.7,
+   "last_sign_minutes_ago": 22.9,
+   "minutes_in_hand": 65.1,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -92,32 +93,32 @@
   {
    "agent": "Gus",
    "card": "verify-in-budget",
-   "minutes_ago": 3.5,
+   "minutes_ago": 3.9,
    "state": "finished"
   },
   {
    "agent": "Ivy",
    "card": "state-in-one-file",
-   "minutes_ago": 4.8,
+   "minutes_ago": 5.1,
    "state": "finished"
   },
   {
    "agent": "bootstrap",
    "card": "philosophy-founding",
-   "minutes_ago": 4.2,
+   "minutes_ago": 4.6,
    "state": "finished"
   }
  ],
  "faults": [
   "fault line: 1 files of the module process were edited in place in the shared folder and never put: .p8/schematic.json. Nobody holds it.",
-  "fault line: the card release-acceptance has been in the hands of Abe for 64 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card release-acceptance has been in the hands of Abe for 65 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card fewer-git-starts is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 78 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: the card release-acceptance is in the hands of Abe, with no sign from Abe for 22 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
   "count": 6,
-  "oldest_minutes": 78.3
+  "oldest_minutes": 78.6
  },
  "open_unheld": [
   "fewer-git-starts"
@@ -125,14 +126,14 @@
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "58328bf7ce05606e624d1f4dab8441076345484e",
-  "subject": "tool-delivery: p8 pr refuses when nothing verified is new, and p8 check judges every file a commit could take"
+  "commit": "d841fff56f95288cf47145042a0a560055470f3f",
+  "subject": "tool: the founding is delivered as the first pull request, and a claim is checked for the founding in one place"
  },
  "working": [
   "Cy",
   "Eli",
   "Hal"
  ],
- "written": 1797095065.5,
- "written_at": "2026-12-12 17:04:25 UTC"
+ "written": 1797095086.9,
+ "written_at": "2026-12-12 17:04:46 UTC"
 }
