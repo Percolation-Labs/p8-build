@@ -4,9 +4,9 @@
    "agent": "Jo",
    "card": "find-break-names-nobody-it-cannot-prove",
    "claimed": 1797105604.565,
-   "last_sign_minutes_ago": 3.7,
+   "last_sign_minutes_ago": 3.8,
    "machine": 0.0,
-   "minutes_in_hand": 7.1,
+   "minutes_in_hand": 7.2,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "fault reproduced on 0.0.7, three cases",
@@ -18,7 +18,7 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 7.1
+   "worked": 7.2
   },
   {
    "agent": "Kit",
@@ -61,6 +61,7 @@
   "fault line: the card init-in-a-folder-with-work-in-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card install-without-a-version is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card mac-acceptance is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card modules-wait-for-their-card is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card one-count-of-the-founding-cards is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-board-folds-what-is-finished is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -70,7 +71,7 @@
   "fault line: 3 needs on no named file, in no module, unclaimed for 261 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 156 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 62 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 45 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
+  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 46 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 45 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 69 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Jo on card find-break-names-nobody-it-cannot-prove, unclaimed for 62 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
@@ -79,7 +80,7 @@
  ],
  "needs_unclaimed": {
   "count": 12,
-  "oldest_minutes": 261.0
+  "oldest_minutes": 261.1
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -90,6 +91,7 @@
   "init-in-a-folder-with-work-in-it",
   "install-without-a-version",
   "mac-acceptance",
+  "modules-wait-for-their-card",
   "one-count-of-the-founding-cards",
   "pr-takes-a-bare-name",
   "refuse-is-the-default",
@@ -104,13 +106,13 @@
  "serves": 10,
  "trunk": {
   "build": null,
-  "commit": "983abc6786743f7b65a1d04f1d8b990c696f3369",
-  "subject": "card: on a new project only the next founding card can be a fault line, not all seven"
+  "commit": "607c0195c75bbbc03dffdf0e098bf6bee3bfc807",
+  "subject": "card: p8 init --modules is refused unless the card 4-schematic is in hand"
  },
  "working": [
   "Jo",
   "Kit"
  ],
- "written": 1797106031.4,
- "written_at": "2026-12-12 20:07:11 UTC"
+ "written": 1797106034.5,
+ "written_at": "2026-12-12 20:07:14 UTC"
 }
