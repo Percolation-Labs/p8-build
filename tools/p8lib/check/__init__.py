@@ -103,7 +103,7 @@ def jurisdiction_problems(s: Json) -> list[str]:
 def cmd_check(a: Args) -> None:
     """Judge the project against its schematic and settings: jurisdiction, arrows, the cap on gating tests and code quality."""
     s = schematic()
-    bad = jurisdiction_problems(s) + arrow_problems(s) + cap_problems(s) + quality_problems()
+    bad = jurisdiction_problems(s) + arrow_problems(s) + cap_problems(s) + file_problems() + quality_problems()
     if not os.environ.get("P8_NO_RECORD"):  # a build or a bisect step checks many times and must not fill the board
         event("check", violations=len(bad))
     print("\n".join(bad) if bad else "schematic and imports agree")
@@ -127,6 +127,17 @@ def function_problems(where: str, f: FunctionNode, q: dict[str, Json]) -> list[s
     branches = sum(isinstance(n, BRANCHES) for n in ast.walk(f))
     if q.get("max_branches") and branches > q["max_branches"]:
         bad.append("%s: %d branches, the limit is %d" % (where, branches, q["max_branches"]))
+    return bad
+
+def file_problems() -> list[str]:
+    """Source files of the package that are longer than quality.max_file_lines."""
+    cap = setting("quality.max_file_lines")
+    bad = []
+    for rel in package_sources():
+        with open(os.path.join(ROOT, rel)) as f:
+            lines = sum(1 for _ in f)
+        if lines > cap:
+            bad.append("%s: %d lines, the cap is %d. Split it." % (rel, lines, cap))
     return bad
 
 def quality_problems() -> list[str]:
