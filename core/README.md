@@ -42,7 +42,7 @@ Each stage also runs alone: `p8b check`, `p8b test`, `p8b faults`, `p8b trunk`, 
 
 | stage | gates | who does the work | what it does |
 |---|---|---|---|
-| `check` | yes | pack reports facts, core judges | The contract checks: no import across a missing arrow, no reaching behind an interface, the test cap for each module, the cap on the lines of every tracked text file, the quality limits for functions. |
+| `check` | yes | pack reports facts, core judges | The contract checks: no import across a missing arrow, no reaching behind an interface, the test cap for each module, the cap on the lines of every text file the tool's check judges, the quality limits for functions. |
 | `test` | yes | pack | Runs the project's tests. |
 | `faults` | no | pack plants, core judges | Plants one fault at a time and records which tests catch it. The core then lists the faults no test caught and the tests that catch nothing of their own. About three minutes on the shop, so `build` skips it unless `--faults` is given. |
 | `trunk` | no | core | Counts the merges since the last clean trunk and, when a gate has failed, traces the break to a commit, a card and an agent. |
@@ -92,11 +92,23 @@ The database is one plain file of JSON lines in v0: `<git dir>/p8/facts/<project
 - `data.js` assigns the same value to `window.P8_DATA`. A page opened from disk cannot fetch a local JSON file, so the page loads this one with a script tag.
 - `index.html` is the page. It is written as one file with its styles and scripts inside it. It loads no library, it is read-only and it runs nothing.
 
-The page draws the schematic from the data, with each box coloured by the status of its card and labelled with its owner. A tap on a box shows its card, owner, clauses, tests and fault score. A tap on an arrow shows the two modules and the clauses of the contract being depended on. Below that are the board in three columns, the stages of the last build, the fault results, the agents, the acceptance stories, the clauses and the settings.
+The page opens on Working now: each agent that is working or blocked, with its card, the minutes the card has been in hand, its latest step and when it last gave a sign, and the reason when it is blocked. An agent that holds a card and gives no sign is named in one line under the list. One line under the heading says where this comes from and how old it is: live from the board, with how long ago the state was written, or what the last build knew.
 
-The first line of the page says when the data was built and from which commit. The second says whether progress is live.
+Under that, the page draws the schematic from the data, with each box coloured by the status of its card and labelled with its owner. A tap on a box shows its card, owner, clauses, tests and fault score. A tap on an arrow shows the two modules and the clauses of the contract being depended on. Below that are the board in three columns, the stages of the last build, the fault results, the agents, the acceptance stories, the clauses and the settings.
+
+The first line of the page says when the data was built and from which commit. The second says whether the cards and their progress are live.
 
 Each card on the board shows its status, its holder, its module with layer and tier, what that module uses and what uses it, and its surface: the modules the schematic names for the card, or its own module when it names none. A card in progress shows how long it has been in hand and its newest progress as a bar of step out of total, with the note, who flashed it and how long ago. Cards in play are shown in full. Done cards are folded into one line with their count.
+
+#### Working now, read live
+
+The tool writes the whole live state of a project to one file on the board branch with every board event: `<project>/state.json` on `p8-board`. The data says in its `state` field where that file is and whether it was there when the site was built.
+
+- Opened from disk, the page shows the cards in progress as the build knew them, and says it is not live.
+- Served from `<owner>.github.io/<repo>/`, and when the file was there at the build, it reads `https://raw.githubusercontent.com/<owner>/<repo>/p8-board/<project>/state.json` at once and then every 30 seconds.
+- Served from anywhere else, add `?state=<address of state.json>` to the address.
+
+From the state the page takes who is working, and the status, holder and progress of every card on the board and in the schematic. A card the build never saw is added. A read that fails changes nothing, and the line under the heading goes on counting the age of what is shown.
 
 #### Live progress
 
@@ -106,11 +118,11 @@ Agents flash where they are with `p8 progress`. Each flash is one small file for
 - Served over http or https from `<owner>.github.io/<repo>/`, it reads `https://raw.githubusercontent.com/<owner>/<repo>/p8-now/<project>/<agent>.json` for each agent of the signal, at once and then every 30 seconds.
 - Served from anywhere else, add `?signal=<base url>` to the address. The page then reads `<base url>/<project>/<agent>.json` in the same way. Without it the page behaves as it does from disk.
 
-Only progress is live. Everything else on the page is as of the build, and the second line says so. A read that fails changes nothing on the page.
+Apart from the state and the progress, everything on the page is as of the build, and the second line says so. A read that fails changes nothing on the page.
 
 #### The page in the source
 
-The page is kept in `core/site/` as several files, each under the cap on lines: `index.html` is the shell, `styles.css` the styles, and `base.js`, `schematic.js`, `detail.js`, `board.js`, `progress.js`, `sections.js` and `main.js` the script in parts. The rule in `core/src/site/dune` compiles them all into `p8b`, and the stage sets each part inside the shell, so what is written is still one file and the executable needs no file beside it. A new part is one line in the shell and two in that rule.
+The page is kept in `core/site/` as several files, each under the cap on lines: `index.html` is the shell, `styles.css` the styles, and `base.js`, `schematic.js`, `detail.js`, `board.js`, `progress.js`, `now.js`, `sections.js` and `main.js` the script in parts. The rule in `core/src/site/dune` compiles them all into `p8b`, and the stage sets each part inside the shell, so what is written is still one file and the executable needs no file beside it. A new part is one line in the shell and two in that rule.
 
 The fields of the data:
 
@@ -120,7 +132,7 @@ The fields of the data:
 | `project` | name, package, about, status and tiers from the schematic |
 | `modules` | each module with layer, tier and prefix, and with its card, status and owner, its live clause ids, its recorded test runs, its tests and its fault score |
 | `arrows` | each allowed dependency as `from` and `to` |
-| `cards` | each card with its box, its `surface` as module names, its status and owner from the board, when it was claimed and closed, its commits, and `progress`: the last progress recorded for it (time, agent, step, of, note), or `null` |
+| `cards` | every card on the board: the cards the schematic draws, then each card opened on the board that it does not draw. Each card with its box, its `surface` as module names, its status and owner from the board, when it was claimed and closed, its commits, and `progress`: the last progress recorded for it (time, agent, step, of, note), or `null` |
 | `agents` | each agent with commits on the trunk, claims, closed cards, test runs and when it was last seen on the board |
 | `events` | the board's event log counted by kind, and every recorded test run |
 | `clauses` | live clauses grouped by prefix with the module that owns each prefix, superseded clauses, and acceptance stories |
@@ -128,6 +140,7 @@ The fields of the data:
 | `build.stages` | the stages that ran before `site` in this build, with result, seconds, role and summary. Empty when `p8b site` runs alone |
 | `trunk` | every recorded build of the trunk, the totals `merges` and `breaks`, and `last`, what this build found |
 | `signal` | what the page needs to follow progress: `branch` (`p8-now`), `project`, the folder on that branch, and `agents`, those with a file there when the site was built. The page asks for no other file |
+| `state` | where the page reads the live state: `branch` (`p8-board`), `project`, the folder on that branch, and `written`, whether `state.json` was there when the site was built. The page asks for it only then |
 | `faults` | the latest fault results: planted and caught for each module, the faults no test caught and the tests that catch nothing of their own. `null` until `p8b faults` has run |
 
 The faults stage keeps its latest answer in `<git dir>/p8/facts/<project>.faults.json`. That file is what the site reads, so a build that skips the faults stage still shows the last results.
@@ -215,7 +228,7 @@ Real, in OCaml:
 - Reading board events from the `p8-board` branch. The core only reads the board. The branches it writes are `p8-builds` and `p8-good`, and only through `p8b mark`. It uses the local branch, or `origin/p8-board` when there is no local one.
 - `book`, `db`, `site` and `trunk`, with the trace by bisect.
 - Running stages, timing them, gating, the exit code and the job summary.
-- The check. The pack reports plain facts about the code through its `facts` verb: each source file with its imports, each tracked test file with its count of tests, each tracked text file with its count of lines, and each function. `Contract` judges them against the schematic and the settings, so the arrow rule, the interface rule and the caps are written once for every language. The caps it judges, with what holds when a project sets nothing: six gating tests for a module, counted over every tracked test file in its homes (`testing.cap_per_surface`); 300 lines for any tracked text file, source or not, except the kinds `json` and `lock` (`quality.max_file_lines`, `quality.uncapped_kinds`); 40 lines and 10 branches for a function (`quality.max_function_lines`, `quality.max_branches`); typed parameters and returns (`quality.typed`). Facts that lack one of the four lists are refused, never judged as empty. `p8b check` writes nothing to the board. `core/test/contract/equivalence.sh` compares its verdict with `tools/p8.py check`.
+- The check. The pack reports plain facts about the code through its `facts` verb: each source file with its imports, each test file with its count of tests and each text file with its count of lines, over the files the tool's own check judges, and each function. `Contract` judges them against the schematic and the settings, so the arrow rule, the interface rule and the caps are written once for every language. The caps it judges, with what holds when a project sets nothing: six gating tests for a module, counted over every tracked test file in its homes (`testing.cap_per_surface`); 300 lines for any tracked text file, source or not, except the kinds `json` and `lock` (`quality.max_file_lines`, `quality.uncapped_kinds`); 40 lines and 10 branches for a function (`quality.max_function_lines`, `quality.max_branches`); typed parameters and returns (`quality.typed`). Facts that lack one of the four lists are refused, never judged as empty. `p8b check` writes nothing to the board. `core/test/contract/equivalence.sh` compares its verdict with `tools/p8.py check`.
 - The redundancy report from planted faults.
 
 Thin, to be replaced:
