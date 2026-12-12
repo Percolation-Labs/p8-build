@@ -1,6 +1,8 @@
 """Delivery: verify locally, deliver as a pull request written as an ADR, follow main, trace a break."""
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 import os, re, subprocess, sys, tempfile, time
 from typing import Callable
 
@@ -174,12 +176,32 @@ def follow_main(mine: str, theirs: str) -> None:
     event("follow", onto=theirs[:8], replayed=len(later))
     print("main now sits on origin (%s) with %d local commits replayed on top" % (theirs[:8], len(later)))
 
-def cmd_verify(a: Args) -> None:
-    """What a contributor owes before delivering: the schematic check and the project's tests, on their own machine,
-    inside the time budget. It tests the committed work in a spare checkout, never the working directory, so what is
-    verified is exactly what will be delivered. Nothing here runs on a pull request or a branch."""
-    budget = setting("testing.local_budget_secs")
-    head = commit_at("HEAD")
+@dataclass(frozen=True)
+class Verdict:
+    """What a clean copy of a commit said. failure is why the work is not verified, or None when it is."""
+    failure: str | None
+    detail: str
+    secs: float
+    summary: str
+
+def run_commands(where: str, env: dict[str, str]) -> Verdict:
+    """Run every command of verify.commands in a clean copy, inside the time budget in total. The first that fails ends it."""
+    budget = setting("testing.local_budget_secs", where)  # the settings are read from the clean copy too
+    secs, summary = 0.0, ""
+    for cmd in setting("verify.commands", where):
+        t0 = time.time()
+        r = subprocess.run(cmd, shell=True, cwd=where, capture_output=True, text=True, env=env)
+        secs = round(secs + time.time() - t0, 2)
+        if r.returncode:
+            tail = "\n".join((r.stdout.strip() or r.stderr.strip()).splitlines()[-15:])
+            return Verdict("p8: `%s` fails on the committed work, so this is not verified" % cmd, tail, secs, "")
+        if secs > budget:
+            return Verdict("p8: verification took %.0fs and the budget is %ds. Make it faster or do less before you deliver." % (secs, budget), "", secs, "")
+        summary = (r.stdout.strip().splitlines() or [""])[-1]
+    return Verdict(None, "", secs, summary)
+
+def clean_copy_verdict(head: str) -> Verdict:
+    """Check and test one commit in a spare checkout of exactly that commit. No working file takes part."""
     work = tempfile.mkdtemp(prefix="p8-verify-")
     os.rmdir(work)
     git("worktree", "add", "-q", "--detach", work, head)
@@ -188,21 +210,27 @@ def cmd_verify(a: Args) -> None:
     try:
         chk = subprocess.run([sys.executable, ENTRY, "check"], cwd=where, capture_output=True, text=True, env=env)
         if chk.returncode:
-            print(chk.stdout.strip() or chk.stderr.strip())
-            sys.exit("p8: the schematic check fails on the committed work, so this is not verified")
-        t0 = time.time()
-        r = subprocess.run([sys.executable, "-B", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"], cwd=where, capture_output=True, text=True, env=env)
-        secs = round(time.time() - t0, 2)
+            return Verdict("p8: the schematic check fails on the committed work, so this is not verified", chk.stdout.strip() or chk.stderr.strip(), 0.0, "")
+        return run_commands(where, env)
     finally:
         git("worktree", "remove", "--force", work, check=False)
-    summary = (r.stdout.strip().splitlines() or [""])[-1]
-    if r.returncode:
-        print("\n".join(r.stdout.strip().splitlines()[-15:]))
-        sys.exit("p8: tests fail on the committed work, so this is not verified")
-    if secs > budget:
-        sys.exit("p8: the tests took %.0fs and the budget is %ds. Make them faster or fewer before you deliver." % (secs, budget))
+
+def verified(agent: str, head: str) -> Verdict:
+    """The verdict on one commit. A commit that passes is recorded as verified, so p8 pr will deliver it."""
+    v = clean_copy_verdict(head)
+    if v.failure is None:
+        event("verified", agent=agent, tree=tree_of(head), secs=v.secs, summary=v.summary)
+    return v
+
+def cmd_verify(a: Args) -> None:
+    """What a contributor owes before delivering: the schematic check and every command of verify.commands, on their
+    own machine, inside the time budget. It tests the committed work in a spare checkout, never the working directory,
+    so what is verified is exactly what will be delivered. Nothing here runs on a pull request or a branch."""
+    v = verified(a.agent, commit_at("HEAD"))
+    if v.failure:
+        print(v.detail)
+        sys.exit(v.failure)
     left = [p for p in changed_paths() if not git("ls-files", "--error-unmatch", "--", p, check=False).returncode]
-    event("verified", agent=a.agent, tree=tree_of(head), secs=secs, summary=summary)
-    print("verified in %.2fs (budget %ds): %s" % (secs, budget, summary))
+    print("verified in %.2fs (budget %ds): %s" % (v.secs, setting("testing.local_budget_secs"), v.summary))
     if left:
         print("note: %d changed files are not committed and were not part of this. They will not be delivered." % len(left))
