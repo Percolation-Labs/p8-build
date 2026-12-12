@@ -9,6 +9,7 @@ from p8lib.record import Card, all_cards, card_path, read_card, record
 from p8lib.record.needs import Need, Taken, needs, needs_file, taken_on
 from p8lib.sync import sync
 from p8lib.jurisdiction import module_of_path, owner_of
+from p8lib.claim.cutting import draw
 
 NO_PATH = "(no file named)"
 
@@ -141,6 +142,8 @@ def cmd_take(a: Args) -> None:
         if put(a, sha, held, free, cid, opened):
             if not held_by_me(a, free):
                 lost(a, [n for n in needs() if n.path == a.path])
+            if opened:  # the card is drawn as a cut draws it, so the schematic and the board agree
+                draw({k: opened[k] for k in ("id", "module", "title", "surface")}, None, a.agent)
             report(a, len(free), cid, opened)
             return
         time.sleep(0.05)

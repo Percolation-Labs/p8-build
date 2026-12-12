@@ -11,7 +11,9 @@ from p8lib.clauses import cmd_clauses
 from p8lib.check import cmd_check
 from p8lib.claim import (
     cmd_audit, cmd_board, cmd_claim, cmd_commit, cmd_decide, cmd_delta, cmd_done, cmd_extend, cmd_init_board, cmd_need,
-    cmd_park, cmd_roadmap, cmd_test, cmd_who)
+    cmd_test, cmd_who)
+from p8lib.claim.cutting import cmd_cut
+from p8lib.claim.parking import cmd_park, cmd_roadmap
 from p8lib.claim.taking import cmd_needs, cmd_take
 from p8lib.delivery import cmd_find_break, cmd_guard, cmd_pr, cmd_verify
 from p8lib.delivery.following import cmd_follow
@@ -32,7 +34,8 @@ def board_commands() -> list[Command]:
     return [
         ("init-board", cmd_init_board, []),
         ("board", cmd_board, []),
-        ("park", cmd_park, [("card", {}), ("--why", {"required": True})]),
+        ("cut", cmd_cut, [("card", {}), A, ("--module", {"required": True}), ("--title", {"required": True}), ("--surface", {"required": True}), ("--accept", {"default": None}), ("--after", {"default": None})]),
+        ("park", cmd_park, [("card", {}), ("--why", {"required": True}), ("--on", {"default": None}), ("--agent", {"default": None})]),
         ("roadmap", cmd_roadmap, []),
         ("claim", cmd_claim, [("card", {}), A]),
         ("extend", cmd_extend, [("card", {}), ("module", {}), A, ("--why", {"required": True})]),

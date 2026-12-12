@@ -4,14 +4,14 @@ from __future__ import annotations
 import fcntl, os, subprocess, sys, time
 
 from p8lib.gitio import Args, P8DIR, ROOT, ZERO, commit_at, git, identity, schematic, tip
-from p8lib.record import Card, all_cards, event, events, held_card, read_card, write_card
+from p8lib.record import Card, all_cards, event, held_card, read_card, write_card
 from p8lib.record.needs import needs, tally
 from p8lib.sync import sync
 from p8lib.delivery import Verdict, verified
 from p8lib.delivery.finished import closed, put_only, returned
 from p8lib.settings import setting
 from p8lib.jurisdiction import GROUPS, box_leaks, box_of, changed_paths, declares_jurisdiction, delta, in_box, module_of_path, nested_in, owner_of
-from p8lib.claim.flags import flags
+from p8lib.claim.flags import flags, notes
 from p8lib.claim.founding import card_lines, drawn, refuse_unfounded
 from p8lib.claim.joining import open_join
 from p8lib.claim.holding import fault_lines, held_elsewhere, owes_commit, refuse_held, solely_held, take
@@ -40,7 +40,8 @@ def cmd_init_board(a: Args) -> None:
 
 def cmd_board(a: Args) -> None:
     """The cards on the board with their holders, then a fault line for everything that waits on someone: a module
-    with two holders, a card in hand past flow.card_minutes, an open card nobody has and a need nobody took in time."""
+    with two holders, a card in hand past flow.card_minutes, an open card nobody has and a need nobody took in time.
+    Under a card: what closes it when it is in play, the card it is queued behind, or the cards it waits on."""
     sync()
     cards = {k: c for k, c in all_cards().items() if c.get("status") != "parked"}
     found = needs()
@@ -49,32 +50,10 @@ def cmd_board(a: Args) -> None:
     for cid, c in sorted(cards.items()):
         asked = " [needs %d, answered %d]" % attached[cid] if cid in attached else ""
         print("%-18s %-6s %-10s %s%s" % (cid, c.get("status"), c.get("owner") or "-", c.get("title"), asked))
-        if c.get("status") == "doing" and drawn(cid, s).get("accept"):
-            print("    Accept: %s" % drawn(cid, s)["accept"])
+        for note in notes(cid, c, cards, drawn(cid, s).get("accept")):
+            print("    " + note)
     for line in flags(cards, found, time.time()):
         print(line)
-
-def cmd_park(a: Args) -> None:
-    """Take a card off the board. Work that nobody is doing now belongs on the roadmap, not on the board."""
-    sha, c = read_card(a.card)
-    if c is None:
-        sys.exit("p8: no such card " + a.card)
-    if c["status"] == "doing":
-        sys.exit("p8: %s holds that card. It is in progress, so it stays on the board." % c.get("owner"))
-    c["status"], c["owner"] = "parked", None
-    write_card(a.card, c, sha, "parked", why=a.why)
-    sync()
-    print("parked %s. p8 roadmap lists it with the reason it waits." % a.card)
-
-def cmd_roadmap(a: Args) -> None:
-    """The cards that wait, each with the reason it waits. The roadmap is read from the board, so no document holds it."""
-    sync()
-    why = {e["card"]: e.get("why") for e in events() if e["kind"] == "parked"}  # the latest reason wins
-    parked = {cid: c for cid, c in all_cards().items() if c["status"] == "parked"}
-    for cid, c in sorted(parked.items()):
-        print("%-18s %s" % (cid, c["title"]))
-        print("    waits: %s" % (why.get(cid) or "no reason was recorded"))
-    print("%d cards on the roadmap" % len(parked))
 
 def occupied(a: Args, holder: str | None) -> None:
     """Record that a card was found in other hands, say so and end with status 3."""
@@ -98,6 +77,8 @@ def cmd_claim(a: Args) -> None:
         if held:
             event("occupied", agent=a.agent, card=held[0].card, holder=held[0].holder, module=held[0].module, wanted=a.card)
             refuse_held(a, held)
+        if c.pop("waits_on", None):
+            c["resumed"] = time.time()  # a card that waited is in hand from now, not from its first claim
         c["owner"], c["status"] = a.agent, "doing"
         if take(a, c, sha, "claim", c.get("surface", [])):
             sync()  # if another device claimed it first, my claim is dropped here
