@@ -1,8 +1,11 @@
-(** What stages share, and the two stages that only ask the language pack: check and test register from here.
+(** What stages share, and the check and test stages, which register from here.
     There is no list of stages: every stage registers itself, and the build is read from {!Registry}. *)
 
 val pack_option : string * string
 (** The [--pack] option, declared by every stage that asks the language pack. *)
+
+val pack : Registry.context -> (Pack.t, string) result
+(** The project's language pack: the one named by [--pack], else by the settings, else the first that fits the code. *)
 
 val with_pack : Registry.context -> string -> (Jx.t -> Stage.outcome) -> Stage.outcome
 (** Ask the project's language pack one verb and judge its answer. A pack that cannot be found or called is a Fail. *)

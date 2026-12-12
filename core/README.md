@@ -42,7 +42,7 @@ Each stage also runs alone: `p8b check`, `p8b test`, `p8b faults`, `p8b trunk`, 
 
 | stage | gates | who does the work | what it does |
 |---|---|---|---|
-| `check` | yes | pack | The contract checks: no import across a missing arrow, no reaching behind an interface, the test cap for each surface, the quality limits. |
+| `check` | yes | pack reports facts, core judges | The contract checks: no import across a missing arrow, no reaching behind an interface, the test cap for each surface, the quality limits. |
 | `test` | yes | pack | Runs the project's tests. |
 | `faults` | no | pack plants, core judges | Plants one fault at a time and records which tests catch it. The core then lists the faults no test caught and the tests that catch nothing of their own. About three minutes on the shop, so `build` skips it unless `--faults` is given. |
 | `trunk` | no | core | Counts the merges since the last clean trunk and, when a gate has failed, traces the break to a commit, a card and an agent. |
@@ -52,7 +52,7 @@ Each stage also runs alone: `p8b check`, `p8b test`, `p8b faults`, `p8b trunk`, 
 
 ### Adding a stage
 
-A stage is one file. `check` and `test` are the exception: they only ask the pack, and both register from `stages.ml`. A new stage needs no edit to any other file: no list of stages, no command list, no shared record of options and no shared test file.
+A stage is one file. `check` and `test` are the exception: both register from `stages.ml`. A new stage needs no edit to any other file: no list of stages, no command list, no shared record of options and no shared test file.
 
 1. Write `core/src/<name>.ml` with an `.mli`. At its top level it calls `Registry.register` once, with its name, the stages it runs after, one line for the help, the options and flags it reads, and `make`, which is given the project and the command line and returns the `Stage.t`. The last lines of `core/src/db.ml` are a short example.
 2. Put its tests in `core/test/<name>/` with a `dune` file of their own:
@@ -165,6 +165,7 @@ Verified on a laptop, in a temporary repository with a bare repository as its or
         faults            test redundancy from planted faults (pure), and the faults stage
         stage             what a stage is, how it is timed and printed
         registry          where stages announce themselves: build order, commands and options are read from it
+        contract          the rules of the check, judged from facts a pack reports (pure but for one call)
         stages            what stages share (asking the pack, keeping a result), and the check and test stages
         book              the chapters (pure), writing them, and the book stage
         db                the facts (pure), writing them, and the db stage
@@ -189,12 +190,13 @@ Real, in OCaml:
 - Reading board events from the `p8-board` branch. The core only reads the board. The branches it writes are `p8-builds` and `p8-good`, and only through `p8b mark`. It uses the local branch, or `origin/p8-board` when there is no local one.
 - `book`, `db`, `site` and `trunk`, with the trace by bisect.
 - Running stages, timing them, gating, the exit code and the job summary.
+- The check. The pack reports plain facts about the code through its `facts` verb: imports, gating tests for each surface, functions. `Contract` judges them against the schematic and the settings, so the arrow rule, the interface rule, the test cap and the quality limits are written once for every language. `p8b check` writes nothing to the board. `core/test/contract/equivalence.sh` compares its verdict with `tools/p8.py check`.
 - The redundancy report from planted faults.
 
 Thin, to be replaced:
 
-- The Python pack hands every verb to a tool that already exists: `tools/p8.py check`, pytest and `tools/plant_faults.py`. So the arrow rule, the cap and the quality limits are still judged in Python. `PROTOCOL.md` says how they move into the core.
-- Because `tools/p8.py check` records each check on the board, every `p8b check` adds one event to the local `p8-board` branch. So does every step of a trace.
+- The Python pack hands `test` to pytest and `faults` to `tools/plant_faults.py`.
+- The pack still answers the retired `check` verb. No stage calls it any more.
 - There is no linter in the `test` stage.
 - The pack is found beside the executable. There is no installed layout yet.
 
