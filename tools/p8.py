@@ -753,62 +753,60 @@ def cmd_sync(a):
         print("dropped, the card had changed on origin: " + d)
     print("board is in step with origin" if has_origin() else "no origin, the board is local only")
 
+def box_overlaps(cards):
+    """For each card still in play, the other such cards whose boxes take in some of the same files. Each one is a
+    collision known in advance. A box also holds files that do not exist yet, so every pattern is tried as a sample path."""
+    play = {k: c for k, c in cards.items() if c["status"] != "done"}
+    files = [local(f) for f in git("ls-files").stdout.splitlines() if local(f) is not None]
+    files += [p.replace("*", "new") for c in play.values() for p in c["box"]]
+    held = {k: {f for f in files if in_box(f, c)} for k, c in play.items()}
+    return {k: [{"card": o, "owner": play[o].get("owner"), "files": len(held[k] & held[o]), "example": sorted(held[k] & held[o])[0]}
+                for o in sorted(play) if o != k and held[k] & held[o]] for k in play}
+
+def card_view(cid, c, s, ev, live_clauses, subjects, rel, overlaps):
+    """One card as an interface needs it: who, what, where it sits in the schematic and what it touches."""
+    mine = [e for e in ev if e.get("card") == cid]
+    tests = [e for e in ev if e["kind"] == "test" and e["module"] == c["module"]]
+    first = lambda kind: next((rel(e["t"]) for e in mine if e["kind"] == kind), None)
+    module = next((m for m in s["modules"] if m["id"] == c["module"]), {})
+    return {
+        "id": cid, "title": c["title"], "module": c["module"], "status": c["status"], "owner": c.get("owner"),
+        "box": c["box"], "claimed_at": first("claim"), "done_at": first("done"), "layer": module.get("layer"),
+        "uses": sorted(y for x, y in s["arrows"] if x == c["module"]),
+        "used_by": sorted(x for x, y in s["arrows"] if y == c["module"]), "overlaps": overlaps.get(cid, []),
+        "commits": [{"sha": e["commit"], "subject": subjects.get(e["commit"], ""), "files": e["files"]} for e in mine if e["kind"] == "commit"],
+        "clauses": sorted(k for k in live_clauses if k.startswith(module.get("prefix", "?") + "-")),
+        "tests": {"runs": len(tests), "last_secs": tests[-1]["secs"] if tests else None, "last_passed": (tests[-1]["rc"] == 0) if tests else None},
+    }
+
 def cmd_export_board(a):
     """Everything an interface needs to draw the board, as JSON on stdout."""
     sync()
-    s, cards, ev = schematic(), all_cards(), events()
-    live, _ = clauses()
-    prefix = {m["id"]: m["prefix"] for m in s["modules"]}
+    s, ev = schematic(), events()
+    cards = {k: c for k, c in all_cards().items() if c["status"] != "parked"}
+    live_clauses, _ = clauses()
     subjects = dict(l.split("|", 1) for l in git("log", "--format=%h|%s").stdout.splitlines())
     claims = [e["t"] for e in ev if e["kind"] == "claim"]
     t0 = min(claims) if claims else None
     rel = lambda t: round(t - t0, 1) if t0 is not None else None
-    out_cards = []
-    cards = {k: c for k, c in cards.items() if c["status"] != "parked"}
-    layer = {m["id"]: m["layer"] for m in s["modules"]}
-    files = [local(f) for f in git("ls-files").stdout.splitlines() if local(f) is not None]
-    live = {k: c for k, c in cards.items() if c["status"] != "done"}
-    # A box also holds files that do not exist yet, so each pattern is tried as a sample path against the other boxes.
-    samples = {k: [p.replace("*", "new") for p in c["box"]] for k, c in live.items()}
-    held = {k: [f for f in files + [x for o in samples for x in samples[o] if o != k] + samples[k] if in_box(f, c)] for k, c in live.items()}
-
-    def overlaps(cid):
-        """Other cards still in play whose boxes take in some of the same files. Each one is a collision known in advance."""
-        if cid not in live:
-            return []
-        mine = set(held[cid])
-        return [{"card": k, "owner": live[k].get("owner"), "files": len(mine & set(held[k])), "example": sorted(mine & set(held[k]))[0]}
-                for k in sorted(live) if k != cid and mine & set(held[k])]
-
-    for cid, c in sorted(cards.items()):
-        mine = [e for e in ev if e.get("card") == cid]
-        tests = [e for e in ev if e["kind"] == "test" and e["module"] == c["module"]]
-        first = lambda kind: next((rel(e["t"]) for e in mine if e["kind"] == kind), None)
-        out_cards.append({
-            "id": cid, "title": c["title"], "module": c["module"], "status": c["status"], "owner": c.get("owner"),
-            "box": c["box"], "claimed_at": first("claim"), "done_at": first("done"),
-            "layer": layer.get(c["module"]), "uses": sorted(y for x, y in s["arrows"] if x == c["module"]),
-            "used_by": sorted(x for x, y in s["arrows"] if y == c["module"]), "overlaps": overlaps(cid),
-            "commits": [{"sha": e["commit"], "subject": subjects.get(e["commit"], ""), "files": e["files"]} for e in mine if e["kind"] == "commit"],
-            "clauses": sorted(k for k in live if k.startswith(prefix[c["module"]] + "-")),
-            "tests": {"runs": len(tests), "last_secs": tests[-1]["secs"] if tests else None, "last_passed": (tests[-1]["rc"] == 0) if tests else None},
-        })
-    boxes = {}
+    overlaps = box_overlaps(cards)
+    holders = {}
     for c in cards.values():
         if c.get("owner"):
-            boxes.setdefault(c["owner"], []).append(c)
-    leaks = len(box_leaks()[1])
+            holders.setdefault(c["owner"], []).append(c)
     waits = [e["waited"] for e in ev if e["kind"] == "commit"]
     words = {"claim": "claimed", "commit": "committed", "done": "closed", "need": "asked for something outside the box on",
-             "occupied": "found someone already on"}
+             "occupied": "found someone already on", "decision": "decided something on their own"}
     print(json.dumps({
-        "project": schematic().get("name", os.path.basename(ROOT)), "generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
+        "project": PROJECT, "generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
         "columns": [{"status": "open", "name": "Open"}, {"status": "doing", "name": "In progress"}, {"status": "done", "name": "Done"}],
-        "cards": out_cards,
-        "agents": [{"name": n, "cards": [c["id"] for c in cs if c["status"] == "doing"], "working": any(c["status"] == "doing" for c in cs)} for n, cs in sorted(boxes.items())],
-        "measures": {"leaks": leaks, "requests_outside_box": sum(e["kind"] == "need" for e in ev),
+        "cards": [card_view(cid, c, s, ev, live_clauses, subjects, rel, overlaps) for cid, c in sorted(cards.items())],
+        "agents": [{"name": n, "cards": [c["id"] for c in cs if c["status"] == "doing"], "working": any(c["status"] == "doing" for c in cs)}
+                   for n, cs in sorted(holders.items())],
+        "measures": {"leaks": len(box_leaks()[1]), "requests_outside_box": sum(e["kind"] == "need" for e in ev),
                      "occupied": sum(e["kind"] == "occupied" for e in ev), "max_commit_wait_secs": max(waits) if waits else 0,
-                     "live_clauses": len(live)},
+                     "live_clauses": len(live_clauses), "decisions": sum(e["kind"] == "decision" for e in ev),
+                     "known_overlaps": sum(len(v) for v in overlaps.values()) // 2},
         "activity": [{"at": rel(e["t"]), "agent": e["agent"], "what": words[e["kind"]], "card": e.get("card")}
                      for e in ev if e["kind"] in words],
     }, indent=1))
