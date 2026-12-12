@@ -5,8 +5,8 @@
    "card": "coordinator-cuts-one-decision",
    "claimed": 1797103734.65,
    "last_sign_minutes_ago": 0.0,
-   "machine": 0.0,
-   "minutes_in_hand": 0.2,
+   "machine": 0.6,
+   "minutes_in_hand": 1.0,
    "minutes_left": null,
    "module": "skills",
    "note": null,
@@ -18,46 +18,46 @@
    "surface": [
     "skills"
    ],
-   "worked": 0.2
+   "worked": 0.4
   },
   {
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797102295.67,
-   "last_sign_minutes_ago": 3.9,
+   "last_sign_minutes_ago": 4.7,
    "machine": 1.1,
-   "minutes_in_hand": 24.2,
+   "minutes_in_hand": 25.0,
    "minutes_left": null,
    "module": "ci",
    "note": "install.sh bare path proved against the real v0.0.7, formula delivery proved against a bare origin, acceptance 14 of 14, branch pr/install-without-a-version pushed",
    "of": 5,
-   "reason": "its need on skills/coordinator.md is unanswered",
+   "reason": "its need on docs/hosts/github.md is unanswered",
    "staffed": 1.1,
-   "state": "blocked",
+   "state": "working",
    "step": 5,
    "surface": [
     "ci"
    ],
-   "worked": 23.1
+   "worked": 23.9
   }
  ],
  "faults": [
-  "fault line: the card install-without-a-version has been in the hands of Ida for 24 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card install-without-a-version has been in the hands of Ida for 25 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-file-p8-wrote-is-not-an-edit is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card init-in-a-folder-with-work-in-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card pr-takes-a-bare-name is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-site-carries-no-home-folder is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 3 needs on no named file, in no module, unclaimed for 222 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
-  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 118 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 23 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 31 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 24 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 19 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 27 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
+  "fault line: 3 needs on no named file, in no module, unclaimed for 223 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
+  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 119 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 24 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 32 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 20 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 12,
-  "oldest_minutes": 223.0
+  "oldest_minutes": 223.8
  },
  "open_unheld": [
   "a-file-p8-wrote-is-not-an-edit",
@@ -71,12 +71,13 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "f4cd4f1d915a2caf7ec37cd8ea9f98701ad9961f",
-  "subject": "card: the coordinator cuts one decision per card, so an issue naming two faults becomes two cards"
+  "commit": "3ce7793539bf6f39378b1fa1640f583b1138a9d9",
+  "subject": "skills: the coordinator cuts one decision per card and delivers a round in one branch"
  },
  "working": [
+  "Ida",
   "coord"
  ],
- "written": 1797103748.6,
- "written_at": "2026-12-12 19:29:08 UTC"
+ "written": 1797103796.0,
+ "written_at": "2026-12-12 19:29:56 UTC"
 }
