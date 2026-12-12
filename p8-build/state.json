@@ -1,23 +1,6 @@
 {
  "agents": [
   {
-   "agent": "bootstrap",
-   "card": "cost-is-processor-seconds",
-   "claimed": 1797097948.086,
-   "last_sign_minutes_ago": 0.7,
-   "minutes_in_hand": 1.7,
-   "minutes_left": null,
-   "module": "contracts",
-   "note": null,
-   "of": null,
-   "reason": null,
-   "state": "working",
-   "step": null,
-   "surface": [
-    "contracts"
-   ]
-  },
-  {
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
@@ -39,12 +22,18 @@
    "card": "cost-flat-with-age",
    "minutes_ago": 4.7,
    "state": "finished"
+  },
+  {
+   "agent": "bootstrap",
+   "card": "cost-is-processor-seconds",
+   "minutes_ago": 0.0,
+   "state": "finished"
   }
  ],
  "faults": [
-  "fault line: the card cost-is-processor-seconds has been in the hands of bootstrap for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card mac-acceptance has been in the hands of Abe for 19 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card agents-per-machine is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card fail-at-the-cheapest-point is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 128 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 23 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 22 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take README.md --agent <you>",
@@ -72,9 +61,8 @@
   "subject": "philosophy: a check runs at the earliest and cheapest point where it can fail, and a machine runs as many agents as it can serve"
  },
  "working": [
-  "Abe",
-  "bootstrap"
+  "Abe"
  ],
- "written": 1797098051.8,
+ "written": 1797098052.0,
  "written_at": "2026-12-12 17:54:11 UTC"
 }
