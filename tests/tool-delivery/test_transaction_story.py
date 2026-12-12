@@ -69,6 +69,12 @@ def test_a_commit_takes_what_was_put_and_a_follow_lands_the_trunk(tmp_path):
     assert "1 files of the module orders were edited in place" in p8(a, "board")
     r = run(a, "commit", "orders", "--agent", "Bob", "-m", "orders: build")
     assert r.returncode == 4 and "never put, not committed" in r.stdout
+    with open(scratch(a, "store", impl), "a") as f:  # PHIL-22: a file over the cap is answered without a clean copy
+        f.write("\n" + "".join("X%d: int = %d\n" % (i, i) for i in range(400)))
+    p8(a, "put", "store", "--agent", "Ada")
+    r = run(a, "commit", "store", "--agent", "Ada", "-m", "store: build")
+    said = r.stdout + r.stderr
+    assert r.returncode == 5 and "lines, the cap is 300" in said and "no test was run" in said, said
     scratch(a, "store", impl, BUILD % ("Store", "store"))
     p8(a, "put", "store", "--agent", "Ada")
     with open(os.path.join(a, ".git", "index.lock"), "w"):  # TXN-9: another agent's Git command holds the index for a moment

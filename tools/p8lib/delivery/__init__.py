@@ -1,5 +1,5 @@
 """Delivery: verify locally, deliver as a pull request written as an ADR, trace a break. Its other parts are
-landing, scratch, view, finished and following."""
+landing, scratch, view, finished, following and cheap."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
@@ -12,6 +12,7 @@ from p8lib.record import event, events
 from p8lib.settings import setting
 from p8lib.sync import has_origin, sync
 from p8lib.jurisdiction import changed_paths
+from p8lib.delivery.cheap import TOOL_FIRST, cheap_findings
 
 HOOK = """#!/bin/sh
 # Installed by p8 guard. Refuses a push to main while delivery.pull_requests is true.
@@ -196,7 +197,13 @@ def clean_copy_verdict(head: str) -> Verdict:
         git("worktree", "remove", "--force", work, check=False)
 
 def verified(agent: str, head: str) -> Verdict:
-    """The verdict on one commit. A commit that passes is recorded as verified, so p8 pr will deliver it."""
+    """The verdict on one commit. Every judgement that needs no build is made first, in the folder as it stands, so a
+    cap, a boundary or a file over its size is answered in milliseconds and nothing expensive is started over it. Only
+    work that passes those is built and tested in a clean copy, which stays the one authority. [PHIL-22]
+    A commit that passes is recorded as verified, so p8 pr will deliver it."""
+    found = cheap_findings(head)
+    if found:
+        return Verdict(TOOL_FIRST, "\n".join(found), 0.0, "")
     v = clean_copy_verdict(head)
     if v.failure is None:
         event("verified", agent=agent, tree=tree_of(head), commit=head[:8], secs=v.secs, summary=v.summary)
