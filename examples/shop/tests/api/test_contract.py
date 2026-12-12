@@ -60,7 +60,10 @@ def test_bad_requests(api):
     """API-5: an unknown route is 404 and a bad body is 400."""
     assert api.handle("GET", "/nothing")[0] == 404
     assert api.handle("DELETE", "/stock/tea")[0] == 404
-    for body in [None, {"sku": "tea"}, {"sku": "tea", "qty": 0}]:
+    for path in ["/stock/", "stock/tea", ""]:
+        status, out = api.handle("GET", path)
+        assert status == 404 and set(out) == {"error"}
+    for body in [None, {"sku": "tea"}, {"sku": "tea", "qty": 0}, {"sku": "tea", "qty": "5"}, {"sku": 7, "qty": 5}]:
         status, out = api.handle("POST", "/stock", body)
         assert status == 400 and set(out) == {"error"}
     assert api.handle("POST", "/orders", {"id": "o9"})[0] == 400
