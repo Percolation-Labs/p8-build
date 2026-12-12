@@ -1,11 +1,15 @@
 {
  "accept": "Done when an in-place edit in a held module is refused at commit, naming p8 open, and no agent's commit carries a file it did not put",
+ "extended": [
+  "skills"
+ ],
  "id": "refuse-in-place",
  "module": "process",
  "owner": "bootstrap",
  "status": "doing",
  "surface": [
-  "process"
+  "process",
+  "skills"
  ],
  "title": "This project refuses an edit made in place, so no commit can carry another agent's work"
 }
