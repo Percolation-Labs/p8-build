@@ -22,10 +22,21 @@ let whole_book_tests () =
   let touched = [ ("aaaaaaa1ff", [ "examples/shop/a.py" ]); ("bbbbbbb2ff", [ "core/x.ml" ]) ] in
   let book = Book.chapters ~more ~own:(Book.own_clauses ~name:"shop" projects touched) s st in
   let body file = (List.find (fun (c : Book.chapter) -> c.file = file) book).body in
-  check "BOK-1 an extra chapter is in the book and in its index" (List.length book = 5 && has "[Decisions](04-decisions.md)" (body "00-index.md"));
-  check "BOK-3 the decisions chapter holds the decisions of the commits" (has "No patterns" (body "04-decisions.md"));
+  check "BOK-1 an extra chapter is in the book and in its index" (List.length book = 5 && has "[Decisions](05-decisions.md)" (body "00-index.md"));
+  check "BOK-3 the decisions chapter holds the decisions of the commits" (has "No patterns" (body "05-decisions.md"));
   check "BOK-2 the book of a project leaves out the clauses of the others"
-    (has "STK-1" (body "02-clauses.md") && has "ZZ-1" (body "02-clauses.md") && not (has "YY-1" (body "02-clauses.md")))
+    (has "STK-1" (body "03-clauses.md") && has "ZZ-1" (body "03-clauses.md") && not (has "YY-1" (body "03-clauses.md")));
+  let decided = Decisions.of_commits [ { Git.sha = "ccccccc3"; author = "a"; time = 0.; message = decision } ] in
+  let founding = { Book.brief = "Tally counts things."; by = "Sam Reed"; at = 86400.; words = "Sam Reed accepts"; status = "Signed off by Sam Reed on 1970-01-02"; commit = "ccccccc"; decided } in
+  let founded = Book.founding_chapter ~founding decided and unfounded = (Book.founding_chapter decided).body in
+  let opened = Book.chapters ~first:[ founded ] s st in
+  check "BOK-4 the founding is the first chapter of the book, after the index" ((List.nth opened 1).file = "01-founding.md" && has "[The founding](01-founding.md)" (List.hd opened).body);
+  check "BOK-5 the founding holds the brief, who accepted it and when, the status and its decisions"
+    (has "Tally counts things." founded.body && has "Sam Reed accepted the founding on 1970-01-02 00:00 UTC" founded.body
+    && has "Signed off by Sam Reed" founded.body && has "### 1. No patterns" founded.body && has "#### Context" founded.body);
+  check "BOK-6 a project with no recorded founding says so and starts from its first decision"
+    (has "no recorded founding" unfounded && has "### 1. No patterns" unfounded && has "History holds no decision yet." (Book.founding_chapter []).body);
+  check "BOK-5 the brief is the first paragraph under the title" (Book.first_paragraph "# tally\n\nTally counts\nthings.\n\n- more\n" = "Tally counts things.")
 
 let () =
   book_tests ();

@@ -36,7 +36,7 @@ let schematic_chapter (s : Schematic.t) =
       @ [ "```"; ""; "## Cards"; "" ]
       @ cards)
   in
-  { file = "01-schematic.md"; title = "The schematic"; body }
+  { file = "02-schematic.md"; title = "The schematic"; body }
 
 let clause_line (c : Clause.t) = Printf.sprintf "- **%s** %s (`%s`)" c.id c.text c.commit
 
@@ -63,19 +63,19 @@ let clauses_chapter s (st : Clause.state) =
     else [ "## Superseded"; "" ] @ List.map (fun (c : Clause.t) -> Printf.sprintf "- ~~%s~~ %s (`%s`)" c.id c.text c.commit) st.dead
   in
   let count = Printf.sprintf "%d live, %d superseded." (List.length st.live) (List.length st.dead) in
-  { file = "02-clauses.md"; title = "Clauses"; body = para ([ "# Clauses"; ""; count; "" ] @ groups @ dead) }
+  { file = "03-clauses.md"; title = "Clauses"; body = para ([ "# Clauses"; ""; count; "" ] @ groups @ dead) }
 
 let stories_chapter (st : Clause.state) =
   let stories = List.filter Clause.is_story st.live in
   let lines = if stories = [] then [ "No acceptance story has been written yet." ] else List.map clause_line stories in
-  { file = "03-acceptance-stories.md"; title = "Acceptance stories";
+  { file = "04-acceptance-stories.md"; title = "Acceptance stories";
     body = para ([ "# Acceptance stories"; ""; "What the system must do, seen from outside."; "" ] @ lines) }
 
 let keep own (st : Clause.state) = { Clause.live = List.filter own st.live; dead = List.filter own st.dead }
 
-let chapters ?head ?(more = []) ?(own = fun _ -> true) s st =
+let chapters ?head ?(first = []) ?(more = []) ?(own = fun _ -> true) s st =
   let st = keep own st in
-  let rest = [ schematic_chapter s; clauses_chapter s st; stories_chapter st ] @ more in
+  let rest = first @ [ schematic_chapter s; clauses_chapter s st; stories_chapter st ] @ more in
   let from = match head with Some h -> [ ""; "Compiled from commit `" ^ h ^ "`. Do not edit, it is rebuilt on every build." ] | None -> [] in
   let index =
     { file = "00-index.md"; title = "The book";
@@ -88,7 +88,59 @@ let write ~dir chapters =
   List.iter (fun c -> Proc.write_file (Filename.concat dir c.file) c.body) chapters
 
 let decisions_chapter commits =
-  { file = "04-decisions.md"; title = "Decisions"; body = Decisions.chapter (Decisions.of_commits commits) }
+  { file = "05-decisions.md"; title = "Decisions"; body = Decisions.chapter (Decisions.of_commits commits) }
+
+type founding = { brief : string; by : string; at : float; words : string; status : string; commit : string; decided : Decisions.t list }
+
+(* A decision as the Decisions chapter writes it, one level down, so it sits under a heading of this chapter. *)
+let decisions_under decisions =
+  let lower line = if String.starts_with ~prefix:"#" line then "#" ^ line else line in
+  match String.split_on_char '\n' (Decisions.chapter decisions) with
+  | _title :: _ :: _intro :: _ :: entries -> List.map lower entries
+  | short -> short
+
+let utc time =
+  let t = Unix.gmtime time in
+  Printf.sprintf "%04d-%02d-%02d %02d:%02d UTC" (t.tm_year + 1900) (t.tm_mon + 1) t.tm_mday t.tm_hour t.tm_min
+
+let founding_chapter ?founding history =
+  let lines =
+    match founding with
+    | Some f ->
+        [ "## The brief"; ""; cell f.brief; ""; "From `README.md` as committed at the founding, commit `" ^ f.commit ^ "`."; ""; "## Accepted"; "";
+          Printf.sprintf "%s accepted the founding on %s, in these words on the record: %s" f.by (utc f.at) f.words; "";
+          "The schematic's status: " ^ cell f.status ^ "."; ""; "## The decisions of the founding"; "" ]
+        @ (if f.decided = [] then [ "The founding pull request carried no decision." ] else decisions_under f.decided)
+    | None ->
+        [ "This project has no recorded founding. It was founded before a founding was put on the record, so there is no brief";
+          "and no acceptance to show. Its history starts from its first decision."; ""; "## The first decision"; "" ]
+        @ (match history with [] -> [ "History holds no decision yet." ] | first :: _ -> decisions_under [ first ])
+  in
+  { file = "01-founding.md"; title = "The founding"; body = para ([ "# The founding"; "" ] @ lines) }
+
+(* The first paragraph of a README that is not a heading. *)
+let first_paragraph text =
+  let rec skip = function l :: rest when String.trim l = "" || String.starts_with ~prefix:"#" l -> skip rest | lines -> lines in
+  let rec take = function l :: rest when String.trim l <> "" -> l :: take rest | _ -> [] in
+  String.concat " " (List.map String.trim (take (skip (String.split_on_char '\n' text))))
+
+(* The founding is on the record as a message of kind accepted, which names its card. The founding ends at the last
+   commit of that card on the trunk: the brief is the README there, and its decisions are the ones made up to there. *)
+let founding_of root ~project ~status trunk =
+  let accepted = List.find_opt (fun (e : Git.event) -> e.kind = "accepted") (Git.events root ~project) in
+  let of_card card (c : Git.commit) = List.mem ("Card: " ^ card) (List.map String.trim (String.split_on_char '\n' c.message)) in
+  match accepted with
+  | None -> None
+  | Some e ->
+      let card = Option.value e.card ~default:"" in
+      let numbered = List.mapi (fun n c -> (n, c)) trunk in
+      let last = List.fold_left (fun best (n, c) -> if of_card card c then Some (n, c) else best) None numbered in
+      Option.map
+        (fun (n, (c : Git.commit)) ->
+          let readme = (Git.git root [ "show"; c.sha ^ ":./README.md" ]).out in
+          { brief = first_paragraph readme; by = Option.value e.agent ~default:"Someone"; at = e.t; words = Jx.str e.json "text"; status;
+            commit = String.sub c.sha 0 (min 7 (String.length c.sha)); decided = Decisions.of_commits (List.filteri (fun i _ -> i <= n) trunk) })
+        last
 
 (* One history holds every project of the repository, so the book of one leaves out the clauses of the others. *)
 let own_clauses ~name projects touched (c : Clause.t) =
@@ -107,7 +159,10 @@ let projects repo =
 let stage (c : Registry.context) _ =
   let p = c.project in
   let own = own_clauses ~name:p.schematic.name (projects p.repo) (Git.touched p.repo) in
-  let chapters = chapters ?head:(Git.head p.root) ~more:[ decisions_chapter (Git.trunk p.root) ] ~own p.schematic (Git.clauses p.root) in
+  let trunk = Git.trunk p.root in
+  let founding = founding_of p.root ~project:p.schematic.name ~status:p.schematic.status trunk in
+  let first = [ founding_chapter ?founding (Decisions.of_commits trunk) ] in
+  let chapters = chapters ?head:(Git.head p.root) ~first ~more:[ decisions_chapter trunk ] ~own p.schematic (Git.clauses p.root) in
   let n = List.length chapters in
   if c.flag "print" then Stage.pass ~detail:(List.map (fun ch -> ch.body) chapters) (Printf.sprintf "%d chapters" n)
   else begin
