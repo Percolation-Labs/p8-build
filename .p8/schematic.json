@@ -1575,6 +1575,15 @@
     "contracts"
    ],
    "accept": "Done when the philosophy says in which clock cost is judged, and anything that reports or budgets a cost follows it"
+  },
+  {
+   "id": "agents-per-machine",
+   "module": "tool-settings",
+   "title": "A machine runs as many agents as it has cores, and a card says where its minutes went",
+   "surface": [
+    "tool-settings"
+   ],
+   "accept": "Done when flow.agents defaults to the machine's core count and p8 status says, per card, how long it waited for the coordinator, waited for the machine and was worked"
   }
  ]
 }
