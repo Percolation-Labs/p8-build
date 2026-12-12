@@ -4,9 +4,9 @@
    "agent": "Mona",
    "card": "a-done-card-stays-done",
    "claimed": 1797117490.916,
-   "last_sign_minutes_ago": 2.9,
-   "machine": 0.0,
-   "minutes_in_hand": 3.5,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 1.2,
+   "minutes_in_hand": 3.6,
    "minutes_left": null,
    "module": "tool-claim",
    "note": null,
@@ -19,13 +19,13 @@
     "tool-claim",
     "tool-jurisdiction"
    ],
-   "worked": 3.5
+   "worked": 2.4
   },
   {
    "agent": "Joss",
    "card": "one-count-of-the-founding-cards",
    "claimed": 1797116085.121,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 2.0,
    "minutes_in_hand": 27.0,
    "minutes_left": null,
@@ -46,7 +46,7 @@
    "agent": "Kit",
    "card": "the-budget-is-really-load-proof",
    "claimed": 1797117153.384,
-   "last_sign_minutes_ago": 1.5,
+   "last_sign_minutes_ago": 1.6,
    "machine": 0.0,
    "minutes_in_hand": 9.2,
    "minutes_left": null,
@@ -66,9 +66,9 @@
    "agent": "coord2",
    "card": "the-skills-say-what-agents-do",
    "claimed": 1797116088.762,
-   "last_sign_minutes_ago": 23.7,
+   "last_sign_minutes_ago": 23.8,
    "machine": 0.0,
-   "minutes_in_hand": 26.9,
+   "minutes_in_hand": 27.0,
    "minutes_left": null,
    "module": "skills",
    "note": null,
@@ -82,15 +82,15 @@
     "tool-cli",
     "tool-sync"
    ],
-   "worked": 26.9
+   "worked": 27.0
   },
   {
    "agent": "Vera",
    "card": "the-suite-costs-less",
    "claimed": 1797116067.578,
-   "last_sign_minutes_ago": 10.8,
+   "last_sign_minutes_ago": 10.9,
    "machine": 2.8,
-   "minutes_in_hand": 27.2,
+   "minutes_in_hand": 27.3,
    "minutes_left": null,
    "module": "tool-gitio",
    "note": "measured; git starts per board event and repeated fetches are the cost",
@@ -104,13 +104,13 @@
     "tool-record",
     "tool-stories"
    ],
-   "worked": 24.4
+   "worked": 24.5
   },
   {
    "agent": "Lars",
    "card": "the-export-follows-a-rebase",
    "machine": 1.5,
-   "minutes_ago": 8.6,
+   "minutes_ago": 8.7,
    "minutes_in_hand": 15.4,
    "staffed": 5.9,
    "state": "finished",
@@ -118,7 +118,7 @@
   }
  ],
  "faults": [
-  "fault line: the card one-count-of-the-founding-cards has been in the hands of Joss for 26 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card one-count-of-the-founding-cards has been in the hands of Joss for 27 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-skills-say-what-agents-do has been in the hands of coord2 for 26 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-suite-costs-less has been in the hands of Vera for 27 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -181,6 +181,6 @@
   "Kit",
   "Mona"
  ],
- "written": 1797117702.5,
- "written_at": "2026-12-12 23:21:42 UTC"
+ "written": 1797117707.4,
+ "written_at": "2026-12-12 23:21:47 UTC"
 }
