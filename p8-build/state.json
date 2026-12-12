@@ -4,9 +4,9 @@
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797106384.977,
-   "last_sign_minutes_ago": 18.3,
+   "last_sign_minutes_ago": 18.6,
    "machine": 2.9,
-   "minutes_in_hand": 20.7,
+   "minutes_in_hand": 21.0,
    "minutes_left": null,
    "module": "ci",
    "note": "install.sh bare path proved against the real v0.0.7, formula delivery proved against a bare origin, acceptance 14 of 14, branch pr/install-without-a-version pushed",
@@ -18,7 +18,7 @@
    "surface": [
     "ci"
    ],
-   "worked": 17.9
+   "worked": 18.1
   },
   {
    "agent": "trial-pr",
@@ -26,7 +26,7 @@
    "claimed": 1797106826.458,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 13.4,
+   "minutes_in_hand": 13.6,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "Two files put; focused acceptance passes; waiting for existing verification sequence before commit",
@@ -38,15 +38,15 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 13.4
+   "worked": 13.6
   },
   {
    "agent": "trial-paths",
    "card": "the-site-carries-no-home-folder",
    "claimed": 1797106809.072,
-   "last_sign_minutes_ago": 3.7,
+   "last_sign_minutes_ago": 3.9,
    "machine": 0.0,
-   "minutes_in_hand": 13.7,
+   "minutes_in_hand": 13.9,
    "minutes_left": null,
    "module": "book",
    "note": "Fix and 15 focused OCaml checks complete; waiting for Nia and trial-pr serialized commit/close verification slot",
@@ -60,13 +60,13 @@
     "db",
     "proc"
    ],
-   "worked": 13.7
+   "worked": 13.9
   },
   {
    "agent": "Nia",
    "card": "clauses-of-one-module",
    "machine": 2.0,
-   "minutes_ago": 1.9,
+   "minutes_ago": 2.2,
    "minutes_in_hand": 23.9,
    "staffed": 0.8,
    "state": "finished",
@@ -76,7 +76,7 @@
    "agent": "Oz",
    "card": "the-next-founding-card-is-the-only-fault",
    "machine": 1.9,
-   "minutes_ago": 6.7,
+   "minutes_ago": 6.9,
    "minutes_in_hand": 19.2,
    "staffed": 0.8,
    "state": "finished",
@@ -86,7 +86,7 @@
    "agent": "Tam",
    "card": "first-cards-are-cut-by-the-tool",
    "machine": 2.2,
-   "minutes_ago": 4.9,
+   "minutes_ago": 5.1,
    "minutes_in_hand": 6.1,
    "staffed": 15.5,
    "state": "finished",
@@ -94,7 +94,7 @@
   }
  ],
  "faults": [
-  "fault line: the card install-without-a-version has been in the hands of Ida for 88 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card install-without-a-version has been in the hands of Ida for 89 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card pr-takes-a-bare-name has been in the hands of trial-pr for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-site-carries-no-home-folder has been in the hands of trial-paths for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -112,15 +112,15 @@
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 72 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 23 minutes, past the 10 of flow.card_minutes. Asked by Jo. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 72 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
-  "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 24 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 95 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 96 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 84 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 92 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
   "fault line: the card install-without-a-version is in the hands of Ida, with no sign from Ida for 18 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
   "count": 18,
-  "oldest_minutes": 287.7
+  "oldest_minutes": 287.9
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -149,6 +149,6 @@
   "trial-paths",
   "trial-pr"
  ],
- "written": 1797107628.6,
- "written_at": "2026-12-12 20:33:48 UTC"
+ "written": 1797107642.2,
+ "written_at": "2026-12-12 20:34:02 UTC"
 }
