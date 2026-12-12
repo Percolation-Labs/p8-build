@@ -4,8 +4,8 @@
    "agent": "Ivy",
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 14.2,
-   "minutes_in_hand": 25.5,
+   "last_sign_minutes_ago": 14.3,
+   "minutes_in_hand": 25.7,
    "minutes_left": null,
    "module": "tool-record",
    "note": "measured: the event log is read whole 3-4 times per state; acceptance aging did not reproduce (1.07s, 0.82s)",
@@ -22,8 +22,8 @@
    "agent": "bootstrap",
    "card": "refuse-in-place",
    "claimed": 1797096777.441,
-   "last_sign_minutes_ago": 0.7,
-   "minutes_in_hand": 1.4,
+   "last_sign_minutes_ago": 0.8,
+   "minutes_in_hand": 1.5,
    "minutes_left": null,
    "module": "process",
    "note": null,
@@ -40,8 +40,8 @@
    "agent": "Dara",
    "card": "stage-times-in-cpu",
    "claimed": 1797096586.897,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 4.6,
+   "last_sign_minutes_ago": 0.1,
+   "minutes_in_hand": 4.7,
    "minutes_left": null,
    "module": "stage",
    "note": null,
@@ -60,13 +60,13 @@
   {
    "agent": "Abe",
    "card": "release-acceptance",
-   "minutes_ago": 3.4,
+   "minutes_ago": 3.5,
    "state": "finished"
   },
   {
    "agent": "Fay",
    "card": "verifier-reads-skills",
-   "minutes_ago": 1.9,
+   "minutes_ago": 2.0,
    "state": "finished"
   }
  ],
@@ -84,7 +84,7 @@
  ],
  "needs_unclaimed": {
   "count": 13,
-  "oldest_minutes": 108.2
+  "oldest_minutes": 108.3
  },
  "open_unheld": [
   "mac-acceptance"
@@ -92,13 +92,13 @@
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "94e5335040f693a778be13b288ac694c433c3046",
-  "subject": "readme: the install names no version, so it cannot point at a release that has been superseded"
+  "commit": "b3b40f726a00f96d4f8fd556b548cddd9f062f2e",
+  "subject": "git: a file is read at a revision through git.mli, and the README gives the book and the two times as they are"
  },
  "working": [
   "Dara",
   "bootstrap"
  ],
- "written": 1797096860.9,
- "written_at": "2026-12-12 17:34:20 UTC"
+ "written": 1797096868.3,
+ "written_at": "2026-12-12 17:34:28 UTC"
 }
