@@ -1,4 +1,5 @@
-"""The check: jurisdiction, arrows, the cap on gating tests and code quality, judged with no model."""
+"""The check: jurisdiction, arrows, the cap on tests of every module, the cap on lines of every text file and
+code quality, judged with no model."""
 from __future__ import annotations
 
 import ast, os, sys
@@ -68,17 +69,47 @@ def arrow_problems(s: Json) -> list[str]:
             bad += import_problems(rel, me, name, arrows, aspects)
     return bad
 
-def cap_problems(s: Json) -> list[str]:
-    """Surfaces with more gating tests than testing.cap_per_surface allows."""
+def own_files(found: list[str]) -> list[str]:
+    """The tracked files the caps of this project judge. A folder with a schematic of its own is another project,
+    with its own modules and settings, and its files are judged by the check run there."""
+    mark = "/.p8/schematic.json"
+    inner = tuple(f[:-len(mark)] + "/" for f in found if f.endswith(mark))
+    return [f for f in found if not f.startswith(inner) and os.path.isfile(os.path.join(ROOT, f))]
+
+def is_test_file(rel: str) -> bool:
+    """Whether the test runner of this language collects a file by its name. Scratch tests gate nothing."""
+    name = os.path.basename(rel)
+    return name.endswith(".py") and (name.startswith("test_") or name.endswith("_test.py"))
+
+def gated_module(rel: str, mods: list[Json]) -> str | None:
+    """The module a test file gates: the one whose home folder it sits in, or else the one that lists it. A design
+    module may list a contract test by its path to keep it from the builder, and the test still gates the builder."""
+    by_home = owners(rel, [{"id": m["id"], "homes": m.get("homes", [])} for m in mods])
+    found = by_home or owners(rel, mods)
+    return found[0] if found else None
+
+def tests_in(rel: str) -> int:
+    """How many tests one file holds: its top-level test functions and the test methods of its test classes."""
+    try:
+        body = parsed(rel).body
+    except SyntaxError:
+        return 0
+    funcs = [x for x in body if isinstance(x, (ast.FunctionDef, ast.AsyncFunctionDef))]
+    for c in body:
+        if isinstance(c, ast.ClassDef) and c.name.startswith("Test"):
+            funcs += [x for x in c.body if isinstance(x, (ast.FunctionDef, ast.AsyncFunctionDef))]
+    return sum(f.name.startswith("test_") for f in funcs)
+
+def cap_problems(s: Json, files: list[str]) -> list[str]:
+    """Modules gated by more tests than testing.cap_per_surface allows, counted over every tracked test file."""
     cap = setting("testing.cap_per_surface")
-    bad = []
-    for m in s["modules"]:
-        p = os.path.join(ROOT, "tests", m["id"], "test_contract.py")
-        if os.path.exists(p):
-            n = sum(isinstance(x, ast.FunctionDef) and x.name.startswith("test_") for x in ast.parse(open(p).read()).body)
-            if n > cap:
-                bad.append("tests/%s: %d gating tests, the cap is %d. Remove or merge one." % (m["id"], n, cap))
-    return bad
+    held: dict[str, dict[str, int]] = {}
+    for rel in files:
+        mod = gated_module(rel, s["modules"]) if is_test_file(rel) else None
+        if mod is not None:
+            held.setdefault(mod, {})[rel] = tests_in(rel)
+    return ["%s: %d gating tests on module %s, the cap is %d. Remove or merge one." % (", ".join(sorted(by)), sum(by.values()), mod, cap)
+            for mod, by in sorted(held.items()) if sum(by.values()) > cap]
 
 def written_by_hand(s: Json) -> list[str]:
     """Every pattern or hand-written box in the schematic. Jurisdiction is full paths, folders and module ids only."""
@@ -102,8 +133,9 @@ def jurisdiction_problems(s: Json) -> list[str]:
 
 def cmd_check(a: Args) -> None:
     """Judge the project against its schematic and settings: jurisdiction, arrows, the cap on gating tests and code quality."""
+    files = own_files(tracked())
     s = schematic()
-    bad = jurisdiction_problems(s) + arrow_problems(s) + cap_problems(s) + file_problems() + quality_problems()
+    bad = jurisdiction_problems(s) + arrow_problems(s) + cap_problems(s, files) + file_problems(files) + quality_problems()
     if not os.environ.get("P8_NO_RECORD"):  # a build or a bisect step checks many times and must not fill the board
         event("check", violations=len(bad))
     print("\n".join(bad) if bad else "schematic and imports agree")
@@ -129,14 +161,27 @@ def function_problems(where: str, f: FunctionNode, q: dict[str, Json]) -> list[s
         bad.append("%s: %d branches, the limit is %d" % (where, branches, q["max_branches"]))
     return bad
 
-def file_problems() -> list[str]:
-    """Source files of the package that are longer than quality.max_file_lines."""
+KIND_ENDINGS: dict[str, tuple[str, ...]] = {"json": (".json",), "lock": (".lock", "-lock.json", "-lock.yaml")}
+
+def lines_of_text(rel: str) -> int | None:
+    """How many lines a file has, or None when it is not text."""
+    with open(os.path.join(ROOT, rel), "rb") as f:
+        data = f.read()
+    try:
+        data.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+    return None if b"\0" in data else data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)
+
+def file_problems(files: list[str]) -> list[str]:
+    """Tracked text files longer than quality.max_file_lines, whatever they hold. The only files left out are
+    the kinds named in quality.uncapped_kinds."""
     cap = setting("quality.max_file_lines")
+    spared = tuple(e for kind in setting("quality.uncapped_kinds") for e in KIND_ENDINGS[kind])
     bad = []
-    for rel in package_sources():
-        with open(os.path.join(ROOT, rel)) as f:
-            lines = sum(1 for _ in f)
-        if lines > cap:
+    for rel in files:
+        lines = None if rel.endswith(spared) else lines_of_text(rel)
+        if lines is not None and lines > cap:
             bad.append("%s: %d lines, the cap is %d. Split it." % (rel, lines, cap))
     return bad
 
