@@ -1,11 +1,11 @@
-"""The check: jurisdiction, arrows, the cap on tests of every module, the cap on lines of every text file and
-code quality, judged with no model."""
+"""The check: jurisdiction, arrows, the cap on tests of every module, the cap on lines of every text file, code
+quality and whether the host will load the workflows, judged with no model."""
 from __future__ import annotations
 
-import ast, os, sys
+import ast, os, subprocess, sys
 from typing import Union
 
-from p8lib.gitio import Args, Json, PKG, ROOT, schematic
+from p8lib.gitio import Args, ENTRY, Json, PKG, ROOT, schematic
 from p8lib.record import event
 from p8lib.settings import PARAMS, setting
 from p8lib.jurisdiction import declares_jurisdiction, owners, tracked
@@ -134,15 +134,36 @@ def jurisdiction_problems(s: Json, files: list[str]) -> list[str]:
             bad.append("%s: in more than one module (%s)" % (f, " and ".join(found)))
     return bad + written_by_hand(s)
 
+WORKFLOWS = ".github/workflows/"   # the one folder a host loads a workflow from, and it loads each file whole or not at all
+
+CHECKER = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(ENTRY))), "core", "ci", "check-workflows.sh")
+
+def workflow_problems(files: list[str]) -> list[str]:
+    """What the host will refuse to load, judged by the script that ships beside the tool. A host refuses a whole
+    workflow file for one expression that reads a context it may not read there, and answers with a run that has no
+    jobs, so nothing on the host says what was wrong: the cheapest place to learn of it is here, before the commit
+    rather than after the merge. [PHIL-22] Every line the script prints is a problem, and a copy of the tool that
+    does not carry the script judges no workflow and says so."""
+    flows = [f for f in files if f.startswith(WORKFLOWS) and f.endswith((".yml", ".yaml"))]
+    if not flows:
+        return []
+    if not os.path.isfile(CHECKER):
+        print("finding: this copy of p8 does not carry %s, so none of the %d workflows was judged" % (CHECKER, len(flows)))
+        return []
+    r = subprocess.run(["sh", CHECKER, *flows], cwd=ROOT, capture_output=True, text=True)
+    return [l for l in (r.stdout + r.stderr).splitlines() if l.strip()] if r.returncode else []
+
 HOLE = ("p8: a file in no module is a hole in the schematic, whether a commit holds it or it is new in the folder, because no "
         "card can commit it. Move it into a module's folder, or ask for a module to own it: p8 need .p8/schematic.json "
         '--agent <you> --why "...". ' "If it is not the project's, delete it or name it in .gitignore.")
 
 def cmd_check(a: Args) -> None:
-    """Judge the project against its schematic and settings: jurisdiction, arrows, the cap on gating tests and code quality."""
+    """Judge the project against its schematic and settings: jurisdiction, arrows, the cap on gating tests, code
+    quality, and whether the host will load the project's workflows."""
     files = own_files(tracked())
     s = schematic()
-    bad = jurisdiction_problems(s, files) + arrow_problems(s) + cap_problems(s, files) + file_problems(files) + quality_problems()
+    bad = (jurisdiction_problems(s, files) + arrow_problems(s) + cap_problems(s, files) + file_problems(files)
+           + quality_problems() + workflow_problems(files))
     if not os.environ.get("P8_NO_RECORD"):  # a build or a bisect step checks many times and must not fill the board
         event("check", violations=len(bad))
     print("\n".join(bad) if bad else "schematic and imports agree")
