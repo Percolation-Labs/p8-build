@@ -1,12 +1,16 @@
 {
  "accept": "Done when two needs from one agent on one card, one taken in and one refused, read correctly on the board, and a need can be taken without taking every other need on its file",
+ "extended": [
+  "tool-cli"
+ ],
  "id": "needs-answered-truly",
  "module": "tool-record",
  "owner": "Jun",
  "status": "doing",
  "surface": [
   "tool-record",
-  "tool-claim"
+  "tool-claim",
+  "tool-cli"
  ],
  "title": "A need is closed by the line that answers it, so the board never says taken in where it was refused"
 }
