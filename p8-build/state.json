@@ -4,7 +4,7 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "minutes_in_hand": 45.1,
    "minutes_left": null,
    "module": "ci",
@@ -18,6 +18,23 @@
    ]
   },
   {
+   "agent": "Dara",
+   "card": "trunk-bad-from-refs",
+   "claimed": 1797099594.087,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "trunk",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "trunk"
+   ]
+  },
+  {
    "agent": "Jun",
    "card": "needs-tool-claim",
    "minutes_ago": 1.4,
@@ -26,7 +43,6 @@
  ],
  "faults": [
   "fault line: the card mac-acceptance has been in the hands of Abe for 45 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card trunk-bad-from-refs is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 153 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 48 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take README.md --agent <you>",
@@ -42,11 +58,9 @@
  ],
  "needs_unclaimed": {
   "count": 17,
-  "oldest_minutes": 153.7
+  "oldest_minutes": 153.8
  },
- "open_unheld": [
-  "trunk-bad-from-refs"
- ],
+ "open_unheld": [],
  "project": "p8-build",
  "trunk": {
   "build": null,
@@ -54,8 +68,9 @@
   "subject": "card: The traced commit comes from Git's bisect ref, not from the stream its report happened to go to"
  },
  "working": [
-  "Abe"
+  "Abe",
+  "Dara"
  ],
- "written": 1797099591.1,
- "written_at": "2026-12-12 18:19:51 UTC"
+ "written": 1797099594.1,
+ "written_at": "2026-12-12 18:19:54 UTC"
 }
