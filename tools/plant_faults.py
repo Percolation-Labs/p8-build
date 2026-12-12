@@ -1,8 +1,8 @@
 """Plant one small fault at a time in the built code and record which tests catch it. No model involved.
 
 Runs on a temporary copy, so the working directory is never touched. Python is run with -B so that no
-stale bytecode from one planted fault can be reused for the next. Usage, from inside a project: python3 <p8-build>/tools/plant_faults.py"""
-import ast, json, os, re, shutil, subprocess, sys, tempfile
+stale bytecode from one planted fault can be reused for the next. Usage, from inside a project: python3 <p8-build>/tools/plant_faults.py [--json]"""
+import argparse, ast, json, os, re, shutil, subprocess, sys, tempfile
 from typing import TypedDict
 
 
@@ -173,7 +173,10 @@ def keep(results: list[Fault]) -> str:
     return out
 
 
-def main() -> None:
+def main(argv: list[str]) -> None:
+    ap = argparse.ArgumentParser(prog="plant_faults", description="Plant one small fault at a time and record which tests catch it.")
+    ap.add_argument("--json", action="store_true", help="print the result as one JSON object and nothing else")
+    as_json = ap.parse_args(argv).json
     pkg, files = built_files(project_root())
     root = copy_of(project_root(), pkg)
     try:
@@ -184,11 +187,15 @@ def main() -> None:
     finally:
         shutil.rmtree(root)
     out = keep(results)
+    caught = sum(bool(r["killed_by"]) for r in results)
+    if as_json:
+        print(json.dumps({"planted": len(results), "caught": caught, "faults": results, "kept_in": out}))
+        return
     for r in results:
         if not r["killed_by"]:
             print("uncaught  %-9s line %-4d %s" % (r["file"], r["line"], r["kind"]))
-    print("%d faults planted, %d caught. Details in %s" % (len(results), sum(bool(r["killed_by"]) for r in results), out))
+    print("%d faults planted, %d caught. Details in %s" % (len(results), caught, out))
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])
