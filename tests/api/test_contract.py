@@ -2,7 +2,7 @@
 import pytest
 
 from fakes import FakeOrders, FakePayments, FakeStock, ListLog
-from tests.util import real
+from tests.util import KINDS, real
 
 
 class FakeApiNotNeeded:
@@ -64,3 +64,12 @@ def test_bad_requests(api):
         status, out = api.handle("POST", "/stock", body)
         assert status == 400 and set(out) == {"error"}
     assert api.handle("POST", "/orders", {"id": "o9"})[0] == 400
+
+def test_api_reports_what_it_did():
+    """ASP-2: every request writes to the log it was given."""
+    log, stock, payments = ListLog(), FakeStock(), FakePayments()
+    api = real("api")(FakeOrders(stock, payments), stock, payments, log)
+    for call in [("GET", "/stock/tea", None), ("GET", "/nothing", None)]:
+        before = len(log.events)
+        api.handle(*call)
+        assert len(log.events) > before

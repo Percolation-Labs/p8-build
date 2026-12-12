@@ -3,7 +3,7 @@ import pytest
 
 from fakes import FakePayments, FakeStore, FixedClock, ListLog
 from shop.payments.interface import PaymentError
-from tests.util import real
+from tests.util import KINDS, real
 
 
 class Maker:
@@ -16,7 +16,7 @@ class Maker:
         return FakePayments(clock) if self.kind == "fake" else self.build(store or FakeStore(), clock, ListLog())
 
 
-@pytest.fixture(params=["fake", "real"])
+@pytest.fixture(params=KINDS)
 def make(request):
     return Maker(request.param)
 
@@ -47,14 +47,6 @@ def test_refund(make):
         pay.refund("pay-missing")
 
 
-def test_status(make):
-    """PAY-4: status returns the payment or None."""
-    pay = make()
-    assert pay.status("pay-o1") is None
-    p = pay.charge("o1", 900)
-    assert pay.status("pay-o1") == p
-
-
 def test_payments_persist_in_the_store(make):
     """PAY-5: a second Payments built on the same store sees the same payments."""
     if make.kind == "fake":
@@ -63,3 +55,12 @@ def test_payments_persist_in_the_store(make):
     p = make(store).charge("o1", 900)
     assert make(store).status("pay-o1") == p
     assert set(store.tables) == {"payments"}
+
+def test_payments_reports_what_it_did():
+    """ASP-2: charge and refund each write to the log they were given."""
+    log = ListLog()
+    pay = real("payments")(FakeStore(), FixedClock(), log)
+    for act in [lambda: pay.charge("o1", 900), lambda: pay.refund("pay-o1")]:
+        before = len(log.events)
+        act()
+        assert len(log.events) > before

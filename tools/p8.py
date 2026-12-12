@@ -227,6 +227,15 @@ def cmd_check(a):
                         bad.append("%s: imports %s but the schematic has no arrow %s -> %s" % (rel, name, me, target))
                     elif name != "shop.%s.interface" % target:
                         bad.append("%s: reaches behind the interface of %s (%s)" % (rel, target, name))
+    cfg_path = os.path.join(ROOT, ".p8", "config.json")
+    cap = json.load(open(cfg_path))["testing"]["cap_per_surface"] if os.path.exists(cfg_path) else None
+    if cap:
+        for m in s["modules"]:
+            p = os.path.join(ROOT, "tests", m["id"], "test_contract.py")
+            if os.path.exists(p):
+                n = sum(isinstance(x, ast.FunctionDef) and x.name.startswith("test_") for x in ast.parse(open(p).read()).body)
+                if n > cap:
+                    bad.append("tests/%s: %d gating tests, the cap is %d. Remove or merge one." % (m["id"], n, cap))
     event("check", violations=len(bad))
     print("\n".join(bad) if bad else "schematic and imports agree")
     sys.exit(1 if bad else 0)

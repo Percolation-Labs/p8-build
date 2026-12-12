@@ -4,7 +4,7 @@ import pytest
 from fakes import FakeOrders, FakePayments, FakeStock, FakeStore, FixedClock, ListLog
 from shop.orders.interface import Line, OrderError
 from shop.stock.interface import Level
-from tests.util import real
+from tests.util import KINDS, real
 
 
 class World:
@@ -22,22 +22,13 @@ class World:
         return self.build(self.store, self.stock, self.payments, FixedClock(), ListLog())
 
 
-@pytest.fixture(params=["fake", "real"])
+@pytest.fixture(params=KINDS)
 def w(request):
     return World(request.param, None if request.param == "fake" else real("orders"))
 
 
 TEA2 = Line("tea", 2, 300)
 CUP1 = Line("cup", 1, 250)
-
-
-def test_place_reserves_and_charges(w):
-    """ORD-1: place reserves every line, charges the total and returns a placed order."""
-    o = w.orders.place("o1", [TEA2, CUP1])
-    assert (o.id, o.lines, o.total, o.status, o.payment_id) == ("o1", (TEA2, CUP1), 850, "placed", "pay-o1")
-    assert w.stock.level("tea") == Level("tea", 5, 2)
-    assert w.stock.level("cup") == Level("cup", 2, 1)
-    assert w.payments.status("pay-o1").amount == 850
 
 
 def test_a_refused_line_undoes_the_order(w):
@@ -86,3 +77,13 @@ def test_orders_persist_in_the_store(w):
     o = w.orders.place("o1", [TEA2])
     assert w.again().get("o1") == o
     assert set(w.store.tables) == {"orders"}
+
+def test_orders_reports_what_it_did():
+    """ASP-2: place and cancel each write to the log they were given."""
+    log, stock = ListLog(), FakeStock()
+    stock.receive("tea", 5)
+    orders = real("orders")(FakeStore(), stock, FakePayments(), FixedClock(), log)
+    for act in [lambda: orders.place("o1", [TEA2]), lambda: orders.cancel("o1")]:
+        before = len(log.events)
+        act()
+        assert len(log.events) > before

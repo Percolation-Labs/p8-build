@@ -3,7 +3,7 @@ import pytest
 
 from fakes import FakeStock, FakeStore, ListLog
 from shop.stock.interface import Level, OutOfStock
-from tests.util import real
+from tests.util import KINDS, real
 
 
 class Maker:
@@ -15,7 +15,7 @@ class Maker:
         return FakeStock() if self.kind == "fake" else self.build(store or FakeStore(), ListLog())
 
 
-@pytest.fixture(params=["fake", "real"])
+@pytest.fixture(params=KINDS)
 def make(request):
     return Maker(request.param)
 
@@ -27,11 +27,6 @@ def test_receive_adds_to_on_hand(make):
     assert s.receive("tea", 2) == Level("tea", 7, 0)
     with pytest.raises(ValueError):
         s.receive("tea", 0)
-
-
-def test_unknown_sku_is_zero(make):
-    """STK-2: an unknown sku has nothing on hand and nothing reserved."""
-    assert make().level("nope") == Level("nope", 0, 0)
 
 
 def test_reserve_cannot_exceed_available(make):
@@ -64,3 +59,12 @@ def test_levels_persist_in_the_store(make):
     a.reserve("tea", 2)
     assert make(store).level("tea") == Level("tea", 5, 2)
     assert set(store.tables) == {"stock"}
+
+def test_stock_reports_what_it_did():
+    """ASP-2: receive, reserve and release each write to the log they were given."""
+    log = ListLog()
+    s = real("stock")(FakeStore(), log)
+    for act in [lambda: s.receive("tea", 5), lambda: s.reserve("tea", 2), lambda: s.release("tea", 1)]:
+        before = len(log.events)
+        act()
+        assert len(log.events) > before

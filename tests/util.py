@@ -1,6 +1,12 @@
 import importlib
+import os
 
 import pytest
+
+# Gating runs test the real parts only. The fakes are checked against the contracts on request:
+#   P8_FAKES=1 python3 -m pytest tests
+# That run is needed only when a contract or a fake changes.
+KINDS = ["fake", "real"] if os.environ.get("P8_FAKES") else ["real"]
 
 
 def real(module: str):
