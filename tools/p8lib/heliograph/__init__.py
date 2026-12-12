@@ -1,31 +1,85 @@
-"""Heliograph: say and hear on the record channel, and flashes on the signal channel that are not kept.
+"""Heliograph: say and hear on the record channel, and flashes on the signal channel that are not kept."""
+from __future__ import annotations
 
-Uses: gitio, record, sync.
+import json, os, time
 
-The interface of this module. The bodies still live in tools/p8.py and move here in the next commit.
+from p8lib.gitio import Args, Json, PROJECT, ZERO, git, identity, new_tree, tip
+from p8lib.record import event, events, held_card
+from p8lib.sync import has_origin, sync
 
-    flashes_at(commit: str | None) -> dict[str, tuple[str, Json]]
-        Every flash a commit of the signal channel holds: its path, with its blob and what it says.
-    latest_flashes(*commits: str | None) -> dict[str, str]
-        The newest flash of each agent across these commits, as path and blob.
-    signals() -> dict[str, Json]
-        The latest flash from each agent of this project.
-    signal(agent: str, **fields: Json) -> None
-        Overwrite this agent's flash.
-    cmd_say(a: Args) -> None
-        Publish one message on Heliograph, the message bus, on its record channel.
-    cmd_hear(a: Args) -> None
-        Read Heliograph's record channel: every message for this project, oldest first, narrowed by kind, by who it is for, or to the last few.
-    cmd_progress(a: Args) -> None
-        An agent says how far along a card is: which step of how many, and a few words.
-"""
-from p8 import (  # noqa: F401
-    NOW,
-    NOW_REMOTE,
-    flashes_at,
-    latest_flashes,
-    signals,
-    signal,
-    cmd_say,
-    cmd_hear,
-    cmd_progress)
+# The record channel is the branch p8-board: one commit per message, kept for good. The signal channel is the branch
+# p8-now: always exactly one commit with no parent, holding one small file per agent, overwritten and force-pushed.
+# It never grows and it starts no build. A page can poll it for live progress.
+NOW = "refs/heads/p8-now"
+
+NOW_REMOTE = "refs/remotes/origin/p8-now"
+
+def flashes_at(commit: str | None) -> dict[str, tuple[str, Json]]:
+    """Every flash a commit of the signal channel holds: its path, with its blob and what it says."""
+    if not commit:
+        return {}
+    out: dict[str, tuple[str, Json]] = {}
+    for line in git("ls-tree", "-r", commit).stdout.splitlines():
+        meta, path = line.split("\t")
+        sha = meta.split()[2]
+        out[path] = (sha, json.loads(git("cat-file", "-p", sha).stdout))
+    return out
+
+def latest_flashes(*commits: str | None) -> dict[str, str]:
+    """The newest flash of each agent across these commits, as path and blob. A flash seen only here and a flash
+    seen only on origin are both kept."""
+    best: dict[str, tuple[float, str]] = {}
+    for commit in commits:
+        for path, (sha, flash) in flashes_at(commit).items():
+            if path not in best or flash.get("t", 0) > best[path][0]:
+                best[path] = (flash.get("t", 0), sha)
+    return {path: sha for path, (_, sha) in best.items()}
+
+def signals() -> dict[str, Json]:
+    """The latest flash from each agent of this project."""
+    mine = {p: flash for p, (_, flash) in flashes_at(tip(NOW)).items() if p.startswith(PROJECT + "/")}
+    return {os.path.basename(p)[:-5]: flash for p, flash in mine.items()}
+
+def signal(agent: str, **fields: Json) -> None:
+    """Overwrite this agent's flash. The channel is rewritten as a single commit and pushed over what was there."""
+    if has_origin():
+        git("fetch", "-q", "origin", "+refs/heads/p8-now:" + NOW_REMOTE, check=False)
+    blob = git("hash-object", "-w", "--stdin", inp=json.dumps({"t": round(time.time(), 1), "agent": agent, **fields}, sort_keys=True) + "\n").stdout.strip()
+    for _ in range(50):
+        old = tip(NOW)
+        files = {**latest_flashes(tip(NOW_REMOTE), old), "%s/%s.json" % (PROJECT, agent): blob}
+        new = git("commit-tree", new_tree(None, files), "-m", "heliograph: the latest flash from each agent", env=identity("p8")).stdout.strip()
+        if git("update-ref", NOW, new, old or ZERO, check=False).returncode == 0:
+            if has_origin():
+                git("push", "-q", "--force", "origin", NOW + ":" + NOW, check=False)
+            return
+        time.sleep(0.02)
+
+def cmd_say(a: Args) -> None:
+    """Publish one message on Heliograph, the message bus, on its record channel. Any kind, any fields. It is one commit on the bus branch."""
+    fields = dict(f.split("=", 1) for f in a.fields)
+    if a.to:
+        fields["to"] = a.to
+    if a.card:
+        fields["card"] = a.card
+    event(a.kind, agent=a.agent, text=a.text, **fields)
+    sync()
+    print("said")
+
+def cmd_hear(a: Args) -> None:
+    """Read Heliograph's record channel: every message for this project, oldest first, narrowed by kind, by who it is for, or to the last few."""
+    ev = events()
+    if a.kind:
+        ev = [e for e in ev if e["kind"] in a.kind.split(",")]
+    if a.to:
+        ev = [e for e in ev if e.get("to") in (a.to, "all")]
+    for e in ev[-a.last:]:
+        rest = {k: v for k, v in e.items() if k not in ("t", "kind", "project", "agent", "text")}
+        stamp = time.strftime("%H:%M:%S", time.gmtime(e["t"]))
+        print("%s %-9s %-9s %s %s" % (stamp, e["kind"], e.get("agent") or "-", e.get("text") or "", json.dumps(rest, sort_keys=True) if rest else ""))
+
+def cmd_progress(a: Args) -> None:
+    """An agent says how far along a card is: which step of how many, and a few words. The board shows it as a bar."""
+    held_card(a.card, a.agent)
+    signal(a.agent, card=a.card, step=a.step, of=a.of, note=a.note)
+    print("flashed: %d of %d" % (a.step, a.of))

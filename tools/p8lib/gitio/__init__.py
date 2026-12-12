@@ -1,64 +1,130 @@
-"""The repository and the project in it: where the project is, its schematic, and every call to Git.
+"""The repository and the project in it: where the project is, its schematic, and every call to Git."""
+from __future__ import annotations
 
-Uses: nothing in the tool.
+import argparse, json, os, subprocess, sys, tempfile
+from typing import Any
 
-The interface of this module. The bodies still live in tools/p8.py and move here in the next commit.
+Json = Any                      # a value read from JSON: the schematic, the settings, a card or an event
 
-    git_out(*a: str) -> str
-        One git command run where the tool was started, before the project is known.
-    project_root() -> str
-        The project is the nearest folder above the current one that holds .p8/schematic.json.
-    git(*a: str, inp: str | None=None, check: bool=True, env: dict[str, str] | None=None) -> Done
-        One git command run in the project root.
-    schematic() -> Json
-        The schematic of the project, read from .p8/schematic.json.
-    local(path: str) -> str | None
-        A path as Git reports it, made relative to the project.
-    tip(ref: str=BOARD) -> str | None
-        The commit a ref points at, or None if there is no such ref.
-    commit_at(ref: str) -> str
-        The commit a ref points at.
-    is_ancestor(old: str, new: str) -> bool
-        Whether one commit is in the history of another.
-    blob_at(commit: str | None, path: str) -> str | None
-        The blob a path holds at a commit, or None.
-    identity(who: str, mail: str | None=None, when: str | None=None) -> dict[str, str]
-        The environment in which Git writes a commit as this author and committer, at this time if one is given.
-    identity_of(commit: str) -> dict[str, str]
-        The identity and the time a commit was written with, so a copy of it reads the same.
-    new_tree(base: str | None, files: dict[str, str]) -> str
-        The tree of base with these files changed, built in an index of its own.
-    new_commit(parent: str | None, files: dict[str, str], message: str, who: str='p8', when: int | None=None) -> str
-        Make a commit on top of parent with these files changed.
-    tree_of(commit: str) -> str
-        The tree of a commit.
-"""
-from p8 import (  # noqa: F401
-    Json,
-    Args,
-    Done,
-    git_out,
-    project_root,
-    TOP,
-    ROOT,
-    PREFIX,
-    P8DIR,
-    ENTRY,
-    ZERO,
-    BOARD,
-    REMOTE,
-    git,
-    schematic,
-    PKG,
-    PROJECT,
-    FORMER,
-    local,
-    tip,
-    commit_at,
-    is_ancestor,
-    blob_at,
-    identity,
-    identity_of,
-    new_tree,
-    new_commit,
-    tree_of)
+Args = argparse.Namespace
+
+Done = subprocess.CompletedProcess[str]
+
+def git_out(*a: str) -> str:
+    """One git command run where the tool was started, before the project is known. The tool stops outside a repository."""
+    r = subprocess.run(["git", *a], capture_output=True, text=True)
+    if r.returncode:
+        sys.exit("p8: not inside a git repository")
+    return r.stdout.strip()
+
+def project_root() -> str:
+    """The project is the nearest folder above the current one that holds .p8/schematic.json."""
+    d = os.getcwd()
+    while True:
+        if os.path.exists(os.path.join(d, ".p8", "schematic.json")):
+            return d
+        up = os.path.dirname(d)
+        if up == d:
+            sys.exit("p8: no .p8/schematic.json here or above. Run p8 from inside a project.")
+        d = up
+
+TOP = os.path.realpath(git_out("rev-parse", "--show-toplevel"))
+
+ROOT = os.path.realpath(project_root())
+
+PREFIX = "" if ROOT == TOP else os.path.relpath(ROOT, TOP).replace(os.sep, "/") + "/"
+
+P8DIR = os.path.join(git_out("rev-parse", "--absolute-git-dir"), "p8")
+
+os.makedirs(P8DIR, exist_ok=True)
+
+ENTRY = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "p8.py")  # the script a person runs: the hook and the clean-copy check call it again
+
+ZERO = "0" * 40
+
+BOARD = "refs/heads/p8-board"      # the board is a branch, so any clone and any device can read it
+
+REMOTE = "refs/remotes/origin/p8-board"
+
+def git(*a: str, inp: str | None = None, check: bool = True, env: dict[str, str] | None = None) -> Done:
+    """One git command run in the project root. The tool stops if it fails, unless check is False."""
+    r = subprocess.run(["git", *a], cwd=ROOT, input=inp, capture_output=True, text=True, env=env)
+    if check and r.returncode:
+        sys.exit("p8: git %s failed: %s" % (" ".join(a), r.stderr.strip()))
+    return r
+
+def schematic() -> Json:
+    """The schematic of the project, read from .p8/schematic.json."""
+    with open(os.path.join(ROOT, ".p8", "schematic.json")) as f:
+        return json.load(f)
+
+PKG: str = schematic()["package"]
+
+PROJECT: str = schematic().get("name", os.path.basename(ROOT))
+
+FORMER: list[str] = schematic().get("moved_from", [])
+
+def local(path: str) -> str | None:
+    """A path as Git reports it, made relative to the project. None if it lies outside the project."""
+    if path.startswith(PREFIX):
+        return path[len(PREFIX):]
+    for old in FORMER:  # where the project lived earlier in this repository's history
+        if path.startswith(old):
+            return path[len(old):]
+    return None
+
+# The subject of each commit is a plain sentence. The body is the event as JSON.
+def tip(ref: str = BOARD) -> str | None:
+    """The commit a ref points at, or None if there is no such ref."""
+    r = git("rev-parse", "-q", "--verify", ref, check=False)
+    return r.stdout.strip() if r.returncode == 0 else None
+
+def commit_at(ref: str) -> str:
+    """The commit a ref points at. The tool stops if there is none."""
+    return git("rev-parse", "-q", "--verify", ref + "^{commit}").stdout.strip()
+
+def is_ancestor(old: str, new: str) -> bool:
+    """Whether one commit is in the history of another."""
+    return git("merge-base", "--is-ancestor", old, new, check=False).returncode == 0
+
+def blob_at(commit: str | None, path: str) -> str | None:
+    """The blob a path holds at a commit, or None."""
+    if not commit:
+        return None
+    r = git("rev-parse", "-q", "--verify", "%s:%s" % (commit, path), check=False)
+    return r.stdout.strip() if r.returncode == 0 else None
+
+def identity(who: str, mail: str | None = None, when: str | None = None) -> dict[str, str]:
+    """The environment in which Git writes a commit as this author and committer, at this time if one is given."""
+    mail = mail or who + "@p8.local"
+    env = dict(os.environ, GIT_AUTHOR_NAME=who, GIT_AUTHOR_EMAIL=mail, GIT_COMMITTER_NAME=who, GIT_COMMITTER_EMAIL=mail)
+    if when:
+        env["GIT_AUTHOR_DATE"] = env["GIT_COMMITTER_DATE"] = when + " +0000"
+    return env
+
+def identity_of(commit: str) -> dict[str, str]:
+    """The identity and the time a commit was written with, so a copy of it reads the same."""
+    who, mail, when = git("log", "-1", "--format=%an|%ae|%at", commit).stdout.strip().split("|")
+    return identity(who, mail, when)
+
+def new_tree(base: str | None, files: dict[str, str]) -> str:
+    """The tree of base with these files changed, built in an index of its own."""
+    fd, idx = tempfile.mkstemp(prefix="p8-index-"); os.close(fd); os.unlink(idx)
+    env = dict(os.environ, GIT_INDEX_FILE=idx)
+    try:
+        git("read-tree", base if base else "--empty", env=env)
+        for path, sha in files.items():
+            git("update-index", "--add", "--cacheinfo", "100644,%s,%s" % (sha, path), env=env)
+        return git("write-tree", env=env).stdout.strip()
+    finally:
+        if os.path.exists(idx):
+            os.unlink(idx)
+
+def new_commit(parent: str | None, files: dict[str, str], message: str, who: str = "p8", when: int | None = None) -> str:
+    """Make a commit on top of parent with these files changed. Touches no working file and no shared index."""
+    args = ["commit-tree", new_tree(parent, files), "-m", message] + (["-p", parent] if parent else [])
+    return git(*args, env=identity(who, when=str(when) if when else None)).stdout.strip()
+
+def tree_of(commit: str) -> str:
+    """The tree of a commit."""
+    return git("rev-parse", commit + "^{tree}").stdout.strip()

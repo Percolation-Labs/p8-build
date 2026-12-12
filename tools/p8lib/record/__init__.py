@@ -1,35 +1,91 @@
-"""The record: the board branch, its messages and its cards. One commit per message.
+"""The record: the board branch, its messages and its cards. One commit per message."""
+from __future__ import annotations
 
-Uses: gitio.
+import json, os, sys, time
+from typing import Callable
 
-The interface of this module. The bodies still live in tools/p8.py and move here in the next commit.
+from p8lib.gitio import BOARD, Json, PROJECT, ZERO, blob_at, git, new_commit, tip
 
-    card_path(cid: str) -> str
-        Where a card is kept on the board branch.
-    record(kind: str, _files: dict[str, str] | None=None, _guard: Callable[[str | None], bool] | None=None, **fields: Json) -> bool
-        Add one event to the board, with any card files it changes.
-    event(kind: str, **fields: Json) -> None
-        Add one message to the record that changes no card.
-    events() -> list[Event]
-        Every message on the record for this project, oldest first.
-    read_card(cid: str) -> tuple[str | None, Card | None]
-        A card as the board holds it now, with the blob it was read from.
-    held_card(cid: str, agent: str) -> tuple[str | None, Card]
-        The card, if this agent holds it.
-    write_card(cid: str, data: Card, old: str | None, kind: str, **fields: Json) -> bool
-        Change a card only if it still is what the caller read.
-    all_cards() -> dict[str, Card]
-        Every card of this project on the board, by id.
-"""
-from p8 import (  # noqa: F401
-    Card,
-    Event,
-    card_path,
-    SAY,
-    record,
-    event,
-    events,
-    read_card,
-    held_card,
-    write_card,
-    all_cards)
+Card = dict[str, Json]          # one card as it is kept on the board
+
+Event = dict[str, Json]         # one event as it is kept on the board
+
+def card_path(cid: str) -> str:
+    """Where a card is kept on the board branch."""
+    return "%s/cards/%s.json" % (PROJECT, cid)
+
+SAY: dict[str, str] = {
+    "claim": "{agent} claimed {card}", "done": "{agent} closed {card}", "commit": "{agent} committed {commit} on {card}",
+    "need": "{agent} asked for {path}", "occupied": "{agent} found {holder} already on {card}",
+    "test": "{agent} ran the {module} tests", "check": "schematic check, {violations} problems",
+    "unowned_dirty": "{agent} saw changes in no box", "open": "card {card} opened",
+    "setting": "setting {key} is now {value}", "pr": "pull request {name}: {title}",
+    "break_found": "the break was traced to commit {commit}",
+    "follow": "the workspace followed main on origin to {onto}",
+    "decision": "{agent} decided: {what}", "note": "{agent}: {text}", "steer": "{agent} to {to}: {text}",
+    "progress": "{agent} is at step {step} of {of} on {card}: {note}", "parked": "card {card} moved to the roadmap",
+    "extend": "{agent} asked to extend {card} into the module {module}, granted: {granted}",
+    "rebox": "card {card} takes its box from its surface in the schematic", "verified": "{agent} verified the work locally in {secs}s", "retro": "retro held, {items} items reviewed"}
+
+def record(kind: str, _files: dict[str, str] | None = None, _guard: Callable[[str | None], bool] | None = None, **fields: Json) -> bool:
+    """Add one event to the board, with any card files it changes. guard(tip) may refuse. Returns False if refused."""
+    rec = {"t": round(time.time(), 3), "kind": kind, "project": PROJECT, **fields}
+    try:
+        subject = SAY.get(kind, kind).format(**fields)
+    except KeyError:
+        subject = kind
+    msg = "%s: %s\n\n%s" % (PROJECT, subject, json.dumps(rec, sort_keys=True))
+    for _ in range(200):
+        parent = tip()
+        if _guard and not _guard(parent):
+            return False
+        new = new_commit(parent, _files or {}, msg, who=fields.get("agent") or "p8")
+        if git("update-ref", BOARD, new, parent or ZERO, check=False).returncode == 0:
+            return True
+        time.sleep(0.01)
+    sys.exit("p8: the board kept changing, gave up")
+
+def event(kind: str, **fields: Json) -> None:
+    """Add one message to the record that changes no card."""
+    record(kind, **fields)
+
+def events() -> list[Event]:
+    """Every message on the record for this project, oldest first."""
+    if not tip():
+        return []
+    out = []
+    for body in git("log", "--reverse", "--format=%b%x00", BOARD).stdout.split("\x00"):
+        body = body.strip()
+        if body.startswith("{"):
+            e = json.loads(body.splitlines()[0])
+            if e.get("project") == PROJECT:
+                out.append(e)
+    return out
+
+def read_card(cid: str) -> tuple[str | None, Card | None]:
+    """A card as the board holds it now, with the blob it was read from."""
+    sha = blob_at(tip(), card_path(cid))
+    if not sha:
+        return None, None
+    return sha, json.loads(git("cat-file", "-p", sha).stdout)
+
+def held_card(cid: str, agent: str) -> tuple[str | None, Card]:
+    """The card, if this agent holds it. The tool stops if it does not."""
+    sha, card = read_card(cid)
+    if card is None or card.get("owner") != agent:
+        sys.exit("p8: %s does not hold card %s" % (agent, cid))
+    return sha, card
+
+def write_card(cid: str, data: Card, old: str | None, kind: str, **fields: Json) -> bool:
+    """Change a card only if it still is what the caller read. That is the claim."""
+    sha = git("hash-object", "-w", "--stdin", inp=json.dumps(data, sort_keys=True, indent=1) + "\n").stdout.strip()
+    return record(kind, _files={card_path(cid): sha}, _guard=lambda t: blob_at(t, card_path(cid)) == old, card=cid, **fields)
+
+def all_cards() -> dict[str, Card]:
+    """Every card of this project on the board, by id."""
+    t = tip()
+    if not t:
+        return {}
+    names = git("ls-tree", "--full-tree", "--name-only", t, "%s/cards/" % PROJECT, check=False).stdout.split()
+    found = {os.path.basename(n)[:-5]: read_card(os.path.basename(n)[:-5])[1] for n in names}
+    return {cid: c for cid, c in found.items() if c is not None}
