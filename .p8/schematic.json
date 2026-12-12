@@ -191,8 +191,7 @@
    "tier": null,
    "prefix": "P8",
    "homes": [
-    "tools",
-    "tests"
+    "tools"
    ],
    "files": [
     "p8"
@@ -325,6 +324,149 @@
    "prefix": "SOFT",
    "homes": [
     ".p8/contracts"
+   ],
+   "files": []
+  },
+  {
+   "id": "tool-gitio",
+   "name": "gitio (tool)",
+   "layer": "tool",
+   "tier": null,
+   "prefix": "P8",
+   "homes": [
+    "tools/p8lib/gitio"
+   ],
+   "files": []
+  },
+  {
+   "id": "tool-record",
+   "name": "record (tool)",
+   "layer": "tool",
+   "tier": null,
+   "prefix": "P8",
+   "homes": [
+    "tools/p8lib/record"
+   ],
+   "files": []
+  },
+  {
+   "id": "tool-settings",
+   "name": "settings (tool)",
+   "layer": "tool",
+   "tier": null,
+   "prefix": "P8",
+   "homes": [
+    "tools/p8lib/settings"
+   ],
+   "files": []
+  },
+  {
+   "id": "tool-sync",
+   "name": "sync (tool)",
+   "layer": "tool",
+   "tier": null,
+   "prefix": "P8",
+   "homes": [
+    "tools/p8lib/sync"
+   ],
+   "files": []
+  },
+  {
+   "id": "tool-jurisdiction",
+   "name": "jurisdiction (tool)",
+   "layer": "tool",
+   "tier": null,
+   "prefix": "P8",
+   "homes": [
+    "tools/p8lib/jurisdiction"
+   ],
+   "files": []
+  },
+  {
+   "id": "tool-clauses",
+   "name": "clauses (tool)",
+   "layer": "tool",
+   "tier": null,
+   "prefix": "P8",
+   "homes": [
+    "tools/p8lib/clauses"
+   ],
+   "files": []
+  },
+  {
+   "id": "tool-check",
+   "name": "check (tool)",
+   "layer": "tool",
+   "tier": null,
+   "prefix": "P8",
+   "homes": [
+    "tools/p8lib/check"
+   ],
+   "files": []
+  },
+  {
+   "id": "tool-claim",
+   "name": "claim (tool)",
+   "layer": "tool",
+   "tier": null,
+   "prefix": "P8",
+   "homes": [
+    "tools/p8lib/claim"
+   ],
+   "files": []
+  },
+  {
+   "id": "tool-delivery",
+   "name": "delivery (tool)",
+   "layer": "tool",
+   "tier": null,
+   "prefix": "P8",
+   "homes": [
+    "tools/p8lib/delivery"
+   ],
+   "files": []
+  },
+  {
+   "id": "tool-heliograph",
+   "name": "heliograph (tool)",
+   "layer": "tool",
+   "tier": null,
+   "prefix": "P8",
+   "homes": [
+    "tools/p8lib/heliograph"
+   ],
+   "files": []
+  },
+  {
+   "id": "tool-export",
+   "name": "export (tool)",
+   "layer": "tool",
+   "tier": null,
+   "prefix": "P8",
+   "homes": [
+    "tools/p8lib/export"
+   ],
+   "files": []
+  },
+  {
+   "id": "tool-cli",
+   "name": "cli (tool)",
+   "layer": "tool",
+   "tier": null,
+   "prefix": "P8",
+   "homes": [
+    "tools/p8lib/cli"
+   ],
+   "files": []
+  },
+  {
+   "id": "tool-stories",
+   "name": "Stories of the tool",
+   "layer": "tool",
+   "tier": null,
+   "prefix": "STORY",
+   "homes": [
+    "tests"
    ],
    "files": []
   }
@@ -553,6 +695,158 @@
   [
    "trunk",
    "stages"
+  ],
+  [
+   "tool-record",
+   "tool-gitio"
+  ],
+  [
+   "tool-settings",
+   "tool-gitio"
+  ],
+  [
+   "tool-settings",
+   "tool-record"
+  ],
+  [
+   "tool-sync",
+   "tool-gitio"
+  ],
+  [
+   "tool-jurisdiction",
+   "tool-gitio"
+  ],
+  [
+   "tool-jurisdiction",
+   "tool-record"
+  ],
+  [
+   "tool-clauses",
+   "tool-gitio"
+  ],
+  [
+   "tool-check",
+   "tool-gitio"
+  ],
+  [
+   "tool-check",
+   "tool-record"
+  ],
+  [
+   "tool-check",
+   "tool-settings"
+  ],
+  [
+   "tool-check",
+   "tool-jurisdiction"
+  ],
+  [
+   "tool-claim",
+   "tool-gitio"
+  ],
+  [
+   "tool-claim",
+   "tool-record"
+  ],
+  [
+   "tool-claim",
+   "tool-sync"
+  ],
+  [
+   "tool-claim",
+   "tool-jurisdiction"
+  ],
+  [
+   "tool-delivery",
+   "tool-gitio"
+  ],
+  [
+   "tool-delivery",
+   "tool-record"
+  ],
+  [
+   "tool-delivery",
+   "tool-settings"
+  ],
+  [
+   "tool-delivery",
+   "tool-sync"
+  ],
+  [
+   "tool-delivery",
+   "tool-jurisdiction"
+  ],
+  [
+   "tool-heliograph",
+   "tool-gitio"
+  ],
+  [
+   "tool-heliograph",
+   "tool-record"
+  ],
+  [
+   "tool-heliograph",
+   "tool-sync"
+  ],
+  [
+   "tool-export",
+   "tool-gitio"
+  ],
+  [
+   "tool-export",
+   "tool-record"
+  ],
+  [
+   "tool-export",
+   "tool-sync"
+  ],
+  [
+   "tool-export",
+   "tool-jurisdiction"
+  ],
+  [
+   "tool-export",
+   "tool-clauses"
+  ],
+  [
+   "tool-export",
+   "tool-heliograph"
+  ],
+  [
+   "tool-cli",
+   "tool-gitio"
+  ],
+  [
+   "tool-cli",
+   "tool-settings"
+  ],
+  [
+   "tool-cli",
+   "tool-sync"
+  ],
+  [
+   "tool-cli",
+   "tool-clauses"
+  ],
+  [
+   "tool-cli",
+   "tool-check"
+  ],
+  [
+   "tool-cli",
+   "tool-claim"
+  ],
+  [
+   "tool-cli",
+   "tool-delivery"
+  ],
+  [
+   "tool-cli",
+   "tool-heliograph"
+  ],
+  [
+   "tool-cli",
+   "tool-export"
   ]
  ],
  "cards": [
@@ -824,6 +1118,36 @@
    "title": "Caps are the forcing function, and the process is capped like the code",
    "surface": [
     "skills",
+    "process"
+   ]
+  },
+  {
+   "id": "commit-layer",
+   "module": "tool-claim",
+   "title": "A commit refuses files outside its surface and is checked in a clean copy before it stands",
+   "surface": [
+    "tool-claim",
+    "tool-cli",
+    "tool-delivery",
+    "tool-record",
+    "tool-settings",
+    "tool-stories"
+   ]
+  },
+  {
+   "id": "init-contracts",
+   "module": "tool",
+   "title": "p8 init keeps interfaces and contract tests in the design module, out of a builder's surface",
+   "surface": [
+    "tool",
+    "tool-jurisdiction"
+   ]
+  },
+  {
+   "id": "tool-schematic",
+   "module": "process",
+   "title": "The twelve modules of the tool are on the schematic and the quality settings are back at their defaults",
+   "surface": [
     "process"
    ]
   }
