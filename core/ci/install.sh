@@ -54,4 +54,4 @@ case ":$PATH:" in
   *":$prefix/bin:"*) ;;
   *) echo "install: add $prefix/bin to your PATH" ;;
 esac
-echo "install: start a project with: p8 init my-project --package myapp --modules store,orders"
+echo "install: start a project with: p8 init . in an empty folder. Its board opens with the six founding cards: p8 board"
