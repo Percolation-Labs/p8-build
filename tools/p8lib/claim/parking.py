@@ -8,6 +8,8 @@ from p8lib.record import Card, all_cards, events, read_card, write_card
 from p8lib.sync import sync
 from p8lib.delivery.scratch import ledger, space
 from p8lib.claim.flags import limit
+from p8lib.claim.holding import expired, lease_term, silent_minutes
+from p8lib.jurisdiction import Hold
 
 BACK = "handed_back"            # what a card carries about the hand-back that put it back on the board
 
@@ -48,6 +50,26 @@ def left_open(card: str) -> list[str]:
     book = ledger(card)
     return ["%d files are still open in the scratch space of the agent before you, untouched in the shared folder: %s"
             % (len(book), space(card))] if book else []
+
+def taken_over(by: str, h: Hold, now: float) -> bool:
+    """Hand back a card whose holder has been silent past flow.lease_minutes, because the next agent wants one of its
+    modules. A lease is taken when somebody needs it, never on a timer: an agent that is still working keeps its card
+    however long it has had it, and one that has stopped does not hold a module for good."""
+    if not expired(h, now):
+        return False
+    sha, c = read_card(h.card)
+    if c is None or c.get("status") != "doing":
+        return False
+    quiet = silent_minutes(h.holder, h.card, now)
+    why = ("its lease ran out: %s was silent on it for %d minutes, past the %d of flow.lease_minutes, and %s wanted the "
+           "module %s" % (h.holder, quiet or 0, lease_term(), by, h.module))
+    back = {"held_by": h.holder, "by": by, "why": why, "silent_minutes": quiet, "step": None, "of": None, "note": None}
+    c[BACK], c["status"], c["owner"] = back, "open", None
+    if not write_card(h.card, c, sha, BACK, agent=by, **back):
+        return False
+    print("took over an expired lease: %s" % why)
+    say_what_stays_open(h.card)
+    return True
 
 def say_what_stays_open(card: str) -> None:
     """What a card handed back still has open, for whoever takes it next. The copies stay: a hand-back may come

@@ -15,7 +15,7 @@ from p8lib.jurisdiction import Change, GROUPS, box_leaks, box_of, declares_juris
 from p8lib.claim.cheaply import refuse_cheaply, verifying
 from p8lib.claim.flags import flags, notes
 from p8lib.claim.founding import card_lines, drawn, refuse_unfounded
-from p8lib.claim.parking import handed_back_line
+from p8lib.claim.parking import handed_back_line, taken_over
 from p8lib.claim.joining import open_join
 from p8lib.claim.proving import committed_tests, run_tests, verified_already
 from p8lib.claim.holding import fault_lines, held_elsewhere, owes_commit, refuse_held, solely_held, take
@@ -65,6 +65,15 @@ def occupied(a: Args, holder: str | None) -> None:
     print("occupied by %s. Delegate to them or take other work." % holder)
     sys.exit(3)
 
+def refuse_what_is_held(a: Args, c: Card) -> None:
+    """Refuse a claim for the modules another card in play still holds. A lease whose holder has been silent past
+    flow.lease_minutes is taken over first, so a stopped agent does not hold a module for good and nothing is taken
+    from an agent that is still working."""
+    held = [h for h in held_elsewhere(a.card, c.get("surface", []), all_cards()) if not taken_over(a.agent, h, time.time())]
+    if held:
+        event("occupied", agent=a.agent, card=held[0].card, holder=held[0].holder, module=held[0].module, wanted=a.card)
+        refuse_held(a, held)
+
 def cmd_claim(a: Args) -> None:
     """Take a card, and with it every module in its surface. The first claim to reach the board holds it and any other
     is told who does. It is refused while a card in play holds one of its modules: a module has one holder at a time, and while the founding
@@ -77,10 +86,7 @@ def cmd_claim(a: Args) -> None:
             sys.exit("p8: no such card " + a.card)
         if c.get("owner") and c["owner"] != a.agent:
             occupied(a, c["owner"])
-        held = held_elsewhere(a.card, c.get("surface", []), all_cards())
-        if held:
-            event("occupied", agent=a.agent, card=held[0].card, holder=held[0].holder, module=held[0].module, wanted=a.card)
-            refuse_held(a, held)
+        refuse_what_is_held(a, c)
         if c.pop("waits_on", None):
             c["resumed"] = time.time()  # a card that waited is in hand from now, not from its first claim
         c["owner"], c["status"] = a.agent, "doing"

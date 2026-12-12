@@ -4,6 +4,10 @@ import os, subprocess, sys
 
 from story_kit import ENV, P8, designed, git, p8, run, schematic, status
 
+TAKEN = ("import sys, time; sys.path.insert(0, %r); from p8lib.jurisdiction import Hold; "
+         "from p8lib.claim.holding import lease_term; from p8lib.claim.parking import taken_over; "
+         "print(taken_over('Ada', Hold('store', 'root', 'Cy', 0.0), time.time() + lease_term() * 60 + 60))" % os.path.dirname(P8))
+
 SILENT = ("import sys; sys.path.insert(0, %r); from p8lib.gitio import Args; from p8lib.claim.parking import hand_back; "
           "hand_back(Args(card='root', agent='Jun', why='Cy was stopped mid-card'), {'state': 'blocked', "
           "'last_sign_minutes_ago': 26, 'step': 2, 'of': 5, 'note': 'measuring the event log'})" % os.path.dirname(P8))
@@ -52,3 +56,12 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     out = p8(a, "claim", "root", "--agent", "Dov")
     assert ("Handed back by Jun: Cy was stopped mid-card. Cy held it and left it at step 2 of 5: measuring the event log, "
             "silent for 26 minutes.") in out
+    # LEASE-2: a lease runs out on silence alone, and is taken when the next agent wants the module, never on a timer
+    p8(a, "hand-back", "root", "--agent", "Dov", "--why", "Cy picks it up again")
+    p8(a, "claim", "root", "--agent", "Cy")
+    r = run(a, "claim", "store", "--agent", "Ada")  # Cy has just been heard from, so its lease holds and the module is its own
+    assert r.returncode == 3 and "occupied: the module store is held by Cy on card root, last heard from" in r.stdout
+    took = subprocess.run([sys.executable, "-c", TAKEN], cwd=a, capture_output=True, text=True, env=ENV).stdout  # as it stands past the lease
+    assert "took over an expired lease: its lease ran out: Cy was silent on it" in took and took.strip().endswith("True")
+    assert "the card root is open and in nobody's hands" in p8(a, "board")  # the card went back to the board, its modules with it
+    assert "claimed store" in p8(a, "claim", "store", "--agent", "Ada")  # and the module Ada wanted is free
