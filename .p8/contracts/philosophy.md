@@ -6,6 +6,10 @@ This file says what P8 Build believes and what it refuses. An agent decides from
 
 Sources are written as: a clause id (`BLD-1`), `README` for the bold paragraphs of the README, `Decision: No patterns` for the decision of that title in Git, `skills/<file>` for a skill, and `R<n>` for a rule in `.p8/rules.json`.
 
+## First
+
+Done means the thing the user cares about has been seen to work in the real world. Passing tests are assumed and are never the news. Every piece of work has an acceptance: what a person can now do that they could not do before, stated in their terms. It comes up from the contracts and decisions the work serves. Before starting, an agent asks what the user cares about here. Before saying done, the agent carries out that acceptance as the user would and reports what happened. Work whose acceptance has not been carried out is reported as built, never as done. [PHIL-16]
+
 ## What we believe
 
 1. The developer is a supervisor. Agents work on their own, on the basis of decisions already made. [README, skills/supervision.md]
