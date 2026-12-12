@@ -584,7 +584,9 @@ def cmd_find_break(a):
     os.rmdir(work)
     git("worktree", "add", "-q", "--detach", work, "HEAD")
     run = lambda *c: subprocess.run(["git", *c], cwd=work, capture_output=True, text=True)
-    test = "cd %s && %s -B -m pytest -q -x -p no:cacheprovider %s" % (PREFIX or ".", sys.executable, a.tests)
+    # A skipped test proves nothing, so a run with skips counts as broken here, as it does when a card closes.
+    test = ("cd %s && out=$(%s -B -m pytest -q -x -p no:cacheprovider %s 2>&1); rc=$?; "
+            "echo \"$out\" | tail -1 | grep -q skipped && exit 1; exit $rc") % (PREFIX or ".", sys.executable, a.tests)
     try:
         if subprocess.run(["sh", "-c", test], cwd=work, capture_output=True).returncode == 0:
             print("the tests pass at HEAD, nothing to find")
