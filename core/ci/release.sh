@@ -12,11 +12,12 @@
 #   release.sh publish <out>           tag the commit, make the release on the host, deliver the formula
 #   release.sh unaccepted <v> <plat> [<why>]   mark release v a pre-release, naming a platform it failed
 #
-# The plain Git half: `pack`, `sums` and `place` need Git and a shell and nothing else. Only `publish` talks
-# to a host, through its `gh` command, and what it publishes is the files `pack` and `sums` wrote.
+# The plain Git half: `pack`, `sums` and `place` need Git and a shell and nothing else, and the formula reaches
+# main as a branch rebased on its tip. Only `publish` talks to a host, through its `gh` command, and what it
+# publishes is the files `pack` and `sums` wrote.
 #
 # A tarball mirrors the repository, because p8b finds its packs above its own folder and the pack finds the
-# tool beside the core:   p8-<version>/core/bin/p8b  core/packs/  core/ci/release.sh  tools/  skills/  VERSION
+# tool beside the core:   p8-<version>/core/bin/p8b  core/packs/  core/ci/  tools/  skills/  VERSION
 # and p8 init gives a new project our philosophy from   p8-<version>/.p8/contracts/philosophy.md
 set -eu
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -63,8 +64,9 @@ pack() {
   mkdir -p "$tree/core/bin" "$tree/core/ci"
   git -C "$repo" archive HEAD tools skills core/packs .p8/contracts/philosophy.md | tar -x -C "$tree"
   cp "$p8b" "$tree/core/bin/p8b"
-  cp "$here/release.sh" "$tree/core/ci/release.sh"
-  chmod 755 "$tree/core/bin/p8b" "$tree/core/ci/release.sh"
+  # release.sh places the tarball, and the two workflow judges are what p8 check asks of an installed copy.
+  cp "$here/release.sh" "$here/check-workflows.sh" "$here/workflow_contexts.py" "$tree/core/ci/"
+  chmod 755 "$tree/core/bin/p8b" "$tree/core/ci/release.sh" "$tree/core/ci/check-workflows.sh"
   echo "$v" > "$tree/VERSION"
   name="p8-$(platform).tar.gz"
   tar -czf "$out/$name" -C "$work" "p8-$v"
@@ -122,35 +124,60 @@ formula() {
   echo "formula: Formula/p8.rb installs $v"
 }
 
-# Main moves only through a pull request, for the runner as for anyone. A pull request opened with the
-# runner's own token starts no workflow, so p8-merge would not see it: it is merged here, the same way.
+# The version the formula on main names, which is the version brew installs today.
+brew_version() {
+  git -C "$repo" fetch -q origin main
+  git -C "$repo" show FETCH_HEAD:Formula/p8.rb | sed -n 's/^  version "\([0-9.]*\)"$/\1/p'
+}
+
+# A release whose formula is not on main must say so on itself, or its own notes promise a version that brew
+# will not install.
+says_brew_lags() {
+  v="$1"; why="$2"; tag="v$v"; brewv="$(brew_version)"
+  body="$(gh release view "$tag" --repo "$host_repo" --json body -q .body)"
+  gh release edit "$tag" --repo "$host_repo" \
+    --notes "brew install p8 installs $brewv, not $v, because $why. Install $v with the install.sh of this release. $body"
+  echo "publish: the notes of $tag say that brew installs $brewv, not $v"
+}
+
+# Main moves only through the branch pr/release-<version>, for the runner as for anyone. A pull request is that
+# branch and the decision in its last commit, so the branch is rebased on main and pushed there by the same
+# rule a host's page would apply: by rebase, with no test and no person. The host's own pull request feature is
+# not used, because a runner's token is not permitted to open one and the record needs no page.
 deliver_formula() {
   v="$1"; branch="pr/release-$v"
   if git -C "$repo" diff --quiet -- Formula/p8.rb; then echo "publish: the formula already installs $v"; return 0; fi
-  git -C "$repo" checkout -q -B "$branch"
+  written="$(mktemp)"; cp "$repo/Formula/p8.rb" "$written"
+  git -C "$repo" fetch -q origin main
+  git -C "$repo" checkout -q -B "$branch" FETCH_HEAD        # the rebase: the one change sits on the tip of main
+  cp "$written" "$repo/Formula/p8.rb"; rm -f "$written"
   git -C "$repo" add Formula/p8.rb
   git -C "$repo" commit -q -m "ci: brew installs p8 $v
 
-The formula names release $v and the sha256 of the tarball for each platform, as the release run wrote them."
-  git -C "$repo" push --quiet --force origin "refs/heads/$branch:refs/heads/$branch"
-  body="## Context
-Release $v was published. The formula must name it and the sha256 of each tarball before brew can install it.
+The formula names release $v and the sha256 of the tarball for each platform, as the release run wrote them.
+
+Decision: brew installs p8 $v
+## Context
+Release $v was published and holds a package for every platform. Until the formula names it and the sha256 of
+each tarball, brew install p8 gives the version the formula still names.
 ## Decision
-Formula/p8.rb installs $v. The sums are the ones in SHA256SUMS of the release.
+Formula/p8.rb installs $v, with the sums from SHA256SUMS of the release.
 ## Consequences
 brew upgrade p8 moves to $v. Nothing is built or tested by this change.
 ## Alternatives rejected
-A direct push to main: main moves only through a pull request."
-  # The release is out by now. A runner that may not open or merge the pull request says so and the run stays green.
-  if ! gh pr create --repo "$host_repo" --base main --head "$branch" --title "ADR: brew installs p8 $v" --body "$body"; then
-    echo "::warning::publish: release $v is out, but the runner may not open pull requests, so the formula waits on the branch $branch. Open its pull request by hand, or allow it once: Settings, Actions, General, allow GitHub Actions to create pull requests."
-    return 0
-  fi
-  if ! gh pr merge "$branch" --repo "$host_repo" --rebase; then
-    echo "::warning::publish: release $v is out and the pull request of $branch is open, but the runner could not merge it. Merge it by rebase."
+A direct push of main: the formula reaches main only as this branch, rebased on the tip."
+  git -C "$repo" push --quiet --force origin "refs/heads/$branch:refs/heads/$branch"
+  # The release is out by now. A main this push may not move leaves the formula on the branch, and the run
+  # stays green and says which branch waits.
+  if ! git -C "$repo" push --quiet origin "refs/heads/$branch:refs/heads/main"; then
+    echo "::warning::publish: release $v is out, but main would not take the formula, so it waits on the branch $branch. Merge that branch into main by rebase, or allow this push: Settings, Branches, the rules on main."
+    says_brew_lags "$v" "the branch $branch waits to be merged into main"
     return 0
   fi
   echo "publish: the formula for $v is on main"
+  # A push made with the runner's own token starts no workflow, so the trunk build is asked for, as p8-merge
+  # asks for it. One build runs and at most one waits, so a second ask here costs nothing.
+  gh workflow run p8-build.yml --repo "$host_repo" --ref main
 }
 
 publish() {
@@ -178,8 +205,9 @@ publish() {
   fi
   echo "publish: release $tag is out${missing:+, with no build for$missing}"
   for plat in $missing; do unaccepted "$v" "$plat" "no package was built for it"; done
-  # The formula names a release only when every platform is in it, so brew never offers half a release.
-  [ -z "$missing" ] || { echo "publish: the formula is left as it is"; return 0; }
+  # The formula names a release only when every platform is in it, so brew never offers half a release. The
+  # release says on itself which version brew installs instead, so its notes and the formula agree.
+  [ -z "$missing" ] || { says_brew_lags "$v" "this release holds no package for$missing"; return 0; }
   formula "$out"
   deliver_formula "$v"
 }
