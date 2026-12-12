@@ -5,7 +5,7 @@
    "card": "acceptance-eleven-twelve",
    "claimed": 1797094819.795,
    "last_sign_minutes_ago": 1.6,
-   "minutes_in_hand": 2.3,
+   "minutes_in_hand": 2.4,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -23,7 +23,7 @@
    "agent": "Hal",
    "card": "claim-shows-card",
    "claimed": 1797094821.644,
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.9,
    "minutes_in_hand": 2.3,
    "minutes_left": null,
    "module": "tool-claim",
@@ -40,8 +40,8 @@
    "agent": "Eli",
    "card": "pack-sees-untracked",
    "claimed": 1797094819.42,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 2.3,
+   "last_sign_minutes_ago": 0.1,
+   "minutes_in_hand": 2.4,
    "minutes_left": null,
    "module": "pack",
    "note": "cross-check under dune",
@@ -59,7 +59,7 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 20.8,
+   "last_sign_minutes_ago": 20.9,
    "minutes_in_hand": 63.0,
    "minutes_left": null,
    "module": "ci",
@@ -75,19 +75,19 @@
   {
    "agent": "Dara",
    "card": "core-readme-live-page",
-   "minutes_ago": 8.5,
+   "minutes_ago": 8.6,
    "state": "finished"
   },
   {
    "agent": "Fay",
    "card": "founding-cards",
-   "minutes_ago": 0.4,
+   "minutes_ago": 0.5,
    "state": "finished"
   },
   {
    "agent": "Gus",
    "card": "verify-in-budget",
-   "minutes_ago": 1.7,
+   "minutes_ago": 1.8,
    "state": "finished"
   },
   {
@@ -99,14 +99,15 @@
   {
    "agent": "bootstrap",
    "card": "philosophy-founding",
-   "minutes_ago": 2.4,
+   "minutes_ago": 2.5,
    "state": "finished"
   }
  ],
  "faults": [
   "fault line: 1 files of the module process were edited in place in the shared folder and never put: .p8/schematic.json. Nobody holds it.",
-  "fault line: the card release-acceptance has been in the hands of Abe for 62 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card release-acceptance has been in the hands of Abe for 63 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card fewer-git-starts is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card founding-delivered is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 76 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: the card release-acceptance is in the hands of Abe, with no sign from Abe for 20 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
@@ -115,7 +116,8 @@
   "oldest_minutes": 76.5
  },
  "open_unheld": [
-  "fewer-git-starts"
+  "fewer-git-starts",
+  "founding-delivered"
  ],
  "project": "p8-build",
  "trunk": {
@@ -127,6 +129,6 @@
   "Cy",
   "Hal"
  ],
- "written": 1797094957.8,
- "written_at": "2026-12-12 17:02:37 UTC"
+ "written": 1797094962.1,
+ "written_at": "2026-12-12 17:02:42 UTC"
 }
