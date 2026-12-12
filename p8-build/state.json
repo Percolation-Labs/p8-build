@@ -4,7 +4,7 @@
    "agent": "Ivy",
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 15.0,
+   "last_sign_minutes_ago": 15.1,
    "minutes_in_hand": 26.4,
    "minutes_left": null,
    "module": "tool-record",
@@ -22,8 +22,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 0.4,
-   "minutes_in_hand": 0.4,
+   "last_sign_minutes_ago": 0.5,
+   "minutes_in_hand": 0.5,
    "minutes_left": null,
    "module": "ci",
    "note": null,
@@ -59,18 +59,19 @@
   {
    "agent": "Fay",
    "card": "verifier-reads-skills",
-   "minutes_ago": 2.7,
+   "minutes_ago": 2.8,
    "state": "finished"
   },
   {
    "agent": "bootstrap",
    "card": "refuse-in-place",
-   "minutes_ago": 0.5,
+   "minutes_ago": 0.6,
    "state": "finished"
   }
  ],
  "faults": [
   "fault line: the card cost-flat-with-age has been in the hands of Ivy for 26 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card hand-back-a-card is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 109 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on core/README.md, held by Dara on card stage-times-in-cpu, unclaimed for 18 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/README.md --agent <you>",
   "fault line: 1 need on core/src/git/git.mli, held by Dara on card stage-times-in-cpu, unclaimed for 18 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/git/git.mli --agent <you>",
@@ -82,19 +83,21 @@
  ],
  "needs_unclaimed": {
   "count": 13,
-  "oldest_minutes": 109.0
+  "oldest_minutes": 109.1
  },
- "open_unheld": [],
+ "open_unheld": [
+  "hand-back-a-card"
+ ],
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "b3b40f726a00f96d4f8fd556b548cddd9f062f2e",
-  "subject": "git: a file is read at a revision through git.mli, and the README gives the book and the two times as they are"
+  "commit": "26b2ad63fc7e022b7f90c61e2aa5eca8c71686a9",
+  "subject": "card: A card whose holder has gone silent can be handed back, so one stopped agent cannot lock a module for good"
  },
  "working": [
   "Abe",
   "Dara"
  ],
- "written": 1797096910.8,
- "written_at": "2026-12-12 17:35:10 UTC"
+ "written": 1797096913.1,
+ "written_at": "2026-12-12 17:35:13 UTC"
 }
