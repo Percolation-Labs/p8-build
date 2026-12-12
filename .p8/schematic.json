@@ -1928,6 +1928,15 @@
     "tool-delivery"
    ],
    "accept": "in two clones that each cut cards, one lands and the other follows with no conflict and every card is in the schematic, and any other disagreement in that file still moves nothing (issue 56)"
+  },
+  {
+   "id": "done-takes-the-verification-it-has",
+   "module": "tool-claim",
+   "title": "p8 done does not run again what p8 commit has just verified",
+   "surface": [
+    "tool-claim"
+   ],
+   "accept": "closing a card of a module with no tests of its own, right after its commit was verified, runs no test, and with no verification of the trunk as it stands it runs them all (issue 59)"
   }
  ]
 }
