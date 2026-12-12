@@ -4,8 +4,8 @@
    "agent": "Eli",
    "card": "book-opens-on-founding",
    "claimed": 1797095665.853,
-   "last_sign_minutes_ago": 1.1,
-   "minutes_in_hand": 3.8,
+   "last_sign_minutes_ago": 1.7,
+   "minutes_in_hand": 4.4,
    "minutes_left": null,
    "module": "book",
    "note": null,
@@ -21,8 +21,8 @@
    "agent": "Ivy",
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 9.5,
-   "minutes_in_hand": 9.5,
+   "last_sign_minutes_ago": 10.0,
+   "minutes_in_hand": 10.0,
    "minutes_left": null,
    "module": "tool-record",
    "note": null,
@@ -39,8 +39,8 @@
    "agent": "Fay",
    "card": "edit-in-place-declared",
    "claimed": 1797095747.999,
-   "last_sign_minutes_ago": 0.1,
-   "minutes_in_hand": 2.5,
+   "last_sign_minutes_ago": 0.6,
+   "minutes_in_hand": 3.0,
    "minutes_left": null,
    "module": "tool-settings",
    "note": null,
@@ -57,8 +57,8 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 6.1,
-   "minutes_in_hand": 78.6,
+   "last_sign_minutes_ago": 6.6,
+   "minutes_in_hand": 79.1,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -73,29 +73,29 @@
   {
    "agent": "Cy",
    "card": "rules-ask-the-tool",
-   "minutes_ago": 2.9,
+   "minutes_ago": 3.5,
    "state": "finished"
   },
   {
    "agent": "Gus",
    "card": "fewer-git-starts",
-   "minutes_ago": 0.0,
+   "minutes_ago": 0.5,
    "state": "finished"
   },
   {
    "agent": "Hal",
    "card": "cut-is-a-command",
-   "minutes_ago": 4.3,
+   "minutes_ago": 4.8,
    "state": "finished"
   }
  ],
  "faults": [
-  "fault line: the card release-acceptance has been in the hands of Abe for 78 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card release-acceptance has been in the hands of Abe for 79 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 92 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae."
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 92.1
+  "oldest_minutes": 92.7
  },
  "open_unheld": [],
  "project": "p8-build",
@@ -110,6 +110,6 @@
   "Fay",
   "Ivy"
  ],
- "written": 1797095896.7,
- "written_at": "2026-12-12 17:18:16 UTC"
+ "written": 1797095928.6,
+ "written_at": "2026-12-12 17:18:48 UTC"
 }
