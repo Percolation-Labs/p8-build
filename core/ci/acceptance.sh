@@ -125,23 +125,40 @@ both
 r B p8 board; has "^store  *doing  *Ada" "the second machine does not show store with Ada"; has "^orders  *doing  *Bob" "the board does not show orders with Bob"
 line 4 "two machines claim cards, the second claimer of a card is told who holds it, and both boards agree"
 
-# 5. A commit inside the surface stands, a file outside it is refused, a commit that does not build from a clean copy is taken back.
+# 5. A commit that cannot stand leaves nothing committed, HEAD where it was and the agent's work as they left
+#    it. Both halves are carried out, because they are two promises: a fault that needs no build is refused
+#    before anything is written, and one that only a clean copy of the commit can find is taken back after it.
+# What a refused commit must leave, whatever found the fault: <what found it> <the agent's file> <text still in it>.
+left_alone() {
+  [ "$head" = "$(A git rev-parse HEAD)" ] || no "$1: the trunk kept a commit that cannot stand"
+  [ -z "$(A git diff --cached --name-only)" ] || no "$1: files were left staged in the shared folder"
+  grep -q "$3" "$a/$2" || no "$1: the agent's own work was changed under them"
+}
 mkdir -p "$a/shop/store/_impl"
 py "The store." "def build() -> int:" "    return 1" > "$a/shop/store/_impl/__init__.py"
 r A p8 commit store --agent Ada -m "store: build answers one" --clauses STO-0; want "a commit inside the box was refused"
 r A git log -1 --format=%B; has "^Card: store" "the commit does not name its card"; has "^Agent: Ada" "the commit does not name its agent"
+
+# The half that needs no build: a file outside the surface, which the check sees by reading the schematic.
+head="$(A git rev-parse HEAD)"
 echo "# Ada was here" >> "$a/shop/app.py"; echo "# a second line" >> "$a/shop/store/_impl/__init__.py"
 r A p8 commit store --agent Ada -m "store: a second line"; has "shop/app.py" "the tool said nothing about shop/app.py, outside the box"
 A git log --format= --name-only "$design..HEAD" | grep -q '^shop/app.py$' && no "shop/app.py, outside Ada's box, was committed"
+left_alone "a file outside the surface" shop/store/_impl/__init__.py "a second line"
 A git checkout -q -- shop/app.py; r A p8 commit store --agent Ada -m "store: a second line"; want "the commit was refused after the outside file was put back"
-head="$(A git rev-parse HEAD)"; echo "ONE: int = 1" > "$a/shop/shared.py"          # works here, and is not in the commit
-py "The store." "from shop.shared import ONE" "" "" "def build() -> int:" "    return ONE" > "$a/shop/store/_impl/__init__.py"
-r A p8 commit store --agent Ada -m "store: one comes from a shared file" --leave-unowned
-has "taken back" "a commit that cannot build from a clean copy was not taken back: $(said)"
-[ "$head" = "$(A git rev-parse HEAD)" ] || no "the trunk kept a commit that does not build from a clean copy"
-grep -q "shop.shared" "$a/shop/store/_impl/__init__.py" || no "taking the commit back changed the agent's working file"
-rm -f "$a/shop/shared.py"; A git reset -q; A git checkout -q -- shop/store/_impl/__init__.py
-line 5 "a commit inside the surface stands, a file outside it is refused, and a commit that does not build from a clean copy is taken back"
+
+# The half only a clean copy can find: the store reads a file that is in the folder and in no module, so no
+# commit carries it. Nothing in the code or the schematic says so, and the tests pass where the file is.
+head="$(A git rev-parse HEAD)"
+mkdir -p "$a/data"; echo 2 > "$a/data/count.txt"
+py "The store." "def build() -> int:" '    with open("data/count.txt") as f:' "        return int(f.read())" > "$a/shop/store/_impl/__init__.py"
+py "Tests of the store." "from tests.util import real" "" "" "def test_store_counts_what_the_project_holds() -> None:" '    """STO-0: store exposes build()."""' '    assert real("store")() == 2' > "$a/tests/store/test_count.py"
+r A p8 test store --agent Ada; want "the store does not pass in the shared folder, so a clean copy would prove nothing"
+r A p8 commit store --agent Ada -m "store: the count comes from a file of the project" --clauses STO-0 --leave-unowned
+has "not verified" "the tool did not say the committed work was not verified: $(said)"
+left_alone "a fault only a clean copy can find" shop/store/_impl/__init__.py "data/count.txt"
+rm -rf "$a/data" "$a/tests/store/test_count.py"; A git reset -q; A git checkout -q -- shop/store/_impl/__init__.py
+line 5 "a commit inside the surface stands, and one that cannot stand leaves nothing committed, HEAD where it was and the work intact, whether the fault needed a build to find or not"
 
 # 6. A message said on one machine is heard on the other. A need is listed by file, taken, opens a card, and an Answers commit closes it.
 r A p8 say note --agent Ada --to Bob --text "the store answers one now"; want "p8 say stopped"
