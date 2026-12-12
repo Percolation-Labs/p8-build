@@ -1,11 +1,15 @@
 {
+ "extended": [
+  "tool-sync"
+ ],
  "id": "state-in-one-file",
  "module": "tool-record",
  "owner": "Ivy",
  "status": "doing",
  "surface": [
   "tool-record",
-  "tool-export"
+  "tool-export",
+  "tool-sync"
  ],
  "title": "The whole live state of a project is one file on the board branch and one command, so anyone can read it in a second without asking the coordinator"
 }
