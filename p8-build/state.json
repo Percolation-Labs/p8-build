@@ -1,23 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Fay",
-   "card": "agents-per-machine",
-   "claimed": 1797098095.196,
-   "last_sign_minutes_ago": 0.7,
-   "minutes_in_hand": 3.3,
-   "minutes_left": null,
-   "module": "tool-settings",
-   "note": null,
-   "of": null,
-   "reason": "its need on tools/p8lib/record/__init__.py is unanswered",
-   "state": "working",
-   "step": null,
-   "surface": [
-    "tool-settings"
-   ]
-  },
-  {
    "agent": "Cy",
    "card": "fail-at-the-cheapest-point",
    "claimed": 1797098097.721,
@@ -71,6 +54,12 @@
    ]
   },
   {
+   "agent": "Fay",
+   "card": "agents-per-machine",
+   "minutes_ago": 0.0,
+   "state": "finished"
+  },
+  {
    "agent": "bootstrap",
    "card": "cost-is-processor-seconds",
    "minutes_ago": 4.0,
@@ -90,7 +79,7 @@
   "fault line: 1 need on tools/p8lib/claim/taking.py, held by Jun on card needs-answered-truly, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Jun. Take it: p8 take tools/p8lib/claim/taking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 42 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/record/__init__.py, held by Jun on card needs-answered-truly, unclaimed for 41 minutes, past the 10 of flow.card_minutes. Asked by Gus, Hal. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/settings/__init__.py, held by Fay on card agents-per-machine, unclaimed for 27 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>"
+  "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 27 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 19,
@@ -106,9 +95,8 @@
  "working": [
   "Abe",
   "Cy",
-  "Fay",
   "Jun"
  ],
- "written": 1797098293.0,
+ "written": 1797098293.2,
  "written_at": "2026-12-12 17:58:13 UTC"
 }
