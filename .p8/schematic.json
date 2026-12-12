@@ -1267,6 +1267,83 @@
     "skills",
     "process"
    ]
+  },
+  {
+   "id": "schematic-matches-tool",
+   "module": "process",
+   "title": "The schematic gives tool-heliograph its own test folder and draws tool-export to tool-claim, and the partition rule is written once, in p8 check.",
+   "surface": [
+    "process"
+   ]
+  },
+  {
+   "id": "release-in-the-docs",
+   "module": "process",
+   "title": "A stranger reading the README can install p8, and a maintainer reading the GitHub guide can cut a release.",
+   "surface": [
+    "process"
+   ]
+  },
+  {
+   "id": "settings-declared",
+   "module": "tool-settings",
+   "title": "Every setting in .p8/config.json is known to p8 settings and listed in the settings skill, and both say who may change a contract or a gating test.",
+   "surface": [
+    "tool-settings",
+    "skills"
+   ]
+  },
+  {
+   "id": "init-names-missing-pytest",
+   "module": "tool",
+   "title": "p8 init on a machine whose python3 has no pytest says so, before the first build fails on it.",
+   "surface": [
+    "tool"
+   ]
+  },
+  {
+   "id": "pack-facts-whole-project",
+   "module": "pack",
+   "title": "p8b check counts gating tests and file lines for every module and every text file, as p8 check does, and the pack reads planted faults from the planter's output.",
+   "surface": [
+    "pack",
+    "contract"
+   ]
+  },
+  {
+   "id": "book-through-interfaces",
+   "module": "book",
+   "title": "The book stage gets extra chapters, a project filter, the tracked projects and each commit's files through book.mli and git.mli, so all of it can be unit tested.",
+   "surface": [
+    "book",
+    "git"
+   ]
+  },
+  {
+   "id": "registry-entry-complete",
+   "module": "registry",
+   "title": "A stage says in its registry entry that it is opt-in, what its option's value is called and that its detail prints raw, so Cli holds no convention about any stage.",
+   "surface": [
+    "registry",
+    "stages",
+    "cli"
+   ]
+  },
+  {
+   "id": "core-readme-live-page",
+   "module": "core",
+   "title": "The core README describes the page as it is: several files, a signal field, cards' progress and surface, ?signal= and live polling.",
+   "surface": [
+    "core"
+   ]
+  },
+  {
+   "id": "stale-needs",
+   "module": "process",
+   "title": "Needs that the trunk already answers are closed, each with the commit that answered it",
+   "surface": [
+    "process"
+   ]
   }
  ]
 }
