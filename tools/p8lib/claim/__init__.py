@@ -10,7 +10,7 @@ from p8lib.sync import sync
 from p8lib.delivery import Verdict, verified
 from p8lib.delivery.finished import closed, put_only, returned
 from p8lib.settings import setting
-from p8lib.jurisdiction import GROUPS, box_leaks, box_of, changed_paths, declares_jurisdiction, delta, in_box, module_of_path, nested_in, owner_of
+from p8lib.jurisdiction import Change, GROUPS, box_leaks, box_of, declares_jurisdiction, delta, in_box, module_of_path, nested_in, owner_of
 from p8lib.claim.cheaply import refuse_cheaply, verifying
 from p8lib.claim.flags import flags, notes
 from p8lib.claim.founding import card_lines, drawn, refuse_unfounded
@@ -150,10 +150,14 @@ def cmd_delta(a: Args) -> None:
             print("  %s  module %s, %s" % (c.path, c.module or "-", held))
     sys.exit(1 if groups["free"] or groups["hole"] or groups["new"] else 0)
 
-def refuse_unheld(a: Args) -> None:
+def changed_in(groups: dict[str, list[Change]]) -> list[str]:
+    """Every changed file of the project, read off the one look at the folder a command takes. A command asks the
+    folder what changed once and answers every question from that, so two questions can never disagree."""
+    return sorted(c.path for g in groups.values() for c in g)
+
+def refuse_unheld(a: Args, groups: dict[str, list[Change]]) -> None:
     """Name every changed file that no commit may take: one in no module, and one in a module nobody holds. They
     stop the commit unless the agent said to leave them, because work that needs them would not build from a clean copy."""
-    groups = delta(a.agent)
     if not groups["hole"] and not groups["free"]:
         return
     event("unowned_dirty", agent=a.agent, paths=[c.path for c in groups["hole"] + groups["free"]])
@@ -201,9 +205,10 @@ def cmd_commit(a: Args) -> None:
     lock = open(os.path.join(P8DIR, "commit.lock"), "w")
     fcntl.flock(lock, fcntl.LOCK_EX)  # held until the tool ends, so no commit lands on one that may be taken back
     waited = round(time.time() - t0, 3)
-    refuse_unheld(a)
-    holes = {c.path for c in delta(a.agent)["hole"]}
-    mine = solely_held(a, [p for p in changed_paths() if in_box(p, card) and p not in holes])
+    groups = delta(a.agent)  # the one read of the folder this command makes: every changed file under its group
+    refuse_unheld(a, groups)
+    holes = {c.path for c in groups["hole"]}
+    mine = solely_held(a, [p for p in changed_in(groups) if in_box(p, card) and p not in holes])
     if not mine:
         sys.exit("p8: nothing changed inside your box")
     mine = put_only(a.card, a.agent, mine)
