@@ -4,8 +4,8 @@
    "agent": "Dara",
    "card": "core-readme-live-page",
    "claimed": 1797094029.74,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 6.1,
+   "last_sign_minutes_ago": 0.2,
+   "minutes_in_hand": 6.3,
    "minutes_left": null,
    "module": "core",
    "note": null,
@@ -22,8 +22,8 @@
    "agent": "Fay",
    "card": "founding-cards",
    "claimed": 1797093754.258,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 10.7,
+   "last_sign_minutes_ago": 0.1,
+   "minutes_in_hand": 10.9,
    "minutes_left": null,
    "module": "tool",
    "note": "dry run through seven cards to green build; running stories",
@@ -41,8 +41,8 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 11.4,
-   "minutes_in_hand": 53.6,
+   "last_sign_minutes_ago": 11.6,
+   "minutes_in_hand": 53.8,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -58,8 +58,8 @@
    "agent": "Hal",
    "card": "release-in-the-docs",
    "claimed": 1797094319.255,
-   "last_sign_minutes_ago": 0.5,
-   "minutes_in_hand": 1.3,
+   "last_sign_minutes_ago": 0.6,
+   "minutes_in_hand": 1.5,
    "minutes_left": null,
    "module": "process",
    "note": "install followed, committing",
@@ -75,8 +75,8 @@
    "agent": "Eli",
    "card": "site-acceptance",
    "claimed": 1797094037.474,
-   "last_sign_minutes_ago": 2.5,
-   "minutes_in_hand": 6.0,
+   "last_sign_minutes_ago": 2.6,
+   "minutes_in_hand": 6.1,
    "minutes_left": null,
    "module": "site",
    "note": "committing, then the acceptance",
@@ -92,8 +92,8 @@
    "agent": "Ivy",
    "card": "state-in-one-file",
    "claimed": 1797092688.872,
-   "last_sign_minutes_ago": 6.2,
-   "minutes_in_hand": 28.5,
+   "last_sign_minutes_ago": 6.3,
+   "minutes_in_hand": 28.6,
    "minutes_left": null,
    "module": "tool-record",
    "note": "committing; p8 status waits on two lines in cli",
@@ -111,8 +111,8 @@
    "agent": "Gus",
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
-   "last_sign_minutes_ago": 1.2,
-   "minutes_in_hand": 19.3,
+   "last_sign_minutes_ago": 1.3,
+   "minutes_in_hand": 19.5,
    "minutes_left": null,
    "module": "tool-stories",
    "note": "kit runs the tool in-process from a prepared project: 48-56s cpu down to 33s",
@@ -127,15 +127,12 @@
   {
    "agent": "Cy",
    "card": "scratch-then-put",
-   "minutes_ago": 0.0,
+   "minutes_ago": 0.2,
    "state": "finished"
   }
  ],
  "faults": [
   "fault line: 10 files of the module site were edited in place in the shared folder and never put: core/site/board.js, core/site/index.html, core/site/main.js and 7 more. Its holder Eli opens them as they stand: p8 open site-acceptance <path>.",
-  "fault line: 1 files of the module skills were edited in place in the shared folder and never put: skills/settings.md. Its holder Fay opens them as they stand: p8 open founding-cards <path>.",
-  "fault line: 5 files of the module tool were edited in place in the shared folder and never put: tools/p8.py, tools/p8_init.py, tools/p8_rules.json and 2 more. Its holder Fay opens them as they stand: p8 open founding-cards <path>.",
-  "fault line: 1 files of the module tool-settings were edited in place in the shared folder and never put: tools/p8lib/settings/__init__.py. Its holder Fay opens them as they stand: p8 open founding-cards <path>.",
   "fault line: 1 files of the module tool-stories were edited in place in the shared folder and never put: tests/story_kit.py. Its holder Gus opens them as they stand: p8 open verify-in-budget <path>.",
   "fault line: the card founding-cards has been in the hands of Fay for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-acceptance has been in the hands of Abe for 53 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
@@ -146,14 +143,14 @@
  ],
  "needs_unclaimed": {
   "count": 7,
-  "oldest_minutes": 67.1
+  "oldest_minutes": 67.3
  },
  "open_unheld": [],
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "4d8e4b895f420a5ab7a122fcd20a03f9ad85510f",
-  "subject": "cli: --help after a command prints the usage and exits 0"
+  "commit": "76be8e3d7b4f52fab8ca69ff96777d0224ec08a8",
+  "subject": "tool: a project made from a name alone opens with its founding as seven cards, and the person accepts it before any building card is claimed"
  },
  "working": [
   "Dara",
@@ -163,6 +160,6 @@
   "Hal",
   "Ivy"
  ],
- "written": 1797094397.6,
- "written_at": "2026-12-12 16:53:17 UTC"
+ "written": 1797094406.3,
+ "written_at": "2026-12-12 16:53:26 UTC"
 }
