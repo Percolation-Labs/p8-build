@@ -61,6 +61,12 @@ jobs:
         with:
           ocaml-compiler: "4.14"
 
+      # What the build needs, named here in one line each, so a missing piece is not found inside the build.
+      - name: The toolchain of this machine
+        run: |
+          for tool in git python3 dune ocamlfind; do printf '%s: %s\n' "$tool" "$(command -v $tool || echo MISSING)"; done
+          ocamlfind query yojson > /dev/null && echo "yojson: found" || echo "yojson: MISSING"
+
       - name: Set up (build p8b, run the core's tests)
         env:
           P8_OFFLINE: "1"
@@ -99,7 +105,9 @@ jobs:
   # Two machines are two clones of a bare repository inside the script, so every item runs on one runner.
   accept:
     needs: [plan, publish]
-    if: ${{ needs.publish.result == 'success' }}
+    # It runs whenever publish ran, for every platform, because a platform the release claims and nobody
+    # installed is the fault this job exists to catch. A platform with no package in the release fails here.
+    if: ${{ !cancelled() && needs.publish.result != 'skipped' }}
     strategy:
       fail-fast: false
       matrix:
@@ -121,6 +129,12 @@ jobs:
           npx --yes playwright@1.49.1 install chromium
           echo "NODE_PATH=$(npm root --global)" >> "$GITHUB_ENV"
 
+      - name: Does the release hold a package for this platform
+        run: |
+          plat="$(core/ci/release.sh platform)"
+          gh release view "v$P8_VERSION" --repo "${{ github.repository }}" --json assets -q '.assets[].name' > assets.txt || { echo "accept: there is no release v$P8_VERSION to install"; exit 1; }
+          grep -qx "p8-$plat.tar.gz" assets.txt || { echo "accept: release v$P8_VERSION holds no package for $plat, so nothing can be installed or accepted here"; exit 1; }
+
       - name: Install the published package and carry out the acceptance
         run: core/ci/acceptance.sh "https://github.com/${{ github.repository }}/releases/download/v$P8_VERSION"
 
@@ -128,3 +142,16 @@ jobs:
       - name: This platform did not accept the release
         if: failure()
         run: core/ci/release.sh unaccepted "$P8_VERSION" "$(core/ci/release.sh platform)"
+
+  # A release is accepted or it is not. A skipped or cancelled accept job is as bad as a failed one, so the
+  # run is red unless every platform's acceptance passed, and says which platform was left unaccepted.
+  accepted:
+    needs: [plan, publish, accept]
+    if: ${{ always() && needs.publish.result != 'skipped' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Was every platform of this release installed and accepted
+        run: |
+          echo "accept: ${{ needs.accept.result }}"
+          [ "${{ needs.accept.result }}" = success ] || { echo "accepted: release v${{ needs.plan.outputs.version }} was not accepted on every platform it holds (accept: ${{ needs.accept.result }}). It stands as a pre-release."; exit 1; }
