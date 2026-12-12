@@ -168,7 +168,7 @@ let stage (c : Registry.context) _ =
   else begin
     let dir = Option.value (c.option "book-dir") ~default:(List.fold_left Filename.concat p.root [ ".p8"; "book" ]) in
     write ~dir chapters;
-    Stage.pass (Printf.sprintf "%d chapters in %s" n dir)
+    Stage.pass (Printf.sprintf "%d chapters" n)
   end
 
 (* The book needs nothing from the trunk stage. It names it so the build keeps the order it has always printed. *)
