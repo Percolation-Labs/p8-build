@@ -52,6 +52,10 @@ let find_ref dir name =
   let exists r = (git dir [ "rev-parse"; "-q"; "--verify"; r ]).code = 0 in
   List.find_opt exists [ "refs/heads/" ^ name; "refs/remotes/origin/" ^ name ]
 
+let file_at dir ~rev ~path =
+  let r = git dir [ "show"; rev ^ ":" ^ (if String.length path > 0 && path.[0] = '/' then path else "./" ^ path) ] in
+  if r.code = 0 then Some r.out else None
+
 let resolve dir rev = Result.to_option (one_line dir [ "rev-parse"; "-q"; "--verify"; rev ^ "^{commit}" ])
 let board_ref dir = find_ref dir "p8-board"
 

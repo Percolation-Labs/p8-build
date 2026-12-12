@@ -18,7 +18,12 @@ let tracked_tests () =
   check "GIT-2 each commit comes back with the files it touched, an empty commit with none"
     (touched = [ ("aaa", [ "core/a.ml"; "README.md" ]); ("bbb", []); ("ccc", [ "x/y" ]) ])
 
+let file_at_tests () =
+  check "GIT-3 a file asked for at a revision that is not there is none, and no command is built by the caller"
+    (Git.file_at "/" ~rev:"nope" ~path:"README.md" = None)
+
 let () =
   git_tests ();
+  file_at_tests ();
   tracked_tests ();
   finish ()

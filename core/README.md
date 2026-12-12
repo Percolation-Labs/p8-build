@@ -23,14 +23,16 @@ From inside a project, which is any folder at or below one that holds `.p8/schem
     cd examples/shop
     P8_OFFLINE=1 p8b build
 
-    check   PASS    0.25s  gates    schematic and code agree
-    test    PASS    0.70s  gates    28 passed, 0 failed, 0 skipped
-    faults  SKIP    0.00s  reports  skipped, slow. Run p8b build --faults
-    trunk   PASS    0.01s  reports  6 merges since p8-good, clean
-    book    PASS    0.01s  reports  4 chapters in .../examples/shop/.p8/book
-    db      PASS    0.04s  reports  36 facts in .../.git/p8/facts/shop.jsonl
-    site    PASS    0.03s  reports  3 files in .../examples/shop/.p8/site
-    build shop PASS in 1.00s
+    check   PASS    0.10s    0.10c  gates    schematic and code agree
+    test    PASS    0.52s    0.49c  gates    34 passed, 0 failed, 0 skipped
+    faults  SKIP    0.00s    0.00c  reports  skipped, slow. Run p8b build --faults
+    trunk   PASS    0.01s    0.01c  reports  clean. No p8-good branch yet
+    book    PASS    0.07s    0.07c  reports  6 chapters in .../examples/shop/.p8/book
+    db      PASS    0.05s    0.04c  reports  99 facts in .../.git/p8/facts/shop.jsonl
+    site    PASS    0.11s    0.10c  reports  3 files in .../examples/shop/.p8/site
+    build shop PASS in 0.85s clock, 0.82s cpu
+
+Each stage gives two times: the seconds on the clock, and after them, marked `c`, the seconds it spent on the processor, its own and those of the commands it waited for. A machine running other work stretches the clock and not the processor, so a build is judged slow or fast on the second figure. The last line gives both for the whole build.
 
 Every stage runs even when an earlier one fails, so one build shows everything that is wrong. The exit code is 0 when every gating stage passed, 1 when one failed, 2 when the command could not start. A failed stage prints its details under its line.
 
@@ -46,7 +48,7 @@ Each stage also runs alone: `p8b check`, `p8b test`, `p8b faults`, `p8b trunk`, 
 | `test` | yes | pack | Runs the project's tests. |
 | `faults` | no | pack plants, core judges | Plants one fault at a time and records which tests catch it. The core then lists the faults no test caught and the tests that catch nothing of their own. About three minutes on the shop, so `build` skips it unless `--faults` is given. |
 | `trunk` | no | core | Counts the merges since the last clean trunk and, when a gate has failed, traces the break to a commit, a card and an agent. |
-| `book` | no | core | Regenerates the book from Git history into `<project>/.p8/book/`: an index, the schematic, the live clauses grouped by prefix, the acceptance stories (clauses whose id starts with `STORY` or `ACC`) and the decisions, read from the `Decision:` blocks of commit messages. A repository can hold several projects in one history. The book of one holds only its own clauses: a clause belongs to the project whose schematic lists its prefix, else to the project that holds the files its commit touched, else to the root project. The Decisions chapter is the same in every book of a repository, because a decision names no project. |
+| `book` | no | core | Regenerates the book from Git history into `<project>/.p8/book/`: an index, the founding (`01-founding.md`: the brief as `README.md` stood at the founding, who accepted it and in what words, and the decisions made up to there, or a note that there is no recorded founding), then, as `02` to `05`, the schematic, the live clauses grouped by prefix, the acceptance stories (clauses whose id starts with `STORY` or `ACC`) and the decisions, read from the `Decision:` blocks of commit messages. A repository can hold several projects in one history. The book of one holds only its own clauses: a clause belongs to the project whose schematic lists its prefix, else to the project that holds the files its commit touched, else to the root project. The Decisions chapter is the same in every book of a repository, because a decision names no project. |
 | `db` | no | core | Rebuilds the facts file from Git history. |
 | `site` | no | core | Writes a static, read-only view of the project into `<project>/.p8/site/`: one data file and one page that draws it. Served from its site, the page also follows the agents' progress live. |
 
