@@ -36,3 +36,25 @@ let analyse ~tests faults =
 let lines r =
   List.map (fun f -> Printf.sprintf "uncaught  %-9s line %-4d %s" f.module_id f.line f.kind) r.uncaught
   @ List.map (fun t -> "catches nothing of its own  " ^ t) r.idle
+
+let stage (c : Registry.context) _ =
+  Stages.with_pack c "faults" (fun j ->
+      let tests, planted = of_json j in
+      Stages.keep
+        (Db.faults_path ~git_dir:c.project.git_dir ~project:c.project.schematic.name)
+        (`Assoc [ ("tests", Jx.field j "tests"); ("faults", Jx.field j "faults") ]);
+      let r = analyse ~tests planted in
+      let summary =
+        Printf.sprintf "%d planted, %d caught, %d of %d tests catch nothing of their own" r.planted r.caught
+          (List.length r.idle) (List.length r.per_test)
+      in
+      Stage.pass ~detail:(lines r) summary)
+
+(* The flag carries the stage's own name, which is what makes a build skip the stage unless it is given. *)
+let () =
+  Registry.register
+    { name = "faults"; after = [ "test" ];
+      summary = "plant faults and report which tests earn their place (language pack, slow)";
+      options = [ Stages.pack_option ];
+      flags = [ ("faults", "build: include the faults stage, which is skipped otherwise") ];
+      make = (fun c -> { Stage.name = "faults"; gates = false; run = stage c }) }

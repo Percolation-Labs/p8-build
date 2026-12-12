@@ -135,3 +135,33 @@ let write ~dir j =
   Proc.write_file (Filename.concat dir "data.json") (Yojson.Safe.pretty_to_string j ^ "\n");
   Proc.write_file (Filename.concat dir "data.js") (data_js j);
   Proc.write_file (Filename.concat dir "index.html") Site_page.html
+
+let now_utc () =
+  let t = Unix.gmtime (Unix.time ()) in
+  Printf.sprintf "%04d-%02d-%02dT%02d:%02d:%02dZ" (t.tm_year + 1900) (t.tm_mon + 1) t.tm_mday t.tm_hour t.tm_min t.tm_sec
+
+let kept file = if Sys.file_exists file then Result.to_option (Jx.parse (Proc.read_file file)) else None
+
+let stage (c : Registry.context) earlier =
+  let p = c.project in
+  let name = p.schematic.name in
+  let j =
+    data
+      { generated = now_utc (); commit = Git.head p.root; schematic = p.schematic; config = p.config;
+        board = Git.board_cards p.root ~project:name; events = Git.events p.root ~project:name; trunk = Git.trunk p.root;
+        clauses = Git.clauses p.root; stages = earlier;
+        faults = Option.map Faults.of_json (kept (Db.faults_path ~git_dir:p.git_dir ~project:name));
+        trunk_builds = Git.events ~branch:"p8-builds" p.root ~project:name;
+        last_trunk = kept (Db.trunk_path ~git_dir:p.git_dir ~project:name) }
+  in
+  let dir = Option.value (c.option "site-dir") ~default:(List.fold_left Filename.concat p.root [ ".p8"; "site" ]) in
+  write ~dir j;
+  Stage.pass (Printf.sprintf "%d files in %s" (List.length files) dir)
+
+(* The site shows what every other stage found, so it follows them all. *)
+let () =
+  Registry.register
+    { name = "site"; after = [ "check"; "test"; "faults"; "trunk"; "book"; "db" ];
+      summary = "write a static, read-only view of the project: data.json, data.js and index.html";
+      options = [ ("site-dir", "write the site here (default: <project>/.p8/site)") ]; flags = [];
+      make = (fun c -> { Stage.name = "site"; gates = false; run = stage c }) }

@@ -97,8 +97,6 @@ let book_db_cli_tests () =
     = [ {|{"fact":"agent","agent":"Stock","commits":2,"first":10.0,"last":30.0}|};
         {|{"fact":"card","card":"stock","agent":"Stock","claimed":1.0,"done":5.0,"secs":4.0,"commits":0}|};
         {|{"fact":"test_run","t":2.0,"agent":"Stock","module":"stock","rc":0,"secs":0.4}|} ]);
-  check "build --faults is read" (match Cli.parse [ "build"; "--faults"; "--project"; "x" ] with Ok c -> c.faults && c.project = "x" | Error _ -> false);
-  check "an unknown command is refused" (Result.is_error (Cli.parse [ "deploy" ]) && Result.is_error (Cli.parse [ "build"; "--nope" ]));
   let p = Result.get_ok (Pack.of_manifest ~dir:"/x/packs/py" {|{"name":"py","command":["python3","{pack}/pack.py"],"extensions":[".py"]}|}) in
   check "a pack manifest names its command" (p.command = [ "python3"; "/x/packs/py/pack.py" ] && p.name = "py")
 
@@ -147,8 +145,7 @@ let site_tests () =
   check "data.js assigns the same value to window.P8_DATA"
     (String.sub js 0 17 = "window.P8_DATA = " && Jx.parse (String.sub js 17 (String.length js - 19)) = Ok d);
   check "a stage sees the reports of the stages before it"
-    ((Stage.run ~earlier:[ Stage.run stage ] { stage with run = (fun earlier -> Stage.pass (string_of_int (List.length earlier))) }).outcome.summary = "1");
-  check "site-dir is read" (match Cli.parse [ "site"; "--site-dir"; "d" ] with Ok c -> c.options.site_dir = Some "d" | Error _ -> false)
+    ((Stage.run ~earlier:[ Stage.run stage ] { stage with run = (fun earlier -> Stage.pass (string_of_int (List.length earlier))) }).outcome.summary = "1")
 
 let trunk_tests () =
   check "the card and agent trailers are read from a commit message"
@@ -170,6 +167,30 @@ let trunk_tests () =
   check "a recorded build becomes a trunk_build fact"
     (List.map Jx.to_line facts = [ {|{"fact":"trunk_build","t":1.0,"commit":"h","good":"g","covered":5,"broke":true,"trace":"found","first_bad":"0123456789abcdef","card":"stock","agent":"Bram"}|} ])
 
+(* REG-4, REG-6: the command line knows only what the stages it is given declare. *)
+let cli_tests () =
+  let entry ?(options = []) ?(flags = []) name =
+    { Registry.name; after = []; summary = "does " ^ name; options; flags;
+      make = (fun _ -> { Stage.name; gates = false; run = (fun _ -> Stage.pass "ok") }) }
+  in
+  let slow = entry ~flags:[ ("slow", "build: include slow") ] "slow" in
+  let stages = [ entry ~options:[ ("out-dir", "write here") ] ~flags:[ ("print", "print it") ] "hello"; slow ] in
+  let has sub text = let n = String.length sub in let rec go i = i + n <= String.length text && (String.sub text i n = sub || go (i + 1)) in go 0 in
+  check "a registered stage is a command"
+    (match Cli.parse stages [ "hello"; "--out-dir"; "d"; "--print"; "--project"; "x" ] with
+     | Ok c -> c.name = "hello" && c.options = [ ("out-dir", "d") ] && c.flags = [ "print" ] && c.project = "x"
+     | Error _ -> false);
+  check "a flag of one stage is read on a build" (match Cli.parse stages [ "build"; "--slow" ] with Ok c -> c.flags = [ "slow" ] | Error _ -> false);
+  check "what no stage declares is refused"
+    (List.for_all (fun args -> Result.is_error (Cli.parse stages args)) [ [ "deploy" ]; [ "build"; "--nope" ]; [ "hello"; "--out-dir" ]; [] ]
+    && Result.is_error (Cli.parse [] [ "hello" ]));
+  check "gate, mark and build are commands with no stage at all" (List.for_all (fun n -> Result.is_ok (Cli.parse [] [ n ])) [ "build"; "gate"; "mark" ]);
+  let usage = Cli.usage stages in
+  check "usage lists each stage, its options and its flags"
+    (List.for_all (fun sub -> has sub usage)
+       [ "in order: hello, slow"; "  hello    does hello"; "  --out-dir VALUE   write here"; "  --print           print it"; "  --project DIR " ]);
+  check "a stage with a flag of its own name is opt-in" (Stages.opt_in slow && not (Stages.opt_in (List.hd stages)))
+
 let () =
   clause_tests ();
   schematic_tests ();
@@ -178,4 +199,5 @@ let () =
   book_db_cli_tests ();
   site_tests ();
   trunk_tests ();
+  cli_tests ();
   if !failures > 0 then (Printf.printf "%d failed\n" !failures; exit 1)

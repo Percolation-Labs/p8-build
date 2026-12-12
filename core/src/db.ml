@@ -53,3 +53,18 @@ let faults_path ~git_dir ~project = List.fold_left Filename.concat git_dir [ "p8
 let write file facts =
   Proc.mkdir_p (Filename.dirname file);
   Proc.write_file file (String.concat "" (List.map (fun f -> Jx.to_line f ^ "\n") facts))
+
+let stage (c : Registry.context) _ =
+  let p = c.project in
+  let name = p.schematic.name in
+  let facts = facts ~builds:(Git.events ~branch:"p8-builds" p.root ~project:name) ~trunk:(Git.trunk p.root) ~events:(Git.events p.root ~project:name) () in
+  let file = path ~git_dir:p.git_dir ~project:name in
+  write file facts;
+  let board = if Git.board_ref p.root = None then ", no board branch found" else "" in
+  Stage.pass (Printf.sprintf "%d facts in %s%s" (List.length facts) file board)
+
+(* The facts include the build the trunk stage has just looked at, and the book comes first to keep the printed order. *)
+let () =
+  Registry.register
+    { name = "db"; after = [ "trunk"; "book" ]; summary = "rebuild the facts file from Git history"; options = []; flags = [];
+      make = (fun c -> { Stage.name = "db"; gates = false; run = stage c }) }

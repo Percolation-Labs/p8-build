@@ -83,3 +83,22 @@ let chapters ?head s st =
 let write ~dir chapters =
   Proc.mkdir_p dir;
   List.iter (fun c -> Proc.write_file (Filename.concat dir c.file) c.body) chapters
+
+let stage (c : Registry.context) _ =
+  let p = c.project in
+  let chapters = chapters ?head:(Git.head p.root) p.schematic (Git.clauses p.root) in
+  let n = List.length chapters in
+  if c.flag "print" then Stage.pass ~detail:(List.map (fun ch -> ch.body) chapters) (Printf.sprintf "%d chapters" n)
+  else begin
+    let dir = Option.value (c.option "book-dir") ~default:(List.fold_left Filename.concat p.root [ ".p8"; "book" ]) in
+    write ~dir chapters;
+    Stage.pass (Printf.sprintf "%d chapters in %s" n dir)
+  end
+
+(* The book needs nothing from the trunk stage. It names it so the build keeps the order it has always printed. *)
+let () =
+  Registry.register
+    { name = "book"; after = [ "trunk" ]; summary = "regenerate the book from Git history";
+      options = [ ("book-dir", "write the book here (default: <project>/.p8/book)") ];
+      flags = [ ("print", "book: print the chapters and write nothing") ];
+      make = (fun c -> { Stage.name = "book"; gates = false; run = stage c }) }

@@ -102,3 +102,25 @@ let mark (p : Project.t) event =
   let* _ = plumb p.repo [ "update-ref"; "refs/heads/p8-builds"; made ] in
   let* _ = if broke then Ok "" else plumb p.repo [ "update-ref"; "refs/heads/p8-good"; commit ] in
   Ok (subject ^ (if broke then ". p8-good stays where it was" else ". p8-good moved to " ^ short commit))
+
+(* The command bisect runs at each step: this same executable, gating stages only, on the checkout it is given. *)
+let gate_command (c : Registry.context) dir =
+  let exe = try Unix.realpath Sys.executable_name with Unix.Unix_error _ -> Sys.executable_name in
+  [ exe; "gate"; "--project"; dir ] @ match c.option "pack" with Some n -> [ "--pack"; n ] | None -> []
+
+let stage (c : Registry.context) earlier =
+  let p = c.project in
+  let gates = List.filter (fun (r : Stage.report) -> r.stage.gates) earlier in
+  let gates = if gates = [] then List.map Stage.run (Stages.gates c) else gates in
+  let r = find p ~broke:(Stage.gate_failed gates <> []) ~gate:(gate_command c) in
+  Stages.keep
+    (Db.trunk_path ~git_dir:p.git_dir ~project:p.schematic.name)
+    (to_json ~project:p.schematic.name ~t:(Unix.gettimeofday ()) r);
+  Stage.pass (summary r)
+
+let () =
+  Registry.register
+    { name = "trunk"; after = [ "check"; "test" ];
+      summary = "count the merges since the last clean trunk (p8-good) and, if a gate fails, trace the break with bisect";
+      options = [ Stages.pack_option ]; flags = [];
+      make = (fun c -> { Stage.name = "trunk"; gates = false; run = stage c }) }

@@ -1,5 +1,8 @@
+; Stages register themselves when the program starts. No code names a stage, so every module of the library
+; is linked in whether or not something refers to it.
 (executable
  (name main)
  (public_name p8b)
  (package p8b)
+ (link_flags (-linkall))
  (libraries p8core))
