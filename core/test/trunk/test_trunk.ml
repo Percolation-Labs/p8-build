@@ -21,6 +21,15 @@ let trunk_tests () =
   let j = Trunk.to_json ~project:"shop" ~t:1.0 found in
   check "a build is one event with the merges it covered and whether it broke"
     (Jx.str j "kind" = "build" && Jx.int_opt j "covered" = Some 5 && Jx.bool j "broke" && Jx.str j "first_bad" = "0123456789abcdef" && Jx.str j "card" = "stock");
+  check "TRK-2 a commit Git cannot read is reported unreadable, never as a culprit with an empty subject"
+    (let nowhere = "/nowhere-there-is-no-repository-here" in
+     let unread = { found with trace = Trunk.Unreadable "deadbeefdeadbeef" } in
+     Trunk.culprit nowhere "deadbeefdeadbeef" = None
+     && Trunk.summary unread
+        = "5 merges since p8-good, broken by deadbeef, which Git here cannot read, so no subject, no card and no \
+           agent"
+     && (let j = Trunk.to_json ~project:"shop" ~t:1.0 unread in
+         Jx.str j "trace" = "unreadable" && Jx.str j "first_bad" = "deadbeefdeadbeef" && Jx.str_opt j "subject" = None));
   check "a clean build with no p8-good says so"
     (Trunk.summary { found with good = None; covered = None; broke = false; trace = Trunk.No_good } = "clean. No p8-good branch yet")
 

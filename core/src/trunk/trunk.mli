@@ -10,6 +10,7 @@ type trace =
   | Off_trunk  (** [p8-good] is not an ancestor of the head *)
   | Uncommitted  (** the gates pass on a clean checkout of the head, so the break is in files not committed *)
   | Found of culprit
+  | Unreadable of string  (** bisect named a commit this Git cannot read, so there is no subject and no trailers *)
   | Lost of string  (** bisect ran and named no commit *)
 
 type result = { head : string; good : string option; covered : int option; broke : bool; trace : trace }
@@ -27,6 +28,11 @@ val bad_commit : string -> Proc.result -> string option
     [refs/bisect/bad], so the answer does not depend on which stream the version of Git chose for its report: 2.43
     on Linux writes it to standard output, 2.56.1 on macOS to standard error. Both streams of the given result are
     then read with {!first_bad}, for a Git that leaves no such ref. *)
+
+val culprit : string -> string -> culprit option
+(** The commit a bisect named, with the subject and the trailers of its message. None when Git in the given folder
+    cannot read that commit: a message it did not hand back carries no subject and no trailers, and an empty one
+    would name a commit and read as a break nobody owns. *)
 
 val summary : result -> string
 val to_json : project:string -> t:float -> result -> Jx.t
