@@ -26,6 +26,7 @@
  ],
  "faults": [
   "fault line: the card mac-acceptance has been in the hands of Abe for 45 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card trunk-bad-from-refs is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 153 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 48 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take README.md --agent <you>",
@@ -43,16 +44,18 @@
   "count": 17,
   "oldest_minutes": 153.7
  },
- "open_unheld": [],
+ "open_unheld": [
+  "trunk-bad-from-refs"
+ ],
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "4ccbe16be2c9b618df75fff2f5693a4638bb0673",
-  "subject": "ci: the acceptance job names a missing prerequisite before it installs the release"
+  "commit": "9c25901603eb2cf4b1d15cbdb6c11c9120911612",
+  "subject": "card: The traced commit comes from Git's bisect ref, not from the stream its report happened to go to"
  },
  "working": [
   "Abe"
  ],
- "written": 1797099591.0,
- "written_at": "2026-12-12 18:19:50 UTC"
+ "written": 1797099591.1,
+ "written_at": "2026-12-12 18:19:51 UTC"
 }
