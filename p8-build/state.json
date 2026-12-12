@@ -25,8 +25,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 8.3,
-   "minutes_in_hand": 81.2,
+   "last_sign_minutes_ago": 8.4,
+   "minutes_in_hand": 81.3,
    "minutes_left": null,
    "module": "ci",
    "note": "waiting on a dispatch I may not send",
@@ -43,7 +43,7 @@
    "card": "workflows-and-single-reads",
    "claimed": 1797101585.42,
    "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 2.8,
+   "minutes_in_hand": 2.9,
    "minutes_left": null,
    "module": "tool-claim",
    "note": null,
@@ -62,14 +62,13 @@
   "fault line: 3 needs on no named file, in no module, unclaimed for 189 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, held by Eli on card culprit-and-stale-needs, unclaimed for 85 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, held by Cy on card workflows-and-single-reads, unclaimed for 21 minutes, past the 10 of flow.card_minutes. Asked by Abe. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/__init__.py, held by Cy on card workflows-and-single-reads, unclaimed for 98 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 59 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/record/__init__.py, in the module tool-record, which nobody holds, unclaimed for 98 minutes, past the 10 of flow.card_minutes. Asked by Fay, Gus. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 85 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 10,
-  "oldest_minutes": 189.8
+  "count": 9,
+  "oldest_minutes": 189.9
  },
  "open_unheld": [],
  "project": "p8-build",
@@ -83,6 +82,6 @@
   "Cy",
   "Eli"
  ],
- "written": 1797101755.7,
- "written_at": "2026-12-12 18:55:55 UTC"
+ "written": 1797101760.8,
+ "written_at": "2026-12-12 18:56:00 UTC"
 }
