@@ -4,7 +4,7 @@
    "agent": "Nia",
    "card": "clauses-of-one-module",
    "claimed": 1797106078.43,
-   "last_sign_minutes_ago": 5.3,
+   "last_sign_minutes_ago": 5.4,
    "machine": 0.0,
    "minutes_in_hand": 14.8,
    "minutes_left": null,
@@ -20,6 +20,26 @@
     "tool-cli"
    ],
    "worked": 14.8
+  },
+  {
+   "agent": "Tam",
+   "card": "first-cards-are-cut-by-the-tool",
+   "claimed": 1797106969.194,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "tool",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 15.5,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "tool"
+   ],
+   "worked": 0.0
   },
   {
    "agent": "Ida",
@@ -39,7 +59,7 @@
    "surface": [
     "ci"
    ],
-   "worked": 6.8
+   "worked": 6.9
   },
   {
    "agent": "trial-pr",
@@ -47,7 +67,7 @@
    "claimed": 1797106826.458,
    "last_sign_minutes_ago": 1.0,
    "machine": 0.0,
-   "minutes_in_hand": 2.3,
+   "minutes_in_hand": 2.4,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "Bare-name guard and one existing story updated in scratch; focused test underway; no full verification started",
@@ -59,13 +79,13 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 2.3
+   "worked": 2.4
   },
   {
    "agent": "Oz",
    "card": "the-next-founding-card-is-the-only-fault",
    "claimed": 1797106078.776,
-   "last_sign_minutes_ago": 1.1,
+   "last_sign_minutes_ago": 1.2,
    "machine": 0.0,
    "minutes_in_hand": 14.8,
    "minutes_left": null,
@@ -87,7 +107,7 @@
    "claimed": 1797106809.072,
    "last_sign_minutes_ago": 0.5,
    "machine": 0.0,
-   "minutes_in_hand": 2.6,
+   "minutes_in_hand": 2.7,
    "minutes_left": null,
    "module": "book",
    "note": "Confirmed book/db summaries expose absolute output paths; finding compiler and choosing relative output contract",
@@ -101,7 +121,7 @@
     "db",
     "proc"
    ],
-   "worked": 2.6
+   "worked": 2.7
   },
   {
    "agent": "Jo",
@@ -117,21 +137,11 @@
    "agent": "Kit",
    "card": "the-site-stays-fast-as-cards-grow",
    "machine": 2.0,
-   "minutes_ago": 7.9,
+   "minutes_ago": 8.0,
    "minutes_in_hand": 14.8,
    "staffed": 1.1,
    "state": "finished",
    "worked": 12.8
-  },
-  {
-   "agent": "Tam",
-   "card": "modules-wait-for-their-card",
-   "machine": 2.3,
-   "minutes_ago": 0.0,
-   "minutes_in_hand": 14.6,
-   "staffed": 0.9,
-   "state": "finished",
-   "worked": 12.3
   }
  ],
  "faults": [
@@ -139,13 +149,9 @@
   "fault line: the card install-without-a-version has been in the hands of Ida for 77 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-next-founding-card-is-the-only-fault has been in the hands of Oz for 14 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card a-new-project-gets-rules-that-can-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card docs-say-what-the-tool-does is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card first-cards-are-cut-by-the-tool is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card init-in-a-folder-with-work-in-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-core-tracer-names-nobody-it-cannot-prove is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card the-launcher-refuses-an-old-python is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 276 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 172 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
@@ -154,20 +160,19 @@
   "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Jo. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 61 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
   "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/__init__.py, held by Oz on card the-next-founding-card-is-the-only-fault, unclaimed for 84 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/__init__.py, held by Oz on card the-next-founding-card-is-the-only-fault, unclaimed for 85 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 73 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 81 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 14,
-  "oldest_minutes": 276.6
+  "oldest_minutes": 276.7
  },
  "open_unheld": [
   "a-default-matches-its-skill",
   "a-file-p8-wrote-is-not-an-edit",
   "a-new-project-gets-rules-that-can-fail",
   "docs-say-what-the-tool-does",
-  "first-cards-are-cut-by-the-tool",
   "init-in-a-folder-with-work-in-it",
   "mac-acceptance",
   "one-count-of-the-founding-cards",
@@ -189,9 +194,10 @@
   "Ida",
   "Nia",
   "Oz",
+  "Tam",
   "trial-paths",
   "trial-pr"
  ],
- "written": 1797106965.7,
- "written_at": "2026-12-12 20:22:45 UTC"
+ "written": 1797106969.2,
+ "written_at": "2026-12-12 20:22:49 UTC"
 }
