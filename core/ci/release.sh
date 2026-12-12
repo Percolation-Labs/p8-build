@@ -10,7 +10,7 @@
 #   release.sh place <tree> <prefix> [<home>]   put an unpacked tarball on a machine
 #   release.sh formula <out>           write the version and the sums of <out> into Formula/p8.rb
 #   release.sh publish <out>           tag the commit, make the release on the host, deliver the formula
-#   release.sh unaccepted <v> <plat>   mark release v a pre-release because the acceptance failed on <plat>
+#   release.sh unaccepted <v> <plat> [<why>]   mark release v a pre-release, naming a platform it failed
 #
 # The plain Git half: `pack`, `sums` and `place` need Git and a shell and nothing else. Only `publish` talks
 # to a host, through its `gh` command, and what it publishes is the files `pack` and `sums` wrote.
@@ -161,6 +161,7 @@ publish() {
   missing=""
   for plat in $platforms; do [ -f "$out/p8-$plat.tar.gz" ] || missing="$missing $plat"; done
   case "$v" in 0.0.*) ;; *) [ -z "$missing" ] || die "no tarball for$missing. Release $v is not published." ;; esac
+  # Nothing is ever published quietly: a platform with no package is named on the release itself, below.
   sums "$out"
   if ! git -C "$repo" ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
     git -C "$repo" tag -a "$tag" -m "p8 $v" HEAD
@@ -173,9 +174,10 @@ publish() {
     # Versions 0.0.x are pre-releases: published so the acceptance can run against the real download.
     pre=""; case "$v" in 0.0.*) pre="--prerelease" ;; esac
     gh release create "$tag" "$@" --repo "$host_repo" --verify-tag --title "p8 $v" $pre \
-      --notes "${missing:+Pre-release with no build for$missing. }Install: brew tap percolation-labs/p8 https://github.com/$host_repo && brew install p8. Without Homebrew: see core/ci/install.sh."
+      --notes "Install: brew tap percolation-labs/p8 https://github.com/$host_repo && brew install p8. Without Homebrew: see core/ci/install.sh."
   fi
   echo "publish: release $tag is out${missing:+, with no build for$missing}"
+  for plat in $missing; do unaccepted "$v" "$plat" "no package was built for it"; done
   # The formula names a release only when every platform is in it, so brew never offers half a release.
   [ -z "$missing" ] || { echo "publish: the formula is left as it is"; return 0; }
   formula "$out"
@@ -185,17 +187,18 @@ publish() {
 # A release is accepted only when core/ci/acceptance.sh passed against its own published package on every
 # platform it holds. One that did not is a pre-release again, and its notes say which platform failed.
 unaccepted() {
-  v="$1"; plat="$2"; tag="v$v"
+  v="$1"; plat="$2"; why="${3:-core/ci/acceptance.sh did not pass against its $plat package}"; tag="v$v"
   body="$(gh release view "$tag" --repo "$host_repo" --json body -q .body)"
-  gh release edit "$tag" --repo "$host_repo" --prerelease --notes "ACCEPTANCE FAILED on $plat: core/ci/acceptance.sh did not pass against this release's $plat package, so $tag is a pre-release. $body"
-  echo "unaccepted: $tag is a pre-release, because the acceptance failed on $plat"
+  case "$body" in "NOT ACCEPTED on $plat"*) echo "unaccepted: $tag already says so about $plat"; return 0 ;; esac
+  gh release edit "$tag" --repo "$host_repo" --prerelease --notes "NOT ACCEPTED on $plat: $why, so $tag is a pre-release. $body"
+  echo "unaccepted: $tag is a pre-release, because $why ($plat)"
 }
 
 cmd="${1:-}"; [ $# -gt 0 ] && shift
 case "$cmd" in
   version|platform|plan) "$cmd" ;;
   pack|sums|formula|publish) [ $# -eq 1 ] || die "usage: release.sh $cmd <out>"; "$cmd" "$1" ;;
-  unaccepted) [ $# -eq 2 ] || die "usage: release.sh unaccepted <version> <platform>"; unaccepted "$1" "$2" ;;
+  unaccepted) [ $# -ge 2 ] || die "usage: release.sh unaccepted <version> <platform> [<why>]"; unaccepted "$@" ;;
   place) [ $# -ge 2 ] || die "usage: release.sh place <tree> <prefix> [<home>]"; place "$@" ;;
   *) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac
