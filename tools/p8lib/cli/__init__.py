@@ -80,7 +80,7 @@ def trunk_commands() -> list[Command]:
     """The trunk: checks, clauses, settings and delivery."""
     return [
         ("check", cmd_check, []),
-        ("clauses", cmd_clauses, []),
+        ("clauses", cmd_clauses, [("name", {"nargs": "?", "metavar": "module-or-prefix"})]),
         ("find-break", cmd_find_break, [("--good", {"default": None}), ("--tests", {"default": "tests"})]),
         ("follow", cmd_follow, []),
         ("verify", cmd_verify, [("--agent", {"default": "p8"})]),

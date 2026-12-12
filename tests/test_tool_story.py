@@ -42,3 +42,14 @@ def test_a_project_from_a_name_alone_is_founded_by_its_cards(tmp_path):
     p8(root, "done", "7-first-cards", "--agent", "Ada")  # FND-8: the cuts are its work, and no other commit is asked for
     assert status(root) == ""
     p8(root, "claim", "shelf", "--agent", "Bram")
+
+def test_the_clauses_of_one_module_are_read_on_their_own(tmp_path):
+    """LIST-1: p8 clauses with a module or a prefix prints only its clauses and the count for them, and an unknown name is refused with the names there are."""
+    root = designed(tmp_path, "store,orders")
+    git(root, "commit", "--allow-empty", "-m", "design\n\nClause: STO-1: a row is read back\nClause: STO-2: rows are sorted\nClause: ORD-1: stock is reserved\nSupersedes: STO-2")
+    assert p8(root, "clauses") == "ORD-1   stock is reserved\nSTO-1   a row is read back\n2 live, 1 superseded\n"
+    only = "STO-1   a row is read back\n1 live, 1 superseded in STO\n"
+    assert p8(root, "clauses", "STO") == p8(root, "clauses", "store") == only
+    unknown = run(root, "clauses", "stock")
+    assert unknown.returncode == 1 and unknown.stdout == ""
+    assert "named stock" in unknown.stderr and "ORD, PRJ, STO" in unknown.stderr and "orders, project, store" in unknown.stderr
