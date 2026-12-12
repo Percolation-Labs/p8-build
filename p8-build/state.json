@@ -4,8 +4,8 @@
    "agent": "Dara",
    "card": "core-readme-live-page",
    "claimed": 1797094029.74,
-   "last_sign_minutes_ago": 0.2,
-   "minutes_in_hand": 6.3,
+   "last_sign_minutes_ago": 0.6,
+   "minutes_in_hand": 6.7,
    "minutes_left": null,
    "module": "core",
    "note": null,
@@ -22,8 +22,8 @@
    "agent": "Fay",
    "card": "founding-cards",
    "claimed": 1797093754.258,
-   "last_sign_minutes_ago": 0.2,
-   "minutes_in_hand": 10.9,
+   "last_sign_minutes_ago": 0.6,
+   "minutes_in_hand": 11.3,
    "minutes_left": null,
    "module": "tool",
    "note": "dry run through seven cards to green build; running stories",
@@ -41,8 +41,8 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 11.7,
-   "minutes_in_hand": 53.8,
+   "last_sign_minutes_ago": 12.0,
+   "minutes_in_hand": 54.2,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -58,8 +58,8 @@
    "agent": "Hal",
    "card": "release-in-the-docs",
    "claimed": 1797094319.255,
-   "last_sign_minutes_ago": 0.7,
-   "minutes_in_hand": 1.5,
+   "last_sign_minutes_ago": 1.1,
+   "minutes_in_hand": 1.9,
    "minutes_left": null,
    "module": "process",
    "note": "install followed, committing",
@@ -75,8 +75,8 @@
    "agent": "Eli",
    "card": "site-acceptance",
    "claimed": 1797094037.474,
-   "last_sign_minutes_ago": 2.7,
-   "minutes_in_hand": 6.2,
+   "last_sign_minutes_ago": 3.1,
+   "minutes_in_hand": 6.6,
    "minutes_left": null,
    "module": "site",
    "note": "committing, then the acceptance",
@@ -92,11 +92,11 @@
    "agent": "Ivy",
    "card": "state-in-one-file",
    "claimed": 1797092688.872,
-   "last_sign_minutes_ago": 6.4,
-   "minutes_in_hand": 28.7,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 29.1,
    "minutes_left": null,
    "module": "tool-record",
-   "note": "committing; p8 status waits on two lines in cli",
+   "note": "built and committed 350508f; waits on Nia for two cli lines, then acceptance of p8 status",
    "of": 6,
    "reason": "its need on .p8/schematic.json is unanswered",
    "state": "working",
@@ -104,15 +104,16 @@
    "surface": [
     "tool-record",
     "tool-export",
-    "tool-sync"
+    "tool-sync",
+    "tool-cli"
    ]
   },
   {
    "agent": "Gus",
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
-   "last_sign_minutes_ago": 1.4,
-   "minutes_in_hand": 19.5,
+   "last_sign_minutes_ago": 1.8,
+   "minutes_in_hand": 19.9,
    "minutes_left": null,
    "module": "tool-stories",
    "note": "kit runs the tool in-process from a prepared project: 48-56s cpu down to 33s",
@@ -127,23 +128,23 @@
   {
    "agent": "Cy",
    "card": "scratch-then-put",
-   "minutes_ago": 0.2,
+   "minutes_ago": 0.6,
    "state": "finished"
   }
  ],
  "faults": [
   "fault line: 10 files of the module site were edited in place in the shared folder and never put: core/site/board.js, core/site/index.html, core/site/main.js and 7 more. Its holder Eli opens them as they stand: p8 open site-acceptance <path>.",
   "fault line: 1 files of the module tool-stories were edited in place in the shared folder and never put: tests/story_kit.py. Its holder Gus opens them as they stand: p8 open verify-in-budget <path>.",
-  "fault line: the card founding-cards has been in the hands of Fay for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card release-acceptance has been in the hands of Abe for 53 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card state-in-one-file has been in the hands of Ivy for 28 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card founding-cards has been in the hands of Fay for 11 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card release-acceptance has been in the hands of Abe for 54 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card state-in-one-file has been in the hands of Ivy for 29 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card verify-in-budget has been in the hands of Gus for 19 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 67 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take .p8/contracts/philosophy.md --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 7,
-  "oldest_minutes": 67.4
+  "oldest_minutes": 67.7
  },
  "open_unheld": [],
  "project": "p8-build",
@@ -160,6 +161,6 @@
   "Hal",
   "Ivy"
  ],
- "written": 1797094410.4,
- "written_at": "2026-12-12 16:53:30 UTC"
+ "written": 1797094432.8,
+ "written_at": "2026-12-12 16:53:52 UTC"
 }

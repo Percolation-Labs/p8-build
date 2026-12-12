@@ -1,6 +1,7 @@
 {
  "extended": [
-  "tool-sync"
+  "tool-sync",
+  "tool-cli"
  ],
  "id": "state-in-one-file",
  "module": "tool-record",
@@ -9,7 +10,8 @@
  "surface": [
   "tool-record",
   "tool-export",
-  "tool-sync"
+  "tool-sync",
+  "tool-cli"
  ],
  "title": "The whole live state of a project is one file on the board branch and one command, so anyone can read it in a second without asking the coordinator"
 }
