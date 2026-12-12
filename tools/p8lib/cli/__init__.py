@@ -4,9 +4,9 @@ from __future__ import annotations
 import argparse, sys
 from typing import Callable
 
-from p8lib.gitio import Args, Json
+from p8lib.gitio import Args, Json, REMOTE, tip
 from p8lib.settings import cmd_set, cmd_settings
-from p8lib.sync import cmd_sync
+from p8lib.sync import cmd_sync, sync
 from p8lib.clauses import cmd_clauses
 from p8lib.check import cmd_check
 from p8lib.claim import (
@@ -19,6 +19,7 @@ from p8lib.delivery.scratch import cmd_drop, cmd_open, cmd_put
 from p8lib.delivery.view import cmd_try
 from p8lib.heliograph import cmd_hear, cmd_progress, cmd_say
 from p8lib.export import cmd_events, cmd_export_board, cmd_retro
+from p8lib.export.state import cmd_status
 
 Option = tuple[str, dict[str, Json]]  # one argument of a command, as argparse takes it
 
@@ -50,6 +51,7 @@ def board_commands() -> list[Command]:
         ("decide", cmd_decide, [A, ("--what", {"required": True}), ("--why", {"required": True})]),
         ("retro", cmd_retro, [("--close", {"action": "store_true"})]),
         ("sync", cmd_sync, []),
+        ("status", cmd_status, [("--json", {"action": "store_true"})]),
         ("export-board", cmd_export_board, []),
         ("events", cmd_events, []),
         ("audit", cmd_audit, []),
@@ -91,4 +93,9 @@ def main() -> None:
     cut = argv.index("--") if "--" in argv else len(argv)  # what follows -- is a command for p8 try, word for word
     a = p.parse_args(argv[:cut])
     a.command = argv[cut + 1:]
-    a.fn(a)
+    before = tip()
+    try:
+        a.fn(a)
+    finally:
+        if tip() not in (before, tip(REMOTE)):  # the command left an event origin lacks: it is pushed here, whatever the
+            sync()                               # command, so no command has to remember to and a reader is never behind

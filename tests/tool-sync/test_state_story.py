@@ -14,14 +14,15 @@ def state(origin: str) -> dict:
 
 def test_one_fetch_reads_who_is_working(tmp_path):
     """STATE-1: origin holds the whole state in one file, written in the commit of every event and by no other commit,
-    and an event from a command that never synced by itself reaches origin with the next sync."""
+    an event reaches origin whichever command made it, and p8 status says the same from local refs with no network."""
     a, origin = designed(tmp_path, "store,orders", origin=True), str(tmp_path / "origin.git")
     for card, who in (("store", "Ada"), ("orders", "Bram")):
         p8(a, "claim", card, "--agent", who)
         p8(a, "progress", card, "--agent", who, "--step", "2", "--of", "4", "--note", "half way")
-    p8(a, "need", "demo/orders/interface.py", "--agent", "Cal", "--why", "a count")
-    p8(a, "sync")
+    p8(a, "need", "demo/orders/interface.py", "--agent", "Cal", "--why", "a count")  # no sync of its own: the tool pushes it
     kept = state(origin)
+    said = subprocess.run([sys.executable, P8, "status"], cwd=a, capture_output=True, text=True, env=dict(ENV, P8_OFFLINE="1")).stdout
+    assert "2 agents working: Ada, Bram" in said and "step 2 of 4: half way" in said and "1 unclaimed needs" in said
     assert kept["working"] == ["Ada", "Bram"] and kept["needs_unclaimed"]["count"] == 1 and kept["trunk"]["commit"] == out(a, "rev-parse", "HEAD")
     assert [(h["agent"], h["card"], h["module"], h["step"], h["of"]) for h in kept["agents"]] == [("Bram", "orders", "orders", 2, 4), ("Ada", "store", "store", 2, 4)]
     assert out(origin, "log", "--format=%h", "p8-board", "--", "a/state.json").count("\n") + 1 == int(out(origin, "rev-list", "--count", "p8-board"))
