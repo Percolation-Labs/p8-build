@@ -116,12 +116,13 @@ def lines(s: State) -> list[str]:
         str(build["commit"])[:8], "passed" if build["passed"] else "failed")
     oldest = ", the oldest waiting %s minutes" % s["needs_unclaimed"]["oldest_minutes"] if s["needs_unclaimed"]["count"] else ""
     count = {k: sum(h["state"] == k for h in s["agents"]) for k in ("blocked", "silent", "finished")}
+    faults: list[str] = s["faults"]
     return (["%s: %d agents working%s. %d blocked, %d with no sign, %d just finished" % (s["project"], len(s["working"]),
              ": " + ", ".join(s["working"]) if s["working"] else "", count["blocked"], count["silent"], count["finished"])]
             + [agent_line(h) for h in s["agents"]]
             + ["%d open cards with no agent%s" % (len(s["open_unheld"]), ": " + ", ".join(s["open_unheld"]) if s["open_unheld"] else ""),
                "%d unclaimed needs%s" % (s["needs_unclaimed"]["count"], oldest)]
-            + s["faults"]
+            + faults
             + ["trunk at %s, %s" % (str(s["trunk"]["commit"])[:8], said), "state written %s" % s["written_at"]])
 
 def cmd_status(a: Args) -> None:
