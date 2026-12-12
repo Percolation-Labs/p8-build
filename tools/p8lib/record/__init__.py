@@ -4,7 +4,7 @@ from __future__ import annotations
 import hashlib, inspect, json, os, sys, time
 from typing import Callable
 
-from p8lib.gitio import BOARD, Json, P8DIR, PROJECT, ZERO, blob_at, git, is_ancestor, new_commit, tip
+from p8lib.gitio import BOARD, Json, OBJECTS, P8DIR, PROJECT, ZERO, blob_at, git, is_ancestor, line_from, new_commit, tip
 
 Card = dict[str, Json]          # one card as it is kept on the board
 
@@ -33,15 +33,10 @@ def board_commit(parent: str | None, files: dict[str, str], msg: str, who: str, 
     return new_commit(parent, {**files, **kept}, msg, who=who, when=when)
 
 def folder(at: str | None, name: str, changed: dict[str, str] | None = None) -> dict[str, Json]:
-    """Every JSON file directly in one folder of the board at a commit, by its name without .json, in two calls to
-    Git. changed holds files of that folder the commit does not carry yet, as blobs, and each is read on top of it."""
-    rows = [l.split("\t") for l in git("ls-tree", "--full-tree", at, name + "/", check=False).stdout.splitlines()] if at else []
-    out: dict[str, Json] = {}
-    if rows:
-        text, read, pos = git("cat-file", "--batch", inp="".join(meta.split()[2] + "\n" for meta, _ in rows)).stdout, json.JSONDecoder(), 0
-        for _, path in rows:
-            pos = text.index("\n", len(text) - len(text[pos:].lstrip())) + 1  # past the line Git puts before each file
-            out[os.path.basename(path)[:-5]], pos = read.raw_decode(text, pos)
+    """Every JSON file directly in one folder of the board at a commit, by its name without .json. changed holds files
+    of that folder the commit does not carry yet, as blobs, and each is read on top of it."""
+    held = {f: sha for f, (_, sha) in OBJECTS.entries("%s:%s" % (at, name)).items()} if at else {}
+    out: dict[str, Json] = {f[:-5]: json.loads(git("cat-file", "-p", sha).stdout) for f, sha in held.items() if f.endswith(".json")}
     for path, sha in (changed or {}).items():
         if os.path.dirname(path) == name and path.endswith(".json"):
             out[os.path.basename(path)[:-5]] = json.loads(git("cat-file", "-p", sha).stdout)
@@ -119,7 +114,10 @@ def kept(name: str, at: str, keep: bool, read: Callable[[str], list[Json]]) -> l
 def events_in(commits: str) -> list[Event]:
     """The messages for this project in a range of the board's history, oldest first."""
     out: list[Event] = []
-    for body in git("log", "--reverse", "--format=%b%x00", commits).stdout.split("\x00"):
+    old, _, new = commits.partition("..")
+    line = line_from(old, new) if new else None  # since the last event there are a few commits at most
+    bodies = git("log", "--reverse", "--format=%b%x00", commits).stdout.split("\x00") if line is None else [m.partition("\n\n")[2] for m in line]
+    for body in bodies:
         body = body.strip()
         if body.startswith("{"):
             e = json.loads(body.splitlines()[0])

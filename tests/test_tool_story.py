@@ -55,14 +55,22 @@ def test_the_clauses_of_one_module_are_read_on_their_own(tmp_path):
     assert "named stock" in unknown.stderr and "ORD, PRJ, STO" in unknown.stderr and "orders, project, store" in unknown.stderr
 
 
-def test_the_real_git_is_found_past_the_stand_in(tmp_path):
-    """GIT-9: where /usr/bin/git only stands in for the real git, the tool puts the real one just before it on PATH and moves nothing else."""
+def test_the_real_git_is_found_past_the_stand_in(tmp_path, monkeypatch):
+    """GIT-9: where /usr/bin/git only stands in for the real git, the tool puts the real one just before it on PATH and moves nothing else.
+    With GIT-10: an event on the board takes at most eight starts of Git, and what the tool writes itself is sound to Git."""
     root, real = designed(tmp_path), tmp_path / "dev" / "usr" / "bin"
     real.mkdir(parents=True); (real / "git").write_text("")
     ask = ("import sys; sys.path.insert(0, %r); from p8lib.gitio import past_the_stand_in as p; d = sys.argv[1:]; "
            "print(p('/mine:/usr/bin:/bin', d)); print(p('/mine:/usr/bin:/bin', ['/none'])); print(p('/mine:/bin', d))" % os.path.dirname(P8))
     said = subprocess.run([sys.executable, "-c", ask, "/none", str(tmp_path / "dev")], cwd=root, capture_output=True, text=True, env=ENV)
     assert said.stdout.splitlines() == ["/mine:%s:/usr/bin:/bin" % real, "/mine:/usr/bin:/bin", "/mine:/bin"], said.stderr
+    p8(root, "claim", "store", "--agent", "Ada")
+    monkeypatch.setenv("GIT_TRACE", str(tmp_path / "starts"))  # Git writes a line here for each start of itself
+    p8(root, "need", "demo/orders/interface.py", "--agent", "Ada", "--why", "a total")
+    monkeypatch.delenv("GIT_TRACE")
+    starts = [l.split("git ", 1)[1] for l in (tmp_path / "starts").read_text().splitlines() if "built-in: git " in l]
+    assert len(starts) <= 8, "\n".join(starts)
+    git(root, "fsck", "--strict")
 
 
 def test_imports_follow_declared_homes_and_explicit_files(tmp_path):
