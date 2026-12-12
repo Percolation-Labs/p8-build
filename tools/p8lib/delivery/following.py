@@ -8,7 +8,7 @@ from p8lib.record import event
 from p8lib.sync import has_origin
 from p8lib.delivery.drawing import PATH, cards_kept
 from p8lib.delivery.landing import Arrival, hashes, land, landing
-from p8lib.delivery.scratch import SCRATCH, ledger
+from p8lib.delivery.scratch import SCRATCH, cards, ledger
 
 def waiting(mine: str, theirs: str) -> list[str]:
     """The local commits whose change main on origin does not hold yet, oldest first. A rebase lands a commit as a
@@ -45,10 +45,13 @@ def arriving(mine: str, new: str) -> list[Change]:
             out.append((path, int(mode, 8), None if set(old) == {"0"} else old, None if set(blob) == {"0"} else blob))
     return out
 
-def opened() -> dict[str, str]:
-    """Every file some card has open in its scratch space, from the top of the repository, with the card."""
+def opened() -> dict[str, tuple[str, str | None]]:
+    """Every file a card in someone's hands has open, from the top of the repository, with the card and its holder.
+    A lease belongs to a holder and ends with the holding: a card that is done, parked or waiting on the board with
+    nobody on it holds nothing, so the copies it left in its scratch space never stop the trunk arriving."""
     names = [f[:-5] for f in (os.listdir(SCRATCH) if os.path.isdir(SCRATCH) else []) if f.endswith(".json")]
-    return {PREFIX + p: card for card in names for p in ledger(card)}
+    live = {cid: c.get("owner") for cid, c in cards().items() if c.get("status") == "doing"}
+    return {PREFIX + p: (card, live[card]) for card in names if card in live for p in ledger(card)}
 
 def in_the_way(found: list[Change]) -> list[str]:
     """One line for each arriving file that may not be written: a card has it open, or the shared folder holds a
@@ -57,7 +60,8 @@ def in_the_way(found: list[Change]) -> list[str]:
     out: list[str] = []
     for path, _, old, blob in found:
         if path in held:
-            out.append("%s: open in the scratch space of card %s" % (path, held[path]))
+            card, holder = held[path]
+            out.append("%s: %s has it open on card %s" % (path, holder or "an agent", card))
         elif now[path] not in (old, blob):
             out.append("%s: the shared folder holds a version that is not committed" % path)
     return out
@@ -76,7 +80,8 @@ def follow_main(mine: str, theirs: str) -> None:
         bad = in_the_way(found)
         if bad:
             print("\n".join(bad))
-            sys.exit("p8: nothing was moved. Commit or put what is in hand, then follow. The trunk's files arrive all together or not at all.")
+            sys.exit("p8: nothing was moved. Commit or put what is in hand, then follow. The trunk's files arrive all together or "
+                     "not at all. A card whose agent has stopped is handed back with p8 hand-back, which gives up what it held.")
         land([Arrival(path, content(blob) if blob else None, mode) for path, mode, _, blob in found], TOP)
         git("update-ref", "-m", "p8 follow", "HEAD", new, mine)
         if found:

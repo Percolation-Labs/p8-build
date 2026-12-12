@@ -49,6 +49,14 @@ def left_open(card: str) -> list[str]:
     return ["%d files are still open in the scratch space of the agent before you, untouched in the shared folder: %s"
             % (len(book), space(card))] if book else []
 
+def say_what_stays_open(card: str) -> None:
+    """What a card handed back still has open, for whoever takes it next. The copies stay: a hand-back may come
+    mid-edit. They hold nobody's module, because a lease ends with the holding."""
+    still = sorted(ledger(card))
+    if still:
+        print("%d file(s) stay open in its scratch space for whoever takes it next: %s. They hold nobody's module now."
+              % (len(still), ", ".join(still)))
+
 def hand_back(a: Args, sign: Json) -> None:
     """Give a card back to the board: open, with no holder, and its modules free for the next agent. Its holder may do
     it at any time, and anyone may once that holder has given no sign past flow.card_minutes, which p8 status measures.
@@ -70,6 +78,7 @@ def hand_back(a: Args, sign: Json) -> None:
         c.pop(gone, None)
     if not write_card(a.card, c, sha, BACK, agent=a.agent, **back):
         sys.exit("p8: the card changed while it was handed back, try again")
+    say_what_stays_open(a.card)
     sync()
     print("%s is back on the board: open, with no holder, and the modules %s free. %s held it and left it at %s. A hand-back is no "
           "fault by itself; the card now waits for an agent. Put the next one on it: p8 claim %s --agent <agent>" % (
