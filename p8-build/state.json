@@ -4,8 +4,8 @@
    "agent": "Dara",
    "card": "core-readme-live-page",
    "claimed": 1797094029.74,
-   "last_sign_minutes_ago": 0.6,
-   "minutes_in_hand": 6.7,
+   "last_sign_minutes_ago": 0.7,
+   "minutes_in_hand": 6.8,
    "minutes_left": null,
    "module": "core",
    "note": null,
@@ -22,8 +22,8 @@
    "agent": "Fay",
    "card": "founding-cards",
    "claimed": 1797093754.258,
-   "last_sign_minutes_ago": 0.6,
-   "minutes_in_hand": 11.3,
+   "last_sign_minutes_ago": 0.7,
+   "minutes_in_hand": 11.4,
    "minutes_left": null,
    "module": "tool",
    "note": "dry run through seven cards to green build; running stories",
@@ -41,8 +41,8 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 12.0,
-   "minutes_in_hand": 54.2,
+   "last_sign_minutes_ago": 12.2,
+   "minutes_in_hand": 54.3,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -58,8 +58,8 @@
    "agent": "Hal",
    "card": "release-in-the-docs",
    "claimed": 1797094319.255,
-   "last_sign_minutes_ago": 1.1,
-   "minutes_in_hand": 1.9,
+   "last_sign_minutes_ago": 1.2,
+   "minutes_in_hand": 2.0,
    "minutes_left": null,
    "module": "process",
    "note": "install followed, committing",
@@ -75,8 +75,8 @@
    "agent": "Eli",
    "card": "site-acceptance",
    "claimed": 1797094037.474,
-   "last_sign_minutes_ago": 3.1,
-   "minutes_in_hand": 6.6,
+   "last_sign_minutes_ago": 3.2,
+   "minutes_in_hand": 6.7,
    "minutes_left": null,
    "module": "site",
    "note": "committing, then the acceptance",
@@ -92,8 +92,8 @@
    "agent": "Ivy",
    "card": "state-in-one-file",
    "claimed": 1797092688.872,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 29.1,
+   "last_sign_minutes_ago": 0.1,
+   "minutes_in_hand": 29.2,
    "minutes_left": null,
    "module": "tool-record",
    "note": "built and committed 350508f; waits on Nia for two cli lines, then acceptance of p8 status",
@@ -112,8 +112,8 @@
    "agent": "Gus",
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
-   "last_sign_minutes_ago": 1.8,
-   "minutes_in_hand": 19.9,
+   "last_sign_minutes_ago": 1.9,
+   "minutes_in_hand": 20.0,
    "minutes_left": null,
    "module": "tool-stories",
    "note": "kit runs the tool in-process from a prepared project: 48-56s cpu down to 33s",
@@ -128,7 +128,7 @@
   {
    "agent": "Cy",
    "card": "scratch-then-put",
-   "minutes_ago": 0.6,
+   "minutes_ago": 0.7,
    "state": "finished"
   }
  ],
@@ -138,19 +138,19 @@
   "fault line: the card founding-cards has been in the hands of Fay for 11 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-acceptance has been in the hands of Abe for 54 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card state-in-one-file has been in the hands of Ivy for 29 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card verify-in-budget has been in the hands of Gus for 19 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card verify-in-budget has been in the hands of Gus for 20 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 67 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take .p8/contracts/philosophy.md --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 7,
-  "oldest_minutes": 67.7
+  "oldest_minutes": 67.9
  },
  "open_unheld": [],
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "76be8e3d7b4f52fab8ca69ff96777d0224ec08a8",
+  "commit": "025971e21d9a835e2cc99507105583b2df15d435",
   "subject": "tool: a project made from a name alone opens with its founding as seven cards, and the person accepts it before any building card is claimed"
  },
  "working": [
@@ -161,6 +161,6 @@
   "Hal",
   "Ivy"
  ],
- "written": 1797094432.8,
- "written_at": "2026-12-12 16:53:52 UTC"
+ "written": 1797094440.5,
+ "written_at": "2026-12-12 16:54:00 UTC"
 }
