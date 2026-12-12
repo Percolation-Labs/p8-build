@@ -25,6 +25,18 @@ Run it from the top of the repository, over the work since the last `verificatio
 2. Judge every agent rule, in order, reading as little as its `how` allows.
 3. For each agent rule, ask whether a command could now settle it. If so, say so in a finding of its own.
 
+## The skills against the clauses
+
+A clause wins over a skill, and the philosophy wins over a skill, so a skill that says the opposite of one is a defect and an agent that follows it does the wrong thing. Nothing in the tool can read that, so the verifier reads it.
+
+Run it once per change to `skills/`, not every round: `git log --format=%h -1 -- skills` against the commit of the last verification.
+
+1. Read every live clause (`p8 clauses`) and the philosophy's statements once. They are short.
+2. Read each changed skill. For each line that tells an agent what to do, ask whether a clause or a statement says the opposite, or forbids what the line asks for.
+3. A contradiction is a finding that names both: the skill's line and the clause or statement it contradicts. The clause stands; the skill is wrong.
+
+What a contradiction looks like, from the case that made this rule: `skills/settings.md` said "You never change a setting. A person does." SET-8 says a setting is a decision an agent takes without waiting for a person, and SUP-1 says an agent that meets something unclear decides and carries on. The skill told an agent to wait where the clauses told it never to.
+
 ## Reporting
 
 - One message per finding: `p8 say finding --agent <you> --text "<what you saw>" rule=<number> where=<commit, file or card>`.
