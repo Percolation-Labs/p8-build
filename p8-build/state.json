@@ -10,8 +10,8 @@
    "module": "pack",
    "note": null,
    "of": null,
-   "reason": null,
-   "state": "working",
+   "reason": "its need on core/src/stage/stage.ml is unanswered",
+   "state": "blocked",
    "step": null,
    "surface": [
     "pack",
@@ -22,7 +22,7 @@
    "agent": "Ivy",
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 0.9,
+   "last_sign_minutes_ago": 1.0,
    "minutes_in_hand": 12.3,
    "minutes_left": null,
    "module": "tool-record",
@@ -41,7 +41,7 @@
    "card": "release-acceptance",
    "claimed": 1797091180.644,
    "last_sign_minutes_ago": 8.9,
-   "minutes_in_hand": 81.4,
+   "minutes_in_hand": 81.5,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -68,7 +68,7 @@
   {
    "agent": "Gus",
    "card": "fewer-git-starts",
-   "minutes_ago": 2.8,
+   "minutes_ago": 2.9,
    "state": "finished"
   },
   {
@@ -81,11 +81,11 @@
  "faults": [
   "fault line: the card cost-flat-with-age has been in the hands of Ivy for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-acceptance has been in the hands of Abe for 81 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 3 needs on no named file, in no module, unclaimed for 94 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae."
+  "fault line: 3 needs on no named file, in no module, unclaimed for 95 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae."
  ],
  "needs_unclaimed": {
-  "count": 8,
-  "oldest_minutes": 94.9
+  "count": 9,
+  "oldest_minutes": 95.0
  },
  "open_unheld": [],
  "project": "p8-build",
@@ -96,9 +96,8 @@
  },
  "working": [
   "Abe",
-  "Eli",
   "Ivy"
  ],
- "written": 1797096066.1,
- "written_at": "2026-12-12 17:21:06 UTC"
+ "written": 1797096069.1,
+ "written_at": "2026-12-12 17:21:09 UTC"
 }
