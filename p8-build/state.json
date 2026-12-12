@@ -5,13 +5,13 @@
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
    "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 59.5,
+   "minutes_in_hand": 59.6,
    "minutes_left": null,
    "module": "ci",
    "note": "macOS 12 of 14; browser home fixed, trunk trace carded",
    "of": 3,
    "reason": "its need on tools/p8lib/check/__init__.py is unanswered",
-   "state": "blocked",
+   "state": "working",
    "step": 2,
    "surface": [
     "ci"
@@ -20,7 +20,7 @@
   {
    "agent": "Cy",
    "card": "needs-tool-delivery",
-   "minutes_ago": 7.0,
+   "minutes_ago": 7.1,
    "state": "finished"
   }
  ],
@@ -29,8 +29,8 @@
   "fault line: 3 needs on no named file, in no module, unclaimed for 168 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 63 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 62 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take README.md --agent <you>",
-  "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 77 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/README.md --agent <you>",
-  "fault line: 1 need on core/src/git/git.mli, in the module git, which nobody holds, unclaimed for 77 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/git/git.mli --agent <you>",
+  "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 78 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/README.md --agent <you>",
+  "fault line: 1 need on core/src/git/git.mli, in the module git, which nobody holds, unclaimed for 78 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/git/git.mli --agent <you>",
   "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 73 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/stage/stage.ml --agent <you>",
   "fault line: 2 needs on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Abe, Dara. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on core/test/stage/test_stage.ml, in the module stage, which nobody holds, unclaimed for 38 minutes, past the 10 of flow.card_minutes. Asked by Abe. Take it: p8 take core/test/stage/test_stage.ml --agent <you>",
@@ -41,7 +41,7 @@
  ],
  "needs_unclaimed": {
   "count": 18,
-  "oldest_minutes": 168.1
+  "oldest_minutes": 168.2
  },
  "open_unheld": [],
  "project": "p8-build",
@@ -50,7 +50,9 @@
   "commit": "26158535e31bd05435608377af4d29d8a3cf8fb5",
   "subject": "ci: the browsers path is named where a job may read it, so the host loads the workflow again"
  },
- "working": [],
- "written": 1797100455.6,
- "written_at": "2026-12-12 18:34:15 UTC"
+ "working": [
+  "Abe"
+ ],
+ "written": 1797100463.0,
+ "written_at": "2026-12-12 18:34:22 UTC"
 }
