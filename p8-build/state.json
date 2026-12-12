@@ -18,15 +18,15 @@
    "surface": [
     "process"
    ],
-   "worked": 42.7
+   "worked": 42.8
   },
   {
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797106384.977,
-   "last_sign_minutes_ago": 75.4,
+   "last_sign_minutes_ago": 75.5,
    "machine": 2.9,
-   "minutes_in_hand": 77.8,
+   "minutes_in_hand": 77.9,
    "minutes_left": null,
    "module": "ci",
    "note": "install.sh bare path proved against the real v0.0.7, formula delivery proved against a bare origin, acceptance 14 of 14, branch pr/install-without-a-version pushed",
@@ -39,11 +39,31 @@
     "ci"
    ],
    "worked": 75.0
+  },
+  {
+   "agent": "Rex",
+   "card": "verified-work-goes",
+   "claimed": 1797111058.574,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "skills",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.1,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "skills"
+   ],
+   "worked": 0.0
   }
  ],
  "faults": [
   "fault line: the card a-default-matches-its-skill has been in the hands of coord for 43 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card install-without-a-version has been in the hands of Ida for 145 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card install-without-a-version has been in the hands of Ida for 146 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-file-p8-wrote-is-not-an-edit is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-new-project-gets-rules-that-can-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card init-in-a-folder-with-work-in-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -54,7 +74,6 @@
   "fault line: the card the-core-tracer-names-nobody-it-cannot-prove is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-launcher-refuses-an-old-python is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card verified-work-goes is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 344 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/rules.json, held by coord on card a-default-matches-its-skill, unclaimed for 240 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 3 needs on .p8/schematic.json, held by coord on card a-default-matches-its-skill, unclaimed for 145 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
@@ -64,7 +83,7 @@
   "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 82 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 153 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 58 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 55 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 64 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 141 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 149 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
@@ -88,7 +107,6 @@
   "the-core-tracer-names-nobody-it-cannot-prove",
   "the-launcher-refuses-an-old-python",
   "the-tool-judges-its-own-modules",
-  "verified-work-goes",
   "where-the-macos-minutes-go"
  ],
  "processors": 10,
@@ -99,7 +117,9 @@
   "commit": "4dc480901789db3307282acf14ce7271533df7b6",
   "subject": "card: the skills say that verified work is delivered without asking for a go"
  },
- "working": [],
- "written": 1797111055.2,
- "written_at": "2026-12-12 21:30:55 UTC"
+ "working": [
+  "Rex"
+ ],
+ "written": 1797111058.6,
+ "written_at": "2026-12-12 21:30:58 UTC"
 }
