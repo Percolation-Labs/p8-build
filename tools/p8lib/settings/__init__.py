@@ -7,6 +7,8 @@ from p8lib.gitio import Args, Json, ROOT
 from p8lib.record import event
 
 COMMANDS = "a list of shell commands"
+FILE_KINDS: list[str] = ["json", "lock"]  # the closed list of kinds of file that may be left out of the cap on lines
+KINDS = "a list of kinds of file, each one of: " + ", ".join(FILE_KINDS)
 PARAMS: dict[str, dict[str, Json]] = {
     "delivery.pull_requests": {"default": True, "choices": [True, False],
         "means": "true: work reaches main on origin only through a pull request written as an ADR. false: push straight to main.",
@@ -21,8 +23,8 @@ PARAMS: dict[str, dict[str, Json]] = {
         "means": "the longest the project's tests may take on a contributor's own machine. Local verification is the contributor's job, so it has to be quick.",
         "enforced": "p8 verify fails over the budget, and p8 pr refuses work that was not verified"},
     "testing.cap_per_surface": {"default": 6, "choices": "a whole number",
-        "means": "how many tests may gate one surface",
-        "enforced": "p8 check fails a surface over the cap"},
+        "means": "how many tests may gate one surface. A test gates the module whose home folder it sits in",
+        "enforced": "p8 check fails every module with more tracked tests than the cap, wherever its tests are kept"},
     "verify.commands": {"default": ["python3 -B -m pytest -q -p no:cacheprovider tests"], "choices": COMMANDS,
         "means": "what verification runs for this project, each in the project's folder of a clean copy of the committed work",
         "enforced": "p8 verify and p8 commit run every command, and one that fails means the work is not verified"},
@@ -37,8 +39,11 @@ PARAMS: dict[str, dict[str, Json]] = {
     "quality.max_branches": {"default": 10, "choices": "a whole number",
         "means": "the most branches a function may have", "enforced": "p8 check"},
     "quality.max_file_lines": {"default": 300, "choices": "a whole number",
-        "means": "the longest a source file may be. Small files let several agents work at once, and one big file is a queue",
-        "enforced": "p8 check fails a source file over the cap"},
+        "means": "the longest a file may be: code, a page, a document, any text. Small files let several agents work at once, and one big file is a queue",
+        "enforced": "p8 check fails every tracked text file over the cap, except the kinds in quality.uncapped_kinds"},
+    "quality.uncapped_kinds": {"default": ["json", "lock"], "choices": KINDS,
+        "means": "the kinds of file the cap on lines leaves out, because a tool writes them as data and nobody splits them by hand. An empty list caps every text file",
+        "enforced": "p8 check reads it, and p8 set refuses a kind outside the closed list"},
 }
 
 def config_path(root: str | None = None) -> str:
@@ -51,9 +56,12 @@ def raw_config(root: str | None = None) -> Json:
     return json.load(open(p)) if os.path.exists(p) else {}
 
 def allowed(value: Json, choices: Json) -> bool:
-    """Whether a value is one a setting may take: one of a closed list, a list of commands, or a whole number above zero."""
+    """Whether a value is one a setting may take: one of a closed list, a list of kinds of file, a list of commands,
+    or a whole number above zero."""
     if isinstance(choices, list):
         return value in choices
+    if choices == KINDS:
+        return isinstance(value, list) and all(k in FILE_KINDS for k in value)
     if choices == COMMANDS:
         return isinstance(value, list) and all(isinstance(c, str) and c.strip() for c in value)
     return isinstance(value, int) and not isinstance(value, bool) and value > 0
