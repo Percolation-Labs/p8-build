@@ -4,9 +4,9 @@
    "agent": "courier",
    "card": "a-need-can-be-taken-by-id",
    "claimed": 1797114870.431,
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "machine": 0.0,
-   "minutes_in_hand": 0.6,
+   "minutes_in_hand": 0.7,
    "minutes_left": null,
    "module": "tool-record",
    "note": "Ownership acquired; extend take by stable need id and preserve board CAS",
@@ -20,15 +20,15 @@
     "tool-cli",
     "tool-claim"
    ],
-   "worked": 0.6
+   "worked": 0.7
   },
   {
    "agent": "mapper",
    "card": "imports-follow-the-schematic",
    "claimed": 1797114353.856,
-   "last_sign_minutes_ago": 1.7,
-   "machine": 0.0,
-   "minutes_in_hand": 9.2,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 1.5,
+   "minutes_in_hand": 9.4,
    "minutes_left": null,
    "module": "tool-check",
    "note": "Both original ownership fault and nested private interface bypass caught; ready to verify",
@@ -41,13 +41,13 @@
     "tool-check",
     "tool-stories"
    ],
-   "worked": 9.2
+   "worked": 7.9
   },
   {
    "agent": "Tam",
    "card": "the-workspace-tidies-what-ended",
    "machine": 1.8,
-   "minutes_ago": 1.7,
+   "minutes_ago": 1.9,
    "minutes_in_hand": 13.8,
    "staffed": 0.6,
    "state": "finished",
@@ -57,7 +57,7 @@
    "agent": "coord",
    "card": "a-lease-expires-and-can-be-taken",
    "machine": 2.3,
-   "minutes_ago": 2.1,
+   "minutes_ago": 2.3,
    "minutes_in_hand": 13.5,
    "staffed": 0.5,
    "state": "finished",
@@ -80,10 +80,10 @@
   "fault line: the card the-launcher-refuses-an-old-python is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card where-the-macos-minutes-go is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 5 needs on no named file, in no module, unclaimed for 408 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
+  "fault line: 5 needs on no named file, in no module, unclaimed for 409 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 304 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 3 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 209 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 193 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
+  "fault line: 3 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 210 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 194 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 144 minutes, past the 10 of flow.card_minutes. Asked by Jo. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 193 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
   "fault line: 1 need on tests/test_tool_story.py, held by mapper on card imports-follow-the-schematic, unclaimed for 146 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
@@ -96,7 +96,7 @@
  ],
  "needs_unclaimed": {
   "count": 23,
-  "oldest_minutes": 409.0
+  "oldest_minutes": 409.1
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -128,6 +128,6 @@
   "courier",
   "mapper"
  ],
- "written": 1797114906.9,
- "written_at": "2026-12-12 22:35:06 UTC"
+ "written": 1797114915.2,
+ "written_at": "2026-12-12 22:35:15 UTC"
 }
