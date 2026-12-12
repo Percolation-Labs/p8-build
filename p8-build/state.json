@@ -4,9 +4,9 @@
    "agent": "coord",
    "card": "a-default-matches-its-skill",
    "claimed": 1797108421.778,
-   "last_sign_minutes_ago": 11.4,
+   "last_sign_minutes_ago": 11.8,
    "machine": 1.2,
-   "minutes_in_hand": 15.5,
+   "minutes_in_hand": 15.9,
    "minutes_left": null,
    "module": "process",
    "note": null,
@@ -18,15 +18,15 @@
    "surface": [
     "process"
    ],
-   "worked": 14.3
+   "worked": 14.7
   },
   {
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797106384.977,
-   "last_sign_minutes_ago": 47.0,
+   "last_sign_minutes_ago": 47.4,
    "machine": 2.9,
-   "minutes_in_hand": 49.4,
+   "minutes_in_hand": 49.8,
    "minutes_left": null,
    "module": "ci",
    "note": "install.sh bare path proved against the real v0.0.7, formula delivery proved against a bare origin, acceptance 14 of 14, branch pr/install-without-a-version pushed",
@@ -38,15 +38,15 @@
    "surface": [
     "ci"
    ],
-   "worked": 46.6
+   "worked": 47.0
   },
   {
    "agent": "Rex",
    "card": "pr-takes-a-bare-name",
    "claimed": 1797109200.475,
-   "last_sign_minutes_ago": 2.5,
+   "last_sign_minutes_ago": 2.9,
    "machine": 0.0,
-   "minutes_in_hand": 2.5,
+   "minutes_in_hand": 2.9,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -58,15 +58,15 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 2.5
+   "worked": 2.9
   },
   {
    "agent": "Sid",
    "card": "the-site-carries-no-home-folder",
    "claimed": 1797109344.538,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.5,
    "machine": 0.0,
-   "minutes_in_hand": 0.1,
+   "minutes_in_hand": 0.5,
    "minutes_left": null,
    "module": "book",
    "note": null,
@@ -80,7 +80,7 @@
     "db",
     "proc"
    ],
-   "worked": 0.1
+   "worked": 0.5
   }
  ],
  "faults": [
@@ -89,28 +89,29 @@
   "fault line: the card a-new-project-gets-rules-that-can-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card init-in-a-folder-with-work-in-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card the-blocked-story-fails-without-its-fix is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-board-folds-what-is-finished is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-core-tracer-names-nobody-it-cannot-prove is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-launcher-refuses-an-old-python is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 316 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
-  "fault line: 1 need on .p8/rules.json, held by coord on card a-default-matches-its-skill, unclaimed for 211 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, held by coord on card a-default-matches-its-skill, unclaimed for 212 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 3 needs on .p8/schematic.json, held by coord on card a-default-matches-its-skill, unclaimed for 117 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on README.md, held by coord on card a-default-matches-its-skill, unclaimed for 101 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
-  "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Jo. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
+  "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 52 minutes, past the 10 of flow.card_minutes. Asked by Jo. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, held by coord on card a-default-matches-its-skill, unclaimed for 101 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
-  "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 124 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 125 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Rex on card pr-takes-a-bare-name, unclaimed for 30 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Rex on card pr-takes-a-bare-name, unclaimed for 26 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 36 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 112 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 113 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 121 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
   "fault line: the card install-without-a-version is in the hands of Ida, with no sign from Ida for 47 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
   "count": 21,
-  "oldest_minutes": 316.4
+  "oldest_minutes": 316.8
  },
  "open_unheld": [
   "a-file-p8-wrote-is-not-an-edit",
@@ -121,6 +122,7 @@
   "one-count-of-the-founding-cards",
   "reading-output-means-handling-failure",
   "refuse-is-the-default",
+  "the-blocked-story-fails-without-its-fix",
   "the-board-folds-what-is-finished",
   "the-budget-is-really-load-proof",
   "the-core-tracer-names-nobody-it-cannot-prove",
@@ -133,13 +135,13 @@
  "serves": 10,
  "trunk": {
   "build": null,
-  "commit": "136a49e3525b2f88f85b2d46a9260e146f47f753",
-  "subject": "tool-claim: an agent that said it was blocked and then stopped can be relieved"
+  "commit": "3cb045597cfa2a0f927985f69abeb8697bab4801",
+  "subject": "card: the story of BACK-2 fails on the tool before BACK-2"
  },
  "working": [
   "Rex",
   "Sid"
  ],
- "written": 1797109351.9,
- "written_at": "2026-12-12 21:02:31 UTC"
+ "written": 1797109375.6,
+ "written_at": "2026-12-12 21:02:55 UTC"
 }
