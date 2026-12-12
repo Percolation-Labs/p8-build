@@ -2063,6 +2063,16 @@
     "tool-delivery"
    ],
    "accept": "a follow started during a commit waits or refuses, and what is verified is what lands (77, 51)"
+  },
+  {
+   "id": "put-judges-the-caps",
+   "module": "tool-delivery",
+   "title": "a file over the caps is named before it reaches the shared folder",
+   "surface": [
+    "tool-delivery",
+    "tool-check"
+   ],
+   "accept": "p8 put refuses a function over the caps, and p8 check says which open files it did not read (71)"
   }
  ]
 }
