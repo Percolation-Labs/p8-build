@@ -766,16 +766,38 @@ def replayed_on(onto: str, later: list[str]) -> str:
         new = git("commit-tree", tree_of(c), "-p", new, "-m", git("log", "-1", "--format=%B", c).stdout, env=identity_of(c)).stdout.strip()
     return new
 
+def unlanded(ref: str) -> list[str]:
+    """The commits of a branch that change a file and whose change main on origin does not hold. A rebase lands a
+    commit as a new one, so a change is matched by what it does to the files, never by its hash."""
+    extra = [l[2:] for l in git("cherry", "refs/remotes/origin/main", ref).stdout.splitlines() if l.startswith("+")]
+    return [c for c in extra if git("diff-tree", "-r", "--root", "--no-commit-id", "--name-only", c).stdout.strip()]
+
+def landed_branches() -> list[str]:
+    """The pr/* branches on origin that main on origin now holds in full."""
+    git("fetch", "-q", "--prune", "origin", "+refs/heads/pr/*:refs/remotes/origin/pr/*", check=False)
+    refs = git("for-each-ref", "--format=%(refname)", "refs/remotes/origin/pr/").stdout.split()
+    return [r[len("refs/remotes/origin/"):] for r in refs if not unlanded(r)]
+
+def say_landed() -> None:
+    landed = landed_branches()
+    if landed:
+        print("fully in main on origin: %s. p8 does not delete a branch on origin. A person may." % ", ".join(landed))
+
 def cmd_follow(a: Args) -> None:
     """Bring the workspace's main in step with main on origin after a pull request has landed.
-    No working file is touched. Local commits that origin does not have yet are replayed on top."""
+    No working file is touched. Local commits that origin does not have yet are replayed on top.
+    It ends by naming the pr/* branches on origin that main now holds in full."""
     if not has_origin():
         sys.exit("p8: no origin to follow")
     git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")
     mine, theirs = commit_at("HEAD"), commit_at("refs/remotes/origin/main")
     if mine == theirs or is_ancestor(theirs, mine):
         print("main already holds everything on origin")
-        return
+    else:
+        follow_main(mine, theirs)
+    say_landed()
+
+def follow_main(mine: str, theirs: str) -> None:
     later = undelivered(mine, theirs)
     new = replayed_on(theirs, later)
     if tree_of(new) != tree_of(mine):
