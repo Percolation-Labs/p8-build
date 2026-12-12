@@ -1,26 +1,6 @@
 {
  "agents": [
   {
-   "agent": "courier",
-   "card": "composition-arrows",
-   "claimed": 1797114643.528,
-   "last_sign_minutes_ago": 0.0,
-   "machine": 0.0,
-   "minutes_in_hand": 0.4,
-   "minutes_left": null,
-   "module": "project",
-   "note": null,
-   "of": null,
-   "reason": null,
-   "staffed": 0.3,
-   "state": "working",
-   "step": null,
-   "surface": [
-    "project"
-   ],
-   "worked": 0.4
-  },
-  {
    "agent": "Tam",
    "card": "price-text",
    "claimed": 1797090298.756,
@@ -39,6 +19,16 @@
     "api"
    ],
    "worked": 406.2
+  },
+  {
+   "agent": "courier",
+   "card": "composition-arrows",
+   "machine": 0.0,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 0.4,
+   "staffed": 0.3,
+   "state": "finished",
+   "worked": 0.4
   }
  ],
  "faults": [
@@ -66,9 +56,7 @@
   "commit": "222bc1cbb89b8e97ef3c846a469cdd58c81236c1",
   "subject": "project: the composition root names every domain dependency"
  },
- "working": [
-  "courier"
- ],
- "written": 1797114669.9,
- "written_at": "2026-12-12 22:31:09 UTC"
+ "working": [],
+ "written": 1797114670.2,
+ "written_at": "2026-12-12 22:31:10 UTC"
 }
