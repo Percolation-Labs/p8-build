@@ -54,7 +54,7 @@
    "id": "R8",
    "rule": "A replaced word does not survive.",
    "judge": "machine",
-   "check": "git grep -ci trickle -- skills tools core .p8 | wc -l",
+   "check": "git grep -ci trickle -- skills tools core .p8 ':!.p8/rules.json' | wc -l",
    "expect": "0"
   },
   {
