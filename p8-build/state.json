@@ -4,8 +4,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 0.4,
-   "minutes_in_hand": 43.7,
+   "last_sign_minutes_ago": 0.6,
+   "minutes_in_hand": 43.9,
    "minutes_left": null,
    "module": "ci",
    "note": "macOS 12 of 14; browser home fixed, trunk trace carded",
@@ -20,7 +20,7 @@
   {
    "agent": "Jun",
    "card": "needs-tool-claim",
-   "minutes_ago": 0.0,
+   "minutes_ago": 0.2,
    "state": "finished"
   }
  ],
@@ -28,7 +28,7 @@
   "fault line: the card mac-acceptance has been in the hands of Abe for 43 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 152 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 47 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 46 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take README.md --agent <you>",
+  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 47 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 62 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/README.md --agent <you>",
   "fault line: 1 need on core/src/git/git.mli, in the module git, which nobody holds, unclaimed for 62 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/git/git.mli --agent <you>",
   "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 57 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/stage/stage.ml --agent <you>",
@@ -41,7 +41,7 @@
  ],
  "needs_unclaimed": {
   "count": 17,
-  "oldest_minutes": 152.3
+  "oldest_minutes": 152.5
  },
  "open_unheld": [],
  "project": "p8-build",
@@ -53,6 +53,6 @@
  "working": [
   "Abe"
  ],
- "written": 1797099509.5,
- "written_at": "2026-12-12 18:18:29 UTC"
+ "written": 1797099520.8,
+ "written_at": "2026-12-12 18:18:40 UTC"
 }
