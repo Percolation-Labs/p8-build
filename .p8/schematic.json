@@ -1698,6 +1698,15 @@
     "tool"
    ],
    "accept": "A person runs p8 init in a folder that already holds their work and their files and nested repositories stay out of the project's history"
+  },
+  {
+   "id": "a-file-p8-wrote-is-not-an-edit",
+   "module": "tool-delivery",
+   "title": "a file a p8 command wrote is recorded as put, so only a person's own in-place edit is named",
+   "surface": [
+    "tool-delivery"
+   ],
+   "accept": "A person sets edit.in_place to refuse, runs p8 set or p8 init, and the commit goes through instead of being refused over a file p8 wrote itself"
   }
  ]
 }
