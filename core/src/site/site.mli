@@ -22,7 +22,8 @@ type inputs = {
 }
 
 val data : inputs -> Jx.t
-(** Pure. The whole data value. See the README for its fields. *)
+(** Pure. The whole data value. See the README for its fields. The facts of the history and the last progress of
+    each card are read off the events once, so the cost is what the project holds and not cards times events. *)
 
 val files : string list
 (** The names written: [data.json], [data.js], [index.html]. *)

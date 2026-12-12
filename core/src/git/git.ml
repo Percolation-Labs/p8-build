@@ -59,14 +59,38 @@ let file_at dir ~rev ~path =
 let resolve dir rev = Result.to_option (one_line dir [ "rev-parse"; "-q"; "--verify"; rev ^ "^{commit}" ])
 let board_ref dir = find_ref dir "p8-board"
 
+(* [git cat-file --batch] answers each name on its input with a header line, <hash> <kind> <size>, then that many
+   bytes of the object and a newline. A name it cannot read is answered with one line that carries no size. An
+   answer cut short ends the reading, because nothing after it can be trusted to start where a header should. *)
+let parse_batch out =
+  let n = String.length out in
+  let rec go i acc =
+    match String.index_from_opt out i '\n' with
+    | None -> List.rev acc
+    | Some j -> (
+        match String.split_on_char ' ' (String.sub out i (j - i)) with
+        | [ _; _; size ] when int_of_string_opt size <> None ->
+            let size = int_of_string size in
+            if j + 1 + size > n then List.rev acc else go (j + 2 + size) (Some (String.sub out (j + 1) size) :: acc)
+        | _ -> go (j + 1) (None :: acc))
+  in
+  go 0 []
+
+(* One process reads every object asked for, so reading the board costs the same at one card as at four hundred. *)
+let blobs_at dir ~rev paths =
+  if paths = [] then []
+  else
+    let asked = String.concat "" (List.map (fun p -> rev ^ ":" ^ p ^ "\n") paths) in
+    parse_batch (Proc.run ~stdin:asked "git" [ "-C"; dir; "cat-file"; "--batch" ]).out
+
 let board_cards dir ~project =
   match board_ref dir with
   | None -> []
   | Some r ->
       let listing = git dir [ "ls-tree"; "--full-tree"; "--name-only"; r; project ^ "/cards/" ] in
       let paths = List.filter (fun p -> Filename.check_suffix p ".json") (String.split_on_char '\n' listing.out) in
-      let read path = Result.to_option (Jx.parse (git dir [ "cat-file"; "-p"; r ^ ":" ^ path ]).out) in
-      List.filter_map read (List.sort compare paths)
+      let read = function Some text -> Result.to_option (Jx.parse text) | None -> None in
+      List.filter_map read (blobs_at dir ~rev:r (List.sort compare paths))
 
 let event_of_body body =
   match String.split_on_char '\n' (String.trim body) with

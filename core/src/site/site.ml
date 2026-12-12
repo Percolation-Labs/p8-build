@@ -15,12 +15,25 @@ type inputs = {
   stated : bool;
 }
 
+(* What the page needs out of the event log, read once for the whole site. Building the facts is a pass over the
+   events for every card on the board, and so is finding a card's last progress, so a site that reads either per
+   card costs cards times events. Both are read here once and every card looks its own up. *)
+type history = { fact : (string, Jx.t) Hashtbl.t; progress : (string, Git.event) Hashtbl.t; test_runs : Jx.t list }
+
 let signal_branch = "p8-now"
 let str s = `String s
 let strs l = `List (List.map str l)
 let opt_str = function Some s -> `String s | None -> `Null
 let count p l = List.length (List.filter p l)
 let facts_of kind facts = List.filter (fun f -> Jx.str_opt f "fact" = Some kind) facts
+
+let history_of (events : Git.event list) =
+  let all = Db.facts ~trunk:[] ~events () in
+  let fact = Hashtbl.create 64 and progress = Hashtbl.create 64 in
+  let put tbl id v = match id with Some id -> Hashtbl.replace tbl id v | None -> () in
+  List.iter (fun f -> put fact (Jx.str_opt f "card") f) (facts_of "card" all);
+  List.iter (fun (e : Git.event) -> if e.kind = "progress" then put progress e.card e) events;
+  { fact; progress; test_runs = facts_of "test_run" all }
 
 let clause_json (c : Clause.t) = `Assoc [ ("id", str c.id); ("text", str c.text); ("commit", str c.commit) ]
 
@@ -35,11 +48,10 @@ let clauses_json (s : Schematic.t) (st : Clause.state) =
 
 (* Where a card had got to when the site was built: the last progress message for it on the record.
    The page shows this until a newer flash on the signal branch replaces it. *)
-let progress_json i card_id =
-  let mine (e : Git.event) = e.kind = "progress" && Jx.str_opt e.json "card" = Some card_id in
-  match List.rev (List.filter mine i.events) with
-  | [] -> `Null
-  | e :: _ ->
+let progress_json h card_id =
+  match Hashtbl.find_opt h.progress card_id with
+  | None -> `Null
+  | Some (e : Git.event) ->
       let of_flash key = Jx.field e.json key in
       `Assoc
         [ ("t", `Float e.t); ("agent", opt_str e.agent); ("card", str card_id); ("step", of_flash "step"); ("of", of_flash "of");
@@ -73,16 +85,16 @@ let board_only i =
   List.filter_map card i.board
 
 (* A card, drawn in the schematic or opened on the board, with its state from the board and its times from the event log. *)
-let card_json i (c : Schematic.card) =
+let card_json i h (c : Schematic.card) =
   let on_board = List.find_opt (fun b -> Jx.str_opt b "id" = Some c.card_id) i.board in
-  let fact = List.find_opt (fun f -> Jx.str_opt f "card" = Some c.card_id) (facts_of "card" (Db.facts ~trunk:[] ~events:i.events ())) in
+  let fact = Hashtbl.find_opt h.fact c.card_id in
   let from src key = match src with Some j -> Jx.field j key | None -> `Null in
   `Assoc
     [ ("id", str c.card_id); ("module", str c.module_id); ("title", str c.title); ("box", strs c.box); ("surface", surface_json i.schematic c on_board);
       ("status", str (match on_board with Some b -> Jx.str ~default:"open" b "status" | None -> "open"));
       ("owner", from on_board "owner"); ("claimed", from fact "claimed"); ("done", from fact "done");
       ("secs", from fact "secs"); ("commits", match fact with Some f -> Jx.field f "commits" | None -> `Int 0);
-      ("progress", progress_json i c.card_id) ]
+      ("progress", progress_json h c.card_id) ]
 
 let test_runs_json i module_id =
   let runs = List.filter (fun (e : Git.event) -> e.kind = "test" && Jx.str_opt e.json "module" = Some module_id) i.events in
@@ -103,9 +115,9 @@ let module_tests i module_id =
   let mine t = String.length t > String.length prefix && String.sub t 0 (String.length prefix) = prefix in
   match i.faults with Some (tests, _) -> List.filter mine tests | None -> []
 
-let module_json i (m : Schematic.module_) =
+let module_json i h (m : Schematic.module_) =
   let card = List.find_opt (fun (c : Schematic.card) -> c.module_id = m.id) i.schematic.cards in
-  let state = Option.map (card_json i) card in
+  let state = Option.map (card_json i h) card in
   let of_card key = match state with Some j -> Jx.field j key | None -> `Null in
   let mine = List.filter (fun (c : Clause.t) -> m.prefix <> "" && Clause.prefix c.id = m.prefix) i.clauses.live in
   `Assoc
@@ -127,12 +139,12 @@ let agents_json i =
   in
   `List (List.map agent (List.sort_uniq compare named))
 
-let events_json i =
+let events_json i h =
   let kinds = List.sort_uniq compare (List.map (fun (e : Git.event) -> e.kind) i.events) in
   let by_kind = List.map (fun k -> (k, `Int (count (fun (e : Git.event) -> e.kind = k) i.events))) kinds in
   `Assoc
     [ ("count", `Int (List.length i.events)); ("by_kind", `Assoc by_kind);
-      ("test_runs", `List (facts_of "test_run" (Db.facts ~trunk:[] ~events:i.events ()))) ]
+      ("test_runs", `List h.test_runs) ]
 
 let stage_json (r : Stage.report) =
   let detail = if r.outcome.status = Stage.Fail then List.filteri (fun n _ -> n < 50) r.outcome.detail else [] in
@@ -161,12 +173,13 @@ let trunk_json i =
 
 let data i =
   let s = i.schematic in
+  let h = history_of i.events in
   `Assoc
     [ ("format", `Int 1); ("generated", str i.generated); ("commit", opt_str i.commit);
       ("project", `Assoc [ ("name", str s.name); ("package", str s.package); ("about", str s.about); ("status", str s.status); ("tiers", strs s.tiers) ]);
-      ("modules", `List (List.map (module_json i) s.modules));
+      ("modules", `List (List.map (module_json i h) s.modules));
       ("arrows", `List (List.map (fun (a, b) -> `Assoc [ ("from", str a); ("to", str b) ]) s.arrows));
-      ("cards", `List (List.map (card_json i) (s.cards @ board_only i))); ("agents", agents_json i); ("events", events_json i);
+      ("cards", `List (List.map (card_json i h) (s.cards @ board_only i))); ("agents", agents_json i); ("events", events_json i h);
       ("clauses", clauses_json s i.clauses); ("settings", i.config.raw_config);
       ("build", `Assoc [ ("stages", `List (List.map stage_json i.stages)) ]); ("faults", faults_json i.faults); ("trunk", trunk_json i); ("signal", signal_json i);
       ("state", state_json i) ]

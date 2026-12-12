@@ -18,12 +18,20 @@ let tracked_tests () =
   check "GIT-2 each commit comes back with the files it touched, an empty commit with none"
     (touched = [ ("aaa", [ "core/a.ml"; "README.md" ]); ("bbb", []); ("ccc", [ "x/y" ]) ])
 
+let batch_tests () =
+  let out = "aaa blob 3\none\nbbb blob 7\ntw\nenty\np8-board:gone missing\nccc blob 1\nx\n" in
+  check "GIT-4 a batch read answers every name in the order asked, with the object's contents, or none for a name it could not read"
+    (Git.parse_batch out = [ Some "one"; Some "tw\nenty"; None; Some "x" ]);
+  check "a batch asked nothing answers nothing, and an answer cut short ends the reading"
+    (Git.parse_batch "" = [] && Git.parse_batch "aaa blob 9\nshort\n" = [])
+
 let file_at_tests () =
   check "GIT-3 a file asked for at a revision that is not there is none, and no command is built by the caller"
     (Git.file_at "/" ~rev:"nope" ~path:"README.md" = None)
 
 let () =
   git_tests ();
+  batch_tests ();
   file_at_tests ();
   tracked_tests ();
   finish ()

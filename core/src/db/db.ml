@@ -14,19 +14,38 @@ let agent_facts (trunk : Git.commit list) =
           ("first", num (List.fold_left min infinity times)); ("last", num (List.fold_left max neg_infinity times)) ])
     (distinct (List.map (fun (c : Git.commit) -> c.author) trunk))
 
+(* The events of each card, in the order the cards first appear and each card's own events in order. One pass over
+   the events, so the facts cost the events and not cards times events. *)
+let by_card (events : Git.event list) =
+  let mine = Hashtbl.create 64 in
+  let add order (e : Git.event) =
+    match e.card with
+    | None -> order
+    | Some card -> (
+        match Hashtbl.find_opt mine card with
+        | Some seen ->
+            seen := e :: !seen;
+            order
+        | None ->
+            Hashtbl.add mine card (ref [ e ]);
+            card :: order)
+  in
+  let order = List.rev (List.fold_left add [] events) in
+  List.map (fun card -> (card, List.rev !(Hashtbl.find mine card))) order
+
 let card_facts (events : Git.event list) =
-  let on card kind = List.filter (fun (e : Git.event) -> e.card = Some card && e.kind = kind) events in
   let first = function (e : Git.event) :: _ -> Some e | [] -> None in
   List.map
-    (fun card ->
-      let claim = first (on card "claim") and finish = first (List.rev (on card "done")) in
+    (fun (card, mine) ->
+      let on kind = List.filter (fun (e : Git.event) -> e.kind = kind) mine in
+      let claim = first (on "claim") and finish = first (List.rev (on "done")) in
       let t e = Option.map (fun (e : Git.event) -> e.t) e in
       let secs = match (t claim, t finish) with Some a, Some b -> Some (Float.round ((b -. a) *. 1000.) /. 1000.) | _ -> None in
       `Assoc
         [ ("fact", `String "card"); ("card", `String card); ("agent", opt_str (Option.bind claim (fun e -> e.agent)));
           ("claimed", opt_num (t claim)); ("done", opt_num (t finish)); ("secs", opt_num secs);
-          ("commits", `Int (List.length (on card "commit"))) ])
-    (distinct (List.filter_map (fun (e : Git.event) -> e.card) events))
+          ("commits", `Int (List.length (on "commit"))) ])
+    (by_card events)
 
 let run_facts (events : Git.event list) =
   List.filter_map
