@@ -4,9 +4,9 @@
    "agent": "Nia",
    "card": "clauses-of-one-module",
    "claimed": 1797106078.43,
-   "last_sign_minutes_ago": 4.4,
+   "last_sign_minutes_ago": 4.7,
    "machine": 0.0,
-   "minutes_in_hand": 13.9,
+   "minutes_in_hand": 14.2,
    "minutes_left": null,
    "module": "tool-clauses",
    "note": "commit taken back on the 60s budget with two other suites running (109s); retrying once they end, with the story",
@@ -19,15 +19,15 @@
     "tool-clauses",
     "tool-cli"
    ],
-   "worked": 13.9
+   "worked": 14.2
   },
   {
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797106384.977,
-   "last_sign_minutes_ago": 6.4,
+   "last_sign_minutes_ago": 6.7,
    "machine": 2.9,
-   "minutes_in_hand": 8.8,
+   "minutes_in_hand": 9.1,
    "minutes_left": null,
    "module": "ci",
    "note": "install.sh bare path proved against the real v0.0.7, formula delivery proved against a bare origin, acceptance 14 of 14, branch pr/install-without-a-version pushed",
@@ -39,15 +39,15 @@
    "surface": [
     "ci"
    ],
-   "worked": 5.9
+   "worked": 6.2
   },
   {
    "agent": "Tam",
    "card": "modules-wait-for-their-card",
    "claimed": 1797106087.716,
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.7,
    "machine": 1.0,
-   "minutes_in_hand": 13.7,
+   "minutes_in_hand": 14.0,
    "minutes_left": null,
    "module": "tool",
    "note": "put, committing",
@@ -60,15 +60,15 @@
     "tool",
     "tool-stories"
    ],
-   "worked": 12.7
+   "worked": 13.0
   },
   {
    "agent": "trial-pr",
    "card": "pr-takes-a-bare-name",
    "claimed": 1797106826.458,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.4,
    "machine": 0.0,
-   "minutes_in_hand": 1.4,
+   "minutes_in_hand": 1.7,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "Bare-name guard and one existing story updated in scratch; focused test underway; no full verification started",
@@ -80,15 +80,15 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 1.4
+   "worked": 1.7
   },
   {
    "agent": "Oz",
    "card": "the-next-founding-card-is-the-only-fault",
    "claimed": 1797106078.776,
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.5,
    "machine": 0.0,
-   "minutes_in_hand": 13.9,
+   "minutes_in_hand": 14.2,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "accept line proved in a throwaway project; committing",
@@ -100,15 +100,15 @@
    "surface": [
     "tool-claim"
    ],
-   "worked": 13.9
+   "worked": 14.2
   },
   {
    "agent": "trial-paths",
    "card": "the-site-carries-no-home-folder",
    "claimed": 1797106809.072,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.3,
    "machine": 0.0,
-   "minutes_in_hand": 1.7,
+   "minutes_in_hand": 2.0,
    "minutes_left": null,
    "module": "book",
    "note": "Confirmed book/db summaries expose absolute output paths; finding compiler and choosing relative output contract",
@@ -122,13 +122,13 @@
     "db",
     "proc"
    ],
-   "worked": 1.7
+   "worked": 2.0
   },
   {
    "agent": "Jo",
    "card": "find-break-names-nobody-it-cannot-prove",
    "machine": 2.6,
-   "minutes_ago": 6.2,
+   "minutes_ago": 6.5,
    "minutes_in_hand": 15.6,
    "staffed": 1.1,
    "state": "finished",
@@ -138,7 +138,7 @@
    "agent": "Kit",
    "card": "the-site-stays-fast-as-cards-grow",
    "machine": 2.0,
-   "minutes_ago": 7.0,
+   "minutes_ago": 7.3,
    "minutes_in_hand": 14.8,
    "staffed": 1.1,
    "state": "finished",
@@ -146,18 +146,18 @@
   }
  ],
  "faults": [
-  "fault line: the card clauses-of-one-module has been in the hands of Nia for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card install-without-a-version has been in the hands of Ida for 76 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card modules-wait-for-their-card has been in the hands of Tam for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card the-next-founding-card-is-the-only-fault has been in the hands of Oz for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card clauses-of-one-module has been in the hands of Nia for 14 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card install-without-a-version has been in the hands of Ida for 77 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card modules-wait-for-their-card has been in the hands of Tam for 14 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card the-next-founding-card-is-the-only-fault has been in the hands of Oz for 14 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card docs-say-what-the-tool-does is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-core-tracer-names-nobody-it-cannot-prove is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 3 needs on no named file, in no module, unclaimed for 275 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
+  "fault line: 3 needs on no named file, in no module, unclaimed for 276 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 171 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 76 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 77 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 60 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Jo. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 60 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
@@ -168,7 +168,7 @@
  ],
  "needs_unclaimed": {
   "count": 14,
-  "oldest_minutes": 275.7
+  "oldest_minutes": 276.0
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -201,6 +201,6 @@
   "trial-paths",
   "trial-pr"
  ],
- "written": 1797106911.3,
- "written_at": "2026-12-12 20:21:51 UTC"
+ "written": 1797106929.5,
+ "written_at": "2026-12-12 20:22:09 UTC"
 }
