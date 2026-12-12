@@ -1,7 +1,7 @@
 """The repository and the project in it: where the project is, its schematic, and every call to Git."""
 from __future__ import annotations
 
-import argparse, json, os, subprocess, sys, tempfile, time
+import argparse, json, os, re, subprocess, sys, tempfile, time
 from typing import Any
 
 Json = Any                      # a value read from JSON: the schematic, the settings, a card or an event
@@ -28,13 +28,15 @@ def project_root() -> str:
             sys.exit("p8: no .p8/schematic.json here or above. Run p8 from inside a project.")
         d = up
 
-TOP = os.path.realpath(git_out("rev-parse", "--show-toplevel"))
+WHERE = git_out("rev-parse", "--show-toplevel", "--absolute-git-dir").split("\n")  # both in one start of Git
+
+TOP = os.path.realpath(WHERE[0])
 
 ROOT = os.path.realpath(project_root())
 
 PREFIX = "" if ROOT == TOP else os.path.relpath(ROOT, TOP).replace(os.sep, "/") + "/"
 
-P8DIR = os.path.join(git_out("rev-parse", "--absolute-git-dir"), "p8")
+P8DIR = os.path.join(WHERE[1], "p8")
 
 os.makedirs(P8DIR, exist_ok=True)
 
@@ -50,16 +52,49 @@ BOARD = "refs/heads/p8-board"      # the board is a branch, so any clone and any
 
 REMOTE = "refs/remotes/origin/p8-board"
 
-def git(*a: str, inp: str | None = None, check: bool = True, env: dict[str, str] | None = None) -> Done:
-    """One git command run in the project root. The tool stops if it fails, unless check is False. Git lets one
-    process at a time write the index, so a command that finds it locked by another agent's waits and tries again."""
+# What Git has already answered in this process. A question that names its objects by full hash has one answer for
+# good. A question about a ref or the remote is kept only until this process runs a command that may move a ref.
+FIXED: dict[tuple[str, ...], Done] = {}
+
+MOVING: dict[tuple[str, ...], Done] = {}
+
+HASHED = re.compile(r"[0-9a-f]{40}(\.\.[0-9a-f]{40})?([:^].*)?")
+
+READS = {"rev-parse", "log", "ls-tree", "cat-file", "merge-base", "rev-list", "diff-tree", "remote", "status", "ls-files", "hash-object", "diff"}
+
+def remembered(a: tuple[str, ...]) -> dict[tuple[str, ...], Done] | None:
+    """Where the answer to one Git command may be kept, or None when it must be asked again every time."""
+    named = [x for x in a[1:] if not x.startswith("-")]
+    if a[0] in ("log", "rev-list", "merge-base", "cat-file", "diff-tree", "rev-parse", "ls-tree") and named:
+        if all(HASHED.fullmatch(x) for x in (named[:1] if a[0] == "ls-tree" else named)):
+            return FIXED
+    if a[0] == "cat-file" and "--batch" in a:
+        return FIXED  # the hashes are on its input, which is part of the question
+    return MOVING if a[0] == "rev-parse" or a[:2] == ("remote", "get-url") else None
+
+def asked(a: tuple[str, ...], inp: str | None, env: dict[str, str] | None) -> Done:
+    """One start of Git. It lets one process at a time write the index, so a command that finds it locked by another
+    agent's waits and tries again."""
     for _ in range(LOCK_TRIES):
         r = subprocess.run(["git", *a], cwd=ROOT, input=inp, capture_output=True, text=True, env=env)
         if not (r.returncode and "index.lock" in r.stderr):
             break
         time.sleep(0.1)
+    return r
+
+def git(*a: str, inp: str | None = None, check: bool = True, env: dict[str, str] | None = None) -> Done:
+    """One git command run in the project root. The tool stops if it fails, unless check is False. A question already
+    answered in this process is not asked again, and a command that may move a ref forgets every answer about refs."""
+    kept, key = (remembered(a) if env is None else None), (*a, inp or "")
+    if kept is not None and key in kept:
+        return kept[key]
+    r = asked(a, inp, env)
+    if a[0] not in READS:
+        MOVING.clear()
     if check and r.returncode:
         sys.exit("p8: git %s failed: %s" % (" ".join(a), r.stderr.strip()))
+    if kept is MOVING or (kept is FIXED and r.returncode == 0):
+        kept[key] = r
     return r
 
 def schematic() -> Json:
@@ -122,8 +157,8 @@ def new_tree(base: str | None, files: dict[str, str]) -> str:
     env = dict(os.environ, GIT_INDEX_FILE=idx)
     try:
         git("read-tree", base if base else "--empty", env=env)
-        for path, sha in files.items():
-            git("update-index", "--add", "--cacheinfo", "100644,%s,%s" % (sha, path), env=env)
+        if files:  # every file in one start of Git
+            git("update-index", "--add", "--index-info", inp="".join("100644 %s\t%s\n" % (sha, path) for path, sha in files.items()), env=env)
         return git("write-tree", env=env).stdout.strip()
     finally:
         if os.path.exists(idx):
