@@ -22,7 +22,9 @@ def test_one_fetch_reads_who_is_working(tmp_path):
     p8(a, "need", "demo/orders/interface.py", "--agent", "Cal", "--why", "a count")  # no sync of its own: the tool pushes it
     kept = state(origin)
     said = subprocess.run([sys.executable, P8, "status"], cwd=a, capture_output=True, text=True, env=dict(ENV, P8_OFFLINE="1")).stdout
-    assert "2 agents working: Ada, Bram" in said and "step 2 of 4: half way" in said and "1 unclaimed needs" in said
+    assert "2 agents working of" in said and "the machine can serve" in said and "processors)" in said and ": Ada, Bram" in said
+    assert "step 2 of 4: half way" in said and "1 unclaimed needs" in said
+    assert "store: in hand " in said and "= staffed " in said and " + machine " in said and " + worked " in said  # where the minutes went
     assert kept["working"] == ["Ada", "Bram"] and kept["needs_unclaimed"]["count"] == 1 and kept["trunk"]["commit"] == out(a, "rev-parse", "HEAD")
     assert [(h["agent"], h["card"], h["module"], h["step"], h["of"]) for h in kept["agents"]] == [("Bram", "orders", "orders", 2, 4), ("Ada", "store", "store", 2, 4)]
     assert out(origin, "log", "--format=%h", "p8-board", "--", "a/state.json").count("\n") + 1 == int(out(origin, "rev-list", "--count", "p8-board"))

@@ -8,7 +8,7 @@ import json, os, re, subprocess, sys, tempfile
 from typing import Callable
 
 from p8lib.gitio import Args, Done, ENTRY, PREFIX, ROOT, TOP, commit_at, git, git_out, identity_of, tree_of
-from p8lib.record import event, events
+from p8lib.record import event, events, held_now
 from p8lib.settings import setting
 from p8lib.sync import has_origin, sync
 from p8lib.jurisdiction import changed_paths
@@ -199,10 +199,11 @@ def clean_copy_verdict(head: str) -> Verdict:
 def verified(agent: str, head: str) -> Verdict:
     """The verdict on one commit: what a clean copy of exactly that commit said. The judgements that need no build
     are made before this, by each command at its own cheapest point, so nothing here is spent on work a cap or a
-    boundary has already answered. [PHIL-22] A commit that passes is recorded as verified, so p8 pr will deliver it."""
+    boundary has already answered. [PHIL-22] A commit that passes is recorded as verified, with the card its agent
+    holds, so the processor seconds this run spent are read off that card and not matched by a name and a window."""
     v = clean_copy_verdict(head)
     if v.failure is None:
-        event("verified", agent=agent, tree=tree_of(head), commit=head[:8], secs=v.secs, summary=v.summary)
+        event("verified", agent=agent, card=held_now(agent), tree=tree_of(head), commit=head[:8], secs=v.secs, summary=v.summary)
     return v
 
 def cmd_verify(a: Args) -> None:

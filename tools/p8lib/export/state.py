@@ -7,12 +7,15 @@ import json, time
 from p8lib.gitio import Args, Json, PROJECT, git, tip
 from p8lib.record import Card, Event, FOLLOW, all_cards, events, state_path
 from p8lib.record.needs import Need, needs
+from p8lib.settings import cores, setting
 from p8lib.claim.flags import flags, limit
 from p8lib.heliograph import signals
 
 State = dict[str, Json]         # the state as it is written to the board and printed with --json
 
 BUILDS: tuple[str, str] = ("refs/heads/p8-builds", "refs/remotes/origin/p8-builds")  # where a trunk build is recorded
+
+RUNS: tuple[str, str, str] = ("test", "verified", "taken_back")  # the events a run of the tool records, each with the processor seconds it spent
 
 def ago(t: float | None, now: float) -> float | None:
     """The minutes from a time on the record to now."""
@@ -43,6 +46,27 @@ def standing(waits: list[tuple[float, str]], last: float | None, now: float) -> 
         return "blocked"
     return "silent" if silent else "working"
 
+def runs_on(cid: str, agent: str, ev: list[Event], claimed: float | None, end: float) -> list[Event]:
+    """The runs of the tool whose processor seconds belong to one card: the ones that name it, and the ones that name
+    no card but were made by its holder while the card was in hand."""
+    every = [e for e in ev if e.get("kind") in RUNS and e.get("t")]
+    mine = [e for e in every if e.get("card") == cid]
+    if claimed is None:
+        return mine
+    return mine + [e for e in every if not e.get("card") and e.get("agent") == agent and claimed <= float(e["t"]) <= end]
+
+def spent(cid: str, agent: str, ev: list[Event], claimed: float | None, end: float) -> State:
+    """Where the minutes of one card went. staffed is from the card being opened to its claim, machine is the
+    processor seconds of the runs made on it and the seconds its commits waited for another agent's lock, and worked
+    is the rest of the time it was in hand, so in_hand is staffed plus machine plus worked."""
+    mine = [e for e in ev if e.get("card") == cid]
+    opened = next((float(e["t"]) for e in mine if e.get("kind") in ("open", "rebox") and e.get("t")), None)
+    machine = (sum(float(e.get("secs") or 0) for e in runs_on(cid, agent, ev, claimed, end))
+               + sum(float(e.get("waited") or 0) for e in mine if e.get("kind") == "commit"))
+    hand = end - claimed if claimed is not None else 0.0
+    staffed = round((claimed - opened) / 60, 1) if claimed is not None and opened is not None else None
+    return {"staffed": staffed, "machine": round(machine / 60, 1), "worked": round((hand - machine) / 60, 1)}
+
 def in_hand(cid: str, c: Card, ev: list[Event], flashes: dict[str, Json], found: list[Need], doing: dict[str, Card], now: float) -> State:
     """One card in play with its holder, the step its holder last flashed, and the state the holder is in."""
     agent = str(c.get("owner"))
@@ -54,12 +78,20 @@ def in_hand(cid: str, c: Card, ev: list[Event], flashes: dict[str, Json], found:
     return {"agent": agent, "card": cid, "module": c.get("module"), "surface": c.get("surface"), "state": standing(waits, last, now),
             "reason": waits[-1][1] if waits else None, "claimed": claimed, "minutes_in_hand": ago(claimed, now),
             "step": flash.get("step"), "of": flash.get("of"), "note": flash.get("note"),
-            "minutes_left": flash.get("minutes_left"), "last_sign_minutes_ago": ago(last, now)}
+            "minutes_left": flash.get("minutes_left"), "last_sign_minutes_ago": ago(last, now),
+            **spent(cid, agent, ev, claimed, now)}
+
+def closed_card(a: str, e: Event, ev: list[Event], now: float) -> State:
+    """One agent that just closed a card: the card, how long ago, how long it was in hand and where those minutes went."""
+    cid, done = str(e.get("card")), float(e["t"])
+    claimed = next((float(x["t"]) for x in reversed(ev) if x.get("kind") == "claim" and x.get("card") == cid and x.get("t")), None)
+    return {"agent": a, "card": cid, "state": "finished", "minutes_ago": ago(done, now),
+            "minutes_in_hand": ago(claimed, done), **spent(cid, a, ev, claimed, done)}
 
 def finished(ev: list[Event], busy: set[str], now: float) -> list[State]:
     """Each agent that holds nothing now and closed a card within flow.card_minutes: the card and how long ago."""
     last: dict[str, Event] = {str(e.get("agent")): e for e in ev if e.get("kind") == "done" and e.get("agent") and e.get("t")}
-    return [{"agent": a, "card": e.get("card"), "state": "finished", "minutes_ago": ago(float(e["t"]), now)}
+    return [closed_card(a, e, ev, now)
             for a, e in sorted(last.items()) if a not in busy and (now - float(e["t"])) / 60 <= limit()]
 
 def trunk() -> State:
@@ -79,24 +111,36 @@ def no_sign(held: list[State]) -> list[str]:
             "Nothing says it is being worked on." % (h["card"], h["agent"], h["agent"], "any" if h["last_sign_minutes_ago"] is None
             else "%d" % h["last_sign_minutes_ago"], limit()) for h in held if h["state"] == "silent"]
 
-def state(at: str | None = None) -> State:
-    """The whole state, from the board as it stands now or stood at a commit, the signal channel and the trunk."""
+def oversubscribed(working: list[str], serves: int) -> list[str]:
+    """The fault line for a machine with more agents on it than it can serve: every wall-clock figure read off this
+    project is that much longer than the processor time it stands for, so no figure in minutes means anything."""
+    if len(working) <= serves:
+        return []
+    return ["fault line: %d agents are working and this machine can serve %d. Every wall-clock figure is %d/%d times "
+            "its processor time. Park a card or raise flow.agents." % (len(working), serves, len(working), serves)]
+
+def state(at: str | None = None, changed: dict[str, str] | None = None, added: Event | None = None) -> State:
+    """The whole state, from the board as it stands now or stood at a commit, with the files and the event of a board
+    commit that is not made yet read on top of it, the signal channel and the trunk."""
     now, at = time.time(), at or tip()
-    cards = {k: c for k, c in all_cards(at).items() if c.get("status") != "parked"}
-    ev, found, flashes = events(at), needs(at), signals()
+    cards = {k: c for k, c in all_cards(at, changed).items() if c.get("status") != "parked"}
+    ev, found, flashes = events(at, added), needs(at, changed, added), signals()
     doing = {k: c for k, c in cards.items() if c.get("status") == "doing" and c.get("owner")}
     held = [in_hand(k, c, ev, flashes, found, doing, now) for k, c in sorted(doing.items())]
     free = [n.t for n in found if not n.taken_by]
+    working = sorted({h["agent"] for h in held if h["state"] == "working"})
+    serves: int = setting("flow.agents")
     return {"project": PROJECT, "written": round(now, 1), "written_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(now)),
-            "working": sorted({h["agent"] for h in held if h["state"] == "working"}),
+            "working": working, "serves": serves, "processors": cores(),
             "agents": held + finished(ev, {h["agent"] for h in held}, now),
             "open_unheld": sorted(k for k, c in cards.items() if c.get("status") == "open"),
             "needs_unclaimed": {"count": len(free), "oldest_minutes": ago(min(free, default=None), now)},
-            "faults": flags(cards, found, now) + no_sign(held), "trunk": trunk()}
+            "faults": flags(cards, found, now) + no_sign(held) + oversubscribed(working, serves), "trunk": trunk()}
 
-def written(at: str) -> str:
-    """The state file as the board keeps it: the state at the commit of an event, written in that same commit."""
-    return json.dumps(state(at), sort_keys=True, indent=1) + "\n"
+def written(parent: str | None, files: dict[str, str], event: Event) -> str:
+    """The state file as the board keeps it: the state the event leaves the board in, worked out from the commit the
+    event is made on and the event itself, and written in that same commit. It needs no commit of its own."""
+    return json.dumps(state(parent, files, event), sort_keys=True, indent=1) + "\n"
 
 def agent_line(h: State) -> str:
     """One agent in one plain line: working, blocked, silent or just finished."""
@@ -109,17 +153,28 @@ def agent_line(h: State) -> str:
             "silent": ". No sign for %s minutes" % h["last_sign_minutes_ago"]}[h["state"]]
     return "%s %s %s (module %s), %s minutes in hand%s%s%s" % (h["agent"], what, h["card"], h["module"], h["minutes_in_hand"], step, left, tail)
 
+def machine_line(s: State) -> str:
+    """The work and the machine under it: a wall-clock figure anywhere below is only worth reading when this machine
+    is serving no more agents than it has processors."""
+    count = {k: sum(h["state"] == k for h in s["agents"]) for k in ("blocked", "silent", "finished")}
+    return "%s: %d agents working of %d the machine can serve (%d processors)%s. %d blocked, %d with no sign, %d just finished" % (
+        s["project"], len(s["working"]), s["serves"], s["processors"],
+        ": " + ", ".join(s["working"]) if s["working"] else "", count["blocked"], count["silent"], count["finished"])
+
+def spent_line(h: State) -> str:
+    """Where one card's minutes went, read off the record and not guessed."""
+    return "  %s: in hand %s = staffed %s + machine %s + worked %s minutes" % (
+        h["card"], h.get("minutes_in_hand"), h["staffed"], h["machine"], h["worked"])
+
 def lines(s: State) -> list[str]:
     """The state as lines a person can read aloud."""
     build: Json = s["trunk"]["build"]
     said = "no build of the trunk is on record" if not build else "the last trunk build, of %s, %s" % (
         str(build["commit"])[:8], "passed" if build["passed"] else "failed")
     oldest = ", the oldest waiting %s minutes" % s["needs_unclaimed"]["oldest_minutes"] if s["needs_unclaimed"]["count"] else ""
-    count = {k: sum(h["state"] == k for h in s["agents"]) for k in ("blocked", "silent", "finished")}
     faults: list[str] = s["faults"]
-    return (["%s: %d agents working%s. %d blocked, %d with no sign, %d just finished" % (s["project"], len(s["working"]),
-             ": " + ", ".join(s["working"]) if s["working"] else "", count["blocked"], count["silent"], count["finished"])]
-            + [agent_line(h) for h in s["agents"]]
+    return ([machine_line(s)]
+            + [line for h in s["agents"] for line in (agent_line(h), spent_line(h))]
             + ["%d open cards with no agent%s" % (len(s["open_unheld"]), ": " + ", ".join(s["open_unheld"]) if s["open_unheld"] else ""),
                "%d unclaimed needs%s" % (s["needs_unclaimed"]["count"], oldest)]
             + faults

@@ -117,12 +117,13 @@ def closed(n: Need, a: Answer | None) -> Need:
     """One need with the line that answered it, if a line did."""
     return n if a is None else replace(n, answered_in=a.commit, verdict=verdict(a.text))
 
-def needs(at: str | None = None) -> list[Need]:
+def needs(at: str | None = None, changed: dict[str, str] | None = None, added: Event | None = None) -> list[Need]:
     """Every need on the record, oldest first, with who took it and the commit that answered it, as the board stands
-    now or stood at a commit. A need with no path and one written before needs could be taken read the same as any other."""
-    takes: dict[str, Taken] = {name: kept.get("taken", {}) for name, kept in folder(at or tip(), "%s/needs" % PROJECT).items()}
+    now or stood at a commit, with the files and the event of a commit not made yet read on top. A need with no path
+    and one written before needs could be taken read the same as any other."""
+    takes: dict[str, Taken] = {name: kept.get("taken", {}) for name, kept in folder(at or tip(), "%s/needs" % PROJECT, changed).items()}
     found = [read(e, takes.get(quote(str(e["path"]), safe=""), {}) if e.get("path") else {})
-             for e in events(at) if e.get("kind") == "need"]
+             for e in events(at, added) if e.get("kind") == "need"]
     given = answered(found, answers())
     return [closed(n, given.get(n.id)) for n in found]
 
