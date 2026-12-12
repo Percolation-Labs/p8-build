@@ -1,7 +1,7 @@
 """The story of the whole tool: a new developer starts a project and an agent can work in it."""
 import os
 
-from story_kit import designed, p8, run, status
+from story_kit import designed, git, p8, run, schematic, status
 
 
 def test_a_new_project_is_ready_for_an_agent(tmp_path):
@@ -34,3 +34,11 @@ def test_a_project_from_a_name_alone_is_founded_by_its_cards(tmp_path):
     assert early.returncode == 1 and "p8 claim 4-schematic --agent <you>" in early.stderr and status(root) == ""
     p8(root, "claim", "4-schematic", "--agent", "Ada")
     assert "added 2 modules" in p8(root, "init", ".", "--modules", "store,orders")
+    schematic(root, lambda s: s.update(status="Signed off by Ada"))
+    git(root, "add", "-A"); git(root, "commit", "-q", "-m", "design")
+    p8(root, "hand-back", "4-schematic", "--agent", "Ada", "--why", "drawn")
+    assert "p8 cut <card>" in p8(root, "claim", "7-first-cards", "--agent", "Ada")
+    p8(root, "cut", "shelf", "--module", "store", "--title", "A shelf", "--surface", "store", "--agent", "Ada")
+    p8(root, "done", "7-first-cards", "--agent", "Ada")  # FND-8: the cuts are its work, and no other commit is asked for
+    assert status(root) == ""
+    p8(root, "claim", "shelf", "--agent", "Bram")
