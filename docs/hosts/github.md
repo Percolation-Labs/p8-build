@@ -28,13 +28,11 @@ Plain Git half: `p8 follow` brings a workspace in step with main after a pull re
 
 Plain Git half: the branch and the ADR file are the record. With no host the branch is merged by hand.
 
-## 4. Run the build on a runner
+## 4. Build the trunk on a runner
 
-`.github/workflows/p8-build.yml` runs the same single command a developer runs, `p8b build`.
+`.github/workflows/p8-build.yml` runs the same single command a developer runs, `p8b build`, on main only. It never runs for a pull request. While one build runs, later merges collapse into one waiting build, so the cost does not grow with the number of pull requests.
 
-Cost is kept low on purpose. The workflow runs only for pull requests, a newer push cancels the run before it, text-only changes start no run, and a run stops at ten minutes. OCaml comes from the runner's package manager, so no compiler is built.
-
-Plain Git half: run `p8b build` anywhere.
+Plain Git half: run `p8b build` on the trunk anywhere, by hand or from any scheduler.
 
 ## 5. Read the board on a phone
 

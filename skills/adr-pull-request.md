@@ -12,6 +12,7 @@ Read the setting `delivery.pull_requests` with `p8 settings`.
 - Work is committed in the workspace as usual and delivered with `p8 pr <name> --title "ADR: <the decision>" --adr <file>`. That pushes a branch and prints the link to open the pull request.
 - Every pull request is an ADR. For work that stays inside one box and keeps its contract the ADR is short. For a change to an interface, to the schematic or to a clause it is full.
 - The setting `delivery.merge` says how it lands. The default is `rebase`, which keeps one line of history and every spec commit. Never squash. A squash destroys the clauses.
+- No tests run on a pull request or a branch. Merge it as soon as it is pushed. The trunk is built centrally, and a break is traced back to its commit afterwards.
 - After it lands, run `p8 follow`. It brings the workspace in step with main and touches no working file.
 
 **false**

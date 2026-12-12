@@ -2,6 +2,12 @@
 
 Run `p8 settings` first. `testing.mode` says when you may write tests. `testing.cap_per_surface` says how many tests may gate one surface. See `settings.md`.
 
+## Where tests run
+
+- In your own workspace you run your own box's tests and nothing else.
+- Nothing runs on a pull request or a branch. The whole suite runs in one place, the central build of the trunk.
+- If that build breaks, `p8 find-break` names the commit, the card and the agent. Expect a postmortem, not a queue.
+
 ## The two modes
 
 **after-interfaces** (the default)

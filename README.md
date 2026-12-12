@@ -4,6 +4,8 @@ Parallel development for hyperactive repositories. Many agents build in one work
 
 **The developer is a supervisor. Agents work on their own, on the basis of decisions already made. The default is never to wait. A wrong decision becomes a postmortem, not a reason to ask permission.**
 
+**Tests never run on a pull request or a branch. Pull requests merge without a build. The trunk is built once, centrally, and a break is traced back to the commit that caused it. That is the hypothesis this project is trying to break.**
+
 This is v0. The core is a Python stand-in so the process can be tried today. The real core will not depend on Python.
 
 ## What is here
