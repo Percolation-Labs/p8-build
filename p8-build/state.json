@@ -4,14 +4,14 @@
    "agent": "Ivy",
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 10.0,
-   "minutes_in_hand": 10.0,
+   "last_sign_minutes_ago": 10.2,
+   "minutes_in_hand": 10.2,
    "minutes_left": null,
    "module": "tool-record",
    "note": null,
    "of": null,
    "reason": null,
-   "state": "working",
+   "state": "silent",
    "step": null,
    "surface": [
     "tool-record",
@@ -22,8 +22,8 @@
    "agent": "Fay",
    "card": "edit-in-place-declared",
    "claimed": 1797095747.999,
-   "last_sign_minutes_ago": 0.6,
-   "minutes_in_hand": 3.0,
+   "last_sign_minutes_ago": 0.8,
+   "minutes_in_hand": 3.2,
    "minutes_left": null,
    "module": "tool-settings",
    "note": null,
@@ -40,8 +40,8 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 6.6,
-   "minutes_in_hand": 79.1,
+   "last_sign_minutes_ago": 6.8,
+   "minutes_in_hand": 79.4,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -56,35 +56,37 @@
   {
    "agent": "Cy",
    "card": "rules-ask-the-tool",
-   "minutes_ago": 3.5,
+   "minutes_ago": 3.7,
    "state": "finished"
   },
   {
    "agent": "Eli",
    "card": "book-opens-on-founding",
-   "minutes_ago": 0.0,
+   "minutes_ago": 0.2,
    "state": "finished"
   },
   {
    "agent": "Gus",
    "card": "fewer-git-starts",
-   "minutes_ago": 0.5,
+   "minutes_ago": 0.8,
    "state": "finished"
   },
   {
    "agent": "Hal",
    "card": "cut-is-a-command",
-   "minutes_ago": 4.8,
+   "minutes_ago": 5.0,
    "state": "finished"
   }
  ],
  "faults": [
+  "fault line: the card cost-flat-with-age has been in the hands of Ivy for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-acceptance has been in the hands of Abe for 79 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 3 needs on no named file, in no module, unclaimed for 92 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae."
+  "fault line: 3 needs on no named file, in no module, unclaimed for 92 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
+  "fault line: the card cost-flat-with-age is in the hands of Ivy, with no sign from Ivy for 10 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 92.7
+  "oldest_minutes": 92.9
  },
  "open_unheld": [],
  "project": "p8-build",
@@ -95,9 +97,8 @@
  },
  "working": [
   "Abe",
-  "Fay",
-  "Ivy"
+  "Fay"
  ],
- "written": 1797095928.9,
- "written_at": "2026-12-12 17:18:48 UTC"
+ "written": 1797095941.8,
+ "written_at": "2026-12-12 17:19:01 UTC"
 }
