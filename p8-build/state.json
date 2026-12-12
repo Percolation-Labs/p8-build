@@ -4,9 +4,9 @@
    "agent": "Rex",
    "card": "a-commit-answers-for-its-own-cost",
    "claimed": 1797108388.013,
-   "last_sign_minutes_ago": 2.8,
+   "last_sign_minutes_ago": 2.9,
    "machine": 0.0,
-   "minutes_in_hand": 3.8,
+   "minutes_in_hand": 3.9,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -19,15 +19,15 @@
     "tool-delivery",
     "tool-settings"
    ],
-   "worked": 3.8
+   "worked": 3.9
   },
   {
    "agent": "coord",
    "card": "a-default-matches-its-skill",
    "claimed": 1797108421.778,
-   "last_sign_minutes_ago": 2.1,
+   "last_sign_minutes_ago": 2.2,
    "machine": 0.6,
-   "minutes_in_hand": 3.2,
+   "minutes_in_hand": 3.3,
    "minutes_left": null,
    "module": "process",
    "note": null,
@@ -39,15 +39,15 @@
    "surface": [
     "process"
    ],
-   "worked": 2.7
+   "worked": 2.8
   },
   {
    "agent": "Sid",
    "card": "done-takes-the-verification-it-has",
    "claimed": 1797108038.089,
-   "last_sign_minutes_ago": 9.6,
+   "last_sign_minutes_ago": 9.7,
    "machine": 0.0,
-   "minutes_in_hand": 9.6,
+   "minutes_in_hand": 9.7,
    "minutes_left": null,
    "module": "tool-claim",
    "note": null,
@@ -59,15 +59,15 @@
    "surface": [
     "tool-claim"
    ],
-   "worked": 9.6
+   "worked": 9.7
   },
   {
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797106384.977,
-   "last_sign_minutes_ago": 34.8,
+   "last_sign_minutes_ago": 34.9,
    "machine": 2.9,
-   "minutes_in_hand": 37.2,
+   "minutes_in_hand": 37.3,
    "minutes_left": null,
    "module": "ci",
    "note": "install.sh bare path proved against the real v0.0.7, formula delivery proved against a bare origin, acceptance 14 of 14, branch pr/install-without-a-version pushed",
@@ -79,15 +79,15 @@
    "surface": [
     "ci"
    ],
-   "worked": 34.3
+   "worked": 34.4
   },
   {
    "agent": "Rex",
    "card": "the-real-git-on-a-mac",
    "claimed": 1797108034.239,
-   "last_sign_minutes_ago": 9.7,
+   "last_sign_minutes_ago": 9.8,
    "machine": 0.0,
-   "minutes_in_hand": 9.7,
+   "minutes_in_hand": 9.8,
    "minutes_left": null,
    "module": "tool-gitio",
    "note": null,
@@ -100,15 +100,15 @@
     "tool-gitio",
     "tool-stories"
    ],
-   "worked": 9.7
+   "worked": 9.8
   },
   {
    "agent": "trial-paths",
    "card": "the-site-carries-no-home-folder",
    "claimed": 1797106809.072,
-   "last_sign_minutes_ago": 12.1,
+   "last_sign_minutes_ago": 12.2,
    "machine": 0.0,
-   "minutes_in_hand": 30.1,
+   "minutes_in_hand": 30.2,
    "minutes_left": null,
    "module": "book",
    "note": "BLOCKED by local budget: commit308f2c0 rolled back61/60s;15 native checks pass. Patch safe in scratch, shared paths restored via put, no retry.",
@@ -122,7 +122,7 @@
     "db",
     "proc"
    ],
-   "worked": 30.1
+   "worked": 30.2
   }
  ],
  "faults": [
@@ -141,16 +141,16 @@
   "fault line: 1 need on docs/hosts/github.md, held by coord on card a-default-matches-its-skill, unclaimed for 89 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
   "fault line: 1 need on tests/test_tool_story.py, held by Rex on card the-real-git-on-a-mac, unclaimed for 41 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Sid on card done-takes-the-verification-it-has, unclaimed for 112 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Rex on card a-commit-answers-for-its-own-cost, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Rex on card a-commit-answers-for-its-own-cost, unclaimed for 18 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Rex on card a-commit-answers-for-its-own-cost, unclaimed for 14 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Rex on card the-real-git-on-a-mac, unclaimed for 23 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, held by Rex on card a-commit-answers-for-its-own-cost, unclaimed for 100 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 108 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 109 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
   "fault line: the card install-without-a-version is in the hands of Ida, with no sign from Ida for 34 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
   "count": 21,
-  "oldest_minutes": 304.1
+  "oldest_minutes": 304.2
  },
  "open_unheld": [
   "a-file-p8-wrote-is-not-an-edit",
@@ -175,13 +175,13 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "8183e8da14bde208d2cb878d52f216b695266fcb",
+  "commit": "03fd481b407c81e896ec705887357bd4df8bc05c",
   "subject": "process: the verify budget is 90 seconds, because another agent on the machine can spend the first 60"
  },
  "working": [
   "Rex",
   "Sid"
  ],
- "written": 1797108616.3,
- "written_at": "2026-12-12 20:50:16 UTC"
+ "written": 1797108621.8,
+ "written_at": "2026-12-12 20:50:21 UTC"
 }
