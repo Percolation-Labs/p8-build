@@ -1780,6 +1780,16 @@
     "tool-delivery"
    ],
    "accept": "A person running find-break is never handed an innocent commit and an innocent agent: when the runner is missing or the good commit is already red, it says so and names no card"
+  },
+  {
+   "id": "the-site-stays-fast-as-cards-grow",
+   "module": "site",
+   "title": "the site stage costs what the project holds, not cards times events",
+   "surface": [
+    "site",
+    "db"
+   ],
+   "accept": "A person whose project has grown to a few hundred cards still gets a build in about a second, where today the site alone takes eighteen"
   }
  ]
 }
