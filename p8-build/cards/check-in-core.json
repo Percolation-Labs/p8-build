@@ -1,13 +1,11 @@
 {
- "box": [
-  "core/src/contract.ml*",
-  "core/packs/*",
-  "core/PROTOCOL.md",
-  "core/test/contract/*"
- ],
  "id": "check-in-core",
  "module": "core",
  "owner": "Ivo",
  "status": "done",
+ "surface": [
+  "contract",
+  "pack"
+ ],
  "title": "Move the contract judgement from Python into the core"
 }
