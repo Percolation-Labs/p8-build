@@ -1,12 +1,16 @@
 {
  "accept": "p8 verify costs well under 60 processor seconds here and claim, put, commit and done are measurably quicker (44)",
+ "extended": [
+  "tool-stories"
+ ],
  "id": "the-suite-costs-less",
  "module": "tool-gitio",
  "owner": "Vera",
  "status": "doing",
  "surface": [
   "tool-gitio",
-  "tool-record"
+  "tool-record",
+  "tool-stories"
  ],
  "title": "the tool starts fewer processes, so its tests and each of its steps cost less"
 }
