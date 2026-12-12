@@ -74,6 +74,7 @@
  ],
  "faults": [
   "fault line: the card cost-flat-with-age has been in the hands of Ivy for 32 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card cost-is-processor-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 114 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 24 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/README.md --agent <you>",
@@ -89,16 +90,18 @@
   "count": 14,
   "oldest_minutes": 114.9
  },
- "open_unheld": [],
+ "open_unheld": [
+  "cost-is-processor-seconds"
+ ],
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "d59fcf1a517c66a644fef536d7b7300495ca9a6f",
-  "subject": "ci: a release installs its own published package on every platform it holds and accepts it there"
+  "commit": "c48fd32e68334edbbc57c2035a707850ee95a720",
+  "subject": "card: A figure of cost is processor seconds on a machine doing nothing else"
  },
  "working": [
   "Abe"
  ],
- "written": 1797097263.4,
+ "written": 1797097263.6,
  "written_at": "2026-12-12 17:41:03 UTC"
 }
