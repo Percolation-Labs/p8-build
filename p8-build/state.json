@@ -6,7 +6,7 @@
    "claimed": 1797112296.261,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 2.8,
+   "minutes_in_hand": 2.9,
    "minutes_left": null,
    "module": "tool-claim",
    "note": null,
@@ -19,7 +19,7 @@
     "tool-claim",
     "tool-delivery"
    ],
-   "worked": 2.8
+   "worked": 2.9
   }
  ],
  "faults": [
@@ -45,13 +45,13 @@
   "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 105 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by coord on card a-lease-is-released-when-it-ends, unclaimed for 176 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by coord on card a-lease-is-released-when-it-ends, unclaimed for 82 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 87 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 88 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 164 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 173 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 20,
-  "oldest_minutes": 368.2
+  "oldest_minutes": 368.3
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -82,6 +82,6 @@
  "working": [
   "coord"
  ],
- "written": 1797112463.9,
- "written_at": "2026-12-12 21:54:23 UTC"
+ "written": 1797112468.8,
+ "written_at": "2026-12-12 21:54:28 UTC"
 }
