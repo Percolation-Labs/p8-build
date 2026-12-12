@@ -4,14 +4,14 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 11.7,
-   "minutes_in_hand": 41.7,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 41.8,
    "minutes_left": null,
    "module": "ci",
    "note": "job added, proven only by a real release run",
    "of": 3,
    "reason": "its need on core/test/stage/test_stage.ml is unanswered",
-   "state": "blocked",
+   "state": "working",
    "step": 3,
    "surface": [
     "ci"
@@ -21,8 +21,8 @@
    "agent": "Jun",
    "card": "needs-tool-claim",
    "claimed": 1797099064.037,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 5.3,
+   "last_sign_minutes_ago": 0.1,
+   "minutes_in_hand": 5.5,
    "minutes_left": null,
    "module": "tool-claim",
    "note": null,
@@ -52,7 +52,7 @@
  ],
  "needs_unclaimed": {
   "count": 16,
-  "oldest_minutes": 150.3
+  "oldest_minutes": 150.4
  },
  "open_unheld": [],
  "project": "p8-build",
@@ -61,7 +61,9 @@
   "commit": "103180a784b01669c9fc08ea0f52ac6f542d019f",
   "subject": "card: Answer the needs on tools/p8lib/claim/__init__.py: Cy: fail at the cheapest point [PHIL-22] in p8 commit and p8 done: cmd_commit should run the cheap judgeme..."
  },
- "working": [],
- "written": 1797099384.7,
- "written_at": "2026-12-12 18:16:24 UTC"
+ "working": [
+  "Abe"
+ ],
+ "written": 1797099392.6,
+ "written_at": "2026-12-12 18:16:32 UTC"
 }
