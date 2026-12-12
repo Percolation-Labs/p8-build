@@ -4,9 +4,27 @@ import os, subprocess, sys
 
 from story_kit import ENV, P8, designed, git, p8, run, schematic, status
 
-TAKEN = ("import sys, time; sys.path.insert(0, %r); from p8lib.jurisdiction import Hold; "
-         "from p8lib.claim.holding import lease_term; from p8lib.claim.parking import taken_over; "
-         "print(taken_over('Ada', Hold('store', 'root', 'Cy', 0.0), time.time() + lease_term() * 60 + 60))" % os.path.dirname(P8))
+TAKEN = """
+import os, sys, time
+sys.path.insert(0, %r)
+from p8lib.claim.holding import lease_term
+from p8lib.claim.parking import taken_over
+from p8lib.claim.signs import worked_here
+from p8lib.delivery.scratch import space
+from p8lib.export.state import state
+from p8lib.heliograph import signal
+from p8lib.jurisdiction import Hold
+later, copy = time.time() + lease_term() * 60 + 60, os.path.join(space("root"), "examples", "README.md")
+time.time = lambda: later
+def asked(): print(state()["agents"][0]["state"], taken_over("Ada", Hold("store", "root", "Cy", 0.0), later))
+os.utime(space("root") + ".json", (0, 0))
+for folder, _, names in os.walk(space("root")):
+    for name in ["."] + names: os.utime(os.path.join(folder, name), (0, 0))
+print((worked_here("root", later) or 0) > 0)
+os.utime(copy, (later - 60, later - 60)); asked()
+os.utime(copy, (0, 0)); signal("Cy", card="root", step=1, of=2, note="still here"); asked()
+signal("Cy", card="another", step=1, of=2, note=""); asked()
+""" % os.path.dirname(P8)
 
 SILENT = ("import sys; sys.path.insert(0, %r); from p8lib.gitio import Args; from p8lib.claim.parking import hand_back; "
           "hand_back(Args(card='root', agent='Jun', why='Cy was stopped mid-card'), {'state': 'blocked', "
@@ -61,7 +79,11 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     p8(a, "claim", "root", "--agent", "Cy")
     r = run(a, "claim", "store", "--agent", "Ada")  # Cy has just been heard from, so its lease holds and the module is its own
     assert r.returncode == 3 and "occupied: the module store is held by Cy on card root, last heard from" in r.stdout
-    took = subprocess.run([sys.executable, "-c", TAKEN], cwd=a, capture_output=True, text=True, env=ENV).stdout  # as it stands past the lease
-    assert "took over an expired lease: its lease ran out: Cy was silent on it" in took and took.strip().endswith("True")
+    # LEASE-3: an edit in the scratch space, a flash and a try are signs, so a lease is neither silent nor taken after one
+    p8(a, "open", "root", "examples/README.md", "--agent", "Cy")
+    p8(a, "try", "root", "--agent", "Cy")
+    took = subprocess.run([sys.executable, "-c", TAKEN], cwd=a, capture_output=True, text=True, env=ENV).stdout.splitlines()  # as it stands past the lease
+    assert took[:3] == ["True", "working False", "working False"]  # only the try is left, then a copy saved a minute before, then only a flash
+    assert "took over an expired lease: its lease ran out: Cy was silent on it" in took[3] and took[-1] == "silent True"
     assert "the card root is open and in nobody's hands" in p8(a, "board")  # the card went back to the board, its modules with it
     assert "claimed store" in p8(a, "claim", "store", "--agent", "Ada")  # and the module Ada wanted is free
