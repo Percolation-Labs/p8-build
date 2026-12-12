@@ -4,14 +4,14 @@
    "agent": "Hal",
    "card": "cut-is-a-command",
    "claimed": 1797095026.435,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "minutes_in_hand": 4.9,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "writing cut, queued and waiting in scratch",
    "of": 5,
-   "reason": null,
-   "state": "working",
+   "reason": "its need on .p8/rules.json is unanswered",
+   "state": "blocked",
    "step": 1,
    "surface": [
     "tool-claim",
@@ -41,7 +41,7 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 26.8,
+   "last_sign_minutes_ago": 26.9,
    "minutes_in_hand": 69.0,
    "minutes_left": null,
    "module": "ci",
@@ -75,7 +75,7 @@
   {
    "agent": "Ivy",
    "card": "state-in-one-file",
-   "minutes_ago": 9.0,
+   "minutes_ago": 9.1,
    "state": "finished"
   },
   {
@@ -87,15 +87,15 @@
  ],
  "faults": [
   "fault line: 1 files of the module process were edited in place in the shared folder and never put: .p8/schematic.json. Nobody holds it.",
-  "fault line: the card release-acceptance has been in the hands of Abe for 68 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card release-acceptance has been in the hands of Abe for 69 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card cost-flat-with-age is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card fewer-git-starts is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 82 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: the card release-acceptance is in the hands of Abe, with no sign from Abe for 26 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
-  "count": 7,
-  "oldest_minutes": 82.5
+  "count": 8,
+  "oldest_minutes": 82.6
  },
  "open_unheld": [
   "cost-flat-with-age",
@@ -108,9 +108,8 @@
   "subject": "contract: the core judges jurisdiction as the tool does, so the two checks agree on a file no module owns"
  },
  "working": [
-  "Eli",
-  "Hal"
+  "Eli"
  ],
- "written": 1797095320.5,
- "written_at": "2026-12-12 17:08:40 UTC"
+ "written": 1797095323.0,
+ "written_at": "2026-12-12 17:08:43 UTC"
 }
