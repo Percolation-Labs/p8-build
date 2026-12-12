@@ -41,16 +41,21 @@ def about(line: str, paths: list[str]) -> bool:
     named = line.split(": ", 1)[0].split(", ")
     return any(p == n or n.startswith(p + ":") for p in paths for n in named)
 
-def cheap_findings(head: str) -> list[str]:
-    """What the schematic check says about this commit's own files, read from the folder in milliseconds. Empty when
-    there is nothing to answer cheaply, which is also the answer when the tool in the folder is not the committed one."""
-    if not tool_is_committed():
-        return []
-    mine = as_committed(head, committed_paths(head))
-    if not mine:
+def findings_about(paths: list[str]) -> list[str]:
+    """What the schematic check says about these files, read from the folder in milliseconds. This is the one
+    mechanism, asked once by each command at its own cheapest point: p8 commit asks about the files it is about to
+    take, before it writes anything, and p8 verify about the files a commit holds, before it builds a clean copy.
+    Empty when there is nothing to answer cheaply, which is also the answer when the tool in the folder is not the
+    committed one: such a tool judges nobody's commit, that being the clean copy's own tool's job."""
+    if not paths or not tool_is_committed():
         return []
     env = dict(os.environ, P8_NO_RECORD="1", P8_OFFLINE="1")
     r = subprocess.run([sys.executable, "-B", ENTRY, "check"], cwd=ROOT, capture_output=True, text=True, env=env)
     if not r.returncode:
         return []
-    return [l for l in r.stdout.splitlines() if about(l, mine)]
+    return [l for l in r.stdout.splitlines() if about(l, paths)]
+
+def cheap_findings(head: str) -> list[str]:
+    """What the check says about one commit's own files: the files it changed, less any the folder no longer holds
+    as the commit holds them, which only the clean copy can judge."""
+    return findings_about(as_committed(head, committed_paths(head)))

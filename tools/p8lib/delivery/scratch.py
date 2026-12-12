@@ -3,11 +3,10 @@ from __future__ import annotations
 
 import json, os, shutil, sys, time
 from dataclasses import asdict, dataclass
-from typing import Literal
 
 from p8lib.gitio import Args, P8DIR, PROJECT, ROOT, git, tip
 from p8lib.record import Card, event, held_card
-from p8lib.settings import raw_config
+from p8lib.settings import setting
 from p8lib.jurisdiction import changed_paths, in_box, lost_to, module_of_path, owner_of
 from p8lib.delivery.landing import Arrival, hashes, land, landing
 
@@ -53,15 +52,12 @@ def cards() -> dict[str, Card]:
         at = len(text) - len(text[end:].lstrip())
     return out
 
-def in_place() -> Literal["flag", "refuse"]:
+def in_place() -> str:
     """The setting edit.in_place. flag: a file changed in the shared folder without a put is a fault line and its
-    holder's commit still takes it. refuse: a commit takes only what was put."""
-    found: object = raw_config().get("edit", {}).get("in_place", "flag")
-    if found == "refuse":
-        return "refuse"
-    if found != "flag":
-        sys.exit('p8: setting edit.in_place is %r. It must be "flag" or "refuse".' % found)
-    return "flag"
+    holder's commit still takes it. refuse: a commit takes only what was put. The settings module declares it with
+    its default and the values it may take, and stops the tool on any other, so nothing is read or judged here."""
+    found: str = setting("edit.in_place")
+    return found
 
 def not_held(cid: str, card: Card, paths: list[str]) -> list[str]:
     """One line for each file this card may not write: in no module, in a module outside its surface, or in a module
