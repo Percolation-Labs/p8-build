@@ -9,6 +9,14 @@ from p8lib.record import event
 COMMANDS = "a list of shell commands"
 FILE_KINDS: list[str] = ["json", "lock"]  # the closed list of kinds of file that may be left out of the cap on lines
 KINDS = "a list of kinds of file, each one of: " + ", ".join(FILE_KINDS)
+def cores() -> int:
+    """How many agents this machine can serve at once: the processors its own process may run on, which is what the
+    operating system will actually give the agents, and never fewer than one. Nobody else counts them."""
+    try:
+        return max(1, len(os.sched_getaffinity(0)))
+    except AttributeError:
+        return max(1, os.cpu_count() or 1)
+
 PARAMS: dict[str, dict[str, Json]] = {
     "delivery.pull_requests": {"default": True, "choices": [True, False],
         "means": "true: work reaches main on origin only through a pull request written as an ADR. false: push straight to main.",
@@ -50,6 +58,9 @@ PARAMS: dict[str, dict[str, Json]] = {
     "verification.agent": {"default": True, "choices": [True, False],
         "means": "true: one agent writes no code and judges the project against .p8/rules.json, reporting what it observes. false: no verifier is started, and the machine rules are still there to run",
         "enforced": "whoever starts the agents reads it before starting a verifier (skills/verifier.md). The tool's own checks run either way"},
+    "flow.agents": {"default": cores(), "choices": "a whole number",
+        "means": "how many agents may work on this project at once. Its default is the number of processors this machine can give them, read when the project is made, because more agents than that share the machine and every wall-clock figure reads as slow code",
+        "enforced": "p8 status says the machine's processors and how many agents are working, and prints a fault line when more are working than the machine can serve"},
     "flow.card_minutes": {"default": 10, "choices": "a whole number",
         "means": "how many minutes a card may stay in one agent's hands, and a need may wait unclaimed. A card over it is cut smaller and owes a postmortem",
         "enforced": "p8 board prints a fault line for every card in hand and every need unclaimed past it, and the verifier judges it as rule R20"},
