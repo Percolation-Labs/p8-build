@@ -57,7 +57,8 @@ def test_payment_route(api):
 
 
 def test_bad_requests(api):
-    """API-5: an unknown route is 404 and a bad body is 400."""
+    """API-5: an unknown route is 404 and a bad body is 400.
+    API-6: an order line whose quantity is not positive is 400, and nothing is reserved or charged."""
     assert api.handle("GET", "/nothing")[0] == 404
     assert api.handle("DELETE", "/stock/tea")[0] == 404
     for path in ["/stock/", "stock/tea", ""]:
@@ -67,6 +68,12 @@ def test_bad_requests(api):
         status, out = api.handle("POST", "/stock", body)
         assert status == 400 and set(out) == {"error"}
     assert api.handle("POST", "/orders", {"id": "o9"})[0] == 400
+    api.handle("POST", "/stock", {"sku": "tea", "qty": 5})
+    for qty in [0, -1]:
+        status, out = api.handle("POST", "/orders", {"id": "o9", "lines": [{"sku": "tea", "qty": qty, "price": 300}]})
+        assert status == 400 and set(out) == {"error"}
+    assert api.handle("GET", "/stock/tea")[1]["reserved"] == 0
+    assert api.handle("GET", "/payments/pay-o9")[0] == 404
 
 def test_api_reports_what_it_did():
     """ASP-2: every request writes to the log it was given."""

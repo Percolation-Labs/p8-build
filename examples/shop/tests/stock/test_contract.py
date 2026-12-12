@@ -54,6 +54,18 @@ def test_release_never_goes_below_zero(make):
     assert s.level("tea") == Level("tea", 5, 0)
 
 
+def test_a_quantity_that_is_not_positive_is_rejected(make):
+    """STK-6: reserve and release reject a quantity that is not positive with ValueError and change nothing."""
+    s = make()
+    s.receive("tea", 5)
+    s.reserve("tea", 2)
+    for act in [s.reserve, s.release]:
+        for qty in [0, -1]:
+            with pytest.raises(ValueError):
+                act("tea", qty)
+    assert s.level("tea") == Level("tea", 5, 2)
+
+
 def test_levels_persist_in_the_store(make):
     """STK-5: a second Stock built on the same store sees the same levels."""
     if make.kind == "fake":

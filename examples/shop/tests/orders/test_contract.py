@@ -51,8 +51,21 @@ def test_empty_and_duplicate_orders_are_refused(w):
     assert w.stock.level("tea") == Level("tea", 5, 2)
 
 
+def test_a_failed_charge_or_a_bad_quantity_undoes_the_order(w):
+    """ORD-7: if the charge fails, place releases every line, keeps no order and raises OrderError.
+    ORD-8: a line whose quantity is not positive is refused the same way, with nothing charged."""
+    for lines in [[TEA2, Line("cup", 1, -600)], [TEA2, Line("cup", 0, 250)], [TEA2, Line("cup", -1, 250)]]:
+        with pytest.raises(OrderError):
+            w.orders.place("o1", lines)
+        assert w.stock.level("tea") == Level("tea", 5, 0)
+        assert w.stock.level("cup") == Level("cup", 2, 0)
+        assert w.payments.status("pay-o1") is None
+        assert w.orders.get("o1") is None
+
+
 def test_cancel_releases_and_refunds(w):
-    """ORD-4: cancel releases every line and refunds the payment, once."""
+    """ORD-4: cancel releases every line and refunds the payment, once.
+    ORD-5: cancel of an unknown order raises OrderError and get returns None."""
     w.orders.place("o1", [TEA2, CUP1])
     o = w.orders.cancel("o1")
     assert o.status == "cancelled"
@@ -61,10 +74,6 @@ def test_cancel_releases_and_refunds(w):
     w.stock.reserve("tea", 1)
     assert w.orders.cancel("o1") == o
     assert w.stock.level("tea") == Level("tea", 5, 1)
-
-
-def test_unknown_orders(w):
-    """ORD-5: cancel of an unknown order raises OrderError and get returns None."""
     assert w.orders.get("nope") is None
     with pytest.raises(OrderError):
         w.orders.cancel("nope")
