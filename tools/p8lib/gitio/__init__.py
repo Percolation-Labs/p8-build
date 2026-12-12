@@ -1,8 +1,10 @@
 """The repository and the project in it: where the project is, its schematic, and every call to Git."""
 from __future__ import annotations
 
-import argparse, json, os, re, shutil, subprocess, sys, tempfile, time
+import argparse, json, os, re, shutil, subprocess, sys, time
 from typing import Any
+
+from p8lib.gitio.objects import Objects
 
 Json = Any                      # a value read from JSON: the schematic, the settings, a card or an event
 
@@ -50,7 +52,7 @@ def project_root() -> str:
             sys.exit("p8: no .p8/schematic.json here or above. Run p8 from inside a project.")
         d = up
 
-WHERE = git_out("rev-parse", "--show-toplevel", "--absolute-git-dir").split("\n")  # both in one start of Git
+WHERE = git_out("rev-parse", "--show-toplevel", "--absolute-git-dir", "--git-path", "objects").split("\n")  # all in one start of Git
 
 TOP = os.path.realpath(WHERE[0])
 
@@ -62,9 +64,13 @@ P8DIR = os.path.join(WHERE[1], "p8")
 
 os.makedirs(P8DIR, exist_ok=True)
 
+OBJECTS = Objects(ROOT, os.path.abspath(WHERE[2]))  # what this command reads and writes without a start of Git for each
+
 ENTRY = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "p8.py")  # the script a person runs: the hook and the clean-copy check call it again
 
 ZERO = "0" * 40
+
+SHORT = 20                        # how many commits are followed one by one before Git is asked about the whole history
 
 LOCK_TRIES = 300                  # thirty seconds: longer than any one Git command holds the index
 
@@ -75,24 +81,18 @@ BOARD = "refs/heads/p8-board"      # the board is a branch, so any clone and any
 REMOTE = "refs/remotes/origin/p8-board"
 
 # What Git has already answered in this process. A question that names its objects by full hash has one answer for
-# good. A question about a ref or the remote is kept only until this process runs a command that may move a ref.
+# good, and the address of the remote is asked once for each command. Where a ref points is never kept.
 FIXED: dict[tuple[str, ...], Done] = {}
-
-MOVING: dict[tuple[str, ...], Done] = {}
 
 HASHED = re.compile(r"[0-9a-f]{40}(\.\.[0-9a-f]{40})?([:^].*)?")
 
-READS = {"rev-parse", "log", "ls-tree", "cat-file", "merge-base", "rev-list", "diff-tree", "remote", "status", "ls-files", "hash-object", "diff"}
-
-def remembered(a: tuple[str, ...]) -> dict[tuple[str, ...], Done] | None:
-    """Where the answer to one Git command may be kept, or None when it must be asked again every time."""
+def lasting(a: tuple[str, ...]) -> bool:
+    """Whether the answer to one Git command may be kept, or must be asked again every time."""
     named = [x for x in a[1:] if not x.startswith("-")]
     if a[0] in ("log", "rev-list", "merge-base", "cat-file", "diff-tree", "rev-parse", "ls-tree") and named:
         if all(HASHED.fullmatch(x) for x in (named[:1] if a[0] == "ls-tree" else named)):
-            return FIXED
-    if a[0] == "cat-file" and "--batch" in a:
-        return FIXED  # the hashes are on its input, which is part of the question
-    return MOVING if a[0] == "rev-parse" or a[:2] == ("remote", "get-url") else None
+            return True
+    return a[:2] == ("remote", "get-url")
 
 def asked(a: tuple[str, ...], inp: str | None, env: dict[str, str] | None) -> Done:
     """One start of Git. It lets one process at a time write the index, so a command that finds it locked by another
@@ -104,19 +104,25 @@ def asked(a: tuple[str, ...], inp: str | None, env: dict[str, str] | None) -> Do
         time.sleep(0.1)
     return r
 
+def answered(a: tuple[str, ...], inp: str) -> Done:
+    """The answer to one question that Git is asked as it stands: one it gave before, one the reader gives, or a start
+    of Git. A blob to keep is written here."""
+    if (*a, inp) in FIXED:
+        return FIXED[(*a, inp)]
+    if a == ("hash-object", "-w", "--stdin"):
+        return Done(a, 0, OBJECTS.write("blob", inp.encode()) + "\n", "")
+    known = OBJECTS.told(a)
+    r = Done(a, *known, "") if known else asked(a, inp, None)
+    if lasting(a) and (r.returncode == 0 or a[0] == "remote"):
+        FIXED[(*a, inp)] = r
+    return r
+
 def git(*a: str, inp: str | None = None, check: bool = True, env: dict[str, str] | None = None) -> Done:
-    """One git command run in the project root. The tool stops if it fails, unless check is False. A question already
-    answered in this process is not asked again, and a command that may move a ref forgets every answer about refs."""
-    kept, key = (remembered(a) if env is None else None), (*a, inp or "")
-    if kept is not None and key in kept:
-        return kept[key]
-    r = asked(a, inp, env)
-    if a[0] not in READS:
-        MOVING.clear()
+    """One git command run in the project root. The tool stops if it fails, unless check is False. A command given an
+    environment, so an index or an author of its own, is always a start of Git."""
+    r = answered(a, inp or "") if env is None else asked(a, inp, env)
     if check and r.returncode:
         sys.exit("p8: git %s failed: %s" % (" ".join(a), r.stderr.strip()))
-    if kept is MOVING or (kept is FIXED and r.returncode == 0):
-        kept[key] = r
     return r
 
 def schematic() -> Json:
@@ -149,8 +155,25 @@ def commit_at(ref: str) -> str:
     """The commit a ref points at. The tool stops if there is none."""
     return git("rev-parse", "-q", "--verify", ref + "^{commit}").stdout.strip()
 
+def line_from(old: str, new: str) -> list[str] | None:
+    """The messages of the commits after old up to new, oldest first, when they are a short line of single parents, as
+    the board is between two events. None when they are not, and then Git has to say how the two stand."""
+    said: list[str] = []
+    at = tip(new + "^{commit}")
+    while at != old:
+        found = OBJECTS.read(at) if at else None
+        head, _, message = (found[2] if found else b"").decode(errors="replace").partition("\n\n")
+        parents = [l[7:] for l in head.splitlines() if l.startswith("parent ")]
+        if len(parents) != 1 or len(said) == SHORT:
+            return None
+        said.append(message)
+        at = parents[0]
+    return said[::-1]
+
 def is_ancestor(old: str, new: str) -> bool:
     """Whether one commit is in the history of another."""
+    if HASHED.fullmatch(old) and line_from(old, new) is not None:
+        return True
     return git("merge-base", "--is-ancestor", old, new, check=False).returncode == 0
 
 def blob_at(commit: str | None, path: str) -> str | None:
@@ -174,17 +197,8 @@ def identity_of(commit: str) -> dict[str, str]:
     return identity(who, mail, when)
 
 def new_tree(base: str | None, files: dict[str, str]) -> str:
-    """The tree of base with these files changed, built in an index of its own."""
-    fd, idx = tempfile.mkstemp(prefix="p8-index-"); os.close(fd); os.unlink(idx)
-    env = dict(os.environ, GIT_INDEX_FILE=idx)
-    try:
-        git("read-tree", base if base else "--empty", env=env)
-        if files:  # every file in one start of Git
-            git("update-index", "--add", "--index-info", inp="".join("100644 %s\t%s\n" % (sha, path) for path, sha in files.items()), env=env)
-        return git("write-tree", env=env).stdout.strip()
-    finally:
-        if os.path.exists(idx):
-            os.unlink(idx)
+    """The tree of base with these files changed. No index takes part, and no file of the folder."""
+    return OBJECTS.changed(tree_of(base) if base else None, files)
 
 def new_commit(parent: str | None, files: dict[str, str], message: str, who: str = "p8", when: int | None = None) -> str:
     """Make a commit on top of parent with these files changed. Touches no working file and no shared index."""
@@ -193,4 +207,4 @@ def new_commit(parent: str | None, files: dict[str, str], message: str, who: str
 
 def tree_of(commit: str) -> str:
     """The tree of a commit."""
-    return git("rev-parse", commit + "^{tree}").stdout.strip()
+    return git("rev-parse", "-q", "--verify", commit + "^{tree}").stdout.strip()
