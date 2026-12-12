@@ -1,0 +1,10 @@
+; The page template is compiled into the executable, so p8b needs no file beside it to write a site.
+(rule
+ (deps ../../site/index.html)
+ (action
+  (with-stdout-to
+   site_page.ml
+   (progn
+    (echo "let html = {sitepage|")
+    (cat ../../site/index.html)
+    (echo "|sitepage}\n")))))

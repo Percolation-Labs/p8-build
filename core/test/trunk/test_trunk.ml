@@ -1,0 +1,23 @@
+(* The trunk: trailers, bisect's answer, and the record of a build. *)
+open P8core
+open Support
+
+let trunk_tests () =
+  check "the card and agent trailers are read from a commit message"
+    (Trunk.trailers "stock: x\n\nwords\n\nCard: stock\nAgent: Bram\nClauses: STK-1" = (Some "stock", Some "Bram")
+    && Trunk.trailers "design: x" = (None, None));
+  check "bisect's first bad commit is found in its output"
+    (Trunk.first_bad "running x\nabc123 is the first bad commit\ncommit abc123\n" = Some "abc123" && Trunk.first_bad "bisect found nothing" = None);
+  let found = { Trunk.head = "h"; good = Some "g"; covered = Some 5; broke = true;
+                trace = Trunk.Found { commit = "0123456789abcdef"; subject = "stock: x"; card = Some "stock"; agent = Some "Bram" } } in
+  check "a traced break names the commit, the card and the agent"
+    (Trunk.summary found = "5 merges since p8-good, broken by 01234567 stock: x. Card: stock. Agent: Bram");
+  let j = Trunk.to_json ~project:"shop" ~t:1.0 found in
+  check "a build is one event with the merges it covered and whether it broke"
+    (Jx.str j "kind" = "build" && Jx.int_opt j "covered" = Some 5 && Jx.bool j "broke" && Jx.str j "first_bad" = "0123456789abcdef" && Jx.str j "card" = "stock");
+  check "a clean build with no p8-good says so"
+    (Trunk.summary { found with good = None; covered = None; broke = false; trace = Trunk.No_good } = "clean. No p8-good branch yet")
+
+let () =
+  trunk_tests ();
+  finish ()

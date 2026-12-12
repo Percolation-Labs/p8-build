@@ -1,13 +1,5 @@
-; The page template is compiled into the executable, so p8b needs no file beside it to write a site.
-(rule
- (deps ../site/index.html)
- (action
-  (with-stdout-to
-   site_page.ml
-   (progn
-    (echo "let html = {sitepage|")
-    (cat ../site/index.html)
-    (echo "|sitepage}\n")))))
+; Each module lives in its own folder under this one. The folders are not namespaces: a module keeps its plain name.
+(include_subdirs unqualified)
 
 (library
  (name p8core)
