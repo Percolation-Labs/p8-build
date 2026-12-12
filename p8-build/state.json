@@ -4,8 +4,8 @@
    "agent": "Fay",
    "card": "founding-cards",
    "claimed": 1797093754.258,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 3.4,
+   "last_sign_minutes_ago": 0.1,
+   "minutes_in_hand": 3.5,
    "minutes_left": null,
    "module": "tool",
    "note": "designing: name-only init, six cards in schematic",
@@ -40,7 +40,7 @@
    "agent": "Dara",
    "card": "registry-entry-complete",
    "claimed": 1797092757.223,
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.8,
    "minutes_in_hand": 20.1,
    "minutes_left": null,
    "module": "registry",
@@ -67,7 +67,7 @@
    "card": "release-acceptance",
    "claimed": 1797091180.644,
    "last_sign_minutes_ago": 4.2,
-   "minutes_in_hand": 46.3,
+   "minutes_in_hand": 46.4,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -84,7 +84,7 @@
    "card": "schematic-matches-tool",
    "claimed": 1797092508.148,
    "last_sign_minutes_ago": 8.9,
-   "minutes_in_hand": 24.2,
+   "minutes_in_hand": 24.3,
    "minutes_left": null,
    "module": "process",
    "note": "committing",
@@ -100,8 +100,8 @@
    "agent": "Cy",
    "card": "scratch-then-put",
    "claimed": 1797092398.442,
-   "last_sign_minutes_ago": 2.1,
-   "minutes_in_hand": 26.0,
+   "last_sign_minutes_ago": 2.2,
+   "minutes_in_hand": 26.1,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "transaction put, committing the commit side",
@@ -119,8 +119,8 @@
    "agent": "Ivy",
    "card": "state-in-one-file",
    "claimed": 1797092688.872,
-   "last_sign_minutes_ago": 6.2,
-   "minutes_in_hand": 21.2,
+   "last_sign_minutes_ago": 6.3,
+   "minutes_in_hand": 21.3,
    "minutes_left": null,
    "module": "tool-record",
    "note": "committing; p8 status waits on two lines in cli",
@@ -138,8 +138,8 @@
    "agent": "Gus",
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
-   "last_sign_minutes_ago": 11.9,
-   "minutes_in_hand": 12.0,
+   "last_sign_minutes_ago": 12.0,
+   "minutes_in_hand": 12.1,
    "minutes_left": null,
    "module": "tool-stories",
    "note": "measuring where verify's time goes",
@@ -171,10 +171,10 @@
   "fault line: 1 need on skills/working-in-a-box.md, in the module skills, which nobody holds, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take skills/working-in-a-box.md --agent <you>",
   "fault line: 1 need on tools/p8lib/cli/__init__.py, held by Cy on card scratch-then-put, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Ivy. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, held by Ivy on card state-in-one-file, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Ivy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: the card verify-in-budget is in the hands of Gus, with no sign from Gus for 11 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
+  "fault line: the card verify-in-budget is in the hands of Gus, with no sign from Gus for 12 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
-  "count": 11,
+  "count": 10,
   "oldest_minutes": 59.9
  },
  "open_unheld": [
@@ -196,6 +196,6 @@
   "Hal",
   "Ivy"
  ],
- "written": 1797093960.7,
- "written_at": "2026-12-12 16:46:00 UTC"
+ "written": 1797093965.0,
+ "written_at": "2026-12-12 16:46:04 UTC"
 }
