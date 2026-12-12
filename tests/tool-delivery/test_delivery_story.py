@@ -44,7 +44,8 @@ def test_a_break_is_traced_to_its_commit(tmp_path):
 
 
 def test_the_workspace_follows_a_rebased_pull_request(tmp_path):
-    """STORY-6: after a pull request lands by rebase, the workspace follows main without touching a working file."""
+    """STORY-6: after a pull request lands by rebase, the workspace follows main without touching a working file.
+    With TXN-7, p8 pr delivers the newest verified commit on main, and commits made since wait on top for the next round."""
     a, origin, host = designed(tmp_path, origin=True), str(tmp_path / "origin.git"), str(tmp_path / "host")
 
     def change(text, msg):
@@ -54,8 +55,8 @@ def test_the_workspace_follows_a_rebased_pull_request(tmp_path):
 
     change("one\n", "first"); change("two\n", "second")
     p8(a, "verify")
-    p8(a, "pr", "work", "--title", "ADR: work", "--body", adr(tmp_path))
-    change("three\n", "later, not yet delivered")
+    change("three\n", "later, not yet delivered")  # TXN-7: main moved on after the verification, and the verified commit is still delivered
+    assert "1 later commits wait for the next round" in p8(a, "pr", "work", "--title", "ADR: work", "--body", adr(tmp_path))
     with open(os.path.join(a, "unfinished.txt"), "w") as f:
         f.write("another agent's half-built file\n")
     # the host lands the pull request by rebase: the same changes as new commits with a new committer

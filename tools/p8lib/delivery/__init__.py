@@ -43,35 +43,47 @@ def with_decision(msg: str, block: str) -> str:
     paras = paras[:-1] + [block, paras[-1]] if trailers else paras + [block]
     return "\n\n".join(paras) + "\n"
 
-def carry_decision(title: str, body: str) -> None:
-    """The decision goes into Git inside the message of the last commit of the pull request, as a block that starts
-    "Decision:". A commit of its own with no file changed was tried first and the host dropped it on a rebase merge."""
-    head = commit_at("HEAD")
-    msg = git("log", "-1", "--format=%B", head).stdout.rstrip("\n")
+def decided(commit: str, title: str, body: str) -> str:
+    """The commit a pull request delivers: the verified commit with the decision in its message, as a block that
+    starts "Decision:". It is a commit beside main with the same tree and parents, so what was verified is what is
+    delivered, and main in the workspace is not rewritten under the agents committing on it. p8 follow takes the
+    landed copy in. A commit of its own with no file changed was tried first and the host dropped it on a rebase merge."""
+    msg = git("log", "-1", "--format=%B", commit).stdout.rstrip("\n")
     if "\nDecision: " in msg:
-        return
-    if git("branch", "-r", "--contains", head).stdout.strip():
-        sys.exit("p8: the last commit is already on origin, so its message cannot carry the decision. Commit the work this decision delivers first.")
-    parents = [x for p in git("log", "-1", "--format=%P", head).stdout.split() for x in ("-p", p)]
+        return commit
+    if git("branch", "-r", "--contains", commit).stdout.strip():
+        sys.exit("p8: the newest verified commit, %s, is already on origin, so there is nothing new to deliver. Verify the work this decision delivers first: p8 verify." % commit[:8])
+    parents = [x for p in git("log", "-1", "--format=%P", commit).stdout.split() for x in ("-p", p)]
     message = with_decision(msg, "Decision: %s\n\n%s" % (title, body.strip()))
-    new = git("commit-tree", tree_of(head), *parents, "-m", message, env=identity_of(head)).stdout.strip()
-    git("update-ref", "-m", "p8 pr decision", "HEAD", new, head)
+    return git("commit-tree", tree_of(commit), *parents, "-m", message, env=identity_of(commit)).stdout.strip()
 
-def deliver_branch(branch: str) -> None:
-    """Push the work to origin as a branch, or make the branch locally when there is no origin."""
+def deliver_branch(branch: str, commit: str) -> None:
+    """Push one commit to origin as a branch, or make the branch locally when there is no origin."""
     if has_origin():
-        git("push", "-q", "origin", "HEAD:refs/heads/" + branch)
+        git("push", "-q", "origin", "%s:refs/heads/%s" % (commit, branch))
         url = git("remote", "get-url", "origin").stdout.strip()
         url = url[:-4] if url.endswith(".git") else url
         print("pushed %s" % branch)
         print("open: %s/compare/main...%s?expand=1" % (url, branch))
     else:
-        git("update-ref", "refs/heads/" + branch, "HEAD")
+        git("update-ref", "refs/heads/" + branch, commit)
         print("no origin, so the branch %s was made locally" % branch)
 
+def newest_verified() -> tuple[str, int]:
+    """The newest commit on main that passed verification, and how many commits main has gained since. Other agents
+    commit while one verifies, so the trunk is delivered up to what was verified and never waits for a quiet moment."""
+    trees = {e.get("tree") for e in events() if e["kind"] == "verified"}
+    rows = git("log", "--first-parent", "-n", "1000", "--format=%H %T", "HEAD").stdout.split("\n")
+    for later, row in enumerate(r for r in rows if r):
+        if row.split()[1] in trees:
+            return row.split()[0], later
+    sys.exit("p8: this work has not been verified: no commit on main has passed p8 verify. Run p8 verify first. The trunk build is not there to catch what you could have caught.")
+
 def cmd_pr(a: Args) -> None:
-    """Push the work as a branch. The description of the pull request is written in ADR language and is checked here.
-    It is not kept as a file in the repository: the pull request is where a decision is recorded."""
+    """Deliver the newest verified commit on main as a pull request branch, with everything before it. The description
+    is written in ADR language and is checked here. It is not kept as a file in the repository: the pull request is
+    where a decision is recorded. Commits made after the verified one wait for the next round, and p8 follow keeps
+    them on top once the branch has landed."""
     if not a.title.startswith("ADR: "):
         sys.exit("p8: a pull request title starts with 'ADR: ' and states the decision")
     with open(a.body) as f:
@@ -79,12 +91,12 @@ def cmd_pr(a: Args) -> None:
     gaps = adr_gaps(body)
     if gaps:
         sys.exit("p8: the description needs text under each of: %s. Missing or empty: %s" % (", ".join(ADR_SECTIONS), ", ".join(gaps)))
-    if not any(e["kind"] == "verified" and e.get("tree") == tree_of("HEAD") for e in events()):
-        sys.exit("p8: this exact work has not been verified. Run p8 verify first. The trunk build is not there to catch what you could have caught.")
+    commit, later = newest_verified()
     branch = "pr/" + a.name
-    carry_decision(a.title[5:], body)
-    deliver_branch(branch)
-    event("pr", name=a.name, title=a.title, branch=branch)
+    deliver_branch(branch, decided(commit, a.title[5:], body))
+    if later:
+        print("delivered up to %s, the newest verified commit. %d later commits wait for the next round: p8 verify, then p8 pr." % (commit[:8], later))
+    event("pr", name=a.name, title=a.title, branch=branch, commit=commit[:8], waiting=later)
     sync()
 
 def cmd_find_break(a: Args) -> None:
@@ -186,7 +198,7 @@ def verified(agent: str, head: str) -> Verdict:
     """The verdict on one commit. A commit that passes is recorded as verified, so p8 pr will deliver it."""
     v = clean_copy_verdict(head)
     if v.failure is None:
-        event("verified", agent=agent, tree=tree_of(head), secs=v.secs, summary=v.summary)
+        event("verified", agent=agent, tree=tree_of(head), commit=head[:8], secs=v.secs, summary=v.summary)
     return v
 
 def cmd_verify(a: Args) -> None:
@@ -198,6 +210,6 @@ def cmd_verify(a: Args) -> None:
         print(v.detail)
         sys.exit(v.failure)
     left = [p for p in changed_paths() if not git("ls-files", "--error-unmatch", "--", p, check=False).returncode]
-    print("verified in %.2fs (budget %ds): %s" % (v.secs, setting("testing.local_budget_secs"), v.summary))
+    print("verified in %.2fs of processor time (budget %ds): %s" % (v.secs, setting("testing.local_budget_secs"), v.summary))
     if left:
         print("note: %d changed files are not committed and were not part of this. They will not be delivered." % len(left))
