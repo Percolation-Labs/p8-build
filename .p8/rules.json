@@ -138,6 +138,12 @@
    "rule": "Every failed build, broken commit, finding and leak has a postmortem whose last why is a contract, the schematic, a rule, a setting or the order of work.",
    "judge": "agent",
    "how": "List postmortem messages on the bus and the commits they name. Read each commit message once. Check the five numbered whys and where they end."
+  },
+  {
+   "id": "R19",
+   "rule": "Every need addressed to a module is answered in the commit that publishes or changes its contract.",
+   "judge": "agent",
+   "how": "List need messages on the bus. For each, find an Answers line naming that agent in a later commit to the module's interface. A need older than the latest interface commit with no answer is a finding."
   }
  ]
 }
