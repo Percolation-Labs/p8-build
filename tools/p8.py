@@ -170,20 +170,23 @@ def identity_of(commit: str) -> dict[str, str]:
     who, mail, when = git("log", "-1", "--format=%an|%ae|%at", commit).stdout.strip().split("|")
     return identity(who, mail, when)
 
-def _commit(parent: str | None, files: dict[str, str], message: str, who: str = "p8", when: int | None = None) -> str:
-    """Make a commit on top of parent with these files changed. Touches no working file and no shared index."""
+def _tree(base: str | None, files: dict[str, str]) -> str:
+    """The tree of base with these files changed, built in an index of its own."""
     fd, idx = tempfile.mkstemp(prefix="p8-index-"); os.close(fd); os.unlink(idx)
-    env = dict(identity(who, when=str(when) if when else None), GIT_INDEX_FILE=idx)
+    env = dict(os.environ, GIT_INDEX_FILE=idx)
     try:
-        git("read-tree", parent if parent else "--empty", env=env)
+        git("read-tree", base if base else "--empty", env=env)
         for path, sha in files.items():
             git("update-index", "--add", "--cacheinfo", "100644,%s,%s" % (sha, path), env=env)
-        tree = git("write-tree", env=env).stdout.strip()
+        return git("write-tree", env=env).stdout.strip()
     finally:
         if os.path.exists(idx):
             os.unlink(idx)
-    args = ["commit-tree", tree, "-m", message] + (["-p", parent] if parent else [])
-    return git(*args, env=env).stdout.strip()
+
+def _commit(parent: str | None, files: dict[str, str], message: str, who: str = "p8", when: int | None = None) -> str:
+    """Make a commit on top of parent with these files changed. Touches no working file and no shared index."""
+    args = ["commit-tree", _tree(parent, files), "-m", message] + (["-p", parent] if parent else [])
+    return git(*args, env=identity(who, when=str(when) if when else None)).stdout.strip()
 
 SAY: dict[str, str] = {
     "claim": "{agent} claimed {card}", "done": "{agent} closed {card}", "commit": "{agent} committed {commit} on {card}",
@@ -193,7 +196,8 @@ SAY: dict[str, str] = {
     "setting": "setting {key} is now {value}", "pr": "pull request {name}: {title}",
     "break_found": "the break was traced to commit {commit}",
     "follow": "the workspace followed main on origin to {onto}",
-    "decision": "{agent} decided: {what}", "parked": "card {card} moved to the roadmap", "verified": "{agent} verified the work locally in {secs}s", "retro": "retro held, {items} items reviewed"}
+    "decision": "{agent} decided: {what}", "note": "{agent}: {text}", "steer": "{agent} to {to}: {text}",
+    "progress": "{agent} is at step {step} of {of} on {card}: {note}", "parked": "card {card} moved to the roadmap", "verified": "{agent} verified the work locally in {secs}s", "retro": "retro held, {items} items reviewed"}
 
 def record(kind: str, _files: dict[str, str] | None = None, _guard: Callable[[str | None], bool] | None = None, **fields: Json) -> bool:
     """Add one event to the board, with any card files it changes. guard(tip) may refuse. Returns False if refused."""
@@ -856,6 +860,83 @@ def cmd_decide(a: Args) -> None:
     sync()
     print("recorded. Carry on.")
 
+# ---- Heliograph, the signal channel: flashes that are not kept ----
+# The record channel is the branch p8-board: one commit per message, kept for good. The signal channel is the branch
+# p8-now: always exactly one commit with no parent, holding one small file per agent, overwritten and force-pushed.
+# It never grows and it starts no build. A page can poll it for live progress.
+NOW = "refs/heads/p8-now"
+NOW_REMOTE = "refs/remotes/origin/p8-now"
+
+def flashes_at(commit: str | None) -> dict[str, tuple[str, Json]]:
+    """Every flash a commit of the signal channel holds: its path, with its blob and what it says."""
+    if not commit:
+        return {}
+    out: dict[str, tuple[str, Json]] = {}
+    for line in git("ls-tree", "-r", commit).stdout.splitlines():
+        meta, path = line.split("\t")
+        sha = meta.split()[2]
+        out[path] = (sha, json.loads(git("cat-file", "-p", sha).stdout))
+    return out
+
+def latest_flashes(*commits: str | None) -> dict[str, str]:
+    """The newest flash of each agent across these commits, as path and blob. A flash seen only here and a flash
+    seen only on origin are both kept."""
+    best: dict[str, tuple[float, str]] = {}
+    for commit in commits:
+        for path, (sha, flash) in flashes_at(commit).items():
+            if path not in best or flash.get("t", 0) > best[path][0]:
+                best[path] = (flash.get("t", 0), sha)
+    return {path: sha for path, (_, sha) in best.items()}
+
+def signals() -> dict[str, Json]:
+    """The latest flash from each agent of this project."""
+    mine = {p: flash for p, (_, flash) in flashes_at(tip(NOW)).items() if p.startswith(PROJECT + "/")}
+    return {os.path.basename(p)[:-5]: flash for p, flash in mine.items()}
+
+def signal(agent: str, **fields: Json) -> None:
+    """Overwrite this agent's flash. The channel is rewritten as a single commit and pushed over what was there."""
+    if has_origin():
+        git("fetch", "-q", "origin", "+refs/heads/p8-now:" + NOW_REMOTE, check=False)
+    blob = git("hash-object", "-w", "--stdin", inp=json.dumps({"t": round(time.time(), 1), "agent": agent, **fields}, sort_keys=True) + "\n").stdout.strip()
+    for _ in range(50):
+        old = tip(NOW)
+        files = {**latest_flashes(tip(NOW_REMOTE), old), "%s/%s.json" % (PROJECT, agent): blob}
+        new = git("commit-tree", _tree(None, files), "-m", "heliograph: the latest flash from each agent", env=identity("p8")).stdout.strip()
+        if git("update-ref", NOW, new, old or ZERO, check=False).returncode == 0:
+            if has_origin():
+                git("push", "-q", "--force", "origin", NOW + ":" + NOW, check=False)
+            return
+        time.sleep(0.02)
+
+def cmd_say(a: Args) -> None:
+    """Publish one message on Heliograph, the message bus, on its record channel. Any kind, any fields. It is one commit on the bus branch."""
+    fields = dict(f.split("=", 1) for f in a.fields)
+    if a.to:
+        fields["to"] = a.to
+    if a.card:
+        fields["card"] = a.card
+    event(a.kind, agent=a.agent, text=a.text, **fields)
+    sync()
+    print("said")
+
+def cmd_hear(a: Args) -> None:
+    """Read Heliograph's record channel: every message for this project, oldest first, narrowed by kind, by who it is for, or to the last few."""
+    ev = events()
+    if a.kind:
+        ev = [e for e in ev if e["kind"] in a.kind.split(",")]
+    if a.to:
+        ev = [e for e in ev if e.get("to") in (a.to, "all")]
+    for e in ev[-a.last:]:
+        rest = {k: v for k, v in e.items() if k not in ("t", "kind", "project", "agent", "text")}
+        stamp = time.strftime("%H:%M:%S", time.gmtime(e["t"]))
+        print("%s %-9s %-9s %s %s" % (stamp, e["kind"], e.get("agent") or "-", e.get("text") or "", json.dumps(rest, sort_keys=True) if rest else ""))
+
+def cmd_progress(a: Args) -> None:
+    """An agent says how far along a card is: which step of how many, and a few words. The board shows it as a bar."""
+    held_card(a.card, a.agent)
+    signal(a.agent, card=a.card, step=a.step, of=a.of, note=a.note)
+    print("flashed: %d of %d" % (a.step, a.of))
+
 def cmd_retro(a: Args) -> None:
     """What to bring to the meeting between the supervisor and the agents: everything since the last retro."""
     ev = events()
@@ -903,6 +984,7 @@ class BoardData:
     live_clauses: dict[str, Clause]
     subjects: dict[str, str]
     overlaps: dict[str, list[dict[str, Json]]]
+    flashes: dict[str, Json]
     t0: float | None
 
     def rel(self, t: float) -> float | None:
@@ -914,6 +996,32 @@ def test_runs(module: str, ev: list[Event]) -> dict[str, Json]:
     last = tests[-1] if tests else None
     return {"runs": len(tests), "last_secs": last["secs"] if last else None, "last_passed": (last["rc"] == 0) if last else None}
 
+def typical_minutes(ev: list[Event]) -> float | None:
+    """How long a card usually takes here, from the cards already closed: the middle value of claim to done.
+    Cards closed within a minute were filled in after the fact and are left out."""
+    start: dict[str, float] = {}
+    took: list[float] = []
+    for e in ev:
+        if e["kind"] == "claim":
+            start[e["card"]] = e["t"]
+        elif e["kind"] == "done" and e.get("card") in start and e["t"] - start[e["card"]] > 60:
+            took.append((e["t"] - start[e["card"]]) / 60)
+    took.sort()
+    return round(took[len(took) // 2], 1) if took else None
+
+def card_progress(cid: str, mine: list[Event], d: BoardData) -> dict[str, Json] | None:
+    """Where the holder says the card is: the flash on the signal channel, or failing that the last progress on the record."""
+    last = next((f for f in d.flashes.values() if f.get("card") == cid), None) or next((e for e in reversed(mine) if e["kind"] == "progress"), None)
+    return {"step": last["step"], "of": last["of"], "note": last.get("note", "")} if last else None
+
+def card_minutes(status: str, mine: list[Event]) -> dict[str, Json]:
+    """How long the card has been in hand, how long it took, and how long ago anything happened on it."""
+    when: Callable[[str], float | None] = lambda kind: next((e["t"] for e in reversed(mine) if e["kind"] == kind), None)
+    claim, done, now = when("claim"), when("done"), time.time()
+    return {"minutes_in_hand": round((now - claim) / 60, 1) if status == "doing" and claim else None,
+            "minutes_taken": round((done - claim) / 60, 1) if done and claim else None,
+            "last_activity_minutes_ago": round((now - mine[-1]["t"]) / 60, 1) if mine else None}
+
 def card_view(cid: str, c: Card, d: BoardData) -> dict[str, Json]:
     """One card as an interface needs it: who, what, where it sits in the schematic and what it touches."""
     mine = [e for e in d.events if e.get("card") == cid]
@@ -921,6 +1029,7 @@ def card_view(cid: str, c: Card, d: BoardData) -> dict[str, Json]:
     module: Json = next((m for m in d.schematic["modules"] if m["id"] == c["module"]), {})
     return {
         "id": cid, "title": c["title"], "module": c["module"], "status": c["status"], "owner": c.get("owner"),
+        "progress": card_progress(cid, mine, d), **card_minutes(c["status"], mine),
         "box": c["box"], "claimed_at": first("claim"), "done_at": first("done"), "layer": module.get("layer"),
         "uses": sorted(y for x, y in d.schematic["arrows"] if x == c["module"]),
         "used_by": sorted(x for x, y in d.schematic["arrows"] if y == c["module"]), "overlaps": d.overlaps.get(cid, []),
@@ -956,13 +1065,14 @@ def cmd_export_board(a: Args) -> None:
     cards = {k: c for k, c in all_cards().items() if c["status"] != "parked"}
     subjects = dict(l.split("|", 1) for l in git("log", "--format=%h|%s").stdout.splitlines())
     claims = [e["t"] for e in ev if e["kind"] == "claim"]
-    d = BoardData(schematic(), ev, clauses()[0], subjects, box_overlaps(cards), min(claims) if claims else None)
+    d = BoardData(schematic(), ev, clauses()[0], subjects, box_overlaps(cards), signals(), min(claims) if claims else None)
     print(json.dumps({
         "project": PROJECT, "generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
         "columns": [{"status": "open", "name": "Open"}, {"status": "doing", "name": "In progress"}, {"status": "done", "name": "Done"}],
         "cards": [card_view(cid, c, d) for cid, c in sorted(cards.items())],
         "agents": agents_view(cards),
         "measures": measures(d),
+        "typical_card_minutes": typical_minutes(ev),
         "activity": [{"at": d.rel(e["t"]), "agent": e["agent"], "what": WORDS[e["kind"]], "card": e.get("card")}
                      for e in ev if e["kind"] in WORDS],
     }, indent=1))
@@ -1003,6 +1113,9 @@ def main() -> None:
     add("sync", cmd_sync)
     add("find-break", cmd_find_break, ("--good", {"default": None}), ("--tests", {"default": "tests"}))
     add("follow", cmd_follow)
+    add("say", cmd_say, ("kind", {}), A, ("--text", {"default": ""}), ("--to", {"default": None}), ("--card", {"default": None}), ("fields", {"nargs": "*"}))
+    add("hear", cmd_hear, ("--kind", {"default": None}), ("--to", {"default": None}), ("--last", {"type": int, "default": 20}))
+    add("progress", cmd_progress, ("card", {}), A, ("--step", {"type": int, "required": True}), ("--of", {"type": int, "required": True}), ("--note", {"default": ""}))
     add("verify", cmd_verify, ("--agent", {"default": "p8"}))
     add("decide", cmd_decide, A, ("--what", {"required": True}), ("--why", {"required": True}))
     add("retro", cmd_retro, ("--close", {"action": "store_true"}))
