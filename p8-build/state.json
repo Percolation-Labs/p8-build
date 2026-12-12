@@ -90,26 +90,15 @@
    ]
   },
   {
-   "agent": "Gus",
-   "card": "verify-in-budget",
-   "claimed": 1797093238.627,
-   "last_sign_minutes_ago": 0.8,
-   "minutes_in_hand": 26.9,
-   "minutes_left": null,
-   "module": "tool-stories",
-   "note": "kit runs the tool in-process from a prepared project: 48-56s cpu down to 33s",
-   "of": 5,
-   "reason": "its need on tests/tool-delivery/test_delivery_story.py is unanswered",
-   "state": "working",
-   "step": 3,
-   "surface": [
-    "tool-stories"
-   ]
-  },
-  {
    "agent": "Dara",
    "card": "core-readme-live-page",
    "minutes_ago": 6.8,
+   "state": "finished"
+  },
+  {
+   "agent": "Gus",
+   "card": "verify-in-budget",
+   "minutes_ago": 0.0,
    "state": "finished"
   },
   {
@@ -129,7 +118,6 @@
   "fault line: 1 files of the module process were edited in place in the shared folder and never put: .p8/schematic.json. Nobody holds it.",
   "fault line: the card founding-cards has been in the hands of Fay for 18 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-acceptance has been in the hands of Abe for 61 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card verify-in-budget has been in the hands of Gus for 26 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 74 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: the card release-acceptance is in the hands of Abe, with no sign from Abe for 19 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
@@ -148,9 +136,8 @@
   "Cy",
   "Eli",
   "Fay",
-  "Gus",
   "Hal"
  ],
- "written": 1797094854.2,
+ "written": 1797094854.4,
  "written_at": "2026-12-12 17:00:54 UTC"
 }
