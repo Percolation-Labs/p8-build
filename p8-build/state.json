@@ -4,9 +4,9 @@
    "agent": "Mona",
    "card": "a-done-card-stays-done",
    "claimed": 1797117490.916,
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 0.5,
+   "minutes_in_hand": 0.6,
    "minutes_left": null,
    "module": "tool-claim",
    "note": null,
@@ -19,13 +19,13 @@
     "tool-claim",
     "tool-jurisdiction"
    ],
-   "worked": 0.5
+   "worked": 0.6
   },
   {
    "agent": "Joss",
    "card": "docs-say-what-the-tool-does",
    "claimed": 1797116089.298,
-   "last_sign_minutes_ago": 3.6,
+   "last_sign_minutes_ago": 3.7,
    "machine": 0.0,
    "minutes_in_hand": 23.9,
    "minutes_left": null,
@@ -45,9 +45,9 @@
    "agent": "Joss",
    "card": "one-count-of-the-founding-cards",
    "claimed": 1797116085.121,
-   "last_sign_minutes_ago": 3.6,
+   "last_sign_minutes_ago": 3.7,
    "machine": 0.0,
-   "minutes_in_hand": 23.9,
+   "minutes_in_hand": 24.0,
    "minutes_left": null,
    "module": "ci",
    "note": "patches for all four tool cards are written and tested in a clone; waiting for tool-stories, held by Vera",
@@ -60,15 +60,15 @@
     "ci",
     "tool"
    ],
-   "worked": 23.9
+   "worked": 24.0
   },
   {
    "agent": "Kit",
    "card": "the-budget-is-really-load-proof",
    "claimed": 1797117153.384,
-   "last_sign_minutes_ago": 5.1,
+   "last_sign_minutes_ago": 5.2,
    "machine": 0.0,
-   "minutes_in_hand": 6.1,
+   "minutes_in_hand": 6.2,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -80,7 +80,7 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 6.1
+   "worked": 6.2
   },
   {
    "agent": "coord2",
@@ -108,9 +108,9 @@
    "agent": "Vera",
    "card": "the-suite-costs-less",
    "claimed": 1797116067.578,
-   "last_sign_minutes_ago": 7.8,
+   "last_sign_minutes_ago": 7.9,
    "machine": 2.8,
-   "minutes_in_hand": 24.2,
+   "minutes_in_hand": 24.3,
    "minutes_left": null,
    "module": "tool-gitio",
    "note": "measured; git starts per board event and repeated fetches are the cost",
@@ -124,13 +124,13 @@
     "tool-record",
     "tool-stories"
    ],
-   "worked": 21.4
+   "worked": 21.5
   },
   {
    "agent": "Lars",
    "card": "the-export-follows-a-rebase",
    "machine": 1.5,
-   "minutes_ago": 5.6,
+   "minutes_ago": 5.7,
    "minutes_in_hand": 15.4,
    "staffed": 5.9,
    "state": "finished",
@@ -140,7 +140,7 @@
    "agent": "Noa",
    "card": "the-core-tracer-names-nobody-it-cannot-prove",
    "machine": 1.3,
-   "minutes_ago": 8.3,
+   "minutes_ago": 8.4,
    "minutes_in_hand": 19.8,
    "staffed": 151.5,
    "state": "finished",
@@ -149,7 +149,7 @@
  ],
  "faults": [
   "fault line: the card docs-say-what-the-tool-does has been in the hands of Joss for 23 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card one-count-of-the-founding-cards has been in the hands of Joss for 23 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card one-count-of-the-founding-cards has been in the hands of Joss for 24 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-skills-say-what-agents-do has been in the hands of coord2 for 23 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-suite-costs-less has been in the hands of Vera for 24 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -158,7 +158,7 @@
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 452 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/rules.json, held by Joss on card docs-say-what-the-tool-does, unclaimed for 347 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 2 needs on .p8/rules.json, held by Joss on card docs-say-what-the-tool-does, unclaimed for 348 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 4 needs on .p8/schematic.json, held by Joss on card docs-say-what-the-tool-does, unclaimed for 253 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Mona, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/ci/acceptance-work.sh, held by Joss on card one-count-of-the-founding-cards, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by Mona. Take it: p8 take core/ci/acceptance-work.sh --agent <you>",
   "fault line: 3 needs on tests/test_tool_story.py, held by Vera on card the-suite-costs-less, unclaimed for 189 minutes, past the 10 of flow.card_minutes. Asked by Joss, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
@@ -177,7 +177,7 @@
  ],
  "needs_unclaimed": {
   "count": 32,
-  "oldest_minutes": 452.5
+  "oldest_minutes": 452.6
  },
  "open_unheld": [
   "a-clause-names-its-test",
@@ -211,6 +211,6 @@
   "Kit",
   "Mona"
  ],
- "written": 1797117520.7,
- "written_at": "2026-12-12 23:18:40 UTC"
+ "written": 1797117525.7,
+ "written_at": "2026-12-12 23:18:45 UTC"
 }
