@@ -2,14 +2,14 @@
 open P8core
 open Support
 
-(* REG-4, REG-6: the command line knows only what the stages it is given declare. *)
+(* REG-4, REG-12, REG-13, REG-14: the command line knows only what the stages it is given declare. *)
 let cli_tests () =
-  let entry ?(options = []) ?(flags = []) name =
-    { Registry.name; after = []; summary = "does " ^ name; options; flags;
+  let entry ?(options = []) ?(flags = []) ?(opt_in = false) ?raw name =
+    { Registry.name; after = []; summary = "does " ^ name; options; flags; opt_in; raw;
       make = (fun _ -> { Stage.name; gates = false; run = (fun _ -> Stage.pass "ok") }) }
   in
-  let slow = entry ~flags:[ ("slow", "build: include slow") ] "slow" in
-  let stages = [ entry ~options:[ ("out-dir", "write here") ] ~flags:[ ("print", "print it") ] "hello"; slow ] in
+  let slow = entry ~opt_in:true "slow" in
+  let stages = [ entry ~options:[ ("out-dir", "DIR", "write here") ] ~flags:[ ("print", "print it") ] ~raw:"print" "hello"; slow ] in
   check "a registered stage is a command"
     (match Cli.parse stages [ "hello"; "--out-dir"; "d"; "--print"; "--project"; "x" ] with
      | Ok c -> c.name = "hello" && c.options = [ ("out-dir", "d") ] && c.flags = [ "print" ] && c.project = "x"
@@ -20,10 +20,14 @@ let cli_tests () =
     && Result.is_error (Cli.parse [] [ "hello" ]));
   check "gate, mark and build are commands with no stage at all" (List.for_all (fun n -> Result.is_ok (Cli.parse [] [ n ])) [ "build"; "gate"; "mark" ]);
   let usage = Cli.usage stages in
-  check "usage lists each stage, its options and its flags"
+  check "REG-13 usage lists each stage, its options with the name of their value, and its flags"
     (List.for_all (fun sub -> has sub usage)
-       [ "in order: hello, slow"; "  hello    does hello"; "  --out-dir VALUE   write here"; "  --print           print it"; "  --project DIR " ]);
-  check "a stage with a flag of its own name is opt-in" (Stages.opt_in slow && not (Stages.opt_in (List.hd stages)))
+       [ "in order: hello, slow"; "  hello    does hello"; "  --out-dir DIR     write here"; "  --slow            build: include the slow stage"; "  --print           print it"; "  --project DIR " ]);
+  let given name flags = { Cli.name; project = "."; options = []; flags } and hello = List.hd stages in
+  check "REG-12 a build skips a stage whose entry says opt-in until its flag is given, and no other"
+    (Cli.skips slow (given "build" []) && not (Cli.skips slow (given "build" [ "slow" ])) && not (Cli.skips hello (given "build" [])));
+  check "REG-14 detail is raw only for a stage whose entry names the flag, and only with it"
+    (Cli.raw hello (given "hello" [ "print" ]) && not (Cli.raw hello (given "hello" [])) && not (Cli.raw slow (given "slow" [ "print" ])))
 
 let () =
   cli_tests ();

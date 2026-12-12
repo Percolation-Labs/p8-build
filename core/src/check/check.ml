@@ -5,4 +5,4 @@ let () =
   Registry.register
     { name = "check"; after = [];
       summary = "schematic against code: arrows, interfaces, test cap, quality limits (judged here, from facts the pack reports)";
-      options = [ Stages.pack_option ]; flags = []; make = (fun c -> { Stage.name = "check"; gates = true; run = run c }) }
+      options = [ Stages.pack_option ]; flags = []; opt_in = false; raw = None; make = (fun c -> { Stage.name = "check"; gates = true; run = run c }) }

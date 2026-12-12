@@ -120,6 +120,6 @@ let stage (c : Registry.context) _ =
 let () =
   Registry.register
     { name = "book"; after = [ "trunk" ]; summary = "regenerate the book from Git history";
-      options = [ ("book-dir", "write the book here (default: <project>/.p8/book)") ];
-      flags = [ ("print", "book: print the chapters and write nothing") ];
+      options = [ ("book-dir", "DIR", "write the book here (default: <project>/.p8/book)") ];
+      flags = [ ("print", "book: print the chapters and write nothing") ]; opt_in = false; raw = Some "print";
       make = (fun c -> { Stage.name = "book"; gates = false; run = stage c }) }

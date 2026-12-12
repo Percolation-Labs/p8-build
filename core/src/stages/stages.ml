@@ -1,5 +1,5 @@
 let ( let* ) = Result.bind
-let pack_option = ("pack", "use this language pack")
+let pack_option = ("pack", "NAME", "use this language pack")
 
 let pack (c : Registry.context) =
   let p = c.project in
@@ -15,8 +15,6 @@ let with_pack (c : Registry.context) verb f =
 let keep file j =
   Proc.mkdir_p (Filename.dirname file);
   Proc.write_file file (Jx.to_line j ^ "\n")
-
-let opt_in (e : Registry.entry) = List.mem_assoc e.name e.flags
 
 let gates c =
   List.filter (fun (s : Stage.t) -> s.gates) (List.map (fun (e : Registry.entry) -> e.make c) (Registry.entries ()))

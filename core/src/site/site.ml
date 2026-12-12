@@ -216,5 +216,5 @@ let () =
   Registry.register
     { name = "site"; after = [ "check"; "test"; "faults"; "trunk"; "book"; "db" ];
       summary = "write a static, read-only view of the project: data.json, data.js and index.html";
-      options = [ ("site-dir", "write the site here (default: <project>/.p8/site)") ]; flags = [];
+      options = [ ("site-dir", "DIR", "write the site here (default: <project>/.p8/site)") ]; flags = []; opt_in = false; raw = None;
       make = (fun c -> { Stage.name = "site"; gates = false; run = stage c }) }

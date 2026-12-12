@@ -6,5 +6,5 @@ let run c _ =
 
 let () =
   Registry.register
-    { name = "test"; after = [ "check" ]; summary = "run the tests (language pack)"; options = [ Stages.pack_option ]; flags = [];
+    { name = "test"; after = [ "check" ]; summary = "run the tests (language pack)"; options = [ Stages.pack_option ]; flags = []; opt_in = false; raw = None;
       make = (fun c -> { Stage.name = "test"; gates = true; run = run c }) }

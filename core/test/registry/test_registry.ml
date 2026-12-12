@@ -2,7 +2,7 @@
 open P8core
 
 let stage name = { Stage.name; gates = false; run = (fun _ -> Stage.pass "ok") }
-let entry ?(after = []) name = { Registry.name; after; summary = name; options = []; flags = []; make = (fun _ -> stage name) }
+let entry ?(after = []) name = { Registry.name; after; summary = name; options = []; flags = []; opt_in = false; raw = None; make = (fun _ -> stage name) }
 let names () = List.map (fun (e : Registry.entry) -> e.name) (Registry.entries ())
 let fails f = try ignore (f ()); false with Invalid_argument _ -> true
 

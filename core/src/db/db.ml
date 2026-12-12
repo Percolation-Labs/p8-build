@@ -66,5 +66,5 @@ let stage (c : Registry.context) _ =
 (* The facts include the build the trunk stage has just looked at, and the book comes first to keep the printed order. *)
 let () =
   Registry.register
-    { name = "db"; after = [ "trunk"; "book" ]; summary = "rebuild the facts file from Git history"; options = []; flags = [];
+    { name = "db"; after = [ "trunk"; "book" ]; summary = "rebuild the facts file from Git history"; options = []; flags = []; opt_in = false; raw = None;
       make = (fun c -> { Stage.name = "db"; gates = false; run = stage c }) }

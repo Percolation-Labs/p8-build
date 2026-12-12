@@ -56,5 +56,5 @@ let () =
     { name = "faults"; after = [ "test" ];
       summary = "plant faults and report which tests earn their place (language pack, slow)";
       options = [ Stages.pack_option ];
-      flags = [ ("faults", "build: include the faults stage, which is skipped otherwise") ];
+      flags = []; opt_in = true; raw = None;
       make = (fun c -> { Stage.name = "faults"; gates = false; run = stage c }) }
