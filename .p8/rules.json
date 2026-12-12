@@ -40,7 +40,7 @@
    "id": "R6",
    "rule": "Every commit by a named agent went through the tool.",
    "judge": "machine",
-   "check": "git log --format='%an|%(trailers:key=Card,valueonly)' origin/p8-good..HEAD | grep -v '^bootstrap|' | grep -c '|$'",
+   "check": "git fetch -q origin +refs/heads/p8-good:refs/remotes/origin/p8-good; git log --format='%an|%(trailers:key=Card,valueonly)' origin/p8-good..HEAD | grep -v '^bootstrap|' | grep -c '|$'",
    "expect": "0"
   },
   {
@@ -63,6 +63,13 @@
    "judge": "machine",
    "check": "./p8 settings >/dev/null && echo yes",
    "expect": "yes"
+  },
+  {
+   "id": "R9b",
+   "rule": "The tip of the trunk builds and passes from a clean checkout.",
+   "judge": "machine",
+   "check": "W=$(mktemp -d -u) && git worktree add -q --detach $W HEAD && (cd $W/core && dune build 2>/dev/null && cd ../examples/shop && P8_OFFLINE=1 P8_NO_RECORD=1 ../../core/_build/default/bin/main.exe build --book-dir $W/b --site-dir $W/s | tail -1 | grep -c PASS); git worktree remove --force $W",
+   "expect": "1"
   },
   {
    "id": "R10",
