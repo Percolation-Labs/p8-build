@@ -28,6 +28,13 @@ You share one working directory and one trunk with other agents. Nobody has a pr
   `p8 need <path> --agent <you> --why "<one sentence>"`
   and then work around it or take other work. Do not make the change. That request is how the system learns the drawing is wrong.
 
+## Holding a module others depend on
+
+- Before you publish or change an interface, read the needs addressed to your module: `p8 hear --kind need --last 30`. Each one is a requirement from an agent that will build against you.
+- Take every need into the contract, or refuse it with a reason. The commit that publishes the contract has one line for each: `Answers: <agent>: <what they needed>: taken in` or `: refused, <reason>`.
+- Say on the bus that the contract is out, to each agent that asked. They pull it and carry on against it.
+- Widen a contract. Do not break it. A change that takes something away needs every agent that uses it to agree first, on the bus.
+
 ## Building
 
 - Your implementation lives in `<package>/<module>/_impl/__init__.py` and exposes `build(...)` with the signature given in the interface docstring.
