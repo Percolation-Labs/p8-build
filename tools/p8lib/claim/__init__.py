@@ -5,6 +5,7 @@ import fcntl, os, subprocess, sys, time
 
 from p8lib.gitio import Args, P8DIR, ROOT, ZERO, commit_at, git, identity, schematic, tip
 from p8lib.record import Card, all_cards, event, events, held_card, read_card, write_card
+from p8lib.record.needs import needs, tally
 from p8lib.sync import sync
 from p8lib.delivery import Verdict, verified
 from p8lib.settings import setting
@@ -33,8 +34,10 @@ def cmd_board(a: Args) -> None:
     """The cards on the board with their holders, and the ones in nobody's hands."""
     sync()
     cards = {k: c for k, c in all_cards().items() if c["status"] != "parked"}
+    attached = tally(needs())
     for cid, c in sorted(cards.items()):
-        print("%-18s %-6s %-10s %s" % (cid, c["status"], c.get("owner") or "-", c["title"]))
+        asked = " [needs %d, answered %d]" % attached[cid] if cid in attached else ""
+        print("%-18s %-6s %-10s %s%s" % (cid, c["status"], c.get("owner") or "-", c["title"], asked))
     idle = [cid for cid, c in cards.items() if c["status"] == "open"]
     if idle:
         print("idle: %s. A card on the board should be in someone's hands. Claim it, or park it on the roadmap with p8 park." % ", ".join(sorted(idle)))
