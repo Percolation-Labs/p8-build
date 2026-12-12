@@ -1557,6 +1557,15 @@
     "ci"
    ],
    "accept": "Done when a release run installs the published macOS package on a macOS runner and core/ci/acceptance.sh prints fourteen passes there, and a release that cannot do it on a platform it holds says so"
+  },
+  {
+   "id": "hand-back-a-card",
+   "module": "tool-claim",
+   "title": "A card whose holder has gone silent can be handed back, so one stopped agent cannot lock a module for good",
+   "surface": [
+    "tool-claim"
+   ],
+   "accept": "Done when a card with no sign past the target can be handed back by the coordinator, its modules are free, the record says who handed it back and why, and the next agent claiming it is told what was measured before"
   }
  ]
 }
