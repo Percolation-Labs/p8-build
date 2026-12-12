@@ -10,9 +10,38 @@ Card = dict[str, Json]          # one card as it is kept on the board
 
 Event = dict[str, Json]         # one event as it is kept on the board
 
+Follower = Callable[[str], str]  # given the commit an event would make, the content of a file that follows the board
+
+FOLLOW: dict[str, Follower] = {}  # the files rewritten in the commit of every event, by path. The state file is the one.
+
 def card_path(cid: str) -> str:
     """Where a card is kept on the board branch."""
     return "%s/cards/%s.json" % (PROJECT, cid)
+
+def state_path() -> str:
+    """Where the board keeps the whole live state of the project, as one file a reader fetches once."""
+    return "%s/state.json" % PROJECT
+
+def board_commit(parent: str | None, files: dict[str, str], msg: str, who: str, when: int | None = None) -> str:
+    """The one maker of a commit on the board: the event with the files it changes, and in the same commit every
+    file that follows the board, written from the board as the event leaves it. So no event adds a second commit."""
+    new = new_commit(parent, files, msg, who=who, when=when)
+    if not FOLLOW:
+        return new
+    kept = {path: git("hash-object", "-w", "--stdin", inp=write(new)).stdout.strip() for path, write in FOLLOW.items()}
+    return new_commit(parent, {**files, **kept}, msg, who=who, when=when)
+
+def folder(at: str | None, name: str) -> dict[str, Json]:
+    """Every JSON file directly in one folder of the board at a commit, by its name without .json, in two calls to Git."""
+    rows = [l.split("\t") for l in git("ls-tree", "--full-tree", at, name + "/", check=False).stdout.splitlines()] if at else []
+    if not rows:
+        return {}
+    text, read, pos = git("cat-file", "--batch", inp="".join(meta.split()[2] + "\n" for meta, _ in rows)).stdout, json.JSONDecoder(), 0
+    out: dict[str, Json] = {}
+    for _, path in rows:
+        pos = text.index("\n", len(text) - len(text[pos:].lstrip())) + 1  # past the line Git puts before each file
+        out[os.path.basename(path)[:-5]], pos = read.raw_decode(text, pos)
+    return out
 
 SAY: dict[str, str] = {
     "claim": "{agent} claimed {card}", "done": "{agent} closed {card}", "commit": "{agent} committed {commit} on {card}",
@@ -40,7 +69,7 @@ def record(kind: str, _files: dict[str, str] | None = None, _guard: Callable[[st
         parent = tip()
         if _guard and not _guard(parent):
             return False
-        new = new_commit(parent, _files or {}, msg, who=fields.get("agent") or "p8")
+        new = board_commit(parent, _files or {}, msg, fields.get("agent") or "p8")
         if git("update-ref", BOARD, new, parent or ZERO, check=False).returncode == 0:
             return True
         time.sleep(0.01)
@@ -50,12 +79,13 @@ def event(kind: str, **fields: Json) -> None:
     """Add one message to the record that changes no card."""
     record(kind, **fields)
 
-def events() -> list[Event]:
-    """Every message on the record for this project, oldest first."""
-    if not tip():
+def events(at: str | None = None) -> list[Event]:
+    """Every message on the record for this project, oldest first, as the board stands now or stood at a commit."""
+    at = at or tip()
+    if not at:
         return []
     out = []
-    for body in git("log", "--reverse", "--format=%b%x00", BOARD).stdout.split("\x00"):
+    for body in git("log", "--reverse", "--format=%b%x00", at).stdout.split("\x00"):
         body = body.strip()
         if body.startswith("{"):
             e = json.loads(body.splitlines()[0])
@@ -82,11 +112,6 @@ def write_card(cid: str, data: Card, old: str | None, kind: str, **fields: Json)
     sha = git("hash-object", "-w", "--stdin", inp=json.dumps(data, sort_keys=True, indent=1) + "\n").stdout.strip()
     return record(kind, _files={card_path(cid): sha}, _guard=lambda t: blob_at(t, card_path(cid)) == old, card=cid, **fields)
 
-def all_cards() -> dict[str, Card]:
-    """Every card of this project on the board, by id."""
-    t = tip()
-    if not t:
-        return {}
-    names = git("ls-tree", "--full-tree", "--name-only", t, "%s/cards/" % PROJECT, check=False).stdout.split()
-    found = {os.path.basename(n)[:-5]: read_card(os.path.basename(n)[:-5])[1] for n in names}
-    return {cid: c for cid, c in found.items() if c is not None}
+def all_cards(at: str | None = None) -> dict[str, Card]:
+    """Every card of this project on the board, by id, as the board stands now or stood at a commit."""
+    return folder(at or tip(), "%s/cards" % PROJECT)

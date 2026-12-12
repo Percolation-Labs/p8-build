@@ -23,6 +23,8 @@ def unmoved_files(commit: str, onto: str) -> dict[str, str] | None:
     lost = False
     for line in git("diff-tree", "-r", "--no-commit-id", "--root", commit).stdout.splitlines():
         meta, path = line.split("\t")
+        if path.count("/") == 1 and path.endswith("/state.json"):  # <project>/state.json follows the board: the next event
+            continue                                               # writes it again, so it is never a conflict and never carried
         before, after = meta.split()[2], meta.split()[3]
         if (blob_at(onto, path) or ZERO) != before:
             lost = True
