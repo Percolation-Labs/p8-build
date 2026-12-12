@@ -1,24 +1,17 @@
-(** The stages of a build, wired to one project. *)
+(** What stages share. There is no list of stages here: each stage registers itself from its own file, and the
+    build is read from {!Registry}. *)
 
-type options = {
-  pack_name : string option;  (** overrides the pack named in the settings *)
-  book_dir : string option;  (** default [<project>/.p8/book] *)
-  print_book : bool;  (** print the chapters and write nothing *)
-  site_dir : string option;  (** default [<project>/.p8/site] *)
-}
+val pack_option : string * string
+(** The [--pack] option, declared by every stage that asks the language pack. *)
 
-val check : Project.t -> options -> Stage.t
-val test : Project.t -> options -> Stage.t
-val faults : Project.t -> options -> Stage.t
-val trunk : Project.t -> options -> Stage.t
-(** Counts the merges this build covers and, when a gate failed, traces the break. See {!Trunk}. *)
+val with_pack : Registry.context -> string -> (Jx.t -> Stage.outcome) -> Stage.outcome
+(** Ask the project's language pack one verb and judge its answer. A pack that cannot be found or called is a Fail. *)
 
-val book : Project.t -> options -> Stage.t
-val db : Project.t -> options -> Stage.t
+val keep : string -> Jx.t -> unit
+(** Keep what a stage found as one line of JSON in this file, for a later stage or a later build. *)
 
-val site : Project.t -> options -> Stage.t
+val opt_in : Registry.entry -> bool
+(** A stage that declares a flag with its own name runs in a build only when that flag is given. *)
 
-val all : Project.t -> options -> Stage.t list
-(** In build order: check, test, faults, trunk, book, db, site. *)
-
-val find : string -> Project.t -> options -> Stage.t option
+val gates : Registry.context -> Stage.t list
+(** The gating stages, in build order. *)

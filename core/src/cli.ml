@@ -1,43 +1,48 @@
-let usage =
+type command = { name : string; project : string; options : (string * string) list; flags : string list }
+
+let project_option = ("project", "run against the project at or above DIR (default: the current folder)")
+
+(* What every stage declares, each name once, in build order. *)
+let declared pick (entries : Registry.entry list) =
+  List.fold_left (fun acc d -> if List.mem_assoc (fst d) acc then acc else acc @ [ d ]) [] (List.concat_map pick entries)
+
+let options entries = declared (fun (e : Registry.entry) -> e.options) entries
+let flags entries = declared (fun (e : Registry.entry) -> e.flags) entries
+let names (entries : Registry.entry list) = List.map (fun (e : Registry.entry) -> e.name) entries
+
+let usage entries =
+  let command (name, help) = Printf.sprintf "  %-8s %s" name help in
+  let option ~value (name, help) = Printf.sprintf "  %-17s %s" ("--" ^ name ^ if value then " VALUE" else "") help in
   String.concat "\n"
-    [ "p8b: the P8 Build master builder"; ""; "usage: p8b <command> [options]"; ""; "commands:";
-      "  build    run every stage in order: check, test, faults, trunk, book, db, site";
-      "  check    schematic against code: arrows, interfaces, test cap, quality limits (language pack)";
-      "  test     run the tests (language pack)";
-      "  faults   plant faults and report which tests earn their place (language pack, slow)";
-      "  trunk    count the merges since the last clean trunk (p8-good) and, if a gate fails, trace the break with bisect";
-      "  book     regenerate the book from Git history";
-      "  db       rebuild the facts file from Git history";
-      "  site     write a static, read-only view of the project: data.json, data.js and index.html";
-      "  gate     run only the gating stages. Exit 0 pass, 1 fail, 125 could not start. Bisect runs this";
-      "  mark     record the last build here in Git: one commit on p8-builds, and p8-good moves if it was clean"; ""; "options:";
-      "  --faults          build: include the faults stage, which is skipped otherwise";
-      "  --project DIR     run against the project at or above DIR (default: the current folder)";
-      "  --pack NAME       use this language pack";
-      "  --book-dir DIR    write the book here (default: <project>/.p8/book)";
-      "  --site-dir DIR    write the site here (default: <project>/.p8/site)";
-      "  --print           book: print the chapters and write nothing"; "" ]
+    ([ "p8b: the P8 Build master builder"; ""; "usage: p8b <command> [options]"; ""; "commands:";
+       command ("build", "run every stage in order: " ^ String.concat ", " (names entries)) ]
+    @ List.map (fun (e : Registry.entry) -> command (e.name, e.summary)) entries
+    @ [ command ("gate", "run only the gating stages. Exit 0 pass, 1 fail, 125 could not start. Bisect runs this");
+        command ("mark", "record the last build here in Git: one commit on p8-builds, and p8-good moves if it was clean"); "";
+        "options:"; "  --project DIR     " ^ snd project_option ]
+    @ List.map (option ~value:true) (options entries)
+    @ List.map (option ~value:false) (flags entries)
+    @ [ "" ])
 
-type command = { name : string; faults : bool; project : string; options : Stages.options }
-
-let commands = [ "build"; "check"; "test"; "faults"; "trunk"; "book"; "db"; "site"; "gate"; "mark" ]
-
-let parse args =
+let parse entries args =
+  let option = options entries and flag = flags entries in
+  let named arg = if String.length arg > 2 && String.sub arg 0 2 = "--" then Some (String.sub arg 2 (String.length arg - 2)) else None in
   let rec go c = function
     | [] -> Ok c
-    | "--faults" :: rest -> go { c with faults = true } rest
-    | "--print" :: rest -> go { c with options = { c.options with print_book = true } } rest
-    | "--project" :: dir :: rest -> go { c with project = dir } rest
-    | "--pack" :: name :: rest -> go { c with options = { c.options with pack_name = Some name } } rest
-    | "--book-dir" :: dir :: rest -> go { c with options = { c.options with book_dir = Some dir } } rest
-    | "--site-dir" :: dir :: rest -> go { c with options = { c.options with site_dir = Some dir } } rest
-    | other :: _ -> Error ("unknown or incomplete option " ^ other)
+    | arg :: rest -> (
+        match (named arg, rest) with
+        | Some n, _ when List.mem_assoc n flag -> go { c with flags = n :: c.flags } rest
+        | Some "project", dir :: rest -> go { c with project = dir } rest
+        | Some n, value :: rest when List.mem_assoc n option -> go { c with options = (n, value) :: c.options } rest
+        | _ -> Error ("unknown or incomplete option " ^ arg))
   in
   match args with
-  | name :: rest when List.mem name commands ->
-      go { name; faults = false; project = "."; options = { pack_name = None; book_dir = None; print_book = false; site_dir = None } } rest
+  | name :: rest when List.mem name ("build" :: "gate" :: "mark" :: names entries) -> go { name; project = "."; options = []; flags = [] } rest
   | name :: _ -> Error ("unknown command " ^ name)
   | [] -> Error "no command given"
+
+let context (c : command) project =
+  { Registry.project; option = (fun n -> List.assoc_opt n c.options); flag = (fun n -> List.mem n c.flags) }
 
 let show ~all (r : Stage.report) =
   print_endline (Stage.line r);
@@ -55,14 +60,19 @@ let summarise title reports =
       with Sys_error _ -> ())
   | _ -> ()
 
-let build (c : command) project =
+let build entries (c : command) project =
   let t0 = Unix.gettimeofday () in
-  let run earlier (s : Stage.t) =
-    let r = if s.name = "faults" && not c.faults then Stage.skipped s "skipped, slow. Run p8b build --faults" else Stage.run ~earlier s in
+  let context = context c project in
+  let run earlier (e : Registry.entry) =
+    let s = e.make context in
+    let r =
+      if Stages.opt_in e && not (context.flag e.name) then Stage.skipped s ("skipped, slow. Run p8b build --" ^ e.name)
+      else Stage.run ~earlier s
+    in
     show ~all:false r;
     earlier @ [ r ]
   in
-  let reports = List.fold_left run [] (Stages.all project c.options) in
+  let reports = List.fold_left run [] entries in
   let failed = Stage.gate_failed reports in
   let verdict = if failed = [] then "PASS" else "FAIL (" ^ String.concat ", " failed ^ ")" in
   let title = Printf.sprintf "build %s %s in %.2fs" project.Project.schematic.name verdict (Unix.gettimeofday () -. t0) in
@@ -71,7 +81,7 @@ let build (c : command) project =
   if failed = [] then 0 else 1
 
 let gate (c : command) project =
-  let reports = List.map Stage.run (List.filter (fun (s : Stage.t) -> s.gates) (Stages.all project c.options)) in
+  let reports = List.map Stage.run (Stages.gates (context c project)) in
   List.iter (show ~all:false) reports;
   if Stage.gate_failed reports = [] then 0 else 1
 
@@ -82,25 +92,29 @@ let mark project =
   | Ok said -> print_endline said; 0
   | Error e -> prerr_endline ("p8b: " ^ e); 2
 
+(* A stage run alone with --print gives what it made and nothing else, so the output can be piped. *)
 let single (c : command) project =
-  match Stages.find c.name project c.options with
+  match Registry.find c.name with
   | None -> 2
-  | Some s ->
-      let r = Stage.run s in
-      if c.name = "book" && c.options.print_book then List.iter print_string r.outcome.detail else show ~all:true r;
+  | Some e ->
+      let r = Stage.run (e.make (context c project)) in
+      if List.mem "print" c.flags then List.iter print_string r.outcome.detail else show ~all:true r;
       if r.outcome.status = Stage.Fail then 1 else 0
 
+let run entries args =
+  match parse entries args with
+  | Error e -> prerr_endline ("p8b: " ^ e); prerr_string (usage entries); 2
+  | Ok c -> (
+      match (Project.load c.project, c.name) with
+      | Error e, name -> prerr_endline ("p8b: " ^ e); if name = "gate" then 125 else 2
+      | Ok project, "build" -> build entries c project
+      | Ok project, "gate" -> gate c project
+      | Ok project, "mark" -> mark project
+      | Ok project, _ -> single c project)
+
 let main argv =
-  match Array.to_list argv with
-  | _ :: ("-h" | "--help" | "help") :: _ -> print_string usage; 0
-  | _ :: args -> (
-      match parse args with
-      | Error e -> prerr_endline ("p8b: " ^ e); prerr_string usage; 2
-      | Ok c -> (
-          match (Project.load c.project, c.name) with
-          | Error e, name -> prerr_endline ("p8b: " ^ e); if name = "gate" then 125 else 2
-          | Ok project, "build" -> build c project
-          | Ok project, "gate" -> gate c project
-          | Ok project, "mark" -> mark project
-          | Ok project, _ -> single c project))
-  | [] -> 2
+  match (Array.to_list argv, Registry.entries ()) with
+  | exception Invalid_argument e -> prerr_endline ("p8b: " ^ e); 2
+  | _ :: ("-h" | "--help" | "help") :: _, entries -> print_string (usage entries); 0
+  | _ :: args, entries -> run entries args
+  | [], _ -> 2

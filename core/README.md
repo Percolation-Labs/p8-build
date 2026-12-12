@@ -34,7 +34,7 @@ From inside a project, which is any folder at or below one that holds `.p8/schem
 
 Every stage runs even when an earlier one fails, so one build shows everything that is wrong. The exit code is 0 when every gating stage passed, 1 when one failed, 2 when the command could not start. A failed stage prints its details under its line.
 
-Each stage also runs alone: `p8b check`, `p8b test`, `p8b faults`, `p8b trunk`, `p8b book`, `p8b db`, `p8b site`. Two more commands are not stages: `p8b gate` runs only the gating stages, and `p8b mark` records a build of the trunk in Git. Options: `--faults`, `--project DIR`, `--pack NAME`, `--book-dir DIR`, `--site-dir DIR`, and `--print` for `book`. `p8b --help` lists them.
+Each stage also runs alone: `p8b check`, `p8b test`, `p8b faults`, `p8b trunk`, `p8b book`, `p8b db`, `p8b site`. Two more commands are not stages: `p8b gate` runs only the gating stages, and `p8b mark` records a build of the trunk in Git. Options: `--faults`, `--project DIR`, `--pack NAME`, `--book-dir DIR`, `--site-dir DIR`, and `--print` for `book`. `p8b --help` lists them. The stage commands and every option except `--project` are read from the stages themselves, so the help is always the list of what is built in.
 
 `P8_OFFLINE=1` is read by the Python tool under the pack. It stops that tool from talking to origin. The core itself never uses the network.
 
@@ -49,6 +49,27 @@ Each stage also runs alone: `p8b check`, `p8b test`, `p8b faults`, `p8b trunk`, 
 | `book` | no | core | Regenerates the book from Git history into `<project>/.p8/book/`: an index, the schematic, the live clauses grouped by prefix, and the acceptance stories (clauses whose id starts with `STORY` or `ACC`). |
 | `db` | no | core | Rebuilds the facts file from Git history. |
 | `site` | no | core | Writes a static, read-only view of the project into `<project>/.p8/site/`: one data file and one page that draws it. |
+
+### Adding a stage
+
+A stage is one file. It needs no edit to any other file: no list of stages, no command list, no shared record of options and no shared test file.
+
+1. Write `core/src/<name>.ml` with an `.mli`. At its top level it calls `Registry.register` once, with its name, the stages it runs after, one line for the help, the options and flags it reads, and `make`, which is given the project and the command line and returns the `Stage.t`. `core/src/stages_check.ml` is the shortest example.
+2. Put its tests in `core/test/<name>/` with a `dune` file of their own:
+
+        (test
+         (name test_<name>)
+         (libraries p8core))
+
+   `core/test/decisions/` and `core/test/contract/` are built this way. `dune test --root core` finds the folder by itself.
+
+That is all. `p8b <name>` now runs it, `p8b build` runs it in its place, and `p8b --help` lists it with its options.
+
+- Order comes from `after` and never from where a file sits. Where `after` leaves a choice, stages run in order of name.
+- An option is read with `context.option "book-dir"` and a flag with `context.flag "print"`. Two stages may declare the same one, as `check`, `test`, `faults` and `trunk` all declare `--pack`. `Stages` holds what stages share, such as asking the language pack.
+- A stage that declares a flag with its own name is opt-in: `p8b build` skips it unless the flag is given. That is how `--faults` works.
+- A stage run alone with `--print` prints its detail and nothing else, and should write nothing. That is how `p8b book --print` works.
+- `p8b` is linked with `-linkall` (`core/bin/dune`), because nothing refers to a stage by name. Without it OCaml would leave the stage's file out of the executable and it would never register.
 
 ### The facts file
 
@@ -141,17 +162,20 @@ Verified on a laptop, in a temporary repository with a bare repository as its or
         clause            clause lines and supersession (pure)
         git               the trunk's commits and the board's events
         pack              find a language pack and call it
-        faults            test redundancy from planted faults (pure)
+        faults            test redundancy from planted faults (pure), and the faults stage
         stage             what a stage is, how it is timed and printed
-        book              the chapters (pure) and writing them
-        db                the facts (pure) and writing them
-        trunk             merges since the last clean trunk, the trace of a break, the record of a build
-        site              the data of the site (pure) and writing it
+        registry          where stages announce themselves: build order, commands and options are read from it
+        stages            what stages share: asking the pack, keeping a result
+        stages_check      the check stage
+        stages_test       the test stage
+        book              the chapters (pure), writing them, and the book stage
+        db                the facts (pure), writing them, and the db stage
+        trunk             merges since the last clean trunk, the trace of a break, the record of a build, and the trunk stage
+        site              the data of the site (pure), writing it, and the site stage
         site_page         the page, compiled in from site/index.html
         project           one project on disk
-        stages            the stages wired to a project
-        cli               arguments, build, job summary
-      test/               tests for the pure parts, run by dune test
+        cli               arguments read against the registry, build, job summary
+      test/               tests for the pure parts, run by dune test. A stage's own tests are in test/<name>/
       site/index.html     the page of the site
       packs/python/       the Python pack
       ci/setup.sh         make a machine ready
