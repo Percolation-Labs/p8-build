@@ -1521,6 +1521,15 @@
     "contract"
    ],
    "accept": "Done when p8b build on examples/shop from a clean clone prints its stage times and the whole is near one second, with the cause of the growth stated"
+  },
+  {
+   "id": "stage-times-in-cpu",
+   "module": "stage",
+   "title": "The build prints processor seconds beside wall seconds, so a busy machine is not read as a slow build",
+   "surface": [
+    "stage"
+   ],
+   "accept": "Done when p8b build prints both times per stage, and the same build run on a quiet and a busy machine shows the same processor time within a few percent"
   }
  ]
 }
