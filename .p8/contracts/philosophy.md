@@ -60,12 +60,11 @@ These were tensions in the first draft. The supervisor asked for the plain ones 
 42. The cap on gating tests is the setting. Six is its default. [CHK-6, PHIL-6]
 43. A bare result that surprises, including a result of nothing, owes a postmortem. [PM-1, PHIL-7]
 44. A general skill names no file of any language. File names belong to the language pack. [CORE-7, PHIL-8]
+45. Sign-off never stops work. An agent that meets something unclear takes the sensible default from good practice, flags that it was unclear and carries on. The flags are gone through together in a daily review, which tightens the contract or the philosophy and looks at any choice that was wrong. An agent builds against a draft contract, and a later sign-off that changes it makes cards. [SUP-1, PHIL-9]
 
 ## Tensions the supervisor must settle
 
 Each of these is two existing rules that pull against each other. They are listed as found and not resolved here.
-
-T1. Never wait, and wait for sign-off. Statement 2 says the default is never to wait [SUP-1]. Statement 35 stops every card that builds something a person sees until the supervisor signs the soft contracts [skills/soft-contracts.md, R14]. The project is in this state now: the page `core/site/index.html` exists and is being changed while these contracts are a draft. No rule says what an agent holding such a card does in the meantime.
 
 T5. Git only, and pull requests by default. ADR-3 allows no host feature except the static page. `delivery.pull_requests` defaults to true [SET-2], and a pull request is a host feature. DOC-1 gives a plain Git half for each step, but no rule says what a pull request is when there is no host.
 
