@@ -716,7 +716,8 @@ def cmd_pr(a: Args) -> None:
     sync()
 
 def cmd_find_break(a: Args) -> None:
-    """Which commit broke the tests. Git bisect does the search in a spare worktree, so the shared directory is untouched."""
+    """The local, Python-only tracer: which commit broke the tests. Git bisect does the search in a spare worktree,
+    so the shared directory is untouched. The central build does not use this. It traces a break with p8b trunk."""
     good = a.good or git("rev-list", "--max-parents=0", "HEAD").stdout.split()[0]
     work = tempfile.mkdtemp(prefix="p8-bisect-")
     os.rmdir(work)
@@ -968,7 +969,8 @@ def main() -> None:
     p = argparse.ArgumentParser(prog="p8")
     sub = p.add_subparsers(dest="cmd", required=True)
     def add(name: str, fn: Callable[[Args], None], *args: Option) -> None:
-        sp = sub.add_parser(name)
+        doc = " ".join((fn.__doc__ or "").split())  # a command explains itself once, in its docstring
+        sp = sub.add_parser(name, help=doc.split(". ")[0], description=doc)
         for arg, kw in args:
             sp.add_argument(arg, **kw)
         sp.set_defaults(fn=fn)
