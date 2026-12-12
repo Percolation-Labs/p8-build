@@ -12,6 +12,7 @@ from p8lib.delivery.finished import closed, put_only, returned
 from p8lib.settings import setting
 from p8lib.jurisdiction import GROUPS, box_leaks, box_of, changed_paths, declares_jurisdiction, delta, in_box, module_of_path, nested_in, owner_of
 from p8lib.claim.flags import flags
+from p8lib.claim.founding import card_lines, drawn, refuse_unfounded
 from p8lib.claim.joining import open_join
 from p8lib.claim.holding import fault_lines, held_elsewhere, owes_commit, refuse_held, solely_held, take
 
@@ -44,9 +45,12 @@ def cmd_board(a: Args) -> None:
     cards = {k: c for k, c in all_cards().items() if c.get("status") != "parked"}
     found = needs()
     attached = tally(found)
+    s = schematic()
     for cid, c in sorted(cards.items()):
         asked = " [needs %d, answered %d]" % attached[cid] if cid in attached else ""
         print("%-18s %-6s %-10s %s%s" % (cid, c.get("status"), c.get("owner") or "-", c.get("title"), asked))
+        if c.get("status") == "doing" and drawn(cid, s).get("accept"):
+            print("    Accept: %s" % drawn(cid, s)["accept"])
     for line in flags(cards, found, time.time()):
         print(line)
 
@@ -80,7 +84,9 @@ def occupied(a: Args, holder: str | None) -> None:
 
 def cmd_claim(a: Args) -> None:
     """Take a card, and with it every module in its surface. The first claim to reach the board holds it and any other
-    is told who does. It is refused while a card in play holds one of its modules: a module has one holder at a time."""
+    is told who does. It is refused while a card in play holds one of its modules: a module has one holder at a time, and while the founding
+    is not accepted and the card is drawn after it. The claim prints what the card says: what to do, its rule and what closes it."""
+    refuse_unfounded(a.card, schematic())
     sync()
     for _ in range(20):
         sha, c = read_card(a.card)
@@ -99,7 +105,7 @@ def cmd_claim(a: Args) -> None:
             if holder != a.agent:
                 occupied(a, holder)
             print("claimed %s. Your box:" % a.card)
-            print("\n".join("  " + pat for pat in box_of(c) + fault_lines(all_cards(), a.card)))
+            print("\n".join(["  " + pat for pat in box_of(c) + fault_lines(all_cards(), a.card)] + card_lines(drawn(a.card, schematic()))))
             return
         time.sleep(0.05)
     sys.exit("p8: could not claim, the card kept changing")
