@@ -1799,6 +1799,15 @@
     "tool"
    ],
    "accept": "A person trusting a green rule list is right to: no rule in a new project reads output the board no longer prints"
+  },
+  {
+   "id": "the-launcher-refuses-an-old-python",
+   "module": "tool",
+   "title": "the launcher names an unsupported python before anything is imported",
+   "surface": [
+    "tool"
+   ],
+   "accept": "A person whose PATH gives python 3.9 is told so by the first p8 command, instead of initialising a project that then crashes"
   }
  ]
 }
