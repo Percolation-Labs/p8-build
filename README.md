@@ -30,14 +30,14 @@ With Homebrew:
 
 Without Homebrew, fetch the install script and the sums of the release, check the script against its sum, then run it. Never pipe it into a shell.
 
-    curl -fsSLO https://github.com/Percolation-Labs/p8-build/releases/download/v0.0.2/install.sh
-    curl -fsSLO https://github.com/Percolation-Labs/p8-build/releases/download/v0.0.2/SHA256SUMS
+    curl -fsSLO https://github.com/Percolation-Labs/p8-build/releases/download/v<version>/install.sh
+    curl -fsSLO https://github.com/Percolation-Labs/p8-build/releases/download/v<version>/SHA256SUMS
     grep ' install.sh$' SHA256SUMS | shasum -a 256 -c -
-    sh install.sh --version 0.0.2
+    sh install.sh --version <version>
 
 The script checks the download against its sha256 and installs nothing if they differ. `p8` and `p8b` land in `~/.local/bin`, or under the folder given with `--prefix`. Put that folder on your PATH.
 
-Versions 0.0.x are pre-releases. The host's latest release never points at one, so the version is in both addresses and after `--version`. From 0.1.0 the addresses read `releases/latest/download` and `--version` can go.
+Versions 0.0.x are pre-releases. The host's latest release never points at one, so the version is in both addresses and after `--version`. Take `<version>` from the newest release on the project's releases page; the file VERSION in the trunk says which that is. From 0.1.0 the addresses read `releases/latest/download` and `--version` can go.
 
 ## Start a project
 
