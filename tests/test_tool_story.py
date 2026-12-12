@@ -63,3 +63,59 @@ def test_the_real_git_is_found_past_the_stand_in(tmp_path):
            "print(p('/mine:/usr/bin:/bin', d)); print(p('/mine:/usr/bin:/bin', ['/none'])); print(p('/mine:/bin', d))" % os.path.dirname(P8))
     said = subprocess.run([sys.executable, "-c", ask, "/none", str(tmp_path / "dev")], cwd=root, capture_output=True, text=True, env=ENV)
     assert said.stdout.splitlines() == ["/mine:%s:/usr/bin:/bin" % real, "/mine:/usr/bin:/bin", "/mine:/bin"], said.stderr
+
+
+def test_imports_follow_declared_homes_and_explicit_files(tmp_path):
+    """CHK-24: Python imports use declared ownership without weakening arrows or interfaces."""
+    root = designed(tmp_path, "store,orders")
+    transport = os.path.join(root, "demo", "transport")
+    os.makedirs(transport)
+    source = os.path.join(transport, "handler.py")
+    def design(s):
+        next(m for m in s["modules"] if m["id"] == "orders")["homes"].append("demo/transport")
+        s["arrows"] = [["orders", "store"]]
+    schematic(root, design)
+    with open(source, "w") as f:
+        f.write("from demo.store.interface import Store\n")
+    assert "module orders" in p8(root, "who", "demo/transport/handler.py")
+    p8(root, "check")
+    schematic(root, lambda s: s.update(arrows=[]))
+    assert "no arrow orders -> store" in p8(root, "check", ok=False)
+    schematic(root, lambda s: s.update(arrows=[["orders", "store"]]))
+    with open(source, "w") as f:
+        f.write("from demo.store._impl import build\n")
+    assert "reaches behind the interface of store" in p8(root, "check", ok=False)
+    with open(source, "w") as f:
+        f.write("from demo.store._impl.hidden.interface import Secret\n")
+    assert "reaches behind the interface of store" in p8(root, "check", ok=False)
+    schematic(root, lambda s: next(m for m in s["modules"] if m["id"] == "store")["files"].append("demo/transport/handler.py"))
+    assert "module store" in p8(root, "who", "demo/transport/handler.py")
+    p8(root, "check")  # an explicit file wins over the alternate home: this is now an internal import
+    consumer = os.path.join(root, "demo", "orders", "_impl")
+    os.makedirs(consumer)
+    with open(os.path.join(consumer, "__init__.py"), "w") as f:
+        f.write("from demo.transport.handler import build\n")
+    assert "reaches behind the interface of store" in p8(root, "check", ok=False)
+    os.remove(os.path.join(consumer, "__init__.py"))
+    with open(source, "w") as f:
+        f.write("from demo.store.interface import Store\n")
+    schematic(root, lambda s: (next(m for m in s["modules"] if m["id"] == "contracts")["files"].remove("demo/store/interface.py"),
+                               next(m for m in s["modules"] if m["id"] == "orders")["files"].append("demo/store/interface.py")))
+    assert "no arrow store -> orders" in p8(root, "check", ok=False)
+    schematic(root, lambda s: s["arrows"].append(["store", "orders"]))
+    p8(root, "check")
+
+
+def test_composition_and_design_interfaces_keep_runtime_dependencies(tmp_path):
+    """CHK-24: composition wires declared modules; design-owned interfaces keep runtime dependencies; arrow ends exist."""
+    root = designed(tmp_path, "store,orders")
+    schematic(root, lambda s: s.update(arrows=[["app", "store"], ["orders", "store"]]))
+    with open(os.path.join(root, "demo", "app.py"), "w") as f:
+        f.write("from demo.store._impl import build\n")
+    with open(os.path.join(root, "demo", "orders", "interface.py"), "a") as f:
+        f.write("\nfrom demo.store.interface import Store\n")
+    p8(root, "check")
+    schematic(root, lambda s: s.update(arrows=[["orders", "store"]]))
+    assert "no arrow app -> store" in p8(root, "check", ok=False)
+    schematic(root, lambda s: s.update(arrows=[["app", "store"], ["orders", "store"], ["phantom", "store"]]))
+    assert "arrow phantom -> store names undeclared module phantom" in p8(root, "check", ok=False)

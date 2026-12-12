@@ -5,69 +5,13 @@ from __future__ import annotations
 import ast, os, subprocess, sys
 from typing import Union
 
-from p8lib.gitio import Args, ENTRY, Json, PKG, ROOT, schematic
+from p8lib.gitio import Args, ENTRY, Json, ROOT, schematic
 from p8lib.record import event
 from p8lib.settings import PARAMS, setting
 from p8lib.jurisdiction import declares_jurisdiction, owners, tracked
+from p8lib.check.arrows import arrow_problems, package_sources, parsed
 
 FunctionNode = Union[ast.FunctionDef, ast.AsyncFunctionDef]
-
-def module_of(path: str) -> str | None:
-    """The module of the package a source file belongs to by its folder, for the arrow rule."""
-    parts = path.split("/")
-    return parts[1] if len(parts) > 2 and parts[0] == PKG else None
-
-def package_sources() -> list[str]:
-    """Every Python file of the package, as a path from the project root."""
-    return [os.path.relpath(os.path.join(dirpath, fn), ROOT)
-            for dirpath, _, files in os.walk(os.path.join(ROOT, PKG)) for fn in sorted(files) if fn.endswith(".py")]
-
-def parsed(rel: str) -> ast.Module:
-    """The syntax tree of one source file of the project."""
-    with open(os.path.join(ROOT, rel)) as f:
-        return ast.parse(f.read())
-
-def imported_names(tree: ast.Module) -> list[str]:
-    """Every module name a file imports."""
-    names: list[str] = []
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Import):
-            names += [n.name for n in node.names]
-        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
-            names.append(node.module)
-    return names
-
-def import_problems(rel: str, me: str, name: str, arrows: set[tuple[str, str]], aspects: set[str]) -> list[str]:
-    """What is wrong with one import in one file of module me: a fake, a missing arrow or a reach behind an interface."""
-    bad = ["%s: imports a fake (%s)" % (rel, name)] if name.split(".")[0] == "fakes" else []
-    if not name.startswith(PKG + "."):
-        return bad
-    target = name.split(".")[1]
-    if target == me:
-        return bad
-    if target not in aspects and (me, target) not in arrows:
-        bad.append("%s: imports %s but the schematic has no arrow %s -> %s" % (rel, name, me, target))
-    elif name != "%s.%s.interface" % (PKG, target):
-        bad.append("%s: reaches behind the interface of %s (%s)" % (rel, target, name))
-    return bad
-
-def arrow_problems(s: Json) -> list[str]:
-    """Imports that the schematic does not allow, in every file that belongs to a module."""
-    arrows = {(x, y) for x, y in s["arrows"]}
-    aspects = {m["id"] for m in s["modules"] if m["layer"] == "aspect"}
-    bad: list[str] = []
-    for rel in package_sources():
-        me = module_of(rel)
-        if me is None:
-            continue
-        try:
-            tree = parsed(rel)
-        except SyntaxError as e:
-            bad.append("%s: does not parse (%s)" % (rel, e.msg))
-            continue
-        for name in imported_names(tree):
-            bad += import_problems(rel, me, name, arrows, aspects)
-    return bad
 
 def own_files(found: list[str]) -> list[str]:
     """The files this project's check judges, from the files a commit holds or could take. A folder with a schematic
