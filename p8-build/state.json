@@ -5,13 +5,13 @@
    "card": "fail-at-the-cheapest-point",
    "claimed": 1797098097.721,
    "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 3.4,
+   "minutes_in_hand": 3.5,
    "minutes_left": null,
    "module": "contracts",
    "note": null,
    "of": null,
-   "reason": null,
-   "state": "working",
+   "reason": "its need on tools/p8lib/claim/__init__.py is unanswered",
+   "state": "blocked",
    "step": null,
    "surface": [
     "contracts",
@@ -22,8 +22,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 0.2,
-   "minutes_in_hand": 23.6,
+   "last_sign_minutes_ago": 0.3,
+   "minutes_in_hand": 23.7,
    "minutes_left": null,
    "module": "ci",
    "note": "job added, proven only by a real release run",
@@ -39,8 +39,8 @@
    "agent": "Jun",
    "card": "needs-answered-truly",
    "claimed": 1797098079.368,
-   "last_sign_minutes_ago": 2.5,
-   "minutes_in_hand": 3.7,
+   "last_sign_minutes_ago": 2.6,
+   "minutes_in_hand": 3.8,
    "minutes_left": null,
    "module": "tool-record",
    "note": null,
@@ -57,13 +57,13 @@
   {
    "agent": "Fay",
    "card": "agents-per-machine",
-   "minutes_ago": 0.1,
+   "minutes_ago": 0.2,
    "state": "finished"
   },
   {
    "agent": "bootstrap",
    "card": "cost-is-processor-seconds",
-   "minutes_ago": 4.1,
+   "minutes_ago": 4.3,
    "state": "finished"
   }
  ],
@@ -77,14 +77,14 @@
   "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 37 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/stage/stage.ml --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, held by Jun on card needs-answered-truly, unclaimed for 41 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, held by Jun on card needs-answered-truly, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Jun. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/taking.py, held by Jun on card needs-answered-truly, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Jun. Take it: p8 take tools/p8lib/claim/taking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/taking.py, held by Jun on card needs-answered-truly, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Jun. Take it: p8 take tools/p8lib/claim/taking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/scratch.py, held by Cy on card fail-at-the-cheapest-point, unclaimed for 42 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/record/__init__.py, held by Jun on card needs-answered-truly, unclaimed for 41 minutes, past the 10 of flow.card_minutes. Asked by Gus, Hal. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 27 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 19,
-  "oldest_minutes": 132.2
+  "count": 20,
+  "oldest_minutes": 132.3
  },
  "open_unheld": [],
  "project": "p8-build",
@@ -95,9 +95,8 @@
  },
  "working": [
   "Abe",
-  "Cy",
   "Jun"
  ],
- "written": 1797098300.4,
- "written_at": "2026-12-12 17:58:20 UTC"
+ "written": 1797098307.8,
+ "written_at": "2026-12-12 17:58:27 UTC"
 }
