@@ -1,9 +1,13 @@
 (** The local database of learned facts. In v0 it is one file of JSON lines, rebuilt whole from Git history
     on every build. Nothing is ever edited in place. *)
 
-val facts : trunk:Git.commit list -> events:Git.event list -> Jx.t list
+val facts : ?builds:Git.event list -> trunk:Git.commit list -> events:Git.event list -> unit -> Jx.t list
 (** Pure. One [agent] fact per commit author on the trunk, one [card] fact per card seen on the board,
-    one [test_run] fact per recorded test run, one [check_run] fact per recorded schematic check. *)
+    one [test_run] fact per recorded test run, one [check_run] fact per recorded schematic check, and one
+    [trunk_build] fact per recorded build of the trunk, with the merges it covered and whether it broke. *)
+
+val trunk_path : git_dir:string -> project:string -> string
+(** [<git dir>/p8/facts/<project>.trunk.json], what the trunk stage found in the latest build here. *)
 
 val path : git_dir:string -> project:string -> string
 (** [<git dir>/p8/facts/<project>.jsonl] *)

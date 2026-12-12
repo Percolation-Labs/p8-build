@@ -10,12 +10,15 @@ type options = {
 val check : Project.t -> options -> Stage.t
 val test : Project.t -> options -> Stage.t
 val faults : Project.t -> options -> Stage.t
+val trunk : Project.t -> options -> Stage.t
+(** Counts the merges this build covers and, when a gate failed, traces the break. See {!Trunk}. *)
+
 val book : Project.t -> options -> Stage.t
 val db : Project.t -> options -> Stage.t
 
 val site : Project.t -> options -> Stage.t
 
 val all : Project.t -> options -> Stage.t list
-(** In build order: check, test, faults, book, db, site. *)
+(** In build order: check, test, faults, trunk, book, db, site. *)
 
 val find : string -> Project.t -> options -> Stage.t option

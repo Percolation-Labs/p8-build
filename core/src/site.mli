@@ -12,6 +12,8 @@ type inputs = {
   clauses : Clause.state;
   stages : Stage.report list;  (** the stages that ran before this one in the same build *)
   faults : (string list * Faults.fault list) option;  (** every gating test, and the latest planted faults *)
+  trunk_builds : Git.event list;  (** every recorded build of the trunk, from the [p8-builds] branch *)
+  last_trunk : Jx.t option;  (** what the trunk stage found in this build *)
 }
 
 val data : inputs -> Jx.t

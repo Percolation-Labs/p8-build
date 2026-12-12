@@ -101,6 +101,7 @@ del { color: var(--soft); }
   </div>
   <section><h2>Board</h2><div class="board" id="board"></div></section>
   <section><h2>Last build</h2><div class="scroll" id="build"></div></section>
+  <section><h2>Trunk builds</h2><div class="scroll" id="trunk"></div></section>
   <section><h2>Planted faults</h2><div class="scroll" id="faults"></div></section>
   <section><h2>Agents</h2><div class="scroll" id="agents"></div></section>
   <section><h2>Acceptance stories</h2><div id="stories"></div></section>
@@ -326,6 +327,27 @@ del { color: var(--soft); }
     fill("build", [table(["Stage", "Result", "#Seconds", "Role", "Summary"], rows)].concat(bad));
   }
 
+  // One build covers every merge since the last clean trunk. Merges per break is read off the recorded builds.
+  function trunk() {
+    var t = D.trunk, kids = [];
+    if (!t) return fill("trunk", [empty("This data has no trunk builds.")]);
+    function culprit(b) { return b.first_bad ? b.first_bad.slice(0, 8) + " " + (b.subject || "") : "-"; }
+    if (t.last) {
+      var l = t.last;
+      kids.push(el("p", {}, [el("span", { class: "soft", text: "This build: " }), chip(l.broke ? "FAIL" : "PASS"),
+        " commit " + l.commit.slice(0, 8) + ", " + (l.covered === null ? "merges not counted, no p8-good to count from" : l.covered + " merges since the last clean trunk")]));
+      if (l.first_bad) kids.push(el("p", {}, [el("span", { class: "soft", text: "Broken by: " }),
+        culprit(l) + ". Card: " + (l.card || "none, the design stage") + ". Agent: " + (l.agent || "none") + "."]));
+    }
+    if (t.builds.length) {
+      kids.push(el("p", { text: t.builds.length + " recorded builds covered " + t.merges + " merges and broke " + t.breaks + " times" +
+        (t.breaks ? ": " + (t.merges / t.breaks).toFixed(1) + " merges per break." : ".") }));
+      kids.push(table(["When", "Commit", "Result", "#Merges covered", "Broken by", "Card", "Agent"], t.builds.slice().reverse().map(function (b) {
+        return [when(b.t), b.commit.slice(0, 8), chip(b.broke ? "FAIL" : "PASS"), b.covered, culprit(b), b.card, b.agent]; })));
+    } else kids.push(empty("No trunk build has been recorded on the p8-builds branch yet."));
+    fill("trunk", kids);
+  }
+
   function faults() {
     var f = D.faults;
     if (!f) return fill("faults", [empty("No fault results yet. Run p8b faults.")]);
@@ -362,7 +384,7 @@ del { color: var(--soft); }
     (D.project.status ? ". Schematic: " + D.project.status + "." : ".");
   fill("key", ["open", "doing", "done"].map(chip).concat([el("span", { class: "soft", text: "Dashed: no card. Arrow: may import the interface of." })]));
   document.getElementById("settings").textContent = JSON.stringify(D.settings, null, 2);
-  draw(); board(); build(); faults(); agents(); clauses();
+  draw(); board(); build(); trunk(); faults(); agents(); clauses();
   var timer = null;
   window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(draw, 120); });
 })();
