@@ -2112,6 +2112,15 @@
     "tool-claim"
    ],
    "accept": "p8 clauses marks each clause with no test, and p8 done lists those its card added (79, 45)"
+  },
+  {
+   "id": "the-export-follows-a-rebase",
+   "module": "tool-export",
+   "title": "the exported board names the commit that landed and its subject",
+   "surface": [
+    "tool-export"
+   ],
+   "accept": "after a rebase merge and p8 follow every commit in p8 export-board is on main and has its subject (53)"
   }
  ]
 }
