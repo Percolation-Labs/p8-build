@@ -1,0 +1,32 @@
+"""What a card says to the agent that takes it, and the one place where a claim waits for a person: the founding."""
+from __future__ import annotations
+
+import sys
+
+from p8lib.gitio import Json
+from p8lib.record import Card
+
+ACCEPTANCE = "6-acceptance"    # the founding card at which a person accepts the project by name
+
+def drawn(cid: str, s: Json) -> Card:
+    """The card as the schematic draws it, with whatever it says to its agent. Nothing when it is not drawn."""
+    found: Card = next((c for c in s["cards"] if c["id"] == cid), {})
+    return found
+
+def card_lines(c: Card) -> list[str]:
+    """What a card tells the agent that claims it: what to do, in order, the rule it is done under and what closes it.
+    A card that says none of these gives no line."""
+    do: list[str] = c.get("do", [])
+    out = ["Do:"] + ["  %d. %s" % (n, step) for n, step in enumerate(do, 1)] if do else []
+    out += ["Rule: %s" % c["rule"]] if c.get("rule") else []
+    return out + (["Accept: %s" % c["accept"]] if c.get("accept") else [])
+
+def refuse_unfounded(cid: str, s: Json) -> None:
+    """Refuse the claim of a card drawn after the acceptance while the founding is not signed off. A schematic with
+    no acceptance card was not started from a name alone and is never stopped here."""
+    ids = [c["id"] for c in s["cards"]]
+    if ACCEPTANCE not in ids or cid not in ids or ids.index(cid) <= ids.index(ACCEPTANCE):
+        return
+    if not str(s.get("status", "")).startswith("Signed off"):
+        sys.exit("p8: the founding of %s is not accepted yet, so %s cannot be claimed. The person accepts it at the card %s: "
+                 "p8 init . --accept shows what they accept." % (s["name"], cid, ACCEPTANCE))
