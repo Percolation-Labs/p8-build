@@ -31,7 +31,8 @@ You share one working directory and one trunk with other agents. Nobody has a pr
 ## Holding a module others depend on
 
 - Before you publish or change an interface, read the needs addressed to your module: `p8 hear --kind need --last 30`. Each one is a requirement from an agent that will build against you.
-- Take every need into the contract, or refuse it with a reason. The commit that publishes the contract has one line for each: `Answers: <agent>: <what they needed>: taken in` or `: refused, <reason>`.
+- Merge the needs into one lean contract. Several agents usually want the same thing in different words. Find the smallest set of operations that serves all of them. Never add one operation for each agent that asked, and never add an option that only one caller wants when a general one would do.
+- Take every need into the contract that way, or refuse it with a reason. The commit that publishes the contract has one line for each: `Answers: <agent>: <what they needed>: taken in` or `: refused, <reason>`.
 - Say on the bus that the contract is out, to each agent that asked. They pull it and carry on against it.
 - Widen a contract. Do not break it. A change that takes something away needs every agent that uses it to agree first, on the bus.
 
