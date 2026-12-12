@@ -4,8 +4,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 30.0,
+   "last_sign_minutes_ago": 0.2,
+   "minutes_in_hand": 30.2,
    "minutes_left": null,
    "module": "ci",
    "note": "job added, proven only by a real release run",
@@ -21,8 +21,8 @@
    "agent": "Jun",
    "card": "needs-answered-truly",
    "claimed": 1797098079.368,
-   "last_sign_minutes_ago": 8.9,
-   "minutes_in_hand": 10.1,
+   "last_sign_minutes_ago": 9.1,
+   "minutes_in_hand": 10.3,
    "minutes_left": null,
    "module": "tool-record",
    "note": null,
@@ -40,8 +40,8 @@
    "agent": "Dara",
    "card": "stage-cpu-under-a-tick",
    "claimed": 1797098553.25,
-   "last_sign_minutes_ago": 0.7,
-   "minutes_in_hand": 2.2,
+   "last_sign_minutes_ago": 0.9,
+   "minutes_in_hand": 2.4,
    "minutes_left": null,
    "module": "stage",
    "note": null,
@@ -56,18 +56,18 @@
   {
    "agent": "Cy",
    "card": "fail-at-the-cheapest-point",
-   "minutes_ago": 1.3,
+   "minutes_ago": 1.5,
    "state": "finished"
   },
   {
    "agent": "Fay",
    "card": "agents-per-machine",
-   "minutes_ago": 6.5,
+   "minutes_ago": 6.7,
    "state": "finished"
   }
  ],
  "faults": [
-  "fault line: the card mac-acceptance has been in the hands of Abe for 29 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card mac-acceptance has been in the hands of Abe for 30 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card needs-answered-truly has been in the hands of Jun for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 138 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 34 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
@@ -81,11 +81,11 @@
   "fault line: 1 need on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 48 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/record/__init__.py, held by Jun on card needs-answered-truly, unclaimed for 47 minutes, past the 10 of flow.card_minutes. Asked by Gus, Hal. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/record/needs.py, held by Jun on card needs-answered-truly, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Jun. Take it: p8 take tools/p8lib/record/needs.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 33 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>"
+  "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 34 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 20,
-  "oldest_minutes": 138.6
+  "oldest_minutes": 138.8
  },
  "open_unheld": [],
  "project": "p8-build",
@@ -99,6 +99,6 @@
   "Dara",
   "Jun"
  ],
- "written": 1797098684.3,
- "written_at": "2026-12-12 18:04:44 UTC"
+ "written": 1797098695.7,
+ "written_at": "2026-12-12 18:04:55 UTC"
 }
