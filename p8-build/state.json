@@ -4,7 +4,7 @@
    "agent": "Ivy",
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 5.8,
+   "last_sign_minutes_ago": 5.9,
    "minutes_in_hand": 17.2,
    "minutes_left": null,
    "module": "tool-record",
@@ -19,11 +19,28 @@
    ]
   },
   {
+   "agent": "bootstrap",
+   "card": "refuse-in-place",
+   "claimed": 1797096362.085,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "process",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "process"
+   ]
+  },
+  {
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
    "last_sign_minutes_ago": 13.8,
-   "minutes_in_hand": 86.3,
+   "minutes_in_hand": 86.4,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -38,7 +55,7 @@
   {
    "agent": "Eli",
    "card": "build-in-a-second",
-   "minutes_ago": 3.2,
+   "minutes_ago": 3.3,
    "state": "finished"
   },
   {
@@ -50,25 +67,23 @@
   {
    "agent": "Gus",
    "card": "fewer-git-starts",
-   "minutes_ago": 7.7,
+   "minutes_ago": 7.8,
    "state": "finished"
   }
  ],
  "faults": [
-  "fault line: 1 files of the module process were edited in place in the shared folder and never put: .p8/config.json. Nobody holds it.",
+  "fault line: 1 files of the module process were edited in place in the shared folder and never put: .p8/config.json. Its holder bootstrap opens them as they stand: p8 open refuse-in-place <path>.",
   "fault line: the card cost-flat-with-age has been in the hands of Ivy for 17 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-acceptance has been in the hands of Abe for 86 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card refuse-in-place is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card stage-times-in-cpu is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 99 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: the card release-acceptance is in the hands of Abe, with no sign from Abe for 13 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
   "count": 9,
-  "oldest_minutes": 99.8
+  "oldest_minutes": 99.9
  },
  "open_unheld": [
-  "refuse-in-place",
   "stage-times-in-cpu"
  ],
  "project": "p8-build",
@@ -78,8 +93,9 @@
   "subject": "card: This project refuses an edit made in place, so no commit can carry another agent's work"
  },
  "working": [
-  "Ivy"
+  "Ivy",
+  "bootstrap"
  ],
- "written": 1797096359.0,
- "written_at": "2026-12-12 17:25:59 UTC"
+ "written": 1797096362.1,
+ "written_at": "2026-12-12 17:26:02 UTC"
 }
