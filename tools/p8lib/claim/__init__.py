@@ -11,6 +11,7 @@ from p8lib.delivery import Verdict, verified
 from p8lib.delivery.finished import closed, put_only, returned
 from p8lib.settings import setting
 from p8lib.jurisdiction import GROUPS, box_leaks, box_of, changed_paths, declares_jurisdiction, delta, in_box, module_of_path, nested_in, owner_of
+from p8lib.claim.cheaply import refuse_cheaply, verifying
 from p8lib.claim.flags import flags, notes
 from p8lib.claim.founding import card_lines, drawn, refuse_unfounded
 from p8lib.claim.parking import handed_back_line
@@ -206,13 +207,15 @@ def cmd_commit(a: Args) -> None:
     if not mine:
         sys.exit("p8: nothing changed inside your box")
     mine = put_only(a.card, a.agent, mine)
+    if verifying(a):
+        refuse_cheaply(mine)  # the cheapest point: a commit that cannot stand is never made [PHIL-22]
     msg = a.message.strip() + "\n\nCard: %s\nAgent: %s" % (a.card, a.agent)
     if a.clauses:
         msg += "\nClauses: " + a.clauses
     before = tip("HEAD") or ZERO
     commit_files(mine, msg, a.agent)
     new = commit_at("HEAD")
-    if setting("verify.on_commit") if a.verify is None else a.verify:
+    if verifying(a):
         v = verified(a.agent, new)
         if v.failure:
             take_back(a, new, before, v, mine)
