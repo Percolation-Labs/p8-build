@@ -4,8 +4,8 @@
    "agent": "Fay",
    "card": "init-names-missing-pytest",
    "claimed": 1797092662.435,
-   "last_sign_minutes_ago": 1.5,
-   "minutes_in_hand": 15.9,
+   "last_sign_minutes_ago": 1.7,
+   "minutes_in_hand": 16.1,
    "minutes_left": null,
    "module": "tool",
    "note": "committed ead72c7, running acceptance",
@@ -21,8 +21,8 @@
    "agent": "Eli",
    "card": "pack-facts-whole-project",
    "claimed": 1797092510.83,
-   "last_sign_minutes_ago": 2.4,
-   "minutes_in_hand": 18.5,
+   "last_sign_minutes_ago": 2.5,
+   "minutes_in_hand": 18.6,
    "minutes_left": null,
    "module": "pack",
    "note": "equivalence and acceptance",
@@ -39,8 +39,8 @@
    "agent": "Dara",
    "card": "registry-entry-complete",
    "claimed": 1797092757.223,
-   "last_sign_minutes_ago": 1.5,
-   "minutes_in_hand": 14.4,
+   "last_sign_minutes_ago": 1.6,
+   "minutes_in_hand": 14.5,
    "minutes_left": null,
    "module": "registry",
    "note": "entry fields, then stages and Cli",
@@ -65,8 +65,8 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 4.5,
-   "minutes_in_hand": 40.6,
+   "last_sign_minutes_ago": 4.7,
+   "minutes_in_hand": 40.8,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -82,8 +82,8 @@
    "agent": "Hal",
    "card": "schematic-matches-tool",
    "claimed": 1797092508.148,
-   "last_sign_minutes_ago": 3.2,
-   "minutes_in_hand": 18.5,
+   "last_sign_minutes_ago": 3.3,
+   "minutes_in_hand": 18.7,
    "minutes_left": null,
    "module": "process",
    "note": "committing",
@@ -99,8 +99,8 @@
    "agent": "Cy",
    "card": "scratch-then-put",
    "claimed": 1797092398.442,
-   "last_sign_minutes_ago": 0.4,
-   "minutes_in_hand": 20.3,
+   "last_sign_minutes_ago": 0.5,
+   "minutes_in_hand": 20.5,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "follow fix put, committing it first",
@@ -118,8 +118,8 @@
    "agent": "Ivy",
    "card": "state-in-one-file",
    "claimed": 1797092688.872,
-   "last_sign_minutes_ago": 0.5,
-   "minutes_in_hand": 15.5,
+   "last_sign_minutes_ago": 0.7,
+   "minutes_in_hand": 15.7,
    "minutes_left": null,
    "module": "tool-record",
    "note": "committing; p8 status waits on two lines in cli",
@@ -137,8 +137,8 @@
    "agent": "Gus",
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
-   "last_sign_minutes_ago": 6.2,
-   "minutes_in_hand": 6.3,
+   "last_sign_minutes_ago": 6.4,
+   "minutes_in_hand": 6.5,
    "minutes_left": null,
    "module": "tool-stories",
    "note": "measuring where verify's time goes",
@@ -153,12 +153,12 @@
   {
    "agent": "bootstrap",
    "card": "agent-states",
-   "minutes_ago": 9.6,
+   "minutes_ago": 9.7,
    "state": "finished"
   }
  ],
  "faults": [
-  "fault line: the card init-names-missing-pytest has been in the hands of Fay for 15 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card init-names-missing-pytest has been in the hands of Fay for 16 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card pack-facts-whole-project has been in the hands of Eli for 18 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card registry-entry-complete has been in the hands of Dara for 14 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-acceptance has been in the hands of Abe for 40 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
@@ -173,8 +173,8 @@
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Dara. Take it: p8 take core/README.md --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 11,
-  "oldest_minutes": 54.2
+  "count": 12,
+  "oldest_minutes": 54.3
  },
  "open_unheld": [
   "core-readme-live-page",
@@ -196,6 +196,6 @@
   "Hal",
   "Ivy"
  ],
- "written": 1797093619.3,
- "written_at": "2026-12-12 16:40:19 UTC"
+ "written": 1797093628.3,
+ "written_at": "2026-12-12 16:40:28 UTC"
 }
