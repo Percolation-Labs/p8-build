@@ -1,10 +1,27 @@
 {
  "agents": [
   {
+   "agent": "Ida",
+   "card": "install-without-a-version",
+   "claimed": 1797102295.67,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "ci",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "ci"
+   ]
+  },
+  {
    "agent": "Fay",
    "card": "minutes-and-git-starts",
    "claimed": 1797101819.888,
-   "last_sign_minutes_ago": 5.7,
+   "last_sign_minutes_ago": 5.8,
    "minutes_in_hand": 7.9,
    "minutes_left": null,
    "module": "tool-record",
@@ -35,20 +52,17 @@
  ],
  "faults": [
   "fault line: the card init-in-a-folder-with-work-in-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card install-without-a-version is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card mac-acceptance is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-site-carries-no-home-folder is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 198 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 94 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 9,
-  "oldest_minutes": 198.7
+  "oldest_minutes": 198.8
  },
  "open_unheld": [
   "a-file-p8-wrote-is-not-an-edit",
   "init-in-a-folder-with-work-in-it",
-  "install-without-a-version",
   "mac-acceptance",
   "pr-takes-a-bare-name",
   "the-site-carries-no-home-folder"
@@ -60,8 +74,9 @@
   "subject": "card: p8 pr refuses a branch name that already begins with pr/ instead of doubling it"
  },
  "working": [
-  "Fay"
+  "Fay",
+  "Ida"
  ],
- "written": 1797102293.4,
- "written_at": "2026-12-12 19:04:53 UTC"
+ "written": 1797102295.7,
+ "written_at": "2026-12-12 19:04:55 UTC"
 }
