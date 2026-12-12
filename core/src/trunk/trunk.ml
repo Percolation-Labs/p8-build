@@ -1,5 +1,5 @@
 type culprit = { commit : string; subject : string; card : string option; agent : string option }
-type trace = Clean | No_good | Off_trunk | Uncommitted | Found of culprit | Lost of string
+type trace = Clean | No_good | Off_trunk | Uncommitted | Found of culprit | Unreadable of string | Lost of string
 type result = { head : string; good : string option; covered : int option; broke : bool; trace : trace }
 
 let after ~prefix l =
@@ -34,6 +34,7 @@ let summary r =
   | No_good -> if r.broke then "broken. No p8-good branch yet, so no trace" else "clean. No p8-good branch yet"
   | Off_trunk -> "broken. p8-good is not on this trunk, so no trace"
   | Uncommitted -> merges ^ ". The gates pass on a clean checkout, so the break is in files not committed"
+  | Unreadable sha -> Printf.sprintf "%s, broken by %s, which Git here cannot read, so no subject, no card and no agent" merges (short sha)
   | Lost why -> merges ^ ", broken. Bisect named no commit: " ^ why
   | Found c ->
       Printf.sprintf "%s, broken by %s %s. Card: %s. Agent: %s" merges (short c.commit) c.subject
@@ -41,20 +42,35 @@ let summary r =
 
 let opt_str = function Some s -> `String s | None -> `Null
 
+let word_of = function
+  | Clean -> "clean"
+  | No_good -> "no_good"
+  | Off_trunk -> "off_trunk"
+  | Uncommitted -> "uncommitted"
+  | Found _ -> "found"
+  | Unreadable _ -> "unreadable"
+  | Lost _ -> "lost"
+
 let to_json ~project ~t r =
-  let word = match r.trace with Clean -> "clean" | No_good -> "no_good" | Off_trunk -> "off_trunk" | Uncommitted -> "uncommitted" | Found _ -> "found" | Lost _ -> "lost" in
+  let word = word_of r.trace in
   let c = match r.trace with Found c -> Some c | _ -> None in
+  let traced = match r.trace with Found c -> Some c.commit | Unreadable sha -> Some sha | _ -> None in
   let of_c f = opt_str (Option.bind c f) in
   `Assoc
     [ ("kind", `String "build"); ("project", `String project); ("t", `Float t); ("commit", `String r.head); ("good", opt_str r.good);
       ("covered", match r.covered with Some n -> `Int n | None -> `Null); ("broke", `Bool r.broke); ("trace", `String word);
-      ("first_bad", of_c (fun c -> Some c.commit)); ("subject", of_c (fun c -> Some c.subject)); ("card", of_c (fun c -> c.card));
+      ("first_bad", opt_str traced); ("subject", of_c (fun c -> Some c.subject)); ("card", of_c (fun c -> c.card));
       ("agent", of_c (fun c -> c.agent)) ]
 
+(* The subject and the trailers are only worth as much as the message Git handed back, so the exit code is read
+   before the words. A log that failed has no subject and no trailers to read, and reporting them as empty would
+   name a commit and blame the design stage for it. *)
 let culprit dir sha =
-  let message = (Git.git dir [ "log"; "-1"; "--format=%B"; sha ]).out in
-  let card, agent = trailers message in
-  { commit = sha; subject = List.hd (String.split_on_char '\n' message); card; agent }
+  let r = Git.git dir [ "log"; "-1"; "--format=%B"; sha ] in
+  if r.code <> 0 then None
+  else
+    let card, agent = trailers r.out in
+    Some { commit = sha; subject = List.hd (String.split_on_char '\n' r.out); card; agent }
 
 (* Bisect in a spare worktree, so no file of the shared directory is touched. *)
 let bisect (p : Project.t) ~good ~gate =
@@ -75,7 +91,7 @@ let bisect (p : Project.t) ~good ~gate =
           ignore (Git.git work [ "bisect"; "start"; "HEAD"; good ]);
           let ran = Git.git work ([ "bisect"; "run" ] @ command) in
           match bad_commit work ran with
-          | Some sha -> Found (culprit p.repo sha)
+          | Some sha -> ( match culprit p.repo sha with Some c -> Found c | None -> Unreadable sha)
           | None -> Lost (match List.rev (String.split_on_char '\n' (String.trim (ran.out ^ ran.err))) with l :: _ -> l | [] -> "no output")
         end)
 
