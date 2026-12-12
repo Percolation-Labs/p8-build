@@ -18,3 +18,25 @@ let opt_in (e : Registry.entry) = List.mem_assoc e.name e.flags
 
 let gates c =
   List.filter (fun (s : Stage.t) -> s.gates) (List.map (fun (e : Registry.entry) -> e.make c) (Registry.entries ()))
+
+(* check and test only ask the pack and judge its answer, and they register from here. Every other stage has a file. *)
+let check c _ =
+  with_pack c "check" (fun j ->
+      let problems = List.map (fun x -> Jx.str x "message") (Jx.list j "problems") in
+      if Jx.bool j "ok" && problems = [] then Stage.pass "schematic and code agree"
+      else Stage.fail ~detail:problems (Printf.sprintf "%d problems" (List.length problems)))
+
+let test c _ =
+  with_pack c "test" (fun j ->
+      let n k = Option.value (Jx.int_opt j k) ~default:0 in
+      let summary = Printf.sprintf "%d passed, %d failed, %d skipped" (n "passed") (n "failed" + n "errors") (n "skipped") in
+      if Jx.bool j "ok" then Stage.pass summary else Stage.fail ~detail:(Jx.strings j "failures" @ Jx.strings j "tail") summary)
+
+let () =
+  Registry.register
+    { name = "check"; after = [];
+      summary = "schematic against code: arrows, interfaces, test cap, quality limits (language pack)";
+      options = [ pack_option ]; flags = []; make = (fun c -> { Stage.name = "check"; gates = true; run = check c }) };
+  Registry.register
+    { name = "test"; after = [ "check" ]; summary = "run the tests (language pack)"; options = [ pack_option ]; flags = [];
+      make = (fun c -> { Stage.name = "test"; gates = true; run = test c }) }
