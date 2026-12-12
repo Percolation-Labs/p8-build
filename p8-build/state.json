@@ -4,8 +4,8 @@
    "agent": "Ivy",
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 21.9,
-   "minutes_in_hand": 33.3,
+   "last_sign_minutes_ago": 22.2,
+   "minutes_in_hand": 33.6,
    "minutes_left": null,
    "module": "tool-record",
    "note": "measured: the event log is read whole 3-4 times per state; acceptance aging did not reproduce (1.07s, 0.82s)",
@@ -22,8 +22,8 @@
    "agent": "bootstrap",
    "card": "cost-is-processor-seconds",
    "claimed": 1797097268.466,
-   "last_sign_minutes_ago": 0.8,
-   "minutes_in_hand": 0.9,
+   "last_sign_minutes_ago": 1.1,
+   "minutes_in_hand": 1.3,
    "minutes_left": null,
    "module": "contracts",
    "note": null,
@@ -39,8 +39,8 @@
    "agent": "Hal",
    "card": "hand-back-a-card",
    "claimed": 1797096923.225,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 6.7,
+   "last_sign_minutes_ago": 0.3,
+   "minutes_in_hand": 7.0,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "acceptance carried out end to end in scratch, committing",
@@ -57,8 +57,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 0.9,
-   "minutes_in_hand": 7.3,
+   "last_sign_minutes_ago": 1.2,
+   "minutes_in_hand": 7.6,
    "minutes_left": null,
    "module": "ci",
    "note": "job added, proven only by a real release run",
@@ -73,46 +73,46 @@
   {
    "agent": "Dara",
    "card": "stage-times-in-cpu",
-   "minutes_ago": 5.9,
+   "minutes_ago": 6.2,
    "state": "finished"
   },
   {
    "agent": "Fay",
    "card": "verifier-reads-skills",
-   "minutes_ago": 9.6,
+   "minutes_ago": 9.9,
    "state": "finished"
   }
  ],
  "faults": [
   "fault line: the card cost-flat-with-age has been in the hands of Ivy for 33 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 3 needs on no named file, in no module, unclaimed for 115 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
+  "fault line: 3 needs on no named file, in no module, unclaimed for 116 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take README.md --agent <you>",
-  "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/README.md --agent <you>",
-  "fault line: 1 need on core/src/git/git.mli, in the module git, which nobody holds, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/git/git.mli --agent <you>",
-  "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 20 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/stage/stage.ml --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/__init__.py, held by Hal on card hand-back-a-card, unclaimed for 24 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 26 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/README.md --agent <you>",
+  "fault line: 1 need on core/src/git/git.mli, in the module git, which nobody holds, unclaimed for 26 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/git/git.mli --agent <you>",
+  "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 21 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/stage/stage.ml --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/__init__.py, held by Hal on card hand-back-a-card, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 26 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 1 need on tools/p8lib/record/__init__.py, held by Ivy on card cost-flat-with-age, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
-  "fault line: the card cost-flat-with-age is in the hands of Ivy, with no sign from Ivy for 21 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
+  "fault line: the card cost-flat-with-age is in the hands of Ivy, with no sign from Ivy for 22 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
   "count": 15,
-  "oldest_minutes": 115.9
+  "oldest_minutes": 116.2
  },
  "open_unheld": [],
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "361c28be40d77f991d925b2038a44bdb60d0a488",
-  "subject": "tool-claim: a card whose holder has gone silent is handed back, so one stopped agent cannot hold a module for good"
+  "commit": "0606cc2589d8ca5a9a946b7afa35730236a093ea",
+  "subject": "philosophy: a figure of cost is processor seconds, measured on a machine doing nothing else"
  },
  "working": [
   "Abe",
   "Hal",
   "bootstrap"
  ],
- "written": 1797097324.8,
- "written_at": "2026-12-12 17:42:04 UTC"
+ "written": 1797097343.6,
+ "written_at": "2026-12-12 17:42:23 UTC"
 }
