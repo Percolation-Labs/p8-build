@@ -5,7 +5,7 @@
 #   release.sh version                 the version being released: $P8_VERSION, else the file VERSION
 #   release.sh platform                this machine as the tarballs name it, for example linux-x86_64
 #   release.sh plan                    "version=<v>" and "go=true|false": false when origin already has the tag
-#   release.sh pack <out>              pack the built p8b, the Python tool, the pack and the skills into <out>
+#   release.sh pack <out>              pack the built p8b, the Python tool, the pack, the skills and the philosophy into <out>
 #   release.sh sums <out>              write <out>/SHA256SUMS over the tarballs and install.sh
 #   release.sh place <tree> <prefix> [<home>]   put an unpacked tarball on a machine
 #   release.sh formula <out>           write the version and the sums of <out> into Formula/p8.rb
@@ -16,6 +16,7 @@
 #
 # A tarball mirrors the repository, because p8b finds its packs above its own folder and the pack finds the
 # tool beside the core:   p8-<version>/core/bin/p8b  core/packs/  core/ci/release.sh  tools/  skills/  VERSION
+# and p8 init gives a new project our philosophy from   p8-<version>/.p8/contracts/philosophy.md
 set -eu
 here="$(cd "$(dirname "$0")" && pwd)"
 repo="$(cd "$here/../.." && pwd)"
@@ -59,7 +60,7 @@ pack() {
   work="$(mktemp -d)"
   tree="$work/p8-$v"
   mkdir -p "$tree/core/bin" "$tree/core/ci"
-  git -C "$repo" archive HEAD tools skills core/packs | tar -x -C "$tree"
+  git -C "$repo" archive HEAD tools skills core/packs .p8/contracts/philosophy.md | tar -x -C "$tree"
   cp "$p8b" "$tree/core/bin/p8b"
   cp "$here/release.sh" "$tree/core/ci/release.sh"
   chmod 755 "$tree/core/bin/p8b" "$tree/core/ci/release.sh"
@@ -86,12 +87,12 @@ sums() {
 # address of the tool into a Git hook of every project.
 place() {
   tree="$(cd "$1" && pwd)"; prefix="$2"; dest="$prefix/libexec/p8"; home="${3:-$dest}"
-  [ -x "$tree/core/bin/p8b" ] && [ -f "$tree/tools/p8.py" ] && [ -d "$tree/skills" ] \
+  [ -x "$tree/core/bin/p8b" ] && [ -f "$tree/tools/p8.py" ] && [ -d "$tree/skills" ] && [ -f "$tree/.p8/contracts/philosophy.md" ] \
     || die "$tree is not an unpacked p8 tarball"
   mkdir -p "$prefix/bin" "$prefix/libexec"
   rm -rf "$dest"
   mkdir "$dest"
-  cp -R "$tree"/core "$tree"/tools "$tree"/skills "$tree"/VERSION "$dest"/
+  cp -R "$tree"/core "$tree"/tools "$tree"/skills "$tree"/.p8 "$tree"/VERSION "$dest"/
   printf '#!/bin/sh\nexec python3 "%s/tools/p8.py" "$@"\n' "$home" > "$prefix/bin/p8"
   chmod 755 "$prefix/bin/p8"
   ln -sf ../libexec/p8/core/bin/p8b "$prefix/bin/p8b"
