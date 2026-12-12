@@ -10,8 +10,8 @@
    "module": "book",
    "note": null,
    "of": null,
-   "reason": null,
-   "state": "working",
+   "reason": "its need on core/src/git/git.mli is unanswered",
+   "state": "blocked",
    "step": null,
    "surface": [
     "book"
@@ -21,8 +21,8 @@
    "agent": "Ivy",
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 7.4,
-   "minutes_in_hand": 7.4,
+   "last_sign_minutes_ago": 7.5,
+   "minutes_in_hand": 7.5,
    "minutes_left": null,
    "module": "tool-record",
    "note": null,
@@ -40,7 +40,7 @@
    "card": "edit-in-place-declared",
    "claimed": 1797095747.999,
    "last_sign_minutes_ago": 0.1,
-   "minutes_in_hand": 0.4,
+   "minutes_in_hand": 0.5,
    "minutes_left": null,
    "module": "tool-settings",
    "note": null,
@@ -74,8 +74,8 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 4.0,
-   "minutes_in_hand": 76.5,
+   "last_sign_minutes_ago": 4.1,
+   "minutes_in_hand": 76.6,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -105,7 +105,7 @@
   "fault line: 3 needs on no named file, in no module, unclaimed for 90 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae."
  ],
  "needs_unclaimed": {
-  "count": 4,
+  "count": 5,
   "oldest_minutes": 90.1
  },
  "open_unheld": [],
@@ -117,10 +117,9 @@
  },
  "working": [
   "Abe",
-  "Eli",
   "Gus",
   "Ivy"
  ],
- "written": 1797095773.3,
- "written_at": "2026-12-12 17:16:13 UTC"
+ "written": 1797095776.1,
+ "written_at": "2026-12-12 17:16:16 UTC"
 }
