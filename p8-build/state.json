@@ -4,9 +4,9 @@
    "agent": "Nia",
    "card": "clauses-of-one-module",
    "claimed": 1797106078.43,
-   "last_sign_minutes_ago": 1.1,
+   "last_sign_minutes_ago": 1.3,
    "machine": 0.0,
-   "minutes_in_hand": 7.3,
+   "minutes_in_hand": 7.5,
    "minutes_left": null,
    "module": "tool-clauses",
    "note": "commit taken back on the 60s budget with two other suites running (109s); retrying once they end, with the story",
@@ -19,35 +19,35 @@
     "tool-clauses",
     "tool-cli"
    ],
-   "worked": 7.3
+   "worked": 7.5
   },
   {
    "agent": "Jo",
    "card": "find-break-names-nobody-it-cannot-prove",
    "claimed": 1797105604.565,
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.1,
    "machine": 2.3,
-   "minutes_in_hand": 15.2,
+   "minutes_in_hand": 15.4,
    "minutes_left": null,
    "module": "tool-delivery",
-   "note": "committed 00df6c2, verifying",
+   "note": "delivered as pr/find-break-names-nobody",
    "of": 5,
    "reason": "its need on core/src/trunk/trunk.ml is unanswered",
    "staffed": 1.1,
    "state": "working",
-   "step": 4,
+   "step": 5,
    "surface": [
     "tool-delivery"
    ],
-   "worked": 12.9
+   "worked": 13.1
   },
   {
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797106384.977,
-   "last_sign_minutes_ago": 0.5,
-   "machine": 2.3,
-   "minutes_in_hand": 2.2,
+   "last_sign_minutes_ago": -0.0,
+   "machine": 2.9,
+   "minutes_in_hand": 2.4,
    "minutes_left": null,
    "module": "ci",
    "note": "install.sh bare path proved against the real v0.0.7, formula delivery proved against a bare origin, acceptance 14 of 14, branch pr/install-without-a-version pushed",
@@ -59,15 +59,15 @@
    "surface": [
     "ci"
    ],
-   "worked": -0.1
+   "worked": -0.5
   },
   {
    "agent": "Tam",
    "card": "modules-wait-for-their-card",
    "claimed": 1797106087.716,
-   "last_sign_minutes_ago": 3.5,
+   "last_sign_minutes_ago": 3.8,
    "machine": 0.0,
-   "minutes_in_hand": 7.1,
+   "minutes_in_hand": 7.4,
    "minutes_left": null,
    "module": "tool",
    "note": "put, committing",
@@ -80,15 +80,15 @@
     "tool",
     "tool-stories"
    ],
-   "worked": 7.1
+   "worked": 7.4
   },
   {
    "agent": "Oz",
    "card": "the-next-founding-card-is-the-only-fault",
    "claimed": 1797106078.776,
-   "last_sign_minutes_ago": 4.1,
+   "last_sign_minutes_ago": 4.4,
    "machine": 0.0,
-   "minutes_in_hand": 7.3,
+   "minutes_in_hand": 7.5,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "accept line proved in a throwaway project; committing",
@@ -100,13 +100,13 @@
    "surface": [
     "tool-claim"
    ],
-   "worked": 7.3
+   "worked": 7.5
   },
   {
    "agent": "Kit",
    "card": "the-site-stays-fast-as-cards-grow",
    "machine": 2.0,
-   "minutes_ago": 0.4,
+   "minutes_ago": 0.6,
    "minutes_in_hand": 14.8,
    "staffed": 1.1,
    "state": "finished",
@@ -125,16 +125,16 @@
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 164 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 70 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
-  "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
+  "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, held by Oz on card the-next-founding-card-is-the-only-fault, unclaimed for 77 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Jo on card find-break-names-nobody-it-cannot-prove, unclaimed for 70 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Jo on card find-break-names-nobody-it-cannot-prove, unclaimed for 71 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 65 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 73 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 74 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
   "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 14,
-  "oldest_minutes": 269.1
+  "oldest_minutes": 269.3
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -167,6 +167,6 @@
   "Oz",
   "Tam"
  ],
- "written": 1797106514.3,
- "written_at": "2026-12-12 20:15:14 UTC"
+ "written": 1797106529.0,
+ "written_at": "2026-12-12 20:15:29 UTC"
 }
