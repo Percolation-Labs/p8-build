@@ -1,12 +1,33 @@
 {
  "agents": [
   {
+   "agent": "Rex",
+   "card": "a-commit-answers-for-its-own-cost",
+   "claimed": 1797108388.013,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "tool-delivery",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 6.4,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "tool-delivery",
+    "tool-settings"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "Sid",
    "card": "done-takes-the-verification-it-has",
    "claimed": 1797108038.089,
-   "last_sign_minutes_ago": 4.3,
+   "last_sign_minutes_ago": 5.8,
    "machine": 0.0,
-   "minutes_in_hand": 4.3,
+   "minutes_in_hand": 5.8,
    "minutes_left": null,
    "module": "tool-claim",
    "note": null,
@@ -18,15 +39,15 @@
    "surface": [
     "tool-claim"
    ],
-   "worked": 4.3
+   "worked": 5.8
   },
   {
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797106384.977,
-   "last_sign_minutes_ago": 29.5,
+   "last_sign_minutes_ago": 31.0,
    "machine": 2.9,
-   "minutes_in_hand": 31.9,
+   "minutes_in_hand": 33.4,
    "minutes_left": null,
    "module": "ci",
    "note": "install.sh bare path proved against the real v0.0.7, formula delivery proved against a bare origin, acceptance 14 of 14, branch pr/install-without-a-version pushed",
@@ -38,35 +59,15 @@
    "surface": [
     "ci"
    ],
-   "worked": 29.0
-  },
-  {
-   "agent": "trial-pr",
-   "card": "pr-takes-a-bare-name",
-   "claimed": 1797106826.458,
-   "last_sign_minutes_ago": 8.7,
-   "machine": 0.0,
-   "minutes_in_hand": 24.5,
-   "minutes_left": null,
-   "module": "tool-delivery",
-   "note": "Blocked by full-suite CPU budget: 61s then 65s against 60; patch preserved in scratch only, shared files restored through put. No further retry; ownership retained.",
-   "of": 4,
-   "reason": null,
-   "staffed": 76.2,
-   "state": "working",
-   "step": 3,
-   "surface": [
-    "tool-delivery"
-   ],
-   "worked": 24.5
+   "worked": 30.5
   },
   {
    "agent": "Rex",
    "card": "the-real-git-on-a-mac",
    "claimed": 1797108034.239,
-   "last_sign_minutes_ago": 4.4,
+   "last_sign_minutes_ago": 5.9,
    "machine": 0.0,
-   "minutes_in_hand": 4.4,
+   "minutes_in_hand": 5.9,
    "minutes_left": null,
    "module": "tool-gitio",
    "note": null,
@@ -79,15 +80,15 @@
     "tool-gitio",
     "tool-stories"
    ],
-   "worked": 4.4
+   "worked": 5.9
   },
   {
    "agent": "trial-paths",
    "card": "the-site-carries-no-home-folder",
    "claimed": 1797106809.072,
-   "last_sign_minutes_ago": 6.8,
+   "last_sign_minutes_ago": 8.3,
    "machine": 0.0,
-   "minutes_in_hand": 24.8,
+   "minutes_in_hand": 26.3,
    "minutes_left": null,
    "module": "book",
    "note": "BLOCKED by local budget: commit308f2c0 rolled back61/60s;15 native checks pass. Patch safe in scratch, shared paths restored via put, no retry.",
@@ -101,42 +102,39 @@
     "db",
     "proc"
    ],
-   "worked": 24.8
+   "worked": 26.3
   }
  ],
  "faults": [
-  "fault line: the card install-without-a-version has been in the hands of Ida for 100 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card pr-takes-a-bare-name has been in the hands of trial-pr for 24 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card the-site-carries-no-home-folder has been in the hands of trial-paths for 24 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card install-without-a-version has been in the hands of Ida for 101 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card the-site-carries-no-home-folder has been in the hands of trial-paths for 26 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-new-project-gets-rules-that-can-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card docs-say-what-the-tool-does is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card init-in-a-folder-with-work-in-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-core-tracer-names-nobody-it-cannot-prove is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-launcher-refuses-an-old-python is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 4 needs on no named file, in no module, unclaimed for 298 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
-  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 194 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 3 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 99 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 83 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
-  "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 34 minutes, past the 10 of flow.card_minutes. Asked by Jo. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
-  "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 83 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
-  "fault line: 1 need on tests/test_tool_story.py, held by Rex on card the-real-git-on-a-mac, unclaimed for 36 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Sid on card done-takes-the-verification-it-has, unclaimed for 107 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by trial-pr on card pr-takes-a-bare-name, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Rex on card the-real-git-on-a-mac, unclaimed for 18 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 95 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 103 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: the card install-without-a-version is in the hands of Ida, with no sign from Ida for 29 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on.",
-  "fault line: 3 agents are working and this machine can serve 2. Every wall-clock figure is 3/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 4 needs on no named file, in no module, unclaimed for 300 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
+  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 195 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 3 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 101 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 85 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
+  "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 35 minutes, past the 10 of flow.card_minutes. Asked by Jo. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
+  "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 85 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
+  "fault line: 1 need on tests/test_tool_story.py, held by Rex on card the-real-git-on-a-mac, unclaimed for 37 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Sid on card done-takes-the-verification-it-has, unclaimed for 108 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Rex on card a-commit-answers-for-its-own-cost, unclaimed for 14 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/following.py, held by Rex on card a-commit-answers-for-its-own-cost, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Rex on card the-real-git-on-a-mac, unclaimed for 20 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/settings/__init__.py, held by Rex on card a-commit-answers-for-its-own-cost, unclaimed for 96 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 105 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
+  "fault line: the card install-without-a-version is in the hands of Ida, with no sign from Ida for 31 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
   "count": 20,
-  "oldest_minutes": 298.8
+  "oldest_minutes": 300.3
  },
  "open_unheld": [
-  "a-commit-answers-for-its-own-cost",
   "a-default-matches-its-skill",
   "a-file-p8-wrote-is-not-an-edit",
   "a-new-project-gets-rules-that-can-fail",
@@ -144,6 +142,7 @@
   "init-in-a-folder-with-work-in-it",
   "mac-acceptance",
   "one-count-of-the-founding-cards",
+  "pr-takes-a-bare-name",
   "reading-output-means-handling-failure",
   "refuse-is-the-default",
   "the-board-folds-what-is-finished",
@@ -154,19 +153,18 @@
   "two-teams-can-cut-cards",
   "where-the-macos-minutes-go"
  ],
- "processors": 2,
+ "processors": 10,
  "project": "p8-build",
- "serves": 2,
+ "serves": 10,
  "trunk": {
   "build": null,
-  "commit": "383ea542386924ba8b32b612a6415c2d8eab664c",
-  "subject": "card: the verify budget is measured so that another agent on the machine cannot spend it"
+  "commit": "37e25ce22b90dcc47b0f71ac969e7ea0fedc98bf",
+  "subject": "card: p8 done does not run again what p8 commit has just verified"
  },
  "working": [
   "Rex",
-  "Sid",
-  "trial-pr"
+  "Sid"
  ],
- "written": 1797108298.4,
- "written_at": "2026-12-12 20:44:58 UTC"
+ "written": 1797108388.0,
+ "written_at": "2026-12-12 20:46:28 UTC"
 }
