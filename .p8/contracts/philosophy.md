@@ -1,6 +1,6 @@
 # Philosophy of P8 Build
 
-Status: Draft, not signed off.
+Status: Signed off by the supervisor on 2026-12-12. Every tension in the first draft is settled.
 
 This file says what P8 Build believes and what it refuses. An agent decides from it when no clause answers. Every statement cites the clause, decision, skill or rule it was taken from. Nothing here is new. A statement with no source is a defect in this file.
 
@@ -63,13 +63,6 @@ These were tensions in the first draft. The supervisor asked for the plain ones 
 45. Sign-off never stops work. An agent that meets something unclear takes the sensible default from good practice, flags that it was unclear and carries on. The flags are gone through together in a daily review, which tightens the contract or the philosophy and looks at any choice that was wrong. An agent builds against a draft contract, and a later sign-off that changes it makes cards. [SUP-1, PHIL-9]
 46. When a choice is unclear and teams could differ on it, the agent makes it a setting with a default. Nothing is lost by that. Too many settings is a thing the caps prune later. [SET-1, PHIL-10]
 47. There are no exceptions to never waiting. An act that cannot be undone, such as deleting, publishing or spending, is covered by a policy set before the work starts, with a budget where money is involved. An agent acts inside the policy and never beyond it. A project with no policy for such an act does not do it. [PHIL-11]
-
-## Tensions the supervisor must settle
-
-Each of these is two existing rules that pull against each other. They are listed as found and not resolved here.
-
-T5. Git only, and pull requests by default. ADR-3 allows no host feature except the static page. `delivery.pull_requests` defaults to true [SET-2], and a pull request is a host feature. DOC-1 gives a plain Git half for each step, but no rule says what a pull request is when there is no host.
-
-T7. Work around it, and never work around it. `skills/working-in-a-box.md` says to grow a surface with `p8 extend` and "Never work around it". Eleven lines later it says to run `p8 need` "and then work around it or take other work". `skills/settings.md` says "do not work around it". There are two commands for one situation, and no rule says when a need is right and an extension is wrong.
-
-T9. No document restates Git, and contracts and skills are documents. Statement 29 refuses any document that restates what Git holds. The skills restate clauses in prose, and this file cites clauses and restates them. No rule says which of a skill, a soft contract and a clause wins when they differ.
+48. A pull request is a branch whose last commit carries the decision. A host's pull request page is one way of showing that branch. With no host the same branch is merged by the same rule. [ADR-3, SET-2, PHIL-12]
+49. An agent that needs a file outside its surface extends into the module at once when nobody holds it, and the extension is counted. When somebody holds it, the agent records a need for the holder and never touches it. [SRF-1, PHIL-13]
+50. When they differ, a clause in Git wins over a soft contract, and a soft contract wins over a skill. A skill that differs from a clause is a fault to fix. [PHIL-14]
