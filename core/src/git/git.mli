@@ -34,6 +34,22 @@ val trunk : string -> commit list
 
 val clauses : string -> Clause.state
 
+val roots_of_listing : string -> string list
+(** Pure. Reads a listing of paths, one to a line, and gives the folder of every project in it: each path that ends
+    in [.p8/schematic.json] names one, by the folder that holds its [.p8]. Relative to the top of the listing, [""]
+    for the root project, sorted, each once. *)
+
+val project_roots : string -> string list
+(** The projects a repository tracks, as {!roots_of_listing} reads them from the tracked files under the given
+    folder. A schematic that is not tracked names no project. *)
+
+val parse_touched : string -> (string * string list) list
+(** Pure. Reads the output of [git log --name-only --format=%x1e%H]: each commit's full hash with the files it
+    touched, in the order of the log. A commit that touched nothing has an empty list. *)
+
+val touched : string -> (string * string list) list
+(** The files each commit reachable from HEAD touched, newest first, paths relative to the top of the repository. *)
+
 val board_ref : string -> string option
 (** [refs/heads/p8-board] if it exists, else [refs/remotes/origin/p8-board], else none. Read only. *)
 

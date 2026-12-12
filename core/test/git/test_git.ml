@@ -11,6 +11,14 @@ let git_tests () =
   | None -> check "a board event is read from a commit body" false);
   check "a body that is not an event is skipped" (Git.event_of_body "just words" = None && Git.event_of_body "{broken" = None)
 
+let tracked_tests () =
+  let roots = Git.roots_of_listing ".p8/schematic.json\nexamples/shop/.p8/schematic.json\nexamples/shop/schematic.json\n\n" in
+  check "GIT-1 every tracked schematic names a project by its folder, the root as the empty string" (roots = [ ""; "examples/shop" ]);
+  let touched = Git.parse_touched "\x1eaaa\n\ncore/a.ml\nREADME.md\n\x1ebbb\n\x1eccc\n\nx/y\n" in
+  check "GIT-2 each commit comes back with the files it touched, an empty commit with none"
+    (touched = [ ("aaa", [ "core/a.ml"; "README.md" ]); ("bbb", []); ("ccc", [ "x/y" ]) ])
+
 let () =
   git_tests ();
+  tracked_tests ();
   finish ()
