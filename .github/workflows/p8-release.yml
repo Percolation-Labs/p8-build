@@ -134,10 +134,15 @@ jobs:
           npx --yes playwright@1.49.1 install chromium
           echo "NODE_PATH=$(npm root --global)" >> "$GITHUB_ENV"
           export NODE_PATH="$(npm root --global)"
-          HOME="$(mktemp -d)" python3 -c 'import pytest' \
+          export HOME="$(mktemp -d)"   # from here on, what the stranger will see and nothing of this runner's home
+          command -v git > /dev/null || { echo "accept: there is no git on PATH. p8 keeps everything in Git"; exit 1; }
+          python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))' \
+            || { echo "accept: the python3 on PATH is $(python3 -V), and p8 needs 3.10 or newer"; exit 1; }
+          python3 -c 'import pytest' \
             || { echo "accept: pytest is not in the python3 on PATH for a home other than this runner's"; exit 1; }
-          HOME="$(mktemp -d)" node -e 'require("playwright").chromium.launch().then(b => b.close())' \
-            || { echo "accept: Playwright cannot start chromium for a home other than this runner's"; exit 1; }
+          node -e 'require("playwright").chromium.launch().then(b => b.close())' \
+            || { echo "accept: Playwright cannot start chromium from $PLAYWRIGHT_BROWSERS_PATH for a home other than this runner's"; exit 1; }
+          echo "accept: git, python3 with pytest and chromium are all where a stranger will look"
 
       - name: Does the release hold a package for this platform
         run: |
