@@ -5,7 +5,7 @@
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
    "last_sign_minutes_ago": 14.5,
-   "minutes_in_hand": 25.8,
+   "minutes_in_hand": 25.9,
    "minutes_left": null,
    "module": "tool-record",
    "note": "measured: the event log is read whole 3-4 times per state; acceptance aging did not reproduce (1.07s, 0.82s)",
@@ -16,24 +16,6 @@
    "surface": [
     "tool-record",
     "tool-export"
-   ]
-  },
-  {
-   "agent": "bootstrap",
-   "card": "refuse-in-place",
-   "claimed": 1797096777.441,
-   "last_sign_minutes_ago": 1.0,
-   "minutes_in_hand": 1.7,
-   "minutes_left": null,
-   "module": "process",
-   "note": null,
-   "of": null,
-   "reason": null,
-   "state": "working",
-   "step": null,
-   "surface": [
-    "process",
-    "skills"
    ]
   },
   {
@@ -68,6 +50,12 @@
    "card": "verifier-reads-skills",
    "minutes_ago": 2.2,
    "state": "finished"
+  },
+  {
+   "agent": "bootstrap",
+   "card": "refuse-in-place",
+   "minutes_ago": 0.0,
+   "state": "finished"
   }
  ],
  "faults": [
@@ -96,9 +84,8 @@
   "subject": "git: a file is read at a revision through git.mli, and the README gives the book and the two times as they are"
  },
  "working": [
-  "Dara",
-  "bootstrap"
+  "Dara"
  ],
- "written": 1797096879.9,
- "written_at": "2026-12-12 17:34:39 UTC"
+ "written": 1797096880.1,
+ "written_at": "2026-12-12 17:34:40 UTC"
 }
