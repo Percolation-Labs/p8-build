@@ -1584,6 +1584,15 @@
     "tool-settings"
    ],
    "accept": "Done when flow.agents defaults to the machine's core count and p8 status says, per card, how long it waited for the coordinator, waited for the machine and was worked"
+  },
+  {
+   "id": "fail-at-the-cheapest-point",
+   "module": "contracts",
+   "title": "A check runs at the earliest and cheapest point where it can fail",
+   "surface": [
+    "contracts"
+   ],
+   "accept": "Done when the philosophy says it, p8 commit runs its cheap checks before the clean copy, the release checks its runners and its permissions before it builds anything, and a long run names its first failure as soon as it knows"
   }
  ]
 }
