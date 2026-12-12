@@ -6,7 +6,7 @@
    "claimed": 1797106078.43,
    "last_sign_minutes_ago": 0.3,
    "machine": 0.0,
-   "minutes_in_hand": 15.7,
+   "minutes_in_hand": 15.8,
    "minutes_left": null,
    "module": "tool-clauses",
    "note": "commit taken back on the 60s budget with two other suites running (109s); retrying once they end, with the story",
@@ -19,7 +19,7 @@
     "tool-clauses",
     "tool-cli"
    ],
-   "worked": 15.7
+   "worked": 15.8
   },
   {
    "agent": "Tam",
@@ -27,7 +27,7 @@
    "claimed": 1797106969.194,
    "last_sign_minutes_ago": 0.3,
    "machine": 0.0,
-   "minutes_in_hand": 0.9,
+   "minutes_in_hand": 1.0,
    "minutes_left": null,
    "module": "tool",
    "note": "read done and cut; card 7 gets no_commit and names p8 cut",
@@ -40,15 +40,15 @@
     "tool",
     "tool-stories"
    ],
-   "worked": 0.9
+   "worked": 1.0
   },
   {
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797106384.977,
-   "last_sign_minutes_ago": 8.2,
+   "last_sign_minutes_ago": 8.3,
    "machine": 2.9,
-   "minutes_in_hand": 10.6,
+   "minutes_in_hand": 10.7,
    "minutes_left": null,
    "module": "ci",
    "note": "install.sh bare path proved against the real v0.0.7, formula delivery proved against a bare origin, acceptance 14 of 14, branch pr/install-without-a-version pushed",
@@ -66,7 +66,7 @@
    "agent": "trial-pr",
    "card": "pr-takes-a-bare-name",
    "claimed": 1797106826.458,
-   "last_sign_minutes_ago": 1.9,
+   "last_sign_minutes_ago": 2.0,
    "machine": 0.0,
    "minutes_in_hand": 3.3,
    "minutes_left": null,
@@ -88,7 +88,7 @@
    "claimed": 1797106078.776,
    "last_sign_minutes_ago": 0.5,
    "machine": 0.0,
-   "minutes_in_hand": 15.7,
+   "minutes_in_hand": 15.8,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "accept line proved in a throwaway project; committing",
@@ -100,13 +100,13 @@
    "surface": [
     "tool-claim"
    ],
-   "worked": 15.7
+   "worked": 15.8
   },
   {
    "agent": "trial-paths",
    "card": "the-site-carries-no-home-folder",
    "claimed": 1797106809.072,
-   "last_sign_minutes_ago": 1.4,
+   "last_sign_minutes_ago": 1.5,
    "machine": 0.0,
    "minutes_in_hand": 3.6,
    "minutes_left": null,
@@ -128,7 +128,7 @@
    "agent": "Jo",
    "card": "find-break-names-nobody-it-cannot-prove",
    "machine": 2.6,
-   "minutes_ago": 8.0,
+   "minutes_ago": 8.1,
    "minutes_in_hand": 15.6,
    "staffed": 1.1,
    "state": "finished",
@@ -158,7 +158,7 @@
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 173 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 78 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 62 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
-  "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Jo. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
+  "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by Jo. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 62 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
   "fault line: 1 need on tests/test_tool_story.py, held by Tam on card first-cards-are-cut-by-the-tool, unclaimed for 14 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, held by Oz on card the-next-founding-card-is-the-only-fault, unclaimed for 85 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
@@ -199,6 +199,6 @@
   "trial-paths",
   "trial-pr"
  ],
- "written": 1797107022.7,
- "written_at": "2026-12-12 20:23:42 UTC"
+ "written": 1797107026.3,
+ "written_at": "2026-12-12 20:23:46 UTC"
 }
