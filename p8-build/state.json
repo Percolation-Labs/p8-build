@@ -1,10 +1,31 @@
 {
  "agents": [
   {
+   "agent": "Kit",
+   "card": "the-site-stays-fast-as-cards-grow",
+   "claimed": 1797105601.442,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "site",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 1.1,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "site",
+    "db"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "coord",
    "card": "coordinator-cuts-one-decision",
    "machine": 1.8,
-   "minutes_ago": 0.5,
+   "minutes_ago": 1.3,
    "minutes_in_hand": 29.8,
    "staffed": 0.0,
    "state": "finished",
@@ -25,22 +46,20 @@
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-board-folds-what-is-finished is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-launcher-refuses-an-old-python is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card the-site-carries-no-home-folder is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card the-site-stays-fast-as-cards-grow is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 253 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
-  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 148 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 149 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 38 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
-  "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 37 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 61 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 57 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
+  "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 38 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 62 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 55 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 50 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 58 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 12,
-  "oldest_minutes": 253.1
+  "oldest_minutes": 253.9
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -57,7 +76,6 @@
   "the-board-folds-what-is-finished",
   "the-launcher-refuses-an-old-python",
   "the-site-carries-no-home-folder",
-  "the-site-stays-fast-as-cards-grow",
   "the-tool-judges-its-own-modules"
  ],
  "processors": 2,
@@ -68,7 +86,9 @@
   "commit": "a9c9befecd1067b4401251ed155d8f27b97e3dc2",
   "subject": "card: the installer, the init help and the board all say the same number of founding cards"
  },
- "working": [],
- "written": 1797105554.3,
- "written_at": "2026-12-12 19:59:14 UTC"
+ "working": [
+  "Kit"
+ ],
+ "written": 1797105601.4,
+ "written_at": "2026-12-12 20:00:01 UTC"
 }
