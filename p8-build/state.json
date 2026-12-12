@@ -4,8 +4,8 @@
    "agent": "Ivy",
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 0.1,
-   "minutes_in_hand": 0.1,
+   "last_sign_minutes_ago": 0.2,
+   "minutes_in_hand": 0.2,
    "minutes_left": null,
    "module": "tool-record",
    "note": null,
@@ -22,15 +22,15 @@
    "agent": "Hal",
    "card": "cut-is-a-command",
    "claimed": 1797095026.435,
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.0,
    "minutes_in_hand": 5.2,
    "minutes_left": null,
    "module": "tool-claim",
-   "note": "writing cut, queued and waiting in scratch",
+   "note": "acceptance carried out in scratch, committing",
    "of": 5,
    "reason": "its need on .p8/rules.json is unanswered",
-   "state": "blocked",
-   "step": 1,
+   "state": "working",
+   "step": 4,
    "surface": [
     "tool-claim",
     "tool-cli"
@@ -40,8 +40,8 @@
    "agent": "Eli",
    "card": "pack-sees-untracked",
    "claimed": 1797094819.42,
-   "last_sign_minutes_ago": 0.3,
-   "minutes_in_hand": 8.6,
+   "last_sign_minutes_ago": 0.4,
+   "minutes_in_hand": 8.7,
    "minutes_left": null,
    "module": "pack",
    "note": "acceptance from the trunk",
@@ -59,14 +59,14 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 27.1,
+   "last_sign_minutes_ago": 0.0,
    "minutes_in_hand": 69.3,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
    "of": 5,
    "reason": null,
-   "state": "silent",
+   "state": "working",
    "step": 5,
    "surface": [
     "ci"
@@ -75,7 +75,7 @@
   {
    "agent": "Cy",
    "card": "acceptance-eleven-twelve",
-   "minutes_ago": 1.1,
+   "minutes_ago": 1.2,
    "state": "finished"
   },
   {
@@ -87,13 +87,13 @@
   {
    "agent": "Gus",
    "card": "verify-in-budget",
-   "minutes_ago": 8.0,
+   "minutes_ago": 8.1,
    "state": "finished"
   },
   {
    "agent": "bootstrap",
    "card": "philosophy-founding",
-   "minutes_ago": 8.7,
+   "minutes_ago": 8.8,
    "state": "finished"
   }
  ],
@@ -101,8 +101,7 @@
   "fault line: 1 files of the module process were edited in place in the shared folder and never put: .p8/schematic.json. Nobody holds it.",
   "fault line: the card release-acceptance has been in the hands of Abe for 69 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card fewer-git-starts is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 3 needs on no named file, in no module, unclaimed for 82 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
-  "fault line: the card release-acceptance is in the hands of Abe, with no sign from Abe for 27 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
+  "fault line: 3 needs on no named file, in no module, unclaimed for 82 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae."
  ],
  "needs_unclaimed": {
   "count": 6,
@@ -118,9 +117,11 @@
   "subject": "contract: the core judges jurisdiction as the tool does, so the two checks agree on a file no module owns"
  },
  "working": [
+  "Abe",
   "Eli",
+  "Hal",
   "Ivy"
  ],
- "written": 1797095337.0,
- "written_at": "2026-12-12 17:08:57 UTC"
+ "written": 1797095339.2,
+ "written_at": "2026-12-12 17:08:59 UTC"
 }
