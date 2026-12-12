@@ -4,8 +4,8 @@
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797102295.67,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 0.0,
+   "last_sign_minutes_ago": 0.2,
+   "minutes_in_hand": 0.2,
    "minutes_left": null,
    "module": "ci",
    "note": null,
@@ -21,8 +21,8 @@
    "agent": "Fay",
    "card": "minutes-and-git-starts",
    "claimed": 1797101819.888,
-   "last_sign_minutes_ago": 5.8,
-   "minutes_in_hand": 7.9,
+   "last_sign_minutes_ago": 6.0,
+   "minutes_in_hand": 8.1,
    "minutes_left": null,
    "module": "tool-record",
    "note": null,
@@ -40,13 +40,13 @@
   {
    "agent": "Cy",
    "card": "workflows-and-single-reads",
-   "minutes_ago": 0.2,
+   "minutes_ago": 0.4,
    "state": "finished"
   },
   {
    "agent": "Eli",
    "card": "culprit-and-stale-needs",
-   "minutes_ago": 4.3,
+   "minutes_ago": 4.5,
    "state": "finished"
   }
  ],
@@ -57,8 +57,8 @@
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 94 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 9,
-  "oldest_minutes": 198.8
+  "count": 10,
+  "oldest_minutes": 199.0
  },
  "open_unheld": [
   "a-file-p8-wrote-is-not-an-edit",
@@ -77,6 +77,6 @@
   "Fay",
   "Ida"
  ],
- "written": 1797102295.7,
- "written_at": "2026-12-12 19:04:55 UTC"
+ "written": 1797102308.8,
+ "written_at": "2026-12-12 19:05:08 UTC"
 }
