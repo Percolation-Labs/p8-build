@@ -2035,6 +2035,16 @@
     "process"
    ],
    "accept": "A person watching the board sees the count of open cards and needs fall rather than grow, because nothing new is cut until a batch of what is open has been answered, refused with its reason, or merged into one card at the level of its class"
+  },
+  {
+   "id": "the-suite-costs-less",
+   "module": "tool-gitio",
+   "title": "the tool starts fewer processes, so its tests and each of its steps cost less",
+   "surface": [
+    "tool-gitio",
+    "tool-record"
+   ],
+   "accept": "p8 verify costs well under 60 processor seconds here and claim, put, commit and done are measurably quicker (44)"
   }
  ]
 }
