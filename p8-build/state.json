@@ -59,21 +59,22 @@
  ],
  "needs_unclaimed": {
   "count": 15,
-  "oldest_minutes": 126.3
+  "oldest_minutes": 126.4
  },
  "open_unheld": [
-  "agents-per-machine"
+  "agents-per-machine",
+  "fail-at-the-cheapest-point"
  ],
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "32b70fe813f1409193b26beb3aa6f5da18a78a7b",
-  "subject": "card: A machine runs as many agents as it has cores, and a card says where its minutes went"
+  "commit": "b3f200c2a209dd49d20363fa6a139afaf64cc97c",
+  "subject": "card: A check runs at the earliest and cheapest point where it can fail"
  },
  "working": [
   "Abe",
   "bootstrap"
  ],
- "written": 1797097948.1,
- "written_at": "2026-12-12 17:52:28 UTC"
+ "written": 1797097950.6,
+ "written_at": "2026-12-12 17:52:30 UTC"
 }
