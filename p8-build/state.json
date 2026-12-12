@@ -4,9 +4,9 @@
    "agent": "courier",
    "card": "a-need-can-be-taken-by-id",
    "claimed": 1797114870.431,
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 3.9,
+   "minutes_in_hand": 4.0,
    "minutes_left": null,
    "module": "tool-record",
    "note": "Fix put; regression catches original pathless replay omission; independent review before commit",
@@ -20,13 +20,13 @@
     "tool-cli",
     "tool-claim"
    ],
-   "worked": 3.9
+   "worked": 4.0
   },
   {
    "agent": "Tam",
    "card": "the-workspace-tidies-what-ended",
    "machine": 1.8,
-   "minutes_ago": 5.0,
+   "minutes_ago": 5.1,
    "minutes_in_hand": 13.8,
    "staffed": 0.6,
    "state": "finished",
@@ -36,7 +36,7 @@
    "agent": "coord",
    "card": "a-lease-expires-and-can-be-taken",
    "machine": 2.3,
-   "minutes_ago": 5.4,
+   "minutes_ago": 5.6,
    "minutes_in_hand": 13.5,
    "staffed": 0.5,
    "state": "finished",
@@ -46,7 +46,7 @@
    "agent": "mapper",
    "card": "imports-follow-the-schematic",
    "machine": 3.3,
-   "minutes_ago": 1.0,
+   "minutes_ago": 1.2,
    "minutes_in_hand": 11.4,
    "staffed": 0.3,
    "state": "finished",
@@ -79,13 +79,13 @@
   "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 14 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by courier on card a-need-can-be-taken-by-id, unclaimed for 220 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 126 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 131 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 132 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 208 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 217 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 23,
-  "oldest_minutes": 412.2
+  "oldest_minutes": 412.4
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -116,6 +116,6 @@
  "working": [
   "courier"
  ],
- "written": 1797115102.2,
- "written_at": "2026-12-12 22:38:22 UTC"
+ "written": 1797115112.2,
+ "written_at": "2026-12-12 22:38:32 UTC"
 }
