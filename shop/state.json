@@ -6,7 +6,7 @@
    "claimed": 1797114643.528,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 0.3,
+   "minutes_in_hand": 0.4,
    "minutes_left": null,
    "module": "project",
    "note": null,
@@ -18,7 +18,7 @@
    "surface": [
     "project"
    ],
-   "worked": 0.3
+   "worked": 0.4
   },
   {
    "agent": "Tam",
@@ -43,10 +43,10 @@
  ],
  "faults": [
   "fault line: the card price-text has been in the hands of Tam for 406 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 1 need on shop/api/interface.py, in the module contracts, which nobody holds, unclaimed for 405 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take shop/api/interface.py --agent <you>",
+  "fault line: 1 need on shop/api/interface.py, in the module contracts, which nobody holds, unclaimed for 406 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take shop/api/interface.py --agent <you>",
   "fault line: 3 needs on shop/app.py, in the module app, which nobody holds, unclaimed for 401 minutes, past the 10 of flow.card_minutes. Asked by Sol, Tam, Wes. Take it: p8 take shop/app.py --agent <you>",
-  "fault line: 2 needs on shop/money/interface.py, in the module contracts, which nobody holds, unclaimed for 405 minutes, past the 10 of flow.card_minutes. Asked by Sol, Tam. Take it: p8 take shop/money/interface.py --agent <you>",
-  "fault line: 1 need on shop/orders/interface.py, in the module contracts, which nobody holds, unclaimed for 405 minutes, past the 10 of flow.card_minutes. Asked by Sol. Take it: p8 take shop/orders/interface.py --agent <you>",
+  "fault line: 2 needs on shop/money/interface.py, in the module contracts, which nobody holds, unclaimed for 406 minutes, past the 10 of flow.card_minutes. Asked by Sol, Tam. Take it: p8 take shop/money/interface.py --agent <you>",
+  "fault line: 1 need on shop/orders/interface.py, in the module contracts, which nobody holds, unclaimed for 406 minutes, past the 10 of flow.card_minutes. Asked by Sol. Take it: p8 take shop/orders/interface.py --agent <you>",
   "fault line: 1 need on tests/orders/test_contract.py, in the module contracts, which nobody holds, unclaimed for 405 minutes, past the 10 of flow.card_minutes. Asked by Sol. Take it: p8 take tests/orders/test_contract.py --agent <you>"
  ],
  "needs_unclaimed": {
@@ -63,12 +63,12 @@
    "passed": true,
    "t": 1797108745.655146
   },
-  "commit": "c96ff5d8ade4a0fd87fabceb2befd65a3ecd1c53",
-  "subject": "card: The composition root declares every runtime dependency"
+  "commit": "222bc1cbb89b8e97ef3c846a469cdd58c81236c1",
+  "subject": "project: the composition root names every domain dependency"
  },
  "working": [
   "courier"
  ],
- "written": 1797114663.6,
- "written_at": "2026-12-12 22:31:03 UTC"
+ "written": 1797114667.2,
+ "written_at": "2026-12-12 22:31:07 UTC"
 }
