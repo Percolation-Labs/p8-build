@@ -9,6 +9,7 @@ from p8lib.record import Card, Event, FOLLOW, all_cards, events, state_path
 from p8lib.record.needs import Need, needs
 from p8lib.settings import cores, setting
 from p8lib.claim.flags import flags, limit
+from p8lib.claim.signs import worked_here
 from p8lib.heliograph import signals
 
 State = dict[str, Json]         # the state as it is written to the board and printed with --json
@@ -33,9 +34,10 @@ def reasons(agent: str, since: float, ev: list[Event], found: list[Need], doing:
             out.append((float(e["t"]), "the module %s is held by %s" % (e.get("module"), holder)))
     return sorted(out)
 
-def last_sign(mine: list[Event], waits: list[tuple[float, str]], flash: Json) -> float | None:
-    """When an agent was last heard from on its card: its newest event there, the newest thing it asked for, or its flash."""
-    seen = [float(e["t"]) for e in mine[-1:] if e.get("t")] + [t for t, _ in waits[-1:]] + [float(t) for t in [flash.get("t")] if t]
+def last_sign(mine: list[Event], waits: list[tuple[float, str]], flash: Json, here: float | None) -> float | None:
+    """When an agent was last heard from on its card: its newest event there, the newest thing it asked for,
+    its flash, or here: when its scratch space on this machine last changed."""
+    seen = [float(e["t"]) for e in mine[-1:] if e.get("t")] + [t for t, _ in waits[-1:]] + [float(t) for t in (flash.get("t"), here) if t]
     return max(seen, default=None)
 
 def standing(waits: list[tuple[float, str]], last: float | None, now: float) -> str:
@@ -74,7 +76,7 @@ def in_hand(cid: str, c: Card, ev: list[Event], flashes: dict[str, Json], found:
     mine = [e for e in ev if e.get("agent") == agent and e.get("card") == cid]
     claimed = next((float(e["t"]) for e in reversed(mine) if e.get("kind") == "claim" and e.get("t")), None)
     waits = reasons(agent, claimed or 0, ev, found, doing)
-    last = last_sign(mine, waits, flash)
+    last = last_sign(mine, waits, flash, worked_here(cid, now))
     return {"agent": agent, "card": cid, "module": c.get("module"), "surface": c.get("surface"), "state": standing(waits, last, now),
             "reason": waits[-1][1] if waits else None, "claimed": claimed, "minutes_in_hand": ago(claimed, now),
             "step": flash.get("step"), "of": flash.get("of"), "note": flash.get("note"),
@@ -108,7 +110,7 @@ def trunk() -> State:
 def no_sign(held: list[State]) -> list[str]:
     """One fault line for each card in hand whose holder gave no sign within flow.card_minutes and named nothing it waits on."""
     return ["fault line: the card %s is in the hands of %s, with no sign from %s for %s minutes, past the %d of flow.card_minutes. "
-            "Nothing says it is being worked on." % (h["card"], h["agent"], h["agent"], "any" if h["last_sign_minutes_ago"] is None
+            "Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on." % (h["card"], h["agent"], h["agent"], "any" if h["last_sign_minutes_ago"] is None
             else "%d" % h["last_sign_minutes_ago"], limit()) for h in held if h["state"] == "silent"]
 
 def oversubscribed(working: list[str], serves: int) -> list[str]:

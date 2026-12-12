@@ -8,7 +8,8 @@ from p8lib.record import Card, all_cards, events, read_card, write_card
 from p8lib.sync import sync
 from p8lib.delivery.scratch import ledger, space
 from p8lib.claim.flags import limit
-from p8lib.claim.holding import expired, lease_term, silent_minutes
+from p8lib.claim.holding import expired, lease_term
+from p8lib.claim.signs import silent_minutes
 from p8lib.jurisdiction import Hold
 
 BACK = "handed_back"            # what a card carries about the hand-back that put it back on the board
@@ -61,8 +62,8 @@ def taken_over(by: str, h: Hold, now: float) -> bool:
     if c is None or c.get("status") != "doing":
         return False
     quiet = silent_minutes(h.holder, h.card, now)
-    why = ("its lease ran out: %s was silent on it for %d minutes, past the %d of flow.lease_minutes, and %s wanted the "
-           "module %s" % (h.holder, quiet or 0, lease_term(), by, h.module))
+    why = ("its lease ran out: %s was silent on it for %d minutes, past the %d of flow.lease_minutes, as far as this machine can "
+           "see, and %s wanted the module %s" % (h.holder, quiet or 0, lease_term(), by, h.module))
     back = {"held_by": h.holder, "by": by, "why": why, "silent_minutes": quiet, "step": None, "of": None, "note": None}
     c[BACK], c["status"], c["owner"] = back, "open", None
     if not write_card(h.card, c, sha, BACK, agent=by, **back):

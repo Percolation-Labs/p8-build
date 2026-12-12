@@ -4,9 +4,10 @@ from __future__ import annotations
 import json, sys, time
 
 from p8lib.gitio import Args, Json, blob_at, git
-from p8lib.record import Card, all_cards, card_path, events, record
+from p8lib.record import Card, all_cards, card_path, record
 from p8lib.settings import raw_config
 from p8lib.jurisdiction import Hold, lost_to, module_of_path, overlaps
+from p8lib.claim.signs import silent_minutes
 
 def held_elsewhere(cid: str, modules: list[str], cards: dict[str, Card]) -> list[Hold]:
     """The modules among these that a card in play other than this one already has, each with who holds it."""
@@ -18,15 +19,9 @@ def lease_term() -> int:
     found: object = raw_config().get("flow", {}).get("lease_minutes", 25)
     return found if isinstance(found, int) and found > 0 else 25
 
-def silent_minutes(holder: str | None, card: str, now: float) -> float | None:
-    """How long since the agent holding this card was last heard from on it: its newest event there. None where it
-    has made none, which is a card claimed and not worked yet, not a lease that has run out."""
-    mine = [float(e["t"]) for e in events() if e.get("agent") == holder and e.get("card") == card and e.get("t")]
-    return (now - max(mine)) / 60 if mine else None
-
 def expired(h: Hold, now: float) -> bool:
     """Whether a lease may be taken: its holder has been silent on that card past flow.lease_minutes. A card being
-    worked on, or flashing what blocks it, is never expired however long it has been in hand."""
+    worked on in its scratch space on this machine, or flashing, is never expired however long it has been in hand."""
     quiet = silent_minutes(h.holder, h.card, now)
     return quiet is not None and quiet > lease_term()
 
