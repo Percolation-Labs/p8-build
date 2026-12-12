@@ -115,7 +115,8 @@ def main(argv):
         "mode": "after-interfaces",
         "modes": {"as-you-go": "Agents may add gating tests while they build, inside the cap.",
                   "after-interfaces": "Agents add no gating tests until the schematic is proven at its interfaces. Tests are then added to harden, only where there is risk."},
-        "cap_per_surface": 6}}, indent=2) + "\n")
+        "cap_per_surface": 6},
+        "quality": {"typed": True, "max_function_lines": 40, "max_branches": 10}}, indent=2) + "\n")
     shutil.copytree(os.path.join(HOME, "skills"), os.path.join(root, ".p8", "skills"))
     write(os.path.join(root, a.package, "__init__.py"), "")
     write(os.path.join(root, "fakes", "__init__.py"), '"""In-memory fakes, written from the contracts. Built code never imports this."""\n')

@@ -3,11 +3,14 @@
 Standard library only. Dependencies are passed in to build(); nothing here
 constructs or imports another module's implementation.
 """
+from collections.abc import Callable
 from typing import Any
 
-from shop.orders.interface import Line, Order, OrderError
-from shop.payments.interface import Payment
-from shop.stock.interface import Level
+from shop.api.interface import Api
+from shop.aspects.interface import Log
+from shop.orders.interface import Line, Order, OrderError, Orders
+from shop.payments.interface import Payment, Payments
+from shop.stock.interface import Level, Stock
 
 Response = tuple[int, dict[str, Any]]
 
@@ -56,7 +59,7 @@ def _payment(payment: Payment) -> dict[str, Any]:
 
 
 class _Api:
-    def __init__(self, orders, stock, payments, log):
+    def __init__(self, orders: Orders, stock: Stock, payments: Payments, log: Log) -> None:
         self._orders = orders
         self._stock = stock
         self._payments = payments
@@ -74,30 +77,27 @@ class _Api:
         parts = path.split("/")[1:] if path.startswith("/") else None
         if not parts or any(p == "" for p in parts):
             return _error(404, "no such route")
-        head, rest = parts[0], parts[1:]
+        # One row per route: method, path shape with * for an id, handler. The table is the routing.
+        shape = tuple("*" if i == 1 else p for i, p in enumerate(parts))
+        key = parts[1] if len(parts) > 1 else ""
+        routes: dict[tuple[str, tuple[str, ...]], Callable[[], Response]] = {
+            ("POST", ("stock",)): lambda: self._receive(body),
+            ("GET", ("stock", "*")): lambda: (200, _level(self._stock.level(key))),
+            ("POST", ("orders",)): lambda: self._place(body),
+            ("GET", ("orders", "*")): lambda: self._get_order(key),
+            ("POST", ("orders", "*", "cancel")): lambda: self._cancel(key),
+            ("GET", ("payments", "*")): lambda: self._get_payment(key),
+        }
+        handler = routes.get((method, shape))
+        return handler() if handler else _error(404, "no such route")
 
-        if head == "stock":
-            if method == "POST" and not rest:
-                return self._receive(body)
-            if method == "GET" and len(rest) == 1:
-                return 200, _level(self._stock.level(rest[0]))
-        elif head == "orders":
-            if method == "POST" and not rest:
-                return self._place(body)
-            if method == "GET" and len(rest) == 1:
-                order = self._orders.get(rest[0])
-                if order is None:
-                    return _error(404, f"no such order: {rest[0]}")
-                return 200, _order(order)
-            if method == "POST" and len(rest) == 2 and rest[1] == "cancel":
-                return self._cancel(rest[0])
-        elif head == "payments":
-            if method == "GET" and len(rest) == 1:
-                payment = self._payments.status(rest[0])
-                if payment is None:
-                    return _error(404, f"no such payment: {rest[0]}")
-                return 200, _payment(payment)
-        return _error(404, "no such route")
+    def _get_order(self, order_id: str) -> Response:
+        order = self._orders.get(order_id)
+        return (200, _order(order)) if order else _error(404, f"no such order: {order_id}")
+
+    def _get_payment(self, payment_id: str) -> Response:
+        payment = self._payments.status(payment_id)
+        return (200, _payment(payment)) if payment else _error(404, f"no such payment: {payment_id}")
 
     def _receive(self, body: Any) -> Response:
         sku = _field(body, "sku", str)
@@ -131,5 +131,5 @@ class _Api:
         return 200, _order(order)
 
 
-def build(orders, stock, payments, log) -> _Api:
+def build(orders: Orders, stock: Stock, payments: Payments, log: Log) -> Api:
     return _Api(orders, stock, payments, log)

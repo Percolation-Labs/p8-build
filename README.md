@@ -7,9 +7,10 @@ This is v0. The core is a Python stand-in so the process can be tried today. The
 ## What is here
 
 - `p8` is the command. Run it from inside a project, which is any folder holding `.p8/schematic.json`.
-- `tools/p8.py` holds the board, claims, boxed commits, the schematic check, the audit and the event log. State lives in Git.
+- `tools/p8.py` holds the board, claims, boxed commits, the schematic check, the quality check and the audit. State lives in Git.
+- The board is the branch `p8-board`: one file per card for each project and one commit per event. `p8 sync` brings it in step with origin, so any clone on any device sees who holds what. A claim that loses a race to another device is dropped and reported.
 - `tools/plant_faults.py` plants one small fault at a time and records which tests catch it. Tests earn their place this way.
-- `skills/` holds the rules agents follow: working in a box, spec commits, ADR pull requests and testing.
+- `skills/` holds the rules agents follow: working in a box, code quality, spec commits, ADR pull requests and testing. `skills/packs/` holds the rules for one language. Python is the first.
 - `examples/shop/` is the first project built under the process. Five agents built its five modules at once in one working directory.
 
 ## Start a project
@@ -41,4 +42,3 @@ The acceptance story for P8 Build itself runs from the top: `python3 -m pytest t
 
 - The book compiled from Git history.
 - The schematic as a signed-off drawing.
-- Boards for more than one project in a repository. Cards live under `refs/p8/cards/` for the whole repository.

@@ -6,5 +6,10 @@
       "after-interfaces": "Agents add no gating tests until the schematic is proven at its interfaces. Tests are then added to harden, only where there is risk."
     },
     "cap_per_surface": 6
+  },
+  "quality": {
+    "typed": true,
+    "max_function_lines": 40,
+    "max_branches": 10
   }
 }

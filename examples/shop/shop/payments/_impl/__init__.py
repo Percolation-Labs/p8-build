@@ -1,13 +1,15 @@
 """Payments implementation. Persists every payment in the store table "payments"."""
 from dataclasses import asdict
 
-from shop.payments.interface import Payment, PaymentError
+from shop.aspects.interface import Clock, Log
+from shop.payments.interface import Payment, PaymentError, Payments
+from shop.store.interface import Store
 
 TABLE = "payments"
 
 
 class _Payments:
-    def __init__(self, store, clock, log) -> None:
+    def __init__(self, store: Store, clock: Clock, log: Log) -> None:
         self._store = store
         self._clock = clock
         self._log = log
@@ -47,5 +49,5 @@ class _Payments:
         return self._load(payment_id)
 
 
-def build(store, clock, log):
+def build(store: Store, clock: Clock, log: Log) -> Payments:
     return _Payments(store, clock, log)

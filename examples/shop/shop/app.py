@@ -1,7 +1,8 @@
 """Composition root. The only place where real parts are wired together. Owned by the join stage."""
+from shop.api.interface import Api
 
 
-def build_app(path: str = ":memory:"):
+def build_app(path: str = ":memory:") -> Api:
     from shop.aspects._impl import MemoryLog, SystemClock
     from shop.api._impl import build as build_api
     from shop.orders._impl import build as build_orders

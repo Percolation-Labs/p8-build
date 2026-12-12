@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """p8: a v0 stand-in for the P8 Build core, written in Python so the process can be tried today.
 
-State lives in Git: cards are blobs under refs/p8/cards/, clauses are lines in commit messages.
-The event log (.git/p8/events.jsonl) is the only state outside Git's object store.
+State lives in Git. Clauses are lines in commit messages on the trunk. The board is the branch p8-board:
+one file per card and one commit per event, so any clone on any device sees the same board.
 """
-import argparse, ast, fcntl, fnmatch, json, os, subprocess, sys, time
+import argparse, ast, fcntl, fnmatch, json, os, subprocess, sys, tempfile, time
 
 if len(sys.argv) > 1 and sys.argv[1] == "init":  # the one command that runs before a project exists
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -35,6 +35,8 @@ PREFIX = "" if ROOT == TOP else os.path.relpath(ROOT, TOP).replace(os.sep, "/") 
 P8DIR = os.path.join(_git_out("rev-parse", "--absolute-git-dir"), "p8")
 os.makedirs(P8DIR, exist_ok=True)
 ZERO = "0" * 40
+BOARD = "refs/heads/p8-board"      # the board is a branch, so any clone and any device can read it
+REMOTE = "refs/remotes/origin/p8-board"
 
 def git(*a, inp=None, check=True, env=None):
     r = subprocess.run(["git", *a], cwd=ROOT, input=inp, capture_output=True, text=True, env=env)
@@ -42,24 +44,12 @@ def git(*a, inp=None, check=True, env=None):
         sys.exit("p8: git %s failed: %s" % (" ".join(a), r.stderr.strip()))
     return r
 
-def event(kind, **fields):
-    rec = {"t": round(time.time(), 3), "kind": kind, **fields}
-    with open(os.path.join(P8DIR, "events.jsonl"), "a") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
-        f.write(json.dumps(rec) + "\n")
-
-def events():
-    p = os.path.join(P8DIR, "events.jsonl")
-    if not os.path.exists(p):
-        return []
-    with open(p) as f:
-        return [json.loads(l) for l in f if l.strip()]
-
 def schematic():
     with open(os.path.join(ROOT, ".p8", "schematic.json")) as f:
         return json.load(f)
 
 PKG = schematic()["package"]
+PROJECT = schematic().get("name", os.path.basename(ROOT))
 FORMER = schematic().get("moved_from", [])
 
 def local(path):
@@ -71,28 +61,146 @@ def local(path):
             return path[len(old):]
     return None
 
-# ---- board: one card per ref, claimed by compare-and-swap ----
-def card_ref(cid):
-    return "refs/p8/cards/" + cid
+# ---- board: a branch of its own. One file per card, one commit per event. ----
+# The subject of each commit is a plain sentence. The body is the event as JSON.
+def tip(ref=BOARD):
+    r = git("rev-parse", "-q", "--verify", ref, check=False)
+    return r.stdout.strip() if r.returncode == 0 else None
+
+def card_path(cid):
+    return "%s/cards/%s.json" % (PROJECT, cid)
+
+def blob_at(commit, path):
+    if not commit:
+        return None
+    r = git("rev-parse", "-q", "--verify", "%s:%s" % (commit, path), check=False)
+    return r.stdout.strip() if r.returncode == 0 else None
+
+def _commit(parent, files, message, who="p8", when=None):
+    """Make a commit on top of parent with these files changed. Touches no working file and no shared index."""
+    fd, idx = tempfile.mkstemp(prefix="p8-index-"); os.close(fd); os.unlink(idx)
+    env = dict(os.environ, GIT_INDEX_FILE=idx, GIT_AUTHOR_NAME=who, GIT_AUTHOR_EMAIL=who + "@p8.local",
+               GIT_COMMITTER_NAME=who, GIT_COMMITTER_EMAIL=who + "@p8.local")
+    if when:
+        env["GIT_AUTHOR_DATE"] = env["GIT_COMMITTER_DATE"] = "%d +0000" % when
+    try:
+        git("read-tree", parent if parent else "--empty", env=env)
+        for path, sha in files.items():
+            git("update-index", "--add", "--cacheinfo", "100644,%s,%s" % (sha, path), env=env)
+        tree = git("write-tree", env=env).stdout.strip()
+    finally:
+        if os.path.exists(idx):
+            os.unlink(idx)
+    args = ["commit-tree", tree, "-m", message] + (["-p", parent] if parent else [])
+    return git(*args, env=env).stdout.strip()
+
+SAY = {"claim": "{agent} claimed {card}", "done": "{agent} closed {card}", "commit": "{agent} committed {commit} on {card}",
+       "need": "{agent} asked for {path}", "occupied": "{agent} found {holder} already on {card}",
+       "test": "{agent} ran the {module} tests", "check": "schematic check, {violations} problems",
+       "unowned_dirty": "{agent} saw changes in no box", "open": "card {card} opened"}
+
+def record(kind, _files=None, _guard=None, **fields):
+    """Add one event to the board, with any card files it changes. guard(tip) may refuse. Returns False if refused."""
+    rec = {"t": round(time.time(), 3), "kind": kind, "project": PROJECT, **fields}
+    try:
+        subject = SAY.get(kind, kind).format(**fields)
+    except KeyError:
+        subject = kind
+    msg = "%s: %s\n\n%s" % (PROJECT, subject, json.dumps(rec, sort_keys=True))
+    for _ in range(200):
+        parent = tip()
+        if _guard and not _guard(parent):
+            return False
+        new = _commit(parent, _files or {}, msg, who=fields.get("agent") or "p8")
+        if git("update-ref", BOARD, new, parent or ZERO, check=False).returncode == 0:
+            return True
+        time.sleep(0.01)
+    sys.exit("p8: the board kept changing, gave up")
+
+def event(kind, **fields):
+    record(kind, **fields)
+
+def events():
+    if not tip():
+        return []
+    out = []
+    for body in git("log", "--reverse", "--format=%b%x00", BOARD).stdout.split("\x00"):
+        body = body.strip()
+        if body.startswith("{"):
+            e = json.loads(body.splitlines()[0])
+            if e.get("project") == PROJECT:
+                out.append(e)
+    return out
 
 def read_card(cid):
-    r = git("rev-parse", "-q", "--verify", card_ref(cid), check=False)
-    if r.returncode:
+    sha = blob_at(tip(), card_path(cid))
+    if not sha:
         return None, None
-    sha = r.stdout.strip()
     return sha, json.loads(git("cat-file", "-p", sha).stdout)
 
-def write_card(cid, data, old):
-    sha = git("hash-object", "-w", "--stdin", inp=json.dumps(data, sort_keys=True)).stdout.strip()
-    return git("update-ref", card_ref(cid), sha, old or ZERO, check=False).returncode == 0
+def write_card(cid, data, old, kind, **fields):
+    """Change a card only if it still is what the caller read. That is the claim."""
+    sha = git("hash-object", "-w", "--stdin", inp=json.dumps(data, sort_keys=True, indent=1) + "\n").stdout.strip()
+    return record(kind, _files={card_path(cid): sha}, _guard=lambda t: blob_at(t, card_path(cid)) == old, card=cid, **fields)
 
 def all_cards():
-    out = git("for-each-ref", "refs/p8/cards", "--format=%(refname)").stdout.split()
-    cards = {}
-    for ref in out:
-        cid = ref.split("/")[-1]
-        cards[cid] = read_card(cid)[1]
-    return cards
+    t = tip()
+    if not t:
+        return {}
+    names = git("ls-tree", "--full-tree", "--name-only", t, "%s/cards/" % PROJECT, check=False).stdout.split()
+    return {os.path.basename(n)[:-5]: read_card(os.path.basename(n)[:-5])[1] for n in names}
+
+# ---- sync: the same board on every device ----
+def has_origin():
+    return not os.environ.get("P8_OFFLINE") and git("remote", "get-url", "origin", check=False).returncode == 0
+
+def sync(quiet=True):
+    """Bring in the board from origin, replay what only this device has on top of it, and push. Returns dropped events."""
+    if not has_origin():
+        return []
+    dropped = []
+    for _ in range(5):
+        f = git("fetch", "-q", "origin", "+refs/heads/p8-board:" + REMOTE, check=False)
+        theirs, mine = tip(REMOTE) if f.returncode == 0 else None, tip()
+        if f.returncode and "couldn't find remote ref" not in f.stderr:
+            print("p8: could not reach origin, working on the local board")
+            return dropped
+        if theirs and mine != theirs:
+            if not mine or git("merge-base", "--is-ancestor", mine, theirs, check=False).returncode == 0:
+                if git("update-ref", BOARD, theirs, mine or ZERO, check=False).returncode:
+                    continue
+            elif git("merge-base", "--is-ancestor", theirs, mine, check=False).returncode:
+                # both sides moved. Replay my events on theirs. An event loses if its card changed over there.
+                base = git("merge-base", mine, theirs, check=False).stdout.strip()
+                new = theirs
+                for c in git("rev-list", "--reverse", ("%s..%s" % (base, mine)) if base else mine).stdout.split():
+                    msg = git("log", "-1", "--format=%B", c).stdout
+                    who, when = git("log", "-1", "--format=%an|%at", c).stdout.strip().split("|")
+                    files, lost = {}, False
+                    for line in git("diff-tree", "-r", "--no-commit-id", "--root", c).stdout.splitlines():
+                        meta, path = line.split("\t")
+                        before, after = meta.split()[2], meta.split()[3]
+                        was = blob_at(new, path) or ZERO
+                        if was != before:
+                            lost = True
+                        files[path] = after
+                    if lost:
+                        dropped.append(msg.splitlines()[0])
+                        continue
+                    new = _commit(new, files, msg, who=who, when=int(when))
+                if git("update-ref", BOARD, new, mine, check=False).returncode:
+                    continue
+        if not tip() or tip() == tip(REMOTE):
+            return dropped
+        p = git("push", "-q", "origin", BOARD + ":" + BOARD, check=False)
+        if p.returncode == 0:
+            git("update-ref", REMOTE, tip())
+            return dropped
+        if "rejected" not in p.stderr and "fetch first" not in p.stderr:
+            print("p8: could not push the board: " + (p.stderr.strip().splitlines() or ["unknown error"])[-1])
+            return dropped
+    print("p8: the board on origin kept moving, try p8 sync again")
+    return dropped
 
 def in_box(path, card):
     return any(fnmatch.fnmatch(path, pat) for pat in card["box"])
@@ -128,14 +236,17 @@ def cmd_init_board(a):
     for c in s["cards"]:
         sha, cur = read_card(c["id"])
         if cur is None:
-            write_card(c["id"], {**c, "status": "open", "owner": None}, None)
+            write_card(c["id"], {**c, "status": "open", "owner": None}, None, "open")
+    sync()
     print("board ready: %d cards" % len(s["cards"]))
 
 def cmd_board(a):
+    sync()
     for cid, c in sorted(all_cards().items()):
         print("%-10s %-6s %-6s %s" % (cid, c["status"], c.get("owner") or "-", c["title"]))
 
 def cmd_claim(a):
+    sync()
     for _ in range(20):
         sha, c = read_card(a.card)
         if c is None:
@@ -145,8 +256,13 @@ def cmd_claim(a):
             print("occupied by %s. Delegate to them or take other work." % c["owner"])
             sys.exit(3)
         c["owner"], c["status"] = a.agent, "doing"
-        if write_card(a.card, c, sha):
-            event("claim", agent=a.agent, card=a.card)
+        if write_card(a.card, c, sha, "claim", agent=a.agent):
+            sync()  # if another device claimed it first, my claim is dropped here
+            holder = read_card(a.card)[1].get("owner")
+            if holder != a.agent:
+                event("occupied", agent=a.agent, card=a.card, holder=holder)
+                print("occupied by %s. Delegate to them or take other work." % holder)
+                sys.exit(3)
             print("claimed %s. Your box:" % a.card)
             for pat in c["box"]:
                 print("  " + pat)
@@ -219,8 +335,9 @@ def cmd_done(a):
     if "skipped" in summary or "passed" not in summary:
         sys.exit("p8: contract tests did not all run (%s). A skipped test proves nothing, card stays open" % summary)
     card["status"] = "done"
-    write_card(a.card, card, sha)
-    event("done", agent=a.agent, card=a.card)
+    if not write_card(a.card, card, sha, "done", agent=a.agent):
+        sys.exit("p8: the card changed while the tests ran, try again")
+    sync()
     print("card %s done" % a.card)
 
 def module_of(path):
@@ -271,9 +388,45 @@ def cmd_check(a):
                 n = sum(isinstance(x, ast.FunctionDef) and x.name.startswith("test_") for x in ast.parse(open(p).read()).body)
                 if n > cap:
                     bad.append("tests/%s: %d gating tests, the cap is %d. Remove or merge one." % (m["id"], n, cap))
+    bad += quality_problems()
     event("check", violations=len(bad))
     print("\n".join(bad) if bad else "schematic and imports agree")
     sys.exit(1 if bad else 0)
+
+BRANCHES = (ast.If, ast.For, ast.While, ast.Try, ast.With, ast.BoolOp, ast.IfExp, ast.ExceptHandler, ast.comprehension)
+
+def quality_problems():
+    """Typing and size rules from the quality settings, checked on every function in the package. No model involved."""
+    cfg_path = os.path.join(ROOT, ".p8", "config.json")
+    q = json.load(open(cfg_path)).get("quality", {}) if os.path.exists(cfg_path) else {}
+    bad = []
+    for dirpath, _, files in os.walk(os.path.join(ROOT, PKG)):
+        for fn in sorted(files):
+            if not fn.endswith(".py"):
+                continue
+            rel = os.path.relpath(os.path.join(dirpath, fn), ROOT)
+            try:
+                tree = ast.parse(open(os.path.join(ROOT, rel)).read())
+            except SyntaxError:
+                continue
+            for f in ast.walk(tree):
+                if not isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    continue
+                where = "%s:%d %s" % (rel, f.lineno, f.name)
+                if q.get("typed"):
+                    args = f.args.posonlyargs + f.args.args + f.args.kwonlyargs + [x for x in (f.args.vararg, f.args.kwarg) if x]
+                    missing = [x.arg for x in args if x.annotation is None and x.arg not in ("self", "cls")]
+                    if missing:
+                        bad.append("%s: no type on %s" % (where, ", ".join(missing)))
+                    if f.returns is None:
+                        bad.append("%s: no return type" % where)
+                lines = f.end_lineno - f.lineno + 1
+                if q.get("max_function_lines") and lines > q["max_function_lines"]:
+                    bad.append("%s: %d lines, the limit is %d" % (where, lines, q["max_function_lines"]))
+                branches = sum(isinstance(n, BRANCHES) for n in ast.walk(f))
+                if q.get("max_branches") and branches > q["max_branches"]:
+                    bad.append("%s: %d branches, the limit is %d" % (where, branches, q["max_branches"]))
+    return bad
 
 def cmd_audit(a):
     cards = all_cards()
@@ -307,8 +460,15 @@ def cmd_events(a):
     if waits:
         print("commit lock waits: max %.3fs, total %.3fs over %d commits" % (max(waits), sum(waits), len(waits)))
 
+def cmd_sync(a):
+    dropped = sync()
+    for d in dropped:
+        print("dropped, the card had changed on origin: " + d)
+    print("board is in step with origin" if has_origin() else "no origin, the board is local only")
+
 def cmd_export_board(a):
     """Everything an interface needs to draw the board, as JSON on stdout."""
+    sync()
     s, cards, ev = schematic(), all_cards(), events()
     live, _ = clauses()
     prefix = {m["id"]: m["prefix"] for m in s["modules"]}
@@ -381,6 +541,7 @@ def main():
     add("events", cmd_events)
     add("clauses", cmd_clauses)
     add("export-board", cmd_export_board)
+    add("sync", cmd_sync)
     a = p.parse_args()
     a.fn(a)
 

@@ -31,10 +31,10 @@ def _from_row(row: Row) -> Order:
 
 
 class _Orders:
-    def __init__(self, store: Store, stock: Stock, payments: Payments, clock: Clock, log: Log):
+    def __init__(self, store: Store, stock: Stock, payments: Payments, clock: Clock, log: Log) -> None:
         self._store, self._stock, self._payments, self._clock, self._log = store, stock, payments, clock, log
 
-    def _release(self, lines) -> None:
+    def _release(self, lines: tuple[Line, ...]) -> None:
         for line in lines:
             self._stock.release(line.sku, line.qty)
 
