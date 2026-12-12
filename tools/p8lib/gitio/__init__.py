@@ -1,7 +1,7 @@
 """The repository and the project in it: where the project is, its schematic, and every call to Git."""
 from __future__ import annotations
 
-import argparse, json, os, re, subprocess, sys, tempfile, time
+import argparse, json, os, re, shutil, subprocess, sys, tempfile, time
 from typing import Any
 
 Json = Any                      # a value read from JSON: the schematic, the settings, a card or an event
@@ -9,6 +9,28 @@ Json = Any                      # a value read from JSON: the schematic, the set
 Args = argparse.Namespace
 
 Done = subprocess.CompletedProcess[str]
+
+STAND_IN = "/usr/bin"             # where macOS keeps a git that finds the real one again at every start
+
+def past_the_stand_in(path: str, developer: list[str]) -> str:
+    """PATH with the folder of the real git put just before /usr/bin. The stand-in costs more than twice what Git
+    itself does, and one command of the tool starts Git many times. Nothing that is found earlier on PATH moves, so
+    the python3 a person chose is still the one that runs. With no real git in any of these folders PATH is as it was."""
+    real = next((b for b in (os.path.join(d, "usr", "bin") for d in developer) if os.path.isfile(os.path.join(b, "git"))), None)
+    parts = path.split(os.pathsep)
+    if real is None or real in parts or STAND_IN not in parts:
+        return path
+    at = parts.index(STAND_IN)
+    return os.pathsep.join(parts[:at] + [real] + parts[at:])
+
+def developer_folders() -> list[str]:
+    """Where macOS says the real tools are: the folder a person chose, the one the system has selected, the default."""
+    link = "/var/db/xcode_select_link"
+    chosen = [os.environ.get("DEVELOPER_DIR", ""), os.readlink(link) if os.path.islink(link) else "", "/Library/Developer/CommandLineTools"]
+    return [d for d in chosen if d]
+
+if sys.platform == "darwin" and shutil.which("git") == os.path.join(STAND_IN, "git"):
+    os.environ["PATH"] = past_the_stand_in(os.environ["PATH"], developer_folders())  # every process the tool starts inherits it
 
 def git_out(*a: str) -> str:
     """One git command run where the tool was started, before the project is known. The tool stops outside a repository."""
