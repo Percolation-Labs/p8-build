@@ -4,7 +4,7 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "minutes_in_hand": 48.2,
    "minutes_left": null,
    "module": "ci",
@@ -20,7 +20,7 @@
   {
    "agent": "Dara",
    "card": "trunk-bad-from-refs",
-   "minutes_ago": 0.0,
+   "minutes_ago": 0.1,
    "state": "finished"
   },
   {
@@ -47,7 +47,7 @@
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 52 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 16,
+  "count": 17,
   "oldest_minutes": 156.8
  },
  "open_unheld": [
@@ -62,6 +62,6 @@
  "working": [
   "Abe"
  ],
- "written": 1797099776.5,
- "written_at": "2026-12-12 18:22:56 UTC"
+ "written": 1797099778.8,
+ "written_at": "2026-12-12 18:22:58 UTC"
 }
