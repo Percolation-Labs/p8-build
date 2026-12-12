@@ -1225,6 +1225,23 @@
    "surface": [
     "tool-heliograph"
    ]
+  },
+  {
+   "id": "release-acceptance",
+   "module": "ci",
+   "title": "The release's acceptance is carried out as a stranger would, from an installed copy in an empty folder",
+   "surface": [
+    "ci"
+   ]
+  },
+  {
+   "id": "one-holder",
+   "module": "tool-claim",
+   "title": "A module has one holder at a time, across nested projects too, so a commit can never carry another agent's files",
+   "surface": [
+    "tool-claim",
+    "tool-jurisdiction"
+   ]
   }
  ]
 }
