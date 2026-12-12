@@ -3,10 +3,19 @@
  "extended": [
   "proc"
  ],
+ "handed_back": {
+  "by": "coord2",
+  "held_by": "trial-paths",
+  "note": "BLOCKED by local budget: commit308f2c0 rolled back61/60s;15 native checks pass. Patch safe in scratch, shared paths restored via put, no retry.",
+  "of": 4,
+  "silent_minutes": 24.2,
+  "step": 3,
+  "why": "trial-paths has stopped; its patch is saved and goes back on top of main"
+ },
  "id": "the-site-carries-no-home-folder",
  "module": "book",
- "owner": "trial-paths",
- "status": "doing",
+ "owner": null,
+ "status": "open",
  "surface": [
   "book",
   "db",

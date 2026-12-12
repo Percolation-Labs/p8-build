@@ -18,15 +18,15 @@
    "surface": [
     "process"
    ],
-   "worked": 14.1
+   "worked": 14.2
   },
   {
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797106384.977,
-   "last_sign_minutes_ago": 46.8,
+   "last_sign_minutes_ago": 46.9,
    "machine": 2.9,
-   "minutes_in_hand": 49.2,
+   "minutes_in_hand": 49.3,
    "minutes_left": null,
    "module": "ci",
    "note": "install.sh bare path proved against the real v0.0.7, formula delivery proved against a bare origin, acceptance 14 of 14, branch pr/install-without-a-version pushed",
@@ -61,28 +61,6 @@
    "worked": 2.3
   },
   {
-   "agent": "trial-paths",
-   "card": "the-site-carries-no-home-folder",
-   "claimed": 1797106809.072,
-   "last_sign_minutes_ago": 24.2,
-   "machine": 0.0,
-   "minutes_in_hand": 42.2,
-   "minutes_left": null,
-   "module": "book",
-   "note": "BLOCKED by local budget: commit308f2c0 rolled back61/60s;15 native checks pass. Patch safe in scratch, shared paths restored via put, no retry.",
-   "of": 4,
-   "reason": "its need on no named file is unanswered",
-   "staffed": 76.2,
-   "state": "blocked",
-   "step": 3,
-   "surface": [
-    "book",
-    "db",
-    "proc"
-   ],
-   "worked": 42.2
-  },
-  {
    "agent": "Sid",
    "card": "a-blocked-agent-that-stopped-is-silent",
    "machine": 1.3,
@@ -96,13 +74,14 @@
  "faults": [
   "fault line: the card a-default-matches-its-skill has been in the hands of coord for 15 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card install-without-a-version has been in the hands of Ida for 117 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card the-site-carries-no-home-folder has been in the hands of trial-paths for 42 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-new-project-gets-rules-that-can-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card init-in-a-folder-with-work-in-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-board-folds-what-is-finished is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-core-tracer-names-nobody-it-cannot-prove is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-launcher-refuses-an-old-python is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card the-site-carries-no-home-folder is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 316 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/rules.json, held by coord on card a-default-matches-its-skill, unclaimed for 211 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
@@ -136,6 +115,7 @@
   "the-budget-is-really-load-proof",
   "the-core-tracer-names-nobody-it-cannot-prove",
   "the-launcher-refuses-an-old-python",
+  "the-site-carries-no-home-folder",
   "the-tool-judges-its-own-modules",
   "where-the-macos-minutes-go"
  ],
@@ -150,6 +130,6 @@
  "working": [
   "Rex"
  ],
- "written": 1797109338.7,
- "written_at": "2026-12-12 21:02:18 UTC"
+ "written": 1797109341.4,
+ "written_at": "2026-12-12 21:02:21 UTC"
 }
