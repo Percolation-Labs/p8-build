@@ -38,13 +38,15 @@ jobs:
   pack:
     needs: plan
     if: needs.plan.outputs.go == 'true' || github.event_name == 'workflow_dispatch'
+    # One platform that fails does not throw the other's package away: release.sh publish decides what a
+    # release may go out with. The tarball is named from uname on the machine, never from the label here.
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
         include:
           - os: ubuntu-24.04   # linux-x86_64
             minutes: 10
-          - os: macos-14       # darwin-arm64
+          - os: macos-latest   # darwin-arm64
             minutes: 25
     runs-on: ${{ matrix.os }}
     timeout-minutes: ${{ matrix.minutes }}
@@ -76,6 +78,8 @@ jobs:
 
   publish:
     needs: [plan, pack]
+    # Runs when a pack job failed too. release.sh publish refuses a release with a platform missing, except 0.0.x.
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.plan.outputs.go == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
