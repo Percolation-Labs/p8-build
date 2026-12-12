@@ -10,6 +10,11 @@ RULE = ("One commit closes this step, and it changes a real file. The reasoning,
         "down go in the message of that commit, under its first line. Never an empty commit: a rebase drops it. Each statement the "
         "project must now keep is a line in the message: Clause: <ID>: <text>.")
 
+CUTS = "each p8 cut is a commit of its own, with the line Cut: <card>"  # why first-cards closes with no commit under its name
+
+CUT_RULE = ("p8 cut draws the card in .p8/schematic.json, commits that one change and opens the card on the board. Edit nothing by hand "
+            "and commit nothing else: the cuts are the work of this step.")
+
 EDIT = ("A file you write by hand is edited through the tool: p8 open <card> <path> --agent <you> says where its copy is, you edit "
         "the copy, and p8 put <card> --agent <you> puts it into the project. A file a p8 command writes needs neither.")
 
@@ -73,28 +78,30 @@ STEPS: list[tuple[str, str, list[str], str]] = [
         "of .p8/schematic.json and says it on the record. No card after this one can be claimed before that."],
      "the schematic names who signed it off and when, so the building cards can be cut and claimed"),
     ("first-cards", "Cut the first building cards from the schematic", [
-        "Add one card for each piece of work to \"cards\" in .p8/schematic.json, after the founding cards: "
-        "{\"id\": \"store\", \"module\": \"store\", \"title\": \"Build store\", \"surface\": [\"store\"]}. The surface is the modules "
-        "the card may change. A card should take about flow.card_minutes.",
-        "p8 init-board opens them on the board. Commit the schematic.",
-        "Then agents take the cards: p8 claim <card> --agent <name>, build in <package>/<module>/_impl/__init__.py with a typed "
-        "build(), p8 commit, p8 done. p8b build builds the trunk."],
+        "Cut one card for each piece of work: p8 cut <card> --module <module> --title \"<what is true when it is done>\" "
+        "--surface <module> --accept \"<what must be seen to close it>\" --agent <you>. The surface is the modules the card may "
+        "change, comma separated. A card should take about flow.card_minutes.",
+        "p8 board shows the cards you cut, open. Once this card is done agents take them: p8 claim <card> --agent <name>, "
+        "build in <package>/<module>/_impl/__init__.py with a typed build(), p8 commit, p8 done. p8b build builds the trunk."],
      "p8 board shows building cards that are open, and an agent can claim one"),
 ]
 
 
 def founding_cards() -> list[Card]:
-    """The six cards, in order. Each one is worked like any card: claim, one commit, done. All of them test the
-    project module, because the modules they bring do not exist yet."""
+    """The cards, in order. Each one is worked like any card: claim, one commit, done. The last is worked with p8 cut,
+    which commits by itself, so it is marked no_commit. All of them test the project module, because the modules
+    they bring do not exist yet."""
     cards: list[Card] = []
     for n, (name, title, do, accept) in enumerate(STEPS, 1):
         cid = "%d-%s" % (n, name)
+        cutting = name == "first-cards"
+        work = do if cutting else [EDIT.replace("<card>", cid)] + do + [
+            "p8 commit %s --agent <you> -m \"<what is now true, in one line>\n\n<the reasoning>\nClause: <ID>: <text>\"" % cid]
         cards.append({
             "id": cid, "module": "project", "title": title, "surface": ["contracts"] if name == "interfaces" else ["project"],
-            "do": ["p8 claim %s --agent <you>" % cid, EDIT.replace("<card>", cid)] + do
-                  + ["p8 commit %s --agent <you> -m \"<what is now true, in one line>\n\n<the reasoning>\nClause: <ID>: <text>\"" % cid]
+            "do": ["p8 claim %s --agent <you>" % cid] + work
                   + (DELIVER if name == "acceptance" else []) + ["p8 done %s --agent <you>" % cid],
-            "rule": RULE, "accept": "Done when " + accept + "."})
+            "rule": CUT_RULE if cutting else RULE, "accept": "Done when " + accept + ".", **({"no_commit": CUTS} if cutting else {})})
     return cards
 
 
