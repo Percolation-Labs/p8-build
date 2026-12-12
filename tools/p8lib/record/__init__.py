@@ -1,7 +1,7 @@
 """The record: the board branch, its messages and its cards. One commit per message."""
 from __future__ import annotations
 
-import json, os, sys, time
+import hashlib, inspect, json, os, sys, time
 from typing import Callable
 
 from p8lib.gitio import BOARD, Json, P8DIR, PROJECT, ZERO, blob_at, git, is_ancestor, new_commit, tip
@@ -80,22 +80,35 @@ def event(kind: str, **fields: Json) -> None:
     """Add one message to the record that changes no card."""
     record(kind, **fields)
 
+def shape(read: Callable[[str], list[Json]]) -> str:
+    """What the rows kept for a reader were made by: the file that reader is written in, as it stands. Rows made by
+    an older reading are read again instead of being trusted, so a change in what a row holds is never missed."""
+    try:
+        with open(inspect.getfile(read), "rb") as f:
+            return hashlib.sha1(f.read()).hexdigest()[:12]
+    except OSError:
+        return "unknown"
+
 def kept(name: str, at: str, keep: bool, read: Callable[[str], list[Json]]) -> list[Json]:
     """The rows a history holds up to a commit, read through a range of it. What was read is kept beside the repository
-    with the commit it reached, so the next reader reads only what was added since, and the cost of a command does not
-    grow with the age of the project. A history that was rewritten is read whole again. Nothing kept here is a record."""
+    with the commit it reached and what read it, so the next reader reads only what was added since, and the cost of a
+    command does not grow with the age of the project. A history that was rewritten, or rows an older reading made, are
+    read whole again. Nothing kept here is a record."""
     path = os.path.join(P8DIR, "%s-%s.json" % (PROJECT.replace("/", "-"), name))
+    made = shape(read)
     try:
         with open(path) as f:
             had: Json = json.load(f)
     except (OSError, ValueError):
-        had = {"at": None, "rows": []}
+        had = {"at": None, "rows": [], "shape": made}
+    if had.get("shape") != made:
+        had = {"at": None, "rows": [], "shape": made}
     if had["at"] == at:
         return list(had["rows"])
     rows: list[Json] = had["rows"] + read("%s..%s" % (had["at"], at)) if had["at"] and is_ancestor(had["at"], at) else read(at)
     if keep:
         with open("%s.%d" % (path, os.getpid()), "w") as f:
-            json.dump({"at": at, "rows": rows}, f)
+            json.dump({"at": at, "rows": rows, "shape": made}, f)
         os.replace(f.name, path)
     return rows
 
