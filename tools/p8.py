@@ -6,6 +6,25 @@ one file per card and one commit per event, so any clone on any device sees the 
 """
 import argparse, ast, fcntl, fnmatch, json, os, subprocess, sys, tempfile, time
 
+def _pre_push():
+    """Called by Git before a push, from the top of the repository. Each line on stdin is: local ref, local sha,
+    remote ref, remote sha. The push is refused if any project here delivers through pull requests."""
+    top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
+    files = subprocess.run(["git", "ls-files", ".p8/config.json", "*/.p8/config.json"], cwd=top, capture_output=True, text=True).stdout.split()
+    guarded = [f for f in files if json.load(open(os.path.join(top, f))).get("delivery", {}).get("pull_requests", True)]
+    if not guarded:
+        sys.exit(0)
+    for line in sys.stdin:
+        parts = line.split()
+        if len(parts) == 4 and parts[2] == "refs/heads/main" and parts[3] != "0" * 40:
+            sys.exit("p8: delivery.pull_requests is true, so main on origin moves only through a pull request.\n"
+                     "    Use: p8 pr <name> --title \"ADR: ...\" --adr <file>\n"
+                     "    To push straight to main, a person sets: p8 set delivery.pull_requests false")
+    sys.exit(0)
+
+if len(sys.argv) > 1 and sys.argv[1] == "pre-push":
+    _pre_push()
+
 if len(sys.argv) > 1 and sys.argv[1] == "init":  # the one command that runs before a project exists
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import p8_init
@@ -52,6 +71,43 @@ PKG = schematic()["package"]
 PROJECT = schematic().get("name", os.path.basename(ROOT))
 FORMER = schematic().get("moved_from", [])
 
+# ---- settings: the choices a team makes. Skills read them, the tool enforces them. ----
+PARAMS = {
+    "delivery.pull_requests": {"default": True, "choices": [True, False],
+        "means": "true: work reaches main on origin only through a pull request written as an ADR. false: push straight to main.",
+        "enforced": "a pre-push hook refuses a push to main, and p8 pr refuses a pull request without the ADR sections"},
+    "testing.mode": {"default": "after-interfaces", "choices": ["after-interfaces", "as-you-go"],
+        "means": "after-interfaces: no gating tests until the schematic is proven at its interfaces, then harden where there is risk. as-you-go: gating tests may be added while building.",
+        "enforced": "boxes keep gating tests out of an agent's reach, and p8 check holds the cap"},
+    "testing.cap_per_surface": {"default": 6, "choices": "a whole number",
+        "means": "how many tests may gate one surface",
+        "enforced": "p8 check fails a surface over the cap"},
+    "quality.typed": {"default": True, "choices": [True, False],
+        "means": "every function has a type on each parameter and on its return",
+        "enforced": "p8 check fails an untyped function"},
+    "quality.max_function_lines": {"default": 40, "choices": "a whole number",
+        "means": "the longest a function may be", "enforced": "p8 check"},
+    "quality.max_branches": {"default": 10, "choices": "a whole number",
+        "means": "the most branches a function may have", "enforced": "p8 check"},
+}
+
+def config_path(root=None):
+    return os.path.join(root or ROOT, ".p8", "config.json")
+
+def raw_config(root=None):
+    p = config_path(root)
+    return json.load(open(p)) if os.path.exists(p) else {}
+
+def setting(key, root=None):
+    """The value of one setting, or its default. A value outside the choices stops the tool."""
+    group, name = key.split(".")
+    value = raw_config(root).get(group, {}).get(name, PARAMS[key]["default"])
+    choices = PARAMS[key]["choices"]
+    ok = value in choices if isinstance(choices, list) else (isinstance(value, int) and not isinstance(value, bool) and value > 0)
+    if not ok:
+        sys.exit("p8: setting %s is %r. It must be %s." % (key, value, " or ".join(json.dumps(c) for c in choices) if isinstance(choices, list) else choices))
+    return value
+
 def local(path):
     """A path as Git reports it, made relative to the project. None if it lies outside the project."""
     if path.startswith(PREFIX):
@@ -97,7 +153,8 @@ def _commit(parent, files, message, who="p8", when=None):
 SAY = {"claim": "{agent} claimed {card}", "done": "{agent} closed {card}", "commit": "{agent} committed {commit} on {card}",
        "need": "{agent} asked for {path}", "occupied": "{agent} found {holder} already on {card}",
        "test": "{agent} ran the {module} tests", "check": "schematic check, {violations} problems",
-       "unowned_dirty": "{agent} saw changes in no box", "open": "card {card} opened"}
+       "unowned_dirty": "{agent} saw changes in no box", "open": "card {card} opened",
+       "setting": "setting {key} is now {value}", "pr": "pull request {name}: {title}"}
 
 def record(kind, _files=None, _guard=None, **fields):
     """Add one event to the board, with any card files it changes. guard(tip) may refuse. Returns False if refused."""
@@ -379,8 +436,7 @@ def cmd_check(a):
                         bad.append("%s: imports %s but the schematic has no arrow %s -> %s" % (rel, name, me, target))
                     elif name != "%s.%s.interface" % (PKG, target):
                         bad.append("%s: reaches behind the interface of %s (%s)" % (rel, target, name))
-    cfg_path = os.path.join(ROOT, ".p8", "config.json")
-    cap = json.load(open(cfg_path))["testing"]["cap_per_surface"] if os.path.exists(cfg_path) else None
+    cap = setting("testing.cap_per_surface")
     if cap:
         for m in s["modules"]:
             p = os.path.join(ROOT, "tests", m["id"], "test_contract.py")
@@ -397,8 +453,7 @@ BRANCHES = (ast.If, ast.For, ast.While, ast.Try, ast.With, ast.BoolOp, ast.IfExp
 
 def quality_problems():
     """Typing and size rules from the quality settings, checked on every function in the package. No model involved."""
-    cfg_path = os.path.join(ROOT, ".p8", "config.json")
-    q = json.load(open(cfg_path)).get("quality", {}) if os.path.exists(cfg_path) else {}
+    q = {k.split(".")[1]: setting(k) for k in PARAMS if k.startswith("quality.")}
     bad = []
     for dirpath, _, files in os.walk(os.path.join(ROOT, PKG)):
         for fn in sorted(files):
@@ -459,6 +514,67 @@ def cmd_events(a):
     waits = [e["waited"] for e in ev if e["kind"] == "commit"]
     if waits:
         print("commit lock waits: max %.3fs, total %.3fs over %d commits" % (max(waits), sum(waits), len(waits)))
+
+def cmd_settings(a):
+    for key, p in PARAMS.items():
+        print("%s = %s" % (key, json.dumps(setting(key))))
+        print("    %s" % p["means"])
+        print("    enforced by: %s" % p["enforced"])
+
+def cmd_set(a):
+    if a.key not in PARAMS:
+        sys.exit("p8: no such setting. Known settings: " + ", ".join(PARAMS))
+    try:
+        value = json.loads(a.value)
+    except ValueError:
+        value = a.value
+    cfg = raw_config()
+    group, name = a.key.split(".")
+    cfg.setdefault(group, {})[name] = value
+    with open(config_path(), "w") as f:
+        f.write(json.dumps(cfg, indent=2) + "\n")
+    setting(a.key)  # stops here if the value is not one of the choices
+    event("setting", key=a.key, value=value)
+    print("%s = %s. Commit .p8/config.json so every agent sees it." % (a.key, json.dumps(value)))
+
+HOOK = """#!/bin/sh
+# Installed by p8 guard. Refuses a push to main while delivery.pull_requests is true.
+exec python3 "%s" pre-push "$@"
+"""
+
+def cmd_guard(a):
+    hooks = os.path.join(_git_out("rev-parse", "--absolute-git-dir"), "hooks")
+    os.makedirs(hooks, exist_ok=True)
+    path = os.path.join(hooks, "pre-push")
+    with open(path, "w") as f:
+        f.write(HOOK % os.path.abspath(__file__))
+    os.chmod(path, 0o755)
+    print("guard installed: a push to main is refused while delivery.pull_requests is true")
+
+ADR_SECTIONS = ["## Context", "## Decision", "## Consequences", "## Alternatives rejected"]
+
+def cmd_pr(a):
+    """Push the work as a branch and print what the pull request must say. The body is an ADR."""
+    if not a.title.startswith("ADR: "):
+        sys.exit("p8: a pull request title starts with 'ADR: ' and states the decision")
+    body = open(a.adr).read()
+    missing = [h for h in ADR_SECTIONS if h not in body]
+    empty = [h for h in ADR_SECTIONS if h in body and not body.split(h, 1)[1].split("\n## ", 1)[0].strip()]
+    if missing or empty:
+        sys.exit("p8: the ADR needs text under each of: %s. Missing or empty: %s" % (", ".join(ADR_SECTIONS), ", ".join(missing + empty)))
+    branch = "pr/" + a.name
+    if has_origin():
+        base = tip("refs/remotes/origin/main")
+        git("push", "-q", "origin", "HEAD:refs/heads/" + branch)
+        url = git("remote", "get-url", "origin").stdout.strip()
+        url = url[:-4] if url.endswith(".git") else url
+        print("pushed %s" % branch)
+        print("open: %s/compare/main...%s?expand=1" % (url, branch))
+    else:
+        git("update-ref", "refs/heads/" + branch, "HEAD")
+        print("no origin, so the branch %s was made locally" % branch)
+    event("pr", name=a.name, title=a.title, branch=branch)
+    sync()
 
 def cmd_sync(a):
     dropped = sync()
@@ -542,6 +658,10 @@ def main():
     add("clauses", cmd_clauses)
     add("export-board", cmd_export_board)
     add("sync", cmd_sync)
+    add("settings", cmd_settings)
+    add("set", cmd_set, ("key", {}), ("value", {}))
+    add("guard", cmd_guard)
+    add("pr", cmd_pr, ("name", {}), ("--title", {"required": True}), ("--adr", {"required": True}))
     a = p.parse_args()
     a.fn(a)
 

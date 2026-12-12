@@ -111,11 +111,9 @@ def main(argv):
                    "box": ["%s/%s/_impl/*" % (a.package, m), "tests/%s/scratch_*" % m]} for m in mods],
     }
     write(os.path.join(root, ".p8", "schematic.json"), json.dumps(schematic, indent=2) + "\n")
-    write(os.path.join(root, ".p8", "config.json"), json.dumps({"testing": {
-        "mode": "after-interfaces",
-        "modes": {"as-you-go": "Agents may add gating tests while they build, inside the cap.",
-                  "after-interfaces": "Agents add no gating tests until the schematic is proven at its interfaces. Tests are then added to harden, only where there is risk."},
-        "cap_per_surface": 6},
+    write(os.path.join(root, ".p8", "config.json"), json.dumps({
+        "delivery": {"pull_requests": True},
+        "testing": {"mode": "after-interfaces", "cap_per_surface": 6},
         "quality": {"typed": True, "max_function_lines": 40, "max_branches": 10}}, indent=2) + "\n")
     shutil.copytree(os.path.join(HOME, "skills"), os.path.join(root, ".p8", "skills"))
     write(os.path.join(root, a.package, "__init__.py"), "")
@@ -134,6 +132,7 @@ def main(argv):
     if inside.returncode:
         subprocess.run(["git", "init", "-q", "-b", "main"], cwd=root, check=True)
     subprocess.run([sys.executable, os.path.join(HERE, "p8.py"), "init-board"], cwd=root, check=True)
+    subprocess.run([sys.executable, os.path.join(HERE, "p8.py"), "guard"], cwd=root, check=True)
     print("project %s is ready in %s" % (project, root))
     print("next: fill in the contracts under %s/, add the arrows to .p8/schematic.json, then commit the design." % a.package)
 

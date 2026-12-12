@@ -19,6 +19,14 @@ This is v0. The core is a Python stand-in so the process can be tried today. The
 
 This writes the schematic, the settings, the skills, a contract stub and a box for each module, and the board. Fill in the contracts and the arrows, commit the design, then let agents claim cards.
 
+## Settings
+
+The process is parametric. A team chooses some things and the tool enforces the choice. `p8 settings` lists them and `p8 set <key> <value>` changes one.
+
+- `delivery.pull_requests`, default true. Main on origin moves only through a pull request written as an ADR. A pre-push hook refuses a direct push. `p8 pr` pushes the branch and refuses an ADR with a missing section.
+- `testing.mode`, default after-interfaces. The other value is as-you-go.
+- `testing.cap_per_surface` and the `quality` limits.
+
 ## Try it
 
     cd examples/shop

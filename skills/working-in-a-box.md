@@ -4,7 +4,7 @@ You share one working directory and one trunk with other agents. Nobody has a pr
 
 ## Before you touch anything
 
-0. Read `code-quality.md` and the language pack. Code quality comes before features.
+0. Run `p8 settings` and read `settings.md`, `code-quality.md` and the language pack. Code quality comes before features.
 1. Read `.p8/schematic.json`. Find your module and its arrows.
 2. Run `p8 board`, then `p8 claim <card> --agent <you>`. The claim prints your box.
 3. If the claim says the card is occupied, stop and report. Do not work on it.
@@ -28,7 +28,7 @@ You share one working directory and one trunk with other agents. Nobody has a pr
 
 ## Committing
 
-- Never run `git add`, `git commit`, `git checkout`, `git stash`, `git reset` or `git clean` yourself. Other agents' unfinished work is in the same directory.
+- Never run `git add`, `git commit`, `git push`, `git checkout`, `git stash`, `git reset` or `git clean` yourself. Other agents' unfinished work is in the same directory.
 - Commit with `p8 commit <card> --agent <you> -m "<spec message>" --clauses "<ids>"`. It commits only the files in your box.
 - Finish with `p8 done <card> --agent <you>`. It runs your contract tests and closes the card only if they pass.
 

@@ -1,10 +1,10 @@
 # Testing
 
-Read `.p8/config.json` first. `testing.mode` says when you may write tests. `testing.cap_per_surface` says how many tests may gate one surface.
+Run `p8 settings` first. `testing.mode` says when you may write tests. `testing.cap_per_surface` says how many tests may gate one surface. See `settings.md`.
 
 ## The two modes
 
-**after-interfaces** (the default here)
+**after-interfaces** (the default)
 
 1. Prove the interfaces. The contracts exist, the fakes pass them and the code runs end to end through every arrow on the schematic. The acceptance tests are the proof.
 2. Until that is true, write no gating tests. Scratch tests in `tests/<module>/scratch_*.py` are fine. They help you and gate nothing.
