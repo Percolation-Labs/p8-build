@@ -10,9 +10,9 @@
   },
   {
    "id": "R0b",
-   "rule": "No source file is over the file cap.",
+   "rule": "No file is over the file cap the settings give.",
    "judge": "machine",
-   "check": "git ls-files | grep -E '\\.(py|ml|mli)$' | xargs wc -l | awk '$2!=\"total\" && $1>300' | wc -l",
+   "check": "P8_NO_RECORD=1 ./p8 check | grep -c 'lines, the cap is'",
    "expect": "0"
   },
   {
@@ -33,7 +33,7 @@
    "id": "R3",
    "rule": "No card is open and in nobody's hands.",
    "judge": "machine",
-   "check": "./p8 board | grep -c '^idle:'",
+   "check": "./p8 board | grep -c 'is open and in nobody.s hands'",
    "expect": "0"
   },
   {
@@ -52,9 +52,9 @@
   },
   {
    "id": "R6",
-   "rule": "Every commit by a named agent went through the tool.",
+   "rule": "Every commit by a named agent went through the tool: it carries a Card line, or a Cut line when the tool cut a card.",
    "judge": "machine",
-   "check": "git fetch -q origin +refs/heads/p8-good:refs/remotes/origin/p8-good; git log --format='%an|%(trailers:key=Card,valueonly)' origin/p8-good..HEAD | grep -v '^bootstrap|' | grep -c '|$'",
+   "check": "git fetch -q origin +refs/heads/p8-good:refs/remotes/origin/p8-good; git log --format='%an|%(trailers:key=Card,key=Cut,valueonly,separator=%x2C)' origin/p8-good..HEAD | grep -v '^bootstrap|' | grep -c '|$'",
    "expect": "0"
   },
   {
@@ -159,9 +159,9 @@
   },
   {
    "id": "R22",
-   "rule": "The process stays inside its own caps: rules, skills and lines per skill.",
+   "rule": "The process stays inside its own caps: rules, skills, lines per skill and lines of the philosophy.",
    "judge": "machine",
-   "check": "python3 -c \"import json,glob;c=json.load(open('.p8/config.json'))['process'];r=len(json.load(open('.p8/rules.json'))['rules']);s=glob.glob('skills/*.md');l=max(sum(1 for _ in open(f)) for f in s);print('ok' if r<=c['max_rules'] and len(s)<=c['max_skills'] and l<=c['max_skill_lines'] else 'over %d rules %d skills %d lines'%(r,len(s),l))\"",
+   "check": "python3 -c \"import json,glob,subprocess as s;v=dict(l.split(' = ') for l in s.run(['./p8','settings'],capture_output=True,text=True).stdout.splitlines() if ' = ' in l and l[0]!=' ');r=len(json.load(open('.p8/rules.json'))['rules']);k=glob.glob('skills/*.md');l=max(sum(1 for _ in open(f)) for f in k);p=sum(1 for _ in open('.p8/contracts/philosophy.md'));print('ok' if r<=int(v['process.max_rules']) and len(k)<=int(v['process.max_skills']) and l<=int(v['process.max_skill_lines']) and p<=int(v['process.max_philosophy_lines']) else 'over %d rules %d skills %d lines %d philosophy'%(r,len(k),l,p))\"",
    "expect": "ok"
   }
  ]
