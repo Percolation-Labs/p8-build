@@ -4,8 +4,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 2.0,
-   "minutes_in_hand": 32.0,
+   "last_sign_minutes_ago": 2.1,
+   "minutes_in_hand": 32.1,
    "minutes_left": null,
    "module": "ci",
    "note": "job added, proven only by a real release run",
@@ -22,7 +22,7 @@
    "card": "needs-answered-truly",
    "claimed": 1797098079.368,
    "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 12.1,
+   "minutes_in_hand": 12.2,
    "minutes_left": null,
    "module": "tool-record",
    "note": null,
@@ -39,24 +39,24 @@
   {
    "agent": "Cy",
    "card": "fail-at-the-cheapest-point",
-   "minutes_ago": 3.3,
+   "minutes_ago": 3.5,
    "state": "finished"
   },
   {
    "agent": "Dara",
    "card": "stage-cpu-under-a-tick",
-   "minutes_ago": 1.8,
+   "minutes_ago": 1.9,
    "state": "finished"
   },
   {
    "agent": "Fay",
    "card": "agents-per-machine",
-   "minutes_ago": 8.5,
+   "minutes_ago": 8.6,
    "state": "finished"
   }
  ],
  "faults": [
-  "fault line: the card mac-acceptance has been in the hands of Abe for 31 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card mac-acceptance has been in the hands of Abe for 32 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card needs-answered-truly has been in the hands of Jun for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 140 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 36 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
@@ -66,17 +66,16 @@
   "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 45 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/stage/stage.ml --agent <you>",
   "fault line: 1 need on core/test/stage/test_stage.ml, in the module stage, which nobody holds, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Abe. Take it: p8 take core/test/stage/test_stage.ml --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, held by Jun on card needs-answered-truly, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/parking.py, held by Jun on card needs-answered-truly, unclaimed for 33 minutes, past the 10 of flow.card_minutes. Asked by Jun. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/taking.py, held by Jun on card needs-answered-truly, unclaimed for 19 minutes, past the 10 of flow.card_minutes. Asked by Jun. Take it: p8 take tools/p8lib/claim/taking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 50 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/record/__init__.py, held by Jun on card needs-answered-truly, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Gus, Hal. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/record/__init__.py, held by Jun on card needs-answered-truly, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Fay, Gus, Hal. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/record/needs.py, held by Jun on card needs-answered-truly, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by Jun. Take it: p8 take tools/p8lib/record/needs.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 35 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>"
+  "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 36 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 20,
-  "oldest_minutes": 140.6
+  "count": 19,
+  "oldest_minutes": 140.7
  },
  "open_unheld": [],
  "project": "p8-build",
@@ -89,6 +88,6 @@
   "Abe",
   "Jun"
  ],
- "written": 1797098803.8,
- "written_at": "2026-12-12 18:06:43 UTC"
+ "written": 1797098811.0,
+ "written_at": "2026-12-12 18:06:50 UTC"
 }
