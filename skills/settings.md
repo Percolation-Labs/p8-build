@@ -24,7 +24,7 @@ Run `p8 settings` before you start. It prints every setting, its value, what it 
 ## Rules
 
 - The tool's settings module is the one reader of `.p8/config.json`. Code asks it for a value and gets the default when the file is silent. Nothing else reads the file.
-- You never change a setting. A person does, with `p8 set <key> <value>`, and commits the file.
+- A setting is a decision, so it is changed the way every decision is made: never wait. When a choice is unclear and a team could differ on it, take the sensible default with `p8 set <key> <value>`, commit the file with the reasoning and the evidence in the message, and flag that it was unclear so the daily review settles it. A setting the supervisor has already decided is theirs, and an agent that disagrees with one records a need rather than changing it.
 - If a setting stops you from doing something, do not work around it. Report it.
 - If a skill and a setting disagree, the setting wins.
 - A new choice that teams will differ on becomes a setting with a default. It does not become a second skill.
