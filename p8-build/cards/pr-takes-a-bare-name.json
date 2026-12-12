@@ -1,9 +1,18 @@
 {
  "accept": "An agent that passes pr/<name> is told to pass <name>, rather than pushing a branch called pr/pr/<name> that nobody can delete",
+ "handed_back": {
+  "by": "coord2",
+  "held_by": "trial-pr",
+  "note": "Blocked by full-suite CPU budget: 61s then 65s against 60; patch preserved in scratch only, shared files restored through put. No further retry; ownership retained.",
+  "of": 4,
+  "silent_minutes": 10.1,
+  "step": 3,
+  "why": "trial-pr has stopped and handed delivery back; its patch is in scratch and saved aside"
+ },
  "id": "pr-takes-a-bare-name",
  "module": "tool-delivery",
- "owner": "trial-pr",
- "status": "doing",
+ "owner": null,
+ "status": "open",
  "surface": [
   "tool-delivery"
  ],
