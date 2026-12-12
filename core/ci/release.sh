@@ -21,6 +21,8 @@ here="$(cd "$(dirname "$0")" && pwd)"
 repo="$(cd "$here/../.." && pwd)"
 host_repo="${GITHUB_REPOSITORY:-Percolation-Labs/p8-build}"
 
+platforms="darwin-arm64 linux-x86_64"   # every platform a release holds, as `platform` names it from uname
+
 die() { echo "release: $*" >&2; exit 1; }
 
 version() {
@@ -108,7 +110,7 @@ formula() {
   out="$1"; v="$(version)"; f="$repo/Formula/p8.rb"
   [ -f "$out/SHA256SUMS" ] || die "no $out/SHA256SUMS. Run: release.sh sums $out"
   cp "$f" "$f.new"
-  for plat in darwin-arm64 linux-x86_64; do
+  for plat in $platforms; do
     sum="$(awk -v n="p8-$plat.tar.gz" '$2 == n { print $1 }' "$out/SHA256SUMS")"
     [ -n "$sum" ] || die "no tarball for $plat in $out/SHA256SUMS"
     sed "/# $plat\$/ s/sha256 \"[0-9a-f]*\"/sha256 \"$sum\"/" "$f.new" > "$f.tmp" && mv "$f.tmp" "$f.new"
@@ -146,6 +148,11 @@ A direct push to main: main moves only through a pull request."
 publish() {
   out="$1"; v="$(version)"; tag="v$v"
   export GIT_AUTHOR_NAME=p8 GIT_AUTHOR_EMAIL=p8@p8.local GIT_COMMITTER_NAME=p8 GIT_COMMITTER_EMAIL=p8@p8.local
+  # A pre-release (0.0.x) goes out with the platforms that built and says which are missing, so the acceptance
+  # can run on one while the other is repaired. From 0.1.0 a release with a platform missing is not published.
+  missing=""
+  for plat in $platforms; do [ -f "$out/p8-$plat.tar.gz" ] || missing="$missing $plat"; done
+  case "$v" in 0.0.*) ;; *) [ -z "$missing" ] || die "no tarball for$missing. Release $v is not published." ;; esac
   sums "$out"
   if ! git -C "$repo" ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
     git -C "$repo" tag -a "$tag" -m "p8 $v" HEAD
@@ -158,9 +165,11 @@ publish() {
     # Versions 0.0.x are pre-releases: published so the acceptance can run against the real download.
     pre=""; case "$v" in 0.0.*) pre="--prerelease" ;; esac
     gh release create "$tag" "$@" --repo "$host_repo" --verify-tag --title "p8 $v" $pre \
-      --notes "Install: brew tap percolation-labs/p8 https://github.com/$host_repo && brew install p8. Without Homebrew: see core/ci/install.sh."
+      --notes "${missing:+Pre-release with no build for$missing. }Install: brew tap percolation-labs/p8 https://github.com/$host_repo && brew install p8. Without Homebrew: see core/ci/install.sh."
   fi
-  echo "publish: release $tag is out"
+  echo "publish: release $tag is out${missing:+, with no build for$missing}"
+  # The formula names a release only when every platform is in it, so brew never offers half a release.
+  [ -z "$missing" ] || { echo "publish: the formula is left as it is"; return 0; }
   formula "$out"
   deliver_formula "$v"
 }
