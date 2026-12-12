@@ -26,3 +26,10 @@ jobs:
         run: gh pr merge "${{ github.event.pull_request.number }}" --rebase --repo "${{ github.repository }}"
       - name: Start the trunk build
         run: gh workflow run p8-build.yml --repo "${{ github.repository }}" --ref main
+      # A merge made by the runner's own token starts no workflow, so a change to VERSION that arrives through a
+      # pull request would never start the release. It is started here, the same way as the trunk build.
+      - name: Start the release when the pull request changed VERSION
+        run: |
+          if gh pr view "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --json files --jq '.files[].path' | grep -qx VERSION; then
+            gh workflow run p8-release.yml --repo "${{ github.repository }}" --ref main
+          fi
