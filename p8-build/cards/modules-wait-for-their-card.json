@@ -1,11 +1,15 @@
 {
  "accept": "on a new project p8 init . --modules a,b with 4-schematic unclaimed changes no file and says which card to claim, and with it claimed works as before; a project made with --package and --modules is untouched (issue 47)",
+ "extended": [
+  "tool-stories"
+ ],
  "id": "modules-wait-for-their-card",
  "module": "tool",
  "owner": "Tam",
  "status": "doing",
  "surface": [
-  "tool"
+  "tool",
+  "tool-stories"
  ],
  "title": "p8 init --modules is refused unless the card 4-schematic is in hand"
 }
