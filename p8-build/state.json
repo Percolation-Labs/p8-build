@@ -4,8 +4,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 6.2,
-   "minutes_in_hand": 36.2,
+   "last_sign_minutes_ago": 6.3,
+   "minutes_in_hand": 36.3,
    "minutes_left": null,
    "module": "ci",
    "note": "job added, proven only by a real release run",
@@ -18,27 +18,37 @@
    ]
   },
   {
+   "agent": "Jun",
+   "card": "needs-tool-claim",
+   "claimed": 1797099064.037,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "tool-claim",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "tool-claim"
+   ]
+  },
+  {
    "agent": "Cy",
    "card": "fail-at-the-cheapest-point",
-   "minutes_ago": 7.6,
+   "minutes_ago": 7.7,
    "state": "finished"
   },
   {
    "agent": "Dara",
    "card": "stage-cpu-under-a-tick",
-   "minutes_ago": 6.0,
-   "state": "finished"
-  },
-  {
-   "agent": "Jun",
-   "card": "needs-answered-truly",
-   "minutes_ago": 1.8,
+   "minutes_ago": 6.1,
    "state": "finished"
   }
  ],
  "faults": [
   "fault line: the card mac-acceptance has been in the hands of Abe for 36 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card needs-tool-claim is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 144 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 40 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 39 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take README.md --agent <you>",
@@ -46,7 +56,7 @@
   "fault line: 1 need on core/src/git/git.mli, in the module git, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/git/git.mli --agent <you>",
   "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/stage/stage.ml --agent <you>",
   "fault line: 1 need on core/test/stage/test_stage.ml, in the module stage, which nobody holds, unclaimed for 14 minutes, past the 10 of flow.card_minutes. Asked by Abe. Take it: p8 take core/test/stage/test_stage.ml --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/__init__.py, held by Jun on card needs-tool-claim, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 14 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/record/__init__.py, in the module tool-record, which nobody holds, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Fay, Gus. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
@@ -54,20 +64,19 @@
  ],
  "needs_unclaimed": {
   "count": 15,
-  "oldest_minutes": 144.8
+  "oldest_minutes": 144.9
  },
- "open_unheld": [
-  "needs-tool-claim"
- ],
+ "open_unheld": [],
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "a4fdbb7f7cb2b2f151c5b80df17a28f74e60f920",
-  "subject": "record: an Answers line answers the need it names, a line that names none answers one need, and a need no line reached stays open"
+  "commit": "103180a784b01669c9fc08ea0f52ac6f542d019f",
+  "subject": "card: Answer the needs on tools/p8lib/claim/__init__.py: Cy: fail at the cheapest point [PHIL-22] in p8 commit and p8 done: cmd_commit should run the cheap judgeme..."
  },
  "working": [
-  "Abe"
+  "Abe",
+  "Jun"
  ],
- "written": 1797099057.9,
- "written_at": "2026-12-12 18:10:57 UTC"
+ "written": 1797099064.0,
+ "written_at": "2026-12-12 18:11:04 UTC"
 }
