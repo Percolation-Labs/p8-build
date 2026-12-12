@@ -1,0 +1,198 @@
+{
+ "agents": [
+  {
+   "agent": "Fay",
+   "card": "init-names-missing-pytest",
+   "claimed": 1797092662.435,
+   "last_sign_minutes_ago": 2.3,
+   "minutes_in_hand": 12.2,
+   "minutes_left": null,
+   "module": "tool",
+   "note": "committed ead72c7, running acceptance",
+   "of": 5,
+   "reason": "its need on no named file is unanswered",
+   "state": "working",
+   "step": 4,
+   "surface": [
+    "tool"
+   ]
+  },
+  {
+   "agent": "Eli",
+   "card": "pack-facts-whole-project",
+   "claimed": 1797092510.83,
+   "last_sign_minutes_ago": 4.6,
+   "minutes_in_hand": 14.7,
+   "minutes_left": null,
+   "module": "pack",
+   "note": "equivalence and acceptance",
+   "of": 4,
+   "reason": null,
+   "state": "working",
+   "step": 3,
+   "surface": [
+    "pack",
+    "contract"
+   ]
+  },
+  {
+   "agent": "Dara",
+   "card": "registry-entry-complete",
+   "claimed": 1797092757.223,
+   "last_sign_minutes_ago": 3.3,
+   "minutes_in_hand": 10.6,
+   "minutes_left": null,
+   "module": "registry",
+   "note": "entry fields, then stages and Cli",
+   "of": 4,
+   "reason": "its need on core/README.md is unanswered",
+   "state": "working",
+   "step": 2,
+   "surface": [
+    "registry",
+    "stages",
+    "cli",
+    "book",
+    "faults",
+    "test",
+    "trunk",
+    "db",
+    "site",
+    "check"
+   ]
+  },
+  {
+   "agent": "Abe",
+   "card": "release-acceptance",
+   "claimed": 1797091180.644,
+   "last_sign_minutes_ago": 0.8,
+   "minutes_in_hand": 36.9,
+   "minutes_left": null,
+   "module": "ci",
+   "note": "acceptance run: 7 of 14 pass, card stays open",
+   "of": 5,
+   "reason": "its need on core/packs/python/pack.py is unanswered",
+   "state": "working",
+   "step": 5,
+   "surface": [
+    "ci"
+   ]
+  },
+  {
+   "agent": "Hal",
+   "card": "schematic-matches-tool",
+   "claimed": 1797092508.148,
+   "last_sign_minutes_ago": 7.1,
+   "minutes_in_hand": 14.7,
+   "minutes_left": null,
+   "module": "process",
+   "note": "committing",
+   "of": 4,
+   "reason": "its need on tools/p8lib/delivery/__init__.py is unanswered",
+   "state": "blocked",
+   "step": 3,
+   "surface": [
+    "process"
+   ]
+  },
+  {
+   "agent": "Cy",
+   "card": "scratch-then-put",
+   "claimed": 1797092398.442,
+   "last_sign_minutes_ago": 0.5,
+   "minutes_in_hand": 16.6,
+   "minutes_left": null,
+   "module": "tool-delivery",
+   "note": "follow fix put, committing it first",
+   "of": 6,
+   "reason": "its need on skills/working-in-a-box.md is unanswered",
+   "state": "blocked",
+   "step": 3,
+   "surface": [
+    "tool-delivery",
+    "tool-cli",
+    "tool-claim"
+   ]
+  },
+  {
+   "agent": "Ivy",
+   "card": "state-in-one-file",
+   "claimed": 1797092688.872,
+   "last_sign_minutes_ago": 0.2,
+   "minutes_in_hand": 11.7,
+   "minutes_left": null,
+   "module": "tool-record",
+   "note": "state.json now written with every event; testing",
+   "of": 6,
+   "reason": "its need on .p8/schematic.json is unanswered",
+   "state": "working",
+   "step": 4,
+   "surface": [
+    "tool-record",
+    "tool-export",
+    "tool-sync"
+   ]
+  },
+  {
+   "agent": "Gus",
+   "card": "verify-in-budget",
+   "claimed": 1797093238.627,
+   "last_sign_minutes_ago": 2.4,
+   "minutes_in_hand": 2.6,
+   "minutes_left": null,
+   "module": "tool-stories",
+   "note": "measuring where verify's time goes",
+   "of": 5,
+   "reason": null,
+   "state": "working",
+   "step": 1,
+   "surface": [
+    "tool-stories"
+   ]
+  },
+  {
+   "agent": "bootstrap",
+   "card": "agent-states",
+   "minutes_ago": 5.8,
+   "state": "finished"
+  }
+ ],
+ "faults": [
+  "fault line: the card init-names-missing-pytest has been in the hands of Fay for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card pack-facts-whole-project has been in the hands of Eli for 14 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card registry-entry-complete has been in the hands of Dara for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card release-acceptance has been in the hands of Abe for 36 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card schematic-matches-tool has been in the hands of Hal for 14 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card scratch-then-put has been in the hands of Cy for 16 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card state-in-one-file has been in the hands of Ivy for 11 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card core-readme-live-page is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card release-in-the-docs is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card site-acceptance is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: 3 needs on no named file, in no module, unclaimed for 50 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae."
+ ],
+ "needs_unclaimed": {
+  "count": 9,
+  "oldest_minutes": 50.4
+ },
+ "open_unheld": [
+  "core-readme-live-page",
+  "release-in-the-docs",
+  "site-acceptance"
+ ],
+ "project": "p8-build",
+ "trunk": {
+  "build": null,
+  "commit": "5c7f9dcf9f856120c5231f070f71e000d0e2efc9",
+  "subject": "process: the schematic draws the tool as its imports are, and the partition rule is written once, in p8 check"
+ },
+ "working": [
+  "Abe",
+  "Dara",
+  "Eli",
+  "Fay",
+  "Gus",
+  "Ivy"
+ ],
+ "written": 1797093392.8,
+ "written_at": "2026-12-12 16:36:32 UTC"
+}
