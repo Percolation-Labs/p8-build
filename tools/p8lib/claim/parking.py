@@ -3,9 +3,13 @@ from __future__ import annotations
 
 import sys
 
-from p8lib.gitio import Args
+from p8lib.gitio import Args, Json
 from p8lib.record import Card, all_cards, events, read_card, write_card
 from p8lib.sync import sync
+from p8lib.delivery.scratch import ledger, space
+from p8lib.claim.flags import limit
+
+BACK = "handed_back"            # what a card carries about the hand-back that put it back on the board
 
 def wait(a: Args, sha: str | None, c: Card, on: list[str]) -> None:
     """Set a card waiting on other cards. It keeps its holder and gives up its modules until it is claimed again."""
@@ -27,8 +31,9 @@ def cmd_park(a: Args) -> None:
         sys.exit("p8: no such card " + a.card)
     on = [w for w in (a.on or "").split(",") if w]
     if c["status"] == "doing" and not (on and a.agent == c.get("owner")):
-        sys.exit("p8: %s holds that card. It is in progress, so it stays on the board. If it waits on other cards, its holder "
-                 "says so: p8 park %s --agent %s --on <card,card> --why \"...\"" % (c.get("owner"), a.card, c.get("owner")))
+        sys.exit("p8: %s holds that card. It is in progress, so it stays on the board. If it waits on other cards, its holder says "
+                 "so: p8 park %s --agent %s --on <card,card> --why \"...\". If its holder has stopped, hand the card back: "
+                 "p8 hand-back %s --agent <you> --why \"...\"" % (c.get("owner"), a.card, c.get("owner"), a.card))
     if on:
         wait(a, sha, c, on)
         return
@@ -36,6 +41,57 @@ def cmd_park(a: Args) -> None:
     write_card(a.card, c, sha, "parked", why=a.why)
     sync()
     print("parked %s. p8 roadmap lists it with the reason it waits." % a.card)
+
+def left_open(card: str) -> list[str]:
+    """What the former holder left in the card's scratch space. It stays there: nothing of it reached the shared folder,
+    so the next holder is told it is there and opens its own copies as the shared files stand."""
+    book = ledger(card)
+    return ["%d files are still open in the scratch space of the agent before you, untouched in the shared folder: %s"
+            % (len(book), space(card))] if book else []
+
+def hand_back(a: Args, sign: Json) -> None:
+    """Give a card back to the board: open, with no holder, and its modules free for the next agent. Its holder may do
+    it at any time, and anyone may once that holder has given no sign past flow.card_minutes, which p8 status measures.
+    The record carries who handed it back, why, who held it and the step that holder last flashed."""
+    sha, c = read_card(a.card)
+    if c is None:
+        sys.exit("p8: no such card " + a.card)
+    holder = c.get("owner")
+    if c.get("status") != "doing" or not holder:
+        sys.exit("p8: nobody holds %s, so there is nothing to hand back. It is %s." % (a.card, c.get("status")))
+    if a.agent != holder and sign.get("state") != "silent":
+        sys.exit("p8: %s holds %s and gave a sign %s minutes ago, inside the %d of flow.card_minutes. A card is handed back by its "
+                 "holder, or by anyone once its holder has gone silent past that: p8 status measures it." % (
+                     holder, a.card, sign.get("last_sign_minutes_ago"), limit()))
+    back = {"held_by": holder, "by": a.agent, "why": a.why, "silent_minutes": sign.get("last_sign_minutes_ago"),
+            "step": sign.get("step"), "of": sign.get("of"), "note": sign.get("note")}
+    c[BACK], c["status"], c["owner"] = back, "open", None
+    for gone in ("resumed", "waits_on", "waits_why"):
+        c.pop(gone, None)
+    if not write_card(a.card, c, sha, BACK, agent=a.agent, **back):
+        sys.exit("p8: the card changed while it was handed back, try again")
+    sync()
+    print("%s is back on the board: open, with no holder, and the modules %s free. %s held it and left it at %s. A hand-back is no "
+          "fault by itself; the card now waits for an agent. Put the next one on it: p8 claim %s --agent <agent>" % (
+              a.card, ", ".join(c.get("surface", [])) or "it names", holder, step_of(back), a.card))
+    for line in left_open(a.card):
+        print(line)
+
+def step_of(back: Json) -> str:
+    """The step the former holder last flashed, in the words the next agent is told it in."""
+    if back.get("step") is None:
+        return "no flashed step"
+    return "step %s of %s: %s" % (back["step"], back["of"], back.get("note") or "no note")
+
+def handed_back_line(c: Card) -> list[str]:
+    """What the agent claiming a handed-back card is told: who handed it back and why, who held it before, what that
+    holder last flashed and how long it had been silent, so nobody measures the same thing twice."""
+    back: Json = c.get(BACK)
+    if not back:
+        return []
+    silent = ", silent for %s minutes" % back["silent_minutes"] if back.get("silent_minutes") is not None else ""
+    return ["Handed back by %s: %s. %s held it and left it at %s%s." % (
+        back["by"], back["why"], back["held_by"], step_of(back), silent)]
 
 def cmd_roadmap(a: Args) -> None:
     """The cards that wait, each with the reason it waits. The roadmap is read from the board, so no document holds it."""

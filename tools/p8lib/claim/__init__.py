@@ -13,6 +13,7 @@ from p8lib.settings import setting
 from p8lib.jurisdiction import GROUPS, box_leaks, box_of, changed_paths, declares_jurisdiction, delta, in_box, module_of_path, nested_in, owner_of
 from p8lib.claim.flags import flags, notes
 from p8lib.claim.founding import card_lines, drawn, refuse_unfounded
+from p8lib.claim.parking import handed_back_line
 from p8lib.claim.joining import open_join
 from p8lib.claim.holding import fault_lines, held_elsewhere, owes_commit, refuse_held, solely_held, take
 
@@ -86,7 +87,8 @@ def cmd_claim(a: Args) -> None:
             if holder != a.agent:
                 occupied(a, holder)
             print("claimed %s. Your box:" % a.card)
-            print("\n".join(["  " + pat for pat in box_of(c) + fault_lines(all_cards(), a.card)] + card_lines(drawn(a.card, schematic()))))
+            print("\n".join(["  " + pat for pat in box_of(c) + fault_lines(all_cards(), a.card)]
+                            + handed_back_line(c) + card_lines(drawn(a.card, schematic()))))
             return
         time.sleep(0.05)
     sys.exit("p8: could not claim, the card kept changing")
