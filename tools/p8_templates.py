@@ -46,7 +46,7 @@ README = '''# {project}
 
 A P8 Build project.
 
-- `p8 board` lists the cards. The text of each card is in `.p8/schematic.json` under `cards`: what to do, the rule, and when it is done.
+- `p8 board` lists the cards. `p8 claim <card> --agent <you>` takes one and prints what it says: what to do, its rule and what closes it.
 - `.p8/schematic.json` is the source: modules, arrows and the cards on the board.
 - `.p8/skills/` holds the rules agents follow.
 - `{pkg}/<module>/interface.py` is a contract. `{pkg}/<module>/_impl/` is what one agent builds.

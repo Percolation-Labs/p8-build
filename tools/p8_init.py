@@ -244,7 +244,7 @@ def main(argv: list[str]) -> None:
         print("next: fill in the contracts under %s/, add the arrows to .p8/schematic.json, then commit the design." % package)
     else:
         print("next: p8 board lists the seven founding cards, in order. Start with: p8 claim 1-brief --agent <your name>")
-        print("      The text of each card is in .p8/schematic.json under \"cards\": what to do, the rule, and when it is done.")
+        print("      The claim prints what the card says: what to do, its rule and what closes it.")
     for line in missing_on_this_machine(carried):
         print(line)
 

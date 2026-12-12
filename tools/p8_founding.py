@@ -13,10 +13,22 @@ RULE = ("One commit closes this step, and it changes a real file. The reasoning,
 EDIT = ("A file you write by hand is edited through the tool: p8 open <card> <path> --agent <you> says where its copy is, you edit "
         "the copy, and p8 put <card> --agent <you> puts it into the project. A file a p8 command writes needs neither.")
 
+ORIGIN = ("Give the project an origin now, so the founding can be delivered as its first pull request. A bare repository is "
+          "an origin and no host is needed: git init --bare <folder>, then git remote add origin <folder or address>, "
+          "git push origin main and p8 sync. Only this first push goes straight to main.")
+
+DELIVER = [
+    "Deliver the founding as the first pull request. Write a file with text under ## Context, ## Decision, ## Consequences and "
+    "## Alternatives rejected: the main decisions of the founding and what was turned down. It becomes the first chapter of the book.",
+    "p8 verify --agent <you>, then p8 pr founding --title \"ADR: the founding of <project>\" --body <file>. It pushes the branch pr/founding.",
+    "A host merges the pull request by rebase. With no host, land it by plain Git in any other clone of the origin: git fetch origin, "
+    "git checkout -B landing origin/pr/founding, git rebase origin/main, git push origin HEAD:main.",
+    "p8 follow brings this folder in step with main. p8b build then writes the book in .p8/book."]
+
 STEPS: list[tuple[str, str, list[str], str]] = [
     ("brief", "Say what is being built, in the person's own words", [
         "Write what is being built as the first paragraph of README.md, in the words of the person who asked for it: what it is "
-        "and who it is for. Keep README.md short. Leave the rest of it as it is."],
+        "and who it is for. Keep README.md short. Leave the rest of it as it is.", ORIGIN],
      "anyone who opens README.md can say what the project is, so the settings can be chosen for it"),
     ("settings", "See our defaults and change the few settings you care about", [
         "p8 settings prints every setting with its default, what it means and what enforces it.",
@@ -58,11 +70,7 @@ STEPS: list[tuple[str, str, list[str], str]] = [
         "the beliefs and refusals, the language, the modules and arrows, and the interfaces. The person reads it.",
         "If something is wrong, change that contract now and show the screen again. After acceptance a change costs cards.",
         "When the person agrees: p8 init . --accept \"<their name>\". It writes \"Signed off by <name> on <date>\" as the status "
-        "of .p8/schematic.json and says it on the record. No card after this one can be claimed before that.",
-        "After the commit below, the founding is delivered as the first pull request, and its description carries the main "
-        "decisions, so the first chapter of the book is the founding: p8 pr founding --title \"ADR: the founding of <project>\" "
-        "--body <file>, where the file has text under ## Context, ## Decision, ## Consequences and ## Alternatives rejected. "
-        "It needs an origin: git remote add origin <address>. With no origin yet, do this when there is one."],
+        "of .p8/schematic.json and says it on the record. No card after this one can be claimed before that."],
      "the schematic names who signed it off and when, so the building cards can be cut and claimed"),
     ("first-cards", "Cut the first building cards from the schematic", [
         "Add one card for each piece of work to \"cards\" in .p8/schematic.json, after the founding cards: "
@@ -84,8 +92,8 @@ def founding_cards() -> list[Card]:
         cards.append({
             "id": cid, "module": "project", "title": title, "surface": ["contracts"] if name == "interfaces" else ["project"],
             "do": ["p8 claim %s --agent <you>" % cid, EDIT.replace("<card>", cid)] + do
-                  + ["p8 commit %s --agent <you> -m \"<what is now true, in one line>\n\n<the reasoning>\nClause: <ID>: <text>\"" % cid,
-                     "p8 done %s --agent <you>" % cid],
+                  + ["p8 commit %s --agent <you> -m \"<what is now true, in one line>\n\n<the reasoning>\nClause: <ID>: <text>\"" % cid]
+                  + (DELIVER if name == "acceptance" else []) + ["p8 done %s --agent <you>" % cid],
             "rule": RULE, "accept": "Done when " + accept + "."})
     return cards
 
@@ -146,21 +154,3 @@ def accept(root: str, name: str, tool: str) -> None:
     subprocess.run([sys.executable, tool, "say", "accepted", "--agent", name, "--card", "6-acceptance",
                     "--text", "%s accepts the founding of %s" % (name, s["name"])], cwd=root, check=True, capture_output=True)
     print("\n%s. It is on the record. Commit it: p8 commit 6-acceptance --agent <you> -m \"project: %s accepts the founding\"" % (s["status"], name))
-
-
-def gate(argv: list[str]) -> None:
-    """Refuse the claim of a card that comes after the acceptance while the founding is not signed off. A project
-    that was not started from a name alone has no founding cards and is never stopped here."""
-    d = os.getcwd()
-    while not os.path.exists(os.path.join(d, ".p8", "schematic.json")) and os.path.dirname(d) != d:
-        d = os.path.dirname(d)
-    text = read(d, ".p8", "schematic.json")
-    if len(argv) < 2 or argv[0] != "claim" or not text:
-        return
-    s = json.loads(text)
-    before = [c["id"] for c in founding_cards()][:6]
-    founded = bool(s["cards"]) and s["cards"][0].get("id") == before[0]
-    asked = [a for i, a in enumerate(argv) if i and not a.startswith("-") and argv[i - 1] != "--agent"]
-    if founded and asked and asked[0] not in before and not s["status"].startswith("Signed off"):
-        sys.exit("p8: the founding of %s is not accepted yet, so %s cannot be claimed. The person accepts it at the card 6-acceptance: "
-                 "p8 init . --accept shows what they accept." % (s["name"], asked[0]))

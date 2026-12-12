@@ -56,8 +56,6 @@ def main() -> None:
         import p8_init
         p8_init.main(sys.argv[2:])
         sys.exit(0)
-    from p8_founding import gate
-    gate(sys.argv[1:])
     _the_tool()
 
 if __name__ == "__main__":
