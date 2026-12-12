@@ -4,8 +4,8 @@
    "agent": "Cy",
    "card": "acceptance-eleven-twelve",
    "claimed": 1797094819.795,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 0.0,
+   "last_sign_minutes_ago": 0.6,
+   "minutes_in_hand": 0.6,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -22,15 +22,15 @@
    "agent": "Hal",
    "card": "claim-shows-card",
    "claimed": 1797094821.644,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 0.0,
+   "last_sign_minutes_ago": 0.1,
+   "minutes_in_hand": 0.5,
    "minutes_left": null,
    "module": "tool-claim",
-   "note": null,
-   "of": null,
+   "note": "writing founding.py in scratch",
+   "of": 4,
    "reason": null,
    "state": "working",
-   "step": null,
+   "step": 1,
    "surface": [
     "tool-claim"
    ]
@@ -39,15 +39,15 @@
    "agent": "Fay",
    "card": "founding-cards",
    "claimed": 1797093754.258,
-   "last_sign_minutes_ago": 0.1,
-   "minutes_in_hand": 17.8,
+   "last_sign_minutes_ago": 0.5,
+   "minutes_in_hand": 18.3,
    "minutes_left": null,
    "module": "tool",
-   "note": "dry run through seven cards to green build; running stories",
+   "note": "committed a8c281e; stranger run from an installed copy",
    "of": 6,
    "reason": "its need on tools/p8lib/claim/__init__.py is unanswered",
    "state": "working",
-   "step": 4,
+   "step": 5,
    "surface": [
     "tool",
     "tool-settings",
@@ -58,8 +58,8 @@
    "agent": "Eli",
    "card": "pack-sees-untracked",
    "claimed": 1797094819.42,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 0.0,
+   "last_sign_minutes_ago": 0.6,
+   "minutes_in_hand": 0.6,
    "minutes_left": null,
    "module": "pack",
    "note": null,
@@ -76,8 +76,8 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 18.5,
-   "minutes_in_hand": 60.7,
+   "last_sign_minutes_ago": 19.1,
+   "minutes_in_hand": 61.2,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -93,8 +93,8 @@
    "agent": "Gus",
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
-   "last_sign_minutes_ago": 0.3,
-   "minutes_in_hand": 26.4,
+   "last_sign_minutes_ago": 0.8,
+   "minutes_in_hand": 26.9,
    "minutes_left": null,
    "module": "tool-stories",
    "note": "kit runs the tool in-process from a prepared project: 48-56s cpu down to 33s",
@@ -109,33 +109,33 @@
   {
    "agent": "Dara",
    "card": "core-readme-live-page",
-   "minutes_ago": 6.2,
+   "minutes_ago": 6.8,
    "state": "finished"
   },
   {
    "agent": "Ivy",
    "card": "state-in-one-file",
-   "minutes_ago": 0.7,
+   "minutes_ago": 1.2,
    "state": "finished"
   },
   {
    "agent": "bootstrap",
    "card": "philosophy-founding",
-   "minutes_ago": 0.1,
+   "minutes_ago": 0.7,
    "state": "finished"
   }
  ],
  "faults": [
   "fault line: 1 files of the module process were edited in place in the shared folder and never put: .p8/schematic.json. Nobody holds it.",
-  "fault line: the card founding-cards has been in the hands of Fay for 17 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card release-acceptance has been in the hands of Abe for 60 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card founding-cards has been in the hands of Fay for 18 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card release-acceptance has been in the hands of Abe for 61 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card verify-in-budget has been in the hands of Gus for 26 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 74 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
-  "fault line: the card release-acceptance is in the hands of Abe, with no sign from Abe for 18 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
+  "fault line: the card release-acceptance is in the hands of Abe, with no sign from Abe for 19 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
   "count": 5,
-  "oldest_minutes": 74.2
+  "oldest_minutes": 74.8
  },
  "open_unheld": [],
  "project": "p8-build",
@@ -151,6 +151,6 @@
   "Gus",
   "Hal"
  ],
- "written": 1797094821.7,
- "written_at": "2026-12-12 17:00:21 UTC"
+ "written": 1797094854.2,
+ "written_at": "2026-12-12 17:00:54 UTC"
 }
