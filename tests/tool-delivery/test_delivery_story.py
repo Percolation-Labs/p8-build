@@ -1,5 +1,5 @@
 """Stories of the delivery module: pull requests as decisions, tracing a break, and following main."""
-import os, subprocess
+import os, subprocess, sys
 
 from story_kit import adr, designed, git, p8, run, status
 
@@ -26,8 +26,9 @@ def test_settings_are_enforced(tmp_path):
     git(a, "push", "-q", "origin", "main")
 
 
-def test_a_break_is_traced_to_its_commit(tmp_path):
-    """STORY-5: when the tests break, the tool names the commit, the card and the agent that broke them."""
+def test_a_break_is_traced_to_its_commit(tmp_path, monkeypatch):
+    """STORY-5: when the tests break, the tool names the commit, the card and the agent that broke them.
+    P8-13 and P8-14: and when it cannot prove which commit broke them, it says why and names nobody."""
     a = designed(tmp_path)
     p8(a, "claim", "store", "--agent", "Ada")
     impl = os.path.join(a, "demo", "store", "_impl", "__init__.py")
@@ -41,6 +42,16 @@ def test_a_break_is_traced_to_its_commit(tmp_path):
         p8(a, "commit", "store", "--agent", "Ada", "-m", msg)
     out = p8(a, "find-break", "--good", "HEAD~3")
     assert "store: renamed by mistake" in out and "Agent: Ada" in out and "Card: store" in out
+    blind = os.path.join(str(tmp_path), "python3-without-pytest")  # -S hides site-packages, so pytest is not there
+    with open(blind, "w") as f:
+        f.write('#!/bin/sh\nexec %s -S "$@"\n' % sys.executable)
+    os.chmod(blind, 0o755)
+    monkeypatch.setattr(sys, "executable", blind)
+    said = run(a, "find-break", "--good", "HEAD~3")  # P8-13: asked before a commit is checked out
+    assert "has no pytest" in said.stderr and "Card:" not in said.stdout and said.returncode
+    monkeypatch.undo()
+    said = run(a, "find-break", "--good", "HEAD~1")  # P8-14: the commit given as good is the broken one
+    assert "already fail at" in said.stderr and "Card:" not in said.stdout and said.returncode
 
 
 def test_the_workspace_follows_a_rebased_pull_request(tmp_path):
