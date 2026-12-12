@@ -1,7 +1,7 @@
 """The story of the whole tool: a new developer starts a project and an agent can work in it."""
-import os
+import os, subprocess, sys
 
-from story_kit import designed, git, p8, run, schematic, status
+from story_kit import ENV, P8, designed, git, p8, run, schematic, status
 
 
 def test_a_new_project_is_ready_for_an_agent(tmp_path):
@@ -53,3 +53,13 @@ def test_the_clauses_of_one_module_are_read_on_their_own(tmp_path):
     unknown = run(root, "clauses", "stock")
     assert unknown.returncode == 1 and unknown.stdout == ""
     assert "named stock" in unknown.stderr and "ORD, PRJ, STO" in unknown.stderr and "orders, project, store" in unknown.stderr
+
+
+def test_the_real_git_is_found_past_the_stand_in(tmp_path):
+    """GIT-9: where /usr/bin/git only stands in for the real git, the tool puts the real one just before it on PATH and moves nothing else."""
+    root, real = designed(tmp_path), tmp_path / "dev" / "usr" / "bin"
+    real.mkdir(parents=True); (real / "git").write_text("")
+    ask = ("import sys; sys.path.insert(0, %r); from p8lib.gitio import past_the_stand_in as p; d = sys.argv[1:]; "
+           "print(p('/mine:/usr/bin:/bin', d)); print(p('/mine:/usr/bin:/bin', ['/none'])); print(p('/mine:/bin', d))" % os.path.dirname(P8))
+    said = subprocess.run([sys.executable, "-c", ask, "/none", str(tmp_path / "dev")], cwd=root, capture_output=True, text=True, env=ENV)
+    assert said.stdout.splitlines() == ["/mine:%s:/usr/bin:/bin" % real, "/mine:/usr/bin:/bin", "/mine:/bin"], said.stderr
