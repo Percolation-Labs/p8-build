@@ -1,6 +1,24 @@
 {
  "agents": [
   {
+   "agent": "Cy",
+   "card": "acceptance-eleven-twelve",
+   "claimed": 1797094819.795,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "tool-delivery",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "tool-delivery",
+    "tool-jurisdiction"
+   ]
+  },
+  {
    "agent": "Fay",
    "card": "founding-cards",
    "claimed": 1797093754.258,
@@ -42,7 +60,7 @@
    "card": "release-acceptance",
    "claimed": 1797091180.644,
    "last_sign_minutes_ago": 18.5,
-   "minutes_in_hand": 60.6,
+   "minutes_in_hand": 60.7,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -59,7 +77,7 @@
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
    "last_sign_minutes_ago": 0.3,
-   "minutes_in_hand": 26.3,
+   "minutes_in_hand": 26.4,
    "minutes_left": null,
    "module": "tool-stories",
    "note": "kit runs the tool in-process from a prepared project: 48-56s cpu down to 33s",
@@ -70,12 +88,6 @@
    "surface": [
     "tool-stories"
    ]
-  },
-  {
-   "agent": "Cy",
-   "card": "scratch-then-put",
-   "minutes_ago": 7.1,
-   "state": "finished"
   },
   {
    "agent": "Dara",
@@ -107,7 +119,6 @@
   "fault line: the card founding-cards has been in the hands of Fay for 17 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-acceptance has been in the hands of Abe for 60 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card verify-in-budget has been in the hands of Gus for 26 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card acceptance-eleven-twelve is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card claim-shows-card is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 74 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: the card release-acceptance is in the hands of Abe, with no sign from Abe for 18 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
@@ -117,7 +128,6 @@
   "oldest_minutes": 74.2
  },
  "open_unheld": [
-  "acceptance-eleven-twelve",
   "claim-shows-card"
  ],
  "project": "p8-build",
@@ -127,10 +137,11 @@
   "subject": "tool: the fault planter plants only in modules that are built, and a founding card says how a file is edited"
  },
  "working": [
+  "Cy",
   "Eli",
   "Fay",
   "Gus"
  ],
- "written": 1797094819.5,
+ "written": 1797094819.8,
  "written_at": "2026-12-12 17:00:19 UTC"
 }
