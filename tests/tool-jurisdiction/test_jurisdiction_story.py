@@ -1,0 +1,24 @@
+"""Story of the jurisdiction module: every file has one module, by a path or a folder and never a pattern."""
+import os
+
+from story_kit import git, p8, project, schematic
+
+
+def test_every_file_belongs_to_one_module(tmp_path):
+    """SRF-5: p8 check fails when a tracked file belongs to no module or to more than one."""
+    a = project(tmp_path)
+    p8(a, "check")  # a new project has no hole and no pattern
+    assert "module store, card store, held by Ada" in p8(a, "who", "demo/store/_impl/__init__.py")
+    assert "a hole in the schematic" in p8(a, "who", "notes.txt")
+    with open(os.path.join(a, "notes.txt"), "w") as f:
+        f.write("a file the schematic does not know\n")
+    git(a, "add", "notes.txt")
+    assert "notes.txt: in no module" in p8(a, "check", ok=False)
+    schematic(a, lambda s: s["modules"][0]["files"].append("notes.txt"))
+    p8(a, "check")
+    schematic(a, lambda s: s["modules"][1]["files"].append("notes.txt"))
+    assert "notes.txt: in more than one module (store and orders)" in p8(a, "check", ok=False)
+    schematic(a, lambda s: s["modules"][1].update(files=[], homes=["demo/orders", "tests/orders", "docs/*"]))
+    assert "module orders owns by a pattern (docs/*)" in p8(a, "check", ok=False)  # SRF-9
+    schematic(a, lambda s: (s["modules"][1].update(homes=["demo/orders", "tests/orders"]), s["cards"][1].update(box=["demo/orders/_impl/*"])))
+    assert "card orders has a box written by hand" in p8(a, "check", ok=False)

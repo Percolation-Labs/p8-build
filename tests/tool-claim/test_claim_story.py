@@ -1,0 +1,91 @@
+"""Stories of the claim module: a box, how it grows, and what a commit takes from it."""
+import os, subprocess, sys
+
+from story_kit import adr, designed, git, head, p8, project, run, status
+
+
+def test_a_box_grows_only_by_a_recorded_extension(tmp_path):
+    """SRF-1: an agent grows its box only with p8 extend, which is granted at once when no other card in play holds that surface."""
+    a = designed(tmp_path, "store,orders,api")
+    p8(a, "claim", "store", "--agent", "Ada")
+    p8(a, "claim", "orders", "--agent", "Bram")
+    out = p8(a, "extend", "store", "api", "--agent", "Ada", "--why", "the store needs a route to seed it")
+    assert "demo/api/" in out and "tests/api/" in out  # granted at once, and the box is the modules' homes
+    assert "module api, card store, held by Ada" in p8(a, "who", "demo/api/_impl/__init__.py")
+    r = run(a, "extend", "store", "orders", "--agent", "Ada", "--why", "wanted to fix orders")
+    assert r.returncode == 3 and "occupied by Bram: ask them on the bus or work elsewhere" in r.stdout
+    r = run(a, "extend", "store", "demo/api/x.py", "--agent", "Ada", "--why", "a path is not a module")
+    assert r.returncode == 1 and "takes a module, never a path" in r.stderr  # SRF-9
+    p8(a, "init-board")
+    assert "held by Ada" in p8(a, "who", "demo/api/_impl/__init__.py")  # an extension outlives a reading of the schematic
+    assert "Boxes drawn too small: 2" in p8(a, "retro")  # SRF-2: granted or refused, every extension is counted
+    assert '"surface_extensions": 2' in p8(a, "export-board")
+
+
+def test_delta_shows_where_every_changed_file_falls(tmp_path):
+    """SRF-8: p8 delta shows every changed file with the module and card it falls under."""
+    a = designed(tmp_path, "store,orders,api")
+    p8(a, "claim", "store", "--agent", "Ada")
+    p8(a, "claim", "orders", "--agent", "Bram")
+    assert run(a, "delta", "--agent", "Ada").returncode == 0  # nothing changed, nothing in the way
+    for path, text in (("tests/store/__init__.py", "# changed\n"), ("tests/orders/__init__.py", "# changed\n"),
+                       ("demo/api/interface.py", "# changed\n"), ("notes.txt", "a hole\n"), ("tests/store/words.txt", "new\n")):
+        with open(os.path.join(a, path), "a") as f:
+            f.write(text)
+    r = run(a, "delta", "--agent", "Ada")
+    groups = r.stdout.split("\n")
+    assert r.returncode == 1, r.stdout + r.stderr
+    assert groups[groups.index("inside your surface, will be committed: 1") + 1] == "  tests/store/__init__.py  module store, card store (Ada)"
+    assert groups[groups.index("inside another card's surface: 1") + 1] == "  tests/orders/__init__.py  module orders, card orders (Bram)"
+    assert groups[groups.index("inside a module nobody holds, extend to take it: 1") + 1] == "  demo/api/interface.py  module contracts, no card"  # a contract is no builder's
+    assert groups[groups.index("in no module, a hole in the schematic: 1") + 1] == "  notes.txt  module -, no card"
+    assert groups[groups.index("inside your surface and new, so the last commit does not have them: 1") + 1] == "  tests/store/words.txt  module store, card store (Ada)"
+    everyone = run(a, "delta")
+    assert everyone.returncode == 1 and "inside another card's surface: 3" in everyone.stdout
+
+
+def test_a_commit_is_not_silent_about_files_nobody_holds(tmp_path):
+    """P8-9: p8 commit refuses to commit while changed files sit in no box, unless told to leave them."""
+    a = project(tmp_path)
+    with open(os.path.join(a, "demo", "store", "_impl", "__init__.py"), "w") as f:
+        f.write("def build() -> object:\n    return object()\n")
+    with open(os.path.join(a, "demo", "orders", "interface.py"), "a") as f:
+        f.write("# a change in a module nobody holds\n")
+    with open(os.path.join(a, "notes.txt"), "w") as f:
+        f.write("a new file in no module\n")
+    before = head(a)
+    r = run(a, "commit", "store", "--agent", "Ada", "-m", "store: build")
+    assert r.returncode == 4, r.stdout + r.stderr
+    assert "notes.txt: in no box, not committed" in r.stdout and "p8 need .p8/schematic.json --agent Ada" in r.stdout
+    assert 'extend your box with: p8 extend store contracts --agent Ada --why "..."' in r.stdout
+    assert head(a) == before  # nothing was committed
+    out = p8(a, "commit", "store", "--agent", "Ada", "-m", "store: build", "--leave-unowned")
+    assert "notes.txt: in no box, not committed" in out and out.splitlines()[-1].startswith("committed")
+    left = status(a)
+    assert "?? notes.txt" in left and "demo/orders/interface.py" in left
+
+
+def test_a_commit_that_fails_from_a_clean_copy_is_taken_back(tmp_path):
+    """BLD-7: every commit made through the tool is built and tested from a clean copy of itself, and is taken back if that fails."""
+    a = project(tmp_path)
+    impl = os.path.join(a, "demo", "store", "_impl", "__init__.py")
+    body = 'import os\n\nWORDS = open(os.path.join(os.path.dirname(__file__), "..", "..", "words.txt")).read()\n\n\ndef build() -> object:\n    return object()\n'
+    with open(impl, "w") as f:
+        f.write(body)
+    with open(os.path.join(a, "demo", "words.txt"), "w") as f:
+        f.write("the build needs this file, and it is in no module\n")
+    assert subprocess.run([sys.executable, "-m", "pytest", "-q", "tests"], cwd=a, capture_output=True).returncode == 0  # the working folder builds
+    before = head(a)
+    r = run(a, "commit", "store", "--agent", "Ada", "-m", "store: build", "--leave-unowned")
+    assert r.returncode == 5, r.stdout + r.stderr
+    assert "FileNotFoundError" in r.stdout and "was taken back" in r.stdout
+    assert head(a) == before
+    assert open(impl).read() == body and os.path.exists(os.path.join(a, "demo", "words.txt"))  # nothing was lost
+    os.rename(os.path.join(a, "demo", "words.txt"), os.path.join(a, "demo", "store", "_impl", "words.txt"))
+    with open(impl, "w") as f:
+        f.write(body.replace('"..", "..", "words.txt"', '"words.txt"'))
+    assert p8(a, "commit", "store", "--agent", "Ada", "-m", "store: build").splitlines()[-1].startswith("committed")  # whole, it passes from a clean copy
+    assert "pr/x" in p8(a, "pr", "x", "--title", "ADR: x", "--body", adr(tmp_path))  # the commit was verified when it was made, so it can be delivered
+    p8(a, "set", "verify.commands", '["false"]')
+    git(a, "commit", "-q", "-m", "settings", ".p8/config.json")
+    assert "`false` fails on the committed work" in run(a, "verify").stderr

@@ -1,12 +1,12 @@
 """Delivery: verify locally, deliver as a pull request written as an ADR, follow main, trace a break."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 
-import os, re, subprocess, sys, tempfile, time
+import json, os, re, subprocess, sys, tempfile, time
 from typing import Callable
 
-from p8lib.gitio import Args, Done, ENTRY, PREFIX, commit_at, git, git_out, identity_of, is_ancestor, local, tree_of
+from p8lib.gitio import Args, Done, ENTRY, PREFIX, ROOT, TOP, commit_at, git, git_out, identity_of, is_ancestor, local, tree_of
 from p8lib.record import event, events
 from p8lib.settings import setting
 from p8lib.sync import has_origin, sync
@@ -200,18 +200,42 @@ def run_commands(where: str, env: dict[str, str]) -> Verdict:
         summary = (r.stdout.strip().splitlines() or [""])[-1]
     return Verdict(None, "", secs, summary)
 
+def judge() -> None:
+    """Run inside a clean copy, by the tool that judges it: the schematic check, then every command of
+    verify.commands. The verdict is the last line printed, as JSON. Settings and rules are this copy's own."""
+    chk = subprocess.run([sys.executable, ENTRY, "check"], cwd=ROOT, capture_output=True, text=True)
+    if chk.returncode:
+        v = Verdict("p8: the schematic check fails on the committed work, so this is not verified", chk.stdout.strip() or chk.stderr.strip(), 0.0, "")
+    else:
+        v = run_commands(ROOT, dict(os.environ))
+    print(json.dumps(asdict(v)))
+
+JUDGE = "import sys; sys.path.insert(0, sys.argv[1]); from p8lib.delivery import judge; judge()"
+
+def tool_for(work: str) -> str:
+    """The folder of the tool that judges a clean copy. A tool kept in the repository is judged as committed: the
+    clean copy's own tool runs, never the shared folder's, whose files may be another agent's unfinished work.
+    A tool installed outside the repository is nobody's work in progress and judges as it is."""
+    tools = os.path.dirname(os.path.realpath(ENTRY))
+    if not tools.startswith(TOP + os.sep):
+        return tools
+    own = os.path.join(work, os.path.relpath(tools, TOP))
+    return own if os.path.isdir(os.path.join(own, "p8lib")) else tools  # a commit that holds no tool has none to offer
+
 def clean_copy_verdict(head: str) -> Verdict:
-    """Check and test one commit in a spare checkout of exactly that commit. No working file takes part."""
+    """Check and test one commit in a spare checkout of exactly that commit, judged by that checkout's own tool.
+    No working file takes part, and neither does the working folder's tool when the tool is in the repository."""
     work = tempfile.mkdtemp(prefix="p8-verify-")
     os.rmdir(work)
     git("worktree", "add", "-q", "--detach", work, head)
     where = os.path.join(work, PREFIX) if PREFIX else work
     env = dict(os.environ, P8_NO_RECORD="1", P8_OFFLINE="1")
     try:
-        chk = subprocess.run([sys.executable, ENTRY, "check"], cwd=where, capture_output=True, text=True, env=env)
-        if chk.returncode:
-            return Verdict("p8: the schematic check fails on the committed work, so this is not verified", chk.stdout.strip() or chk.stderr.strip(), 0.0, "")
-        return run_commands(where, env)
+        r = subprocess.run([sys.executable, "-B", "-c", JUDGE, tool_for(os.path.realpath(work))], cwd=where, capture_output=True, text=True, env=env)
+        try:
+            return Verdict(**json.loads((r.stdout.strip().splitlines() or [""])[-1]))
+        except (ValueError, TypeError):
+            return Verdict("p8: the committed tool could not judge the committed work, so this is not verified", r.stderr.strip() or r.stdout.strip(), 0.0, "")
     finally:
         git("worktree", "remove", "--force", work, check=False)
 
