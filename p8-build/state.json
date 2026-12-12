@@ -4,8 +4,8 @@
    "agent": "Fay",
    "card": "founding-cards",
    "claimed": 1797093754.258,
-   "last_sign_minutes_ago": 3.9,
-   "minutes_in_hand": 15.7,
+   "last_sign_minutes_ago": 4.0,
+   "minutes_in_hand": 15.8,
    "minutes_left": null,
    "module": "tool",
    "note": "dry run through seven cards to green build; running stories",
@@ -23,8 +23,8 @@
    "agent": "bootstrap",
    "card": "philosophy-founding",
    "claimed": 1797094480.991,
-   "last_sign_minutes_ago": 0.1,
-   "minutes_in_hand": 3.5,
+   "last_sign_minutes_ago": 0.2,
+   "minutes_in_hand": 3.6,
    "minutes_left": null,
    "module": "contracts",
    "note": null,
@@ -40,8 +40,8 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 16.4,
-   "minutes_in_hand": 58.5,
+   "last_sign_minutes_ago": 16.5,
+   "minutes_in_hand": 58.6,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -57,8 +57,8 @@
    "agent": "Eli",
    "card": "site-acceptance",
    "claimed": 1797094037.474,
-   "last_sign_minutes_ago": 0.3,
-   "minutes_in_hand": 10.9,
+   "last_sign_minutes_ago": 0.4,
+   "minutes_in_hand": 11.0,
    "minutes_left": null,
    "module": "site",
    "note": "committing, then the acceptance",
@@ -74,8 +74,8 @@
    "agent": "Ivy",
    "card": "state-in-one-file",
    "claimed": 1797092688.872,
-   "last_sign_minutes_ago": 0.1,
-   "minutes_in_hand": 33.4,
+   "last_sign_minutes_ago": 0.2,
+   "minutes_in_hand": 33.5,
    "minutes_left": null,
    "module": "tool-record",
    "note": "built and committed 350508f; waits on Nia for two cli lines, then acceptance of p8 status",
@@ -94,8 +94,8 @@
    "agent": "Gus",
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
-   "last_sign_minutes_ago": 2.1,
-   "minutes_in_hand": 24.2,
+   "last_sign_minutes_ago": 2.2,
+   "minutes_in_hand": 24.3,
    "minutes_left": null,
    "module": "tool-stories",
    "note": "kit runs the tool in-process from a prepared project: 48-56s cpu down to 33s",
@@ -110,19 +110,19 @@
   {
    "agent": "Cy",
    "card": "scratch-then-put",
-   "minutes_ago": 5.0,
+   "minutes_ago": 5.1,
    "state": "finished"
   },
   {
    "agent": "Dara",
    "card": "core-readme-live-page",
-   "minutes_ago": 4.1,
+   "minutes_ago": 4.2,
    "state": "finished"
   },
   {
    "agent": "Hal",
    "card": "release-in-the-docs",
-   "minutes_ago": 0.1,
+   "minutes_ago": 0.2,
    "state": "finished"
   }
  ],
@@ -131,7 +131,7 @@
   "fault line: 2 files of the module tool were edited in place in the shared folder and never put: tools/p8_founding.py, tools/plant_faults.py. Its holder Fay opens them as they stand: p8 open founding-cards <path>.",
   "fault line: the card founding-cards has been in the hands of Fay for 15 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-acceptance has been in the hands of Abe for 58 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card site-acceptance has been in the hands of Eli for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card site-acceptance has been in the hands of Eli for 11 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card state-in-one-file has been in the hands of Ivy for 33 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card verify-in-budget has been in the hands of Gus for 24 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card claim-shows-card is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -140,7 +140,7 @@
  ],
  "needs_unclaimed": {
   "count": 4,
-  "oldest_minutes": 72.1
+  "oldest_minutes": 72.2
  },
  "open_unheld": [
   "claim-shows-card"
@@ -157,6 +157,6 @@
   "Ivy",
   "bootstrap"
  ],
- "written": 1797094693.3,
- "written_at": "2026-12-12 16:58:13 UTC"
+ "written": 1797094699.3,
+ "written_at": "2026-12-12 16:58:19 UTC"
 }
