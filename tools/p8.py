@@ -508,10 +508,69 @@ def cmd_need(a: Args) -> None:
     event("need", agent=a.agent, path=a.path, why=a.why, card=cid, holder=owner)
     print("logged. %s belongs to %s. Do not edit it. Work around it or stop and report." % (a.path, owner or "the design stage"))
 
+def changed() -> dict[str, bool]:
+    """Every changed file of the project, with whether it is new: one that no commit holds yet."""
+    out: dict[str, bool] = {}
+    for l in git("status", "--porcelain", "-uall").stdout.splitlines():
+        path = local(l[3:].split(" -> ")[-1].strip('"')) if l.strip() else None
+        if path is not None:
+            out[path] = l[0] in "?A"
+    return out
+
 def changed_paths() -> list[str]:
-    out = git("status", "--porcelain", "-uall").stdout.splitlines()
-    paths = [local(l[3:].split(" -> ")[-1].strip('"')) for l in out if l.strip()]
-    return [p for p in paths if p is not None]
+    return list(changed())
+
+# ---- delta: what Git sees against what the board says ----
+@dataclass(frozen=True)
+class Change:
+    """One changed file and where it falls: its module, and the card in someone's hands that has that module."""
+    path: str
+    new: bool
+    module: str | None
+    card: str | None
+    holder: str | None
+
+GROUPS: dict[str, str] = {
+    "yours": "inside your surface, will be committed",
+    "theirs": "inside another card's surface",
+    "free": "inside a module nobody holds, extend to take it",
+    "hole": "in no module, a hole in the schematic",
+    "new": "inside your surface and new, so the last commit does not have them"}
+
+def changes(cards: dict[str, Card]) -> list[Change]:
+    doing = {k: c for k, c in cards.items() if c["status"] == "doing"}
+    return [Change(path, new, module_of_path(path), *owner_of(path, doing)) for path, new in sorted(changed().items())]
+
+def group_of(c: Change, agent: str | None, declared: bool) -> str:
+    """The group a changed file falls in for this agent. A schematic that declares no jurisdiction has only boxes,
+    so a file in no box is its hole."""
+    if declared and c.module is None:
+        return "hole"
+    if c.card and c.holder == agent:
+        return "new" if c.new else "yours"
+    if c.card:
+        return "theirs"
+    return "free" if declared else "hole"
+
+def delta(agent: str | None) -> dict[str, list[Change]]:
+    """Every changed file, under the group it falls in for this agent."""
+    declared = declares_jurisdiction(schematic())
+    out: dict[str, list[Change]] = {g: [] for g in GROUPS}
+    for c in changes(all_cards()):
+        out[group_of(c, agent, declared)].append(c)
+    return out
+
+def cmd_delta(a: Args) -> None:
+    """What Git sees against what the board says: every changed file with the module and the card it falls under,
+    in groups. With --agent the groups are that agent's. It ends with status 0 only when no changed file sits in a
+    module nobody holds or in no module, and no new file in the agent's surface is missing from the last commit."""
+    groups = delta(a.agent)
+    for g, title in GROUPS.items():
+        print("%s: %d" % (title, len(groups[g])))
+        for c in groups[g]:
+            held = "card %s (%s)" % (c.card, c.holder) if c.card else "no card"
+            print("  %s  module %s, %s" % (c.path, c.module or "-", held))
+    sys.exit(1 if groups["free"] or groups["hole"] or groups["new"] else 0)
 
 def cmd_commit(a: Args) -> None:
     sha, card = held_card(a.card, a.agent)
@@ -1200,6 +1259,7 @@ def board_commands() -> list[Command]:
         ("claim", cmd_claim, [("card", {}), A]),
         ("extend", cmd_extend, [("card", {}), ("module", {}), A, ("--why", {"required": True})]),
         ("who", cmd_who, [("path", {})]),
+        ("delta", cmd_delta, [("--agent", {"default": None})]),
         ("need", cmd_need, [("path", {}), A, ("--why", {"required": True})]),
         ("commit", cmd_commit, [("card", {}), A, ("-m", {"dest": "message", "required": True}), ("--clauses", {"default": ""})]),
         ("test", cmd_test, [("module", {}), A]),
