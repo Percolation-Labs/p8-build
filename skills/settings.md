@@ -18,7 +18,7 @@ Run `p8 settings` before you start. It prints every setting, its value, what it 
 - `quality.uncapped_kinds`, default `["json", "lock"]`. The kinds of file that cap leaves out, from a closed list.
 - `verification.agent`, default `true`. See `verifier.md`. When `false`, no verifier is started.
 - `flow.card_minutes`, default `10`. How long a card may stay in hand and a need may wait. `p8 board` prints a fault line past it.
-- `process.max_rules`, default `25`; `process.max_skills`, default `12`; `process.max_skill_lines`, default `60`. The caps on the process itself.
+- `process.max_rules`, default `25`; `process.max_skills`, default `12`; `process.max_skill_lines`, default `60`; `process.max_philosophy_lines`, default `100`. The caps on the process itself.
 
 ## Rules
 
@@ -35,6 +35,6 @@ A cap is a limit with a number. When something reaches its cap, nothing more is 
 - Every cap is a setting, so a team can move it. Moving a cap is a decision and is recorded as one.
 - Every cap names its measure, the thing that decides what is pruned. Tests per surface are pruned by which planted faults each test catches. A file over its lines is split along its modules. A card over its minutes gets a postmortem.
 - The caps today are tests per surface, seconds for the local tests, lines per function, branches per function, lines per file and minutes per card.
-- The process is capped the same way: `process.max_rules`, `process.max_skills` and `process.max_skill_lines`. A new rule at the cap replaces a weaker one or merges with one. The measure is whether the rule has ever caught anything.
+- The process is capped the same way: `process.max_rules`, `process.max_skills`, `process.max_skill_lines` and `process.max_philosophy_lines`. A new rule at the cap replaces a weaker one or merges with one. The measure is whether the rule has ever caught anything.
 - Keep a few strong ideas. A rule written for one case is brittle. Fix the idea it should have followed from.
 - A cap can be wrong. When a cap forces worse work, say so with `p8 need`. Do not work around it.

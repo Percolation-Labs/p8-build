@@ -1,6 +1,9 @@
 """p8 init: set up a new project that follows the P8 Build process.
 
-    p8 init DIR --package NAME --modules a,b,c
+    p8 init DIR                                  a project from a name alone: its board opens with the founding cards
+    p8 init DIR --modules a,b,c                  in a project made that way, at the card 4-schematic: add its modules
+    p8 init DIR --accept [NAME]                  at the card 6-acceptance: show the founding, and with a name accept it
+    p8 init DIR --package NAME --modules a,b,c   a project whose modules are known, with one building card for each
 
 Works in any folder, inside a Git repository or not. Writes the schematic, every setting at its default, the rules,
 the skills, the philosophy of P8 Build, one contract stub and one box for each module, and the board.
@@ -8,74 +11,21 @@ The contracts are stubs. The design stage fills them in before any agent claims 
 """
 import argparse, json, os, re, shutil, subprocess, sys
 
+from p8_founding import accept, founding_cards, is_founding
+from p8_templates import CONTRACT_TEST, IGNORED, INTERFACE, NO_PHILOSOPHY, OURS, PROJECT_TEST, README, UTIL
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOME = os.path.dirname(HERE)
-
-INTERFACE = '''"""Contract for {name}. The design stage writes this file. Agents read it and never change it.
-
-Build signature: {pkg}.{mod}._impl.build() -> {name}
-"""
-from typing import Protocol
-
-
-class {name}(Protocol):
-    """Replace this with the operations {name} offers. Each one needs a clause in the commit that adds it."""
-'''
-
-UTIL = '''import importlib
-import os
-
-import pytest
-
-# Gating runs test the real parts only. Set P8_FAKES=1 to check the fakes against the contracts as well.
-KINDS = ["fake", "real"] if os.environ.get("P8_FAKES") else ["real"]
-
-
-def real(module: str):
-    """The real build function of a module, or skip the test if that module is not built yet."""
-    try:
-        impl = importlib.import_module("{pkg}.%s._impl" % module)
-    except ModuleNotFoundError as e:
-        if e.name and e.name.startswith("{pkg}.%s" % module):
-            pytest.skip("%s is not built yet" % module)
-        raise
-    if not hasattr(impl, "build"):
-        pytest.skip("%s has no build() yet" % module)
-    return impl.build
-'''
-
-CONTRACT_TEST = '''"""Contract tests for {name}. Each docstring starts with the clause it tests."""
-from tests.util import real
-
-
-def test_{mod}_is_built():
-    """{prefix}-0: {mod} exposes build()."""
-    assert callable(real("{mod}"))
-'''
-
-README = '''# {project}
-
-A P8 Build project.
-
-- `.p8/schematic.json` is the source: modules, arrows and the cards on the board.
-- `.p8/skills/` holds the rules agents follow.
-- `{pkg}/<module>/interface.py` is a contract. `{pkg}/<module>/_impl/` is what one agent builds.
-- A built module owns `{pkg}/<module>/_impl/` and `tests/<module>/`, and nothing else. A card names the modules it works on.
-- Every `interface.py` and every `test_contract.py` belongs to the module `contracts`, so a builder cannot change its own contract.
-
-Order of work: fill in the contracts and the arrows, write the fakes, then let agents claim cards.
-'''
-
 
 RESERVED: dict[str, str] = {"contracts": "CON", "app": "ACC", "project": "PRJ"}  # the modules no builder holds
 TAKEN: dict[str, str] = {"util": "tests/util.py, the helper every contract test imports",
                          "acceptance": "tests/acceptance, the acceptance tests of the join"}  # a test folder of that name would hide it
-IGNORED = "__pycache__/\n.pytest_cache/\n*.pyc\n.p8/book/\n.p8/site/\n"  # what a run and a build leave behind
-NO_PHILOSOPHY = ("# Philosophy\n\nNot signed off. This copy of p8 did not carry the philosophy of P8 Build, so it is not here. "
-                 "Copy .p8/contracts/philosophy.md from the P8 Build repository before any agent starts.\n")
 
 
 def write(path: str, text: str) -> None:
+    """Write a file that is not there yet. A file that exists is the project's own and is never written over."""
+    if os.path.exists(path):
+        return
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
         f.write(text)
@@ -94,16 +44,10 @@ def prefixes(mods: list[str]) -> dict[str, str]:
     return out
 
 
-def arguments(argv: list[str]) -> tuple[str, str, list[str]]:
-    """The folder, the package and the modules asked for. Stops on a name that cannot be used."""
-    ap = argparse.ArgumentParser(prog="p8 init")
-    ap.add_argument("dir")
-    ap.add_argument("--package", required=True)
-    ap.add_argument("--modules", required=True, help="comma separated, for example store,orders,api")
-    a = ap.parse_args(argv)
-    mods = [m.strip() for m in a.modules.split(",") if m.strip()]
+def usable(package: str, mods: list[str]) -> None:
+    """Stop on a name that cannot be a package or a module."""
     ident = re.compile(r"^[a-z][a-z0-9_]*$")
-    for word in [a.package] + mods:
+    for word in [package] + mods:
         if not ident.match(word):
             sys.exit("p8 init: %r is not a usable name. Use lower case letters, digits and underscores." % word)
     for m in mods:
@@ -113,10 +57,32 @@ def arguments(argv: list[str]) -> tuple[str, str, list[str]]:
             sys.exit("p8 init: a module named %r would hide %s. Choose another name." % (m, TAKEN[m]))
     if len(set(mods)) != len(mods):
         sys.exit("p8 init: a module is listed twice")
+
+
+def arguments(argv: list[str]) -> tuple[str, str, list[str], bool]:
+    """The folder, the package, the modules asked for and whether they are added to a project started from a name
+    alone. Stops on a name that cannot be used and on a project that already has its modules."""
+    ap = argparse.ArgumentParser(prog="p8 init", description="Make a project. With DIR alone its board opens with the six founding cards, "
+                                 "and the modules are added at the fourth with: p8 init DIR --modules a,b,c")
+    ap.add_argument("dir")
+    ap.add_argument("--package", help="the name of the code package. Without it, the name of the folder")
+    ap.add_argument("--modules", default="", help="comma separated, for example store,orders,api")
+    ap.add_argument("--accept", nargs="?", const="", metavar="NAME", help="show what the founding holds, and with a name record that this person accepts it")
+    a = ap.parse_args(argv)
     root = os.path.abspath(a.dir)
-    if os.path.exists(os.path.join(root, ".p8")):
-        sys.exit("p8 init: %s is already a project" % root)
-    return root, a.package, mods
+    if a.accept is not None:
+        accept(root, a.accept, os.path.join(HERE, "p8.py"))
+        sys.exit(0)
+    mods = [m.strip() for m in a.modules.split(",") if m.strip()]
+    adding = os.path.exists(os.path.join(root, ".p8"))
+    if adding:
+        with open(os.path.join(root, ".p8", "schematic.json")) as f:
+            was = json.load(f)
+        if not mods or not is_founding(was["cards"]) or len(was["modules"]) > len(RESERVED):
+            sys.exit("p8 init: %s is already a project" % root)
+    package: str = was["package"] if adding else a.package or re.sub(r"[^a-z0-9_]", "_", os.path.basename(root).lower())
+    usable(package, mods)
+    return root, package, mods, adding
 
 
 ABOUT = ("This file is the source. Boxes are modules, arrows are allowed dependencies. Nothing may import across a missing arrow. "
@@ -141,23 +107,44 @@ def design_modules(package: str, mods: list[str]) -> list[dict[str, object]]:
         {"id": "app", "name": "Composition root", "layer": "composition", "tier": None, "prefix": RESERVED["app"], "table": None,
          "homes": ["tests/acceptance"], "files": ["%s/__init__.py" % package, "%s/app.py" % package]},
         {"id": "project", "name": "Project", "layer": "group", "tier": None, "prefix": RESERVED["project"], "table": None,
-         "homes": [".p8"], "files": [".gitignore", "README.md"]}]
+         "homes": [".p8", "tests/project"], "files": [".gitignore", "README.md"]}]
 
 
-def draft_schematic(project: str, package: str, pre: dict[str, str]) -> dict[str, object]:
+def built_modules(package: str, pre: dict[str, str]) -> list[dict[str, object]]:
     """A built module owns its implementation folder and its test folder and nothing else. Its interface and its
     gating contract test belong to the design module contracts, so every file has exactly one module and the agent
     that builds a module cannot commit a change to its own contract. No pattern is written anywhere."""
-    built: list[dict[str, object]] = [
-        {"id": m, "name": m.capitalize(), "layer": "domain", "tier": None, "prefix": pre[m], "table": None,
-         "homes": ["%s/%s/_impl" % (package, m), "tests/%s" % m], "files": []} for m in pre]
+    return [{"id": m, "name": m.capitalize(), "layer": "domain", "tier": None, "prefix": pre[m], "table": None,
+             "homes": ["%s/%s/_impl" % (package, m), "tests/%s" % m], "files": []} for m in pre]
+
+
+def draft_schematic(project: str, package: str, pre: dict[str, str]) -> dict[str, object]:
+    """With modules, one building card for each. From a name alone, the six founding cards."""
+    cards = [{"id": m, "module": m, "title": "Build %s" % m, "surface": [m]} for m in pre]
     return {
         "name": project, "package": package, "about": ABOUT.replace("{pkg}", package),
         "status": "draft, not signed off",
-        "modules": built + design_modules(package, list(pre)),
+        "modules": built_modules(package, pre) + design_modules(package, list(pre)),
         "arrows": [],
-        "cards": [{"id": m, "module": m, "title": "Build %s" % m, "surface": [m]} for m in pre],
+        "cards": cards or founding_cards(),
     }
+
+
+def add_modules(root: str, package: str, pre: dict[str, str]) -> None:
+    """The fourth founding card: the modules join the schematic, and the card that writes their contracts is given
+    them, so one agent holds every file of the contracts while they are written."""
+    path = os.path.join(root, ".p8", "schematic.json")
+    with open(path) as f:
+        s = json.load(f)
+    s["modules"] = built_modules(package, pre) + design_modules(package, list(pre))
+    for c in s["cards"]:
+        if c["id"] == "5-interfaces":
+            c["surface"] = ["contracts"] + list(pre)
+    with open(path, "w") as f:
+        f.write(json.dumps(s, indent=2) + "\n")
+    write_code(root, package, pre)
+    print("added %d modules to .p8/schematic.json: %s" % (len(pre), ", ".join(pre)))
+    print("next: add the arrows, run p8 check and p8 init-board, then commit the card 4-schematic with --leave-unowned.")
 
 
 def write_settings(root: str, schematic: dict[str, object]) -> None:
@@ -182,7 +169,7 @@ def write_soft_contracts(root: str) -> bool:
     soft = os.path.join(root, ".p8", "contracts")
     ours = os.path.join(HOME, ".p8", "contracts", "philosophy.md")
     carried = os.path.exists(ours)
-    write(os.path.join(soft, "philosophy.md"), open(ours).read() if carried else NO_PHILOSOPHY)
+    write(os.path.join(soft, "philosophy.md"), (open(ours).read() if carried else NO_PHILOSOPHY) + OURS)
     write(os.path.join(soft, "language.md"), "# Language\n\nNot signed off. One word for one thing. List the words the product uses and the words it never uses.\n")
     write(os.path.join(soft, "design", "README.md"), "# Design language\n\nNot signed off. Put the HTML mockups here. A mockup is the contract.\n")
     return carried
@@ -195,6 +182,8 @@ def write_code(root: str, package: str, pre: dict[str, str]) -> None:
     write(os.path.join(root, "fakes", "__init__.py"), '"""In-memory fakes, written from the contracts. Built code never imports this."""\n')
     write(os.path.join(root, "tests", "__init__.py"), "")
     write(os.path.join(root, "tests", "util.py"), UTIL.replace("{pkg}", package))
+    write(os.path.join(root, "tests", "project", "__init__.py"), "")
+    write(os.path.join(root, "tests", "project", "test_schematic.py"), PROJECT_TEST.replace("{pkg}", package))
     for m in pre:
         write(os.path.join(root, package, m, "__init__.py"), "")
         write(os.path.join(root, package, m, "interface.py"), INTERFACE.format(name=m.capitalize(), pkg=package, mod=m))
@@ -202,14 +191,25 @@ def write_code(root: str, package: str, pre: dict[str, str]) -> None:
         write(os.path.join(root, "tests", m, "test_contract.py"), CONTRACT_TEST.format(name=m.capitalize(), mod=m, prefix=pre[m]))
 
 
-def start_board(root: str) -> None:
-    """Make the folder a Git repository if it is not inside one, then open the board and install the push guard."""
+def start_board(root: str, founding: bool) -> None:
+    """Make the folder a Git repository if it is not inside one, then open the board and install the push guard.
+    A project started from a name alone in a repository of its own gets its first commit here, so the first
+    founding card starts from a clean trunk."""
     inside = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=root, capture_output=True, text=True)
     if inside.returncode:
         subprocess.run(["git", "init", "-q", "-b", "main"], cwd=root, check=True)
     settings_file(root)
     subprocess.run([sys.executable, os.path.join(HERE, "p8.py"), "init-board"], cwd=root, check=True)
     subprocess.run([sys.executable, os.path.join(HERE, "p8.py"), "guard"], cwd=root, check=True)
+    if founding and inside.returncode:
+        subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+        first = subprocess.run(["git", "commit", "-q", "-m", "project: %s starts as p8 init made it, with its founding on the board" % os.path.basename(root)],
+                               cwd=root, capture_output=True, text=True)
+        if first.returncode:
+            print("p8 init: the first commit could not be made (%s). Make it before the first card: git add -A && git commit -m \"project: the start\""
+                  % (first.stderr.strip().splitlines() or ["git said nothing"])[-1])
+    elif founding:
+        print("p8 init: this folder is inside a Git repository that was here before. Commit what init wrote before the first card: git add -A && git commit")
 
 
 def missing_on_this_machine(carried: bool) -> list[str]:
@@ -227,19 +227,24 @@ def missing_on_this_machine(carried: bool) -> list[str]:
 
 
 def main(argv: list[str]) -> None:
-    root, package, mods = arguments(argv)
+    root, package, mods, adding = arguments(argv)
+    pre = prefixes(mods)
+    if adding:
+        return add_modules(root, package, pre)
     os.makedirs(root, exist_ok=True)
     project = os.path.basename(root)
-    pre = prefixes(mods)
     write_settings(root, draft_schematic(project, package, pre))
     carried = write_soft_contracts(root)
     write_code(root, package, pre)
     write(os.path.join(root, ".gitignore"), IGNORED)
-    if not os.path.exists(os.path.join(root, "README.md")):
-        write(os.path.join(root, "README.md"), README.format(project=project, pkg=package))
-    start_board(root)
+    write(os.path.join(root, "README.md"), README.format(project=project, pkg=package))
+    start_board(root, not mods)
     print("project %s is ready in %s" % (project, root))
-    print("next: fill in the contracts under %s/, add the arrows to .p8/schematic.json, then commit the design." % package)
+    if mods:
+        print("next: fill in the contracts under %s/, add the arrows to .p8/schematic.json, then commit the design." % package)
+    else:
+        print("next: p8 board lists the seven founding cards, in order. Start with: p8 claim 1-brief --agent <your name>")
+        print("      The text of each card is in .p8/schematic.json under \"cards\": what to do, the rule, and when it is done.")
     for line in missing_on_this_machine(carried):
         print(line)
 
