@@ -144,6 +144,18 @@
    "rule": "Every need addressed to a module is answered in the commit that publishes or changes its contract.",
    "judge": "agent",
    "how": "List need messages on the bus. For each, find an Answers line naming that agent in a later commit to the module's interface. A need older than the latest interface commit with no answer is a finding."
+  },
+  {
+   "id": "R20",
+   "rule": "No card stays in hand longer than the target, and one that did has a postmortem.",
+   "judge": "agent",
+   "how": "Read minutes_in_hand and minutes_taken from the board export against flow.card_minutes. For each card over it, look for a postmortem message naming the card."
+  },
+  {
+   "id": "R21",
+   "rule": "The coordinator holds no card that builds something.",
+   "judge": "agent",
+   "how": "List cards in play held by the coordinator. Each must be design, delivery or a postmortem."
   }
  ]
 }
