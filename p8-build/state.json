@@ -4,7 +4,7 @@
    "agent": "Ivy",
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 7.9,
+   "last_sign_minutes_ago": 8.0,
    "minutes_in_hand": 19.3,
    "minutes_left": null,
    "module": "tool-record",
@@ -16,24 +16,6 @@
    "surface": [
     "tool-record",
     "tool-export"
-   ]
-  },
-  {
-   "agent": "bootstrap",
-   "card": "refuse-in-place",
-   "claimed": 1797096362.085,
-   "last_sign_minutes_ago": 0.7,
-   "minutes_in_hand": 2.1,
-   "minutes_left": null,
-   "module": "process",
-   "note": null,
-   "of": null,
-   "reason": null,
-   "state": "working",
-   "step": null,
-   "surface": [
-    "process",
-    "skills"
    ]
   },
   {
@@ -70,6 +52,12 @@
    "card": "fewer-git-starts",
    "minutes_ago": 9.8,
    "state": "finished"
+  },
+  {
+   "agent": "bootstrap",
+   "card": "refuse-in-place",
+   "minutes_ago": 0.0,
+   "state": "finished"
   }
  ],
  "faults": [
@@ -98,9 +86,8 @@
   "subject": "settings: a setting is a decision, taken the way every decision is taken, and this project refuses an edit made in place"
  },
  "working": [
-  "Ivy",
-  "bootstrap"
+  "Ivy"
  ],
- "written": 1797096486.8,
- "written_at": "2026-12-12 17:28:06 UTC"
+ "written": 1797096487.0,
+ "written_at": "2026-12-12 17:28:07 UTC"
 }
