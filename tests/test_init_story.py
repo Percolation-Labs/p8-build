@@ -94,3 +94,22 @@ def test_settings_are_enforced(tmp_path):
     p8(a, "set", "delivery.pull_requests", "false")
     _git(a, "commit", "-q", "-am", "settings")
     _git(a, "push", "-q", "origin", "main")  # allowed once a person has chosen it
+
+
+def test_a_break_is_traced_to_its_commit(tmp_path):
+    """STORY-5: when the tests break, the tool names the commit, the card and the agent that broke them."""
+    a = str(tmp_path / "a")
+    p8(str(tmp_path), "init", a, "--package", "demo", "--modules", "store")
+    _git(a, "add", "-A"); _git(a, "commit", "-q", "-m", "design")
+    p8(a, "claim", "store", "--agent", "Ada")
+    impl = os.path.join(a, "demo", "store", "_impl", "__init__.py")
+    os.makedirs(os.path.dirname(impl))
+    for body, msg in (("def build() -> object:\n    return object()\n", "store: build"),
+                      ("def build() -> object:\n    return object()\n\n\nX = 1\n", "store: harmless"),
+                      ("def builder() -> object:\n    return object()\n", "store: renamed by mistake"),
+                      ("def builder() -> object:\n    return object()\n\n\nY = 2\n", "store: later work")):
+        with open(impl, "w") as f:
+            f.write(body)
+        p8(a, "commit", "store", "--agent", "Ada", "-m", msg)
+    out = p8(a, "find-break", "--good", "HEAD~3")
+    assert "store: renamed by mistake" in out and "Agent: Ada" in out and "Card: store" in out

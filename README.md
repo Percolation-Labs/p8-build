@@ -28,6 +28,10 @@ The process is parametric. A team chooses some things and the tool enforces the 
 - `testing.mode`, default after-interfaces. The other value is as-you-go.
 - `testing.cap_per_surface` and the `quality` limits.
 
+## When the tests break
+
+`p8 find-break` uses Git bisect in a spare worktree to name the commit, the card and the agent that broke the tests.
+
 ## Try it
 
     cd examples/shop
