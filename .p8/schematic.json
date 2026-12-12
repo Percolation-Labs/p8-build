@@ -1603,6 +1603,15 @@
     "tool-claim"
    ],
    "accept": "Done when two needs from one agent on one card, one taken in and one refused, read correctly on the board, and a need can be taken without taking every other need on its file"
+  },
+  {
+   "id": "stage-test-on-any-clock",
+   "module": "stage",
+   "title": "The timing test is true on any processor clock, however coarse its tick",
+   "surface": [
+    "stage"
+   ],
+   "accept": "Done when dune test passes on a machine whose Unix.times ticks at 1/100s, because the test burns until the processor clock moves instead of for a fixed count"
   }
  ]
 }
