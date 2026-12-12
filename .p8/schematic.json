@@ -1548,6 +1548,15 @@
     "skills"
    ],
    "accept": "Done when the verifier reports a skill line that contradicts a live clause, shown on the one that said an agent never changes a setting against the clause that says never wait"
+  },
+  {
+   "id": "mac-acceptance",
+   "module": "ci",
+   "title": "The release runs the acceptance on macOS against its own published package, so no platform ships uninstalled",
+   "surface": [
+    "ci"
+   ],
+   "accept": "Done when a release run installs the published macOS package on a macOS runner and core/ci/acceptance.sh prints fourteen passes there, and a release that cannot do it on a platform it holds says so"
   }
  ]
 }
