@@ -316,6 +316,17 @@
    "layer": "composition",
    "tier": null,
    "prefix": "TES"
+  },
+  {
+   "id": "contracts",
+   "name": "Soft contracts",
+   "layer": "group",
+   "tier": null,
+   "prefix": "SOFT",
+   "homes": [
+    ".p8/contracts"
+   ],
+   "files": []
   }
  ],
  "arrows": [
@@ -772,6 +783,30 @@
    "title": "The Python tool is split into modules under the file cap, each with a home",
    "surface": [
     "tool"
+   ]
+  },
+  {
+   "id": "site-live",
+   "module": "site",
+   "title": "The page shows live progress, a readable schematic and each card's place in it",
+   "surface": [
+    "site"
+   ]
+  },
+  {
+   "id": "shop-contracts",
+   "module": "shop",
+   "title": "The shop's schematic has no patterns, and its three missing contract lines are written",
+   "surface": [
+    "shop"
+   ]
+  },
+  {
+   "id": "soft-contracts",
+   "module": "contracts",
+   "title": "P8 Build's own philosophy, language and design mockup, drafted for sign-off",
+   "surface": [
+    "contracts"
    ]
   }
  ]
