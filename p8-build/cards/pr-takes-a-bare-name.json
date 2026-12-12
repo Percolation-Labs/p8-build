@@ -1,0 +1,11 @@
+{
+ "accept": "An agent that passes pr/<name> is told to pass <name>, rather than pushing a branch called pr/pr/<name> that nobody can delete",
+ "id": "pr-takes-a-bare-name",
+ "module": "tool-delivery",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "tool-delivery"
+ ],
+ "title": "p8 pr refuses a branch name that already begins with pr/ instead of doubling it"
+}
