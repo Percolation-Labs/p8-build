@@ -87,6 +87,9 @@ svg a:focus { outline: none; } svg a:focus-visible .face rect { stroke: var(--in
 .progress { margin-top: 8px; }
 .bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin-bottom: 4px; }
 .bar i { display: block; height: 100%; background: var(--ink); }
+.now li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.now li:last-child { border-bottom: 0; }
+.now .facts { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 2px; }
 table { border-collapse: collapse; width: 100%; }
 th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-size: 0.82rem; color: var(--soft); font-weight: 600; }

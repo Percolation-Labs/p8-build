@@ -1,7 +1,8 @@
 (** The site: a static, read-only view of one project. One data file holds everything the core knows,
     and one page draws it. The page is kept in [core/site] as a shell and its parts, each a file
     under the cap, and written as one file. The page runs nothing. Opened from disk it asks no server for anything. Served over http
-    it also reads the progress agents flash onto the signal branch, named in the [signal] field of the data. *)
+    it also reads the live state of the board, named in the [state] field of the data, and the progress agents flash
+    onto the signal branch, named in the [signal] field. The page opens on who is working now. *)
 
 type inputs = {
   generated : string;  (** UTC time, ISO 8601 *)
@@ -17,6 +18,7 @@ type inputs = {
   trunk_builds : Git.event list;  (** every recorded build of the trunk, from the [p8-builds] branch *)
   last_trunk : Jx.t option;  (** what the trunk stage found in this build *)
   flashed : string list;  (** the agents with a file on the signal branch, the only ones the page reads *)
+  stated : bool;  (** whether the board branch holds [<project>/state.json], the live state the page reads *)
 }
 
 val data : inputs -> Jx.t

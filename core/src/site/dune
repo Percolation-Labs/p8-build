@@ -9,6 +9,7 @@
   ../../site/detail.js
   ../../site/board.js
   ../../site/progress.js
+  ../../site/now.js
   ../../site/sections.js
   ../../site/main.js)
  (action
@@ -24,6 +25,7 @@
     (progn (echo "(\"detail.js\", {sitepage|") (cat ../../site/detail.js) (echo "|sitepage});\n"))
     (progn (echo "(\"board.js\", {sitepage|") (cat ../../site/board.js) (echo "|sitepage});\n"))
     (progn (echo "(\"progress.js\", {sitepage|") (cat ../../site/progress.js) (echo "|sitepage});\n"))
+    (progn (echo "(\"now.js\", {sitepage|") (cat ../../site/now.js) (echo "|sitepage});\n"))
     (progn (echo "(\"sections.js\", {sitepage|") (cat ../../site/sections.js) (echo "|sitepage});\n"))
     (progn (echo "(\"main.js\", {sitepage|") (cat ../../site/main.js) (echo "|sitepage});\n"))
     (echo "]\n")))))
