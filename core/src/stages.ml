@@ -1,14 +1,16 @@
 let ( let* ) = Result.bind
 let pack_option = ("pack", "use this language pack")
 
-let ask (c : Registry.context) verb =
+let pack (c : Registry.context) =
   let p = c.project in
   let* dir = Option.to_result ~none:"no packs folder found. Set P8_PACKS." (Pack.packs_dir ()) in
   let name = match c.option "pack" with Some n -> Some n | None -> p.config.pack in
-  let* pack = Pack.choose ?name (Pack.installed dir) ~source_dir:(Filename.concat p.root p.schematic.package) in
-  Pack.call pack ~verb (Pack.request ~verb ~root:p.root ~repo:p.repo p.schematic p.config)
+  Pack.choose ?name (Pack.installed dir) ~source_dir:(Filename.concat p.root p.schematic.package)
 
-let with_pack c verb f = match ask c verb with Error e -> Stage.fail e | Ok j -> f j
+let with_pack (c : Registry.context) verb f =
+  let p = c.project in
+  let answer = Result.bind (pack c) (fun pack -> Pack.call pack ~verb (Pack.request ~verb ~root:p.root ~repo:p.repo p.schematic p.config)) in
+  match answer with Error e -> Stage.fail e | Ok j -> f j
 
 let keep file j =
   Proc.mkdir_p (Filename.dirname file);
@@ -19,12 +21,9 @@ let opt_in (e : Registry.entry) = List.mem_assoc e.name e.flags
 let gates c =
   List.filter (fun (s : Stage.t) -> s.gates) (List.map (fun (e : Registry.entry) -> e.make c) (Registry.entries ()))
 
-(* check and test only ask the pack and judge its answer, and they register from here. Every other stage has a file. *)
-let check c _ =
-  with_pack c "check" (fun j ->
-      let problems = List.map (fun x -> Jx.str x "message") (Jx.list j "problems") in
-      if Jx.bool j "ok" && problems = [] then Stage.pass "schematic and code agree"
-      else Stage.fail ~detail:problems (Printf.sprintf "%d problems" (List.length problems)))
+(* check and test register from here. The pack reports facts and runs the tests; the rules of the check are judged
+   in Contract, once for every language. *)
+let check c _ = match pack c with Error e -> Stage.fail e | Ok pack -> Contract.check c.project pack
 
 let test c _ =
   with_pack c "test" (fun j ->
@@ -35,7 +34,7 @@ let test c _ =
 let () =
   Registry.register
     { name = "check"; after = [];
-      summary = "schematic against code: arrows, interfaces, test cap, quality limits (language pack)";
+      summary = "schematic against code: arrows, interfaces, test cap, quality limits (judged here, from facts the pack reports)";
       options = [ pack_option ]; flags = []; make = (fun c -> { Stage.name = "check"; gates = true; run = check c }) };
   Registry.register
     { name = "test"; after = [ "check" ]; summary = "run the tests (language pack)"; options = [ pack_option ]; flags = [];
