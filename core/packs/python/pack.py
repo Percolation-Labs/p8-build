@@ -104,18 +104,20 @@ def file_facts(root: str, path: str, package: str) -> tuple[dict[str, object], l
     return fact, [function_fact(path, f) for f in sorted(functions, key=lambda f: (f.lineno, f.col_offset))]
 
 
-JUDGED = ("import json, sys; sys.path.insert(0, sys.argv[1]); from p8lib.check import own_files; from p8lib.jurisdiction import tracked; "
-          "print(json.dumps({'paths': tracked(), 'own': own_files(tracked())}))")
-
-
 def judged(root: str) -> dict[str, list[str]]:
     """The files the tool's own check judges, relative to the project root, sorted: `paths` for jurisdiction and
     `own`, the ones that are this project's files on disk, for the caps. They are asked of the tool, so `p8b check`
-    and `p8 check` can never judge different files."""
-    r = run([sys.executable, "-c", JUDGED, TOOLS], root)
-    if r.returncode:
-        raise RuntimeError("the tool could not say which files its check judges: %s" % (r.stderr.strip() or r.stdout.strip())[-400:])
-    return {k: sorted(v) for k, v in json.loads(r.stdout).items()}
+    and `p8 check` can never judge different files. The tool is imported here and not started as a second
+    program: it finds its project from the working directory, and the pack answers one request and ends."""
+    os.chdir(root)
+    sys.path.insert(0, TOOLS)
+    try:
+        from p8lib.check import own_files
+        from p8lib.jurisdiction import tracked
+        paths = tracked()
+        return {"paths": sorted(paths), "own": sorted(own_files(paths))}
+    except (ImportError, OSError, subprocess.CalledProcessError, SystemExit) as e:
+        raise RuntimeError("the tool could not say which files its check judges: %s" % e)
 
 
 def tests_in(root: str, path: str) -> int:
