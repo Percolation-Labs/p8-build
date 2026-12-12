@@ -25,3 +25,11 @@
 
 - The settings are enforced by the tool. You do not change them and you do not work around them.
 - Boxes still hold. Deciding for yourself does not mean editing another agent's files.
+
+## Slow is a fault
+
+- A card has a time target, `flow.card_minutes`, ten minutes by default. The board shows the minutes each card has been in hand.
+- A card over the target is a fault of the process, the same as a broken build. It gets a postmortem with five whys. The usual root causes are a card cut too large, a module too large to share, a contract not written, or one holder with several cards.
+- Work scales out sideways. When there is more to do, cut smaller cards over smaller modules and add agents. Never give more cards to the agent that already holds one.
+- The coordinator designs, delivers and runs postmortems. It holds no card that builds something, because everything else waits on it.
+- A smell that is seen is fixed at once or gets a card at once. A known smell with no owner is a second fault.
