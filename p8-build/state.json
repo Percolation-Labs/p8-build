@@ -4,8 +4,8 @@
    "agent": "Fay",
    "card": "founding-cards",
    "claimed": 1797093754.258,
-   "last_sign_minutes_ago": 0.7,
-   "minutes_in_hand": 17.4,
+   "last_sign_minutes_ago": 0.8,
+   "minutes_in_hand": 17.5,
    "minutes_left": null,
    "module": "tool",
    "note": "dry run through seven cards to green build; running stories",
@@ -23,8 +23,8 @@
    "agent": "bootstrap",
    "card": "philosophy-founding",
    "claimed": 1797094480.991,
-   "last_sign_minutes_ago": 0.7,
-   "minutes_in_hand": 5.3,
+   "last_sign_minutes_ago": 0.8,
+   "minutes_in_hand": 5.4,
    "minutes_left": null,
    "module": "contracts",
    "note": null,
@@ -41,7 +41,7 @@
    "card": "release-acceptance",
    "claimed": 1797091180.644,
    "last_sign_minutes_ago": 18.2,
-   "minutes_in_hand": 60.3,
+   "minutes_in_hand": 60.4,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -58,13 +58,13 @@
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
    "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 26.0,
+   "minutes_in_hand": 26.1,
    "minutes_left": null,
    "module": "tool-stories",
    "note": "kit runs the tool in-process from a prepared project: 48-56s cpu down to 33s",
    "of": 5,
    "reason": "its need on tests/tool-delivery/test_delivery_story.py is unanswered",
-   "state": "blocked",
+   "state": "working",
    "step": 3,
    "surface": [
     "tool-stories"
@@ -73,7 +73,7 @@
   {
    "agent": "Cy",
    "card": "scratch-then-put",
-   "minutes_ago": 6.7,
+   "minutes_ago": 6.8,
    "state": "finished"
   },
   {
@@ -85,7 +85,7 @@
   {
    "agent": "Eli",
    "card": "site-acceptance",
-   "minutes_ago": 0.7,
+   "minutes_ago": 0.8,
    "state": "finished"
   },
   {
@@ -129,8 +129,9 @@
  },
  "working": [
   "Fay",
+  "Gus",
   "bootstrap"
  ],
- "written": 1797094801.0,
- "written_at": "2026-12-12 17:00:00 UTC"
+ "written": 1797094804.2,
+ "written_at": "2026-12-12 17:00:04 UTC"
 }
