@@ -4,8 +4,8 @@
    "agent": "Eli",
    "card": "book-opens-on-founding",
    "claimed": 1797095665.853,
-   "last_sign_minutes_ago": 0.9,
-   "minutes_in_hand": 0.9,
+   "last_sign_minutes_ago": 1.3,
+   "minutes_in_hand": 1.3,
    "minutes_left": null,
    "module": "book",
    "note": null,
@@ -21,8 +21,8 @@
    "agent": "Ivy",
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 6.5,
-   "minutes_in_hand": 6.5,
+   "last_sign_minutes_ago": 6.9,
+   "minutes_in_hand": 6.9,
    "minutes_left": null,
    "module": "tool-record",
    "note": null,
@@ -39,8 +39,8 @@
    "agent": "Gus",
    "card": "fewer-git-starts",
    "claimed": 1797095432.546,
-   "last_sign_minutes_ago": 0.1,
-   "minutes_in_hand": 4.8,
+   "last_sign_minutes_ago": 0.5,
+   "minutes_in_hand": 5.2,
    "minutes_left": null,
    "module": "tool-gitio",
    "note": "measured; putting the remembered reads into gitio",
@@ -56,8 +56,8 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 3.1,
-   "minutes_in_hand": 75.7,
+   "last_sign_minutes_ago": 3.5,
+   "minutes_in_hand": 76.0,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -72,36 +72,39 @@
   {
    "agent": "Cy",
    "card": "rules-ask-the-tool",
-   "minutes_ago": 0.0,
+   "minutes_ago": 0.4,
    "state": "finished"
   },
   {
    "agent": "Fay",
    "card": "founding-delivered",
-   "minutes_ago": 7.1,
+   "minutes_ago": 7.5,
    "state": "finished"
   },
   {
    "agent": "Hal",
    "card": "cut-is-a-command",
-   "minutes_ago": 1.3,
+   "minutes_ago": 1.7,
    "state": "finished"
   }
  ],
  "faults": [
-  "fault line: the card release-acceptance has been in the hands of Abe for 75 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card release-acceptance has been in the hands of Abe for 76 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card edit-in-place-declared is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 89 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae."
  ],
  "needs_unclaimed": {
   "count": 3,
-  "oldest_minutes": 89.2
+  "oldest_minutes": 89.6
  },
- "open_unheld": [],
+ "open_unheld": [
+  "edit-in-place-declared"
+ ],
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "24c516293d07c8c8fa12a4f993a4045b78402420",
-  "subject": "tool-gitio: Git is not asked twice in one command for what cannot have changed"
+  "commit": "b14db5c02a949815dd63c580881f08cd36604a61",
+  "subject": "card: The setting for editing in place is declared, so a project can refuse in-place edits and no commit carries another agent's"
  },
  "working": [
   "Abe",
@@ -109,6 +112,6 @@
   "Gus",
   "Ivy"
  ],
- "written": 1797095720.5,
- "written_at": "2026-12-12 17:15:20 UTC"
+ "written": 1797095742.1,
+ "written_at": "2026-12-12 17:15:42 UTC"
 }
