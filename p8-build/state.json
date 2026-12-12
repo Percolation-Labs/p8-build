@@ -4,8 +4,8 @@
    "agent": "Ivy",
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 11.6,
-   "minutes_in_hand": 22.9,
+   "last_sign_minutes_ago": 12.3,
+   "minutes_in_hand": 23.6,
    "minutes_left": null,
    "module": "tool-record",
    "note": "measured: the event log is read whole 3-4 times per state; acceptance aging did not reproduce (1.07s, 0.82s)",
@@ -22,8 +22,8 @@
    "agent": "Dara",
    "card": "stage-times-in-cpu",
    "claimed": 1797096586.897,
-   "last_sign_minutes_ago": 0.3,
-   "minutes_in_hand": 1.9,
+   "last_sign_minutes_ago": 1.0,
+   "minutes_in_hand": 2.6,
    "minutes_left": null,
    "module": "stage",
    "note": null,
@@ -40,8 +40,8 @@
    "agent": "Fay",
    "card": "verifier-reads-skills",
    "claimed": 1797096596.858,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 1.8,
+   "last_sign_minutes_ago": 0.7,
+   "minutes_in_hand": 2.5,
    "minutes_left": null,
    "module": "skills",
    "note": null,
@@ -56,48 +56,48 @@
   {
    "agent": "Abe",
    "card": "release-acceptance",
-   "minutes_ago": 0.7,
+   "minutes_ago": 1.4,
    "state": "finished"
   },
   {
    "agent": "Eli",
    "card": "build-in-a-second",
-   "minutes_ago": 9.0,
+   "minutes_ago": 9.7,
    "state": "finished"
   },
   {
    "agent": "bootstrap",
    "card": "refuse-in-place",
-   "minutes_ago": 3.6,
+   "minutes_ago": 4.3,
    "state": "finished"
   }
  ],
  "faults": [
-  "fault line: the card cost-flat-with-age has been in the hands of Ivy for 22 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 3 needs on no named file, in no module, unclaimed for 105 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
-  "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/README.md --agent <you>",
-  "fault line: 1 need on core/src/git/git.mli, in the module git, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/git/git.mli --agent <you>",
-  "fault line: 1 need on core/src/stage/stage.ml, held by Dara on card stage-times-in-cpu, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/stage/stage.ml --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 14 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/record/__init__.py, held by Ivy on card cost-flat-with-age, unclaimed for 14 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
-  "fault line: the card cost-flat-with-age is in the hands of Ivy, with no sign from Ivy for 11 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
+  "fault line: the card cost-flat-with-age has been in the hands of Ivy for 23 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: 3 needs on no named file, in no module, unclaimed for 106 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
+  "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/README.md --agent <you>",
+  "fault line: 1 need on core/src/git/git.mli, in the module git, which nobody holds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/git/git.mli --agent <you>",
+  "fault line: 1 need on core/src/stage/stage.ml, held by Dara on card stage-times-in-cpu, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/stage/stage.ml --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/record/__init__.py, held by Ivy on card cost-flat-with-age, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
+  "fault line: the card cost-flat-with-age is in the hands of Ivy, with no sign from Ivy for 12 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
   "count": 12,
-  "oldest_minutes": 105.6
+  "oldest_minutes": 106.3
  },
  "open_unheld": [],
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "aeca664f07592efd0f5c8d57e2e50a220dc9114d",
-  "subject": "skills: the verifier reads every skill against the live clauses and reports any line that contradicts one"
+  "commit": "2b628df96913f85f1fadc06cb6110cabe58bd87e",
+  "subject": "stage: every stage is timed on the processor as well as the clock"
  },
  "working": [
   "Dara",
   "Fay"
  ],
- "written": 1797096703.1,
- "written_at": "2026-12-12 17:31:43 UTC"
+ "written": 1797096745.0,
+ "written_at": "2026-12-12 17:32:25 UTC"
 }
