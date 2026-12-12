@@ -1,0 +1,12 @@
+; The contract judgement's own tests, in their own folder so no shared test file is edited.
+(test
+ (name test_contract)
+ (modules test_contract)
+ (libraries p8core yojson))
+
+; Not a test: prints the core's verdict on one project, through Contract.check and the project's pack.
+; equivalence.sh runs it beside tools/p8.py check.
+(executable
+ (name core_check)
+ (modules core_check)
+ (libraries p8core))
