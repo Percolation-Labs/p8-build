@@ -19,10 +19,13 @@ def flashes_at(commit: str | None) -> dict[str, tuple[str, Json]]:
     if not commit:
         return {}
     out: dict[str, tuple[str, Json]] = {}
-    for line in git("ls-tree", "-r", commit).stdout.splitlines():
+    # --full-tree: the channel is shared by every project of the repository, and a project may be a subfolder of it.
+    # Without it Git lists only what lies under the folder the tool runs in, with paths cut to that folder.
+    for line in git("ls-tree", "-r", "--full-tree", commit).stdout.splitlines():
         meta, path = line.split("\t")
         sha = meta.split()[2]
-        out[path] = (sha, json.loads(git("cat-file", "-p", sha).stdout))
+        if path.count("/") == 1 and path.endswith(".json"):  # <project>/<agent>.json, and nothing else is a flash
+            out[path] = (sha, json.loads(git("cat-file", "-p", sha).stdout))
     return out
 
 def latest_flashes(*commits: str | None) -> dict[str, str]:
