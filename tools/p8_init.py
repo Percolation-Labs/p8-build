@@ -58,7 +58,8 @@ A P8 Build project.
 
 - `.p8/schematic.json` is the source: modules, arrows and the cards on the board.
 - `.p8/skills/` holds the rules agents follow.
-- `{pkg}/<module>/interface.py` is a contract. `{pkg}/<module>/_impl/` is a box that one agent builds.
+- `{pkg}/<module>/interface.py` is a contract. `{pkg}/<module>/_impl/` is what one agent builds.
+- A module owns its folder `{pkg}/<module>/` and its tests `tests/<module>/`. A card names the modules it works on.
 
 Order of work: fill in the contracts and the arrows, write the fakes, then let agents claim cards.
 '''
@@ -104,14 +105,19 @@ def arguments(argv: list[str]) -> tuple[str, str, list[str]]:
 
 
 def draft_schematic(project: str, package: str, pre: dict[str, str]) -> dict[str, object]:
+    """A module owns its folder in the package and its test folder. Everything the design stage writes belongs to
+    one module of its own, so every file of a new project has exactly one module. No pattern is written anywhere."""
+    design = {"id": "design-stage", "name": "Design stage", "layer": "group", "tier": None, "prefix": "DSG",
+              "homes": [".p8", "fakes"],
+              "files": [".gitignore", "README.md", "%s/__init__.py" % package, "tests/__init__.py", "tests/util.py"]}
     return {
         "name": project, "package": package,
-        "about": "This file is the source. Boxes are modules, arrows are allowed dependencies. Nothing may import across a missing arrow.",
+        "about": "This file is the source. Boxes are modules, arrows are allowed dependencies. Nothing may import across a missing arrow. A module owns the files under its homes and the files it lists. A card works on the modules in its surface.",
         "status": "draft, not signed off",
-        "modules": [{"id": m, "name": m.capitalize(), "layer": "domain", "tier": None, "prefix": pre[m]} for m in pre],
+        "modules": [{"id": m, "name": m.capitalize(), "layer": "domain", "tier": None, "prefix": pre[m],
+                     "homes": ["%s/%s" % (package, m), "tests/%s" % m], "files": []} for m in pre] + [design],
         "arrows": [],
-        "cards": [{"id": m, "module": m, "title": "Build %s" % m,
-                   "box": ["%s/%s/_impl/*" % (package, m), "tests/%s/scratch_*" % m]} for m in pre],
+        "cards": [{"id": m, "module": m, "title": "Build %s" % m, "surface": [m]} for m in pre],
     }
 
 

@@ -197,7 +197,8 @@ SAY: dict[str, str] = {
     "break_found": "the break was traced to commit {commit}",
     "follow": "the workspace followed main on origin to {onto}",
     "decision": "{agent} decided: {what}", "note": "{agent}: {text}", "steer": "{agent} to {to}: {text}",
-    "progress": "{agent} is at step {step} of {of} on {card}: {note}", "parked": "card {card} moved to the roadmap", "verified": "{agent} verified the work locally in {secs}s", "retro": "retro held, {items} items reviewed"}
+    "progress": "{agent} is at step {step} of {of} on {card}: {note}", "parked": "card {card} moved to the roadmap",
+    "rebox": "card {card} takes its box from its surface in the schematic", "verified": "{agent} verified the work locally in {secs}s", "retro": "retro held, {items} items reviewed"}
 
 def record(kind: str, _files: dict[str, str] | None = None, _guard: Callable[[str | None], bool] | None = None, **fields: Json) -> bool:
     """Add one event to the board, with any card files it changes. guard(tip) may refuse. Returns False if refused."""
@@ -326,11 +327,42 @@ def sync() -> list[str]:
     print("p8: the board on origin kept moving, try p8 sync again")
     return dropped
 
+# ---- jurisdiction: which module a file belongs to, read from the schematic and never from a pattern ----
+def owners(path: str, mods: list[Json]) -> list[str]:
+    """Every module that claims a file. A module lists the file by its full path, or the file sits under one of the
+    module's home folders and the deepest home wins. One owner is right, none is a hole, two is a mistake."""
+    listed = [m["id"] for m in mods if path in m.get("files", [])]
+    if listed:
+        return listed
+    under = [(len(h), m["id"]) for m in mods for h in m.get("homes", []) if path.startswith(h + "/")]
+    deepest = max((n for n, _ in under), default=0)
+    return [i for n, i in under if n == deepest]
+
+def module_of_path(path: str) -> str | None:
+    """The one module a file belongs to. None means a hole in the schematic."""
+    found = owners(path, schematic()["modules"])
+    return found[0] if found else None
+
+def declares_jurisdiction(s: Json) -> bool:
+    """Whether the schematic says which module owns which file. One that does not still uses pattern boxes."""
+    return any(m.get("files") or m.get("homes") for m in s["modules"])
+
+def box_of(card: Card) -> list[str]:
+    """What a card may touch, for showing to a person: the homes and files of the modules in its surface."""
+    if "surface" not in card:
+        by_hand: list[str] = card.get("box", [])
+        return by_hand
+    mods = {m["id"]: m for m in schematic()["modules"]}
+    return [h + "/" for i in card["surface"] for h in mods.get(i, {}).get("homes", [])] + [f for i in card["surface"] for f in mods.get(i, {}).get("files", [])]
+
 def in_box(path: str, card: Card) -> bool:
-    return any(fnmatch.fnmatch(path, pat) for pat in card["box"])
+    if "surface" in card:  # derived from the schematic, never written by hand
+        return module_of_path(path) in card["surface"]
+    return any(fnmatch.fnmatch(path, pat) for pat in card["box"])  # a project whose schematic has no homes yet
 
 def owner_of(path: str, cards: dict[str, Card]) -> tuple[str | None, str | None]:
-    for cid, c in cards.items():
+    """The card whose box takes in a file, and who holds it. A card in someone's hands comes before one that is not."""
+    for cid, c in sorted(cards.items(), key=lambda kc: kc[1]["status"] != "doing"):
         if in_box(path, c):
             return cid, c.get("owner")
     return None, None
@@ -362,6 +394,10 @@ def cmd_init_board(a: Args) -> None:
         sha, cur = read_card(c["id"])
         if cur is None:
             write_card(c["id"], {**c, "status": "open", "owner": None}, None, "open")
+        elif "surface" in c and (cur.get("surface") != c["surface"] or "box" in cur):  # the schematic is the source
+            cur = {k: v for k, v in cur.items() if k != "box"}
+            cur["surface"] = c["surface"]
+            write_card(c["id"], cur, sha, "rebox")
     sync()
     print("board ready: %d cards" % len(s["cards"]))
 
@@ -416,15 +452,22 @@ def cmd_claim(a: Args) -> None:
             if holder != a.agent:
                 _occupied(a, holder)
             print("claimed %s. Your box:" % a.card)
-            for pat in c["box"]:
+            for pat in box_of(c):
                 print("  " + pat)
             return
         time.sleep(0.05)
     sys.exit("p8: could not claim, the card kept changing")
 
 def cmd_who(a: Args) -> None:
+    """Where a path falls: its module, and the card and holder if a card has that module in its surface."""
     cid, owner = owner_of(a.path, all_cards())
-    print("%s is in the box of card %s, held by %s" % (a.path, cid, owner) if cid else "%s is in no box. It belongs to the design stage." % a.path)
+    held = "card %s, held by %s" % (cid, owner) if cid else "no card"
+    if not declares_jurisdiction(schematic()):
+        print("%s is in the box of card %s, held by %s" % (a.path, cid, owner) if cid else "%s is in no box. It belongs to the design stage." % a.path)
+    elif module_of_path(a.path) is None:
+        print("%s: a hole in the schematic. It belongs to no module, so nobody can commit it. Record it with p8 need .p8/schematic.json" % a.path)
+    else:
+        print("%s: module %s, %s" % (a.path, module_of_path(a.path), held))
 
 def cmd_need(a: Args) -> None:
     cid, owner = owner_of(a.path, all_cards())
@@ -554,9 +597,34 @@ def cap_problems(s: Json) -> list[str]:
                 bad.append("tests/%s: %d gating tests, the cap is %d. Remove or merge one." % (m["id"], n, cap))
     return bad
 
+def tracked() -> list[str]:
+    """Every file of the project that Git tracks, as a path from the project root."""
+    found = [local(f) for f in git("ls-files", "--full-name").stdout.splitlines()]
+    return [f for f in found if f is not None]
+
+def written_by_hand(s: Json) -> list[str]:
+    """Every pattern or hand-written box in the schematic. Jurisdiction is full paths, folders and module ids only."""
+    bad = [".p8/schematic.json: module %s owns by a pattern (%s)" % (m["id"], w)
+           for m in s["modules"] for w in m.get("files", []) + m.get("homes", []) if any(ch in w for ch in "*?[")]
+    return bad + [".p8/schematic.json: card %s has a box written by hand" % c["id"] for c in s["cards"] if "box" in c]
+
+def jurisdiction_problems(s: Json) -> list[str]:
+    """Tracked files that belong to no module or to more than one, and anything in the schematic written as a pattern."""
+    if not declares_jurisdiction(s):
+        print("finding: this schematic still uses pattern boxes, so no file is checked against a module")
+        return []
+    bad = []
+    for f in tracked():
+        found = owners(f, s["modules"])
+        if not found:
+            bad.append("%s: in no module" % f)
+        elif len(found) > 1:
+            bad.append("%s: in more than one module (%s)" % (f, " and ".join(found)))
+    return bad + written_by_hand(s)
+
 def cmd_check(a: Args) -> None:
     s = schematic()
-    bad = arrow_problems(s) + cap_problems(s) + quality_problems()
+    bad = jurisdiction_problems(s) + arrow_problems(s) + cap_problems(s) + quality_problems()
     if not os.environ.get("P8_NO_RECORD"):  # a build or a bisect step checks many times and must not fill the board
         event("check", violations=len(bad))
     print("\n".join(bad) if bad else "schematic and imports agree")
@@ -967,12 +1035,11 @@ def cmd_sync(a: Args) -> None:
 # ---- export: the board as data, for an interface to draw ----
 def box_overlaps(cards: dict[str, Card]) -> dict[str, list[dict[str, Json]]]:
     """For each card still in play, the other such cards whose boxes take in some of the same files. Each one is a
-    collision known in advance. A box also holds files that do not exist yet, so every pattern is tried as a sample path."""
+    collision known in advance. Cards with a surface collide on a module. A pattern box also holds files that do not
+    exist yet, so every pattern is tried as a sample path."""
     play = {k: c for k, c in cards.items() if c["status"] != "done"}
-    tracked = [local(f) for f in git("ls-files").stdout.splitlines()]
-    files = [f for f in tracked if f is not None]
-    files += [p.replace("*", "new") for c in play.values() for p in c["box"]]
-    held = {k: {f for f in files if in_box(f, c)} for k, c in play.items()}
+    files = tracked() + [p.replace("*", "new") for c in play.values() for p in c.get("box", [])]
+    held = {k: ({"module " + m for m in c["surface"]} if "surface" in c else {f for f in files if in_box(f, c)}) for k, c in play.items()}
     return {k: [{"card": o, "owner": play[o].get("owner"), "files": len(held[k] & held[o]), "example": sorted(held[k] & held[o])[0]}
                 for o in sorted(play) if o != k and held[k] & held[o]] for k in play}
 
@@ -1030,7 +1097,7 @@ def card_view(cid: str, c: Card, d: BoardData) -> dict[str, Json]:
     return {
         "id": cid, "title": c["title"], "module": c["module"], "status": c["status"], "owner": c.get("owner"),
         "progress": card_progress(cid, mine, d), **card_minutes(c["status"], mine),
-        "box": c["box"], "claimed_at": first("claim"), "done_at": first("done"), "layer": module.get("layer"),
+        "box": box_of(c), "surface": c.get("surface"), "claimed_at": first("claim"), "done_at": first("done"), "layer": module.get("layer"),
         "uses": sorted(y for x, y in d.schematic["arrows"] if x == c["module"]),
         "used_by": sorted(x for x, y in d.schematic["arrows"] if y == c["module"]), "overlaps": d.overlaps.get(cid, []),
         "commits": [{"sha": e["commit"], "subject": d.subjects.get(e["commit"], ""), "files": e["files"]} for e in mine if e["kind"] == "commit"],
@@ -1084,45 +1151,61 @@ def cmd_clauses(a: Args) -> None:
     print("%d live, %d superseded" % (len(live), len(dead)))
 
 Option = tuple[str, dict[str, Json]]  # one argument of a command, as argparse takes it
+Command = tuple[str, Callable[[Args], None], list[Option]]
+A: Option = ("--agent", {"required": True})
+
+def board_commands() -> list[Command]:
+    """The board: cards, boxes and what agents do on them."""
+    return [
+        ("init-board", cmd_init_board, []),
+        ("board", cmd_board, []),
+        ("park", cmd_park, [("card", {}), ("--why", {"required": True})]),
+        ("roadmap", cmd_roadmap, []),
+        ("claim", cmd_claim, [("card", {}), A]),
+        ("who", cmd_who, [("path", {})]),
+        ("need", cmd_need, [("path", {}), A, ("--why", {"required": True})]),
+        ("commit", cmd_commit, [("card", {}), A, ("-m", {"dest": "message", "required": True}), ("--clauses", {"default": ""})]),
+        ("test", cmd_test, [("module", {}), A]),
+        ("done", cmd_done, [("card", {}), A]),
+        ("decide", cmd_decide, [A, ("--what", {"required": True}), ("--why", {"required": True})]),
+        ("retro", cmd_retro, [("--close", {"action": "store_true"})]),
+        ("sync", cmd_sync, []),
+        ("export-board", cmd_export_board, []),
+        ("events", cmd_events, []),
+        ("audit", cmd_audit, []),
+    ]
+
+def bus_commands() -> list[Command]:
+    """Heliograph: the record channel and the signal channel."""
+    return [
+        ("say", cmd_say, [("kind", {}), A, ("--text", {"default": ""}), ("--to", {"default": None}), ("--card", {"default": None}), ("fields", {"nargs": "*"})]),
+        ("hear", cmd_hear, [("--kind", {"default": None}), ("--to", {"default": None}), ("--last", {"type": int, "default": 20})]),
+        ("progress", cmd_progress, [("card", {}), A, ("--step", {"type": int, "required": True}), ("--of", {"type": int, "required": True}), ("--note", {"default": ""})]),
+    ]
+
+def trunk_commands() -> list[Command]:
+    """The trunk: checks, clauses, settings and delivery."""
+    return [
+        ("check", cmd_check, []),
+        ("clauses", cmd_clauses, []),
+        ("find-break", cmd_find_break, [("--good", {"default": None}), ("--tests", {"default": "tests"})]),
+        ("follow", cmd_follow, []),
+        ("verify", cmd_verify, [("--agent", {"default": "p8"})]),
+        ("settings", cmd_settings, []),
+        ("set", cmd_set, [("key", {}), ("value", {})]),
+        ("guard", cmd_guard, []),
+        ("pr", cmd_pr, [("name", {}), ("--title", {"required": True}), ("--body", {"required": True})]),
+    ]
 
 def main() -> None:
     p = argparse.ArgumentParser(prog="p8")
     sub = p.add_subparsers(dest="cmd", required=True)
-    def add(name: str, fn: Callable[[Args], None], *args: Option) -> None:
+    for name, fn, options in board_commands() + bus_commands() + trunk_commands():
         doc = " ".join((fn.__doc__ or "").split())  # a command explains itself once, in its docstring
         sp = sub.add_parser(name, help=doc.split(". ")[0], description=doc)
-        for arg, kw in args:
+        for arg, kw in options:
             sp.add_argument(arg, **kw)
         sp.set_defaults(fn=fn)
-    A: Option = ("--agent", {"required": True})
-    add("init-board", cmd_init_board)
-    add("board", cmd_board)
-    add("park", cmd_park, ("card", {}), ("--why", {"required": True}))
-    add("roadmap", cmd_roadmap)
-    add("claim", cmd_claim, ("card", {}), A)
-    add("who", cmd_who, ("path", {}))
-    add("need", cmd_need, ("path", {}), A, ("--why", {"required": True}))
-    add("commit", cmd_commit, ("card", {}), A, ("-m", {"dest": "message", "required": True}), ("--clauses", {"default": ""}))
-    add("test", cmd_test, ("module", {}), A)
-    add("done", cmd_done, ("card", {}), A)
-    add("check", cmd_check)
-    add("audit", cmd_audit)
-    add("events", cmd_events)
-    add("clauses", cmd_clauses)
-    add("export-board", cmd_export_board)
-    add("sync", cmd_sync)
-    add("find-break", cmd_find_break, ("--good", {"default": None}), ("--tests", {"default": "tests"}))
-    add("follow", cmd_follow)
-    add("say", cmd_say, ("kind", {}), A, ("--text", {"default": ""}), ("--to", {"default": None}), ("--card", {"default": None}), ("fields", {"nargs": "*"}))
-    add("hear", cmd_hear, ("--kind", {"default": None}), ("--to", {"default": None}), ("--last", {"type": int, "default": 20}))
-    add("progress", cmd_progress, ("card", {}), A, ("--step", {"type": int, "required": True}), ("--of", {"type": int, "required": True}), ("--note", {"default": ""}))
-    add("verify", cmd_verify, ("--agent", {"default": "p8"}))
-    add("decide", cmd_decide, A, ("--what", {"required": True}), ("--why", {"required": True}))
-    add("retro", cmd_retro, ("--close", {"action": "store_true"}))
-    add("settings", cmd_settings)
-    add("set", cmd_set, ("key", {}), ("value", {}))
-    add("guard", cmd_guard)
-    add("pr", cmd_pr, ("name", {}), ("--title", {"required": True}), ("--body", {"required": True}))
     a = p.parse_args()
     a.fn(a)
 
