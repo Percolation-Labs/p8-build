@@ -4,8 +4,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 1.1,
-   "minutes_in_hand": 46.2,
+   "last_sign_minutes_ago": 1.2,
+   "minutes_in_hand": 46.3,
    "minutes_left": null,
    "module": "ci",
    "note": "macOS 12 of 14; browser home fixed, trunk trace carded",
@@ -21,8 +21,8 @@
    "agent": "Dara",
    "card": "trunk-bad-from-refs",
    "claimed": 1797099594.087,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 1.0,
+   "last_sign_minutes_ago": 0.1,
+   "minutes_in_hand": 1.2,
    "minutes_left": null,
    "module": "trunk",
    "note": null,
@@ -37,7 +37,7 @@
   {
    "agent": "Jun",
    "card": "needs-tool-claim",
-   "minutes_ago": 2.4,
+   "minutes_ago": 2.6,
    "state": "finished"
   }
  ],
@@ -57,20 +57,20 @@
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 50 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 17,
-  "oldest_minutes": 154.8
+  "count": 18,
+  "oldest_minutes": 154.9
  },
  "open_unheld": [],
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "9c25901603eb2cf4b1d15cbdb6c11c9120911612",
-  "subject": "card: The traced commit comes from Git's bisect ref, not from the stream its report happened to go to"
+  "commit": "a560a88a04cffb455866eeb696f3b5f751ff6d35",
+  "subject": "trunk: the traced commit is read from Git's bisect ref, not from the stream its report went to"
  },
  "working": [
   "Abe",
   "Dara"
  ],
- "written": 1797099655.9,
- "written_at": "2026-12-12 18:20:55 UTC"
+ "written": 1797099663.2,
+ "written_at": "2026-12-12 18:21:03 UTC"
 }
