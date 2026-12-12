@@ -292,9 +292,7 @@
    "layer": "group",
    "tier": null,
    "prefix": "EX",
-   "homes": [
-    "examples"
-   ],
+   "homes": [],
    "files": []
   },
   {
@@ -440,7 +438,8 @@
    "tier": null,
    "prefix": "P8",
    "homes": [
-    "tools/p8lib/heliograph"
+    "tools/p8lib/heliograph",
+    "tests/tool-heliograph"
    ],
    "files": []
   },
@@ -704,6 +703,10 @@
    "stages"
   ],
   [
+   "tool",
+   "tool-cli"
+  ],
+  [
    "tool-record",
    "tool-gitio"
   ],
@@ -764,6 +767,14 @@
    "tool-jurisdiction"
   ],
   [
+   "tool-claim",
+   "tool-delivery"
+  ],
+  [
+   "tool-claim",
+   "tool-settings"
+  ],
+  [
    "tool-delivery",
    "tool-gitio"
   ],
@@ -818,6 +829,10 @@
   [
    "tool-export",
    "tool-heliograph"
+  ],
+  [
+   "tool-export",
+   "tool-claim"
   ],
   [
    "tool-cli",
@@ -1352,6 +1367,55 @@
    "surface": [
     "tool-delivery",
     "tool-cli"
+   ]
+  },
+  {
+   "id": "signal-crosses-machines",
+   "module": "tool-heliograph",
+   "title": "A progress flash made on one machine is seen on another after a sync",
+   "surface": [
+    "tool-heliograph"
+   ]
+  },
+  {
+   "id": "site-acceptance",
+   "module": "site",
+   "title": "The page an installed project builds shows what the release acceptance expects",
+   "surface": [
+    "site"
+   ]
+  },
+  {
+   "id": "state-in-one-file",
+   "module": "tool-record",
+   "title": "The whole live state of a project is one file on the board branch and one command, so anyone can read it in a second without asking the coordinator",
+   "surface": [
+    "tool-record",
+    "tool-export"
+   ]
+  },
+  {
+   "id": "agent-states",
+   "module": "contracts",
+   "title": "Every agent is always working on a card, blocked by a named reason, or just finished",
+   "surface": [
+    "contracts"
+   ]
+  },
+  {
+   "id": "verify-in-budget",
+   "module": "tool-stories",
+   "title": "Local verification of the tool takes well under the sixty second budget, even with many agents working",
+   "surface": [
+    "tool-stories"
+   ]
+  },
+  {
+   "id": "founding-cards",
+   "module": "tool",
+   "title": "A new project's board opens with its founding cards, so a stranger gets from a brief to working cards without being told how",
+   "surface": [
+    "tool"
    ]
   }
  ]
