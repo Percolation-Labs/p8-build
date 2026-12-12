@@ -197,13 +197,9 @@ def clean_copy_verdict(head: str) -> Verdict:
         git("worktree", "remove", "--force", work, check=False)
 
 def verified(agent: str, head: str) -> Verdict:
-    """The verdict on one commit. Every judgement that needs no build is made first, in the folder as it stands, so a
-    cap, a boundary or a file over its size is answered in milliseconds and nothing expensive is started over it. Only
-    work that passes those is built and tested in a clean copy, which stays the one authority. [PHIL-22]
-    A commit that passes is recorded as verified, so p8 pr will deliver it."""
-    found = cheap_findings(head)
-    if found:
-        return Verdict(TOOL_FIRST, "\n".join(found), 0.0, "")
+    """The verdict on one commit: what a clean copy of exactly that commit said. The judgements that need no build
+    are made before this, by each command at its own cheapest point, so nothing here is spent on work a cap or a
+    boundary has already answered. [PHIL-22] A commit that passes is recorded as verified, so p8 pr will deliver it."""
     v = clean_copy_verdict(head)
     if v.failure is None:
         event("verified", agent=agent, tree=tree_of(head), commit=head[:8], secs=v.secs, summary=v.summary)
@@ -213,7 +209,12 @@ def cmd_verify(a: Args) -> None:
     """What a contributor owes before delivering: the schematic check and every command of verify.commands, on their
     own machine, inside the time budget. It tests the committed work in a spare checkout, never the working directory,
     so what is verified is exactly what will be delivered. Nothing here runs on a pull request or a branch."""
-    v = verified(a.agent, commit_at("HEAD"))
+    head = commit_at("HEAD")
+    found = cheap_findings(head)  # the cheapest point of this command: nothing is built over a cap or a boundary
+    if found:
+        print("\n".join(found))
+        sys.exit(TOOL_FIRST)
+    v = verified(a.agent, head)
     if v.failure:
         print(v.detail)
         sys.exit(v.failure)
