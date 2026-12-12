@@ -1,61 +1,77 @@
 {
- "about": "What the project holds itself to, and who can judge each rule. A machine rule is a command with an expected answer and costs nothing to run. An agent rule needs reading and is judged by the verifier. A rule moves from agent to machine as soon as someone can write its command.",
+ "about": "What the project holds itself to, and who can judge each rule. A machine rule is a command with an expected answer and costs nothing to run. An agent rule needs reading and is judged by the verifier. A rule moves from agent to machine as soon as someone can write its command. Every machine rule says in fails_when the fault it was seen to go red on, because a rule nobody could make fail reads as proof and is worse than no rule.",
  "rules": [
   {
    "id": "R0",
    "rule": "Every tracked file belongs to exactly one module of the schematic, no pattern is written in it, and the project is inside its caps.",
    "judge": "machine",
    "check": "p8 check >/dev/null 2>&1 && echo yes",
-   "expect": "yes"
+   "expect": "yes",
+   "fails_when": "a tracked file in no module, a pattern in a module's files, or a file over quality.max_file_lines: p8 check refuses and prints no yes."
   },
   {
    "id": "R1",
    "rule": "There are no decision files.",
    "judge": "machine",
    "check": "test ! -e adr && echo yes",
-   "expect": "yes"
+   "expect": "yes",
+   "fails_when": "a folder adr with a decision file in it."
   },
   {
    "id": "R2",
    "rule": "The signal channel keeps nothing.",
    "judge": "machine",
-   "check": "git rev-parse -q --verify origin/p8-now >/dev/null && git rev-list --count origin/p8-now || echo 1",
-   "expect": "1"
+   "check": "for r in origin/p8-now p8-now; do git rev-parse -q --verify $r >/dev/null && git rev-list --count $r; done | grep -vc '^1$'",
+   "expect": "0",
+   "fails_when": "a second commit on p8-now, with or without an origin: the count is 2."
   },
   {
    "id": "R3",
-   "rule": "No card is open and in nobody's hands.",
+   "rule": "No card is open and in nobody's hands, apart from a founding card whose turn has not come.",
    "judge": "machine",
-   "check": "p8 board | grep -c '^idle:'",
-   "expect": "0"
+   "check": "p8 status --json | python3 -c \"import json,sys;d=json.load(sys.stdin);print(sum(any(c in f for c in d['open_unheld']) for f in d['faults']))\"",
+   "expect": "0",
+   "fails_when": "a founding project where 1-brief is open and nobody has claimed it: the board's one fault line names it and the count is 1."
   },
   {
    "id": "R4",
    "rule": "No file left a box.",
    "judge": "machine",
    "check": "p8 audit | tail -1 | grep -c ', 0 outside'",
-   "expect": "1"
+   "expect": "1",
+   "fails_when": "a commit carrying a Card trailer that touches a file outside that card's box: the last line of p8 audit says 1 outside."
+  },
+  {
+   "id": "R5",
+   "rule": "The workflow that builds the trunk never runs for a pull request.",
+   "judge": "machine",
+   "check": "cat .github/workflows/p8-build.yml 2>/dev/null | grep -c pull_request",
+   "expect": "0",
+   "fails_when": "pull_request added to the on: block of .github/workflows/p8-build.yml."
   },
   {
    "id": "R7",
    "rule": "No commit subject is a non-spec such as fix, wip or update.",
    "judge": "machine",
    "check": "git log --format=%s -30 | grep -ciE '^(fix|wip|update|changes|misc)\\b'",
-   "expect": "0"
+   "expect": "0",
+   "fails_when": "a commit whose subject is 'wip: half of the brief'."
   },
   {
    "id": "R9",
    "rule": "The settings are valid.",
    "judge": "machine",
    "check": "p8 settings >/dev/null && echo yes",
-   "expect": "yes"
+   "expect": "yes",
+   "fails_when": "flow.card_minutes set to the word ten in .p8/config.json."
   },
   {
    "id": "R9b",
    "rule": "The tip of the trunk builds and passes from a clean checkout.",
    "judge": "machine",
    "check": "p8 verify >/dev/null 2>&1 && echo yes",
-   "expect": "yes"
+   "expect": "yes",
+   "fails_when": "a failing test committed to the trunk."
   },
   {
    "id": "R10",
@@ -134,7 +150,16 @@
    "rule": "The process stays inside its own caps: rules, skills, lines per skill and lines of the philosophy.",
    "judge": "machine",
    "check": "python3 -c \"import json,glob,subprocess as s;v=dict(l.split(' = ') for l in s.run(['p8','settings'],capture_output=True,text=True).stdout.splitlines() if ' = ' in l and l[0]!=' ');r=len(json.load(open('.p8/rules.json'))['rules']);k=glob.glob('.p8/skills/*.md');l=max(sum(1 for _ in open(f)) for f in k);p=sum(1 for _ in open('.p8/contracts/philosophy.md'));print('ok' if r<=int(v['process.max_rules']) and len(k)<=int(v['process.max_skills']) and l<=int(v['process.max_skill_lines']) and p<=int(v['process.max_philosophy_lines']) else 'over %d rules %d skills %d lines %d philosophy'%(r,len(k),l,p))\"",
-   "expect": "ok"
+   "expect": "ok",
+   "fails_when": "a rule, a skill, a skill line or a philosophy line past its cap: the answer names the count that is over."
+  },
+  {
+   "id": "R23",
+   "rule": "Every machine rule says the fault it was seen to go red on.",
+   "judge": "machine",
+   "check": "python3 -c \"import json;print(sum(1 for r in json.load(open('.p8/rules.json'))['rules'] if r.get('judge') == 'machine' and not r.get('fails_when')))\"",
+   "expect": "0",
+   "fails_when": "a machine rule added with no fails_when: the count goes to 1."
   }
  ]
 }
