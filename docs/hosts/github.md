@@ -8,6 +8,7 @@ Settings, Branches, add a rule for `main`.
 
 - Require a pull request before merging. Set required approvals to 0 if one person works with agents.
 - Do not allow bypassing the rule.
+- GitHub enforces branch rules on a private repository only on a paid organization plan. On the free plan the rule can be saved but does nothing until the repository is public or the plan is upgraded. Until then the hook is the only guard.
 
 Plain Git half: the pre-push hook installed by `p8 guard` refuses a push to main in every clone that ran it.
 
