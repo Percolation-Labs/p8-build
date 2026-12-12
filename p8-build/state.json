@@ -4,16 +4,16 @@
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797102295.67,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": -0.0,
    "machine": 1.1,
-   "minutes_in_hand": 20.3,
+   "minutes_in_hand": 20.4,
    "minutes_left": null,
    "module": "ci",
    "note": "install.sh bare path proved against the real v0.0.7, formula delivery proved against a bare origin, acceptance 14 of 14, branch pr/install-without-a-version pushed",
    "of": 5,
-   "reason": "its need on docs/hosts/github.md is unanswered",
+   "reason": "its need on skills/coordinator.md is unanswered",
    "staffed": 1.1,
-   "state": "working",
+   "state": "blocked",
    "step": 5,
    "surface": [
     "ci"
@@ -33,10 +33,10 @@
   "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 27 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 20 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 23 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
+  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 24 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 12,
+  "count": 13,
   "oldest_minutes": 219.1
  },
  "open_unheld": [
@@ -54,9 +54,7 @@
   "commit": "b02c28b26b18759ccae813c258f56df11abccb56",
   "subject": "ci: the published way to install gets the newest release, and the acceptance installs that way"
  },
- "working": [
-  "Ida"
- ],
- "written": 1797103514.9,
- "written_at": "2026-12-12 19:25:14 UTC"
+ "working": [],
+ "written": 1797103517.3,
+ "written_at": "2026-12-12 19:25:17 UTC"
 }
