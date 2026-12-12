@@ -17,9 +17,9 @@ def asked(tmp_path) -> tuple[str, str]:
     return a, b
 
 
-def race(a: str, b: str) -> tuple[str, str, str]:
+def race(a: str, b: str, *selection: str) -> tuple[str, str, str]:
     """Both machines go for the needs on the file at once: what the taker was told, what the other was told, and who took them."""
-    racers = [subprocess.Popen([sys.executable, P8, "take", FILE, "--agent", who], cwd=cwd, stdout=subprocess.PIPE, text=True, env=ENV)
+    racers = [subprocess.Popen([sys.executable, P8, "take", *(selection or (FILE,)), "--agent", who], cwd=cwd, stdout=subprocess.PIPE, text=True, env=ENV)
               for cwd, who in ((a, "Cora"), (b, "Dov"))]
     said = [r.communicate()[0] for r in racers]
     assert sorted(r.returncode for r in racers) == [0, 3], said
@@ -65,9 +65,31 @@ def apart(a: str) -> None:
     assert said(p8(a, "needs", "--all"), "the total rounded").endswith(": taken in]")
 
 
+def unfiled(a: str, b: str) -> None:
+    """NEED-5: a bus-only need is taken by id once and answered without assigning a fictitious file."""
+    p8(a, "say", "need", "--agent", "Eve", "--text", "a second need with words only")
+    ids = named(a)
+    first, second = ids["a need with words only"], ids["a second need with words only"]
+    assert run(a, "take", "--agent", "Ada").returncode != 0
+    assert run(a, "take", "--agent", "Ada", "--need", "n-000000").returncode != 0
+    assert run(a, "take", FILE, "--agent", "Ada", "--need", first).returncode != 0
+    p8(b, "sync")
+    won, lost, taker = race(a, b, "--need", first, "--card", "needs-contracts")
+    assert first in won and "(no file named)" in won and "taken by %s" % taker in lost
+    answer(a, "Ada", "orders: a question can be answered without a file\n\nAnswers: Eve (%s): the word-only need: taken in" % first)
+    everything = p8(a, "needs", "--all")
+    assert said(everything, "a need with words only").endswith(": taken in]")
+    assert said(everything, "a second need with words only") == "[unclaimed]"
+    p8(a, "need", "@unfiled", "--agent", "Eve", "--why", "a real path keeps its own claims")
+    p8(a, "take", "@unfiled", "--agent", "Ada", "--card", "needs-contracts")
+    left = p8(a, "needs")
+    assert second in left and first not in left and "a real path" not in left
+    assert said(p8(a, "needs", "--all"), "a need with words only").endswith(": taken in]")
+
+
 def test_needs_on_a_file_are_taken_once_and_closed_by_an_answer(tmp_path):
     """NEED-1: every need on a file is taken in one step by exactly one taker, and a card is opened for the owning module nobody holds.
-    Merged with the stories of NEED-2 and NEED-3, because all three follow one need from asked to answered."""
+    Merged with NEED-2 through NEED-5: each follows a need from asked to answered, including one with no file."""
     a, b = asked(tmp_path)
     listed = p8(b, "needs")
     assert "%s: module contracts, nobody holds it" % FILE in listed and "(no file named): in no module" in listed
@@ -89,3 +111,4 @@ def test_needs_on_a_file_are_taken_once_and_closed_by_an_answer(tmp_path):
     assert "Requests outside a box: 3" in p8(a, "retro")
     apart(a)
     assert "[needs 4, answered 3]" in p8(a, "board")
+    unfiled(a, b)

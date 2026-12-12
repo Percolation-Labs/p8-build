@@ -51,7 +51,7 @@ def board_commands() -> list[Command]:
         ("delta", cmd_delta, [("--agent", {"default": None})]),
         ("need", cmd_need, [("path", {}), A, ("--why", {"required": True})]),
         ("needs", cmd_needs, [("--all", {"action": "store_true"}), ("--json", {"action": "store_true"})]),
-        ("take", cmd_take, [("path", {}), A, ("--card", {"default": None}), ("--need", {"default": None})]),
+        ("take", cmd_take, [("path", {"nargs": "?"}), A, ("--card", {"default": None}), ("--need", {"default": None})]),
         ("open", cmd_open, [("card", {}), ("paths", {"nargs": "+"}), A]),
         ("try", cmd_try, [("card", {}), A]),
         ("drop", cmd_drop, [("card", {}), ("paths", {"nargs": "+"}), A]),

@@ -59,7 +59,7 @@ def cmd_needs(a: Args) -> None:
     if not found:
         print("no needs on the record" if a.all else "no unclaimed needs")
     else:
-        print("%d needs on %d files%s" % (len(found), len(groups), "" if a.all else ", none of them taken. Take a file's needs with p8 take <path> --agent <you>"))
+        print("%d needs on %d files%s" % (len(found), len(groups), "" if a.all else ", none of them taken. Take a file's needs with p8 take <path> --agent <you>, or one with p8 take --need <id> --agent <you>"))
 
 def new_card(module: str, path: str, free: list[Need], cards: dict[str, Card]) -> Card:
     """A card for the module that owns a file, made from the needs on that file. Its id comes from the module."""
@@ -79,6 +79,8 @@ def card_for(a: Args, free: list[Need]) -> tuple[str | None, Card | None]:
         if a.card not in cards:
             sys.exit("p8: no such card " + a.card)
         return a.card, None
+    if a.path is None:
+        return None, None
     module = module_of_path(a.path)
     if module is None:
         return None, None
@@ -101,25 +103,28 @@ def blob(data: Json) -> str:
     """The blob of a value written as JSON."""
     return git("hash-object", "-w", "--stdin", inp=json.dumps(data, sort_keys=True, indent=1) + "\n").stdout.strip()
 
-def pick(a: Args, free: list[Need]) -> list[Need]:
-    """The needs a take asks for: the one named with --need, or every unclaimed need on the file. A need is taken on
-    its own so that one card can answer it while another need on the same file waits for the agent it belongs to."""
-    want = getattr(a, "need", None)
-    if not want:
-        return free
-    named = [n for n in free if n.id == want]
+def resolve(a: Args) -> None:
+    """A stable need id selects its recorded path, including no path. Supplying both must identify the same need."""
+    if not a.need:
+        if a.path is None:
+            sys.exit("p8: give a file path or --need <id>. p8 needs lists the ids.")
+        return
+    named = [n for n in needs() if n.id == a.need and (a.path is None or n.path == a.path)]
     if not named:
-        sys.exit("p8: no unclaimed need %s on %s. Unclaimed there: %s. p8 needs names every need on a file." % (
-            want, a.path, ", ".join(n.id for n in free) or "none"))
-    return named
+        sys.exit("p8: no need %s%s. p8 needs --all lists the ids." % (a.need, " on " + a.path if a.path is not None else ""))
+    if len(named) != 1:
+        sys.exit("p8: %s names more than one need. Give its file path to identify one." % a.need)
+    a.path = named[0].path
 
 def report(a: Args, took: list[Need], cid: str | None, opened: Card | None) -> None:
     """Say what a take did and what the coordinator does next."""
-    print("took %d needs on %s for %s: %s" % (len(took), a.path, a.agent, ", ".join(n.id for n in took)))
+    print("took %d needs on %s for %s: %s" % (len(took), a.path or NO_PATH, a.agent, ", ".join(n.id for n in took)))
     if opened:
         print("opened card %s for the module %s. Put an agent on it: p8 claim %s --agent <agent>" % (cid, opened["module"], cid))
     elif cid:
         print("attached to card %s" % cid)
+    elif a.path is None:
+        print("No card attached. An Answers line in your own commit can close this need.")
     else:
         print("%s is in no module, so no card was opened. Give one with --card, or draw the file into the schematic." % a.path)
     for n in took:
@@ -144,23 +149,28 @@ def put(a: Args, sha: str | None, held: Taken, free: list[Need], cid: str | None
     unmoved: Callable[[str | None], bool] = lambda t: blob_at(t, needs_file(a.path)) == sha and (new is None or blob_at(t, new) is None)
     return record("take", _files=files, _guard=unmoved, agent=a.agent, path=a.path, card=cid, needs=len(free), opened=bool(opened))
 
+def requested(a: Args) -> list[Need]:
+    """Read the selected needs again after a board race, never an unrelated need on the same path."""
+    return [n for n in needs() if n.path == a.path and (not a.need or n.id == a.need)]
+
+
 def cmd_take(a: Args) -> None:
-    """Take the needs on one file in one step: every unclaimed one, or with --need the one it names, so a need is
-    taken on its own and the rest stay free for whoever they belong to. The first take to reach the board holds them
-    and any other is told who does. They go on the card given, or on the card that has the owning module, or a card
-    is opened for it."""
+    """Take the needs on a file, or one need by --need <id> without a path, including a need posted only as words.
+    Supplying both a path and an id must name the same need. The first take to reach the board holds it and any
+    other is told who does. With --card it is attached to that card; a named file can choose or open its module's
+    card. A pathless need without --card is answered by its taker."""
     sync()
+    resolve(a)
     for _ in range(20):
         sha, held = taken_on(a.path)
-        on_path = [n for n in needs() if n.path == a.path]
+        on_path = requested(a)
         free = [n for n in on_path if n.key not in held]
         if not free:
             lost(a, on_path)
-        free = pick(a, free)
         cid, opened = card_for(a, free)
         if put(a, sha, held, free, cid, opened):
             if not held_by_me(a, free):
-                lost(a, [n for n in needs() if n.path == a.path])
+                lost(a, requested(a))
             if opened:  # the card is drawn as a cut draws it, so the schematic and the board agree
                 draw({k: opened[k] for k in ("id", "module", "title", "surface")}, None, a.agent)
             report(a, free, cid, opened)
