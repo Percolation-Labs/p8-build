@@ -130,6 +130,17 @@ def draft_schematic(project: str, package: str, pre: dict[str, str]) -> dict[str
     }
 
 
+def refuse_unclaimed(root: str) -> None:
+    """Stop unless the card 4-schematic is in hand. Modules added before that would be committed by whichever founding
+    card commits next, and 4-schematic would have nothing left to commit, so it could never close."""
+    os.chdir(root)  # the record finds its project from the current folder
+    from p8lib.record import read_card
+    card = read_card("4-schematic")[1]
+    if card is None or card.get("status") != "doing":
+        sys.exit("p8 init: the modules are the work of the card 4-schematic, and nobody holds it. Nothing was changed. "
+                 "Claim it first: p8 claim 4-schematic --agent <you>")
+
+
 def add_modules(root: str, package: str, pre: dict[str, str]) -> None:
     """The fourth founding card: the modules join the schematic, and the card that writes their contracts is given
     them, so one agent holds every file of the contracts while they are written."""
@@ -230,6 +241,7 @@ def main(argv: list[str]) -> None:
     root, package, mods, adding = arguments(argv)
     pre = prefixes(mods)
     if adding:
+        refuse_unclaimed(root)
         return add_modules(root, package, pre)
     os.makedirs(root, exist_ok=True)
     project = os.path.basename(root)

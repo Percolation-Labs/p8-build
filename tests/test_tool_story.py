@@ -24,3 +24,13 @@ def test_a_new_project_is_ready_for_an_agent(tmp_path):
     p8(root, "done", "store", "--agent", "Ada")
     assert "1 files committed by agents, 0 outside their box" in p8(root, "audit")
     assert "demo/orders/interface.py" in status(root)
+
+
+def test_a_project_from_a_name_alone_is_founded_by_its_cards(tmp_path):
+    """FND-3: p8 init --modules adds the modules at the fourth card and not before, so the card finds its work and can be closed."""
+    root = os.path.join(str(tmp_path), "a")
+    p8(str(tmp_path), "init", root)
+    early = run(root, "init", ".", "--modules", "store,orders")
+    assert early.returncode == 1 and "p8 claim 4-schematic --agent <you>" in early.stderr and status(root) == ""
+    p8(root, "claim", "4-schematic", "--agent", "Ada")
+    assert "added 2 modules" in p8(root, "init", ".", "--modules", "store,orders")
