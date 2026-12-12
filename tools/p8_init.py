@@ -59,10 +59,14 @@ A P8 Build project.
 - `.p8/schematic.json` is the source: modules, arrows and the cards on the board.
 - `.p8/skills/` holds the rules agents follow.
 - `{pkg}/<module>/interface.py` is a contract. `{pkg}/<module>/_impl/` is what one agent builds.
-- A module owns its folder `{pkg}/<module>/` and its tests `tests/<module>/`. A card names the modules it works on.
+- A built module owns `{pkg}/<module>/_impl/` and `tests/<module>/`, and nothing else. A card names the modules it works on.
+- Every `interface.py` and every `test_contract.py` belongs to the module `contracts`, so a builder cannot change its own contract.
 
 Order of work: fill in the contracts and the arrows, write the fakes, then let agents claim cards.
 '''
+
+
+RESERVED: dict[str, str] = {"contracts": "CON", "app": "ACC", "project": "PRJ"}  # the modules no builder holds
 
 
 def write(path: str, text: str) -> None:
@@ -73,7 +77,7 @@ def write(path: str, text: str) -> None:
 
 def prefixes(mods: list[str]) -> dict[str, str]:
     out: dict[str, str] = {}
-    seen: set[str] = set()
+    seen: set[str] = set(RESERVED.values())  # the design modules keep their prefixes
     for m in mods:
         p = re.sub(r"[^A-Z]", "", m.upper())[:3] or "MOD"
         base, n = p, 2
@@ -96,6 +100,9 @@ def arguments(argv: list[str]) -> tuple[str, str, list[str]]:
     for word in [a.package] + mods:
         if not ident.match(word):
             sys.exit("p8 init: %r is not a usable name. Use lower case letters, digits and underscores." % word)
+    for m in mods:
+        if m in RESERVED:
+            sys.exit("p8 init: %r is the name of a design module. Choose another name for the module you build." % m)
     if len(set(mods)) != len(mods):
         sys.exit("p8 init: a module is listed twice")
     root = os.path.abspath(a.dir)
@@ -104,18 +111,42 @@ def arguments(argv: list[str]) -> tuple[str, str, list[str]]:
     return root, a.package, mods
 
 
+ABOUT = ("This file is the source. Boxes are modules, arrows are allowed dependencies. Nothing may import across a missing arrow. "
+         "NO PATTERNS. Every tracked file belongs to exactly one module: the module lists the file by its full path in files, or the "
+         "file sits under one of the module's homes, and a listed file wins over a home. A built module owns its implementation folder "
+         "{pkg}/<module>/_impl and its test folder tests/<module>, and nothing else. The module contracts belongs to the design stage: "
+         "it lists every interface.py, every test_contract.py and every package marker by full path, and its home is fakes. So an "
+         "interface and its implementation are never in the same module, and the agent that builds a module cannot commit a change to "
+         "its contract, its fake or its gating tests. The module app belongs to the join stage: the composition root and the acceptance "
+         "tests. The module project holds this folder and the README. A card names modules in surface and its box is exactly those "
+         "modules. No box is written by hand.")
+
+
+def design_modules(package: str, mods: list[str]) -> list[dict[str, object]]:
+    """The three modules no builder holds. contracts lists every interface, contract test and package marker by its
+    full path, app is the composition root and the acceptance tests, project is the settings and the README."""
+    markers = [f for m in mods for f in ("%s/%s/__init__.py" % (package, m), "%s/%s/interface.py" % (package, m))]
+    gates = ["tests/%s/test_contract.py" % m for m in mods]
+    return [
+        {"id": "contracts", "name": "Contracts", "layer": "group", "tier": None, "prefix": RESERVED["contracts"], "table": None,
+         "homes": ["fakes"], "files": markers + gates + ["tests/__init__.py", "tests/util.py"]},
+        {"id": "app", "name": "Composition root", "layer": "composition", "tier": None, "prefix": RESERVED["app"], "table": None,
+         "homes": ["tests/acceptance"], "files": ["%s/__init__.py" % package, "%s/app.py" % package]},
+        {"id": "project", "name": "Project", "layer": "group", "tier": None, "prefix": RESERVED["project"], "table": None,
+         "homes": [".p8"], "files": [".gitignore", "README.md"]}]
+
+
 def draft_schematic(project: str, package: str, pre: dict[str, str]) -> dict[str, object]:
-    """A module owns its folder in the package and its test folder. Everything the design stage writes belongs to
-    one module of its own, so every file of a new project has exactly one module. No pattern is written anywhere."""
-    design = {"id": "design-stage", "name": "Design stage", "layer": "group", "tier": None, "prefix": "DSG",
-              "homes": [".p8", "fakes"],
-              "files": [".gitignore", "README.md", "%s/__init__.py" % package, "tests/__init__.py", "tests/util.py"]}
+    """A built module owns its implementation folder and its test folder and nothing else. Its interface and its
+    gating contract test belong to the design module contracts, so every file has exactly one module and the agent
+    that builds a module cannot commit a change to its own contract. No pattern is written anywhere."""
+    built: list[dict[str, object]] = [
+        {"id": m, "name": m.capitalize(), "layer": "domain", "tier": None, "prefix": pre[m], "table": None,
+         "homes": ["%s/%s/_impl" % (package, m), "tests/%s" % m], "files": []} for m in pre]
     return {
-        "name": project, "package": package,
-        "about": "This file is the source. Boxes are modules, arrows are allowed dependencies. Nothing may import across a missing arrow. A module owns the files under its homes and the files it lists. A card works on the modules in its surface.",
+        "name": project, "package": package, "about": ABOUT.replace("{pkg}", package),
         "status": "draft, not signed off",
-        "modules": [{"id": m, "name": m.capitalize(), "layer": "domain", "tier": None, "prefix": pre[m],
-                     "homes": ["%s/%s" % (package, m), "tests/%s" % m], "files": []} for m in pre] + [design],
+        "modules": built + design_modules(package, list(pre)),
         "arrows": [],
         "cards": [{"id": m, "module": m, "title": "Build %s" % m, "surface": [m]} for m in pre],
     }
@@ -140,6 +171,7 @@ def write_soft_contracts(root: str) -> None:
 def write_code(root: str, package: str, pre: dict[str, str]) -> None:
     """The package, the fakes and the tests, with one contract stub and one contract test for each module."""
     write(os.path.join(root, package, "__init__.py"), "")
+    write(os.path.join(root, package, "app.py"), '"""The composition root. The join stage builds the parts here and passes each one what it depends on."""\n')
     write(os.path.join(root, "fakes", "__init__.py"), '"""In-memory fakes, written from the contracts. Built code never imports this."""\n')
     write(os.path.join(root, "tests", "__init__.py"), "")
     write(os.path.join(root, "tests", "util.py"), UTIL.replace("{pkg}", package))
