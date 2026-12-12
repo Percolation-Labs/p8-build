@@ -4,8 +4,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 5.0,
-   "minutes_in_hand": 77.9,
+   "last_sign_minutes_ago": 5.2,
+   "minutes_in_hand": 78.1,
    "minutes_left": null,
    "module": "ci",
    "note": "waiting on a dispatch I may not send",
@@ -19,9 +19,10 @@
   }
  ],
  "faults": [
-  "fault line: the card mac-acceptance has been in the hands of Abe for 77 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card mac-acceptance has been in the hands of Abe for 78 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card workflows-and-single-reads is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 186 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
-  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 81 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 82 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 81 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 96 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/README.md --agent <you>",
   "fault line: 1 need on core/src/git/git.mli, in the module git, which nobody holds, unclaimed for 96 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/git/git.mli --agent <you>",
@@ -30,25 +31,27 @@
   "fault line: 1 need on core/test/stage/test_stage.ml, in the module stage, which nobody holds, unclaimed for 56 minutes, past the 10 of flow.card_minutes. Asked by Abe. Take it: p8 take core/test/stage/test_stage.ml --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 18 minutes, past the 10 of flow.card_minutes. Asked by Abe. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 95 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cheaply.py, in the module tool-claim, which nobody holds, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/claim/cheaply.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cheaply.py, in the module tool-claim, which nobody holds, unclaimed for 26 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/claim/cheaply.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 56 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/record/__init__.py, in the module tool-record, which nobody holds, unclaimed for 95 minutes, past the 10 of flow.card_minutes. Asked by Fay, Gus. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 81 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>"
+  "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 82 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 18,
-  "oldest_minutes": 186.5
+  "oldest_minutes": 186.7
  },
- "open_unheld": [],
+ "open_unheld": [
+  "workflows-and-single-reads"
+ ],
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "1b9ee51d2ff33ad658f8f4a8a5408ccfaf0ac7cc",
-  "subject": "ci: the release of 0.0.7 starts the only way a release starts, from the version file on the trunk"
+  "commit": "0d0ca669b2c9aa9a5cf4be0345df8f484b875413",
+  "subject": "card: A trace names a commit Git cannot read as unreadable, and the needs the trunk already answers are closed"
  },
  "working": [
   "Abe"
  ],
- "written": 1797101561.7,
- "written_at": "2026-12-12 18:52:41 UTC"
+ "written": 1797101572.8,
+ "written_at": "2026-12-12 18:52:52 UTC"
 }
