@@ -1,0 +1,181 @@
+#!/bin/bash
+# The acceptance of a release, carried out as a stranger would: a machine that has never seen this repository
+# installs once, runs init in an empty folder, and works with what it got. One line for each item: PASS, or
+# FAIL with what the user would have seen. A release is done only when every line says PASS.
+#
+#   acceptance.sh <package source> [--keep]
+#
+# The package source is a folder or an address that holds the tarballs, SHA256SUMS and install.sh:
+#   core/ci/release.sh pack dist && core/ci/release.sh sums dist && core/ci/acceptance.sh dist
+#   core/ci/acceptance.sh https://github.com/Percolation-Labs/p8-build/releases/download/v0.0.2
+#
+# Everything happens under one temporary folder: the installed copy in a fresh prefix, two clones that stand
+# for two machines, and a bare Git repository as origin. Nothing here reads this repository: after the install
+# the only p8 and p8b are the installed ones. Nothing is patched around: an item the tool cannot do FAILS.
+# Items 1 to 7 are here. Items 8 to 14 are in acceptance-work.sh, read at the end.
+set -u
+here="$(cd "$(dirname "$0")" && pwd)"
+[ $# -ge 1 ] || { sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+src="$1"; keep="${2:-}"
+[ -d "$src" ] && src="file://$(cd "$src" && pwd)"
+T="$(mktemp -d)"; [ "$keep" = "--keep" ] || trap 'rm -rf "$T"' EXIT
+unset P8_OFFLINE P8_VERSION P8_PREFIX P8_RELEASE_URL PYTHONPATH GITHUB_STEP_SUMMARY
+command -v p8 >/dev/null 2>&1 || command -v p8b >/dev/null 2>&1 && { echo "acceptance: this machine already has p8 on its PATH. Run it where it has never been installed."; exit 2; }
+export HOME="$T/home" TMPDIR="$T/tmp" PATH="$T/prefix/bin:$PATH"
+mkdir -p "$HOME" "$TMPDIR" "$T/dl"; cd "$T"
+git config --global user.name stranger; git config --global user.email stranger@example.com
+git config --global init.defaultBranch main; git config --global advice.detachedHead false
+a="$T/one/shop"; b="$T/two/shop"; host="$T/host"; failed=0; bad=""; o=""; rc=0
+
+# One item, its failures, and its line. `r` runs a command and keeps what it printed and how it ended.
+no() { bad="${bad:+$bad; }$1"; }
+line() { if [ -z "$bad" ]; then echo "PASS $1. $2"; else echo "FAIL $1. $2: $bad"; failed=$((failed + 1)); fi; bad=""; }
+r() { o="$("$@" 2>&1)"; rc=$?; }
+both() { A p8 sync >/dev/null 2>&1; B p8 sync >/dev/null 2>&1; A p8 sync >/dev/null 2>&1; }   # each machine shares its record and takes the other's
+A() { (cd "$a" && "$@"); }
+B() { (cd "$b" && "$@"); }
+said() { echo "$o" | grep -v '^ ' | tail -1; }                      # the last thing the tool told the user
+want() { [ "$rc" -eq 0 ] || no "$1: $(said)"; }                    # the command should have worked
+refused() { [ "$rc" -ne 0 ] || no "$1"; }                          # the command should have been refused
+has() { echo "$o" | grep -q -- "$1" || no "$2"; }
+now() { date +%s.%N; }
+since() { echo "$1 $(now)" | awk '{ printf "%.1f", $2 - $1 }'; }
+py() { printf '"""%s"""\n' "$1"; shift; printf '%s\n' "$@"; }      # a small Python file: its docstring, then its lines
+
+# 1. Install with one command, checked against its sha256. A corrupted download installs nothing.
+T0="$(now)"
+for f in SHA256SUMS install.sh; do curl -fsSL -o "$T/dl/$f" "$src/$f" || no "the release has no $f at $src"; done
+name="p8-$(uname -s | tr '[:upper:]' '[:lower:]')-$(uname -m).tar.gz"
+(cd "$T/dl" && grep ' install.sh$' SHA256SUMS | sha256sum -c - >/dev/null 2>&1) || no "install.sh does not match its line in SHA256SUMS"
+r env P8_RELEASE_URL="$src" sh "$T/dl/install.sh" --prefix "$T/prefix"
+want "the install stopped"; has "matches its sha256" "the install did not say the download matched its sha256"
+[ "$(command -v p8)" = "$T/prefix/bin/p8" ] && [ "$(command -v p8b)" = "$T/prefix/bin/p8b" ] || no "p8 and p8b are not in the prefix"
+[ -x "$T/prefix/bin/p8" ] && [ -x "$T/prefix/bin/p8b" ] || { line 1 "install"; echo "acceptance: nothing was installed, so no other item can be carried out"; exit 1; }
+r p8 --help; want "the first command after the install, p8 --help in the home folder, fails"; r p8b --help; want "p8b --help fails"
+
+# 14, measured now and printed last: from the start of the install to the first green build, in an empty folder.
+mkdir "$T/first"; r sh -c "cd '$T/first' && p8 init . --package myapp --modules store,orders && p8b build"
+first_rc=$rc; first_said="$(said)"; first_secs="$(since "$T0")"
+
+mkdir -p "$T/bad" && cp "$T/dl/SHA256SUMS" "$T/bad/" && curl -fsSL -o "$T/bad/$name" "$src/$name" && echo corrupted >> "$T/bad/$name"
+r env P8_RELEASE_URL="file://$T/bad" sh "$T/dl/install.sh" --prefix "$T/prefix-bad"
+refused "a corrupted download was installed without a word"
+[ -z "$(find "$T/prefix-bad" -type f 2>/dev/null)" ] || no "a corrupted download left files in the prefix"
+line 1 "one command installs p8 and p8b, the download is checked against its sha256, a corrupted one installs nothing"
+
+# 2. p8 init in an empty folder gives everything this project runs on, with our defaults.
+mkdir -p "$a"; r A p8 init . --package shop --modules store,orders,money; want "p8 init stopped"
+[ -f "$a/.p8/schematic.json" ] || no "no .p8/schematic.json"
+r A p8 board; for c in store orders money; do has "^$c  *open" "the board has no open card $c from the schematic"; done
+A git add -A >/dev/null 2>&1; A git commit -qm "design: the schematic, the contracts and the settings of shop" >/dev/null 2>&1
+design="$(A git rev-parse HEAD)"; holes=""; for f in $(A git ls-files); do A p8 who "$f" 2>&1 | grep -q ': module [a-z]' || holes="$holes $f"; done
+[ -z "$holes" ] || no "files in no module:$holes"
+grep -v '"about"' "$a/.p8/schematic.json" | grep -q '[*]' && no "the schematic holds a pattern"
+r A p8 check; want "p8 check fails on a new project"
+r A p8 settings; missing=""
+while read -r key value; do
+  echo "$o" | grep -qx -- "$key = $value" || missing="$missing $key=$value"
+done <<'DEFAULTS'
+delivery.pull_requests true
+delivery.merge "rebase"
+testing.mode "after-interfaces"
+testing.cap_per_surface 6
+testing.local_budget_secs 60
+verify.on_commit true
+quality.typed true
+quality.max_function_lines 40
+quality.max_branches 10
+quality.max_file_lines 300
+verification.agent true
+flow.card_minutes 10
+process.max_rules 25
+process.max_skills 12
+process.max_skill_lines 60
+DEFAULTS
+[ -z "$missing" ] || no "p8 settings does not show our defaults and caps:$missing"
+python3 -c "import json,sys; sys.exit(not json.load(open('$a/.p8/rules.json'))['rules'])" 2>/dev/null || no "no rules: .p8/rules.json is missing or empty"
+diff -rq "$T/prefix/libexec/p8/skills" "$a/.p8/skills" >/dev/null 2>&1 || no "the skills in .p8/skills are not the installed ones"
+grep -q "Done means" "$a/.p8/contracts/philosophy.md" 2>/dev/null || no "the philosophy is a stub: '$(sed -n 3p "$a/.p8/contracts/philosophy.md" | cut -c1-40)...'"
+line 2 "p8 init gives the schematic first, exact jurisdiction, our settings, the caps, the rules, the skills and the philosophy"
+
+# 3. The user changes a setting to their own choice and the tool enforces it. A refused value changes nothing.
+r A p8 set quality.max_function_lines 5; want "p8 set stopped"
+mkdir -p "$a/shop/store/_impl"
+py "Trial." "def build() -> int:" "    total = 0" "    total += 1" "    total += 2" "    total += 3" "    total += 4" "    return total" > "$a/shop/store/_impl/__init__.py"
+r A p8 check; refused "a function of seven lines passes p8 check after the user set quality.max_function_lines to 5"
+before="$(cksum < "$a/.p8/config.json")"
+r A p8 set quality.max_function_lines many; refused "p8 set took 'many' as a number of lines"
+r A p8 set delivery.merge squash; refused "p8 set took the merge 'squash'"
+[ "$before" = "$(cksum < "$a/.p8/config.json")" ] || no "a refused value changed .p8/config.json"
+r A p8 set quality.max_function_lines 40; r A p8 check; want "back at 40 lines the same function still fails"
+rm -rf "$a/shop/store/_impl"; A git checkout -q -- .p8/config.json
+line 3 "a setting changed by the user is enforced by p8 check, and a refused value changes nothing"
+
+# Origin is a bare Git repository, and the second machine is a clone of it.
+git init -q --bare "$T/origin.git"; A git remote add origin "$T/origin.git"; A git push -q origin main 2>/dev/null
+A p8 sync >/dev/null 2>&1; mkdir -p "$T/two"; git clone -q "$T/origin.git" "$b"; git clone -q "$T/origin.git" "$host"
+
+# 4. Two agents on two machines claim cards. The second claimer is told who holds the card. Both boards agree.
+r A p8 claim store --agent Ada; want "Ada could not claim store"
+r B p8 claim store --agent Bob; refused "Bob claimed store on the second machine while Ada holds it"; has "Ada" "the second claimer was not told that Ada holds store: $(said)"
+r B p8 claim orders --agent Bob; want "Bob could not claim orders"
+both
+[ "$(A p8 board 2>&1)" = "$(B p8 board 2>&1)" ] || no "the two machines show different boards"
+r B p8 board; has "^store  *doing  *Ada" "the second machine does not show store with Ada"; has "^orders  *doing  *Bob" "the board does not show orders with Bob"
+line 4 "two machines claim cards, the second claimer of a card is told who holds it, and both boards agree"
+
+# 5. A commit inside the surface stands, a file outside it is refused, a commit that does not build from a clean copy is taken back.
+mkdir -p "$a/shop/store/_impl"
+py "The store." "def build() -> int:" "    return 1" > "$a/shop/store/_impl/__init__.py"
+r A p8 commit store --agent Ada -m "store: build answers one" --clauses STO-0; want "a commit inside the box was refused"
+r A git log -1 --format=%B; has "^Card: store" "the commit does not name its card"; has "^Agent: Ada" "the commit does not name its agent"
+echo "# Ada was here" >> "$a/shop/app.py"; echo "# a second line" >> "$a/shop/store/_impl/__init__.py"
+r A p8 commit store --agent Ada -m "store: a second line"; has "shop/app.py" "the tool said nothing about shop/app.py, outside the box"
+A git log --format= --name-only "$design..HEAD" | grep -q '^shop/app.py$' && no "shop/app.py, outside Ada's box, was committed"
+A git checkout -q -- shop/app.py; r A p8 commit store --agent Ada -m "store: a second line"; want "the commit was refused after the outside file was put back"
+head="$(A git rev-parse HEAD)"; echo "ONE: int = 1" > "$a/shop/shared.py"          # works here, and is not in the commit
+py "The store." "from shop.shared import ONE" "" "" "def build() -> int:" "    return ONE" > "$a/shop/store/_impl/__init__.py"
+r A p8 commit store --agent Ada -m "store: one comes from a shared file" --leave-unowned
+has "taken back" "a commit that cannot build from a clean copy was not taken back: $(said)"
+[ "$head" = "$(A git rev-parse HEAD)" ] || no "the trunk kept a commit that does not build from a clean copy"
+grep -q "shop.shared" "$a/shop/store/_impl/__init__.py" || no "taking the commit back changed the agent's working file"
+rm -f "$a/shop/shared.py"; A git reset -q; A git checkout -q -- shop/store/_impl/__init__.py
+line 5 "a commit inside the surface stands, a file outside it is refused, and a commit that does not build from a clean copy is taken back"
+
+# 6. A message said on one machine is heard on the other. A need is listed by file, taken, opens a card, and an Answers commit closes it.
+r A p8 say note --agent Ada --to Bob --text "the store answers one now"; want "p8 say stopped"
+both; r B p8 hear --to Bob --last 5; has "the store answers one now" "Bob did not hear on the second machine what Ada said on the first"
+r B p8 need shop/store/interface.py --agent Bob --why "orders needs the store to count its items"; want "p8 need stopped"
+both; r A p8 needs
+has "^shop/store/interface.py:" "the need is not listed under its file on the other machine"; has "orders needs the store to count its items" "the need's reason is not shown"
+r A p8 take shop/store/interface.py --agent Dex; want "p8 take stopped"
+card="$(echo "$o" | sed -n 's/^opened card \([^ ]*\) .*/\1/p')"; [ -n "$card" ] || { no "taking the needs opened no card: $(said)"; card=needs-contracts; }
+both; r B p8 board; has "^$card " "the card opened for the need is not on the other machine's board"
+r A p8 claim "$card" --agent Dex; want "Dex could not claim the card $card"
+py "Contract for Store. The design stage writes this file. Agents read it and never change it." "from typing import Protocol" "" "" \
+  "class Store(Protocol):" '    """What the store offers."""' "" "    def count(self) -> int:" '        """How many items are held."""' "        ..." > "$a/shop/store/interface.py"
+r A p8 commit "$card" --agent Dex -m "contracts: the store counts its items
+
+Clause: STO-1: count answers the number of items held
+Answers: Bob: orders needs the store to count its items: taken in"; want "the Answers commit was refused"
+r A p8 needs --all; has "answered" "the Answers commit did not close the need: $(echo "$o" | sed -n 2p)"
+r A p8 needs; has "no unclaimed needs" "a need is still listed as unclaimed after it was answered"
+line 6 "a message crosses machines, and a need is listed by file on the other machine, taken, put on a new card and closed by an Answers commit"
+
+# 7. A progress flash is visible from the other machine, and a flash from one project or agent removes no other.
+steps() { "$1" p8 export-board 2>/dev/null | python3 -c "import json,sys; print(' '.join('%s=%s' % (c['id'], (c['progress'] or {}).get('step')) for c in json.load(sys.stdin)['cards']))"; }
+r B p8 progress orders --agent Bob --step 2 --of 5 --note "reading the contract"; want "Bob's flash stopped"
+r A p8 progress store --agent Ada --step 1 --of 3 --note "one is answered"; want "Ada's flash stopped"
+both
+steps A | grep -q "orders=2" || no "the first machine does not show Bob's flash, step 2 of orders ($(steps A))"
+steps B | grep -q "store=1" || no "after p8 sync the second machine does not show Ada's flash, step 1 of store ($(steps B))"
+git clone -q "$T/origin.git" "$T/three"                             # a second project in the same repository, on a third machine
+r sh -c "cd '$T/three' && p8 init side --package side --modules x && cd side && p8 claim x --agent Cy && p8 progress x --agent Cy --step 1 --of 2 --note here"
+want "a flash from a second project stopped"
+r A p8 progress store --agent Ada --step 2 --of 3 --note "two"
+flashes="$(A git fetch -q origin p8-now 2>/dev/null; A git ls-tree -r --full-tree --name-only FETCH_HEAD 2>/dev/null | tr '\n' ' ')"
+for f in shop/Ada.json shop/Bob.json side/Cy.json; do case " $flashes" in *" $f "*) ;; *) no "the signal on origin lost $f (it holds: $flashes)" ;; esac; done
+[ "$(A git rev-list --count FETCH_HEAD 2>/dev/null)" = 1 ] || no "the signal branch keeps history"
+line 7 "a progress flash is seen from the other machine, and a flash from one project or agent removes no other"
+
+. "$here/acceptance-work.sh"
