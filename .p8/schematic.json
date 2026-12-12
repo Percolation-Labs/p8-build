@@ -1629,6 +1629,15 @@
    "surface": [
     "tool-claim"
    ]
+  },
+  {
+   "id": "trunk-bad-from-refs",
+   "module": "trunk",
+   "title": "The traced commit comes from Git's bisect ref, not from the stream its report happened to go to",
+   "surface": [
+    "trunk"
+   ],
+   "accept": "Done when a planted break is traced to its commit, card and agent whether Git writes its bisect report to stdout or to stderr"
   }
  ]
 }
