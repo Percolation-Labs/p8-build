@@ -26,6 +26,25 @@ def _pre_push() -> None:
                      "    To push straight to main, a person sets: p8 set delivery.pull_requests false")
     sys.exit(0)
 
+OUTSIDE = """usage: p8 init DIR --package NAME --modules a,b,c
+       p8 <command> ...        from inside a project
+
+This folder is not inside a P8 Build project, so only init can run here. It makes one in DIR: the schematic,
+the settings, the rules, the skills, the contracts and the board. DIR may be an empty folder outside any Git
+repository. Run p8 --help again inside the project to see every command."""
+
+def _the_tool() -> None:
+    """Run the tool. Importing it finds the project and stops if there is none: then a bare p8 or a call for
+    help is answered with what can be done from here, and any other command is told how to get a project."""
+    try:
+        from p8lib.cli import main as run
+    except SystemExit as stop:
+        if len(sys.argv) == 1 or sys.argv[1] in ("-h", "--help", "help"):
+            print(OUTSIDE)
+            sys.exit(0)
+        sys.exit("%s\n    To make a project here: p8 init . --package NAME --modules a,b,c" % stop.code)
+    run()
+
 def main() -> None:
     """Run the command the command line names. The push hook and init run before a project is looked for,
     because the hook is called from the top of a repository and init is what makes a project."""
@@ -36,8 +55,7 @@ def main() -> None:
         import p8_init
         p8_init.main(sys.argv[2:])
         sys.exit(0)
-    from p8lib.cli import main as run  # importing the tool finds the project, and stops if there is none
-    run()
+    _the_tool()
 
 if __name__ == "__main__":
     main()

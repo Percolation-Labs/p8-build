@@ -1,0 +1,140 @@
+{
+ "about": "What the project holds itself to, and who can judge each rule. A machine rule is a command with an expected answer and costs nothing to run. An agent rule needs reading and is judged by the verifier. A rule moves from agent to machine as soon as someone can write its command.",
+ "rules": [
+  {
+   "id": "R0",
+   "rule": "Every tracked file belongs to exactly one module of the schematic, no pattern is written in it, and the project is inside its caps.",
+   "judge": "machine",
+   "check": "p8 check >/dev/null 2>&1 && echo yes",
+   "expect": "yes"
+  },
+  {
+   "id": "R1",
+   "rule": "There are no decision files.",
+   "judge": "machine",
+   "check": "test ! -e adr && echo yes",
+   "expect": "yes"
+  },
+  {
+   "id": "R2",
+   "rule": "The signal channel keeps nothing.",
+   "judge": "machine",
+   "check": "git rev-parse -q --verify origin/p8-now >/dev/null && git rev-list --count origin/p8-now || echo 1",
+   "expect": "1"
+  },
+  {
+   "id": "R3",
+   "rule": "No card is open and in nobody's hands.",
+   "judge": "machine",
+   "check": "p8 board | grep -c '^idle:'",
+   "expect": "0"
+  },
+  {
+   "id": "R4",
+   "rule": "No file left a box.",
+   "judge": "machine",
+   "check": "p8 audit | tail -1 | grep -c ', 0 outside'",
+   "expect": "1"
+  },
+  {
+   "id": "R7",
+   "rule": "No commit subject is a non-spec such as fix, wip or update.",
+   "judge": "machine",
+   "check": "git log --format=%s -30 | grep -ciE '^(fix|wip|update|changes|misc)\\b'",
+   "expect": "0"
+  },
+  {
+   "id": "R9",
+   "rule": "The settings are valid.",
+   "judge": "machine",
+   "check": "p8 settings >/dev/null && echo yes",
+   "expect": "yes"
+  },
+  {
+   "id": "R9b",
+   "rule": "The tip of the trunk builds and passes from a clean checkout.",
+   "judge": "machine",
+   "check": "p8 verify >/dev/null 2>&1 && echo yes",
+   "expect": "yes"
+  },
+  {
+   "id": "R10",
+   "rule": "Every pull request delivered a decision into Git.",
+   "judge": "agent",
+   "how": "For each merged pr/* branch on origin, find a Decision block with all four sections among the commits it delivered."
+  },
+  {
+   "id": "R11",
+   "rule": "Nothing was delivered unverified.",
+   "judge": "agent",
+   "how": "On the bus, each pr message follows a verified message for the same work."
+  },
+  {
+   "id": "R12",
+   "rule": "Each loosened setting is a known debt.",
+   "judge": "agent",
+   "how": "Compare the project's settings with the defaults. Each difference needs a card that will tighten it."
+  },
+  {
+   "id": "R13",
+   "rule": "Skills point at things that exist.",
+   "judge": "agent",
+   "how": "Each command and path a skill names is real. Read the skills once per change to .p8/skills/, not every run."
+  },
+  {
+   "id": "R14",
+   "rule": "Soft contracts are signed off before anything a person sees is built.",
+   "judge": "agent",
+   "how": "Look for .p8/contracts with a philosophy, a language and a mockup, each marked signed off."
+  },
+  {
+   "id": "R15",
+   "rule": "Each recorded decision names the contract that should have answered it, and that line is now in a contract.",
+   "judge": "agent",
+   "how": "Read the decision messages on the bus since the last verification."
+  },
+  {
+   "id": "R16",
+   "rule": "No request outside a box was left unanswered.",
+   "judge": "agent",
+   "how": "Read the need messages on the bus since the last verification and look for the commit or message that answered each."
+  },
+  {
+   "id": "R17",
+   "rule": "Nothing was built that no clause or decision asked for.",
+   "judge": "agent",
+   "how": "Read commit subjects in range. Open a diff only when a subject names no clause."
+  },
+  {
+   "id": "R18",
+   "rule": "Every failed build, broken commit, finding and leak has a postmortem whose last why is a contract, the schematic, a rule, a setting or the order of work.",
+   "judge": "agent",
+   "how": "List postmortem messages on the bus and the commits they name. Read each commit message once. Check the five numbered whys and where they end."
+  },
+  {
+   "id": "R19",
+   "rule": "Every need addressed to a module is answered in the commit that publishes or changes its contract.",
+   "judge": "agent",
+   "how": "List need messages on the bus. For each, find an Answers line naming that agent in a later commit to the module's interface. A need older than the latest interface commit with no answer is a finding."
+  },
+  {
+   "id": "R20",
+   "rule": "No card stays in hand longer than the target, and one that did has a postmortem.",
+   "judge": "agent",
+   "how": "Read minutes_in_hand and minutes_taken from the board export against flow.card_minutes. For each card over it, look for a postmortem message naming the card."
+  },
+  {
+   "id": "R21",
+   "rule": "The coordinator holds no card that builds something.",
+   "judge": "agent",
+   "how": "List cards in play held by the coordinator. Each must be design, delivery or a postmortem."
+  },
+  {
+   "id": "R22",
+   "rule": "The process stays inside its own caps: rules, skills and lines per skill.",
+   "judge": "machine",
+   "check": "python3 -c \"import json,glob,subprocess as s;v=dict(l.split(' = ') for l in s.run(['p8','settings'],capture_output=True,text=True).stdout.splitlines() if ' = ' in l and l[0]!=' ');r=len(json.load(open('.p8/rules.json'))['rules']);k=glob.glob('.p8/skills/*.md');l=max(sum(1 for _ in open(f)) for f in k);print('ok' if r<=int(v['process.max_rules']) and len(k)<=int(v['process.max_skills']) and l<=int(v['process.max_skill_lines']) else 'over %d rules %d skills %d lines'%(r,len(k),l))\"",
+   "expect": "ok"
+  }
+ ]
+}
