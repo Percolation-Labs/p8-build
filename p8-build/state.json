@@ -1,24 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Jun",
-   "card": "cost-flat-with-age",
-   "claimed": 1797097428.708,
-   "last_sign_minutes_ago": 2.1,
-   "minutes_in_hand": 5.7,
-   "minutes_left": null,
-   "module": "tool-record",
-   "note": "committed 23083f5; rerunning acceptance item 13",
-   "of": 5,
-   "reason": "its need on tools/p8lib/claim/taking.py is unanswered",
-   "state": "blocked",
-   "step": 4,
-   "surface": [
-    "tool-record",
-    "tool-export"
-   ]
-  },
-  {
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
@@ -42,6 +24,12 @@
    "state": "finished"
   },
   {
+   "agent": "Jun",
+   "card": "cost-flat-with-age",
+   "minutes_ago": 0.0,
+   "state": "finished"
+  },
+  {
    "agent": "bootstrap",
    "card": "cost-is-processor-seconds",
    "minutes_ago": 6.1,
@@ -59,7 +47,7 @@
   "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 32 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, which nobody holds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Jun. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 33 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/record/__init__.py, held by Jun on card cost-flat-with-age, unclaimed for 32 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/record/__init__.py, in the module tool-record, which nobody holds, unclaimed for 32 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 18 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
@@ -76,6 +64,6 @@
  "working": [
   "Abe"
  ],
- "written": 1797097767.9,
- "written_at": "2026-12-12 17:49:27 UTC"
+ "written": 1797097768.0,
+ "written_at": "2026-12-12 17:49:28 UTC"
 }
