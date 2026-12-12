@@ -104,16 +104,50 @@ def file_facts(root: str, path: str, package: str) -> tuple[dict[str, object], l
     return fact, [function_fact(path, f) for f in sorted(functions, key=lambda f: (f.lineno, f.col_offset))]
 
 
-def surface_facts(root: str, module_ids: list[str]) -> list[dict[str, object]]:
-    """The gating tests of each module that has any: the top-level test functions of its test_contract.py."""
+MARK = "/.p8/schematic.json"  # a folder that holds this is a project of its own, judged by the check run there
+
+
+def tracked(root: str) -> list[str]:
+    """Every file Git tracks under the project root that is this project's own, relative to the root, sorted."""
+    listed = run(["git", "ls-files", "-z"], root).stdout.split("\0")
+    marks = run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", ":(glob)**" + MARK], root).stdout.split("\0")
+    inner = tuple(m[:-len(MARK)] + "/" for m in marks if m.endswith(MARK))
+    return sorted(f for f in listed if f and not f.startswith(inner) and os.path.isfile(os.path.join(root, f)))
+
+
+def tests_in(root: str, path: str) -> int:
+    """How many tests one file holds: its top-level test functions and the test methods of its test classes."""
+    try:
+        with open(os.path.join(root, path)) as f:
+            body = ast.parse(f.read()).body
+    except SyntaxError:
+        return 0
+    found = [x for x in body if isinstance(x, FunctionNode)]
+    for c in body:
+        if isinstance(c, ast.ClassDef) and c.name.startswith("Test"):
+            found += [x for x in c.body if isinstance(x, FunctionNode)]
+    return sum(f.name.startswith("test_") for f in found)
+
+
+def test_facts(root: str, paths: list[str]) -> list[dict[str, object]]:
+    """Every tracked file pytest collects by its name, with the number of tests in it."""
+    def collected(name: str) -> bool:
+        return name.endswith(".py") and (name.startswith("test_") or name.endswith("_test.py"))
+    return [{"path": p, "tests": tests_in(root, p)} for p in paths if collected(os.path.basename(p))]
+
+
+def text_facts(root: str, paths: list[str]) -> list[dict[str, object]]:
+    """Every tracked text file with its number of lines. A file that is not UTF-8, or holds a zero byte, is not text."""
     found = []
-    for mid in sorted(module_ids):
-        path = os.path.join(root, "tests", mid, "test_contract.py")
-        if os.path.exists(path):
-            with open(path) as f:
-                body = ast.parse(f.read()).body
-            n = sum(isinstance(x, ast.FunctionDef) and x.name.startswith("test_") for x in body)
-            found.append({"surface": mid, "where": "tests/%s" % mid, "gating_tests": n})
+    for p in paths:
+        with open(os.path.join(root, p), "rb") as f:
+            data = f.read()
+        try:
+            data.decode("utf-8")
+        except UnicodeDecodeError:
+            continue
+        if b"\0" not in data:
+            found.append({"path": p, "lines": data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)})
     return found
 
 
@@ -124,8 +158,8 @@ def facts(req: dict) -> dict:
         fact, found = file_facts(root, path, package)
         files.append(fact)
         functions += found
-    module_ids = [m["id"] for m in req["schematic"].get("modules", [])]
-    return {"ok": True, "files": files, "surfaces": surface_facts(root, module_ids), "functions": functions}
+    paths = tracked(root)
+    return {"ok": True, "files": files, "tests": test_facts(root, paths), "texts": text_facts(root, paths), "functions": functions}
 
 
 def pytest(extra: list[str], root: str) -> subprocess.CompletedProcess:
@@ -146,12 +180,10 @@ def test(req: dict) -> dict:
 
 def faults(req: dict) -> dict:
     root = req["project"]["root"]
-    r = run([sys.executable, tool("plant_faults.py")], root)
+    r = run([sys.executable, tool("plant_faults.py"), "--json"], root)
     if r.returncode:
         raise RuntimeError("plant_faults.py ended with code %d: %s" % (r.returncode, r.stderr.strip()[-400:]))
-    gitdir = run(["git", "rev-parse", "--absolute-git-dir"], root).stdout.strip()
-    with open(os.path.join(gitdir, "p8", "faults.json")) as f:
-        planted = json.load(f)
+    planted = json.loads(r.stdout)["faults"]
     collected = pytest(["--collect-only"], root).stdout.splitlines()
     return {
         "ok": True,

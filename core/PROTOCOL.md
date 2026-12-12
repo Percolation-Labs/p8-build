@@ -65,8 +65,11 @@ What is true of the code, with no judgement. The pack reports. The core judges, 
       {"name": "json", "target": null, "interface": false, "fake": false}
     ]}
  ],
- "surfaces": [
-   {"surface": "stock", "where": "tests/stock", "gating_tests": 5}
+ "tests": [
+   {"path": "tests/stock/test_contract.py", "tests": 5}
+ ],
+ "texts": [
+   {"path": "shop/stock/_impl/__init__.py", "lines": 88}
  ],
  "functions": [
    {"file": "shop/stock/_impl/__init__.py", "line": 41, "name": "reserve",
@@ -82,18 +85,25 @@ What is true of the code, with no judgement. The pack reports. The core judges, 
 - `imports` has one entry for each import, in the order of the source. `name` is the imported name as written. `target` is the module of this project the import lands in, or `null` when it lands outside the package. `interface` says whether the import goes through the interface of `target`. `fake` says whether it brings in a fake.
 - `unparsed` is `null`, or one phrase saying why the pack could not read the file. Such a file has no imports and no functions.
 
-`surfaces` has one entry for each module of the schematic that has gating tests: the module id, where those tests are kept, and how many there are.
+`tests` has one entry for each tracked file that the language's test runner collects, wherever it sits, with the number of tests in it. The pack does not say which module a test gates. The core reads that from the schematic: the module whose home folder the file sits in, or else the module that lists it.
+
+`texts` has one entry for each tracked text file of the project, whatever it holds, with its number of lines. A file that is not text has no entry.
+
+"Tracked" means tracked by Git under the project root. A folder below the root with a `.p8/schematic.json` of its own is another project, and its files are left out of both lists.
 
 `functions` has one entry for each function or method in the source files: `untyped` names the parameters that carry no type (empty when all do; a receiver such as `self` is not a parameter), `return_typed` says whether the return is typed, `lines` is the length from the first line of the definition to the last, and `branches` counts the places where control can go more than one way.
 
-The pack reports files, surfaces and functions sorted by path, and functions within a file in the order of the source. The core keeps that order in its answer.
+All four lists are always sent, empty when there is nothing to report. The core refuses facts that lack one, because a rule with no facts would pass everything.
+
+The pack reports files, tests, texts and functions sorted by path, and functions within a file in the order of the source. The core keeps that order in its answer.
 
 From these facts the core finds:
 
 - an import across a missing arrow,
 - an import that reaches behind an interface,
 - an import of a fake from built code,
-- more gating tests on a surface than `config.testing.cap_per_surface`,
+- more gating tests on a module than `config.testing.cap_per_surface`, counted over all its test files,
+- a text file longer than `config.quality.max_file_lines`, unless its kind is in `config.quality.uncapped_kinds`,
 - a function that breaks `config.quality` (`typed`, `max_function_lines`, `max_branches`),
 - a file the pack could not read.
 

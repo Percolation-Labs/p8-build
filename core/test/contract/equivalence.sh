@@ -25,8 +25,10 @@ compare() { # name, project folder
 }
 
 compare clean "$REPO/examples/shop"
-cp -r "$REPO/examples/shop" "$SCRATCH/planted/shop"
+mkdir "$SCRATCH/planted/shop"   # the tracked files only: what a build leaves behind is no part of the project
+(cd "$REPO/examples/shop" && git ls-files -z | tar -c --null -T - -f -) | tar -x -C "$SCRATCH/planted/shop" -f -
 git -C "$SCRATCH/planted" init -q   # both tools find a project through its Git working tree
 python3 "$HERE/plant.py" "$SCRATCH/planted/shop"
+git -C "$SCRATCH/planted" add -A   # the caps are judged on tracked files
 compare planted "$SCRATCH/planted/shop"
 cat "$SCRATCH/planted.core.txt"

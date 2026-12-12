@@ -19,10 +19,14 @@ type file = {
   unparsed : string option;  (** why the pack could not read the file, when it could not *)
 }
 
-type surface = {
-  surface : string;  (** the module whose interface the tests gate *)
-  where : string;  (** where its gating tests are kept, relative to the project root *)
-  gating_tests : int;
+type test_file = {
+  test_path : string;  (** a tracked file the language's test runner collects, relative to the project root *)
+  test_count : int;  (** how many tests it holds *)
+}
+
+type text = {
+  text_path : string;  (** a tracked text file of this project, whatever it holds *)
+  text_lines : int;
 }
 
 type func = {
@@ -35,17 +39,26 @@ type func = {
   branches : int;
 }
 
-type facts = { files : file list; surfaces : surface list; functions : func list }
+type facts = { files : file list; tests : test_file list; texts : text list; functions : func list }
 
 val facts_of_json : Jx.t -> (facts, string) result
-(** Pure. Reads the response of a pack's [facts] verb. Fails on an entry that lacks a field the rules need. *)
+(** Pure. Reads the response of a pack's [facts] verb. Fails on an entry that lacks a field the rules need, and on facts that
+    lack one of the four lists: a pack that reports no test files or no text files would pass every cap. *)
 
 (** {1 Settings} *)
 
-type settings = { cap_per_surface : int; typed : bool; max_function_lines : int; max_branches : int }
+type settings = {
+  cap_per_surface : int;
+  typed : bool;
+  max_function_lines : int;
+  max_branches : int;
+  max_file_lines : int;
+  uncapped_kinds : string list;  (** kinds of file the cap on lines leaves out: [json], [lock] *)
+}
 
 val default_settings : settings
-(** What holds when a project sets nothing: a cap of 6, typed, 40 lines, 10 branches. *)
+(** What holds when a project sets nothing: a cap of 6, typed, 40 lines and 10 branches for a function, 300 lines for a
+    file, and the kinds [json] and [lock] left out of the cap on lines. *)
 
 val settings_of_config : Schematic.config -> settings
 (** Pure. A setting the project does not give, or gives as something other than a whole number above zero (a
@@ -58,7 +71,8 @@ type rule =
   | Fake  (** built code imports a fake *)
   | Missing_arrow  (** an import of another module with no arrow for it in the schematic *)
   | Behind_interface  (** an import of another module that does not go through its interface *)
-  | Over_cap  (** more gating tests on a surface than [cap_per_surface] *)
+  | Over_cap  (** more gating tests on a module than [cap_per_surface], counted over every test file that gates it *)
+  | File_too_long  (** a tracked text file longer than [max_file_lines], of a kind not in [uncapped_kinds] *)
   | Untyped  (** a parameter or a return with no type, when [typed] is set *)
   | Too_long  (** a function longer than [max_function_lines] *)
   | Too_branched  (** a function with more branches than [max_branches] *)
@@ -70,11 +84,13 @@ val message : violation -> string
 
 val judge : Schematic.t -> settings -> facts -> violation list
 (** Pure, no I/O. The violations in a fixed order: files in the order given, each with its imports in the order
-    given; then surfaces in the order given; then functions in the order given, and for one function untyped
+    given; then modules over the test cap in order of id; then text files in the order given; then functions in the order given, and for one function untyped
     parameters, untyped return, length, branches.
 
     - Imports are judged only for a file that belongs to a module. An import of the file's own module is free.
     - A module whose layer is [aspect] may be imported by any module with no arrow, through its interface only.
+    - A test file gates the module whose home folder it sits in, the deepest home winning, or else the module that
+      lists it by its path. A test file in no module gates nothing.
     - An import across a missing arrow is reported as that alone, whatever path it takes. *)
 
 val outcome : violation list -> Stage.outcome

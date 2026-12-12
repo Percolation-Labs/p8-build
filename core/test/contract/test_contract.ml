@@ -5,23 +5,25 @@ open Contract
 let schematic =
   let text =
     {|{"name": "shop", "package": "shop",
-       "modules": [{"id": "aspects", "layer": "aspect", "prefix": "ASP"}, {"id": "store", "layer": "utility", "prefix": "STO"},
-                   {"id": "stock", "layer": "domain", "prefix": "STK"}, {"id": "api", "layer": "domain", "prefix": "API"}],
+       "modules": [{"id": "aspects", "layer": "aspect", "prefix": "ASP", "homes": ["tests"], "files": ["tests/stock/test_contract.py"]}, {"id": "store", "layer": "utility", "prefix": "STO"},
+                   {"id": "stock", "layer": "domain", "prefix": "STK", "homes": ["shop/stock", "tests/stock"]}, {"id": "api", "layer": "domain", "prefix": "API"}],
        "arrows": [["stock", "store"], ["api", "stock"]]}|}
   in
   match Schematic.of_string ~default_name:"shop" text with Ok s -> s | Error e -> failwith e
 
-let settings = { cap_per_surface = 2; typed = true; max_function_lines = 10; max_branches = 3 }
+let settings = { default_settings with cap_per_surface = 2; max_function_lines = 10; max_branches = 3; max_file_lines = 5 }
 let import ?(fake = false) ?target ?(through_interface = false) name = { name; target; through_interface; fake }
 let file ?(module_id = Some "stock") ?unparsed imports = { path = "shop/stock/_impl/__init__.py"; module_id; imports; unparsed }
 let func ?(untyped = []) ?(return_typed = true) ?(lines = 5) ?(branches = 1) () =
   { file = "shop/stock/_impl/__init__.py"; line = 7; name = "reserve"; untyped; return_typed; lines; branches }
 
-let nothing = { files = []; surfaces = []; functions = [] }
+let nothing = { files = []; tests = []; texts = []; functions = [] }
 let said ?(settings = settings) facts = List.map message (judge schematic settings facts)
 let of_files files = said { nothing with files }
 let of_funcs ?settings functions = said ?settings { nothing with functions }
-let of_surface n = said { nothing with surfaces = [ { surface = "stock"; where = "tests/stock"; gating_tests = n } ] }
+let test_file ?(tests = 1) test_path = { test_path; test_count = tests }
+let of_tests tests = said { nothing with tests }
+let of_text ?settings text_path text_lines = said ?settings { nothing with texts = [ { text_path; text_lines } ] }
 let checks = ref 0
 let check what got want =
   incr checks;
@@ -64,8 +66,18 @@ let fakes () =
   check "CHK-5 no fake, no violation" (of_files [ file [ import "fakery" ] ]) []
 
 let cap () =
-  check "CHK-6 at the cap" (of_surface 2) [];
-  check "CHK-6 over the cap" (of_surface 3) [ "tests/stock: 3 gating tests, the cap is 2. Remove or merge one." ]
+  let contract, gates = (test_file ~tests:2 "tests/stock/test_contract.py", test_file "tests/stock/test_gates.py") in
+  check "CHK-6 at the cap" (of_tests [ contract ]) [];
+  check "CHK-6 over the cap, counted over every test file of the module, the deepest home winning over a listing"
+    (of_tests [ gates; contract; test_file ~tests:2 "tests/test_story.py"; test_file ~tests:9 "elsewhere/test_x.py" ])
+    [ "tests/stock/test_contract.py, tests/stock/test_gates.py: 3 gating tests on module stock, the cap is 2. Remove or merge one." ]
+
+let file_lines () =
+  check "CHK-13 at the cap on lines" (of_text "shop/stock/_impl/long.py" 5) [];
+  check "CHK-13 a text file over the cap, whatever it holds" (of_text "docs/page.html" 6) [ "docs/page.html: 6 lines, the cap is 5. Split it." ];
+  check "CHK-13 the uncapped kinds are left out" (of_text "data.json" 6 @ of_text "poetry.lock" 6 @ of_text "package-lock.json" 6) [];
+  check "CHK-13 a kind is capped once it is taken off the list"
+    (of_text ~settings:{ settings with uncapped_kinds = [ "lock" ] } "data.json" 6) [ "data.json: 6 lines, the cap is 5. Split it." ]
 
 let typing () =
   check "CHK-7 typed" (of_funcs [ func () ]) [];
@@ -85,15 +97,17 @@ let unparsed () =
 
 let order () =
   let facts =
-    { files = [ file [ import ~fake:true "fakes" ] ]; surfaces = [ { surface = "stock"; where = "tests/stock"; gating_tests = 9 } ];
+    { files = [ file [ import ~fake:true "fakes" ] ]; tests = [ test_file ~tests:9 "tests/stock/test_contract.py" ];
+      texts = [ { text_path = "a.md"; text_lines = 6 } ];
       functions = [ func ~untyped:[ "x" ] ~return_typed:false ~lines:99 ~branches:99 () ] }
   in
-  check "CHK-2 files, then surfaces, then functions; one function in a fixed order" (said facts)
-    [ at ^ ": imports a fake (fakes)"; "tests/stock: 9 gating tests, the cap is 2. Remove or merge one."; fn ^ ": no type on x";
+  check "CHK-2 files, then test caps, then text files, then functions; one function in a fixed order" (said facts)
+    [ at ^ ": imports a fake (fakes)"; "tests/stock/test_contract.py: 9 gating tests on module stock, the cap is 2. Remove or merge one.";
+      "a.md: 6 lines, the cap is 5. Split it."; fn ^ ": no type on x";
       fn ^ ": no return type"; fn ^ ": 99 lines, the limit is 10"; fn ^ ": 99 branches, the limit is 3" ];
   let rules = List.map (fun v -> v.rule) (judge schematic settings facts) in
   incr checks;
-  assert (rules = [ Fake; Over_cap; Untyped; Untyped; Too_long; Too_branched ])
+  assert (rules = [ Fake; Over_cap; File_too_long; Untyped; Untyped; Too_long; Too_branched ])
 
 let config text = match Schematic.config_of_string text with Ok c -> settings_of_config c | Error e -> failwith e
 
@@ -101,11 +115,14 @@ let defaults () =
   incr checks;
   assert (config "{}" = default_settings && settings_of_config Schematic.no_config = default_settings);
   incr checks;
-  assert (default_settings = { cap_per_surface = 6; typed = true; max_function_lines = 40; max_branches = 10 });
+  assert (
+    default_settings
+    = { cap_per_surface = 6; typed = true; max_function_lines = 40; max_branches = 10; max_file_lines = 300; uncapped_kinds = [ "json"; "lock" ] });
   incr checks;
   assert (
-    config {|{"testing": {"cap_per_surface": 3}, "quality": {"typed": false, "max_function_lines": 20, "max_branches": 0}}|}
-    = { cap_per_surface = 3; typed = false; max_function_lines = 20; max_branches = 10 })
+    config {|{"testing": {"cap_per_surface": 3}, "quality": {"typed": false, "max_function_lines": 20, "max_branches": 0,
+                 "max_file_lines": 200, "uncapped_kinds": []}}|}
+    = { cap_per_surface = 3; typed = false; max_function_lines = 20; max_branches = 10; max_file_lines = 200; uncapped_kinds = [] })
 
 let reading () =
   let read text = Result.bind (Jx.parse text) facts_of_json in
@@ -114,7 +131,8 @@ let reading () =
        "files": [{"path": "shop/stock/_impl/__init__.py", "module": "stock", "unparsed": null,
                   "imports": [{"name": "shop.api._impl", "target": "api", "interface": false, "fake": false},
                               {"name": "json", "target": null, "interface": false, "fake": false}]}],
-       "surfaces": [{"surface": "stock", "where": "tests/stock", "gating_tests": 3}],
+       "tests": [{"path": "tests/stock/test_contract.py", "tests": 3}],
+       "texts": [{"path": "README.md", "lines": 6}],
        "functions": [{"file": "shop/stock/_impl/__init__.py", "line": 7, "name": "reserve", "untyped": ["n"],
                       "return_typed": true, "lines": 5, "branches": 1}]}|}
   in
@@ -123,13 +141,16 @@ let reading () =
   | Ok facts ->
       check "CHK-1 facts as a pack sends them are read and judged" (said facts)
         [ at ^ ": imports shop.api._impl but the schematic has no arrow stock -> api";
-          "tests/stock: 3 gating tests, the cap is 2. Remove or merge one."; fn ^ ": no type on n" ]);
+          "tests/stock/test_contract.py: 3 gating tests on module stock, the cap is 2. Remove or merge one.";
+          "README.md: 6 lines, the cap is 5. Split it."; fn ^ ": no type on n" ]);
   incr checks;
-  assert (read "{}" = Ok nothing);
+  assert (read {|{"files": [], "tests": [], "texts": [], "functions": []}|} = Ok nothing);
   incr checks;
-  assert (Result.is_error (read {|{"functions": [{"file": "a.py", "name": "f"}]}|}));
+  assert (Result.is_error (read {|{"files": [], "functions": []}|}));
   incr checks;
-  assert (Result.is_error (read {|{"files": [{"path": "a.py", "imports": [{"name": "x"}]}]}|}))
+  assert (Result.is_error (read {|{"files": [], "tests": [], "texts": [], "functions": [{"file": "a.py", "name": "f"}]}|}));
+  incr checks;
+  assert (Result.is_error (read {|{"files": [{"path": "a.py", "imports": [{"name": "x"}]}], "tests": [], "texts": [], "functions": []}|}))
 
 let outcomes () =
   incr checks;
@@ -139,5 +160,5 @@ let outcomes () =
   assert (outcome [ v; v ] = Stage.fail ~detail:[ "a.py: imports a fake (fakes)"; "a.py: imports a fake (fakes)" ] "2 problems")
 
 let () =
-  List.iter (fun f -> f ()) [ arrows; interfaces; fakes; cap; typing; size; unparsed; order; defaults; reading; outcomes ];
+  List.iter (fun f -> f ()) [ arrows; interfaces; fakes; cap; file_lines; typing; size; unparsed; order; defaults; reading; outcomes ];
   Printf.printf "contract: %d checks pass\n" !checks

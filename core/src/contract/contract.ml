@@ -1,6 +1,7 @@
 type import = { name : string; target : string option; through_interface : bool; fake : bool }
 type file = { path : string; module_id : string option; imports : import list; unparsed : string option }
-type surface = { surface : string; where : string; gating_tests : int }
+type test_file = { test_path : string; test_count : int }
+type text = { text_path : string; text_lines : int }
 
 type func = {
   file : string;
@@ -12,8 +13,16 @@ type func = {
   branches : int;
 }
 
-type facts = { files : file list; surfaces : surface list; functions : func list }
-type settings = { cap_per_surface : int; typed : bool; max_function_lines : int; max_branches : int }
+type facts = { files : file list; tests : test_file list; texts : text list; functions : func list }
+
+type settings = {
+  cap_per_surface : int;
+  typed : bool;
+  max_function_lines : int;
+  max_branches : int;
+  max_file_lines : int;
+  uncapped_kinds : string list;
+}
 
 type rule =
   | Unparsed
@@ -21,6 +30,7 @@ type rule =
   | Missing_arrow
   | Behind_interface
   | Over_cap
+  | File_too_long
   | Untyped
   | Too_long
   | Too_branched
@@ -54,11 +64,15 @@ let file_of_json j =
   let* imports = each import_of_json j "imports" in
   Ok { path; module_id = Jx.str_opt j "module"; imports; unparsed = Jx.str_opt j "unparsed" }
 
-let surface_of_json j =
-  let* surface = need "surface" Jx.str_opt j "surface" in
-  let* where = need "surface" Jx.str_opt j "where" in
-  let* gating_tests = need "surface" Jx.int_opt j "gating_tests" in
-  Ok { surface; where; gating_tests }
+let test_of_json j =
+  let* test_path = need "test file" Jx.str_opt j "path" in
+  let* tests = need "test file" Jx.int_opt j "tests" in
+  Ok { test_path; test_count = tests }
+
+let text_of_json j =
+  let* text_path = need "text file" Jx.str_opt j "path" in
+  let* text_lines = need "text file" Jx.int_opt j "lines" in
+  Ok { text_path; text_lines }
 
 let func_of_json j =
   let* file = need "function" Jx.str_opt j "file" in
@@ -69,23 +83,33 @@ let func_of_json j =
   let* branches = need "function" Jx.int_opt j "branches" in
   Ok { file; line; name; untyped = Jx.strings j "untyped"; return_typed; lines; branches }
 
+(* A list the pack does not send is not an empty list: a rule with no facts would pass everything. *)
+let whole read j key =
+  match Jx.field j key with `List _ -> each read j key | _ -> Error (Printf.sprintf "the facts have no list of %s, so nothing can be judged on them" key)
+
 let facts_of_json j =
-  let* files = each file_of_json j "files" in
-  let* surfaces = each surface_of_json j "surfaces" in
-  let* functions = each func_of_json j "functions" in
-  Ok { files; surfaces; functions }
+  let* files = whole file_of_json j "files" in
+  let* tests = whole test_of_json j "tests" in
+  let* texts = whole text_of_json j "texts" in
+  let* functions = whole func_of_json j "functions" in
+  Ok { files; tests; texts; functions }
 
 (* ---- settings ---- *)
 
-let default_settings = { cap_per_surface = 6; typed = true; max_function_lines = 40; max_branches = 10 }
+let default_settings =
+  { cap_per_surface = 6; typed = true; max_function_lines = 40; max_branches = 10; max_file_lines = 300;
+    uncapped_kinds = [ "json"; "lock" ] }
 
 let settings_of_config (c : Schematic.config) =
   let d = default_settings in
+  let quality = Jx.field c.raw_config "quality" in
   let above_zero given default = match given with Some n when n > 0 -> n | _ -> default in
   { cap_per_surface = above_zero c.cap_per_surface d.cap_per_surface;
-    typed = Jx.bool ~default:d.typed (Jx.field c.raw_config "quality") "typed";
+    typed = Jx.bool ~default:d.typed quality "typed";
     max_function_lines = above_zero c.max_function_lines d.max_function_lines;
-    max_branches = above_zero c.max_branches d.max_branches }
+    max_branches = above_zero c.max_branches d.max_branches;
+    max_file_lines = above_zero (Jx.int_opt quality "max_file_lines") d.max_file_lines;
+    uncapped_kinds = (match Jx.field quality "uncapped_kinds" with `List _ -> Jx.strings quality "uncapped_kinds" | _ -> d.uncapped_kinds) }
 
 (* ---- the rules ---- *)
 
@@ -113,11 +137,34 @@ let file_violations s (f : file) =
   | None, None -> []
   | None, Some from -> List.concat_map (import_violations s ~path:f.path ~from) f.imports
 
-let surface_violations settings (u : surface) =
-  if u.gating_tests <= settings.cap_per_surface then []
-  else
-    [ { rule = Over_cap; where = u.where;
-        what = Printf.sprintf "%d gating tests, the cap is %d. Remove or merge one." u.gating_tests settings.cap_per_surface } ]
+let under path home = String.starts_with ~prefix:(home ^ "/") path
+
+let gated_module (s : Schematic.t) path =
+  let modules = List.map (fun m -> (Jx.str m "id", Jx.strings m "homes", Jx.strings m "files")) (Jx.list s.raw "modules") in
+  let homes = List.concat_map (fun (id, homes, _) -> List.filter_map (fun h -> if under path h then Some (String.length h, id) else None) homes) modules in
+  let deepest = List.fold_left (fun best (n, _) -> max best n) 0 homes in
+  match List.find_opt (fun (n, _) -> n = deepest) homes with
+  | Some (_, id) -> Some id
+  | None -> List.find_map (fun (id, _, files) -> if List.mem path files then Some id else None) modules
+
+let cap_violations s settings tests =
+  let gated = List.filter_map (fun t -> Option.map (fun id -> (id, t)) (gated_module s t.test_path)) tests in
+  let over id =
+    let held = List.filter_map (fun (m, t) -> if m = id then Some t else None) gated in
+    let n = List.fold_left (fun sum t -> sum + t.test_count) 0 held in
+    if n <= settings.cap_per_surface then []
+    else
+      [ { rule = Over_cap; where = String.concat ", " (List.sort compare (List.map (fun t -> t.test_path) held));
+          what = Printf.sprintf "%d gating tests on module %s, the cap is %d. Remove or merge one." n id settings.cap_per_surface } ]
+  in
+  List.concat_map over (List.sort_uniq compare (List.map fst gated))
+
+let kind_endings = [ ("json", [ ".json" ]); ("lock", [ ".lock"; "-lock.json"; "-lock.yaml" ]) ]
+
+let text_violations settings (t : text) =
+  let endings = List.concat_map (fun kind -> Option.value ~default:[] (List.assoc_opt kind kind_endings)) settings.uncapped_kinds in
+  if t.text_lines <= settings.max_file_lines || List.exists (fun e -> String.ends_with ~suffix:e t.text_path) endings then []
+  else [ { rule = File_too_long; where = t.text_path; what = Printf.sprintf "%d lines, the cap is %d. Split it." t.text_lines settings.max_file_lines } ]
 
 let func_violations settings (f : func) =
   let where = Printf.sprintf "%s:%d %s" f.file f.line f.name in
@@ -131,7 +178,8 @@ let func_violations settings (f : func) =
 
 let judge s settings facts =
   List.concat_map (file_violations s) facts.files
-  @ List.concat_map (surface_violations settings) facts.surfaces
+  @ cap_violations s settings facts.tests
+  @ List.concat_map (text_violations settings) facts.texts
   @ List.concat_map (func_violations settings) facts.functions
 
 let outcome = function

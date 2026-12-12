@@ -4,7 +4,7 @@ import os, sys
 
 
 def add(root: str, path: str, text: str) -> None:
-    with open(os.path.join(root, path), "a") as f:
+    with open(os.path.join(root, path), "a") as f:  # makes the file when it is not there
         f.write("\n" + text + "\n")
 
 
@@ -21,7 +21,9 @@ def main() -> int:
     add(root, "shop/store/_impl/__init__.py", "def planted_long() -> int:\n    total = 0\n%s\n    return total" % long_body)
     branches = "\n".join("    if n == %d:\n        return %d" % (i, i) for i in range(11))
     add(root, "shop/store/_impl/__init__.py", "def planted_branched(n: int) -> int:\n%s\n    return n" % branches)
-    add(root, "shop/stock/planted_broken.py", "def broken(:\n    pass")
+    add(root, "tests/orders/test_planted_gates.py", "\n\n".join("def test_gate_%d() -> None:\n    assert True" % i for i in range(7)))
+    add(root, "shop/orders/_impl/planted_long.py", "\n".join("N%d: int = %d" % (i, i) for i in range(301)))
+    add(root, "shop/stock/_impl/planted_broken.py", "def broken(:\n    pass")
     return 0
 
 
