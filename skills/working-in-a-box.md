@@ -21,7 +21,7 @@ You share one working directory and one trunk with other agents. Nobody has a pr
 - A path that belongs to no module is a hole in the schematic. You cannot commit it. Record a need on `.p8/schematic.json` and say which module should own it.
 - If your work needs a module you do not hold, grow your surface with `p8 extend`. Never work around it.
 
-- You may create and edit files only inside the paths your claim printed.
+- You never edit a file in the shared folder. Open it with `p8 open <card> <path>... --agent <you>`, edit the copy in your scratch space, run it over everyone's finished files with `p8 try <card> --agent <you> -- <command>`, and put every finished file in at once with `p8 put <card> --agent <you>`. Only files inside the paths your claim printed can be opened. `p8 drop` closes a file without putting it.
 - You read other modules through `<package>/<module>/interface.py` only. Never read or import another module's `_impl`.
 - You never edit an `interface.py`, anything in `fakes/`, any `test_contract.py`, `.p8/`, `tools/` or another module's files.
 - If you believe you need a change outside your box, run

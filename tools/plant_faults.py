@@ -30,11 +30,13 @@ def project_root() -> str:
 
 
 def built_files(src: str) -> tuple[str, list[str]]:
-    """The package and the file each card builds, read from the schematic."""
+    """The package and the file of each built module that is there: a module one of whose homes is its
+    implementation folder. A card on a design module, or a module not built yet, has nothing to plant in."""
     with open(os.path.join(src, ".p8", "schematic.json")) as f:
         schematic = json.load(f)
     pkg = schematic["package"]
-    return pkg, ["%s/%s/_impl/__init__.py" % (pkg, c["module"]) for c in schematic["cards"]]
+    files = ["%s/%s/_impl/__init__.py" % (pkg, m["id"]) for m in schematic["modules"] if "%s/%s/_impl" % (pkg, m["id"]) in m.get("homes", [])]
+    return pkg, [f for f in files if os.path.exists(os.path.join(src, f))]
 
 
 def copy_of(src: str, pkg: str) -> str:
