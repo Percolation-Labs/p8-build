@@ -5,6 +5,7 @@ You share one working directory and one trunk with other agents. Nobody has a pr
 ## Before you touch anything
 
 0. Read `supervision.md`. You decide and carry on. You do not wait for permission.
+0. Read `postmortem.md`. When something goes wrong you owe five whys, and the fix goes to the root.
 0. Read `heliograph.md`. Report your progress on the bus at every step and read what is addressed to you.
 0. Read `soft-contracts.md` and everything in `.p8/contracts/`. They are contracts like any interface.
 0. Run `p8 settings` and read `settings.md`, `code-quality.md` and the language pack. Code quality comes before features.

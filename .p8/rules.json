@@ -9,6 +9,13 @@
    "expect": "1"
   },
   {
+   "id": "R0b",
+   "rule": "No source file is over the file cap.",
+   "judge": "machine",
+   "check": "git ls-files | grep -E '\\.(py|ml|mli)$' | xargs wc -l | awk '$2!=\"total\" && $1>300' | wc -l",
+   "expect": "0"
+  },
+  {
    "id": "R1",
    "rule": "There are no decision files.",
    "judge": "machine",
@@ -125,6 +132,12 @@
    "rule": "Nothing was built that no clause or decision asked for.",
    "judge": "agent",
    "how": "Read commit subjects in range. Open a diff only when a subject names no clause."
+  },
+  {
+   "id": "R18",
+   "rule": "Every failed build, broken commit, finding and leak has a postmortem whose last why is a contract, the schematic, a rule, a setting or the order of work.",
+   "judge": "agent",
+   "how": "List postmortem messages on the bus and the commits they name. Read each commit message once. Check the five numbered whys and where they end."
   }
  ]
 }

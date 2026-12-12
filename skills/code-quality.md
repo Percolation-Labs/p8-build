@@ -8,6 +8,8 @@ Run `p8 settings`. The `quality` settings hold the limits that `p8 check` enforc
 
 - Everything is typed. Every function says what it takes and what it returns. Every piece of data that crosses a boundary has a declared shape.
 - Say a thing once. Before you write a helper, look for one in the interfaces you may read. If the same logic is needed in two boxes it belongs in a shared utility contract, so ask for it with `p8 need` and do not copy it.
+- Keep files small. A source file has a cap (`quality.max_file_lines`). At the cap, split it: move shared helpers into a utility module, or break the file into the parts it already has. Do not go so fine that each function has its own file. Small files are what let several agents work at once. One big file is a queue with one agent at its head.
+- A shared utility is built by someone who is not waiting on it. If two agents both need the same utility, neither of them writes it. They agree its contract, record it, and another agent builds it behind that contract while they carry on against a fake.
 - Keep functions small. A function does one thing. `p8 check` fails a function that is longer or more branched than the limits in the settings.
 - No dead code, no commented-out code and no speculative options. Build what a clause asks for.
 - Names say what a thing is in the words of the contract. Do not invent a second word for something the contract already names.
