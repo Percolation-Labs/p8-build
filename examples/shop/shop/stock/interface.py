@@ -33,9 +33,10 @@ class Stock(Protocol):
         ...
 
     def reserve(self, sku: str, qty: int) -> Level:
-        """Raise reserved by qty. Raises OutOfStock, changing nothing, if qty exceeds available."""
+        """Raise reserved by qty. Raises OutOfStock, changing nothing, if qty exceeds available.
+        qty must be positive, else ValueError and nothing changes."""
         ...
 
     def release(self, sku: str, qty: int) -> Level:
-        """Lower reserved by qty, never below zero."""
+        """Lower reserved by qty, never below zero. qty must be positive, else ValueError and nothing changes."""
         ...
