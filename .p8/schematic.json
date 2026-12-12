@@ -1,0 +1,30 @@
+{
+  "about": "Schematic for shop-v0. This file is the source. Boxes are modules, arrows are allowed dependencies. Nothing may import across a missing arrow.",
+  "status": "draft, not signed off",
+  "tiers": ["app", "api", "data"],
+  "modules": [
+    {"id": "aspects",  "name": "Aspects",  "layer": "aspect",  "tier": null,   "prefix": "ASP", "table": null},
+    {"id": "store",    "name": "Store",    "layer": "utility", "tier": "data", "prefix": "STO", "table": null},
+    {"id": "stock",    "name": "Stock",    "layer": "domain",  "tier": "app",  "prefix": "STK", "table": "stock"},
+    {"id": "payments", "name": "Payments", "layer": "domain",  "tier": "app",  "prefix": "PAY", "table": "payments"},
+    {"id": "orders",   "name": "Orders",   "layer": "domain",  "tier": "app",  "prefix": "ORD", "table": "orders"},
+    {"id": "api",      "name": "API",      "layer": "domain",  "tier": "api",  "prefix": "API", "table": null}
+  ],
+  "arrows": [
+    ["stock", "store"],
+    ["payments", "store"],
+    ["orders", "store"],
+    ["orders", "stock"],
+    ["orders", "payments"],
+    ["api", "orders"],
+    ["api", "stock"],
+    ["api", "payments"]
+  ],
+  "cards": [
+    {"id": "store",    "module": "store",    "title": "Build the data store on sqlite",          "box": ["shop/store/_impl/*", "tests/store/scratch_*"]},
+    {"id": "stock",    "module": "stock",    "title": "Build stock levels and reservations",     "box": ["shop/stock/_impl/*", "tests/stock/scratch_*"]},
+    {"id": "payments", "module": "payments", "title": "Build charge, refund and status",         "box": ["shop/payments/_impl/*", "tests/payments/scratch_*"]},
+    {"id": "orders",   "module": "orders",   "title": "Build place and cancel",                  "box": ["shop/orders/_impl/*", "tests/orders/scratch_*"]},
+    {"id": "api",      "module": "api",      "title": "Build the request handler",               "box": ["shop/api/_impl/*", "tests/api/scratch_*"]}
+  ]
+}

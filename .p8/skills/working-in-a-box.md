@@ -1,0 +1,32 @@
+# Working in a box
+
+You share one working directory and one trunk with other agents. Nobody has a private copy.
+
+## Before you touch anything
+
+1. Read `.p8/schematic.json`. Find your module and its arrows.
+2. Run `./p8 board`, then `./p8 claim <card> --agent <you>`. The claim prints your box.
+3. If the claim says the card is occupied, stop and report. Do not work on it.
+
+## Your box
+
+- You may create and edit files only inside the paths your claim printed.
+- You read other modules through `shop/<module>/interface.py` only. Never read or import another module's `_impl`.
+- You never edit an `interface.py`, anything in `fakes/`, any `test_contract.py`, `.p8/`, `tools/` or another module's files.
+- If you believe you need a change outside your box, run
+  `./p8 need <path> --agent <you> --why "<one sentence>"`
+  and then work around it or stop. Do not make the change. That request is how the system learns the drawing is wrong.
+
+## Building
+
+- Your implementation lives in `shop/<module>/_impl/__init__.py` and exposes `build(...)` with the signature given in the interface docstring.
+- Dependencies are passed in to `build`. You do not construct them and you do not import their implementations.
+- Aspects (clock, log) are passed in as well.
+- Run only your own tests: `./p8 test <module> --agent <you>`. Never run the whole suite. Other boxes are half built and their failures are not yours.
+- Scratch tests of your own go in `tests/<module>/scratch_*.py`. They help you and never gate anything.
+
+## Committing
+
+- Never run `git add`, `git commit`, `git checkout`, `git stash`, `git reset` or `git clean` yourself. Other agents' unfinished work is in the same directory.
+- Commit with `./p8 commit <card> --agent <you> -m "<spec message>" --clauses "<ids>"`. It commits only the files in your box.
+- Finish with `./p8 done <card> --agent <you>`. It runs your contract tests and closes the card only if they pass.

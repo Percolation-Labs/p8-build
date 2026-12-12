@@ -1,0 +1,134 @@
+"""Fakes made from the contracts. In memory, no persistence. Tests and other lanes build against these."""
+import copy
+from typing import Any
+
+from shop.orders.interface import Line, Order, OrderError
+from shop.payments.interface import Payment, PaymentError
+from shop.stock.interface import Level, OutOfStock
+
+
+class FixedClock:
+    def __init__(self, t: float = 1000.0) -> None:
+        self.t = t
+
+    def now(self) -> float:
+        return self.t
+
+
+class ListLog:
+    def __init__(self) -> None:
+        self.events: list[tuple[str, dict[str, Any]]] = []
+
+    def event(self, name: str, **fields: Any) -> None:
+        self.events.append((name, fields))
+
+
+class FakeStore:
+    def __init__(self) -> None:
+        self.tables: dict[str, dict[str, dict]] = {}
+
+    def put(self, table, key, row):
+        self.tables.setdefault(table, {})[key] = copy.deepcopy(row)
+
+    def get(self, table, key):
+        row = self.tables.get(table, {}).get(key)
+        return copy.deepcopy(row) if row is not None else None
+
+    def all(self, table):
+        t = self.tables.get(table, {})
+        return [copy.deepcopy(t[k]) for k in sorted(t)]
+
+    def delete(self, table, key):
+        return self.tables.get(table, {}).pop(key, None) is not None
+
+
+class FakeStock:
+    def __init__(self) -> None:
+        self.on_hand: dict[str, int] = {}
+        self.reserved: dict[str, int] = {}
+
+    def level(self, sku):
+        return Level(sku, self.on_hand.get(sku, 0), self.reserved.get(sku, 0))
+
+    def receive(self, sku, qty):
+        if qty <= 0:
+            raise ValueError("qty must be positive")
+        self.on_hand[sku] = self.on_hand.get(sku, 0) + qty
+        return self.level(sku)
+
+    def reserve(self, sku, qty):
+        if qty > self.level(sku).available:
+            raise OutOfStock(sku)
+        self.reserved[sku] = self.reserved.get(sku, 0) + qty
+        return self.level(sku)
+
+    def release(self, sku, qty):
+        self.reserved[sku] = max(0, self.reserved.get(sku, 0) - qty)
+        return self.level(sku)
+
+
+class FakePayments:
+    def __init__(self, clock=None) -> None:
+        self.clock = clock or FixedClock()
+        self.by_id: dict[str, Payment] = {}
+
+    def charge(self, order_id, amount):
+        pid = "pay-" + order_id
+        if pid in self.by_id:
+            return self.by_id[pid]
+        if amount <= 0:
+            raise PaymentError("amount must be positive")
+        self.by_id[pid] = Payment(pid, order_id, amount, "charged", self.clock.now())
+        return self.by_id[pid]
+
+    def refund(self, payment_id):
+        p = self.by_id.get(payment_id)
+        if p is None:
+            raise PaymentError("unknown payment " + payment_id)
+        self.by_id[payment_id] = Payment(p.id, p.order_id, p.amount, "refunded", p.charged_at)
+        return self.by_id[payment_id]
+
+    def status(self, payment_id):
+        return self.by_id.get(payment_id)
+
+
+class FakeOrders:
+    def __init__(self, stock=None, payments=None) -> None:
+        self.stock = stock or FakeStock()
+        self.payments = payments or FakePayments()
+        self.by_id: dict[str, Order] = {}
+
+    def get(self, order_id):
+        return self.by_id.get(order_id)
+
+    def place(self, order_id, lines):
+        if not lines:
+            raise OrderError("an order needs at least one line")
+        if order_id in self.by_id:
+            raise OrderError("order id already used")
+        done: list[Line] = []
+        try:
+            for line in lines:
+                self.stock.reserve(line.sku, line.qty)
+                done.append(line)
+        except OutOfStock as e:
+            for line in done:
+                self.stock.release(line.sku, line.qty)
+            raise OrderError("out of stock: %s" % e)
+        total = sum(l.qty * l.price for l in lines)
+        payment = self.payments.charge(order_id, total)
+        self.by_id[order_id] = Order(order_id, tuple(lines), total, "placed", payment.id)
+        return self.by_id[order_id]
+
+    def cancel(self, order_id):
+        o = self.by_id.get(order_id)
+        if o is None:
+            raise OrderError("unknown order " + order_id)
+        if o.status == "cancelled":
+            return o
+        for line in o.lines:
+            self.stock.release(line.sku, line.qty)
+        if o.payment_id:
+            self.payments.refund(o.payment_id)
+        self.by_id[order_id] = Order(o.id, o.lines, o.total, "cancelled", o.payment_id)
+        return self.by_id[order_id]
