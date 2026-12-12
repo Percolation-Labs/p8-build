@@ -370,7 +370,8 @@
    "tier": null,
    "prefix": "P8",
    "homes": [
-    "tools/p8lib/sync"
+    "tools/p8lib/sync",
+    "tests/tool-sync"
    ],
    "files": []
   },
@@ -381,7 +382,8 @@
    "tier": null,
    "prefix": "P8",
    "homes": [
-    "tools/p8lib/jurisdiction"
+    "tools/p8lib/jurisdiction",
+    "tests/tool-jurisdiction"
    ],
    "files": []
   },
@@ -414,7 +416,8 @@
    "tier": null,
    "prefix": "P8",
    "homes": [
-    "tools/p8lib/claim"
+    "tools/p8lib/claim",
+    "tests/tool-claim"
    ],
    "files": []
   },
@@ -425,7 +428,8 @@
    "tier": null,
    "prefix": "P8",
    "homes": [
-    "tools/p8lib/delivery"
+    "tools/p8lib/delivery",
+    "tests/tool-delivery"
    ],
    "files": []
   },
@@ -1185,6 +1189,41 @@
    "title": "The page is inside the file cap and opens on the schematic and board, with clauses folded away",
    "surface": [
     "site"
+   ]
+  },
+  {
+   "id": "stories-in-cap",
+   "module": "tool-stories",
+   "title": "The stories of the tool sit with the modules they guard, inside the test cap",
+   "surface": [
+    "tool-stories",
+    "process"
+   ]
+  },
+  {
+   "id": "need-opens-card",
+   "module": "tool-claim",
+   "title": "Needs are listed by file, the coordinator takes a file's needs in one step, and they are marked claimed with a card opened for them",
+   "surface": [
+    "tool-claim",
+    "tool-record",
+    "tool-cli"
+   ]
+  },
+  {
+   "id": "verify-committed-tool",
+   "module": "tool-delivery",
+   "title": "A commit is verified by the tool as committed, never by the shared folder's unfinished one",
+   "surface": [
+    "tool-delivery"
+   ]
+  },
+  {
+   "id": "signal-keeps-projects",
+   "module": "tool-heliograph",
+   "title": "A flash from one project never removes another project's signals",
+   "surface": [
+    "tool-heliograph"
    ]
   }
  ]

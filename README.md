@@ -75,3 +75,4 @@ This is the one place for work that is not on the board.
 - A database is an add-on. Everything is built from Git and that is pushed as far as it goes. A database may later make rebuilds fast or hold what Git cannot model. It is never the record.
 - One command starts a new project in a healthy process from the first commit: schematic first, exact jurisdiction, settings, caps, rules, the trunk build and the site.
 - The tool enforces a policy for acts that cannot be undone: a budget for spending and a stated rule for deleting and publishing.
+- The name is P8 Build for now. Rundale is the leading candidate for a product name: the old Irish way of farming one field in common, where each family works its own strips and the strips are recut from time to time. Only a quick search was done, which found one unrelated game on GitHub.

@@ -1,5 +1,6 @@
 """Orders implementation. Touches only the table "orders"; stock and payments are reached through their contracts."""
 from shop.aspects.interface import Clock, Log
+from shop.money.interface import Money
 from shop.orders.interface import Line, Order, OrderError, Orders
 from shop.payments.interface import PaymentError, Payments
 from shop.stock.interface import OutOfStock, Stock
@@ -31,8 +32,9 @@ def _from_row(row: Row) -> Order:
 
 
 class _Orders:
-    def __init__(self, store: Store, stock: Stock, payments: Payments, clock: Clock, log: Log) -> None:
+    def __init__(self, store: Store, stock: Stock, payments: Payments, clock: Clock, log: Log, money: Money) -> None:
         self._store, self._stock, self._payments, self._clock, self._log = store, stock, payments, clock, log
+        self._money = money
 
     def _release(self, lines: tuple[Line, ...]) -> None:
         for line in lines:
@@ -47,6 +49,12 @@ class _Orders:
             self._log.event("order.refused", order_id=order_id, reason="duplicate")
             raise OrderError(f"order id {order_id} already used")
 
+        try:
+            total = self._sum(lines)
+        except ValueError as e:
+            self._log.event("order.refused", order_id=order_id, reason="price")
+            raise OrderError(f"order {order_id} has a line with a bad price") from e
+
         reserved: list[Line] = []
         try:
             for line in lines:
@@ -57,7 +65,6 @@ class _Orders:
             self._log.event("order.refused", order_id=order_id, reason="stock", sku=line.sku)
             raise OrderError(f"cannot reserve {line.qty} of {line.sku} for order {order_id}") from e
 
-        total = sum(l.qty * l.price for l in lines)
         try:
             payment = self._payments.charge(order_id, total)
         except PaymentError as e:
@@ -89,10 +96,22 @@ class _Orders:
         self._log.event("order.cancelled", order_id=order_id, payment_id=order.payment_id)
         return cancelled
 
+    def _sum(self, lines: tuple[Line, ...]) -> int:
+        total = 0
+        for line in lines:
+            total = self._money.add(total, self._money.times(line.price, line.qty))
+        return total
+
+    def total(self, order_id: str) -> int:
+        order = self.get(order_id)
+        if order is None:
+            raise OrderError(f"unknown order {order_id}")
+        return self._sum(order.lines)
+
     def get(self, order_id: str) -> Order | None:
         row = self._store.get(TABLE, order_id)
         return None if row is None else _from_row(row)
 
 
-def build(store: Store, stock: Stock, payments: Payments, clock: Clock, log: Log) -> Orders:
-    return _Orders(store, stock, payments, clock, log)
+def build(store: Store, stock: Stock, payments: Payments, clock: Clock, log: Log, money: Money) -> Orders:
+    return _Orders(store, stock, payments, clock, log, money)
