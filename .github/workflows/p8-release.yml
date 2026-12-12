@@ -1,0 +1,90 @@
+name: p8-release
+
+# A release is driven from Git on the trunk: it starts when the file VERSION changes on main, or by hand.
+# There is no release logic in this file. Every step is a command of core/ci/release.sh, which a person can
+# run on a laptop. Plain Git half: core/ci/setup.sh, then `core/ci/release.sh pack <out>` and `sums <out>`,
+# then a tag `v<version>`; the files in <out> can be served from anywhere and core/ci/install.sh reads them
+# from the address in P8_RELEASE_URL.
+
+# Cost: never on a pull request (BLD-1), two builds and no more, and nothing at all when origin already has
+# the tag of this version. A run started by hand always goes on, so a release that stopped halfway is repaired.
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+  workflow_dispatch:
+
+permissions:
+  contents: write        # the tag, the release, and the branch pr/release-<version>
+  pull-requests: write   # the pull request that carries the formula to main
+
+concurrency:
+  group: p8-release
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      go: ${{ steps.plan.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is this version already released
+        id: plan
+        run: core/ci/release.sh plan | tee -a "$GITHUB_OUTPUT"
+
+  pack:
+    needs: plan
+    if: needs.plan.outputs.go == 'true' || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - os: ubuntu-24.04   # linux-x86_64
+            minutes: 10
+          - os: macos-14       # darwin-arm64
+            minutes: 25
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ matrix.minutes }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Linux takes OCaml from apt inside core/ci/setup.sh, in seconds. Homebrew has no yojson and no
+      # OCaml 4.14, so macOS takes them from opam, and setup.sh uses opam when it finds no dune.
+      - name: OCaml 4.14 from opam (macOS only)
+        if: runner.os == 'macOS'
+        uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "4.14"
+
+      - name: Set up (build p8b, run the core's tests)
+        env:
+          P8_OFFLINE: "1"
+        run: core/ci/setup.sh
+
+      - name: Pack
+        run: core/ci/release.sh pack dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p8-${{ matrix.os }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    needs: [plan, pack]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Tag, release, and deliver the formula
+        run: core/ci/release.sh publish dist
