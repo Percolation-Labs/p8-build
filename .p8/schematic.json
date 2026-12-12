@@ -1707,6 +1707,16 @@
     "tool-delivery"
    ],
    "accept": "A person sets edit.in_place to refuse, runs p8 set or p8 init, and the commit goes through instead of being refused over a file p8 wrote itself"
+  },
+  {
+   "id": "the-site-carries-no-home-folder",
+   "module": "book",
+   "title": "every path written to the site is relative to the project root",
+   "surface": [
+    "book",
+    "db"
+   ],
+   "accept": "A person serves the built site from GitHub Pages and it shows nothing of their user name or folder layout"
   }
  ]
 }
