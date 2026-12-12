@@ -19,6 +19,9 @@ let cli_tests () =
     (List.for_all (fun args -> Result.is_error (Cli.parse stages args)) [ [ "deploy" ]; [ "build"; "--nope" ]; [ "hello"; "--out-dir" ]; [] ]
     && Result.is_error (Cli.parse [] [ "hello" ]));
   check "gate, mark and build are commands with no stage at all" (List.for_all (fun n -> Result.is_ok (Cli.parse [] [ n ])) [ "build"; "gate"; "mark" ]);
+  check "CLI-1 help is asked for after a command as well as alone"
+    (List.for_all Cli.help_asked [ [ "--help" ]; [ "-h" ]; [ "help" ]; [ "build"; "--help" ]; [ "hello"; "--print"; "-h" ] ]
+    && not (List.exists Cli.help_asked [ []; [ "build" ]; [ "build"; "--project"; "help" ] ]));
   let usage = Cli.usage stages in
   check "REG-13 usage lists each stage, its options with the name of their value, and its flags"
     (List.for_all (fun sub -> has sub usage)

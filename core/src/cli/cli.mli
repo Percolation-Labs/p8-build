@@ -20,5 +20,9 @@ val raw : Registry.entry -> command -> bool
 (** Pure. Whether this stage, run alone, gives its detail as its whole output: its entry names a flag for that and
     the flag was given. *)
 
+val help_asked : string list -> bool
+(** Pure. Whether the arguments after the program name ask for the usage text: [help] as the command, or [-h] or
+    [--help] anywhere, after a command too. The usage is then printed and nothing runs. *)
+
 val main : string array -> int
 (** Run and return the exit code: 0 all gates passed, 1 a gating stage failed, 2 the command could not start. *)
