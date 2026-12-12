@@ -370,9 +370,17 @@
    "module": "stages",
    "title": "Every stage registers itself, so a new stage touches no shared file",
    "box": [
-    "core/src/*",
+    "core/src/stages.ml*",
+    "core/src/cli.ml*",
+    "core/src/stage.ml*",
+    "core/src/book.ml",
+    "core/src/db.ml",
+    "core/src/faults.ml",
+    "core/src/site.ml",
+    "core/src/trunk.ml",
     "core/bin/*",
-    "core/test/*"
+    "core/test/test_p8core.ml",
+    "core/README.md"
    ]
   },
   {
@@ -380,7 +388,7 @@
    "module": "core",
    "title": "Move the contract judgement from Python into the core",
    "box": [
-    "core/src/contract*",
+    "core/src/contract.ml*",
     "core/packs/*",
     "core/PROTOCOL.md",
     "core/test/contract/*"
@@ -399,7 +407,7 @@
    "module": "process",
    "title": "Second round: five agents and a forced contract change",
    "box": [
-    "examples/*"
+    "examples/round-two/*"
    ]
   },
   {
@@ -442,7 +450,7 @@
    "module": "book",
    "title": "The book gets a decisions chapter from decision commits, and clauses by project",
    "box": [
-    "core/src/decisions*",
+    "core/src/decisions.ml*",
     "core/test/decisions/*"
    ]
   }
