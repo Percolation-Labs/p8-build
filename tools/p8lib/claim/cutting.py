@@ -1,26 +1,14 @@
 """Cutting a card: one step draws it in the schematic, commits that one change and opens it on the board."""
 from __future__ import annotations
 
-import fcntl, json, os, sys
+import fcntl, os, sys
 
 from p8lib.gitio import Args, P8DIR, PREFIX, ROOT, blob_at, commit_at, git, new_commit, schematic
 from p8lib.record import Card, all_cards, write_card
 from p8lib.sync import sync
+from p8lib.delivery.drawing import PATH, with_card
 from p8lib.delivery.landing import Arrival, land, landing
 from p8lib.claim.holding import held_elsewhere
-
-PATH = ".p8/schematic.json"
-
-def with_card(text: str, card: Card, after: str | None) -> str:
-    """The schematic with one more card, after the card named or at the end, written as it was written before. A
-    schematic that already draws the card comes back as it is."""
-    s = json.loads(text)
-    ids = [c["id"] for c in s["cards"]]
-    if card["id"] in ids:
-        return text
-    s["cards"].insert(ids.index(after) + 1 if after in ids else len(ids), card)
-    second = text.split("\n", 2)[1] if text.count("\n") > 1 else " "
-    return json.dumps(s, indent=(len(second) - len(second.lstrip())) or 1, ensure_ascii=text.isascii()) + "\n"
 
 def draw(card: Card, after: str | None, agent: str) -> str:
     """Draw a card in the schematic and commit that one change, whatever else lies uncommitted in the shared folder.

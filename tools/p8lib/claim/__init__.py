@@ -1,7 +1,7 @@
 """What an agent does with a card: claim it, grow it, commit inside it, close it."""
 from __future__ import annotations
 
-import fcntl, os, subprocess, sys, tempfile, time
+import fcntl, os, sys, time
 
 from p8lib.gitio import Args, P8DIR, PREFIX, ROOT, ZERO, commit_at, git, identity, schematic, tip
 from p8lib.record import Card, all_cards, event, held_card, read_card, write_card
@@ -16,6 +16,7 @@ from p8lib.claim.flags import flags, notes
 from p8lib.claim.founding import card_lines, drawn, refuse_unfounded
 from p8lib.claim.parking import handed_back_line
 from p8lib.claim.joining import open_join
+from p8lib.claim.proving import committed_tests, run_tests, verified_already
 from p8lib.claim.holding import fault_lines, held_elsewhere, owes_commit, refuse_held, solely_held, take
 
 def surface_of(drawn: Card, cur: Card) -> list[str]:
@@ -230,25 +231,6 @@ def cmd_commit(a: Args) -> None:
     print("committed %s: %d files" % (head, len(mine)))
     open_join(a, mine)
 
-def run_tests(target: str, where: str = ROOT) -> tuple[int, float, str]:
-    """Run pytest on a target in the project, or in a copy of it: its status, the seconds it took and what it printed."""
-    t0 = time.time()
-    r = subprocess.run([sys.executable, "-B", "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", target], cwd=where, capture_output=True, text=True)
-    return r.returncode, round(time.time() - t0, 2), (r.stdout + r.stderr)
-
-def committed_tests(module: str) -> tuple[int, float, str]:
-    """Run a module's contract tests on the committed work: in a spare checkout of the last commit, as p8 commit
-    judges, so no unfinished file that lies in the shared folder takes part. A module with no tests of its own is
-    judged by all of them."""
-    work = tempfile.mkdtemp(prefix="p8-done-")
-    os.rmdir(work)
-    git("worktree", "add", "-q", "--detach", work, commit_at("HEAD"))
-    try:
-        where = os.path.join(work, PREFIX)
-        return run_tests("tests/" + module if os.path.isdir(os.path.join(where, "tests", module)) else "tests", where)
-    finally:
-        git("worktree", "remove", "--force", work, check=False)
-
 def cmd_test(a: Args) -> None:
     """Run the contract tests of one module and record the run."""
     rc, secs, out = run_tests("tests/" + a.module)
@@ -259,12 +241,13 @@ def cmd_test(a: Args) -> None:
 def cmd_done(a: Args) -> None:
     """Close a card. It closes only when a commit carries its Card line, unless the schematic marks the card no_commit
     with the reason, and when its contract tests ran and passed on the committed work, in a clean copy of the last
-    commit. A skipped test does not count."""
+    commit. A skipped test does not count. What p8 commit has verified on that very tree is not run again."""
     sha, card = held_card(a.card, a.agent)
     if owes_commit(a.card, card):
         sys.exit("p8: no commit carries 'Card: %s', so there is no work to close. Commit it with p8 commit. A card that needs no "
                  "commit says so in the schematic: \"no_commit\": \"<the reason>\". The card stays open." % a.card)
-    rc, secs, out = committed_tests(card["module"])
+    known = verified_already(card["module"])
+    rc, secs, out = (0, 0.0, known) if known else committed_tests(card["module"])
     event("test", agent=a.agent, module=card["module"], rc=rc, secs=secs)
     if rc:
         print("\n".join(out.strip().splitlines()[-25:]))
