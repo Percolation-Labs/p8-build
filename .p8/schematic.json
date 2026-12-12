@@ -1872,6 +1872,15 @@
     "tool-cli"
    ],
    "accept": "in this project p8 clauses with a prefix prints only the clauses of that prefix and a count for it, p8 clauses alone prints what it printed before, and an unknown name is refused with the names there are (issue 43)"
+  },
+  {
+   "id": "the-next-founding-card-is-the-only-fault",
+   "module": "tool-claim",
+   "title": "on a new project only the next founding card can be a fault line, not all seven",
+   "surface": [
+    "tool-claim"
+   ],
+   "accept": "p8 init in an empty folder then p8 board prints at most one fault line, for 1-brief, and after 1-brief is done the line is for 2-settings; building cards nobody holds are still faults (issue 46)"
   }
  ]
 }
