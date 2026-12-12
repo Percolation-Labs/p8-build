@@ -1,12 +1,13 @@
-"""Delivery: verify locally, deliver as a pull request written as an ADR, follow main, trace a break."""
+"""Delivery: verify locally, deliver as a pull request written as an ADR, trace a break. Its other parts are
+landing, scratch, view, finished and following."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 
-import json, os, re, subprocess, sys, tempfile, time
+import json, os, re, subprocess, sys, tempfile
 from typing import Callable
 
-from p8lib.gitio import Args, Done, ENTRY, PREFIX, ROOT, TOP, commit_at, git, git_out, identity_of, is_ancestor, local, tree_of
+from p8lib.gitio import Args, Done, ENTRY, PREFIX, ROOT, TOP, commit_at, git, git_out, identity_of, tree_of
 from p8lib.record import event, events
 from p8lib.settings import setting
 from p8lib.sync import has_origin, sync
@@ -116,66 +117,6 @@ def cmd_find_break(a: Args) -> None:
         run("bisect", "reset")
         git("worktree", "remove", "--force", work, check=False)
 
-def undelivered(mine: str, theirs: str) -> list[str]:
-    """The local commits that main on origin does not hold yet, newest first. The tool stops if origin holds work
-    this workspace never delivered."""
-    base = git("merge-base", mine, theirs, check=False).stdout.strip()
-    local = git("rev-list", "--first-parent", ("%s..%s" % (base, mine)) if base else mine).stdout.split()
-    want = tree_of(theirs)
-    delivered = next((c for c in local if tree_of(c) == want), None)
-    if delivered is None and tree_of(base or mine) != want and local:
-        sys.exit("p8: main on origin holds work this workspace never delivered. Following that needs a real merge, which v0 does not do in a shared directory.")
-    return local[:local.index(delivered)] if delivered else local
-
-def replayed_on(onto: str, later: list[str]) -> str:
-    """The same trees on a new parent, so files and index stay as they are."""
-    new = onto
-    for c in reversed(later):
-        new = git("commit-tree", tree_of(c), "-p", new, "-m", git("log", "-1", "--format=%B", c).stdout, env=identity_of(c)).stdout.strip()
-    return new
-
-def unlanded(ref: str) -> list[str]:
-    """The commits of a branch that change a file and whose change main on origin does not hold. A rebase lands a
-    commit as a new one, so a change is matched by what it does to the files, never by its hash."""
-    extra = [l[2:] for l in git("cherry", "refs/remotes/origin/main", ref).stdout.splitlines() if l.startswith("+")]
-    return [c for c in extra if git("diff-tree", "-r", "--root", "--no-commit-id", "--name-only", c).stdout.strip()]
-
-def landed_branches() -> list[str]:
-    """The pr/* branches on origin that main on origin now holds in full."""
-    git("fetch", "-q", "--prune", "origin", "+refs/heads/pr/*:refs/remotes/origin/pr/*", check=False)
-    refs = git("for-each-ref", "--format=%(refname)", "refs/remotes/origin/pr/").stdout.split()
-    return [r[len("refs/remotes/origin/"):] for r in refs if not unlanded(r)]
-
-def say_landed() -> None:
-    """Name the pull request branches that main on origin holds in full."""
-    landed = landed_branches()
-    if landed:
-        print("fully in main on origin: %s. p8 does not delete a branch on origin. A person may." % ", ".join(landed))
-
-def cmd_follow(a: Args) -> None:
-    """Bring the workspace's main in step with main on origin after a pull request has landed.
-    No working file is touched. Local commits that origin does not have yet are replayed on top.
-    It ends by naming the pr/* branches on origin that main now holds in full."""
-    if not has_origin():
-        sys.exit("p8: no origin to follow")
-    git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")
-    mine, theirs = commit_at("HEAD"), commit_at("refs/remotes/origin/main")
-    if mine == theirs or is_ancestor(theirs, mine):
-        print("main already holds everything on origin")
-    else:
-        follow_main(mine, theirs)
-    say_landed()
-
-def follow_main(mine: str, theirs: str) -> None:
-    """Put the local commits origin does not have on top of main on origin, without touching a file."""
-    later = undelivered(mine, theirs)
-    new = replayed_on(theirs, later)
-    if tree_of(new) != tree_of(mine):
-        sys.exit("p8: following would change files in the shared directory, so nothing was moved")
-    git("update-ref", "-m", "p8 follow", "HEAD", new, mine)
-    event("follow", onto=theirs[:8], replayed=len(later))
-    print("main now sits on origin (%s) with %d local commits replayed on top" % (theirs[:8], len(later)))
-
 @dataclass(frozen=True)
 class Verdict:
     """What a clean copy of a commit said. failure is why the work is not verified, or None when it is."""
@@ -185,18 +126,20 @@ class Verdict:
     summary: str
 
 def run_commands(where: str, env: dict[str, str]) -> Verdict:
-    """Run every command of verify.commands in a clean copy, inside the time budget in total. The first that fails ends it."""
+    """Run every command of verify.commands in a clean copy, inside the time budget in total. The first that fails ends
+    it. The time is the processor time the commands used, so a machine busy with other agents' work fails nobody."""
     budget = setting("testing.local_budget_secs", where)  # the settings are read from the clean copy too
     secs, summary = 0.0, ""
     for cmd in setting("verify.commands", where):
-        t0 = time.time()
+        t0 = os.times()
         r = subprocess.run(cmd, shell=True, cwd=where, capture_output=True, text=True, env=env)
-        secs = round(secs + time.time() - t0, 2)
+        t1 = os.times()
+        secs = round(secs + t1.children_user + t1.children_system - t0.children_user - t0.children_system, 2)
         if r.returncode:
             tail = "\n".join((r.stdout.strip() or r.stderr.strip()).splitlines()[-15:])
             return Verdict("p8: `%s` fails on the committed work, so this is not verified" % cmd, tail, secs, "")
         if secs > budget:
-            return Verdict("p8: verification took %.0fs and the budget is %ds. Make it faster or do less before you deliver." % (secs, budget), "", secs, "")
+            return Verdict("p8: verification took %.0fs of processor time and the budget is %ds. Make it faster or do less before you deliver." % (secs, budget), "", secs, "")
         summary = (r.stdout.strip().splitlines() or [""])[-1]
     return Verdict(None, "", secs, summary)
 

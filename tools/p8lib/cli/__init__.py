@@ -1,7 +1,7 @@
 """The command line: every command with its arguments, and the one place they are parsed."""
 from __future__ import annotations
 
-import argparse
+import argparse, sys
 from typing import Callable
 
 from p8lib.gitio import Args, Json
@@ -13,7 +13,10 @@ from p8lib.claim import (
     cmd_audit, cmd_board, cmd_claim, cmd_commit, cmd_decide, cmd_delta, cmd_done, cmd_extend, cmd_init_board, cmd_need,
     cmd_park, cmd_roadmap, cmd_test, cmd_who)
 from p8lib.claim.taking import cmd_needs, cmd_take
-from p8lib.delivery import cmd_find_break, cmd_follow, cmd_guard, cmd_pr, cmd_verify
+from p8lib.delivery import cmd_find_break, cmd_guard, cmd_pr, cmd_verify
+from p8lib.delivery.following import cmd_follow
+from p8lib.delivery.scratch import cmd_drop, cmd_open, cmd_put
+from p8lib.delivery.view import cmd_try
 from p8lib.heliograph import cmd_hear, cmd_progress, cmd_say
 from p8lib.export import cmd_events, cmd_export_board, cmd_retro
 
@@ -37,6 +40,10 @@ def board_commands() -> list[Command]:
         ("need", cmd_need, [("path", {}), A, ("--why", {"required": True})]),
         ("needs", cmd_needs, [("--all", {"action": "store_true"}), ("--json", {"action": "store_true"})]),
         ("take", cmd_take, [("path", {}), A, ("--card", {"default": None})]),
+        ("open", cmd_open, [("card", {}), ("paths", {"nargs": "+"}), A]),
+        ("try", cmd_try, [("card", {}), A]),
+        ("drop", cmd_drop, [("card", {}), ("paths", {"nargs": "+"}), A]),
+        ("put", cmd_put, [("card", {}), A]),
         ("commit", cmd_commit, [("card", {}), A, ("-m", {"dest": "message", "required": True}), ("--clauses", {"default": ""}), ("--verify", {"action": argparse.BooleanOptionalAction, "default": None}), ("--leave-unowned", {"action": "store_true"})]),
         ("test", cmd_test, [("module", {}), A]),
         ("done", cmd_done, [("card", {}), A]),
@@ -80,5 +87,8 @@ def main() -> None:
         for arg, kw in options:
             sp.add_argument(arg, **kw)
         sp.set_defaults(fn=fn)
-    a = p.parse_args()
+    argv = sys.argv[1:]
+    cut = argv.index("--") if "--" in argv else len(argv)  # what follows -- is a command for p8 try, word for word
+    a = p.parse_args(argv[:cut])
+    a.command = argv[cut + 1:]
     a.fn(a)
