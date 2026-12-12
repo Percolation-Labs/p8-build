@@ -1975,6 +1975,16 @@
     "tool-delivery"
    ],
    "accept": "A person whose agent stopped, finished or was handed back never finds the workspace unable to deliver because of what that card still held: every later agent can follow, claim and deliver without a person clearing anything by hand"
+  },
+  {
+   "id": "a-lease-expires-and-can-be-taken",
+   "module": "tool-claim",
+   "title": "a lease has a term of its own, renewed by working, and an expired one no longer blocks the next agent",
+   "surface": [
+    "tool-claim",
+    "tool-settings"
+   ],
+   "accept": "A person whose agent stopped finds the next agent able to take the module straight away, and a person whose agent is mid-build does not have its card taken from under it"
   }
  ]
 }
