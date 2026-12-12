@@ -1,14 +1,20 @@
 """Plant one small fault at a time in the built code and record which tests catch it. No model involved.
 
 Runs on a temporary copy, so the working directory is never touched. Python is run with -B so that no
-stale bytecode from one planted fault can be reused for the next. Usage: python3 tools/plant_faults.py"""
+stale bytecode from one planted fault can be reused for the next. Usage, from inside a project: python3 <p8-build>/tools/plant_faults.py"""
 import ast, copy, json, os, re, subprocess, sys
 import shutil, tempfile
-SRC = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
+SRC = os.getcwd()
+while not os.path.exists(os.path.join(SRC, ".p8", "schematic.json")):
+    if os.path.dirname(SRC) == SRC:
+        sys.exit("plant_faults: run from inside a project")
+    SRC = os.path.dirname(SRC)
+_S = json.load(open(os.path.join(SRC, ".p8", "schematic.json")))
+PKG = _S["package"]
 ROOT = tempfile.mkdtemp(prefix="p8-faults-")
-for d in ("shop", "fakes", "tests"):
+for d in (PKG, "fakes", "tests"):
     shutil.copytree(os.path.join(SRC, d), os.path.join(ROOT, d), ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
-FILES = ["shop/%s/_impl/__init__.py" % m for m in ["store", "stock", "payments", "orders", "api"]]
+FILES = ["%s/%s/_impl/__init__.py" % (PKG, c["module"]) for c in _S["cards"]]
 CMP = {ast.Lt: ast.LtE, ast.LtE: ast.Lt, ast.Gt: ast.GtE, ast.GtE: ast.Gt, ast.Eq: ast.NotEq, ast.NotEq: ast.Eq,
        ast.Is: ast.IsNot, ast.IsNot: ast.Is, ast.In: ast.NotIn, ast.NotIn: ast.In}
 

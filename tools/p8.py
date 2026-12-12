@@ -6,14 +6,27 @@ The event log (.git/p8/events.jsonl) is the only state outside Git's object stor
 """
 import argparse, ast, fcntl, fnmatch, json, os, subprocess, sys, time
 
-def _root():
-    r = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+def _git_out(*a):
+    r = subprocess.run(["git", *a], capture_output=True, text=True)
     if r.returncode:
         sys.exit("p8: not inside a git repository")
     return r.stdout.strip()
 
-ROOT = _root()
-P8DIR = os.path.join(ROOT, ".git", "p8")
+def _root():
+    """The project is the nearest folder above the current one that holds .p8/schematic.json."""
+    d = os.getcwd()
+    while True:
+        if os.path.exists(os.path.join(d, ".p8", "schematic.json")):
+            return d
+        up = os.path.dirname(d)
+        if up == d:
+            sys.exit("p8: no .p8/schematic.json here or above. Run p8 from inside a project.")
+        d = up
+
+TOP = os.path.realpath(_git_out("rev-parse", "--show-toplevel"))
+ROOT = os.path.realpath(_root())
+PREFIX = "" if ROOT == TOP else os.path.relpath(ROOT, TOP).replace(os.sep, "/") + "/"
+P8DIR = os.path.join(_git_out("rev-parse", "--absolute-git-dir"), "p8")
 os.makedirs(P8DIR, exist_ok=True)
 ZERO = "0" * 40
 
@@ -39,6 +52,18 @@ def events():
 def schematic():
     with open(os.path.join(ROOT, ".p8", "schematic.json")) as f:
         return json.load(f)
+
+PKG = schematic()["package"]
+FORMER = schematic().get("moved_from", [])
+
+def local(path):
+    """A path as Git reports it, made relative to the project. None if it lies outside the project."""
+    if path.startswith(PREFIX):
+        return path[len(PREFIX):]
+    for old in FORMER:  # where the project lived earlier in this repository's history
+        if path.startswith(old):
+            return path[len(old):]
+    return None
 
 # ---- board: one card per ref, claimed by compare-and-swap ----
 def card_ref(cid):
@@ -134,7 +159,8 @@ def cmd_need(a):
 
 def changed_paths():
     out = git("status", "--porcelain", "-uall").stdout.splitlines()
-    return [l[3:].split(" -> ")[-1].strip('"') for l in out if l.strip()]
+    paths = [local(l[3:].split(" -> ")[-1].strip('"')) for l in out if l.strip()]
+    return [p for p in paths if p is not None]
 
 def cmd_commit(a):
     sha, card = read_card(a.card)
@@ -190,14 +216,14 @@ def cmd_done(a):
 
 def module_of(path):
     parts = path.split("/")
-    return parts[1] if len(parts) > 2 and parts[0] == "shop" else None
+    return parts[1] if len(parts) > 2 and parts[0] == PKG else None
 
 def cmd_check(a):
     s = schematic()
     arrows = {(x, y) for x, y in s["arrows"]}
     aspects = {m["id"] for m in s["modules"] if m["layer"] == "aspect"}
     bad = []
-    for dirpath, _, files in os.walk(os.path.join(ROOT, "shop")):
+    for dirpath, _, files in os.walk(os.path.join(ROOT, PKG)):
         for fn in files:
             if not fn.endswith(".py"):
                 continue
@@ -218,14 +244,14 @@ def cmd_check(a):
                 for name in names:
                     if name.split(".")[0] == "fakes":
                         bad.append("%s: imports a fake (%s)" % (rel, name))
-                    if not name.startswith("shop."):
+                    if not name.startswith(PKG + "."):
                         continue
                     target = name.split(".")[1]
                     if target == me:
                         continue
                     if target not in aspects and (me, target) not in arrows:
                         bad.append("%s: imports %s but the schematic has no arrow %s -> %s" % (rel, name, me, target))
-                    elif name != "shop.%s.interface" % target:
+                    elif name != "%s.%s.interface" % (PKG, target):
                         bad.append("%s: reaches behind the interface of %s (%s)" % (rel, target, name))
     cfg_path = os.path.join(ROOT, ".p8", "config.json")
     cap = json.load(open(cfg_path))["testing"]["cap_per_surface"] if os.path.exists(cfg_path) else None
@@ -252,9 +278,9 @@ def cmd_audit(a):
     for line in log.splitlines():
         if line.startswith("@@"):
             sha, author = line[2:].split("|")
-        elif line.strip() and author in boxes:
+        elif line.strip() and author in boxes and local(line) is not None:
             total += 1
-            if not any(in_box(line, c) for c in boxes[author]):
+            if not any(in_box(local(line), c) for c in boxes[author]):
                 leaks += 1
                 print("LEAK %s %s touched %s" % (sha, author, line))
     print("%d files committed by agents, %d outside their box" % (total, leaks))
@@ -301,13 +327,13 @@ def cmd_export_board(a):
     for line in git("log", "--name-only", "--format=@@%an").stdout.splitlines():
         if line.startswith("@@"):
             author = line[2:]
-        elif line.strip() and author in boxes and not any(in_box(line, c) for c in boxes[author]):
+        elif line.strip() and author in boxes and local(line) is not None and not any(in_box(local(line), c) for c in boxes[author]):
             leaks += 1
     waits = [e["waited"] for e in ev if e["kind"] == "commit"]
     words = {"claim": "claimed", "commit": "committed", "done": "closed", "need": "asked for something outside the box on",
              "occupied": "found someone already on"}
     print(json.dumps({
-        "project": os.path.basename(ROOT), "generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
+        "project": schematic().get("name", os.path.basename(ROOT)), "generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
         "columns": [{"status": "open", "name": "Open"}, {"status": "doing", "name": "In progress"}, {"status": "done", "name": "Done"}],
         "cards": out_cards,
         "agents": [{"name": n, "cards": [c["id"] for c in cs], "working": any(c["status"] == "doing" for c in cs)} for n, cs in sorted(boxes.items())],

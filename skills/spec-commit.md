@@ -10,7 +10,7 @@ A commit message says what the system must now do. It does not describe the edit
 <Two or three sentences on the behaviour, for a reader who has not seen the diff.>
 ```
 
-`./p8 commit` adds the `Card:`, `Agent:` and `Clauses:` lines for you.
+`p8 commit` adds the `Card:`, `Agent:` and `Clauses:` lines for you.
 
 ## Clauses
 

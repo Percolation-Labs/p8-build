@@ -25,7 +25,7 @@ Behaviour that an acceptance test already catches is not a risk. Do not test it 
 
 ## The cap
 
-- Each surface may have at most `cap_per_surface` gating tests. `./p8 check` fails over the cap.
+- Each surface may have at most `cap_per_surface` gating tests. `p8 check` fails over the cap.
 - Adding a test to a full surface means removing or merging another in the same commit.
 - A test earns its place by catching a planted fault that no other test catches. A test that catches nothing of its own is the first to go.
 - Every gating test names a live clause at the start of its docstring.
