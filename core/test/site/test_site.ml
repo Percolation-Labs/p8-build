@@ -17,7 +17,8 @@ let site_tests () =
       board = [ Result.get_ok (Jx.parse {|{"id":"stock","module":"stock","status":"doing","owner":"Bram"}|}) ];
       events = [ ev {|{"kind":"claim","t":1.0,"agent":"Bram","card":"stock"}|}; ev {|{"kind":"test","t":2.0,"agent":"Bram","module":"stock","rc":0,"secs":0.4}|};
           ev {|{"kind":"progress","t":2.5,"agent":"Bram","card":"stock","step":1,"of":3,"note":"first"}|};
-          ev {|{"kind":"progress","t":3.5,"agent":"Bram","card":"stock","step":2,"of":3,"note":"tables"}|} ];
+          ev {|{"kind":"progress","t":3.5,"agent":"Bram","card":"stock","step":2,"of":3,"note":"tables"}|};
+          ev {|{"kind":"progress","t":4.5,"agent":"Mia","card":"needs-store","step":1,"of":2,"note":"elsewhere"}|} ];
       trunk = [ { Git.sha = "a"; author = "Bram"; time = 10.; message = "" } ];
       clauses = Clause.of_commits [ ("a", "Clause: STK-1: one\nClause: STO-1: kept\nClause: STORY-1: a story\nClause: STK-2: gone\nSupersedes: STK-2") ];
       stages = [ Stage.run stage ];
@@ -35,7 +36,9 @@ let site_tests () =
   check "a module lists its live clauses, its tests and its fault score"
     (Jx.strings stock "clauses" = [ "STK-1" ] && Jx.strings stock "tests" = [ "tests/stock/test_contract.py::test_a" ]
     && Jx.to_line (Jx.field stock "faults") = {|{"planted":2,"caught":1}|} && Jx.field store "faults" = `Null);
-  check "a module has its recorded test runs" (Jx.to_line (Jx.field stock "test_runs") = {|{"runs":1,"last_secs":0.4,"last_rc":0}|});
+  check "a module has its recorded test runs, and the events carry every one of them"
+    (Jx.to_line (Jx.field stock "test_runs") = {|{"runs":1,"last_secs":0.4,"last_rc":0}|}
+    && List.map (fun r -> Jx.str r "module") (Jx.list (at [ "events" ]) "test_runs") = [ "stock" ]);
   check "arrows name both ends" (Jx.to_line (at [ "arrows" ]) = {|[{"from":"stock","to":"store"}]|});
   check "a card has its claim time and no done time" (Jx.float_opt (nth (at [ "cards" ]) 0) "claimed" = Some 1.0 && Jx.field (nth (at [ "cards" ]) 0) "done" = `Null);
   let taken = Result.get_ok (Jx.parse {|{"id":"needs-store","module":"store","status":"open","owner":null,"surface":["store","stock"],"title":"Needs on store"}|}) in
@@ -47,8 +50,10 @@ let site_tests () =
   check "a card missing from the board is open"
     (Jx.str (nth (Jx.field (Site.data { inputs with board = [] }) "cards") 0) "status" = "open");
   check "an agent has its activity" (Jx.to_line (nth (at [ "agents" ]) 0) = {|{"agent":"Bram","trunk_commits":1,"claims":1,"closed":0,"test_runs":1,"events":4,"last_seen":3.5}|});
-  check "a card carries the last progress recorded for it"
-    (Jx.to_line (Jx.field (nth (at [ "cards" ]) 0) "progress") = {|{"t":3.5,"agent":"Bram","card":"stock","step":2,"of":3,"note":"tables"}|});
+  check "SITE-40 a card carries the last progress recorded for it, and no card takes another card's"
+    (Jx.to_line (Jx.field (nth (at [ "cards" ]) 0) "progress") = {|{"t":3.5,"agent":"Bram","card":"stock","step":2,"of":3,"note":"tables"}|}
+    && Jx.to_line (Jx.field (List.nth (Jx.list (Site.data { inputs with board = inputs.board @ [ Result.get_ok (Jx.parse {|{"id":"needs-store","module":"store","status":"open"}|}) ] }) "cards") 1) "progress")
+       = {|{"t":4.5,"agent":"Mia","card":"needs-store","step":1,"of":2,"note":"elsewhere"}|});
   check "a card that names no surface works on its own module" (Jx.strings (nth (at [ "cards" ]) 0) "surface" = [ "stock" ]);
   let wide = Result.get_ok (Schematic.of_string ~default_name:"x" {|{"name":"w","package":"w","modules":[{"id":"a","name":"A","layer":"domain","prefix":"A"},{"id":"b","name":"B","layer":"domain","prefix":"B"}],"arrows":[],"cards":[{"id":"c","module":"a","title":"t","surface":["a","b"]}]}|}) in
   check "a card carries the surface the schematic names for it"
