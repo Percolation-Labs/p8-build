@@ -67,3 +67,10 @@ The acceptance story for P8 Build itself runs from the top: `python3 -m pytest t
 ## Not here yet
 
 - The schematic as a signed-off drawing.
+
+## Later
+
+This is the one place for work that is not on the board.
+
+- A database is an add-on. Everything is built from Git and that is pushed as far as it goes. A database may later make rebuilds fast or hold what Git cannot model. It is never the record.
+- One command starts a new project in a healthy process from the first commit: schematic first, exact jurisdiction, settings, caps, rules, the trunk build and the site.

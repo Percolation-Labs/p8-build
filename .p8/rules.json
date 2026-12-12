@@ -156,6 +156,13 @@
    "rule": "The coordinator holds no card that builds something.",
    "judge": "agent",
    "how": "List cards in play held by the coordinator. Each must be design, delivery or a postmortem."
+  },
+  {
+   "id": "R22",
+   "rule": "The process stays inside its own caps: rules, skills and lines per skill.",
+   "judge": "machine",
+   "check": "python3 -c \"import json,glob;c=json.load(open('.p8/config.json'))['process'];r=len(json.load(open('.p8/rules.json'))['rules']);s=glob.glob('skills/*.md');l=max(sum(1 for _ in open(f)) for f in s);print('ok' if r<=c['max_rules'] and len(s)<=c['max_skills'] and l<=c['max_skill_lines'] else 'over %d rules %d skills %d lines'%(r,len(s),l))\"",
+   "expect": "ok"
   }
  ]
 }
