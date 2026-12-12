@@ -1735,6 +1735,15 @@
     "skills"
    ],
    "accept": "A person watching the board sees a card answering one decision, and a card that runs past the minute cap is a fault about the work, not about how it was cut"
+  },
+  {
+   "id": "the-tool-judges-its-own-modules",
+   "module": "pack",
+   "title": "an import inside the tool is judged against the schematic like any other",
+   "surface": [
+    "pack"
+   ],
+   "accept": "A person reaching past a module's interface inside tools/ is told so by p8 check, with the file and the missing arrow named, exactly as in their own project"
   }
  ]
 }
