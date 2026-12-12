@@ -66,3 +66,31 @@ def test_two_devices_share_one_board(tmp_path):
     assert "occupied by Ada" in p8(b, "claim", "store", "--agent", "Bram", ok=False)
     p8(b, "claim", "orders", "--agent", "Bram")
     assert "Bram" in p8(a, "board")
+
+
+def test_settings_are_enforced(tmp_path):
+    """STORY-4: a setting is a choice the team makes and the tool enforces, starting with pull requests."""
+    origin, a = str(tmp_path / "origin.git"), str(tmp_path / "a")
+    _git(str(tmp_path), "init", "-q", "--bare", "-b", "main", origin)
+    p8(str(tmp_path), "init", a, "--package", "demo", "--modules", "store")
+    assert "delivery.pull_requests = true" in p8(a, "settings")
+    _git(a, "add", "-A"); _git(a, "commit", "-q", "-m", "design")
+    _git(a, "remote", "add", "origin", origin)
+    _git(a, "push", "-q", "origin", "main")  # the first push creates main and is allowed
+    with open(os.path.join(a, "README.md"), "a") as f:
+        f.write("more\n")
+    _git(a, "commit", "-q", "-am", "more")
+    r = subprocess.run(["git", "push", "origin", "main"], cwd=a, capture_output=True, text=True)
+    assert r.returncode != 0 and "pull request" in r.stderr
+    adr = str(tmp_path / "adr.md")
+    with open(adr, "w") as f:
+        f.write("## Context\nwhy\n## Decision\nwhat\n## Consequences\n\n## Alternatives rejected\nnone\n")
+    assert "Consequences" in subprocess.run([sys.executable, P8, "pr", "more", "--title", "ADR: more", "--adr", adr], cwd=a, capture_output=True, text=True).stderr
+    with open(adr, "w") as f:
+        f.write("## Context\nwhy\n## Decision\nwhat\n## Consequences\nthis\n## Alternatives rejected\nnone\n")
+    assert "pushed pr/more" in p8(a, "pr", "more", "--title", "ADR: more", "--adr", adr)
+    p8(a, "set", "testing.mode", "sometimes", ok=False)  # not one of the choices
+    p8(a, "set", "testing.mode", "after-interfaces")
+    p8(a, "set", "delivery.pull_requests", "false")
+    _git(a, "commit", "-q", "-am", "settings")
+    _git(a, "push", "-q", "origin", "main")  # allowed once a person has chosen it

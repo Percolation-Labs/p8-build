@@ -4,11 +4,19 @@ A pull request records a decision that shapes the system. A reviewer reads the d
 
 ## When one is needed
 
-- Any change to an `interface.py`.
-- Any change to `.p8/schematic.json`: a new box, a new arrow, a removed arrow.
-- Any clause that is superseded.
+Read the setting `delivery.pull_requests` with `p8 settings`.
 
-A change that stays inside one box and keeps its contract needs no ADR. It goes straight to trunk.
+**true** (the default)
+
+- Nothing is pushed to main on origin. The pre-push hook refuses it.
+- Work is committed in the workspace as usual and delivered with `p8 pr <name> --title "ADR: <the decision>" --adr <file>`. That pushes a branch and prints the link to open the pull request.
+- Every pull request is an ADR. For work that stays inside one box and keeps its contract the ADR is short. For a change to an interface, to the schematic or to a clause it is full.
+- Merge with a merge commit, so the workspace can follow main without rewriting history.
+
+**false**
+
+- Work inside one box that keeps its contract is pushed straight to main.
+- A change to an `interface.py`, to `.p8/schematic.json` or a superseded clause still gets an ADR, as a file in `adr/`.
 
 ## Shape
 
@@ -28,4 +36,4 @@ Which boxes are affected and which clauses are added or superseded.
 What else was considered and why it lost.
 ```
 
-In this v0 there is no hosted pull request. An ADR is a file in `adr/` committed by the design stage.
+`p8 pr` refuses a title that does not start with `ADR: ` and a body with any of the four sections missing or empty.
