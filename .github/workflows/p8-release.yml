@@ -117,17 +117,19 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       P8_VERSION: ${{ needs.plan.outputs.version }}
-      # The acceptance runs as a stranger with a home of its own, so nothing it needs may sit under this
-      # runner's home: the browsers go to a path named here, and pytest to the system python, never a user site.
-      PLAYWRIGHT_BROWSERS_PATH: ${{ runner.tool_cache }}/ms-playwright
     steps:
       - uses: actions/checkout@v4
 
       # What the install itself says a machine needs: git and a python3 with pytest. The page of item 10 is
       # read with Playwright's chromium. Each is checked here, with a home of its own, so a missing one is
       # named before the acceptance runs instead of reading as a failed item.
+      # The acceptance runs as a stranger with a home of its own, so nothing it needs may sit under this
+      # runner's home: the browsers go to the tool cache, named through the environment because the runner
+      # context is not one a job's env may read, and pytest to the python3 on PATH, never a user site.
       - name: What a stranger's machine needs
         run: |
+          echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TOOL_CACHE/ms-playwright" >> "$GITHUB_ENV"
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TOOL_CACHE/ms-playwright"
           sudo -n python3 -m pip install --quiet --break-system-packages pytest \
             || python3 -m pip install --quiet --break-system-packages pytest
           npm install --global --no-fund --no-audit playwright@1.49.1
