@@ -1,23 +1,81 @@
-"""The command line: every command with its arguments, and the one place they are parsed.
+"""The command line: every command with its arguments, and the one place they are parsed."""
+from __future__ import annotations
 
-Uses: gitio, settings, sync, clauses, check, claim, delivery, heliograph, export.
+import argparse
+from typing import Callable
 
-The interface of this module. The bodies still live in tools/p8.py and move here in the next commit.
+from p8lib.gitio import Args, Json
+from p8lib.settings import cmd_set, cmd_settings
+from p8lib.sync import cmd_sync
+from p8lib.clauses import cmd_clauses
+from p8lib.check import cmd_check
+from p8lib.claim import (
+    cmd_audit, cmd_board, cmd_claim, cmd_commit, cmd_decide, cmd_delta, cmd_done, cmd_extend, cmd_init_board, cmd_need,
+    cmd_park, cmd_roadmap, cmd_test, cmd_who)
+from p8lib.delivery import cmd_find_break, cmd_follow, cmd_guard, cmd_pr, cmd_verify
+from p8lib.heliograph import cmd_hear, cmd_progress, cmd_say
+from p8lib.export import cmd_events, cmd_export_board, cmd_retro
 
-    board_commands() -> list[Command]
-        The board: cards, boxes and what agents do on them.
-    bus_commands() -> list[Command]
-        Heliograph: the record channel and the signal channel.
-    trunk_commands() -> list[Command]
-        The trunk: checks, clauses, settings and delivery.
-    main() -> None
-        Read the command line and run the command it names.
-"""
-from p8 import (  # noqa: F401
-    Option,
-    Command,
-    A,
-    board_commands,
-    bus_commands,
-    trunk_commands,
-    main)
+Option = tuple[str, dict[str, Json]]  # one argument of a command, as argparse takes it
+
+Command = tuple[str, Callable[[Args], None], list[Option]]
+
+A: Option = ("--agent", {"required": True})
+
+def board_commands() -> list[Command]:
+    """The board: cards, boxes and what agents do on them."""
+    return [
+        ("init-board", cmd_init_board, []),
+        ("board", cmd_board, []),
+        ("park", cmd_park, [("card", {}), ("--why", {"required": True})]),
+        ("roadmap", cmd_roadmap, []),
+        ("claim", cmd_claim, [("card", {}), A]),
+        ("extend", cmd_extend, [("card", {}), ("module", {}), A, ("--why", {"required": True})]),
+        ("who", cmd_who, [("path", {})]),
+        ("delta", cmd_delta, [("--agent", {"default": None})]),
+        ("need", cmd_need, [("path", {}), A, ("--why", {"required": True})]),
+        ("commit", cmd_commit, [("card", {}), A, ("-m", {"dest": "message", "required": True}), ("--clauses", {"default": ""})]),
+        ("test", cmd_test, [("module", {}), A]),
+        ("done", cmd_done, [("card", {}), A]),
+        ("decide", cmd_decide, [A, ("--what", {"required": True}), ("--why", {"required": True})]),
+        ("retro", cmd_retro, [("--close", {"action": "store_true"})]),
+        ("sync", cmd_sync, []),
+        ("export-board", cmd_export_board, []),
+        ("events", cmd_events, []),
+        ("audit", cmd_audit, []),
+    ]
+
+def bus_commands() -> list[Command]:
+    """Heliograph: the record channel and the signal channel."""
+    return [
+        ("say", cmd_say, [("kind", {}), A, ("--text", {"default": ""}), ("--to", {"default": None}), ("--card", {"default": None}), ("fields", {"nargs": "*"})]),
+        ("hear", cmd_hear, [("--kind", {"default": None}), ("--to", {"default": None}), ("--last", {"type": int, "default": 20})]),
+        ("progress", cmd_progress, [("card", {}), A, ("--step", {"type": int, "required": True}), ("--of", {"type": int, "required": True}), ("--note", {"default": ""})]),
+    ]
+
+def trunk_commands() -> list[Command]:
+    """The trunk: checks, clauses, settings and delivery."""
+    return [
+        ("check", cmd_check, []),
+        ("clauses", cmd_clauses, []),
+        ("find-break", cmd_find_break, [("--good", {"default": None}), ("--tests", {"default": "tests"})]),
+        ("follow", cmd_follow, []),
+        ("verify", cmd_verify, [("--agent", {"default": "p8"})]),
+        ("settings", cmd_settings, []),
+        ("set", cmd_set, [("key", {}), ("value", {})]),
+        ("guard", cmd_guard, []),
+        ("pr", cmd_pr, [("name", {}), ("--title", {"required": True}), ("--body", {"required": True})]),
+    ]
+
+def main() -> None:
+    """Read the command line and run the command it names."""
+    p = argparse.ArgumentParser(prog="p8")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    for name, fn, options in board_commands() + bus_commands() + trunk_commands():
+        doc = " ".join((fn.__doc__ or "").split())  # a command explains itself once, in its docstring
+        sp = sub.add_parser(name, help=doc.split(". ")[0], description=doc)
+        for arg, kw in options:
+            sp.add_argument(arg, **kw)
+        sp.set_defaults(fn=fn)
+    a = p.parse_args()
+    a.fn(a)
