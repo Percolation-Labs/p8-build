@@ -4,8 +4,8 @@
    "agent": "Eli",
    "card": "culprit-and-stale-needs",
    "claimed": 1797101578.296,
-   "last_sign_minutes_ago": 1.3,
-   "minutes_in_hand": 6.2,
+   "last_sign_minutes_ago": 1.5,
+   "minutes_in_hand": 6.4,
    "minutes_left": null,
    "module": "trunk",
    "note": "committed 5d866e9, verifying",
@@ -25,14 +25,14 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 11.6,
-   "minutes_in_hand": 84.5,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 84.6,
    "minutes_left": null,
    "module": "ci",
    "note": "waiting on a dispatch I may not send",
    "of": 3,
    "reason": "its need on tools/p8lib/check/__init__.py is unanswered",
-   "state": "blocked",
+   "state": "working",
    "step": 3,
    "surface": [
     "ci"
@@ -42,8 +42,8 @@
    "agent": "Fay",
    "card": "minutes-and-git-starts",
    "claimed": 1797101819.888,
-   "last_sign_minutes_ago": 0.1,
-   "minutes_in_hand": 2.2,
+   "last_sign_minutes_ago": 0.2,
+   "minutes_in_hand": 2.4,
    "minutes_left": null,
    "module": "tool-record",
    "note": null,
@@ -62,8 +62,8 @@
    "agent": "Cy",
    "card": "workflows-and-single-reads",
    "claimed": 1797101585.42,
-   "last_sign_minutes_ago": 2.9,
-   "minutes_in_hand": 6.1,
+   "last_sign_minutes_ago": 3.1,
+   "minutes_in_hand": 6.3,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "needs taken, files opening",
@@ -84,7 +84,7 @@
  ],
  "needs_unclaimed": {
   "count": 5,
-  "oldest_minutes": 193.1
+  "oldest_minutes": 193.2
  },
  "open_unheld": [],
  "project": "p8-build",
@@ -94,9 +94,10 @@
   "subject": "trunk: a traced commit Git cannot read is named as unreadable, never as a break nobody owns"
  },
  "working": [
+  "Abe",
   "Cy",
   "Eli"
  ],
- "written": 1797101953.2,
- "written_at": "2026-12-12 18:59:13 UTC"
+ "written": 1797101963.7,
+ "written_at": "2026-12-12 18:59:23 UTC"
 }
