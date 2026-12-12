@@ -13,13 +13,13 @@
 :root {
   --bg: #f6f6f3; --panel: #ffffff; --ink: #1c1d1f; --soft: #5d6066; --line: #cfd1d4;
   --open: #e4e5e7; --open-ink: #33363b; --doing: #f6d98a; --doing-ink: #4a3600;
-  --done: #b9e3c2; --done-ink: #0d3f1c; --none: #ffffff; --bad: #b3261e; --good: #1b6e33; --pick: #2456c7;
+  --done: #b9e3c2; --done-ink: #0d3f1c; --none: #ffffff; --bad: #b3261e; --good: #1b6e33; --pick: #2456c7; --by: #b8560f;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #131416; --panel: #1d1f22; --ink: #e9eaec; --soft: #a2a6ad; --line: #3a3d42;
     --open: #34373c; --open-ink: #e3e4e6; --doing: #6b5210; --doing-ink: #ffeebd;
-    --done: #1f5230; --done-ink: #d5f3dc; --none: #1d1f22; --bad: #ff8a80; --good: #7ddc97; --pick: #8fb0ff;
+    --done: #1f5230; --done-ink: #d5f3dc; --none: #1d1f22; --bad: #ff8a80; --good: #7ddc97; --pick: #8fb0ff; --by: #ffab6b;
   }
 }
 * { box-sizing: border-box; }
@@ -38,31 +38,47 @@ section { background: var(--panel); border: 1px solid var(--line); border-radius
 .top section { margin: 0; }
 @media (min-width: 1000px) { .top { grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr); align-items: start; } }
 #drawing svg { display: block; width: 100%; height: auto; }
-svg text { fill: var(--ink); font: 13px system-ui, -apple-system, "Segoe UI", sans-serif; }
-svg .tier { fill: var(--soft); font-size: 12px; }
+svg text { fill: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13px; }
+svg .name { font-weight: 600; }
+svg .tier { fill: var(--soft); font-size: 12px; text-transform: capitalize; }
 svg .who { font-size: 12px; }
 svg .box rect { stroke: var(--soft); stroke-width: 1.2; }
 svg .box, svg .arrow { cursor: pointer; }
 svg .box.open rect { fill: var(--open); } svg .box.open text { fill: var(--open-ink); }
 svg .box.doing rect { fill: var(--doing); } svg .box.doing text { fill: var(--doing-ink); }
 svg .box.done rect { fill: var(--done); } svg .box.done text { fill: var(--done-ink); }
-svg .box.none rect { fill: var(--none); stroke-dasharray: 4 3; }
-svg .arrow .seen { stroke: var(--soft); stroke-width: 1.6; fill: none; }
-svg .arrow .hit { stroke: transparent; stroke-width: 26; fill: none; }
-svg .arrow .head { fill: var(--soft); }
-svg .picked rect { stroke: var(--pick); stroke-width: 3.5; }
-svg .picked .seen { stroke: var(--pick); stroke-width: 3.5; }
-svg .picked .head { fill: var(--pick); }
-svg a:focus { outline: none; } svg a:focus-visible rect, svg a:focus-visible .seen { stroke: var(--pick); stroke-width: 3.5; }
+svg .box.none rect, svg .box.parked rect { fill: var(--none); stroke-dasharray: 4 3; }
+svg .box.none .who, svg .box.parked .who { fill: var(--soft); }
+/* Arrows are faint until a box is in play. Then its arrows out and in are drawn strong, in two colours. */
+svg .arrow .seen { stroke: var(--soft); stroke-width: 1.2; fill: none; opacity: 0.28; }
+svg .arrow .hit { stroke: transparent; stroke-width: 12; fill: none; }
+svg .arrow .head { fill: var(--soft); opacity: 0.28; }
+svg.focused .arrow .seen, svg.focused .arrow .head { opacity: 0.07; }
+svg.focused .box { opacity: 0.45; }
+svg.focused .box.picked, svg.focused .box.uses, svg.focused .box.usedby { opacity: 1; }
+svg .arrow.uses .seen, svg .arrow.usedby .seen { stroke-width: 2.4; opacity: 1; }
+svg .arrow.uses .head, svg .arrow.usedby .head { opacity: 1; }
+svg .arrow.uses .seen { stroke: var(--pick); } svg .arrow.uses .head { fill: var(--pick); }
+svg .arrow.usedby .seen { stroke: var(--by); } svg .arrow.usedby .head { fill: var(--by); }
+svg .box.picked rect { stroke: var(--ink); stroke-width: 3; stroke-dasharray: none; }
+svg .box.uses rect { stroke: var(--pick); stroke-width: 3; stroke-dasharray: none; }
+svg .box.usedby rect { stroke: var(--by); stroke-width: 3; stroke-dasharray: none; }
+svg a:focus { outline: none; } svg a:focus-visible rect { stroke: var(--ink); stroke-width: 3; }
+.swatch { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 5px; background: var(--pick); }
+.swatch.by { background: var(--by); }
+.uses-line { border-left: 3px solid var(--pick); padding-left: 8px; }
+.usedby-line { border-left: 3px solid var(--by); padding-left: 8px; }
 .key { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; }
 .chip { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--line); }
 .chip.open { background: var(--open); color: var(--open-ink); }
 .chip.doing { background: var(--doing); color: var(--doing-ink); }
 .chip.done { background: var(--done); color: var(--done-ink); }
+.chip.parked, .chip.none { border-style: dashed; color: var(--soft); }
 .chip.PASS { color: var(--good); border-color: var(--good); }
 .chip.FAIL { color: var(--bad); border-color: var(--bad); }
 .board { display: grid; gap: 12px; grid-template-columns: 1fr; }
-@media (min-width: 720px) { .board { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 720px) { .board { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); align-items: start; } }
+.cap::first-letter { text-transform: uppercase; }
 .column { border: 1px solid var(--line); border-radius: 8px; padding: 10px; min-height: 70px; }
 .card { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: var(--bg);
   border: 1px solid var(--line); border-radius: 6px; padding: 12px; margin-top: 8px; min-height: 48px; cursor: pointer; }
@@ -75,6 +91,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .scroll { overflow-x: auto; }
 .scroll table { min-width: 520px; }
 ul { margin: 0; padding-left: 20px; }
+ul.plain { list-style: none; padding-left: 0; }
 li { margin: 3px 0; }
 code, pre { font: 0.85rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 pre { margin: 0; overflow-x: auto; }
@@ -96,7 +113,7 @@ del { color: var(--soft); }
     </section>
     <section aria-live="polite">
       <h2 id="detail-title">Details</h2>
-      <div id="detail"><p class="empty">Tap a box or an arrow.</p></div>
+      <div id="detail"><p class="empty">Tap a box to see what it uses and what uses it.</p></div>
     </section>
   </div>
   <section><h2>Board</h2><div class="board" id="board"></div></section>
@@ -115,6 +132,7 @@ del { color: var(--soft); }
   var D = window.P8_DATA;
   var SVG = "http://www.w3.org/2000/svg";
   var picked = null; // {kind: "box" | "arrow", key: string}
+  var hover = null; // the id of the box under the pointer
 
   // ---- small helpers. Text always goes in as text, never as markup.
   function el(tag, attrs, kids) {
@@ -146,7 +164,7 @@ del { color: var(--soft); }
   function chip(word) { return el("span", { class: "chip " + word, text: STATUS[word] || word }); }
   function when(t) { return t ? new Date(t * 1000).toISOString().slice(0, 16).replace("T", " ") + " UTC" : "-"; }
   function secs(s) { return s === null || s === undefined ? "-" : (s < 120 ? s.toFixed(1) + " s" : (s / 60).toFixed(1) + " min"); }
-  var STATUS = { open: "open", doing: "in progress", done: "done", none: "no card" };
+  var STATUS = { open: "open", doing: "in progress", done: "done", parked: "parked", none: "no card" };
 
   if (!D) {
     fill("main", [el("section", {}, [el("p", { text: "No data. This page reads data.js from its own folder. Run p8b site, or p8b build, to write it." })])]);
@@ -166,10 +184,11 @@ del { color: var(--soft); }
     }));
   }
 
-  // ---- the schematic, drawn from the data. Rows are tiers, in the order the schematic gives them.
-  // A module with no tier goes in a last row under the name of its layer.
+  // ---- the schematic, drawn from the data. Rows are tiers, in the order the schematic gives them,
+  // then layers from the top of the design down. A row too long for the page wraps onto more lines.
+  var LAYERS = ["composition", "domain", "utility", "aspect", "group"];
   function rows() {
-    var names = D.project.tiers.slice(), byRow = {};
+    var names = D.project.tiers.concat(LAYERS), byRow = {};
     D.modules.forEach(function (m) {
       var row = m.tier || m.layer || "other";
       if (names.indexOf(row) < 0) names.push(row);
@@ -178,37 +197,60 @@ del { color: var(--soft); }
     return names.filter(function (n) { return byRow[n]; }).map(function (n) { return { name: n, modules: byRow[n] }; });
   }
 
+  // A module may have several cards. Its box takes the most active state among them. A parked card colours nothing.
+  function cardsOf(id) { return D.cards.filter(function (c) { return c.module === id; }); }
+  function moduleState(id) {
+    var cs = cardsOf(id), n = {};
+    cs.forEach(function (c) { n[c.status] = (n[c.status] || 0) + 1; });
+    var owners = cs.filter(function (c) { return c.status === "doing" && c.owner; }).map(function (c) { return c.owner; });
+    if (!cs.length) return { status: "none", words: "no card" };
+    if (n.doing) return { status: "doing", words: owners.length === 1 ? owners[0] : n.doing + " in progress" };
+    if (n.open) return { status: "open", words: n.open + " open" };
+    if (n.done) return { status: "done", words: cs.length === 1 ? "done" : n.done + " done" };
+    return { status: n.parked ? "parked" : "none", words: n.parked ? "parked" : Object.keys(n).join(", ") };
+  }
+
+  // What a module uses and what uses it, read off the arrows.
+  function uses(id) { return D.arrows.filter(function (a) { return a.from === id; }).map(function (a) { return a.to; }); }
+  function usedBy(id) { return D.arrows.filter(function (a) { return a.to === id; }).map(function (a) { return a.from; }); }
+  function names(ids) { return ids.length ? ids.map(function (i) { return moduleById[i] ? moduleById[i].name : i; }).join(", ") : "nothing"; }
+  // An aspect is open to every module, so an arrow to one says nothing and is not drawn.
+  function drawn(ar) { return [ar.from, ar.to].every(function (i) { return moduleById[i] && moduleById[i].layer !== "aspect"; }); }
+
+  var BOX = { h: 58, min: 108, max: 176, arc: 34, rowGap: 30, pad: 6 };
   function layout(width) {
-    var W = Math.max(320, width), label = 14, top = 66, // room above the first row for arrows that arc over it
-        gapY = 74, boxH = 62, at = {};
-    var widest = Math.max.apply(null, rows().map(function (r) { return r.modules.length; }));
-    var gapX = W < 520 ? 12 : 36;
-    var boxW = Math.min(190, (W - label - gapX * (widest + 1)) / widest);
-    rows().forEach(function (r, ri) {
-      var n = r.modules.length, span = n * boxW + (n - 1) * gapX, x0 = label + (W - label - span) / 2;
-      r.modules.forEach(function (m, i) {
-        at[m.id] = { x: x0 + i * (boxW + gapX), y: top + ri * (boxH + gapY), w: boxW, h: boxH, row: ri };
-      });
+    var W = Math.max(320, width), gapX = W < 520 ? 10 : 18, at = {}, labels = [], y = 0, lineNo = 0;
+    var per = Math.max(1, Math.floor((W - 2 * BOX.pad + gapX) / (BOX.min + gapX)));
+    var widest = Math.min(per, Math.max.apply(null, rows().map(function (r) { return r.modules.length; })));
+    var boxW = Math.min(BOX.max, (W - 2 * BOX.pad - gapX * (widest - 1)) / widest);
+    rows().forEach(function (r) {
+      labels.push({ name: r.name, y: y + 14 });
+      var each = Math.ceil(r.modules.length / Math.ceil(r.modules.length / per)); // wrapped lines are kept even
+      for (var i = 0; i < r.modules.length; i += each) {
+        var some = r.modules.slice(i, i + each), x0 = (W - some.length * boxW - (some.length - 1) * gapX) / 2;
+        y += BOX.arc; // room above each line for the arrows that arc along it
+        some.forEach(function (m, k) { at[m.id] = { x: x0 + k * (boxW + gapX), y: y, w: boxW, h: BOX.h, row: lineNo }; });
+        y += BOX.h; lineNo += 1;
+      }
+      y += BOX.rowGap;
     });
-    return { W: W, H: top + rows().length * (boxH + gapY) - gapY + 16, at: at, boxH: boxH, gapY: gapY, top: top };
+    return { W: W, H: y - BOX.rowGap + 8, at: at, labels: labels };
   }
 
-  // The point where the line from the middle of box a towards the middle of box b leaves box a.
-  function edge(a, b) {
-    var ax = a.x + a.w / 2, ay = a.y + a.h / 2, dx = b.x + b.w / 2 - ax, dy = b.y + b.h / 2 - ay;
-    var s = Math.min(dx ? (a.w / 2) / Math.abs(dx) : Infinity, dy ? (a.h / 2) / Math.abs(dy) : Infinity);
-    return { x: ax + dx * s, y: ay + dy * s };
+  // An arrow leaves the side of a box that faces the other box, a little towards it, so arrows fan out and do not pile up.
+  function port(a, b, W) {
+    var lean = Math.max(-1, Math.min(1, (b.x - a.x) / (W / 2)));
+    return { x: a.x + a.w / 2 + lean * a.w * 0.36, y: b.row > a.row ? a.y + a.h : a.y };
   }
-
-  function arrowPath(a, b, L) {
+  function arrowPath(a, b, W) {
+    var p = port(a, b, W), q = port(b, a, W);
     if (a.row !== b.row) {
-      var p = edge(a, b), q = edge(b, a);
-      return { d: "M" + p.x + " " + p.y + " L" + q.x + " " + q.y, tip: q, from: p };
+      var k = Math.max(24, Math.abs(q.y - p.y) / 2), s = q.y > p.y ? 1 : -1, c = { x: q.x, y: q.y - s * k };
+      return { d: "M" + p.x + " " + p.y + " C" + p.x + " " + (p.y + s * k) + " " + c.x + " " + c.y + " " + q.x + " " + q.y, tip: q, from: c };
     }
-    // Two boxes in one row: the arrow arcs over the row, clear of any box between them.
-    var x1 = a.x + a.w / 2, x2 = b.x + b.w / 2, y = a.y, lift = Math.min(L.gapY - 26, 22 + Math.abs(x2 - x1) / 9);
-    var c = { x: (x1 + x2) / 2, y: y - lift * 2 };
-    return { d: "M" + x1 + " " + y + " Q" + c.x + " " + c.y + " " + x2 + " " + y, tip: { x: x2, y: y }, from: c };
+    // Two boxes on one line: the arrow arcs over the line, clear of any box between them.
+    var lift = Math.min(BOX.arc - 4, 12 + Math.abs(q.x - p.x) / 14), m = { x: (p.x + q.x) / 2, y: a.y - lift * 1.3 };
+    return { d: "M" + p.x + " " + a.y + " Q" + m.x + " " + m.y + " " + q.x + " " + a.y, tip: { x: q.x, y: a.y }, from: m };
   }
 
   function head(tip, from) {
@@ -219,58 +261,88 @@ del { color: var(--soft); }
 
   function link(kind, key, label, cls, kids) {
     var a = svg("a", { class: cls, tabindex: "0", role: "button", "aria-label": label, "data-kind": kind, "data-key": key }, kids);
-    function go(e) { e.preventDefault(); pick(kind, key); }
+    function go(e) { e.preventDefault(); e.stopPropagation(); pick(kind, key); }
     a.addEventListener("click", go);
     a.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") go(e); });
+    if (kind === "box") {
+      a.addEventListener("mouseenter", function () { hover = key; mark(); });
+      a.addEventListener("mouseleave", function () { hover = null; mark(); });
+    }
     return a;
   }
 
-  function clip(words, width) { var max = Math.max(4, Math.floor(width / 7.4)); return words.length > max ? words.slice(0, max - 1) + "…" : words; }
+  // A name is never cut. It is set on one line if it fits, on two if it breaks at a space, and smaller if it must be.
+  function fit(words, width) {
+    for (var size = 13; size >= 9; size -= 1) {
+      var max = Math.floor(width / (size * 0.6)), cut = words.lastIndexOf(" ", max);
+      if (words.length <= max) return { size: size, lines: [words] };
+      if (cut > 0 && words.length - cut - 1 <= max) return { size: size, lines: [words.slice(0, cut), words.slice(cut + 1)] };
+    }
+    return { size: 9, lines: [words] };
+  }
+  function label(words, cx, y, width, cls) {
+    var f = fit(words, width), t = svg("text", { class: cls, "text-anchor": "middle", "font-size": f.size });
+    f.lines.forEach(function (l, i) { t.appendChild(svg("tspan", { x: cx, y: y + (i - (f.lines.length - 1) / 2) * (f.size + 2), text: l })); });
+    return t;
+  }
 
+  function box(m, b) {
+    var st = moduleState(m.id), cx = b.x + b.w / 2, two = fit(m.name, b.w - 10).lines.length > 1 ? 1 : 0;
+    return link("box", m.id, m.name + ", " + st.words, "box " + (STATUS[st.status] ? st.status : "none"), [
+      svg("rect", { x: b.x, y: b.y, width: b.w, height: b.h, rx: 6 }),
+      label(m.name, cx, b.y + 24 - 4 * two, b.w - 10, "name"), label(st.words, cx, b.y + 46 + 4 * two, b.w - 10, "who")]);
+  }
+
+  // Arrows sit under the boxes while faint. mark() lifts the ones in play above the boxes.
   function draw() {
     var host = document.getElementById("drawing"), L = layout(host.clientWidth || 800);
-    var root = svg("svg", { viewBox: "0 0 " + L.W + " " + L.H, role: "group", "aria-label": "Schematic of " + D.project.name });
-    rows().forEach(function (r, ri) {
-      root.appendChild(svg("text", { class: "tier", x: 4, y: L.top + ri * (L.boxH + L.gapY) - 10, text: r.name }));
-    });
-    D.arrows.forEach(function (ar) {
-      var a = L.at[ar.from], b = L.at[ar.to];
-      if (!a || !b) return;
-      var p = arrowPath(a, b, L), key = ar.from + ">" + ar.to;
-      root.appendChild(link("arrow", key, ar.from + " depends on " + ar.to, "arrow", [
+    var under = svg("g", { id: "under" }), boxes = svg("g", {}), over = svg("g", { id: "over" });
+    var root = svg("svg", { viewBox: "0 0 " + L.W + " " + L.H, role: "group", "aria-label": "Schematic of " + D.project.name }, [under, boxes, over]);
+    L.labels.forEach(function (l) { root.insertBefore(svg("text", { class: "tier", x: 2, y: l.y, text: l.name }), under); });
+    D.arrows.filter(drawn).forEach(function (ar) {
+      var p = arrowPath(L.at[ar.from], L.at[ar.to], L.W);
+      under.appendChild(link("arrow", ar.from + ">" + ar.to, ar.from + " uses " + ar.to, "arrow", [
         svg("path", { class: "seen", d: p.d }), head(p.tip, p.from), svg("path", { class: "hit", d: p.d })]));
     });
-    D.modules.forEach(function (m) {
-      var b = L.at[m.id], status = m.status || "none", cx = b.x + b.w / 2;
-      var who = m.card ? (m.owner || "unclaimed") + ", " + STATUS[status] : m.layer;
-      root.appendChild(link("box", m.id, m.name + ", " + who, "box " + status, [
-        svg("rect", { x: b.x, y: b.y, width: b.w, height: b.h, rx: 6 }),
-        svg("text", { x: cx, y: b.y + 26, "text-anchor": "middle", "font-weight": "600", text: clip(m.name, b.w - 8) }),
-        svg("text", { class: "who", x: cx, y: b.y + 46, "text-anchor": "middle", text: clip(who, b.w - 8) })]));
-    });
+    D.modules.forEach(function (m) { boxes.appendChild(box(m, L.at[m.id])); });
+    root.addEventListener("click", function () { picked = null; mark(); });
     host.replaceChildren(root);
     mark();
   }
 
+  // The box in play is the one under the pointer, else the one tapped. Its arrows out are "uses", its arrows in are "used by".
   function mark() {
+    var arrow = !hover && picked && picked.kind === "arrow" ? picked.key.split(">") : null;
+    var me = hover || (picked && picked.kind === "box" ? picked.key : null);
+    var out = me ? uses(me) : arrow ? [arrow[1]] : [], into = me ? usedBy(me) : arrow ? [arrow[0]] : [];
+    var svgRoot = document.querySelector("#drawing svg"), under = document.getElementById("under"), over = document.getElementById("over");
+    svgRoot.classList.toggle("focused", !!(me || arrow));
     document.querySelectorAll("#drawing a").forEach(function (a) {
-      var on = picked && a.getAttribute("data-kind") === picked.kind && a.getAttribute("data-key") === picked.key;
-      a.classList.toggle("picked", !!on);
+      var key = a.getAttribute("data-key"), ends = key.split(">"), isBox = a.getAttribute("data-kind") === "box";
+      var isOut = isBox ? out.indexOf(key) >= 0 : (me ? ends[0] === me : !!arrow && key === arrow.join(">"));
+      var isIn = isBox ? into.indexOf(key) >= 0 : (!!me && ends[1] === me);
+      a.classList.toggle("picked", isBox && key === me);
+      a.classList.toggle("uses", isOut);
+      a.classList.toggle("usedby", isIn && !isOut);
+      if (!isBox) (isOut || isIn ? over : under).appendChild(a);
     });
   }
 
   // ---- details of what was tapped
   function line(name, value) { return el("p", {}, [el("span", { class: "soft", text: name + ": " }), value]); }
 
+  function cardLine(card) {
+    return el("li", {}, [chip(card.status), " " + card.title + " ", el("span", { class: "soft small", text: card.id + ", " + (card.owner || "nobody") +
+      (card.claimed ? ", claimed " + when(card.claimed) : "") + (card.secs !== null ? ", took " + secs(card.secs) : "") })]);
+  }
+
   function boxDetail(m) {
-    var card = m.card ? cardById[m.card] : null, runs = m.test_runs || {}, kids = [];
+    var cards = cardsOf(m.id), runs = m.test_runs || {}, kids = [];
     kids.push(line("Module", m.id + " (" + m.layer + (m.tier ? ", tier " + m.tier : "") + ")"));
-    if (card) {
-      kids.push(line("Card", card.title));
-      kids.push(el("p", {}, [el("span", { class: "soft", text: "Owner: " }), (card.owner || "nobody") + " ", chip(card.status)]));
-      kids.push(line("Claimed", when(card.claimed) + ", closed " + when(card.done) + (card.secs !== null ? ", " + secs(card.secs) : "")));
-      kids.push(line("Box", card.box.join(", ")));
-    } else kids.push(line("Card", "none. This module belongs to the design stage."));
+    kids.push(el("p", { class: "uses-line" }, [el("span", { class: "soft", text: "Uses: " }), names(uses(m.id))]));
+    kids.push(el("p", { class: "usedby-line" }, [el("span", { class: "soft", text: "Used by: " }), names(usedBy(m.id))]));
+    kids.push(el("h3", { text: "Cards" }));
+    kids.push(cards.length ? el("ul", { class: "plain" }, cards.map(cardLine)) : empty("None. This module belongs to the design stage."));
     kids.push(el("h3", { text: "Clauses" }), clauseList(m.clauses));
     kids.push(el("h3", { text: "Tests" }));
     kids.push(line("Recorded runs", runs.runs ? runs.runs + ", last " + (runs.last_rc === 0 ? "passed" : "failed") + " in " + secs(runs.last_secs) : "none"));
@@ -283,10 +355,9 @@ del { color: var(--soft); }
 
   function arrowDetail(key) {
     var ids = key.split(">"), a = moduleById[ids[0]], b = moduleById[ids[1]];
-    return { title: a.name + " depends on " + b.name, kids: [
+    return { title: a.name + " uses " + b.name, kids: [
       el("p", { text: a.name + " may import the interface of " + b.name + " and nothing behind it." }),
-      line("From", a.id + (a.owner ? ", built by " + a.owner : "")),
-      line("To", b.id + (b.owner ? ", built by " + b.owner : "")),
+      line("From", a.id + " (" + a.layer + ")"), line("To", b.id + " (" + b.layer + ")"),
       el("h3", { text: "The contract of " + b.name + (b.prefix ? " (" + b.prefix + ")" : "") }), clauseList(b.clauses)] };
   }
 
@@ -298,21 +369,25 @@ del { color: var(--soft); }
     mark();
   }
 
-  // ---- the board
+  // ---- the board. Every status has a column: the four the board knows, then any other the data holds.
+  function cardView(c) {
+    var b = el("button", { class: "card", type: "button", "data-card": c.id }, [
+      el("b", { text: c.title }), el("span", { class: "soft small", text: c.id + ", " + (c.owner || "nobody") })]);
+    b.addEventListener("click", function () {
+      pick("box", c.module);
+      document.getElementById("detail-title").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    return b;
+  }
+
   function board() {
-    var columns = [["open", "Open"], ["doing", "In progress"], ["done", "Done"]];
-    fill("board", columns.map(function (col) {
-      var mine = D.cards.filter(function (c) { return c.status === col[0]; });
-      var cards = mine.map(function (c) {
-        var b = el("button", { class: "card", type: "button", "data-card": c.id }, [
-          el("b", { text: c.title }), el("span", { class: "soft small", text: c.id + ", " + (c.owner || "nobody") })]);
-        b.addEventListener("click", function () {
-          pick("box", c.module);
-          document.getElementById("detail-title").scrollIntoView({ behavior: "smooth", block: "nearest" });
-        });
-        return b;
-      });
-      return el("div", { class: "column", "data-status": col[0] }, [el("b", { text: col[1] + " (" + mine.length + ")" })].concat(cards));
+    var columns = ["open", "doing", "done", "parked"];
+    D.cards.forEach(function (c) { if (columns.indexOf(c.status) < 0) columns.push(c.status); });
+    fill("board", columns.map(function (status) {
+      var mine = D.cards.filter(function (c) { return c.status === status; });
+      if (!mine.length && status !== "open" && status !== "doing" && status !== "done") return null;
+      var title = (STATUS[status] || status) + " (" + mine.length + ")";
+      return el("div", { class: "column", "data-status": status }, [el("b", { class: "cap", text: title })].concat(mine.map(cardView)));
     }));
   }
 
@@ -382,11 +457,17 @@ del { color: var(--soft); }
   document.getElementById("title").textContent = D.project.name;
   document.getElementById("stamp").textContent = "Built from commit " + (D.commit || "unknown") + " at " + D.generated.replace("T", " ").replace("Z", " UTC") +
     (D.project.status ? ". Schematic: " + D.project.status + "." : ".");
-  fill("key", ["open", "doing", "done"].map(chip).concat([el("span", { class: "soft", text: "Dashed: no card. Arrow: may import the interface of." })]));
+  fill("key", ["open", "doing", "done"].map(chip).concat([el("span", { class: "soft", text: "Dashed: no card, or parked." }),
+    el("span", {}, [el("i", { class: "swatch" }), "uses"]), el("span", {}, [el("i", { class: "swatch by" }), "used by"]),
+    el("span", { class: "soft", text: "An arrow means: may import the interface of. Aspects are open to every module and have no arrows." })]));
   document.getElementById("settings").textContent = JSON.stringify(D.settings, null, 2);
   draw(); board(); build(); trunk(); faults(); agents(); clauses();
   var timer = null;
-  window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(draw, 120); });
+  var drawnAt = window.innerWidth; // a phone fires resize when its bars hide; only a new width needs a new drawing
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === drawnAt) return;
+    drawnAt = window.innerWidth; clearTimeout(timer); timer = setTimeout(draw, 120);
+  });
 })();
 </script>
 </body>
