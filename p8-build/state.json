@@ -4,8 +4,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 1.1,
-   "minutes_in_hand": 86.8,
+   "last_sign_minutes_ago": 1.3,
+   "minutes_in_hand": 87.0,
    "minutes_left": null,
    "module": "ci",
    "note": "waiting on a dispatch I may not send",
@@ -21,8 +21,8 @@
    "agent": "Fay",
    "card": "minutes-and-git-starts",
    "claimed": 1797101819.888,
-   "last_sign_minutes_ago": 2.4,
-   "minutes_in_hand": 4.5,
+   "last_sign_minutes_ago": 2.6,
+   "minutes_in_hand": 4.8,
    "minutes_left": null,
    "module": "tool-record",
    "note": null,
@@ -41,8 +41,8 @@
    "agent": "Cy",
    "card": "workflows-and-single-reads",
    "claimed": 1797101585.42,
-   "last_sign_minutes_ago": 0.2,
-   "minutes_in_hand": 8.4,
+   "last_sign_minutes_ago": 0.5,
+   "minutes_in_hand": 8.7,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "three needs answered in the scratch space, put, committing",
@@ -58,18 +58,18 @@
   {
    "agent": "Eli",
    "card": "culprit-and-stale-needs",
-   "minutes_ago": 0.9,
+   "minutes_ago": 1.1,
    "state": "finished"
   }
  ],
  "faults": [
-  "fault line: the card mac-acceptance has been in the hands of Abe for 86 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card mac-acceptance has been in the hands of Abe for 87 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 195 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
-  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 90 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>"
+  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 91 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 195.4
+  "oldest_minutes": 195.6
  },
  "open_unheld": [],
  "project": "p8-build",
@@ -82,6 +82,6 @@
   "Abe",
   "Fay"
  ],
- "written": 1797102091.1,
- "written_at": "2026-12-12 19:01:31 UTC"
+ "written": 1797102106.1,
+ "written_at": "2026-12-12 19:01:46 UTC"
 }
