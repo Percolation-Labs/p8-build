@@ -113,7 +113,7 @@ def main(argv):
     write(os.path.join(root, ".p8", "schematic.json"), json.dumps(schematic, indent=2) + "\n")
     write(os.path.join(root, ".p8", "config.json"), json.dumps({
         "delivery": {"pull_requests": True},
-        "testing": {"mode": "after-interfaces", "cap_per_surface": 6},
+        "testing": {"mode": "after-interfaces", "cap_per_surface": 6, "local_budget_secs": 60},
         "quality": {"typed": True, "max_function_lines": 40, "max_branches": 10}}, indent=2) + "\n")
     shutil.copytree(os.path.join(HOME, "skills"), os.path.join(root, ".p8", "skills"))
     write(os.path.join(root, a.package, "__init__.py"), "")

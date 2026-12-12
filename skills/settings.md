@@ -10,6 +10,7 @@ Run `p8 settings` before you start. It prints every setting, its value, what it 
 - `delivery.merge`, default `rebase`. The other value is `merge`. Squashing is never allowed.
 - `testing.mode`, default `after-interfaces`. See `testing.md`. The other value is `as-you-go`.
 - `testing.cap_per_surface`, default `6`.
+- `testing.local_budget_secs`, default `60`. The project's tests must run locally inside it.
 - `quality.typed`, `quality.max_function_lines`, `quality.max_branches`. See `code-quality.md`.
 
 ## Rules

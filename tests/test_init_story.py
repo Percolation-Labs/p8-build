@@ -88,7 +88,10 @@ def test_settings_are_enforced(tmp_path):
     assert "Consequences" in subprocess.run([sys.executable, P8, "pr", "more", "--title", "ADR: more", "--adr", adr], cwd=a, capture_output=True, text=True).stderr
     with open(adr, "w") as f:
         f.write("## Context\nwhy\n## Decision\nwhat\n## Consequences\nthis\n## Alternatives rejected\nnone\n")
+    assert "not been verified" in subprocess.run([sys.executable, P8, "pr", "more", "--title", "ADR: more", "--adr", adr], cwd=a, capture_output=True, text=True).stderr
+    assert "verified in" in p8(a, "verify")
     assert "pushed pr/more" in p8(a, "pr", "more", "--title", "ADR: more", "--adr", adr)
+    p8(a, "set", "testing.local_budget_secs", "0", ok=False)  # a budget is a positive whole number
     p8(a, "set", "testing.mode", "sometimes", ok=False)  # not one of the choices
     p8(a, "set", "testing.mode", "after-interfaces")
     p8(a, "set", "delivery.pull_requests", "false")
@@ -132,6 +135,7 @@ def test_the_workspace_follows_a_rebased_pull_request(tmp_path):
     adr = str(tmp_path / "adr.md")
     with open(adr, "w") as f:
         f.write("## Context\nc\n## Decision\nd\n## Consequences\ne\n## Alternatives rejected\nf\n")
+    p8(a, "verify")
     p8(a, "pr", "work", "--title", "ADR: work", "--adr", adr)
     change("three\n", "later, not yet delivered")
     with open(os.path.join(a, "unfinished.txt"), "w") as f:

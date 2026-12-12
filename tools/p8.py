@@ -82,6 +82,9 @@ PARAMS = {
     "testing.mode": {"default": "after-interfaces", "choices": ["after-interfaces", "as-you-go"],
         "means": "after-interfaces: no gating tests until the schematic is proven at its interfaces, then harden where there is risk. as-you-go: gating tests may be added while building.",
         "enforced": "boxes keep gating tests out of an agent's reach, and p8 check holds the cap"},
+    "testing.local_budget_secs": {"default": 60, "choices": "a whole number",
+        "means": "the longest the project's tests may take on a contributor's own machine. Local verification is the contributor's job, so it has to be quick.",
+        "enforced": "p8 verify fails over the budget, and p8 pr refuses work that was not verified"},
     "testing.cap_per_surface": {"default": 6, "choices": "a whole number",
         "means": "how many tests may gate one surface",
         "enforced": "p8 check fails a surface over the cap"},
@@ -160,7 +163,7 @@ SAY = {"claim": "{agent} claimed {card}", "done": "{agent} closed {card}", "comm
        "setting": "setting {key} is now {value}", "pr": "pull request {name}: {title}",
        "break_found": "the break was traced to commit {commit}",
        "follow": "the workspace followed main on origin to {onto}",
-       "decision": "{agent} decided: {what}", "retro": "retro held, {items} items reviewed"}
+       "decision": "{agent} decided: {what}", "verified": "{agent} verified the work locally in {secs}s", "retro": "retro held, {items} items reviewed"}
 
 def record(kind, _files=None, _guard=None, **fields):
     """Add one event to the board, with any card files it changes. guard(tip) may refuse. Returns False if refused."""
@@ -568,6 +571,8 @@ def cmd_pr(a):
     empty = [h for h in ADR_SECTIONS if h in body and not body.split(h, 1)[1].split("\n## ", 1)[0].strip()]
     if missing or empty:
         sys.exit("p8: the ADR needs text under each of: %s. Missing or empty: %s" % (", ".join(ADR_SECTIONS), ", ".join(missing + empty)))
+    if not any(e["kind"] == "verified" and e.get("tree") == tree_of("HEAD") for e in events()):
+        sys.exit("p8: this exact work has not been verified. Run p8 verify first. The trunk build is not there to catch what you could have caught.")
     branch = "pr/" + a.name
     if has_origin():
         base = tip("refs/remotes/origin/main")
@@ -642,6 +647,27 @@ def cmd_follow(a):
     git("update-ref", "-m", "p8 follow", "HEAD", new, mine)
     event("follow", onto=theirs[:8], replayed=len(later))
     print("main now sits on origin (%s) with %d local commits replayed on top" % (theirs[:8], len(later)))
+
+def cmd_verify(a):
+    """What a contributor owes before delivering: the schematic check and the project's tests, on their own machine,
+    inside the time budget. Nothing here runs on a pull request or a branch."""
+    budget = setting("testing.local_budget_secs")
+    bad = quality_problems()
+    chk = subprocess.run([sys.executable, os.path.abspath(__file__), "check"], cwd=ROOT, capture_output=True, text=True)
+    if chk.returncode:
+        print(chk.stdout.strip())
+        sys.exit("p8: the schematic check fails, so this is not verified")
+    t0 = time.time()
+    r = subprocess.run([sys.executable, "-B", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"], cwd=ROOT, capture_output=True, text=True)
+    secs = round(time.time() - t0, 2)
+    summary = (r.stdout.strip().splitlines() or [""])[-1]
+    if r.returncode:
+        print("\n".join(r.stdout.strip().splitlines()[-15:]))
+        sys.exit("p8: tests fail locally, so this is not verified")
+    if secs > budget:
+        sys.exit("p8: the tests took %.0fs and the budget is %ds. Make them faster or fewer before you deliver." % (secs, budget))
+    event("verified", agent=a.agent, tree=tree_of("HEAD"), secs=secs, summary=summary)
+    print("verified in %.2fs (budget %ds): %s" % (secs, budget, summary))
 
 def cmd_decide(a):
     """An agent records a choice it made on its own, so the supervisor can review it at the retro."""
@@ -753,6 +779,7 @@ def main():
     add("sync", cmd_sync)
     add("find-break", cmd_find_break, ("--good", {"default": None}), ("--tests", {"default": "tests"}))
     add("follow", cmd_follow)
+    add("verify", cmd_verify, ("--agent", {"default": "p8"}))
     add("decide", cmd_decide, A, ("--what", {"required": True}), ("--why", {"required": True}))
     add("retro", cmd_retro, ("--close", {"action": "store_true"}))
     add("settings", cmd_settings)
