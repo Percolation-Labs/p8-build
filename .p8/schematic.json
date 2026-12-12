@@ -1530,6 +1530,15 @@
     "stage"
    ],
    "accept": "Done when p8b build prints both times per stage, and the same build run on a quiet and a busy machine shows the same processor time within a few percent"
+  },
+  {
+   "id": "refuse-in-place",
+   "module": "process",
+   "title": "This project refuses an edit made in place, so no commit can carry another agent's work",
+   "surface": [
+    "process"
+   ],
+   "accept": "Done when an in-place edit in a held module is refused at commit, naming p8 open, and no agent's commit carries a file it did not put"
   }
  ]
 }
