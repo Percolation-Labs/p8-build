@@ -13,7 +13,7 @@ Run `p8 settings` before you start. It prints every setting, its value, what it 
 - `testing.local_budget_secs`, default `60`. The project's tests must run locally inside it.
 - `verify.commands`, default the Python tests. What verification runs, each command in a clean copy of the committed work.
 - `verify.on_commit`, default `true`. `p8 commit` checks every commit from a clean copy and takes it back if that fails.
-- `edit.in_place`, default `flag`. A file changed in the shared folder without `p8 put` is flagged and still committed. The other value is `refuse`: only files that were put are committed.
+- `edit.in_place`, default `refuse`. A commit takes only files that were put with `p8 put`. The other value is `flag`: a file changed in the shared folder is a fault line on the board and its holder's commit takes it anyway.
 - `quality.typed`, default `true`; `quality.max_function_lines`, default `40`; `quality.max_branches`, default `10`. See `code-quality.md`.
 - `quality.max_file_lines`, default `300`. The longest any text file may be.
 - `quality.uncapped_kinds`, default `["json", "lock"]`. The kinds of file that cap leaves out, from a closed list.
@@ -23,6 +23,7 @@ Run `p8 settings` before you start. It prints every setting, its value, what it 
 
 ## Rules
 
+- `p8 set` writes `.p8/config.json` the way every other change is written: it is put, so the project's own refusal of an edit made in place never stops a settings card.
 - The tool's settings module is the one reader of `.p8/config.json`. Code asks it for a value and gets the default when the file is silent. Nothing else reads the file.
 - A setting is a decision, so it is changed the way every decision is made: never wait. When a choice is unclear and a team could differ on it, take the sensible default with `p8 set <key> <value>`, commit the file with the reasoning and the evidence in the message, and flag that it was unclear so the daily review settles it. A setting the supervisor has already decided is theirs, and an agent that disagrees with one records a need rather than changing it.
 - If a setting stops you from doing something, do not work around it. Report it.
