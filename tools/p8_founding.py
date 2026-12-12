@@ -10,6 +10,9 @@ RULE = ("One commit closes this step, and it changes a real file. The reasoning,
         "down go in the message of that commit, under its first line. Never an empty commit: a rebase drops it. Each statement the "
         "project must now keep is a line in the message: Clause: <ID>: <text>.")
 
+EDIT = ("A file you write by hand is edited through the tool: p8 open <card> <path> --agent <you> says where its copy is, you edit "
+        "the copy, and p8 put <card> --agent <you> puts it into the project. A file a p8 command writes needs neither.")
+
 STEPS: list[tuple[str, str, list[str], str]] = [
     ("brief", "Say what is being built, in the person's own words", [
         "Write what is being built as the first paragraph of README.md, in the words of the person who asked for it: what it is "
@@ -80,7 +83,7 @@ def founding_cards() -> list[Card]:
         cid = "%d-%s" % (n, name)
         cards.append({
             "id": cid, "module": "project", "title": title, "surface": ["contracts"] if name == "interfaces" else ["project"],
-            "do": ["p8 claim %s --agent <you>" % cid] + do
+            "do": ["p8 claim %s --agent <you>" % cid, EDIT.replace("<card>", cid)] + do
                   + ["p8 commit %s --agent <you> -m \"<what is now true, in one line>\n\n<the reasoning>\nClause: <ID>: <text>\"" % cid,
                      "p8 done %s --agent <you>" % cid],
             "rule": RULE, "accept": "Done when " + accept + "."})
