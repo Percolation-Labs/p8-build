@@ -4,8 +4,8 @@
    "agent": "Fay",
    "card": "founding-cards",
    "claimed": 1797093754.258,
-   "last_sign_minutes_ago": 0.4,
-   "minutes_in_hand": 12.1,
+   "last_sign_minutes_ago": 0.5,
+   "minutes_in_hand": 12.2,
    "minutes_left": null,
    "module": "tool",
    "note": "dry run through seven cards to green build; running stories",
@@ -24,7 +24,7 @@
    "card": "philosophy-founding",
    "claimed": 1797094480.991,
    "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 0.0,
+   "minutes_in_hand": 0.1,
    "minutes_left": null,
    "module": "contracts",
    "note": null,
@@ -40,8 +40,8 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 12.8,
-   "minutes_in_hand": 55.0,
+   "last_sign_minutes_ago": 12.9,
+   "minutes_in_hand": 55.1,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -58,7 +58,7 @@
    "card": "release-in-the-docs",
    "claimed": 1797094319.255,
    "last_sign_minutes_ago": 1.9,
-   "minutes_in_hand": 2.7,
+   "minutes_in_hand": 2.8,
    "minutes_left": null,
    "module": "process",
    "note": "install followed, committing",
@@ -74,8 +74,8 @@
    "agent": "Eli",
    "card": "site-acceptance",
    "claimed": 1797094037.474,
-   "last_sign_minutes_ago": 0.4,
-   "minutes_in_hand": 7.4,
+   "last_sign_minutes_ago": 0.5,
+   "minutes_in_hand": 7.5,
    "minutes_left": null,
    "module": "site",
    "note": "committing, then the acceptance",
@@ -112,7 +112,7 @@
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
    "last_sign_minutes_ago": 2.6,
-   "minutes_in_hand": 20.7,
+   "minutes_in_hand": 20.8,
    "minutes_left": null,
    "module": "tool-stories",
    "note": "kit runs the tool in-process from a prepared project: 48-56s cpu down to 33s",
@@ -127,13 +127,13 @@
   {
    "agent": "Cy",
    "card": "scratch-then-put",
-   "minutes_ago": 1.4,
+   "minutes_ago": 1.5,
    "state": "finished"
   },
   {
    "agent": "Dara",
    "card": "core-readme-live-page",
-   "minutes_ago": 0.5,
+   "minutes_ago": 0.6,
    "state": "finished"
   }
  ],
@@ -151,12 +151,11 @@
   "fault line: the card verify-in-budget has been in the hands of Gus for 20 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card claim-shows-card is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 68 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, held by bootstrap on card philosophy-founding, unclaimed for 14 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: the card release-acceptance is in the hands of Abe, with no sign from Abe for 12 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
-  "count": 8,
-  "oldest_minutes": 68.5
+  "count": 5,
+  "oldest_minutes": 68.6
  },
  "open_unheld": [
   "claim-shows-card"
@@ -174,6 +173,6 @@
   "Hal",
   "bootstrap"
  ],
- "written": 1797094481.0,
- "written_at": "2026-12-12 16:54:41 UTC"
+ "written": 1797094484.5,
+ "written_at": "2026-12-12 16:54:44 UTC"
 }
