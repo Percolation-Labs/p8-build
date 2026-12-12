@@ -4,8 +4,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 11.6,
-   "minutes_in_hand": 41.6,
+   "last_sign_minutes_ago": 11.7,
+   "minutes_in_hand": 41.7,
    "minutes_left": null,
    "module": "ci",
    "note": "job added, proven only by a real release run",
@@ -27,8 +27,8 @@
    "module": "tool-claim",
    "note": null,
    "of": null,
-   "reason": null,
-   "state": "working",
+   "reason": "its need on tools/p8lib/delivery/cheap.py is unanswered",
+   "state": "blocked",
    "step": null,
    "surface": [
     "tool-claim"
@@ -51,8 +51,8 @@
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 45 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 15,
-  "oldest_minutes": 150.2
+  "count": 16,
+  "oldest_minutes": 150.3
  },
  "open_unheld": [],
  "project": "p8-build",
@@ -61,9 +61,7 @@
   "commit": "103180a784b01669c9fc08ea0f52ac6f542d019f",
   "subject": "card: Answer the needs on tools/p8lib/claim/__init__.py: Cy: fail at the cheapest point [PHIL-22] in p8 commit and p8 done: cmd_commit should run the cheap judgeme..."
  },
- "working": [
-  "Jun"
- ],
- "written": 1797099382.2,
- "written_at": "2026-12-12 18:16:22 UTC"
+ "working": [],
+ "written": 1797099384.7,
+ "written_at": "2026-12-12 18:16:24 UTC"
 }
