@@ -3,9 +3,11 @@ from __future__ import annotations
 
 import fcntl, os, subprocess, sys, time
 
-from p8lib.gitio import Args, P8DIR, ROOT, git, identity, schematic
+from p8lib.gitio import Args, P8DIR, ROOT, ZERO, commit_at, git, identity, schematic, tip
 from p8lib.record import Card, all_cards, event, events, held_card, read_card, write_card
 from p8lib.sync import sync
+from p8lib.delivery import Verdict, verified
+from p8lib.settings import setting
 from p8lib.jurisdiction import GROUPS, box_leaks, box_of, changed, changed_paths, declares_jurisdiction, delta, in_box, module_of_path, owner_of
 
 def surface_of(drawn: Card, cur: Card) -> list[str]:
@@ -144,30 +146,68 @@ def cmd_delta(a: Args) -> None:
             print("  %s  module %s, %s" % (c.path, c.module or "-", held))
     sys.exit(1 if groups["free"] or groups["hole"] or groups["new"] else 0)
 
-def cmd_commit(a: Args) -> None:
-    """Commit the changed files inside the card's box, and nothing else."""
-    sha, card = held_card(a.card, a.agent)
-    t0 = time.time()
-    lock = open(os.path.join(P8DIR, "commit.lock"), "w")
-    fcntl.flock(lock, fcntl.LOCK_EX)
-    waited = round(time.time() - t0, 3)
-    cards = all_cards()
-    changed = changed_paths()
-    mine = [p for p in changed if in_box(p, card)]
-    unowned = [p for p in changed if owner_of(p, cards)[0] is None]
-    if unowned:
-        event("unowned_dirty", agent=a.agent, paths=unowned)
-    if not mine:
-        sys.exit("p8: nothing changed inside your box")
-    msg = a.message.strip() + "\n\nCard: %s\nAgent: %s" % (a.card, a.agent)
-    if a.clauses:
-        msg += "\nClauses: " + a.clauses
+def refuse_unheld(a: Args) -> None:
+    """Name every changed file that no commit may take: one in no module, and one in a module nobody holds. They
+    stop the commit unless the agent said to leave them, because work that needs them would not build from a clean copy."""
+    groups = delta(a.agent)
+    if not groups["hole"] and not groups["free"]:
+        return
+    event("unowned_dirty", agent=a.agent, paths=[c.path for c in groups["hole"] + groups["free"]])
+    for c in groups["free"]:
+        print("%s: in the module %s, which no card holds, not committed" % (c.path, c.module))
+        print('    extend your box with: p8 extend %s %s --agent %s --why "..."' % (a.card, c.module, a.agent))
+    for c in groups["hole"]:
+        print("%s: in no box, not committed" % c.path)
+        print('    a hole in the schematic. Record it: p8 need .p8/schematic.json --agent %s --why "..."' % a.agent)
+    if not a.leave_unowned:
+        print("p8: nothing was committed. Take the module, or commit with --leave-unowned if your work does not need these files.")
+        sys.exit(4)
+
+def take_back(a: Args, new: str, before: str, v: Verdict) -> None:
+    """Move the branch back to the commit before. Working files and the index stay as they are, so nothing is lost."""
+    moved = git("update-ref", "-m", "p8 commit taken back", "HEAD", before, new, check=False).returncode == 0
+    event("taken_back", agent=a.agent, card=a.card, commit=new[:7], why=v.failure)
+    print(v.detail)
+    print(v.failure)
+    if moved:
+        print("p8: the commit %s was taken back. Your files are as you left them. Fix them and commit again." % new[:7])
+    else:
+        print("p8: the commit %s could not be taken back because the branch moved. It is on the trunk and it is broken." % new[:7])
+    sys.exit(5)
+
+def commit_files(mine: list[str], msg: str, agent: str) -> None:
     # A file whose removal is already staged is in neither the folder nor the index, so git add cannot name it.
     # git commit can: it takes each path as the working folder has it, present or gone.
     present = [p for p in mine if os.path.lexists(os.path.join(ROOT, p)) or not git("ls-files", "--error-unmatch", "--", p, check=False).returncode]
     if present:
         git("add", "--", *present)
-    git("commit", "-q", "-m", msg, "--", *mine, env=identity(a.agent))
+    git("commit", "-q", "-m", msg, "--", *mine, env=identity(agent))
+
+def cmd_commit(a: Args) -> None:
+    """Commit the changed files inside the card's box, and nothing else. It refuses while a changed file sits in no
+    module or in a module nobody holds, unless --leave-unowned is given. A file in no module is never committed. The
+    commit is then checked from a clean copy of itself and taken back if that fails, unless verify.on_commit is false
+    or --no-verify is given."""
+    sha, card = held_card(a.card, a.agent)
+    t0 = time.time()
+    lock = open(os.path.join(P8DIR, "commit.lock"), "w")
+    fcntl.flock(lock, fcntl.LOCK_EX)  # held until the tool ends, so no commit lands on one that may be taken back
+    waited = round(time.time() - t0, 3)
+    refuse_unheld(a)
+    holes = {c.path for c in delta(a.agent)["hole"]}
+    mine = [p for p in changed_paths() if in_box(p, card) and p not in holes]
+    if not mine:
+        sys.exit("p8: nothing changed inside your box")
+    msg = a.message.strip() + "\n\nCard: %s\nAgent: %s" % (a.card, a.agent)
+    if a.clauses:
+        msg += "\nClauses: " + a.clauses
+    before = tip("HEAD") or ZERO
+    commit_files(mine, msg, a.agent)
+    new = commit_at("HEAD")
+    if setting("verify.on_commit") if a.verify is None else a.verify:
+        v = verified(a.agent, new)
+        if v.failure:
+            take_back(a, new, before, v)
     head = git("rev-parse", "--short", "HEAD").stdout.strip()
     event("commit", agent=a.agent, card=a.card, commit=head, files=len(mine), waited=waited)
     print("committed %s: %d files" % (head, len(mine)))

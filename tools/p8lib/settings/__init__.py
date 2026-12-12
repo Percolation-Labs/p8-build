@@ -6,6 +6,7 @@ import json, os, sys
 from p8lib.gitio import Args, Json, ROOT
 from p8lib.record import event
 
+COMMANDS = "a list of shell commands"
 PARAMS: dict[str, dict[str, Json]] = {
     "delivery.pull_requests": {"default": True, "choices": [True, False],
         "means": "true: work reaches main on origin only through a pull request written as an ADR. false: push straight to main.",
@@ -22,6 +23,12 @@ PARAMS: dict[str, dict[str, Json]] = {
     "testing.cap_per_surface": {"default": 6, "choices": "a whole number",
         "means": "how many tests may gate one surface",
         "enforced": "p8 check fails a surface over the cap"},
+    "verify.commands": {"default": ["python3 -B -m pytest -q -p no:cacheprovider tests"], "choices": COMMANDS,
+        "means": "what verification runs for this project, each in the project's folder of a clean copy of the committed work",
+        "enforced": "p8 verify and p8 commit run every command, and one that fails means the work is not verified"},
+    "verify.on_commit": {"default": True, "choices": [True, False],
+        "means": "true: every commit made through p8 commit is checked from a clean copy of itself and taken back if that fails",
+        "enforced": "p8 commit, unless it is given --no-verify"},
     "quality.typed": {"default": True, "choices": [True, False],
         "means": "every function has a type on each parameter and on its return",
         "enforced": "p8 check fails an untyped function"},
@@ -43,14 +50,25 @@ def raw_config(root: str | None = None) -> Json:
     p = config_path(root)
     return json.load(open(p)) if os.path.exists(p) else {}
 
+def allowed(value: Json, choices: Json) -> bool:
+    """Whether a value is one a setting may take: one of a closed list, a list of commands, or a whole number above zero."""
+    if isinstance(choices, list):
+        return value in choices
+    if choices == COMMANDS:
+        return isinstance(value, list) and all(isinstance(c, str) and c.strip() for c in value)
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
+
+def require_allowed(key: str, value: Json) -> None:
+    """Stop the tool if a value is not one the setting may take."""
+    choices = PARAMS[key]["choices"]
+    if not allowed(value, choices):
+        sys.exit("p8: setting %s is %r. It must be %s." % (key, value, " or ".join(json.dumps(c) for c in choices) if isinstance(choices, list) else choices))
+
 def setting(key: str, root: str | None = None) -> Json:
     """The value of one setting, or its default. A value outside the choices stops the tool."""
     group, name = key.split(".")
     value = raw_config(root).get(group, {}).get(name, PARAMS[key]["default"])
-    choices = PARAMS[key]["choices"]
-    ok = value in choices if isinstance(choices, list) else (isinstance(value, int) and not isinstance(value, bool) and value > 0)
-    if not ok:
-        sys.exit("p8: setting %s is %r. It must be %s." % (key, value, " or ".join(json.dumps(c) for c in choices) if isinstance(choices, list) else choices))
+    require_allowed(key, value)
     return value
 
 def cmd_settings(a: Args) -> None:
@@ -61,18 +79,18 @@ def cmd_settings(a: Args) -> None:
         print("    enforced by: %s" % p["enforced"])
 
 def cmd_set(a: Args) -> None:
-    """Change one setting. A value outside its choices stops the tool."""
+    """Change one setting. A value outside its choices stops the tool and leaves the settings file as it was."""
     if a.key not in PARAMS:
         sys.exit("p8: no such setting. Known settings: " + ", ".join(PARAMS))
     try:
         value = json.loads(a.value)
     except ValueError:
         value = a.value
+    require_allowed(a.key, value)  # before anything is written, so a refused value never reaches the file
     cfg = raw_config()
     group, name = a.key.split(".")
     cfg.setdefault(group, {})[name] = value
     with open(config_path(), "w") as f:
         f.write(json.dumps(cfg, indent=2) + "\n")
-    setting(a.key)  # stops here if the value is not one of the choices
     event("setting", key=a.key, value=value)
     print("%s = %s. Commit .p8/config.json so every agent sees it." % (a.key, json.dumps(value)))

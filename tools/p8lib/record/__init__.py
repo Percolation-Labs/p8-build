@@ -24,6 +24,7 @@ SAY: dict[str, str] = {
     "follow": "the workspace followed main on origin to {onto}",
     "decision": "{agent} decided: {what}", "note": "{agent}: {text}", "steer": "{agent} to {to}: {text}",
     "progress": "{agent} is at step {step} of {of} on {card}: {note}", "parked": "card {card} moved to the roadmap",
+    "taken_back": "the commit {commit} by {agent} on {card} failed from a clean copy and was taken back",
     "extend": "{agent} asked to extend {card} into the module {module}, granted: {granted}",
     "rebox": "card {card} takes its box from its surface in the schematic", "verified": "{agent} verified the work locally in {secs}s", "retro": "retro held, {items} items reviewed"}
 

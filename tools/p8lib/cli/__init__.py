@@ -34,7 +34,7 @@ def board_commands() -> list[Command]:
         ("who", cmd_who, [("path", {})]),
         ("delta", cmd_delta, [("--agent", {"default": None})]),
         ("need", cmd_need, [("path", {}), A, ("--why", {"required": True})]),
-        ("commit", cmd_commit, [("card", {}), A, ("-m", {"dest": "message", "required": True}), ("--clauses", {"default": ""})]),
+        ("commit", cmd_commit, [("card", {}), A, ("-m", {"dest": "message", "required": True}), ("--clauses", {"default": ""}), ("--verify", {"action": argparse.BooleanOptionalAction, "default": None}), ("--leave-unowned", {"action": "store_true"})]),
         ("test", cmd_test, [("module", {}), A]),
         ("done", cmd_done, [("card", {}), A]),
         ("decide", cmd_decide, [A, ("--what", {"required": True}), ("--why", {"required": True})]),
