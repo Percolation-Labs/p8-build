@@ -4,8 +4,8 @@
    "agent": "Dara",
    "card": "core-readme-live-page",
    "claimed": 1797094029.74,
-   "last_sign_minutes_ago": 0.2,
-   "minutes_in_hand": 2.8,
+   "last_sign_minutes_ago": 0.3,
+   "minutes_in_hand": 2.9,
    "minutes_left": null,
    "module": "core",
    "note": null,
@@ -21,8 +21,8 @@
    "agent": "Fay",
    "card": "founding-cards",
    "claimed": 1797093754.258,
-   "last_sign_minutes_ago": 0.7,
-   "minutes_in_hand": 7.4,
+   "last_sign_minutes_ago": 0.8,
+   "minutes_in_hand": 7.5,
    "minutes_left": null,
    "module": "tool",
    "note": "dry run through seven cards to green build; running stories",
@@ -40,7 +40,7 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 8.1,
+   "last_sign_minutes_ago": 8.2,
    "minutes_in_hand": 50.3,
    "minutes_left": null,
    "module": "ci",
@@ -74,8 +74,8 @@
    "agent": "Cy",
    "card": "scratch-then-put",
    "claimed": 1797092398.442,
-   "last_sign_minutes_ago": 1.8,
-   "minutes_in_hand": 30.0,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 30.1,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "transaction put, committing the commit side",
@@ -93,7 +93,7 @@
    "agent": "Eli",
    "card": "site-acceptance",
    "claimed": 1797094037.474,
-   "last_sign_minutes_ago": 1.2,
+   "last_sign_minutes_ago": 1.3,
    "minutes_in_hand": 2.7,
    "minutes_left": null,
    "module": "site",
@@ -111,7 +111,7 @@
    "card": "state-in-one-file",
    "claimed": 1797092688.872,
    "last_sign_minutes_ago": 2.9,
-   "minutes_in_hand": 25.1,
+   "minutes_in_hand": 25.2,
    "minutes_left": null,
    "module": "tool-record",
    "note": "committing; p8 status waits on two lines in cli",
@@ -129,7 +129,7 @@
    "agent": "Gus",
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
-   "last_sign_minutes_ago": 15.8,
+   "last_sign_minutes_ago": 15.9,
    "minutes_in_hand": 16.0,
    "minutes_left": null,
    "module": "tool-stories",
@@ -152,16 +152,16 @@
   "fault line: 1 files of the module tool-stories were edited in place in the shared folder and never put: tests/story_kit.py. Its holder Gus opens them as they stand: p8 open verify-in-budget <path>.",
   "fault line: the card release-acceptance has been in the hands of Abe for 50 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card schematic-matches-tool has been in the hands of Hal for 28 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card scratch-then-put has been in the hands of Cy for 29 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card scratch-then-put has been in the hands of Cy for 30 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card state-in-one-file has been in the hands of Ivy for 25 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card verify-in-budget has been in the hands of Gus for 15 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card verify-in-budget has been in the hands of Gus for 16 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-in-the-docs is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 63 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: the card verify-in-budget is in the hands of Gus, with no sign from Gus for 15 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
   "count": 7,
-  "oldest_minutes": 63.8
+  "oldest_minutes": 63.9
  },
  "open_unheld": [
   "release-in-the-docs"
@@ -181,6 +181,6 @@
   "Hal",
   "Ivy"
  ],
- "written": 1797094197.4,
- "written_at": "2026-12-12 16:49:57 UTC"
+ "written": 1797094201.6,
+ "written_at": "2026-12-12 16:50:01 UTC"
 }
