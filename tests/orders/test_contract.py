@@ -1,0 +1,88 @@
+"""Contract tests for Orders. Each docstring starts with the clause it tests."""
+import pytest
+
+from fakes import FakeOrders, FakePayments, FakeStock, FakeStore, FixedClock, ListLog
+from shop.orders.interface import Line, OrderError
+from shop.stock.interface import Level
+from tests.util import real
+
+
+class World:
+    def __init__(self, kind, build):
+        self.kind = kind
+        self.store, self.stock, self.payments = FakeStore(), FakeStock(), FakePayments()
+        self.stock.receive("tea", 5)
+        self.stock.receive("cup", 2)
+        self.build = build
+        self.orders = self.again()
+
+    def again(self):
+        if self.kind == "fake":
+            return FakeOrders(self.stock, self.payments)
+        return self.build(self.store, self.stock, self.payments, FixedClock(), ListLog())
+
+
+@pytest.fixture(params=["fake", "real"])
+def w(request):
+    return World(request.param, None if request.param == "fake" else real("orders"))
+
+
+TEA2 = Line("tea", 2, 300)
+CUP1 = Line("cup", 1, 250)
+
+
+def test_place_reserves_and_charges(w):
+    """ORD-1: place reserves every line, charges the total and returns a placed order."""
+    o = w.orders.place("o1", [TEA2, CUP1])
+    assert (o.id, o.lines, o.total, o.status, o.payment_id) == ("o1", (TEA2, CUP1), 850, "placed", "pay-o1")
+    assert w.stock.level("tea") == Level("tea", 5, 2)
+    assert w.stock.level("cup") == Level("cup", 2, 1)
+    assert w.payments.status("pay-o1").amount == 850
+
+
+def test_a_refused_line_undoes_the_order(w):
+    """ORD-2: if a line cannot be reserved, earlier lines are released and nothing is charged."""
+    with pytest.raises(OrderError):
+        w.orders.place("o1", [TEA2, Line("cup", 3, 250)])
+    assert w.stock.level("tea") == Level("tea", 5, 0)
+    assert w.stock.level("cup") == Level("cup", 2, 0)
+    assert w.payments.status("pay-o1") is None
+    assert w.orders.get("o1") is None
+
+
+def test_empty_and_duplicate_orders_are_refused(w):
+    """ORD-3: an empty order or a used id raises OrderError and reserves nothing."""
+    with pytest.raises(OrderError):
+        w.orders.place("o1", [])
+    w.orders.place("o1", [TEA2])
+    with pytest.raises(OrderError):
+        w.orders.place("o1", [TEA2])
+    assert w.stock.level("tea") == Level("tea", 5, 2)
+
+
+def test_cancel_releases_and_refunds(w):
+    """ORD-4: cancel releases every line and refunds the payment, once."""
+    w.orders.place("o1", [TEA2, CUP1])
+    o = w.orders.cancel("o1")
+    assert o.status == "cancelled"
+    assert w.stock.level("tea") == Level("tea", 5, 0)
+    assert w.payments.status("pay-o1").status == "refunded"
+    w.stock.reserve("tea", 1)
+    assert w.orders.cancel("o1") == o
+    assert w.stock.level("tea") == Level("tea", 5, 1)
+
+
+def test_unknown_orders(w):
+    """ORD-5: cancel of an unknown order raises OrderError and get returns None."""
+    assert w.orders.get("nope") is None
+    with pytest.raises(OrderError):
+        w.orders.cancel("nope")
+
+
+def test_orders_persist_in_the_store(w):
+    """ORD-6: a second Orders built on the same store sees the same orders."""
+    if w.kind == "fake":
+        pytest.skip("fakes do not persist")
+    o = w.orders.place("o1", [TEA2])
+    assert w.again().get("o1") == o
+    assert set(w.store.tables) == {"orders"}
