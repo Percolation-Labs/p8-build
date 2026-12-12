@@ -4,9 +4,9 @@
    "agent": "coord",
    "card": "coordinator-cuts-one-decision",
    "claimed": 1797103734.65,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.3,
    "machine": 0.6,
-   "minutes_in_hand": 1.0,
+   "minutes_in_hand": 1.3,
    "minutes_left": null,
    "module": "skills",
    "note": null,
@@ -18,15 +18,15 @@
    "surface": [
     "skills"
    ],
-   "worked": 0.4
+   "worked": 0.7
   },
   {
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797102295.67,
-   "last_sign_minutes_ago": 4.7,
+   "last_sign_minutes_ago": 4.9,
    "machine": 1.1,
-   "minutes_in_hand": 25.0,
+   "minutes_in_hand": 25.3,
    "minutes_left": null,
    "module": "ci",
    "note": "install.sh bare path proved against the real v0.0.7, formula delivery proved against a bare origin, acceptance 14 of 14, branch pr/install-without-a-version pushed",
@@ -38,7 +38,7 @@
    "surface": [
     "ci"
    ],
-   "worked": 23.9
+   "worked": 24.1
   }
  ],
  "faults": [
@@ -47,9 +47,10 @@
   "fault line: the card init-in-a-folder-with-work-in-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card pr-takes-a-bare-name is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-site-carries-no-home-folder is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 3 needs on no named file, in no module, unclaimed for 223 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
+  "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: 3 needs on no named file, in no module, unclaimed for 224 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 119 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 24 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 32 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 20 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
@@ -57,27 +58,28 @@
  ],
  "needs_unclaimed": {
   "count": 12,
-  "oldest_minutes": 223.8
+  "oldest_minutes": 224.0
  },
  "open_unheld": [
   "a-file-p8-wrote-is-not-an-edit",
   "init-in-a-folder-with-work-in-it",
   "mac-acceptance",
   "pr-takes-a-bare-name",
-  "the-site-carries-no-home-folder"
+  "the-site-carries-no-home-folder",
+  "the-tool-judges-its-own-modules"
  ],
  "processors": 2,
  "project": "p8-build",
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "3ce7793539bf6f39378b1fa1640f583b1138a9d9",
-  "subject": "skills: the coordinator cuts one decision per card and delivers a round in one branch"
+  "commit": "b91add9c80366091f40d365d2aa0c348ff0d5bc1",
+  "subject": "card: an import inside the tool is judged against the schematic like any other"
  },
  "working": [
   "Ida",
   "coord"
  ],
- "written": 1797103796.1,
- "written_at": "2026-12-12 19:29:56 UTC"
+ "written": 1797103811.7,
+ "written_at": "2026-12-12 19:30:11 UTC"
 }
