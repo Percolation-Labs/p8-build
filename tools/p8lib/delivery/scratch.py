@@ -6,7 +6,7 @@ from dataclasses import asdict, dataclass
 
 from p8lib.gitio import Args, P8DIR, PROJECT, ROOT, git, tip
 from p8lib.record import Card, event, held_card
-from p8lib.settings import PUT, setting
+from p8lib.settings import setting
 from p8lib.jurisdiction import changed_paths, in_box, lost_to, module_of_path, owner_of
 from p8lib.delivery.landing import Arrival, hashes, land, landing
 
@@ -124,25 +124,6 @@ def cmd_open(a: Args) -> None:
     keep(a.card, book)
     print("Edit there. Run it over everyone's finished files: p8 try %s --agent %s -- <command>" % (a.card, a.agent))
     print("Put it in the shared folder in one step: p8 put %s --agent %s" % (a.card, a.agent))
-
-def put_file(path: str, data: bytes) -> None:
-    """Put one file a command wrote into the shared folder: whole, in one step, and recorded as put by whichever card
-    in play holds it, so no commit and no board reads it as an edit made in place. A card that has the file open gets
-    the same bytes in its scratch space, so its own put is not refused for a file that moved under it. With no card
-    on its module the file is landed alone, and nothing is recorded against a card that does not exist."""
-    rel = os.path.relpath(path, ROOT)
-    cid, _ = owner_of(rel, {k: c for k, c in cards().items() if c.get("status") == "doing"})
-    with landing():
-        land([Arrival(rel, data)])
-        if cid:
-            book, now = ledger(cid), hashes([rel])[rel]
-            if rel in book:
-                with open(os.path.join(space(cid), rel), "wb") as f:
-                    f.write(data)
-            book[rel] = Open(now, now)
-            keep(cid, book)
-
-PUT.append(put_file)  # the one way a file written by a command reaches the shared folder [TXN-1]
 
 def cmd_drop(a: Args) -> None:
     """Close open files of a card without putting them. Their copies leave the scratch space and the shared folder

@@ -234,7 +234,7 @@ def cmd_commit(a: Args) -> None:
             take_back(a, new, before, v, mine)
     head = git("rev-parse", "--short", "HEAD").stdout.strip()
     event("commit", agent=a.agent, card=a.card, commit=head, files=len(mine), waited=waited)
-    closed(a.card, mine)
+    closed(a.card, a.agent, mine)
     print("committed %s: %d files" % (head, len(mine)))
     open_join(a, mine)
 
