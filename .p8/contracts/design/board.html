@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P8 Build design language: the board</title>
+<!--
+  Status: Draft, not signed off.
+
+  This mockup is the contract for the page a supervisor looks at. Build to these rules.
+  The values are those of core/site/index.html as it stood, with parked and the progress bar added.
+
+  WORDS      A status is always written as its word: open, in progress, done, parked, no card.
+             Colour is never the only sign of a status.
+
+  TYPE       One family: system-ui, -apple-system, "Segoe UI", sans-serif.
+             Code and ids: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace, at 0.85rem.
+             Body 16px, line height 1.45. Nothing on the page is smaller than 13px.
+             h1 1.4rem. h2 1.05rem. h3 0.95rem. Small text 0.85rem. Chip text 0.82rem.
+             Weights: 400 and 600 only. No italics except an empty state. No capitals for emphasis.
+
+  COLOUR     light / dark, chosen by prefers-color-scheme. No other theme.
+             bg        #f6f6f3 / #131416     page
+             panel     #ffffff / #1d1f22     section
+             ink       #1c1d1f / #e9eaec     text
+             soft      #5d6066 / #a2a6ad     second text, box outline, arrow
+             line      #cfd1d4 / #3a3d42     borders, progress track
+             open      #e4e5e7 on it #33363b / #34373c on it #e3e4e6
+             doing     #f6d98a on it #4a3600 / #6b5210 on it #ffeebd     (in progress)
+             done      #b9e3c2 on it #0d3f1c / #1f5230 on it #d5f3dc
+             parked    #dddaea on it #2f2a4a / #3a3550 on it #e2def5
+             none      panel, dashed outline                              (module with no card)
+             good      #1b6e33 / #7ddc97     PASS
+             bad       #b3261e / #ff8a80     FAIL
+             pick      #2456c7 / #8fb0ff     the selected box or arrow, and focus
+
+  SPACE      Steps of 2: 2, 4, 6, 8, 12, 16, 24.
+             Page gutter 16. Section padding 16, gap between sections 16. Card padding 12, gap between cards 8.
+             Page width at most 1500, centred.
+
+  SHAPE      Radius: section 8, card 6, module box 6, chip 10, progress bar 4. No shadow. No gradient.
+             Borders 1px line. Selected or focused: 3px pick.
+
+  CARD       Left edge 6px in the status colour, and in soft for open, which would not show against the page. Title 600. Then the chip with the status word,
+             the holder, the modules. Minimum height 48 so it can be tapped.
+
+  PROGRESS   Track 8px high, line colour, radius 4. Fill is ink. Under it "step K of N" and the note, small.
+             Only a card in progress has one. A done card has none.
+
+  MODULE BOX SVG rect, drawn so its text is never under 13px on a phone and the drawing is at most 400px wide,
+              radius 6, outline 1.2px soft, filled with the status colour of its card.
+             Name 14px 600, holder 13px under it. No card: panel fill, dashed outline 4 3.
+
+  ARROW      Straight line 1.6px soft with a filled head, from the module that uses to the module used.
+             Arrows run downward. No curves, no labels on arrows.
+
+  LAYOUT     Phone first: one column. From 720px the board is four columns, one per status.
+             From 1000px the schematic and the legend sit side by side.
+-->
+<style>
+:root {
+  --bg: #f6f6f3; --panel: #ffffff; --ink: #1c1d1f; --soft: #5d6066; --line: #cfd1d4;
+  --open: #e4e5e7; --open-ink: #33363b; --doing: #f6d98a; --doing-ink: #4a3600;
+  --done: #b9e3c2; --done-ink: #0d3f1c; --parked: #dddaea; --parked-ink: #2f2a4a;
+  --none: #ffffff; --bad: #b3261e; --good: #1b6e33; --pick: #2456c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131416; --panel: #1d1f22; --ink: #e9eaec; --soft: #a2a6ad; --line: #3a3d42;
+    --open: #34373c; --open-ink: #e3e4e6; --doing: #6b5210; --doing-ink: #ffeebd;
+    --done: #1f5230; --done-ink: #d5f3dc; --parked: #3a3550; --parked-ink: #e2def5;
+    --none: #1d1f22; --bad: #ff8a80; --good: #7ddc97; --pick: #8fb0ff;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header, main { max-width: 1500px; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 16px; }
+h1 { font-size: 1.4rem; margin: 0; }
+h2 { font-size: 1.05rem; margin: 0 0 12px; }
+h3 { font-size: 0.95rem; margin: 0 0 4px; }
+p { margin: 0 0 8px; }
+.soft { color: var(--soft); }
+.small { font-size: 0.85rem; }
+code { font: 0.85rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin: 16px 0; }
+.top { display: grid; gap: 16px; grid-template-columns: 1fr; margin: 16px 0; }
+.top section { margin: 0; }
+@media (min-width: 1000px) { .top { grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr); align-items: start; } }
+
+.chip { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--line); white-space: nowrap; }
+.chip.open { background: var(--open); color: var(--open-ink); }
+.chip.doing { background: var(--doing); color: var(--doing-ink); }
+.chip.done { background: var(--done); color: var(--done-ink); }
+.chip.parked { background: var(--parked); color: var(--parked-ink); }
+.chip.none { background: var(--none); color: var(--ink); border: 1px dashed var(--soft); }
+.chip.PASS { color: var(--good); border-color: var(--good); }
+.chip.FAIL { color: var(--bad); border-color: var(--bad); }
+
+.board { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .board { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.column h3 { color: var(--soft); font-weight: 600; }
+.card { background: var(--bg); border: 1px solid var(--line); border-left-width: 6px; border-radius: 6px;
+  padding: 12px; margin-top: 8px; min-height: 48px; }
+.card.open { border-left-color: var(--soft); }
+.card.doing { border-left-color: var(--doing); }
+.card.done { border-left-color: var(--done); }
+.card.parked { border-left-color: var(--parked); }
+.card b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.card .meta { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin-top: 6px; }
+.card p { margin: 6px 0 0; }
+
+.bar { display: block; height: 8px; background: var(--line); border-radius: 4px; margin-top: 12px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--ink); border-radius: 4px; }
+
+#drawing svg { display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto; }
+svg text { fill: var(--ink); font: 13px system-ui, -apple-system, "Segoe UI", sans-serif; }
+svg .name { font-size: 14px; font-weight: 600; }
+svg .box rect { stroke: var(--soft); stroke-width: 1.2; }
+svg .box.open rect { fill: var(--open); } svg .box.open text { fill: var(--open-ink); }
+svg .box.doing rect { fill: var(--doing); } svg .box.doing text { fill: var(--doing-ink); }
+svg .box.done rect { fill: var(--done); } svg .box.done text { fill: var(--done-ink); }
+svg .box.parked rect { fill: var(--parked); } svg .box.parked text { fill: var(--parked-ink); }
+svg .box.none rect { fill: var(--none); stroke-dasharray: 4 3; }
+svg .arrow line { stroke: var(--soft); stroke-width: 1.6; }
+svg .arrow polygon { fill: var(--soft); }
+svg .picked rect { stroke: var(--pick); stroke-width: 3.5; }
+
+.states { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 720px) { .states { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.states svg { display: block; width: 100%; max-width: 200px; height: auto; }
+
+.legend { display: grid; gap: 8px 12px; grid-template-columns: auto 1fr; align-items: center; margin: 0; }
+.legend dt, .legend dd { margin: 0; }
+.legend .mark { display: block; width: 56px; }
+.legend svg { display: block; width: 56px; height: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>P8 Build</h1>
+  <p class="soft small">Design language for the board. Draft, not signed off. Every name below is an example.</p>
+</header>
+<main>
+  <div class="top">
+    <section>
+      <h2>Schematic</h2>
+      <div id="drawing">
+        <svg viewBox="0 0 320 250" role="img" aria-label="Schematic of four modules: api uses orders, orders uses stock and payments">
+          <g class="arrow"><line x1="160" y1="56" x2="160" y2="91"/><polygon points="160,100 154,89 166,89"/></g>
+          <g class="arrow"><line x1="132" y1="148" x2="88" y2="185"/><polygon points="80,192 84,180 92,189"/></g>
+          <g class="arrow"><line x1="188" y1="148" x2="232" y2="185"/><polygon points="240,192 228,189 236,180"/></g>
+          <g class="box done"><rect x="94" y="8" width="132" height="48" rx="6"/><text class="name" x="106" y="28">api</text><text x="106" y="46">done, Hana</text></g>
+          <g class="box doing picked"><rect x="94" y="100" width="132" height="48" rx="6"/><text class="name" x="106" y="120">orders</text><text x="106" y="138">in progress, Mia</text></g>
+          <g class="box open"><rect x="8" y="192" width="132" height="48" rx="6"/><text class="name" x="20" y="212">stock</text><text x="20" y="230">open</text></g>
+          <g class="box none"><rect x="180" y="192" width="132" height="48" rx="6"/><text class="name" x="192" y="212">payments</text><text x="192" y="230">no card</text></g>
+        </svg>
+      </div>
+      <p class="soft small">An arrow runs from the module that uses to the module used. The box with the heavy outline is selected.</p>
+    </section>
+    <section>
+      <h2>Legend</h2>
+      <dl class="legend small">
+        <dt><span class="chip open">open</span></dt><dd>A card nobody holds.</dd>
+        <dt><span class="chip doing">in progress</span></dt><dd>A card an agent holds.</dd>
+        <dt><span class="chip done">done</span></dt><dd>A card whose contract tests passed.</dd>
+        <dt><span class="chip parked">parked</span></dt><dd>A card moved to the roadmap with a reason.</dd>
+        <dt><span class="chip none">no card</span></dt><dd>A module no card names.</dd>
+        <dt><span class="mark"><svg viewBox="0 0 56 16" aria-hidden="true"><g class="arrow"><line x1="2" y1="8" x2="44" y2="8"/><polygon points="54,8 43,2 43,14"/></g></svg></span></dt><dd>Uses. The module at the tail uses the module at the head.</dd>
+        <dt><span class="mark"><span class="bar" style="margin:0"><span style="width:66%"></span></span></span></dt><dd>Progress: the step an agent is at, of the steps in its brief.</dd>
+        <dt><span class="chip PASS">PASS</span></dt><dd>A stage that passed.</dd>
+        <dt><span class="chip FAIL">FAIL</span></dt><dd>A stage that failed.</dd>
+      </dl>
+    </section>
+  </div>
+
+  <section>
+    <h2>Board</h2>
+    <div class="board">
+      <div class="column">
+        <h3>Open</h3>
+        <div class="card open">
+          <b>stock-levels</b>
+          <div class="meta small"><span class="chip open">open</span><span class="soft">nobody</span></div>
+          <p class="small">Modules: <code>stock</code></p>
+        </div>
+      </div>
+      <div class="column">
+        <h3>In progress</h3>
+        <div class="card doing">
+          <b>orders-cancel</b>
+          <div class="meta small"><span class="chip doing">in progress</span><span>Mia</span></div>
+          <p class="small">Modules: <code>orders</code></p>
+          <div class="bar" role="img" aria-label="Step 2 of 3"><span style="width:66.6%"></span></div>
+          <p class="small soft">Step 2 of 3. Language drafted.</p>
+        </div>
+      </div>
+      <div class="column">
+        <h3>Done</h3>
+        <div class="card done">
+          <b>api-routes</b>
+          <div class="meta small"><span class="chip done">done</span><span>Hana</span></div>
+          <p class="small">Modules: <code>api</code></p>
+        </div>
+      </div>
+      <div class="column">
+        <h3>Parked</h3>
+        <div class="card parked">
+          <b>payments-refund-report</b>
+          <div class="meta small"><span class="chip parked">parked</span><span class="soft">nobody</span></div>
+          <p class="small">Modules: <code>payments</code></p>
+          <p class="small soft">Reason: waits for the store contract.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Module box, each state</h2>
+    <div class="states">
+      <svg viewBox="0 0 156 56" role="img" aria-label="Module box, open"><g class="box open"><rect x="4" y="4" width="148" height="48" rx="6"/><text class="name" x="16" y="24">stock</text><text x="16" y="42">open</text></g></svg>
+      <svg viewBox="0 0 156 56" role="img" aria-label="Module box, in progress"><g class="box doing"><rect x="4" y="4" width="148" height="48" rx="6"/><text class="name" x="16" y="24">orders</text><text x="16" y="42">in progress, Mia</text></g></svg>
+      <svg viewBox="0 0 156 56" role="img" aria-label="Module box, done"><g class="box done"><rect x="4" y="4" width="148" height="48" rx="6"/><text class="name" x="16" y="24">api</text><text x="16" y="42">done, Hana</text></g></svg>
+      <svg viewBox="0 0 156 56" role="img" aria-label="Module box, parked"><g class="box parked"><rect x="4" y="4" width="148" height="48" rx="6"/><text class="name" x="16" y="24">store</text><text x="16" y="42">parked</text></g></svg>
+      <svg viewBox="0 0 156 56" role="img" aria-label="Module box, no card"><g class="box none"><rect x="4" y="4" width="148" height="48" rx="6"/><text class="name" x="16" y="24">payments</text><text x="16" y="42">no card</text></g></svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>Progress bar</h2>
+    <p class="small">Step 1 of 3</p>
+    <div class="bar" style="margin-top:4px"><span style="width:33.3%"></span></div>
+    <p class="small" style="margin-top:12px">Step 3 of 3</p>
+    <div class="bar" style="margin-top:4px"><span style="width:100%"></span></div>
+  </section>
+</main>
+</body>
+</html>

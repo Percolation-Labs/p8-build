@@ -155,4 +155,4 @@ Each entry is two or more words for one thing in the sources as they stand. The 
 17. trace / find-break / bisect. `skills/testing.md` (`p8 find-break`), `skills/adr-pull-request.md` ("traced back"), BLD-3 and CORE-29.
 18. trunk / main. `README.md` and `skills/adr-pull-request.md` use "the trunk" and "main on origin" for the same branch.
 19. page / site. CORE-18 to CORE-22 and SITE-9 use both. This draft keeps both with separate meanings: the site is the output, the page is its one HTML file.
-20. root fix / check. `skills/postmortem.md` uses "hot fix" once, in "Never a hot fix alone", as the name of the thing it refuses.
+20. hot fix. `skills/postmortem.md` uses the word once, in "Never a hot fix alone", as the name of the thing it refuses. It has no second word there, but it is on the list of words we do not use.
