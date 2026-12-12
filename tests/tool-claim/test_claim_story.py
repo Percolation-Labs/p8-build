@@ -13,7 +13,7 @@ def test_a_box_grows_only_by_a_recorded_extension(tmp_path):
     assert "demo/api/" in out and "tests/api/" in out  # granted at once, and the box is the modules' homes
     assert "module api, card store, held by Ada" in p8(a, "who", "demo/api/_impl/__init__.py")
     r = run(a, "extend", "store", "orders", "--agent", "Ada", "--why", "wanted to fix orders")
-    assert r.returncode == 3 and "occupied by Bram: ask them on the bus or work elsewhere" in r.stdout
+    assert r.returncode == 3 and "occupied: the module orders is held by Bram on card orders" in r.stdout and "p8 need <path> --agent Ada" in r.stdout
     r = run(a, "extend", "store", "demo/api/x.py", "--agent", "Ada", "--why", "a path is not a module")
     assert r.returncode == 1 and "takes a module, never a path" in r.stderr  # SRF-9
     p8(a, "init-board")

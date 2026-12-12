@@ -3,9 +3,23 @@ from __future__ import annotations
 
 import fnmatch, json
 from dataclasses import dataclass
+from functools import lru_cache
 
 from p8lib.gitio import Json, PREFIX, git, local, schematic
-from p8lib.record import Card, all_cards
+from p8lib.record import Card, all_cards, events
+
+MARK = "/.p8/schematic.json"    # a folder that holds this is a project of its own
+
+@lru_cache(maxsize=1)
+def nested() -> tuple[str, ...]:
+    """The folders of the projects nested in this one, tracked or not. Each has its own schematic, modules and cards."""
+    out = git("ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", ":(glob)**" + MARK).stdout
+    return tuple(sorted({f[:-len(MARK)] for f in out.split("\0") if f.endswith(MARK)}))
+
+def nested_in(path: str) -> str | None:
+    """The nested project a file lies in. None when the file is this project's own. A nested project's folder is not
+    this project's: no module here owns a file in it, so no card here can hold it or commit it."""
+    return next((n for n in nested() if path.startswith(n + "/")), None)
 
 def owners(path: str, mods: list[Json]) -> list[str]:
     """Every module that claims a file. A module lists the file by its full path, or the file sits under one of the
@@ -20,7 +34,7 @@ def owners(path: str, mods: list[Json]) -> list[str]:
 def module_of_path(path: str) -> str | None:
     """The one module a file belongs to. None means a hole in the schematic."""
     found = owners(path, schematic()["modules"])
-    return found[0] if found else None
+    return found[0] if found and nested_in(path) is None else None
 
 def declares_jurisdiction(s: Json) -> bool:
     """Whether the schematic says which module owns which file. One that does not still uses pattern boxes."""
@@ -42,11 +56,51 @@ def in_box(path: str, card: Card) -> bool:
     """Whether a card may touch a file."""
     if "surface" in card:  # derived from the schematic, never written by hand
         return module_of_path(path) in card["surface"]
-    return matches(path, card["box"])  # a project whose schematic has no homes yet
+    return nested_in(path) is None and matches(path, card["box"])  # a project whose schematic has no homes yet
+
+@dataclass(frozen=True)
+class Hold:
+    """One card in play that has a module in its surface, and when it took it."""
+    module: str
+    card: str
+    holder: str | None
+    since: float
+
+@lru_cache(maxsize=1)
+def taken_at() -> dict[tuple[str, str], float]:
+    """When each card was claimed by the agent who has it, under (card, ""), and when it was extended into each module."""
+    out: dict[tuple[str, str], float] = {}
+    by: dict[str, str | None] = {}
+    for e in events():
+        if e["kind"] == "claim" and by.get(e["card"]) != e.get("agent"):
+            by[e["card"]], out[(e["card"], "")] = e.get("agent"), e["t"]
+        elif e["kind"] == "extend" and e.get("granted"):
+            out[(e["card"], e["module"])] = e["t"]
+    return out
+
+def overlaps(cards: dict[str, Card]) -> dict[str, list[Hold]]:
+    """Every module that more than one card in play holds, a fault, with its holds in the order they were taken. The
+    first is the module's one holder: its card commits the module and the others ask with p8 need."""
+    by: dict[str, list[tuple[str, Card]]] = {}
+    for cid, c in sorted(cards.items()):
+        for m in dict.fromkeys(c.get("surface", []) if c.get("status") == "doing" else []):
+            by.setdefault(m, []).append((cid, c))
+    shared = {m: cs for m, cs in by.items() if len(cs) > 1}
+    took = taken_at() if shared else {}
+    return {m: sorted((Hold(m, cid, c.get("owner"), took.get((cid, m), took.get((cid, ""), 0.0))) for cid, c in cs),
+                      key=lambda h: (h.since, h.card)) for m, cs in shared.items()}
+
+def lost_to(cid: str, cards: dict[str, Card]) -> dict[str, Hold]:
+    """The modules in a card's surface that another card in play took first, each with the hold that has it."""
+    return {m: hs[0] for m, hs in overlaps(cards).items() if hs[0].card != cid and any(h.card == cid for h in hs)}
 
 def owner_of(path: str, cards: dict[str, Card]) -> tuple[str | None, str | None]:
-    """The card whose box takes in a file, and who holds it. A card in someone's hands comes before one that is not."""
-    for cid, c in sorted(cards.items(), key=lambda kc: kc[1]["status"] != "doing"):
+    """The card whose box takes in a file, and who holds it. A card in someone's hands comes before one that is not,
+    and where two cards in play have the module, the one that took it first."""
+    first = overlaps(cards).get(module_of_path(path) or "")
+    if first:
+        return first[0].card, first[0].holder
+    for cid, c in sorted(cards.items(), key=lambda kc: kc[1].get("status") != "doing"):
         if in_box(path, c):
             return cid, c.get("owner")
     return None, None
@@ -58,7 +112,7 @@ def changed() -> dict[str, bool]:
         names = l[3:].split(" -> ")  # a move is two changes: the old path is gone and the new path is new
         for i, name in enumerate(names):
             path = local(name.strip('"'))
-            if path is not None:
+            if path is not None and nested_in(path) is None:
                 out[path] = l[0] in "?A" or (len(names) == 2 and i == 1)
     return out
 
@@ -109,7 +163,7 @@ def delta(agent: str | None) -> dict[str, list[Change]]:
 def tracked() -> list[str]:
     """Every file of the project that Git tracks, as a path from the project root."""
     found = [local(f) for f in git("ls-files", "--full-name").stdout.splitlines()]
-    return [f for f in found if f is not None]
+    return [f for f in found if f is not None and nested_in(f) is None]
 
 def schematic_at(commit: str) -> Json | None:
     """The schematic as it stood at a commit, or None if the project had none there."""

@@ -6,8 +6,9 @@ from story_kit import ENV, P8, designed, p8, run
 FILE = "demo/orders/interface.py"
 
 
-def test_needs_on_a_file_are_taken_once_and_a_card_is_opened(tmp_path):
-    """NEED-1: every need on a file is taken in one step by exactly one taker, and a card is opened for the owning module nobody holds."""
+def test_needs_on_a_file_are_taken_once_and_closed_by_an_answer(tmp_path):
+    """NEED-1: every need on a file is taken in one step by exactly one taker, and a card is opened for the owning module nobody holds.
+    Merged with the story of NEED-2, because both follow one need from asked to answered."""
     a = designed(tmp_path, "store,orders", origin=True)
     b = os.path.join(str(tmp_path), "b")
     subprocess.run(["git", "clone", "-q", os.path.join(str(tmp_path), "origin.git"), b], check=True, capture_output=True)
@@ -29,21 +30,14 @@ def test_needs_on_a_file_are_taken_once_and_a_card_is_opened(tmp_path):
     assert "taken by %s on card needs-contracts" % taker in lost
     assert FILE not in p8(a, "needs") and "[taken by %s on card needs-contracts]" % taker in p8(a, "needs", "--all")
     assert "[needs 2, answered 0]" in p8(a, "board")
-
-
-def test_an_answers_line_on_the_card_closes_a_need(tmp_path):
-    """NEED-2: a taken need is closed by a commit on its card that carries an Answers line naming the agent who asked."""
-    a = designed(tmp_path, "store,orders")
-    p8(a, "claim", "store", "--agent", "Ada")
-    p8(a, "need", FILE, "--agent", "Ada", "--why", "a total on an order")
-    p8(a, "need", FILE, "--agent", "Bram", "--why", "the total as text")
-    assert "attached to card store" in p8(a, "take", FILE, "--agent", "Cora", "--card", "store")
-    assert run(a, "take", FILE, "--agent", "Dov").returncode == 3
-    with open(os.path.join(a, "tests", "store", "__init__.py"), "a") as f:
+    # NEED-2: a taken need is closed by a commit on its card that carries an Answers line naming the agent who asked
+    p8(a, "claim", "needs-contracts", "--agent", "Ada")
+    assert run(a, "take", FILE, "--agent", "Eve").returncode == 3
+    with open(os.path.join(a, FILE), "a") as f:
         f.write("# changed\n")
-    p8(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "store: an order has a total\n\nAnswers: Ada: a total on an order: taken in")
+    p8(a, "commit", "needs-contracts", "--agent", "Ada", "--no-verify", "-m", "orders: an order has a total\n\nAnswers: Ada: a total on an order: taken in")
     everything = p8(a, "needs", "--all")
-    assert "a total on an order [answered by Cora in" in everything and "the total as text [taken by Cora on card store]" in everything
+    assert "a total on an order [answered by %s in" % taker in everything and "the total as text [taken by %s on card needs-contracts]" % taker in everything
     assert "[needs 2, answered 1]" in p8(a, "board")
-    assert [c["needs"] for c in json.loads(p8(a, "export-board"))["cards"] if c["id"] == "store"] == [{"attached": 2, "answered": 1}]
-    assert "Requests outside a box: 2" in p8(a, "retro")
+    assert [c["needs"] for c in json.loads(p8(a, "export-board"))["cards"] if c["id"] == "needs-contracts"] == [{"attached": 2, "answered": 1}]
+    assert "Requests outside a box: 3" in p8(a, "retro")
