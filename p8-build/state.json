@@ -19,24 +19,6 @@
    ]
   },
   {
-   "agent": "Hal",
-   "card": "cut-is-a-command",
-   "claimed": 1797095026.435,
-   "last_sign_minutes_ago": 0.7,
-   "minutes_in_hand": 10.2,
-   "minutes_left": null,
-   "module": "tool-claim",
-   "note": "acceptance carried out in scratch, committing",
-   "of": 5,
-   "reason": null,
-   "state": "working",
-   "step": 4,
-   "surface": [
-    "tool-claim",
-    "tool-cli"
-   ]
-  },
-  {
    "agent": "Gus",
    "card": "fewer-git-starts",
    "claimed": 1797095432.546,
@@ -99,10 +81,15 @@
    "card": "founding-delivered",
    "minutes_ago": 5.8,
    "state": "finished"
+  },
+  {
+   "agent": "Hal",
+   "card": "cut-is-a-command",
+   "minutes_ago": 0.0,
+   "state": "finished"
   }
  ],
  "faults": [
-  "fault line: the card cut-is-a-command has been in the hands of Hal for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-acceptance has been in the hands of Abe for 74 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 87 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae."
  ],
@@ -121,9 +108,8 @@
   "Abe",
   "Cy",
   "Gus",
-  "Hal",
   "Ivy"
  ],
- "written": 1797095640.8,
- "written_at": "2026-12-12 17:14:00 UTC"
+ "written": 1797095641.2,
+ "written_at": "2026-12-12 17:14:01 UTC"
 }
