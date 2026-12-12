@@ -1612,6 +1612,15 @@
     "stage"
    ],
    "accept": "Done when dune test passes on a machine whose Unix.times ticks at 1/100s, because the test burns until the processor clock moves instead of for a fixed count"
+  },
+  {
+   "id": "stage-cpu-under-a-tick",
+   "module": "stage",
+   "title": "Processor time under one tick of the clock prints as less than a tick, never as none",
+   "surface": [
+    "stage"
+   ],
+   "accept": "Done when a stage whose processor time is under one tick prints <0.01c instead of 0.00c, with two decimals above it, and a skipped stage still prints 0.00c"
   }
  ]
 }
