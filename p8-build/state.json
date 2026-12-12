@@ -4,30 +4,30 @@
    "agent": "Nia",
    "card": "clauses-of-one-module",
    "claimed": 1797106078.43,
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 0.5,
+   "minutes_in_hand": 0.7,
    "minutes_left": null,
    "module": "tool-clauses",
    "note": "reading the clauses code",
    "of": 5,
-   "reason": null,
+   "reason": "the module tool-stories is held by Tam",
    "staffed": 0.8,
-   "state": "working",
+   "state": "blocked",
    "step": 1,
    "surface": [
     "tool-clauses",
     "tool-cli"
    ],
-   "worked": 0.5
+   "worked": 0.7
   },
   {
    "agent": "Jo",
    "card": "find-break-names-nobody-it-cannot-prove",
    "claimed": 1797105604.565,
-   "last_sign_minutes_ago": 5.0,
+   "last_sign_minutes_ago": 5.2,
    "machine": 0.0,
-   "minutes_in_hand": 8.4,
+   "minutes_in_hand": 8.6,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "fault reproduced on 0.0.7, three cases",
@@ -39,15 +39,15 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 8.4
+   "worked": 8.6
   },
   {
    "agent": "Tam",
    "card": "modules-wait-for-their-card",
    "claimed": 1797106087.716,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 0.4,
+   "minutes_in_hand": 0.5,
    "minutes_left": null,
    "module": "tool",
    "note": "read the code, claimed",
@@ -60,15 +60,15 @@
     "tool",
     "tool-stories"
    ],
-   "worked": 0.4
+   "worked": 0.5
   },
   {
    "agent": "Oz",
    "card": "the-next-founding-card-is-the-only-fault",
    "claimed": 1797106078.776,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.2,
    "machine": 0.0,
-   "minutes_in_hand": 0.5,
+   "minutes_in_hand": 0.7,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "seven fault lines reproduced; status uses the same flags",
@@ -80,15 +80,15 @@
    "surface": [
     "tool-claim"
    ],
-   "worked": 0.5
+   "worked": 0.7
   },
   {
    "agent": "Kit",
    "card": "the-site-stays-fast-as-cards-grow",
    "claimed": 1797105601.442,
-   "last_sign_minutes_ago": 1.9,
+   "last_sign_minutes_ago": 2.0,
    "machine": 0.0,
-   "minutes_in_hand": 8.5,
+   "minutes_in_hand": 8.6,
    "minutes_left": null,
    "module": "site",
    "note": "both fixes written: facts read once, board read in one git process; tests pass",
@@ -102,13 +102,13 @@
     "db",
     "git"
    ],
-   "worked": 8.5
+   "worked": 8.6
   },
   {
    "agent": "coord",
    "card": "coordinator-cuts-one-decision",
    "machine": 1.8,
-   "minutes_ago": 9.8,
+   "minutes_ago": 9.9,
    "minutes_in_hand": 29.8,
    "staffed": 0.0,
    "state": "finished",
@@ -130,12 +130,12 @@
   "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 47 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, held by Oz on card the-next-founding-card-is-the-only-fault, unclaimed for 70 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Jo on card find-break-names-nobody-it-cannot-prove, unclaimed for 64 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 58 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 59 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 67 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 12,
-  "oldest_minutes": 262.4
+  "oldest_minutes": 262.5
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -165,10 +165,9 @@
  "working": [
   "Jo",
   "Kit",
-  "Nia",
   "Oz",
   "Tam"
  ],
- "written": 1797106110.6,
- "written_at": "2026-12-12 20:08:30 UTC"
+ "written": 1797106119.2,
+ "written_at": "2026-12-12 20:08:39 UTC"
 }
