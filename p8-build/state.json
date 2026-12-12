@@ -91,18 +91,21 @@
  ],
  "faults": [
   "fault line: the card release-acceptance has been in the hands of Abe for 74 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card book-opens-on-founding is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 88 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae."
  ],
  "needs_unclaimed": {
   "count": 3,
   "oldest_minutes": 88.2
  },
- "open_unheld": [],
+ "open_unheld": [
+  "book-opens-on-founding"
+ ],
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "edc47f39bacfb90cc084ff0e8cc98e0fe2f61bf8",
-  "subject": "process: the machine rules ask the tool for every cap, and p8 check says what to do with a file in no module"
+  "commit": "24c516293d07c8c8fa12a4f993a4045b78402420",
+  "subject": "tool-gitio: Git is not asked twice in one command for what cannot have changed"
  },
  "working": [
   "Abe",
@@ -110,6 +113,6 @@
   "Gus",
   "Ivy"
  ],
- "written": 1797095659.7,
+ "written": 1797095660.0,
  "written_at": "2026-12-12 17:14:19 UTC"
 }
