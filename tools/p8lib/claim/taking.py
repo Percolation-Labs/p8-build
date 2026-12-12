@@ -31,22 +31,24 @@ def by_file(found: list[Need], cards: dict[str, Card]) -> list[dict[str, Json]]:
     for path, ns in sorted(groups.items()):
         cid, holder = owner_of(path, doing) if path != NO_PATH else (None, None)
         out.append({"path": path, "module": module_of_path(path) if path != NO_PATH else None, "card": cid, "holder": holder,
-                    "needs": [{"agent": n.agent, "why": n.why, "t": n.t, "state": state(n), "taken_by": n.taken_by, "card": n.card,
-                               "answered_in": n.answered_in, "verdict": n.verdict} for n in ns]})
+                    "needs": [{"id": n.id, "agent": n.agent, "why": n.why, "t": n.t, "state": state(n), "taken_by": n.taken_by,
+                               "card": n.card, "answered_in": n.answered_in, "verdict": n.verdict} for n in ns]})
     return out
 
 def show(groups: list[dict[str, Json]], with_state: bool) -> None:
-    """Print the needs under each file, and where each stands when the taken ones are shown too."""
+    """Print the needs under each file, each with the name an Answers line gives it, and where each stands when the
+    taken ones are shown too."""
     for g in groups:
         held = "held by %s on card %s" % (g["holder"], g["card"]) if g["card"] else "nobody holds it"
         print("%s: %s" % (g["path"], "module %s, %s" % (g["module"], held) if g["module"] else "in no module"))
         for n in g["needs"]:
             when = time.strftime("%H:%M", time.gmtime(n["t"]))
-            print("  %s at %s: %s%s" % (n["agent"], when, n["why"], " [%s]" % n["state"] if with_state else ""))
+            print("  %s %s at %s: %s%s" % (n["id"], n["agent"], when, n["why"], " [%s]" % n["state"] if with_state else ""))
 
 def cmd_needs(a: Args) -> None:
-    """Every unclaimed need, grouped by the file it asks for, with the module that owns the file and who holds it. With
-    --all, the needs already taken or answered as well, with who took them. With --json, the same as JSON."""
+    """Every unclaimed need, grouped by the file it asks for, with the module that owns the file and who holds it, and
+    each need under the name an Answers line gives it. With --all, the needs already taken or answered as well, with
+    who took them. With --json, the same as JSON."""
     sync()
     found = [n for n in needs() if a.all or not n.taken_by]
     groups = by_file(found, all_cards())
@@ -99,17 +101,31 @@ def blob(data: Json) -> str:
     """The blob of a value written as JSON."""
     return git("hash-object", "-w", "--stdin", inp=json.dumps(data, sort_keys=True, indent=1) + "\n").stdout.strip()
 
-def report(a: Args, count: int, cid: str | None, opened: Card | None) -> None:
+def pick(a: Args, free: list[Need]) -> list[Need]:
+    """The needs a take asks for: the one named with --need, or every unclaimed need on the file. A need is taken on
+    its own so that one card can answer it while another need on the same file waits for the agent it belongs to."""
+    want = getattr(a, "need", None)
+    if not want:
+        return free
+    named = [n for n in free if n.id == want]
+    if not named:
+        sys.exit("p8: no unclaimed need %s on %s. Unclaimed there: %s. p8 needs names every need on a file." % (
+            want, a.path, ", ".join(n.id for n in free) or "none"))
+    return named
+
+def report(a: Args, took: list[Need], cid: str | None, opened: Card | None) -> None:
     """Say what a take did and what the coordinator does next."""
-    print("took %d needs on %s for %s" % (count, a.path, a.agent))
+    print("took %d needs on %s for %s: %s" % (len(took), a.path, a.agent, ", ".join(n.id for n in took)))
     if opened:
         print("opened card %s for the module %s. Put an agent on it: p8 claim %s --agent <agent>" % (cid, opened["module"], cid))
     elif cid:
         print("attached to card %s" % cid)
     else:
         print("%s is in no module, so no card was opened. Give one with --card, or draw the file into the schematic." % a.path)
-    print("They close when a commit %s carries a line 'Answers: <agent>: <what>: taken in' or ': refused, <reason>'." % (
-        "on card %s" % cid if cid else "by %s" % a.agent))
+    for n in took:
+        print("%s closes when a commit %s carries 'Answers: %s (%s): <what>: taken in' or ': refused, <reason>'. A line "
+              "that names no need answers the oldest one it reaches, and no other." % (
+                  n.id, "on card %s" % cid if cid else "by %s" % a.agent, n.agent, n.id))
 
 def held_by_me(a: Args, free: list[Need]) -> bool:
     """Whether the board, once in step with origin, still says this agent took these needs."""
@@ -129,8 +145,10 @@ def put(a: Args, sha: str | None, held: Taken, free: list[Need], cid: str | None
     return record("take", _files=files, _guard=unmoved, agent=a.agent, path=a.path, card=cid, needs=len(free), opened=bool(opened))
 
 def cmd_take(a: Args) -> None:
-    """Take every unclaimed need on one file in one step. The first take to reach the board holds them and any other
-    is told who does. They go on the card given, or on the card that has the owning module, or a card is opened for it."""
+    """Take the needs on one file in one step: every unclaimed one, or with --need the one it names, so a need is
+    taken on its own and the rest stay free for whoever they belong to. The first take to reach the board holds them
+    and any other is told who does. They go on the card given, or on the card that has the owning module, or a card
+    is opened for it."""
     sync()
     for _ in range(20):
         sha, held = taken_on(a.path)
@@ -138,13 +156,14 @@ def cmd_take(a: Args) -> None:
         free = [n for n in on_path if n.key not in held]
         if not free:
             lost(a, on_path)
+        free = pick(a, free)
         cid, opened = card_for(a, free)
         if put(a, sha, held, free, cid, opened):
             if not held_by_me(a, free):
                 lost(a, [n for n in needs() if n.path == a.path])
             if opened:  # the card is drawn as a cut draws it, so the schematic and the board agree
                 draw({k: opened[k] for k in ("id", "module", "title", "surface")}, None, a.agent)
-            report(a, len(free), cid, opened)
+            report(a, free, cid, opened)
             return
         time.sleep(0.05)
     sys.exit("p8: could not take the needs, the board kept changing")
