@@ -1,29 +1,11 @@
 {
  "agents": [
   {
-   "agent": "Ivy",
-   "card": "cost-flat-with-age",
-   "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 22.2,
-   "minutes_in_hand": 33.6,
-   "minutes_left": null,
-   "module": "tool-record",
-   "note": "measured: the event log is read whole 3-4 times per state; acceptance aging did not reproduce (1.07s, 0.82s)",
-   "of": 5,
-   "reason": null,
-   "state": "silent",
-   "step": 2,
-   "surface": [
-    "tool-record",
-    "tool-export"
-   ]
-  },
-  {
    "agent": "bootstrap",
    "card": "cost-is-processor-seconds",
    "claimed": 1797097268.466,
-   "last_sign_minutes_ago": 1.1,
-   "minutes_in_hand": 1.3,
+   "last_sign_minutes_ago": 1.2,
+   "minutes_in_hand": 1.4,
    "minutes_left": null,
    "module": "contracts",
    "note": null,
@@ -39,8 +21,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 1.2,
-   "minutes_in_hand": 7.6,
+   "last_sign_minutes_ago": 1.3,
+   "minutes_in_hand": 7.7,
    "minutes_left": null,
    "module": "ci",
    "note": "job added, proven only by a real release run",
@@ -55,24 +37,18 @@
   {
    "agent": "Dara",
    "card": "stage-times-in-cpu",
-   "minutes_ago": 6.2,
-   "state": "finished"
-  },
-  {
-   "agent": "Fay",
-   "card": "verifier-reads-skills",
-   "minutes_ago": 9.9,
+   "minutes_ago": 6.3,
    "state": "finished"
   },
   {
    "agent": "Hal",
    "card": "hand-back-a-card",
-   "minutes_ago": 0.0,
+   "minutes_ago": 0.1,
    "state": "finished"
   }
  ],
  "faults": [
-  "fault line: the card cost-flat-with-age has been in the hands of Ivy for 33 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card cost-flat-with-age is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 116 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take README.md --agent <you>",
@@ -81,15 +57,16 @@
   "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 21 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/stage/stage.ml --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 26 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/record/__init__.py, held by Ivy on card cost-flat-with-age, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
-  "fault line: the card cost-flat-with-age is in the hands of Ivy, with no sign from Ivy for 22 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
+  "fault line: 1 need on tools/p8lib/record/__init__.py, in the module tool-record, which nobody holds, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 15,
-  "oldest_minutes": 116.2
+  "oldest_minutes": 116.3
  },
- "open_unheld": [],
+ "open_unheld": [
+  "cost-flat-with-age"
+ ],
  "project": "p8-build",
  "trunk": {
   "build": null,
@@ -100,6 +77,6 @@
   "Abe",
   "bootstrap"
  ],
- "written": 1797097343.8,
- "written_at": "2026-12-12 17:42:23 UTC"
+ "written": 1797097349.5,
+ "written_at": "2026-12-12 17:42:29 UTC"
 }

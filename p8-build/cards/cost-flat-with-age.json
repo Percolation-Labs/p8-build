@@ -1,8 +1,17 @@
 {
+ "handed_back": {
+  "by": "Hal",
+  "held_by": "Ivy",
+  "note": "measured: the event log is read whole 3-4 times per state; acceptance aging did not reproduce (1.07s, 0.82s)",
+  "of": 5,
+  "silent_minutes": 22.3,
+  "step": 2,
+  "why": "Ivy was stopped mid-card; the supervisor is putting another agent on the work"
+ },
  "id": "cost-flat-with-age",
  "module": "tool-record",
- "owner": "Ivy",
- "status": "doing",
+ "owner": null,
+ "status": "open",
  "surface": [
   "tool-record",
   "tool-export"
