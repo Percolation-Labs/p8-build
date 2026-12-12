@@ -10,6 +10,7 @@ from p8lib.sync import sync
 from p8lib.delivery import Verdict, verified
 from p8lib.settings import setting
 from p8lib.jurisdiction import GROUPS, box_leaks, box_of, changed_paths, declares_jurisdiction, delta, in_box, module_of_path, nested_in, owner_of
+from p8lib.claim.flags import flags
 from p8lib.claim.holding import fault_lines, held_elsewhere, owes_commit, refuse_held, solely_held, take
 
 def surface_of(drawn: Card, cur: Card) -> list[str]:
@@ -35,17 +36,17 @@ def cmd_init_board(a: Args) -> None:
     print("board ready: %d cards" % len(s["cards"]))
 
 def cmd_board(a: Args) -> None:
-    """The cards on the board with their holders, and the ones in nobody's hands."""
+    """The cards on the board with their holders, then a fault line for everything that waits on someone: a module
+    with two holders, a card in hand past flow.card_minutes, an open card nobody has and a need nobody took in time."""
     sync()
     cards = {k: c for k, c in all_cards().items() if c.get("status") != "parked"}
-    attached = tally(needs())
+    found = needs()
+    attached = tally(found)
     for cid, c in sorted(cards.items()):
         asked = " [needs %d, answered %d]" % attached[cid] if cid in attached else ""
         print("%-18s %-6s %-10s %s%s" % (cid, c.get("status"), c.get("owner") or "-", c.get("title"), asked))
-    print("\n".join(fault_lines(cards)), end="\n" if fault_lines(cards) else "")
-    idle = [cid for cid, c in cards.items() if c.get("status") == "open"]
-    if idle:
-        print("idle: %s. A card on the board should be in someone's hands. Claim it, or park it on the roadmap with p8 park." % ", ".join(sorted(idle)))
+    for line in flags(cards, found, time.time()):
+        print(line)
 
 def cmd_park(a: Args) -> None:
     """Take a card off the board. Work that nobody is doing now belongs on the roadmap, not on the board."""

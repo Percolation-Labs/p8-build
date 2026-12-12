@@ -42,27 +42,18 @@ def test_delta_shows_where_every_changed_file_falls(tmp_path):
     assert groups[groups.index("inside your surface and new, so the last commit does not have them: 1") + 1] == "  tests/store/words.txt  module store, card store (Ada)"
     everyone = run(a, "delta")
     assert everyone.returncode == 1 and "inside another card's surface: 3" in everyone.stdout
-
-
-def test_a_commit_is_not_silent_about_files_nobody_holds(tmp_path):
-    """P8-9: p8 commit refuses to commit while changed files sit in no box, unless told to leave them."""
-    a = project(tmp_path)
-    with open(os.path.join(a, "demo", "store", "_impl", "__init__.py"), "w") as f:
-        f.write("def build() -> object:\n    return object()\n")
-    with open(os.path.join(a, "demo", "orders", "interface.py"), "a") as f:
-        f.write("# a change in a module nobody holds\n")
-    with open(os.path.join(a, "notes.txt"), "w") as f:
-        f.write("a new file in no module\n")
+    # P8-9: p8 commit refuses to commit while changed files sit in no box, unless told to leave them. Merged here: both
+    # stories catch a changed file outside every hold going unseen, delta by showing it and commit by refusing.
     before = head(a)
-    r = run(a, "commit", "store", "--agent", "Ada", "-m", "store: build")
+    r = run(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "store: words")
     assert r.returncode == 4, r.stdout + r.stderr
     assert "notes.txt: in no box, not committed" in r.stdout and "p8 need .p8/schematic.json --agent Ada" in r.stdout
     assert 'extend your box with: p8 extend store contracts --agent Ada --why "..."' in r.stdout
     assert head(a) == before  # nothing was committed
-    out = p8(a, "commit", "store", "--agent", "Ada", "-m", "store: build", "--leave-unowned")
+    out = p8(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "store: words", "--leave-unowned")
     assert "notes.txt: in no box, not committed" in out and out.splitlines()[-1].startswith("committed")
     left = status(a)
-    assert "?? notes.txt" in left and "demo/orders/interface.py" in left
+    assert "?? notes.txt" in left and "demo/api/interface.py" in left and "tests/orders/__init__.py" in left and "tests/store" not in left
 
 
 def test_a_commit_that_fails_from_a_clean_copy_is_taken_back(tmp_path):
