@@ -5,8 +5,8 @@
    "id": "R0",
    "rule": "Every tracked file belongs to exactly one module of the schematic, and no pattern is written anywhere in it.",
    "judge": "machine",
-   "check": "python3 .p8/partition.py | tail -1 | grep -c ', 0 in no module, 0 in more than one, 0 patterns'",
-   "expect": "1"
+   "check": "P8_NO_RECORD=1 ./p8 check | grep -cE 'in no module|in more than one module|owns by a pattern|box written by hand'",
+   "expect": "0"
   },
   {
    "id": "R0b",
