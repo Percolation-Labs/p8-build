@@ -4,8 +4,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 60.4,
+   "last_sign_minutes_ago": 0.1,
+   "minutes_in_hand": 60.5,
    "minutes_left": null,
    "module": "ci",
    "note": "macOS 12 of 14; browser home fixed, trunk trace carded",
@@ -20,7 +20,7 @@
   {
    "agent": "Cy",
    "card": "needs-tool-delivery",
-   "minutes_ago": 7.9,
+   "minutes_ago": 8.0,
    "state": "finished"
   }
  ],
@@ -30,7 +30,7 @@
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 64 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 63 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 78 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/README.md --agent <you>",
-  "fault line: 1 need on core/src/git/git.mli, in the module git, which nobody holds, unclaimed for 78 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/git/git.mli --agent <you>",
+  "fault line: 1 need on core/src/git/git.mli, in the module git, which nobody holds, unclaimed for 79 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/git/git.mli --agent <you>",
   "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 74 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/stage/stage.ml --agent <you>",
   "fault line: 2 needs on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by Abe, Dara. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on core/test/stage/test_stage.ml, in the module stage, which nobody holds, unclaimed for 39 minutes, past the 10 of flow.card_minutes. Asked by Abe. Take it: p8 take core/test/stage/test_stage.ml --agent <you>",
@@ -41,7 +41,7 @@
  ],
  "needs_unclaimed": {
   "count": 18,
-  "oldest_minutes": 169.0
+  "oldest_minutes": 169.1
  },
  "open_unheld": [],
  "project": "p8-build",
@@ -53,6 +53,6 @@
  "working": [
   "Abe"
  ],
- "written": 1797100511.3,
- "written_at": "2026-12-12 18:35:11 UTC"
+ "written": 1797100516.2,
+ "written_at": "2026-12-12 18:35:16 UTC"
 }
