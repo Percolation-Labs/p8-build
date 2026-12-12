@@ -150,6 +150,20 @@
    "layer": "domain",
    "tier": null,
    "prefix": "TRK"
+  },
+  {
+   "id": "decisions",
+   "name": "Decisions",
+   "layer": "domain",
+   "tier": null,
+   "prefix": "DEC"
+  },
+  {
+   "id": "contract",
+   "name": "Contract",
+   "layer": "domain",
+   "tier": null,
+   "prefix": "CHK"
   }
  ],
  "arrows": [
@@ -183,6 +197,14 @@
   ],
   [
    "db",
+   "git"
+  ],
+  [
+   "decisions",
+   "clause"
+  ],
+  [
+   "decisions",
    "git"
   ],
   [
@@ -457,8 +479,9 @@
   {
    "id": "trickle",
    "module": "process",
-   "title": "Trickle: one message bus in Git, with progress on every card",
+   "title": "Heliograph: one message bus in Git, with live progress on every card",
    "box": [
+    "skills/heliograph.md",
     "skills/trickle.md",
     ".gitignore",
     ".p8/*",
