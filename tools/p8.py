@@ -154,7 +154,8 @@ SAY = {"claim": "{agent} claimed {card}", "done": "{agent} closed {card}", "comm
        "need": "{agent} asked for {path}", "occupied": "{agent} found {holder} already on {card}",
        "test": "{agent} ran the {module} tests", "check": "schematic check, {violations} problems",
        "unowned_dirty": "{agent} saw changes in no box", "open": "card {card} opened",
-       "setting": "setting {key} is now {value}", "pr": "pull request {name}: {title}"}
+       "setting": "setting {key} is now {value}", "pr": "pull request {name}: {title}",
+       "break_found": "the break was traced to commit {commit}"}
 
 def record(kind, _files=None, _guard=None, **fields):
     """Add one event to the board, with any card files it changes. guard(tip) may refuse. Returns False if refused."""
@@ -576,6 +577,33 @@ def cmd_pr(a):
     event("pr", name=a.name, title=a.title, branch=branch)
     sync()
 
+def cmd_find_break(a):
+    """Which commit broke the tests. Git bisect does the search in a spare worktree, so the shared directory is untouched."""
+    good = a.good or git("rev-list", "--max-parents=0", "HEAD").stdout.split()[0]
+    work = tempfile.mkdtemp(prefix="p8-bisect-")
+    os.rmdir(work)
+    git("worktree", "add", "-q", "--detach", work, "HEAD")
+    run = lambda *c: subprocess.run(["git", *c], cwd=work, capture_output=True, text=True)
+    test = "cd %s && %s -B -m pytest -q -x -p no:cacheprovider %s" % (PREFIX or ".", sys.executable, a.tests)
+    try:
+        if subprocess.run(["sh", "-c", test], cwd=work, capture_output=True).returncode == 0:
+            print("the tests pass at HEAD, nothing to find")
+            return
+        run("bisect", "start", "HEAD", good)
+        out = run("bisect", "run", "sh", "-c", test).stdout
+        first = [l for l in out.splitlines() if "is the first bad commit" in l]
+        if not first:
+            sys.exit("p8: bisect found no single commit. Is %s really good?" % good[:8])
+        sha = first[0].split()[0]
+        body = git("log", "-1", "--format=%h %s%n%b", sha).stdout
+        who = [l for l in body.splitlines() if l.startswith(("Card: ", "Agent: "))]
+        print("first bad commit: " + body.splitlines()[0])
+        print("\n".join(who) if who else "made by the design stage, outside any card")
+        event("break_found", commit=sha[:8], card=next((l[6:] for l in who if l.startswith("Card: ")), None))
+    finally:
+        run("bisect", "reset")
+        git("worktree", "remove", "--force", work, check=False)
+
 def cmd_sync(a):
     dropped = sync()
     for d in dropped:
@@ -658,6 +686,7 @@ def main():
     add("clauses", cmd_clauses)
     add("export-board", cmd_export_board)
     add("sync", cmd_sync)
+    add("find-break", cmd_find_break, ("--good", {"default": None}), ("--tests", {"default": "tests"}))
     add("settings", cmd_settings)
     add("set", cmd_set, ("key", {}), ("value", {}))
     add("guard", cmd_guard)
