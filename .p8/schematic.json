@@ -1680,6 +1680,15 @@
     "tool-settings"
    ],
    "accept": "Done when p8 status says how many agents are working of what this machine can serve and where each card's minutes went, p8 set changes a setting and the card that asked for it commits .p8/config.json with no in-place fault, and one board event starts Git fewer times than it did, counted before and after"
+  },
+  {
+   "id": "install-without-a-version",
+   "module": "ci",
+   "title": "install.sh with no version installs the newest release, and the formula says which version it installs",
+   "surface": [
+    "ci"
+   ],
+   "accept": "A stranger runs sh install.sh with no arguments, or brew install p8, and gets the newest published release rather than a 404 or 0.0.2"
   }
  ]
 }
