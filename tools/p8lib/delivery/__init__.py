@@ -1,18 +1,18 @@
 """Delivery: verify locally, deliver as a pull request written as an ADR, trace a break. Its other parts are
-landing, scratch, view, finished, following and cheap."""
+landing, scratch, view, finished, following, cheap and tracing."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 
 import json, os, re, subprocess, sys, tempfile
-from typing import Callable
 
-from p8lib.gitio import Args, Done, ENTRY, PREFIX, ROOT, TOP, commit_at, git, git_out, identity_of, tree_of
+from p8lib.gitio import Args, ENTRY, PREFIX, ROOT, TOP, commit_at, git, git_out, identity_of, tree_of
 from p8lib.record import event, events, held_now
 from p8lib.settings import setting
 from p8lib.sync import has_origin, sync
 from p8lib.jurisdiction import changed_paths
 from p8lib.delivery.cheap import TOOL_FIRST, cheap_findings
+from p8lib.delivery.tracing import trace
 
 HOOK = """#!/bin/sh
 # Installed by p8 guard. Refuses a push to main while delivery.pull_requests is true.
@@ -103,33 +103,9 @@ def cmd_pr(a: Args) -> None:
 
 def cmd_find_break(a: Args) -> None:
     """The local, Python-only tracer: which commit broke the tests. Git bisect does the search in a spare worktree,
-    so the shared directory is untouched. The central build does not use this. It traces a break with p8b trunk."""
-    good = a.good or git("rev-list", "--max-parents=0", "HEAD").stdout.split()[0]
-    work = tempfile.mkdtemp(prefix="p8-bisect-")
-    os.rmdir(work)
-    git("worktree", "add", "-q", "--detach", work, "HEAD")
-    run: Callable[..., Done] = lambda *c: subprocess.run(["git", *c], cwd=work, capture_output=True, text=True)
-    # A skipped test proves nothing, so a run with skips counts as broken here, as it does when a card closes.
-    test = ("cd %s && out=$(%s -B -m pytest -q -x -p no:cacheprovider %s 2>&1); rc=$?; "
-            "echo \"$out\" | tail -1 | grep -q skipped && exit 1; exit $rc") % (PREFIX or ".", sys.executable, a.tests)
-    try:
-        if subprocess.run(["sh", "-c", test], cwd=work, capture_output=True).returncode == 0:
-            print("the tests pass at HEAD, nothing to find")
-            return
-        run("bisect", "start", "HEAD", good)
-        out = run("bisect", "run", "sh", "-c", test).stdout
-        first = [l for l in out.splitlines() if "is the first bad commit" in l]
-        if not first:
-            sys.exit("p8: bisect found no single commit. Is %s really good?" % good[:8])
-        sha = first[0].split()[0]
-        body = git("log", "-1", "--format=%h %s%n%b", sha).stdout
-        who = [l for l in body.splitlines() if l.startswith(("Card: ", "Agent: "))]
-        print("first bad commit: " + body.splitlines()[0])
-        print("\n".join(who) if who else "made by the design stage, outside any card")
-        event("break_found", commit=sha[:8], card=next((l[6:] for l in who if l.startswith("Card: ")), None))
-    finally:
-        run("bisect", "reset")
-        git("worktree", "remove", "--force", work, check=False)
+    so the shared directory is untouched. It names a commit only when it tested that commit and the one before it,
+    and says what it could not test instead. The central build does not use this. It traces a break with p8b trunk."""
+    trace(a.good, a.tests)
 
 @dataclass(frozen=True)
 class Verdict:
