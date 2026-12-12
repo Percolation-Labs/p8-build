@@ -1,7 +1,7 @@
 {
  "name": "p8-build",
  "package": "tools",
- "about": "The schematic of P8 Build itself. Boxes inside the core are OCaml modules and the arrows are what each one uses, read from the code with ocamldep. stages and cli are the files every stage edits today, so they are the known collision points. registry is the contract that removes them: a stage registers itself from its own file.",
+ "about": "The schematic of P8 Build itself. Every tracked file belongs to exactly one module, through that module's paths. A card's box is the paths of the modules it works on. Nothing about who may touch what is written by hand anywhere else.",
  "status": "draft, not signed off",
  "modules": [
   {
@@ -9,161 +9,260 @@
    "name": "Proc",
    "layer": "aspect",
    "tier": null,
-   "prefix": "PRC"
+   "prefix": "PRC",
+   "paths": [
+    "core/src/proc.ml*"
+   ]
   },
   {
    "id": "jx",
    "name": "Json",
    "layer": "aspect",
    "tier": null,
-   "prefix": "JX"
+   "prefix": "JX",
+   "paths": [
+    "core/src/jx.ml*"
+   ]
   },
   {
    "id": "schematic",
    "name": "Schematic",
    "layer": "utility",
    "tier": null,
-   "prefix": "SCH"
+   "prefix": "SCH",
+   "paths": [
+    "core/src/schematic.ml*"
+   ]
   },
   {
    "id": "clause",
    "name": "Clause",
    "layer": "utility",
    "tier": null,
-   "prefix": "CLS"
+   "prefix": "CLS",
+   "paths": [
+    "core/src/clause.ml*"
+   ]
   },
   {
    "id": "git",
    "name": "Git",
    "layer": "utility",
    "tier": null,
-   "prefix": "GIT"
+   "prefix": "GIT",
+   "paths": [
+    "core/src/git.ml*"
+   ]
   },
   {
    "id": "pack",
    "name": "Pack",
    "layer": "utility",
    "tier": null,
-   "prefix": "PCK"
+   "prefix": "PCK",
+   "paths": [
+    "core/src/pack.ml*",
+    "core/packs/*",
+    "core/PROTOCOL.md"
+   ]
   },
   {
    "id": "faults",
    "name": "Faults",
    "layer": "domain",
    "tier": null,
-   "prefix": "FLT"
+   "prefix": "FLT",
+   "paths": [
+    "core/src/faults.ml*"
+   ]
   },
   {
    "id": "book",
    "name": "Book",
    "layer": "domain",
    "tier": null,
-   "prefix": "BOK"
+   "prefix": "BOK",
+   "paths": [
+    "core/src/book.ml*"
+   ]
   },
   {
    "id": "db",
    "name": "Facts",
    "layer": "domain",
    "tier": null,
-   "prefix": "DB"
+   "prefix": "DB",
+   "paths": [
+    "core/src/db.ml*"
+   ]
   },
   {
    "id": "site",
    "name": "Site",
    "layer": "domain",
    "tier": null,
-   "prefix": "SITE"
+   "prefix": "SITE",
+   "paths": [
+    "core/src/site.ml*",
+    "core/site/*",
+    "core/src/site_page.mli"
+   ]
   },
   {
    "id": "stage",
    "name": "Stage",
    "layer": "composition",
    "tier": null,
-   "prefix": "STG"
+   "prefix": "STG",
+   "paths": [
+    "core/src/stage.ml*"
+   ]
   },
   {
    "id": "project",
    "name": "Project",
    "layer": "composition",
    "tier": null,
-   "prefix": "PRJ"
+   "prefix": "PRJ",
+   "paths": [
+    "core/src/project.ml*"
+   ]
   },
   {
    "id": "stages",
    "name": "Stages",
    "layer": "composition",
    "tier": null,
-   "prefix": "STS"
+   "prefix": "STS",
+   "paths": [
+    "core/src/stages.ml*"
+   ]
   },
   {
    "id": "cli",
    "name": "Cli",
    "layer": "composition",
    "tier": null,
-   "prefix": "CLI"
+   "prefix": "CLI",
+   "paths": [
+    "core/src/cli.ml*",
+    "core/bin/*"
+   ]
   },
   {
    "id": "core",
    "name": "OCaml core",
    "layer": "group",
    "tier": null,
-   "prefix": "CORE"
+   "prefix": "CORE",
+   "paths": [
+    "core/README.md",
+    "core/dune-project",
+    "core/p8b.opam",
+    "core/.gitignore",
+    "core/src/dune",
+    "core/test/dune",
+    "core/test/test_p8core.ml"
+   ]
   },
   {
    "id": "tool",
    "name": "Python stand-in",
    "layer": "group",
    "tier": null,
-   "prefix": "P8"
+   "prefix": "P8",
+   "paths": [
+    "tools/*",
+    "p8",
+    "tests/*"
+   ]
   },
   {
    "id": "skills",
    "name": "Skills",
    "layer": "group",
    "tier": null,
-   "prefix": "SKL"
+   "prefix": "SKL",
+   "paths": [
+    "skills/*"
+   ]
   },
   {
    "id": "ci",
    "name": "Runner",
    "layer": "group",
    "tier": null,
-   "prefix": "BLD"
+   "prefix": "BLD",
+   "paths": [
+    ".github/*",
+    "core/ci/*"
+   ]
   },
   {
    "id": "process",
    "name": "Decisions",
    "layer": "group",
    "tier": null,
-   "prefix": "ADR"
+   "prefix": "ADR",
+   "paths": [
+    ".p8/*",
+    "README.md",
+    ".gitignore",
+    "docs/*"
+   ]
   },
   {
    "id": "registry",
    "name": "Registry",
    "layer": "composition",
    "tier": null,
-   "prefix": "REG"
+   "prefix": "REG",
+   "paths": [
+    "core/src/registry.ml*",
+    "core/test/test_registry.ml"
+   ]
   },
   {
    "id": "trunk",
    "name": "Trunk",
    "layer": "domain",
    "tier": null,
-   "prefix": "TRK"
+   "prefix": "TRK",
+   "paths": [
+    "core/src/trunk.ml*"
+   ]
   },
   {
    "id": "decisions",
    "name": "Decisions",
    "layer": "domain",
    "tier": null,
-   "prefix": "DEC"
+   "prefix": "DEC",
+   "paths": [
+    "core/src/decisions.ml*",
+    "core/test/decisions/*"
+   ]
   },
   {
    "id": "contract",
    "name": "Contract",
    "layer": "domain",
    "tier": null,
-   "prefix": "CHK"
+   "prefix": "CHK",
+   "paths": [
+    "core/src/contract.ml*",
+    "core/test/contract/*"
+   ]
+  },
+  {
+   "id": "shop",
+   "name": "Shop example",
+   "layer": "group",
+   "tier": null,
+   "prefix": "EX",
+   "paths": [
+    "examples/*"
+   ]
   }
  ],
  "arrows": [
