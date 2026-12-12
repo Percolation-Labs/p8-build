@@ -6,7 +6,7 @@
    "claimed": 1797116081.471,
    "last_sign_minutes_ago": 1.0,
    "machine": 0.0,
-   "minutes_in_hand": 6.1,
+   "minutes_in_hand": 6.2,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "fix written, waiting for the cli and the tool modules",
@@ -19,7 +19,7 @@
     "tool-delivery",
     "tool-claim"
    ],
-   "worked": 6.1
+   "worked": 6.2
   },
   {
    "agent": "Pim",
@@ -27,7 +27,7 @@
    "claimed": 1797115841.187,
    "last_sign_minutes_ago": 0.7,
    "machine": 0.7,
-   "minutes_in_hand": 10.1,
+   "minutes_in_hand": 10.2,
    "minutes_left": null,
    "module": "tool",
    "note": null,
@@ -39,15 +39,15 @@
    "surface": [
     "tool"
    ],
-   "worked": 9.4
+   "worked": 9.5
   },
   {
    "agent": "Joss",
    "card": "docs-say-what-the-tool-does",
    "claimed": 1797116089.298,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 6.0,
+   "minutes_in_hand": 6.1,
    "minutes_left": null,
    "module": "process",
    "note": "second commit: the first was taken back on the time budget, for two changed documents",
@@ -59,7 +59,7 @@
    "surface": [
     "process"
    ],
-   "worked": 6.0
+   "worked": 6.1
   },
   {
    "agent": "Joss",
@@ -107,27 +107,27 @@
    "claimed": 1797116261.102,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 3.1,
+   "minutes_in_hand": 3.2,
    "minutes_left": null,
    "module": "tool-export",
    "note": "issue read: the export looks a recorded hash up in the log of main",
    "of": 4,
    "reason": "the module tool-stories is held by Vera",
    "staffed": 5.9,
-   "state": "blocked",
+   "state": "working",
    "step": 1,
    "surface": [
     "tool-export"
    ],
-   "worked": 3.1
+   "worked": 3.2
   },
   {
    "agent": "coord2",
    "card": "the-skills-say-what-agents-do",
    "claimed": 1797116088.762,
-   "last_sign_minutes_ago": 2.8,
+   "last_sign_minutes_ago": 2.9,
    "machine": 0.0,
-   "minutes_in_hand": 6.0,
+   "minutes_in_hand": 6.1,
    "minutes_left": null,
    "module": "skills",
    "note": null,
@@ -141,7 +141,7 @@
     "tool-cli",
     "tool-sync"
    ],
-   "worked": 6.0
+   "worked": 6.1
   },
   {
    "agent": "Vera",
@@ -177,7 +177,7 @@
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 31 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 1 need on .p8/rules.json, held by Joss on card docs-say-what-the-tool-does, unclaimed for 330 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 3 needs on .p8/schematic.json, held by Joss on card docs-say-what-the-tool-does, unclaimed for 235 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on tests/test_tool_story.py, held by Vera on card the-suite-costs-less, unclaimed for 171 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
+  "fault line: 1 need on tests/test_tool_story.py, held by Vera on card the-suite-costs-less, unclaimed for 172 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, held by Pim on card a-new-project-gets-rules-that-can-fail, unclaimed for 36 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Kit on card a-file-p8-wrote-is-not-an-edit, unclaimed for 243 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Kit on card a-file-p8-wrote-is-not-an-edit, unclaimed for 148 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
@@ -225,9 +225,10 @@
  "working": [
   "Joss",
   "Kit",
+  "Lars",
   "Vera",
   "coord2"
  ],
- "written": 1797116449.1,
- "written_at": "2026-12-12 23:00:49 UTC"
+ "written": 1797116452.5,
+ "written_at": "2026-12-12 23:00:52 UTC"
 }
