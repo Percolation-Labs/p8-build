@@ -52,14 +52,14 @@ def left_open(card: str) -> list[str]:
 def hand_back(a: Args, sign: Json) -> None:
     """Give a card back to the board: open, with no holder, and its modules free for the next agent. Its holder may do
     it at any time, and anyone may once that holder has given no sign past flow.card_minutes, which p8 status measures.
-    The record carries who handed it back, why, who held it and the step that holder last flashed."""
+    An agent that said what blocks it and then fell silent is silent: a reason to wait holds no module for good. The record carries who handed it back, why, who held it and the step that holder last flashed."""
     sha, c = read_card(a.card)
     if c is None:
         sys.exit("p8: no such card " + a.card)
     holder = c.get("owner")
     if c.get("status") != "doing" or not holder:
         sys.exit("p8: nobody holds %s, so there is nothing to hand back. It is %s." % (a.card, c.get("status")))
-    if a.agent != holder and sign.get("state") != "silent":
+    if a.agent != holder and sign.get("state") != "silent" and (sign.get("last_sign_minutes_ago") or 0) <= limit():
         sys.exit("p8: %s holds %s and gave a sign %s minutes ago, inside the %d of flow.card_minutes. A card is handed back by its "
                  "holder, or by anyone once its holder has gone silent past that: p8 status measures it." % (
                      holder, a.card, sign.get("last_sign_minutes_ago"), limit()))

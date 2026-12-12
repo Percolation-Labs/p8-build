@@ -39,6 +39,7 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     assert status(a) == "M  examples/shop/tests/stock/__init__.py\n"  # Dee's staged file is still Dee's to commit
     assert "1 files" in p8(shop, "commit", "stock", "--agent", "Dee", "--no-verify", "-m", "stock: Dee's work")
     assert "no commit carries" not in run(a, "done", "root", "--agent", "Cy").stderr  # the card has its commit now
+    p8(a, "need", "README.md", "--agent", "Cy", "--why", "a line about the examples")  # BACK-2: Cy says what blocks it, and then stops
     # BACK-1: while Cy is being heard from, nobody takes its card from it
     r = run(a, "hand-back", "root", "--agent", "Jun", "--why", "Cy was stopped mid-card")
     assert r.returncode == 1 and "Cy holds root and gave a sign" in r.stderr and "p8 status measures it" in r.stderr
