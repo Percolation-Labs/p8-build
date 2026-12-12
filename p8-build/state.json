@@ -4,9 +4,9 @@
    "agent": "coord",
    "card": "a-lease-expires-and-can-be-taken",
    "claimed": 1797113967.617,
-   "last_sign_minutes_ago": 4.8,
+   "last_sign_minutes_ago": 4.9,
    "machine": 1.3,
-   "minutes_in_hand": 9.3,
+   "minutes_in_hand": 9.5,
    "minutes_left": null,
    "module": "tool-claim",
    "note": null,
@@ -19,15 +19,15 @@
     "tool-claim",
     "tool-settings"
    ],
-   "worked": 8.0
+   "worked": 8.2
   },
   {
    "agent": "mapper",
    "card": "imports-follow-the-schematic",
    "claimed": 1797114353.856,
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "machine": 0.0,
-   "minutes_in_hand": 2.9,
+   "minutes_in_hand": 3.0,
    "minutes_left": null,
    "module": "tool-check",
    "note": "Ownership, private import and composition regression passes",
@@ -40,27 +40,27 @@
     "tool-check",
     "tool-stories"
    ],
-   "worked": 2.9
+   "worked": 3.0
   },
   {
    "agent": "Tam",
    "card": "the-workspace-tidies-what-ended",
    "claimed": 1797113977.307,
-   "last_sign_minutes_ago": 0.9,
+   "last_sign_minutes_ago": -0.0,
    "machine": 0.7,
-   "minutes_in_hand": 9.2,
+   "minutes_in_hand": 9.3,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
    "of": null,
-   "reason": null,
+   "reason": "its need on .p8/contracts/philosophy.md is unanswered",
    "staffed": 0.6,
-   "state": "working",
+   "state": "blocked",
    "step": null,
    "surface": [
     "tool-delivery"
    ],
-   "worked": 8.5
+   "worked": 8.6
   }
  ],
  "faults": [
@@ -82,16 +82,16 @@
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 187 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 138 minutes, past the 10 of flow.card_minutes. Asked by Jo. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 187 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
-  "fault line: 1 need on tests/test_tool_story.py, held by mapper on card imports-follow-the-schematic, unclaimed for 139 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by coord on card a-lease-expires-and-can-be-taken, unclaimed for 210 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tests/test_tool_story.py, held by mapper on card imports-follow-the-schematic, unclaimed for 140 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by coord on card a-lease-expires-and-can-be-taken, unclaimed for 211 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Tam on card the-workspace-tidies-what-ended, unclaimed for 116 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 122 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, held by coord on card a-lease-expires-and-can-be-taken, unclaimed for 199 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 207 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 21,
-  "oldest_minutes": 402.6
+  "count": 22,
+  "oldest_minutes": 402.8
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -121,9 +121,8 @@
   "subject": "tool-delivery: the workspace gives up the view checkout and the scratch space of every card that has ended"
  },
  "working": [
-  "Tam",
   "mapper"
  ],
- "written": 1797114527.5,
- "written_at": "2026-12-12 22:28:47 UTC"
+ "written": 1797114535.2,
+ "written_at": "2026-12-12 22:28:55 UTC"
 }
