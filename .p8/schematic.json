@@ -1502,6 +1502,15 @@
     "book"
    ],
    "accept": "Done when p8b build on a newly founded project writes a first chapter that is the founding: the brief, who accepted it and when, and the decisions of the founding pull request"
+  },
+  {
+   "id": "edit-in-place-declared",
+   "module": "tool-settings",
+   "title": "The setting for editing in place is declared, so a project can refuse in-place edits and no commit carries another agent's",
+   "surface": [
+    "tool-settings"
+   ],
+   "accept": "Done when p8 settings lists edit.in_place with its values, p8 set changes it, and with refuse an in-place edit in a held module is refused at commit with the open and put commands named"
   }
  ]
 }
