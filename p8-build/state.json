@@ -4,8 +4,8 @@
    "agent": "Hal",
    "card": "cut-is-a-command",
    "claimed": 1797095026.435,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 4.8,
+   "last_sign_minutes_ago": 0.1,
+   "minutes_in_hand": 4.9,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "writing cut, queued and waiting in scratch",
@@ -22,15 +22,15 @@
    "agent": "Eli",
    "card": "pack-sees-untracked",
    "claimed": 1797094819.42,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "minutes_in_hand": 8.3,
    "minutes_left": null,
    "module": "pack",
-   "note": "cross-check under dune",
+   "note": "acceptance from the trunk",
    "of": 3,
    "reason": "its need on core/src/contract/contract.ml is unanswered",
    "state": "working",
-   "step": 2,
+   "step": 3,
    "surface": [
     "pack",
     "core",
@@ -41,8 +41,8 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 26.7,
-   "minutes_in_hand": 68.9,
+   "last_sign_minutes_ago": 26.8,
+   "minutes_in_hand": 69.0,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -75,7 +75,7 @@
   {
    "agent": "Ivy",
    "card": "state-in-one-file",
-   "minutes_ago": 8.9,
+   "minutes_ago": 9.0,
    "state": "finished"
   },
   {
@@ -94,8 +94,8 @@
   "fault line: the card release-acceptance is in the hands of Abe, with no sign from Abe for 26 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
-  "count": 8,
-  "oldest_minutes": 82.4
+  "count": 7,
+  "oldest_minutes": 82.5
  },
  "open_unheld": [
   "cost-flat-with-age",
@@ -111,6 +111,6 @@
   "Eli",
   "Hal"
  ],
- "written": 1797095315.8,
- "written_at": "2026-12-12 17:08:35 UTC"
+ "written": 1797095318.1,
+ "written_at": "2026-12-12 17:08:38 UTC"
 }
