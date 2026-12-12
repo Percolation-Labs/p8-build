@@ -29,6 +29,9 @@ PARAMS: dict[str, dict[str, Json]] = {
         "means": "the longest a function may be", "enforced": "p8 check"},
     "quality.max_branches": {"default": 10, "choices": "a whole number",
         "means": "the most branches a function may have", "enforced": "p8 check"},
+    "quality.max_file_lines": {"default": 300, "choices": "a whole number",
+        "means": "the longest a source file may be. Small files let several agents work at once, and one big file is a queue",
+        "enforced": "p8 check fails a source file over the cap"},
 }
 
 def config_path(root: str | None = None) -> str:
