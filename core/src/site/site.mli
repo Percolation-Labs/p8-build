@@ -1,5 +1,6 @@
 (** The site: a static, read-only view of one project. One data file holds everything the core knows,
-    and one page draws it. The page runs nothing and asks no server for anything. *)
+    and one page draws it. The page runs nothing. Opened from disk it asks no server for anything. Served over http
+    it also reads the progress agents flash onto the signal branch, named in the [signal] field of the data. *)
 
 type inputs = {
   generated : string;  (** UTC time, ISO 8601 *)

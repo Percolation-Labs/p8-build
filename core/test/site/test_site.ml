@@ -10,7 +10,9 @@ let site_tests () =
   let inputs =
     { Site.generated = "2026-01-01T00:00:00Z"; commit = Some "abc1234"; schematic = s; config = Schematic.no_config;
       board = [ Result.get_ok (Jx.parse {|{"id":"stock","module":"stock","status":"doing","owner":"Bram"}|}) ];
-      events = [ ev {|{"kind":"claim","t":1.0,"agent":"Bram","card":"stock"}|}; ev {|{"kind":"test","t":2.0,"agent":"Bram","module":"stock","rc":0,"secs":0.4}|} ];
+      events = [ ev {|{"kind":"claim","t":1.0,"agent":"Bram","card":"stock"}|}; ev {|{"kind":"test","t":2.0,"agent":"Bram","module":"stock","rc":0,"secs":0.4}|};
+          ev {|{"kind":"progress","t":2.5,"agent":"Bram","card":"stock","step":1,"of":3,"note":"first"}|};
+          ev {|{"kind":"progress","t":3.5,"agent":"Bram","card":"stock","step":2,"of":3,"note":"tables"}|} ];
       trunk = [ { Git.sha = "a"; author = "Bram"; time = 10.; message = "" } ];
       clauses = Clause.of_commits [ ("a", "Clause: STK-1: one\nClause: STO-1: kept\nClause: STORY-1: a story\nClause: STK-2: gone\nSupersedes: STK-2") ];
       stages = [ Stage.run stage ];
@@ -33,7 +35,13 @@ let site_tests () =
   check "a card has its claim time and no done time" (Jx.float_opt (nth (at [ "cards" ]) 0) "claimed" = Some 1.0 && Jx.field (nth (at [ "cards" ]) 0) "done" = `Null);
   check "a card missing from the board is open"
     (Jx.str (nth (Jx.field (Site.data { inputs with board = [] }) "cards") 0) "status" = "open");
-  check "an agent has its activity" (Jx.to_line (nth (at [ "agents" ]) 0) = {|{"agent":"Bram","trunk_commits":1,"claims":1,"closed":0,"test_runs":1,"events":2,"last_seen":2.0}|});
+  check "an agent has its activity" (Jx.to_line (nth (at [ "agents" ]) 0) = {|{"agent":"Bram","trunk_commits":1,"claims":1,"closed":0,"test_runs":1,"events":4,"last_seen":3.5}|});
+  check "a card carries the last progress recorded for it"
+    (Jx.to_line (Jx.field (nth (at [ "cards" ]) 0) "progress") = {|{"t":3.5,"agent":"Bram","card":"stock","step":2,"of":3,"note":"tables"}|});
+  check "a card with no progress recorded has none" (Jx.field (nth (Jx.field (Site.data { inputs with events = [] }) "cards") 0) "progress" = `Null);
+  check "the signal names its branch, the project and every agent who spoke or holds a card"
+    (Jx.to_line (at [ "signal" ]) = {|{"branch":"p8-now","project":"shop","agents":["Bram"]}|}
+    && Jx.strings (Jx.field (Site.data { inputs with events = [] }) "signal") "agents" = [ "Bram" ]);
   check "clauses are grouped by prefix with the module that owns each"
     (List.map (fun g -> (Jx.str g "prefix", Jx.str_opt g "module")) (Jx.list (at [ "clauses" ]) "live") = [ ("STK", Some "stock"); ("STO", Some "store"); ("STORY", None) ]);
   check "superseded clauses and stories are listed"
