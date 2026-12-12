@@ -4,8 +4,8 @@
    "agent": "Cy",
    "card": "fail-at-the-cheapest-point",
    "claimed": 1797098097.721,
-   "last_sign_minutes_ago": 0.4,
-   "minutes_in_hand": 3.9,
+   "last_sign_minutes_ago": 0.5,
+   "minutes_in_hand": 4.0,
    "minutes_left": null,
    "module": "contracts",
    "note": "measured before: 0.38s processor for a cap failure; writing the cheap pass",
@@ -22,8 +22,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 0.7,
-   "minutes_in_hand": 24.1,
+   "last_sign_minutes_ago": 0.8,
+   "minutes_in_hand": 24.2,
    "minutes_left": null,
    "module": "ci",
    "note": "job added, proven only by a real release run",
@@ -39,7 +39,7 @@
    "agent": "Jun",
    "card": "needs-answered-truly",
    "claimed": 1797098079.368,
-   "last_sign_minutes_ago": 3.0,
+   "last_sign_minutes_ago": 3.1,
    "minutes_in_hand": 4.3,
    "minutes_left": null,
    "module": "tool-record",
@@ -55,27 +55,43 @@
    ]
   },
   {
+   "agent": "Dara",
+   "card": "stage-test-on-any-clock",
+   "claimed": 1797098339.582,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "stage",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "stage"
+   ]
+  },
+  {
    "agent": "Fay",
    "card": "agents-per-machine",
-   "minutes_ago": 0.7,
+   "minutes_ago": 0.8,
    "state": "finished"
   },
   {
    "agent": "bootstrap",
    "card": "cost-is-processor-seconds",
-   "minutes_ago": 4.7,
+   "minutes_ago": 4.8,
    "state": "finished"
   }
  ],
  "faults": [
   "fault line: the card mac-acceptance has been in the hands of Abe for 24 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card stage-test-on-any-clock is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 132 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 27 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 42 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/README.md --agent <you>",
   "fault line: 1 need on core/src/git/git.mli, in the module git, which nobody holds, unclaimed for 42 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/git/git.mli --agent <you>",
-  "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 37 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/stage/stage.ml --agent <you>",
+  "fault line: 1 need on core/src/stage/stage.ml, held by Dara on card stage-test-on-any-clock, unclaimed for 37 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/stage/stage.ml --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, held by Jun on card needs-answered-truly, unclaimed for 41 minutes, past the 10 of flow.card_minutes. Asked by Gus. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, held by Jun on card needs-answered-truly, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Jun. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/taking.py, held by Jun on card needs-answered-truly, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Jun. Take it: p8 take tools/p8lib/claim/taking.py --agent <you>",
@@ -87,9 +103,7 @@
   "count": 20,
   "oldest_minutes": 132.8
  },
- "open_unheld": [
-  "stage-test-on-any-clock"
- ],
+ "open_unheld": [],
  "project": "p8-build",
  "trunk": {
   "build": null,
@@ -99,8 +113,9 @@
  "working": [
   "Abe",
   "Cy",
+  "Dara",
   "Jun"
  ],
- "written": 1797098334.6,
- "written_at": "2026-12-12 17:58:54 UTC"
+ "written": 1797098339.6,
+ "written_at": "2026-12-12 17:58:59 UTC"
 }
