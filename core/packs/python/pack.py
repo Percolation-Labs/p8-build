@@ -2,15 +2,16 @@
 """The Python language pack for the P8 Build core. See core/PROTOCOL.md.
 
 Called as `pack.py <verb>` with one JSON request on standard input. Answers with one JSON object on
-standard output. v0 is thin: each verb hands the work to a tool that already exists.
-  check   -> tools/p8.py check
+standard output.
+  facts   -> read here, with ast. Facts only: the core judges them (Contract.judge)
+  check   -> tools/p8.py check. Retired: kept until the check stage calls Contract.check
   test    -> pytest
   faults  -> tools/plant_faults.py
 """
-import json, os, re, subprocess, sys, time
+import ast, json, os, re, subprocess, sys, time
 
 PROTOCOL = 1
-VERBS = ["describe", "check", "test", "faults"]
+VERBS = ["describe", "facts", "check", "test", "faults"]
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.environ.get("P8_TOOLS") or os.path.normpath(os.path.join(HERE, "..", "..", "..", "tools"))
 
@@ -43,6 +44,88 @@ def check(req: dict) -> dict:
         where, _, what = l.partition(": ")
         problems.append({"where": where, "what": what, "message": l})
     return {"ok": False, "problems": problems}
+
+
+BRANCHES = (ast.If, ast.For, ast.While, ast.Try, ast.With, ast.BoolOp, ast.IfExp, ast.ExceptHandler, ast.comprehension)
+FunctionNode = ast.FunctionDef | ast.AsyncFunctionDef
+
+
+def source_files(root: str, package: str) -> list[str]:
+    """Every .py file under the package, relative to the project root, sorted."""
+    found = []
+    for dirpath, _, names in os.walk(os.path.join(root, package)):
+        found += [os.path.relpath(os.path.join(dirpath, n), root).replace(os.sep, "/") for n in names if n.endswith(".py")]
+    return sorted(found)
+
+
+def module_of(path: str, package: str) -> str | None:
+    parts = path.split("/")
+    return parts[1] if len(parts) > 2 and parts[0] == package else None
+
+
+def import_fact(name: str, package: str) -> dict[str, object]:
+    parts = name.split(".")
+    target = parts[1] if len(parts) > 1 and parts[0] == package else None
+    return {"name": name, "target": target, "interface": target is not None and name == "%s.%s.interface" % (package, target),
+            "fake": parts[0] == "fakes"}
+
+
+def imported_names(tree: ast.Module) -> list[str]:
+    """Absolute imports in the order of the source. A relative import names no module the schematic draws."""
+    found: list[tuple[int, int, str]] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            found += [(node.lineno, node.col_offset, n.name) for n in node.names]
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+            found.append((node.lineno, node.col_offset, node.module))
+    return [name for _, _, name in sorted(found, key=lambda f: f[:2])]
+
+
+def function_fact(path: str, f: FunctionNode) -> dict[str, object]:
+    a = f.args
+    params = a.posonlyargs + a.args + a.kwonlyargs + [x for x in (a.vararg, a.kwarg) if x]
+    return {"file": path, "line": f.lineno, "name": f.name,
+            "untyped": [x.arg for x in params if x.annotation is None and x.arg not in ("self", "cls")],
+            "return_typed": f.returns is not None,
+            "lines": (f.end_lineno or f.lineno) - f.lineno + 1,
+            "branches": sum(isinstance(n, BRANCHES) for n in ast.walk(f))}
+
+
+def file_facts(root: str, path: str, package: str) -> tuple[dict[str, object], list[dict[str, object]]]:
+    """One file: what it is and imports, and its functions in the order of the source."""
+    fact: dict[str, object] = {"path": path, "module": module_of(path, package), "imports": [], "unparsed": None}
+    try:
+        with open(os.path.join(root, path)) as f:
+            tree = ast.parse(f.read())
+    except SyntaxError as e:
+        return {**fact, "unparsed": e.msg}, []
+    fact["imports"] = [import_fact(name, package) for name in imported_names(tree)]
+    functions = [n for n in ast.walk(tree) if isinstance(n, FunctionNode)]
+    return fact, [function_fact(path, f) for f in sorted(functions, key=lambda f: (f.lineno, f.col_offset))]
+
+
+def surface_facts(root: str, module_ids: list[str]) -> list[dict[str, object]]:
+    """The gating tests of each module that has any: the top-level test functions of its test_contract.py."""
+    found = []
+    for mid in sorted(module_ids):
+        path = os.path.join(root, "tests", mid, "test_contract.py")
+        if os.path.exists(path):
+            with open(path) as f:
+                body = ast.parse(f.read()).body
+            n = sum(isinstance(x, ast.FunctionDef) and x.name.startswith("test_") for x in body)
+            found.append({"surface": mid, "where": "tests/%s" % mid, "gating_tests": n})
+    return found
+
+
+def facts(req: dict) -> dict:
+    root, package = req["project"]["root"], req["project"]["package"]
+    files, functions = [], []
+    for path in source_files(root, package):
+        fact, found = file_facts(root, path, package)
+        files.append(fact)
+        functions += found
+    module_ids = [m["id"] for m in req["schematic"].get("modules", [])]
+    return {"ok": True, "files": files, "surfaces": surface_facts(root, module_ids), "functions": functions}
 
 
 def pytest(extra: list[str], root: str) -> subprocess.CompletedProcess:
@@ -79,7 +162,7 @@ def faults(req: dict) -> dict:
 
 def main() -> int:
     verb = sys.argv[1] if len(sys.argv) > 1 else ""
-    handlers = {"describe": describe, "check": check, "test": test, "faults": faults}
+    handlers = {"describe": describe, "facts": facts, "check": check, "test": test, "faults": faults}
     t0 = time.time()
     try:
         if verb not in handlers:
