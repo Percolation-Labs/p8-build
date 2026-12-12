@@ -38,7 +38,8 @@ said() { echo "$o" | grep -v '^ ' | tail -1; }                      # the last t
 want() { [ "$rc" -eq 0 ] || no "$1: $(said)"; }                    # the command should have worked
 refused() { [ "$rc" -ne 0 ] || no "$1"; }                          # the command should have been refused
 has() { echo "$o" | grep -q -- "$1" || no "$2"; }
-now() { date +%s.%N; }
+now() { python3 -c 'import time; print(time.time())'; }
+sha256() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d" " -f1; else shasum -a 256 "$1" | cut -d" " -f1; fi; }
 since() { echo "$1 $(now)" | awk '{ printf "%.1f", $2 - $1 }'; }
 py() { printf '"""%s"""\n' "$1"; shift; printf '%s\n' "$@"; }      # a small Python file: its docstring, then its lines
 
@@ -46,7 +47,7 @@ py() { printf '"""%s"""\n' "$1"; shift; printf '%s\n' "$@"; }      # a small Pyt
 T0="$(now)"
 for f in SHA256SUMS install.sh; do curl -fsSL -o "$T/dl/$f" "$src/$f" || no "the release has no $f at $src"; done
 name="p8-$(uname -s | tr '[:upper:]' '[:lower:]')-$(uname -m).tar.gz"
-(cd "$T/dl" && grep ' install.sh$' SHA256SUMS | sha256sum -c - >/dev/null 2>&1) || no "install.sh does not match its line in SHA256SUMS"
+[ "$(sha256 "$T/dl/install.sh")" = "$(awk '$2 == "install.sh" { print $1 }' "$T/dl/SHA256SUMS")" ] || no "install.sh does not match its line in SHA256SUMS"
 r env P8_RELEASE_URL="$src" sh "$T/dl/install.sh" --prefix "$T/prefix"
 want "the install stopped"; has "matches its sha256" "the install did not say the download matched its sha256"
 [ "$(command -v p8)" = "$T/prefix/bin/p8" ] && [ "$(command -v p8b)" = "$T/prefix/bin/p8b" ] || no "p8 and p8b are not in the prefix"

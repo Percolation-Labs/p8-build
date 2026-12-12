@@ -118,7 +118,8 @@ line 10 "p8b build passes, the book is rebuilt from Git history, the page opens 
 deliver B orders-note "orders keeps a note" Bob
 git clone -q "$T/origin.git" "$T/runner"; R p8 sync >/dev/null 2>&1          # the one build of the trunk, on its own machine
 r R p8b build; want "the trunk build fails before any break was planted"; r R p8b mark; want "p8b mark stopped"
-sed -i 's/return self._money.add(a, b)/return self._money.add(a, b) - 1/' "$b/shop/orders/_impl/__init__.py"
+change() { python3 -c "import sys; p = sys.argv[1]; was = open(p).read(); open(p, 'w').write(was.replace(sys.argv[2], sys.argv[3]))" "$b/shop/orders/_impl/__init__.py" "$1" "$2"; }
+change "add(a, b)" "add(a, b) - 1"
 r B p8 commit orders --agent Bob -m "orders: total takes one off" --no-verify --leave-unowned; want "the break could not be planted"
 echo "# and a harmless line" >> "$b/shop/orders/_impl/__init__.py"
 r B p8 commit orders --agent Bob -m "orders: a harmless line" --no-verify --leave-unowned; want "the commit after the break was refused"
@@ -127,7 +128,7 @@ B git push -q origin HEAD:refs/heads/pr/orders-break >/dev/null 2>&1; land order
 R git pull -q --ff-only >/dev/null 2>&1; R p8 sync >/dev/null 2>&1; r R p8b build; refused "the trunk build is green over a planted break"
 sha="$(R git log -1 --format=%H --grep "total takes one off" | cut -c1-8)"; o="$(echo "$o" | grep '^trunk')"
 has "broken by $sha" "the trunk build did not name the commit $sha: $o"; has "Card: orders" "the trace does not name the card"; has "Agent: Bob" "the trace does not name the agent"
-sed -i 's/ - 1$//' "$b/shop/orders/_impl/__init__.py"
+change "add(a, b) - 1" "add(a, b)"
 r B p8 commit orders --agent Bob -m "orders: total is the sum again" --clauses ORD-1 --leave-unowned; want "the repair was refused"
 deliver B orders-repair "orders totals the sum again" Bob
 R git pull -q --ff-only >/dev/null 2>&1; r R p8b build; want "the trunk build is still red after the repair"
