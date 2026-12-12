@@ -4,7 +4,7 @@
 State lives in Git. Clauses are lines in commit messages on the trunk. The board is the branch p8-board:
 one file per card and one commit per event, so any clone on any device sees the same board.
 """
-import argparse, ast, fcntl, fnmatch, json, os, subprocess, sys, tempfile, time
+import argparse, ast, fcntl, fnmatch, json, os, re, subprocess, sys, tempfile, time
 
 def _pre_push():
     """Called by Git before a push, from the top of the repository. Each line on stdin is: local ref, local sha,
@@ -596,14 +596,24 @@ def cmd_pr(a):
     if not any(e["kind"] == "verified" and e.get("tree") == tree_of("HEAD") for e in events()):
         sys.exit("p8: this exact work has not been verified. Run p8 verify first. The trunk build is not there to catch what you could have caught.")
     branch = "pr/" + a.name
-    # The decision goes into Git as a commit at the tip of the pull request. It changes no file. Its message is the
-    # description. The book can then be rebuilt from history alone, on any host.
+    # The decision goes into Git inside the message of the last commit of the pull request, as a block that starts
+    # "Decision:". A commit of its own with no file changed was tried first and the host dropped it on a rebase merge.
     head = tip("HEAD")
-    if git("log", "-1", "--format=%s", head).stdout.strip() != a.title:
-        who = git("config", "user.name", check=False).stdout.strip() or "p8"
-        env = dict(os.environ, GIT_AUTHOR_NAME=who, GIT_AUTHOR_EMAIL=who + "@p8.local", GIT_COMMITTER_NAME=who, GIT_COMMITTER_EMAIL=who + "@p8.local")
-        note = git("commit-tree", tree_of(head), "-p", head, "-m", a.title + "\n\n" + body.strip() + "\n", env=env).stdout.strip()
-        git("update-ref", "-m", "p8 pr decision", "HEAD", note, head)
+    msg = git("log", "-1", "--format=%B", head).stdout.rstrip("\n")
+    if "\nDecision: " not in msg:
+        if git("branch", "-r", "--contains", head).stdout.strip():
+            sys.exit("p8: the last commit is already on origin, so its message cannot carry the decision. Commit the work this decision delivers first.")
+        paras = msg.split("\n\n")
+        tail = paras[-1].splitlines()
+        trailers = len(paras) > 1 and all(re.match(r"^[A-Za-z-]+: ", l) for l in tail)
+        block = "Decision: %s\n\n%s" % (a.title[5:], body.strip())
+        paras = paras[:-1] + [block, paras[-1]] if trailers else paras + [block]
+        who, mail, when = git("log", "-1", "--format=%an|%ae|%at", head).stdout.strip().split("|")
+        env = dict(os.environ, GIT_AUTHOR_NAME=who, GIT_AUTHOR_EMAIL=mail, GIT_AUTHOR_DATE=when + " +0000",
+                   GIT_COMMITTER_NAME=who, GIT_COMMITTER_EMAIL=mail, GIT_COMMITTER_DATE=when + " +0000")
+        parents = [x for p_ in git("log", "-1", "--format=%P", head).stdout.split() for x in ("-p", p_)]
+        new = git("commit-tree", tree_of(head), *parents, "-m", "\n\n".join(paras) + "\n", env=env).stdout.strip()
+        git("update-ref", "-m", "p8 pr decision", "HEAD", new, head)
     if has_origin():
         base = tip("refs/remotes/origin/main")
         git("push", "-q", "origin", "HEAD:refs/heads/" + branch)
@@ -755,6 +765,21 @@ def cmd_export_board(a):
     rel = lambda t: round(t - t0, 1) if t0 is not None else None
     out_cards = []
     cards = {k: c for k, c in cards.items() if c["status"] != "parked"}
+    layer = {m["id"]: m["layer"] for m in s["modules"]}
+    files = [local(f) for f in git("ls-files").stdout.splitlines() if local(f) is not None]
+    live = {k: c for k, c in cards.items() if c["status"] != "done"}
+    # A box also holds files that do not exist yet, so each pattern is tried as a sample path against the other boxes.
+    samples = {k: [p.replace("*", "new") for p in c["box"]] for k, c in live.items()}
+    held = {k: [f for f in files + [x for o in samples for x in samples[o] if o != k] + samples[k] if in_box(f, c)] for k, c in live.items()}
+
+    def overlaps(cid):
+        """Other cards still in play whose boxes take in some of the same files. Each one is a collision known in advance."""
+        if cid not in live:
+            return []
+        mine = set(held[cid])
+        return [{"card": k, "owner": live[k].get("owner"), "files": len(mine & set(held[k])), "example": sorted(mine & set(held[k]))[0]}
+                for k in sorted(live) if k != cid and mine & set(held[k])]
+
     for cid, c in sorted(cards.items()):
         mine = [e for e in ev if e.get("card") == cid]
         tests = [e for e in ev if e["kind"] == "test" and e["module"] == c["module"]]
@@ -762,6 +787,8 @@ def cmd_export_board(a):
         out_cards.append({
             "id": cid, "title": c["title"], "module": c["module"], "status": c["status"], "owner": c.get("owner"),
             "box": c["box"], "claimed_at": first("claim"), "done_at": first("done"),
+            "layer": layer.get(c["module"]), "uses": sorted(y for x, y in s["arrows"] if x == c["module"]),
+            "used_by": sorted(x for x, y in s["arrows"] if y == c["module"]), "overlaps": overlaps(cid),
             "commits": [{"sha": e["commit"], "subject": subjects.get(e["commit"], ""), "files": e["files"]} for e in mine if e["kind"] == "commit"],
             "clauses": sorted(k for k in live if k.startswith(prefix[c["module"]] + "-")),
             "tests": {"runs": len(tests), "last_secs": tests[-1]["secs"] if tests else None, "last_passed": (tests[-1]["rc"] == 0) if tests else None},

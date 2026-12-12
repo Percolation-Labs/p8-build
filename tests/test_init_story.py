@@ -146,11 +146,13 @@ def test_the_workspace_follows_a_rebased_pull_request(tmp_path):
     # the host lands the pull request by rebase: the same changes as new commits with a new committer
     _git(str(tmp_path), "clone", "-q", origin, host)
     subprocess.run(["git", "-c", "user.name=host", "-c", "user.email=host@x", "pull", "-q", "--rebase", "origin", "pr/work"], cwd=host, check=True, capture_output=True)
-    subprocess.run(["git", "-c", "user.name=host", "-c", "user.email=host@x", "commit", "-q", "--amend", "--allow-empty", "--no-edit", "--reset-author"], cwd=host, check=True, capture_output=True)
+    subprocess.run(["git", "-c", "user.name=host", "-c", "user.email=host@x", "commit", "-q", "--amend", "--no-edit", "--reset-author"], cwd=host, check=True, capture_output=True)
     subprocess.run(["git", "push", "-q", "--no-verify", "origin", "main"], cwd=host, check=True, capture_output=True)
     assert "1 local commits replayed" in p8(a, "follow")
     log = subprocess.run(["git", "log", "--format=%s"], cwd=a, capture_output=True, text=True).stdout.split("\n")
-    assert log[:4] == ["later, not yet delivered", "ADR: work", "second", "first"]  # the decision is a commit
+    assert log[:3] == ["later, not yet delivered", "second", "first"]
+    body = subprocess.run(["git", "log", "-1", "--format=%B", "HEAD~1"], cwd=a, capture_output=True, text=True).stdout
+    assert "Decision: work" in body and "## Alternatives rejected" in body  # the decision is in Git, on the last commit
     assert subprocess.run(["git", "merge-base", "--is-ancestor", "origin/main", "HEAD"], cwd=a).returncode == 0
     status = subprocess.run(["git", "status", "--porcelain"], cwd=a, capture_output=True, text=True).stdout
     assert status.strip() == "?? unfinished.txt"  # nothing else in the shared directory moved

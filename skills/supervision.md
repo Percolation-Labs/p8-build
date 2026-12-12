@@ -11,6 +11,8 @@
 
 ## Where ambiguity goes
 
+- An ambiguity is a smell. It means a contract, the philosophy or a setting is missing a line. See `soft-contracts.md`.
+
 - Ambiguity is raised at the retro, the meeting between the supervisor and the agents. `p8 retro` lists what to bring: decisions agents made, requests outside a box, cards found occupied and breaks that were traced.
 - The supervisor reads the list, confirms or overturns decisions and turns the lasting ones into settings, clauses or pull requests.
 

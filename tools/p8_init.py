@@ -116,6 +116,10 @@ def main(argv):
         "testing": {"mode": "after-interfaces", "cap_per_surface": 6, "local_budget_secs": 60},
         "quality": {"typed": True, "max_function_lines": 40, "max_branches": 10}}, indent=2) + "\n")
     shutil.copytree(os.path.join(HOME, "skills"), os.path.join(root, ".p8", "skills"))
+    soft = os.path.join(root, ".p8", "contracts")
+    write(os.path.join(soft, "philosophy.md"), "# Philosophy\n\nNot signed off. State what the product believes and what it refuses, as short statements an agent can decide from.\n")
+    write(os.path.join(soft, "language.md"), "# Language\n\nNot signed off. One word for one thing. List the words the product uses and the words it never uses.\n")
+    write(os.path.join(soft, "design", "README.md"), "# Design language\n\nNot signed off. Put the HTML mockups here. A mockup is the contract.\n")
     write(os.path.join(root, a.package, "__init__.py"), "")
     write(os.path.join(root, "fakes", "__init__.py"), '"""In-memory fakes, written from the contracts. Built code never imports this."""\n')
     write(os.path.join(root, "tests", "__init__.py"), "")
