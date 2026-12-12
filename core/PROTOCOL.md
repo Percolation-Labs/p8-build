@@ -20,7 +20,7 @@ The core runs `<command> <verb>`, writes the request to standard input as one li
 
 A call succeeds when the exit code is 0 and the output is a JSON object with no `error` field. Anything else fails the stage that made the call.
 
-A pack that cannot do its work answers `{"error": "<one sentence>"}` and exits with a code other than 0. A check that finds problems, or a test run with failures, is not an error: the pack did its work. It answers with `"ok": false`.
+A pack that cannot do its work answers `{"error": "<one sentence>"}` and exits with a code other than 0. A test run with failures is not an error: the pack did its work. It answers with `"ok": false`.
 
 ## The request
 
@@ -29,7 +29,7 @@ Every verb gets the same request:
 ```json
 {
   "protocol": 1,
-  "verb": "check",
+  "verb": "facts",
   "project": {"name": "shop", "root": "/abs/path/examples/shop", "repo": "/abs/path", "package": "shop"},
   "schematic": { "...": ".p8/schematic.json as read" },
   "config": { "...": ".p8/config.json as read, {} when there is none" }
@@ -47,29 +47,59 @@ Every response may carry `seconds`, the time the pack spent. The core measures t
 Request: may be empty. Response:
 
 ```json
-{"ok": true, "pack": "python", "protocol": 1, "verbs": ["describe", "check", "test", "faults"]}
+{"ok": true, "pack": "python", "protocol": 1, "verbs": ["describe", "facts", "check", "test", "faults"]}
 ```
 
 The core does not call `describe` in v0. It is there for a person to run.
 
-### check
+### facts
 
-Does the code agree with the schematic and the settings? One entry per problem.
+What is true of the code, with no judgement. The pack reports. The core judges, in `Contract.judge`, so the rules are the same for every language. A pack never says whether a fact is a problem and never reads `config` to decide what to report.
 
 ```json
-{"ok": false, "problems": [
-  {"where": "shop/api/_impl/__init__.py", "what": "imports shop.store.interface but the schematic has no arrow api -> store",
-   "message": "shop/api/_impl/__init__.py: imports shop.store.interface but the schematic has no arrow api -> store"}
-]}
+{"ok": true,
+ "files": [
+   {"path": "shop/api/_impl/__init__.py", "module": "api", "unparsed": null,
+    "imports": [
+      {"name": "shop.orders.interface", "target": "orders", "interface": true, "fake": false},
+      {"name": "json", "target": null, "interface": false, "fake": false}
+    ]}
+ ],
+ "surfaces": [
+   {"surface": "stock", "where": "tests/stock", "gating_tests": 5}
+ ],
+ "functions": [
+   {"file": "shop/stock/_impl/__init__.py", "line": 41, "name": "reserve",
+    "untyped": [], "return_typed": true, "lines": 12, "branches": 3}
+ ]}
 ```
 
-`ok` is true and `problems` is empty when all is well. The core reads `ok` and `message`. The problems a pack must find:
+`ok` is true whenever the pack could do its work. All paths are relative to the project root.
+
+`files` has one entry for each source file under `<project>/<package>/`:
+
+- `module` is the id of the schematic module the file belongs to, or `null` for a file of the package that lies in no module.
+- `imports` has one entry for each import, in the order of the source. `name` is the imported name as written. `target` is the module of this project the import lands in, or `null` when it lands outside the package. `interface` says whether the import goes through the interface of `target`. `fake` says whether it brings in a fake.
+- `unparsed` is `null`, or one phrase saying why the pack could not read the file. Such a file has no imports and no functions.
+
+`surfaces` has one entry for each module of the schematic that has gating tests: the module id, where those tests are kept, and how many there are.
+
+`functions` has one entry for each function or method in the source files: `untyped` names the parameters that carry no type (empty when all do; a receiver such as `self` is not a parameter), `return_typed` says whether the return is typed, `lines` is the length from the first line of the definition to the last, and `branches` counts the places where control can go more than one way.
+
+The pack reports files, surfaces and functions sorted by path, and functions within a file in the order of the source. The core keeps that order in its answer.
+
+From these facts the core finds:
 
 - an import across a missing arrow,
 - an import that reaches behind an interface,
 - an import of a fake from built code,
 - more gating tests on a surface than `config.testing.cap_per_surface`,
-- a function that breaks `config.quality` (`typed`, `max_function_lines`, `max_branches`).
+- a function that breaks `config.quality` (`typed`, `max_function_lines`, `max_branches`),
+- a file the pack could not read.
+
+### check (retired)
+
+The old verb, in which the pack judged. Its response is `{"ok": false, "problems": [{"where": "...", "what": "...", "message": "..."}]}`. The Python pack still answers it, so the `check` stage works until it calls `Contract.check`. It is removed in the same change that moves the stage. A new pack does not implement it: a pack that judges is a second place for the rules.
 
 ### test
 
@@ -95,4 +125,4 @@ Plant one small fault at a time in the built code and say which tests caught eac
 
 ## Where this is going
 
-In v1 the pack should report facts and the core should judge them. `check` would split into `imports` (for each file: its module and what it imports, already resolved to a module and whether it goes through the interface), `surfaces` (gating tests per surface) and `functions` (typing, length, branches). The arrow rule, the cap and the limits would then live once, in the core, for every language. An optional `lint` verb would run the language's linter inside the `test` stage.
+An optional `lint` verb would run the language's linter inside the `test` stage.
