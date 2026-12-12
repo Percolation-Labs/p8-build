@@ -119,9 +119,14 @@ let run entries args =
       | Ok project, "mark" -> mark project
       | Ok project, _ -> single c project)
 
+(* Help is asked for by its word as the command, or by its option anywhere, as in p8b build --help. *)
+let help_asked = function
+  | "help" :: _ -> true
+  | args -> List.exists (fun a -> a = "-h" || a = "--help") args
+
 let main argv =
   match (Array.to_list argv, Registry.entries ()) with
   | exception Invalid_argument e -> prerr_endline ("p8b: " ^ e); 2
-  | _ :: ("-h" | "--help" | "help") :: _, entries -> print_string (usage entries); 0
+  | _ :: args, entries when help_asked args -> print_string (usage entries); 0
   | _ :: args, entries -> run entries args
   | [], _ -> 2
