@@ -20,6 +20,23 @@
    ]
   },
   {
+   "agent": "bootstrap",
+   "card": "philosophy-founding",
+   "claimed": 1797094480.991,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "contracts",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "contracts"
+   ]
+  },
+  {
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
@@ -40,7 +57,7 @@
    "agent": "Hal",
    "card": "release-in-the-docs",
    "claimed": 1797094319.255,
-   "last_sign_minutes_ago": 1.8,
+   "last_sign_minutes_ago": 1.9,
    "minutes_in_hand": 2.7,
    "minutes_left": null,
    "module": "process",
@@ -74,8 +91,8 @@
    "agent": "Ivy",
    "card": "state-in-one-file",
    "claimed": 1797092688.872,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 29.8,
+   "last_sign_minutes_ago": 0.1,
+   "minutes_in_hand": 29.9,
    "minutes_left": null,
    "module": "tool-record",
    "note": "built and committed 350508f; waits on Nia for two cli lines, then acceptance of p8 status",
@@ -94,7 +111,7 @@
    "agent": "Gus",
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
-   "last_sign_minutes_ago": 2.5,
+   "last_sign_minutes_ago": 2.6,
    "minutes_in_hand": 20.7,
    "minutes_left": null,
    "module": "tool-stories",
@@ -121,7 +138,7 @@
   }
  ],
  "faults": [
-  "fault line: 1 files of the module contracts were edited in place in the shared folder and never put: .p8/contracts/philosophy.md. Nobody holds it.",
+  "fault line: 1 files of the module contracts were edited in place in the shared folder and never put: .p8/contracts/philosophy.md. Its holder bootstrap opens them as they stand: p8 open philosophy-founding <path>.",
   "fault line: 1 files of the module process were edited in place in the shared folder and never put: .p8/schematic.json. Its holder Hal opens them as they stand: p8 open release-in-the-docs <path>.",
   "fault line: 1 files of the module skills were edited in place in the shared folder and never put: skills/working-in-a-box.md. Its holder Fay opens them as they stand: p8 open founding-cards <path>.",
   "fault line: 2 files of the module tool were edited in place in the shared folder and never put: tools/p8_founding.py, tools/plant_faults.py. Its holder Fay opens them as they stand: p8 open founding-cards <path>.",
@@ -129,13 +146,12 @@
   "fault line: 1 files of the module tool-stories were edited in place in the shared folder and never put: tests/story_kit.py. Its holder Gus opens them as they stand: p8 open verify-in-budget <path>.",
   "fault line: 1 files of the module tool-sync were edited in place in the shared folder and never put: tests/tool-sync/test_state_story.py. Its holder Ivy opens them as they stand: p8 open state-in-one-file <path>.",
   "fault line: the card founding-cards has been in the hands of Fay for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card release-acceptance has been in the hands of Abe for 54 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card release-acceptance has been in the hands of Abe for 55 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card state-in-one-file has been in the hands of Ivy for 29 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card verify-in-budget has been in the hands of Gus for 20 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card claim-shows-card is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card philosophy-founding is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 68 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 14 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 1 need on .p8/contracts/philosophy.md, held by bootstrap on card philosophy-founding, unclaimed for 14 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: the card release-acceptance is in the hands of Abe, with no sign from Abe for 12 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
@@ -143,8 +159,7 @@
   "oldest_minutes": 68.5
  },
  "open_unheld": [
-  "claim-shows-card",
-  "philosophy-founding"
+  "claim-shows-card"
  ],
  "project": "p8-build",
  "trunk": {
@@ -156,8 +171,9 @@
   "Eli",
   "Fay",
   "Gus",
-  "Hal"
+  "Hal",
+  "bootstrap"
  ],
- "written": 1797094479.2,
- "written_at": "2026-12-12 16:54:39 UTC"
+ "written": 1797094481.0,
+ "written_at": "2026-12-12 16:54:41 UTC"
 }
