@@ -64,14 +64,15 @@ Order of work: fill in the contracts and the arrows, write the fakes, then let a
 '''
 
 
-def write(path, text):
+def write(path: str, text: str) -> None:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
         f.write(text)
 
 
-def prefixes(mods):
-    out, seen = {}, set()
+def prefixes(mods: list[str]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    seen: set[str] = set()
     for m in mods:
         p = re.sub(r"[^A-Z]", "", m.upper())[:3] or "MOD"
         base, n = p, 2
@@ -82,7 +83,8 @@ def prefixes(mods):
     return out
 
 
-def main(argv):
+def arguments(argv: list[str]) -> tuple[str, str, list[str]]:
+    """The folder, the package and the modules asked for. Stops on a name that cannot be used."""
     ap = argparse.ArgumentParser(prog="p8 init")
     ap.add_argument("dir")
     ap.add_argument("--package", required=True)
@@ -98,47 +100,73 @@ def main(argv):
     root = os.path.abspath(a.dir)
     if os.path.exists(os.path.join(root, ".p8")):
         sys.exit("p8 init: %s is already a project" % root)
-    os.makedirs(root, exist_ok=True)
-    project = os.path.basename(root)
-    pre = prefixes(mods)
-    schematic = {
-        "name": project, "package": a.package,
+    return root, a.package, mods
+
+
+def draft_schematic(project: str, package: str, pre: dict[str, str]) -> dict[str, object]:
+    return {
+        "name": project, "package": package,
         "about": "This file is the source. Boxes are modules, arrows are allowed dependencies. Nothing may import across a missing arrow.",
         "status": "draft, not signed off",
-        "modules": [{"id": m, "name": m.capitalize(), "layer": "domain", "tier": None, "prefix": pre[m]} for m in mods],
+        "modules": [{"id": m, "name": m.capitalize(), "layer": "domain", "tier": None, "prefix": pre[m]} for m in pre],
         "arrows": [],
         "cards": [{"id": m, "module": m, "title": "Build %s" % m,
-                   "box": ["%s/%s/_impl/*" % (a.package, m), "tests/%s/scratch_*" % m]} for m in mods],
+                   "box": ["%s/%s/_impl/*" % (package, m), "tests/%s/scratch_*" % m]} for m in pre],
     }
+
+
+def write_settings(root: str, schematic: dict[str, object]) -> None:
     write(os.path.join(root, ".p8", "schematic.json"), json.dumps(schematic, indent=2) + "\n")
     write(os.path.join(root, ".p8", "config.json"), json.dumps({
         "delivery": {"pull_requests": True},
         "testing": {"mode": "after-interfaces", "cap_per_surface": 6, "local_budget_secs": 60},
         "quality": {"typed": True, "max_function_lines": 40, "max_branches": 10}}, indent=2) + "\n")
     shutil.copytree(os.path.join(HOME, "skills"), os.path.join(root, ".p8", "skills"))
+
+
+def write_soft_contracts(root: str) -> None:
     soft = os.path.join(root, ".p8", "contracts")
     write(os.path.join(soft, "philosophy.md"), "# Philosophy\n\nNot signed off. State what the product believes and what it refuses, as short statements an agent can decide from.\n")
     write(os.path.join(soft, "language.md"), "# Language\n\nNot signed off. One word for one thing. List the words the product uses and the words it never uses.\n")
     write(os.path.join(soft, "design", "README.md"), "# Design language\n\nNot signed off. Put the HTML mockups here. A mockup is the contract.\n")
-    write(os.path.join(root, a.package, "__init__.py"), "")
+
+
+def write_code(root: str, package: str, pre: dict[str, str]) -> None:
+    """The package, the fakes and the tests, with one contract stub and one contract test for each module."""
+    write(os.path.join(root, package, "__init__.py"), "")
     write(os.path.join(root, "fakes", "__init__.py"), '"""In-memory fakes, written from the contracts. Built code never imports this."""\n')
     write(os.path.join(root, "tests", "__init__.py"), "")
-    write(os.path.join(root, "tests", "util.py"), UTIL.replace("{pkg}", a.package))
-    for m in mods:
-        write(os.path.join(root, a.package, m, "__init__.py"), "")
-        write(os.path.join(root, a.package, m, "interface.py"), INTERFACE.format(name=m.capitalize(), pkg=a.package, mod=m))
+    write(os.path.join(root, "tests", "util.py"), UTIL.replace("{pkg}", package))
+    for m in pre:
+        write(os.path.join(root, package, m, "__init__.py"), "")
+        write(os.path.join(root, package, m, "interface.py"), INTERFACE.format(name=m.capitalize(), pkg=package, mod=m))
         write(os.path.join(root, "tests", m, "__init__.py"), "")
         write(os.path.join(root, "tests", m, "test_contract.py"), CONTRACT_TEST.format(name=m.capitalize(), mod=m, prefix=pre[m]))
-    write(os.path.join(root, ".gitignore"), "__pycache__/\n.pytest_cache/\n*.pyc\n")
-    if not os.path.exists(os.path.join(root, "README.md")):
-        write(os.path.join(root, "README.md"), README.format(project=project, pkg=a.package))
+
+
+def start_board(root: str) -> None:
+    """Make the folder a Git repository if it is not inside one, then open the board and install the push guard."""
     inside = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=root, capture_output=True, text=True)
     if inside.returncode:
         subprocess.run(["git", "init", "-q", "-b", "main"], cwd=root, check=True)
     subprocess.run([sys.executable, os.path.join(HERE, "p8.py"), "init-board"], cwd=root, check=True)
     subprocess.run([sys.executable, os.path.join(HERE, "p8.py"), "guard"], cwd=root, check=True)
+
+
+def main(argv: list[str]) -> None:
+    root, package, mods = arguments(argv)
+    os.makedirs(root, exist_ok=True)
+    project = os.path.basename(root)
+    pre = prefixes(mods)
+    write_settings(root, draft_schematic(project, package, pre))
+    write_soft_contracts(root)
+    write_code(root, package, pre)
+    write(os.path.join(root, ".gitignore"), "__pycache__/\n.pytest_cache/\n*.pyc\n")
+    if not os.path.exists(os.path.join(root, "README.md")):
+        write(os.path.join(root, "README.md"), README.format(project=project, pkg=package))
+    start_board(root)
     print("project %s is ready in %s" % (project, root))
-    print("next: fill in the contracts under %s/, add the arrows to .p8/schematic.json, then commit the design." % a.package)
+    print("next: fill in the contracts under %s/, add the arrows to .p8/schematic.json, then commit the design." % package)
 
 
 if __name__ == "__main__":
