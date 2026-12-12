@@ -5,9 +5,17 @@ import os
 
 from p8lib.gitio import Args, BOARD, REMOTE, ZERO, blob_at, git, is_ancestor, new_commit, tip
 
+# Where this device keeps what origin's signal channel held when it last looked. The channel is the branch p8-now.
+SIGNAL_REMOTE = "refs/remotes/origin/p8-now"
+
 def has_origin() -> bool:
     """Whether there is an origin to share with, and the tool is not told to stay offline."""
     return not os.environ.get("P8_OFFLINE") and git("remote", "get-url", "origin", check=False).returncode == 0
+
+def fetch_signal() -> None:
+    """Bring in origin's signal channel, so a flash made on another device is seen here. Nothing local is changed."""
+    if has_origin():
+        git("fetch", "-q", "origin", "+refs/heads/p8-now:" + SIGNAL_REMOTE, check=False)
 
 def unmoved_files(commit: str, onto: str) -> dict[str, str] | None:
     """The files one board event changes, or None if any of them is no longer what the event started from."""
@@ -55,10 +63,11 @@ def push_board(mine: str) -> bool:
     return False
 
 def sync() -> list[str]:
-    """Bring in the board from origin, replay what only this device has on top of it, and push. Returns dropped events."""
+    """Bring in the board and the signal from origin, replay what only this device has on top of the board, and push. Returns dropped events."""
     if not has_origin():
         return []
     dropped: list[str] = []
+    fetch_signal()
     for _ in range(5):
         f = git("fetch", "-q", "origin", "+refs/heads/p8-board:" + REMOTE, check=False)
         if f.returncode and "couldn't find remote ref" not in f.stderr:

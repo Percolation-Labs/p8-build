@@ -5,14 +5,14 @@ import json, os, time
 
 from p8lib.gitio import Args, Json, PROJECT, ZERO, git, identity, new_tree, tip
 from p8lib.record import event, events, held_card
-from p8lib.sync import has_origin, sync
+from p8lib.sync import SIGNAL_REMOTE, fetch_signal, has_origin, sync
 
 # The record channel is the branch p8-board: one commit per message, kept for good. The signal channel is the branch
 # p8-now: always exactly one commit with no parent, holding one small file per agent, overwritten and force-pushed.
 # It never grows and it starts no build. A page can poll it for live progress.
+# A flash is pushed by itself. A sync fetches origin's channel, and a reader takes the newest flash of each agent from
+# what this device holds and what origin held, so a flash made on one device is seen on every other after a sync.
 NOW = "refs/heads/p8-now"
-
-NOW_REMOTE = "refs/remotes/origin/p8-now"
 
 def flashes_at(commit: str | None) -> dict[str, tuple[str, Json]]:
     """Every flash a commit of the signal channel holds: its path, with its blob and what it says."""
@@ -39,18 +39,17 @@ def latest_flashes(*commits: str | None) -> dict[str, str]:
     return {path: sha for path, (_, sha) in best.items()}
 
 def signals() -> dict[str, Json]:
-    """The latest flash from each agent of this project."""
-    mine = {p: flash for p, (_, flash) in flashes_at(tip(NOW)).items() if p.startswith(PROJECT + "/")}
-    return {os.path.basename(p)[:-5]: flash for p, flash in mine.items()}
+    """The latest flash from each agent of this project, whichever device it was made on, as of the last sync."""
+    newest = latest_flashes(tip(SIGNAL_REMOTE), tip(NOW))
+    return {os.path.basename(p)[:-5]: json.loads(git("cat-file", "-p", sha).stdout) for p, sha in newest.items() if p.startswith(PROJECT + "/")}
 
 def signal(agent: str, **fields: Json) -> None:
     """Overwrite this agent's flash. The channel is rewritten as a single commit and pushed over what was there."""
-    if has_origin():
-        git("fetch", "-q", "origin", "+refs/heads/p8-now:" + NOW_REMOTE, check=False)
+    fetch_signal()
     blob = git("hash-object", "-w", "--stdin", inp=json.dumps({"t": round(time.time(), 1), "agent": agent, **fields}, sort_keys=True) + "\n").stdout.strip()
     for _ in range(50):
         old = tip(NOW)
-        files = {**latest_flashes(tip(NOW_REMOTE), old), "%s/%s.json" % (PROJECT, agent): blob}
+        files = {**latest_flashes(tip(SIGNAL_REMOTE), old), "%s/%s.json" % (PROJECT, agent): blob}
         new = git("commit-tree", new_tree(None, files), "-m", "heliograph: the latest flash from each agent", env=identity("p8")).stdout.strip()
         if git("update-ref", NOW, new, old or ZERO, check=False).returncode == 0:
             if has_origin():
