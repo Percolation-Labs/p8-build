@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from urllib.parse import quote
 
 from p8lib.gitio import Json, PROJECT, blob_at, git, tip
-from p8lib.record import Event, events, folder
+from p8lib.record import Event, events, folder, kept
 
 Taken = dict[str, dict[str, Json]]   # the needs taken on one path: the key of each need, with who took it, for which card and when
 
@@ -47,14 +47,19 @@ def taken_on(path: str, at: str | None = None) -> tuple[str | None, Taken]:
     held: Taken = json.loads(git("cat-file", "-p", sha).stdout).get("taken", {})
     return sha, held
 
-def answers() -> list[Answer]:
-    """Every Answers line of every commit on the trunk, oldest first."""
-    log = git("log", "--reverse", "--format=%x01%h%x02%an%x02%at%x02%(trailers:key=Card,valueonly,separator=%x2C)%x02%B", check=False).stdout
-    out: list[Answer] = []
+def answers_in(commits: str) -> list[Json]:
+    """The Answers lines of the commits in a range of the trunk, oldest first, each as the fields of an Answer."""
+    log = git("log", "--reverse", "--format=%x01%h%x02%an%x02%at%x02%(trailers:key=Card,valueonly,separator=%x2C)%x02%B", commits, check=False).stdout
+    out: list[Json] = []
     for entry in log.split("\x01")[1:]:
         sha, author, when, card, body = entry.split("\x02", 4)
-        out += [Answer(sha, author, int(when), card.strip(), m.group(1), m.group(2).strip()) for m in ANSWERS.finditer(body)]
+        out += [[sha, author, int(when), card.strip(), m.group(1), m.group(2).strip()] for m in ANSWERS.finditer(body)]
     return out
+
+def answers() -> list[Answer]:
+    """Every Answers line of every commit on the trunk, oldest first."""
+    head = tip("HEAD")
+    return [Answer(*row) for row in kept("answers", head, True, answers_in)] if head else []
 
 def answer_for(agent: str, t: float, take: dict[str, Json], given: list[Answer]) -> Answer | None:
     """The commit that closes a taken need: made after the need was recorded, with an Answers line that names the agent

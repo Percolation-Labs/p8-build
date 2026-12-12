@@ -4,7 +4,7 @@ from __future__ import annotations
 import json, os, sys, time
 from typing import Callable
 
-from p8lib.gitio import BOARD, Json, PROJECT, ZERO, blob_at, git, new_commit, tip
+from p8lib.gitio import BOARD, Json, P8DIR, PROJECT, ZERO, blob_at, git, is_ancestor, new_commit, tip
 
 Card = dict[str, Json]          # one card as it is kept on the board
 
@@ -53,6 +53,7 @@ SAY: dict[str, str] = {
     "follow": "the workspace followed main on origin to {onto}",
     "decision": "{agent} decided: {what}", "note": "{agent}: {text}", "steer": "{agent} to {to}: {text}",
     "progress": "{agent} is at step {step} of {of} on {card}: {note}", "parked": "card {card} moved to the roadmap",
+    "handed_back": "{agent} handed {card} back, held by {held_by}",
     "taken_back": "the commit {commit} by {agent} on {card} failed from a clean copy and was taken back",
     "extend": "{agent} asked to extend {card} into the module {module}, granted: {granted}",
     "rebox": "card {card} takes its box from its surface in the schematic", "verified": "{agent} verified the work locally in {secs}s", "retro": "retro held, {items} items reviewed"}
@@ -79,19 +80,42 @@ def event(kind: str, **fields: Json) -> None:
     """Add one message to the record that changes no card."""
     record(kind, **fields)
 
-def events(at: str | None = None) -> list[Event]:
-    """Every message on the record for this project, oldest first, as the board stands now or stood at a commit."""
-    at = at or tip()
-    if not at:
-        return []
-    out = []
-    for body in git("log", "--reverse", "--format=%b%x00", at).stdout.split("\x00"):
+def kept(name: str, at: str, keep: bool, read: Callable[[str], list[Json]]) -> list[Json]:
+    """The rows a history holds up to a commit, read through a range of it. What was read is kept beside the repository
+    with the commit it reached, so the next reader reads only what was added since, and the cost of a command does not
+    grow with the age of the project. A history that was rewritten is read whole again. Nothing kept here is a record."""
+    path = os.path.join(P8DIR, "%s-%s.json" % (PROJECT.replace("/", "-"), name))
+    try:
+        with open(path) as f:
+            had: Json = json.load(f)
+    except (OSError, ValueError):
+        had = {"at": None, "rows": []}
+    if had["at"] == at:
+        return list(had["rows"])
+    rows: list[Json] = had["rows"] + read("%s..%s" % (had["at"], at)) if had["at"] and is_ancestor(had["at"], at) else read(at)
+    if keep:
+        with open("%s.%d" % (path, os.getpid()), "w") as f:
+            json.dump({"at": at, "rows": rows}, f)
+        os.replace(f.name, path)
+    return rows
+
+def events_in(commits: str) -> list[Event]:
+    """The messages for this project in a range of the board's history, oldest first."""
+    out: list[Event] = []
+    for body in git("log", "--reverse", "--format=%b%x00", commits).stdout.split("\x00"):
         body = body.strip()
         if body.startswith("{"):
             e = json.loads(body.splitlines()[0])
             if e.get("project") == PROJECT:
                 out.append(e)
     return out
+
+def events(at: str | None = None) -> list[Event]:
+    """Every message on the record for this project, oldest first, as the board stands now or stood at a commit.
+    Only the board as it stands is kept for the next reader: a commit that is not on the board yet may never be."""
+    now = tip()
+    at = at or now
+    return kept("events", at, at == now, events_in) if at else []
 
 def read_card(cid: str) -> tuple[str | None, Card | None]:
     """A card as the board holds it now, with the blob it was read from."""
