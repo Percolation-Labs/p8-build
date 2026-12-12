@@ -1,12 +1,16 @@
 {
  "accept": "in this project p8 clauses with a prefix prints only the clauses of that prefix and a count for it, p8 clauses alone prints what it printed before, and an unknown name is refused with the names there are (issue 43)",
+ "extended": [
+  "tool-stories"
+ ],
  "id": "clauses-of-one-module",
  "module": "tool-clauses",
  "owner": "Nia",
  "status": "doing",
  "surface": [
   "tool-clauses",
-  "tool-cli"
+  "tool-cli",
+  "tool-stories"
  ],
  "title": "p8 clauses takes a module or a prefix and prints only its clauses"
 }
