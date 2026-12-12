@@ -4,9 +4,9 @@
    "agent": "Nia",
    "card": "clauses-of-one-module",
    "claimed": 1797106078.43,
-   "last_sign_minutes_ago": 4.0,
+   "last_sign_minutes_ago": 4.1,
    "machine": 0.0,
-   "minutes_in_hand": 5.7,
+   "minutes_in_hand": 5.8,
    "minutes_left": null,
    "module": "tool-clauses",
    "note": "filter proved in a throwaway project, put, committing",
@@ -19,15 +19,15 @@
     "tool-clauses",
     "tool-cli"
    ],
-   "worked": 5.7
+   "worked": 5.8
   },
   {
    "agent": "Jo",
    "card": "find-break-names-nobody-it-cannot-prove",
    "claimed": 1797105604.565,
-   "last_sign_minutes_ago": 0.6,
-   "machine": 1.1,
-   "minutes_in_hand": 13.6,
+   "last_sign_minutes_ago": -0.0,
+   "machine": 1.7,
+   "minutes_in_hand": 13.7,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "committed 00df6c2, verifying",
@@ -39,15 +39,15 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 12.5
+   "worked": 12.0
   },
   {
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797106384.977,
-   "last_sign_minutes_ago": 0.6,
+   "last_sign_minutes_ago": 0.7,
    "machine": 1.1,
-   "minutes_in_hand": 0.6,
+   "minutes_in_hand": 0.7,
    "minutes_left": null,
    "module": "ci",
    "note": "install.sh bare path proved against the real v0.0.7, formula delivery proved against a bare origin, acceptance 14 of 14, branch pr/install-without-a-version pushed",
@@ -59,15 +59,15 @@
    "surface": [
     "ci"
    ],
-   "worked": -0.5
+   "worked": -0.4
   },
   {
    "agent": "Tam",
    "card": "modules-wait-for-their-card",
    "claimed": 1797106087.716,
-   "last_sign_minutes_ago": 2.0,
+   "last_sign_minutes_ago": 2.1,
    "machine": 0.0,
-   "minutes_in_hand": 5.6,
+   "minutes_in_hand": 5.7,
    "minutes_left": null,
    "module": "tool",
    "note": "put, committing",
@@ -80,15 +80,15 @@
     "tool",
     "tool-stories"
    ],
-   "worked": 5.6
+   "worked": 5.7
   },
   {
    "agent": "Oz",
    "card": "the-next-founding-card-is-the-only-fault",
    "claimed": 1797106078.776,
-   "last_sign_minutes_ago": 2.6,
+   "last_sign_minutes_ago": 2.7,
    "machine": 0.0,
-   "minutes_in_hand": 5.7,
+   "minutes_in_hand": 5.8,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "accept line proved in a throwaway project; committing",
@@ -100,15 +100,15 @@
    "surface": [
     "tool-claim"
    ],
-   "worked": 5.7
+   "worked": 5.8
   },
   {
    "agent": "Kit",
    "card": "the-site-stays-fast-as-cards-grow",
    "claimed": 1797105601.442,
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "machine": 1.1,
-   "minutes_in_hand": 13.7,
+   "minutes_in_hand": 13.8,
    "minutes_left": null,
    "module": "site",
    "note": "committed 4aba2b6: site 7.3c to 0.05c at 324 cards, 339 git processes to 16; verifying",
@@ -122,7 +122,7 @@
     "db",
     "git"
    ],
-   "worked": 12.5
+   "worked": 12.6
   }
  ],
  "faults": [
@@ -134,7 +134,7 @@
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 267 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
-  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 162 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 163 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 68 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 52 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 52 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
@@ -146,7 +146,7 @@
  ],
  "needs_unclaimed": {
   "count": 14,
-  "oldest_minutes": 267.5
+  "oldest_minutes": 267.7
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -180,6 +180,6 @@
   "Oz",
   "Tam"
  ],
- "written": 1797106421.7,
- "written_at": "2026-12-12 20:13:41 UTC"
+ "written": 1797106428.3,
+ "written_at": "2026-12-12 20:13:48 UTC"
 }
