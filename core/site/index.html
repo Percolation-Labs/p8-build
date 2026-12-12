@@ -232,7 +232,7 @@ del { color: var(--soft); }
   // An aspect is open to every module, so an arrow to one says nothing and is not drawn.
   function drawn(ar) { return [ar.from, ar.to].every(function (i) { return moduleById[i] && moduleById[i].layer !== "aspect"; }); }
 
-  var BOX = { h: 58, min: 108, max: 176, arc: 34, rowGap: 30, pad: 6 };
+  var BOX = { h: 62, min: 108, max: 176, arc: 34, rowGap: 30, pad: 6 };
   function layout(width) {
     var W = Math.max(320, width), gapX = W < 520 ? 10 : 18, at = {}, labels = [], y = 0, lineNo = 0;
     var per = Math.max(1, Math.floor((W - 2 * BOX.pad + gapX) / (BOX.min + gapX)));
@@ -306,7 +306,7 @@ del { color: var(--soft); }
     return link("box", m.id, m.name + ", " + st.words, "box " + (STATUS[st.status] ? st.status : "none"), [
       svg("rect", { class: "back", x: b.x, y: b.y, width: b.w, height: b.h, rx: 6 }),
       svg("g", { class: "face" }, [svg("rect", { x: b.x, y: b.y, width: b.w, height: b.h, rx: 6 }),
-        label(m.name, cx, b.y + 24 - 4 * two, b.w - 10, "name"), label(st.words, cx, b.y + 46 + 4 * two, b.w + 14, "who")])]);
+        label(m.name, cx, b.y + 27 - 4 * two, b.w - 10, "name"), label(st.words, cx, b.y + 48 + 5 * two, b.w + 14, "who")])]);
   }
 
   // Arrows sit under the boxes, so a strong arrow never crosses a name. mark() puts the ones in play above the faint ones.
