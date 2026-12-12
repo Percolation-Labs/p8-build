@@ -4,8 +4,8 @@
    "agent": "Dara",
    "card": "core-readme-live-page",
    "claimed": 1797094029.74,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 1.0,
+   "last_sign_minutes_ago": 0.1,
+   "minutes_in_hand": 1.1,
    "minutes_left": null,
    "module": "core",
    "note": null,
@@ -22,7 +22,7 @@
    "card": "founding-cards",
    "claimed": 1797093754.258,
    "last_sign_minutes_ago": 0.6,
-   "minutes_in_hand": 5.6,
+   "minutes_in_hand": 5.7,
    "minutes_left": null,
    "module": "tool",
    "note": "seven cards, accept, gate written; now acting as the stranger",
@@ -41,7 +41,7 @@
    "card": "release-acceptance",
    "claimed": 1797091180.644,
    "last_sign_minutes_ago": 6.4,
-   "minutes_in_hand": 48.5,
+   "minutes_in_hand": 48.6,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -58,7 +58,7 @@
    "card": "schematic-matches-tool",
    "claimed": 1797092508.148,
    "last_sign_minutes_ago": 11.1,
-   "minutes_in_hand": 26.4,
+   "minutes_in_hand": 26.5,
    "minutes_left": null,
    "module": "process",
    "note": "committing",
@@ -75,7 +75,7 @@
    "card": "scratch-then-put",
    "claimed": 1797092398.442,
    "last_sign_minutes_ago": 0.1,
-   "minutes_in_hand": 28.2,
+   "minutes_in_hand": 28.3,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "transaction put, committing the commit side",
@@ -93,8 +93,8 @@
    "agent": "Eli",
    "card": "site-acceptance",
    "claimed": 1797094037.474,
-   "last_sign_minutes_ago": 0.8,
-   "minutes_in_hand": 0.9,
+   "last_sign_minutes_ago": 0.9,
+   "minutes_in_hand": 1.0,
    "minutes_left": null,
    "module": "site",
    "note": "every board card in the data",
@@ -110,7 +110,7 @@
    "agent": "Ivy",
    "card": "state-in-one-file",
    "claimed": 1797092688.872,
-   "last_sign_minutes_ago": 1.1,
+   "last_sign_minutes_ago": 1.2,
    "minutes_in_hand": 23.4,
    "minutes_left": null,
    "module": "tool-record",
@@ -130,7 +130,7 @@
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
    "last_sign_minutes_ago": 14.1,
-   "minutes_in_hand": 14.2,
+   "minutes_in_hand": 14.3,
    "minutes_left": null,
    "module": "tool-stories",
    "note": "measuring where verify's time goes",
@@ -145,7 +145,6 @@
  ],
  "faults": [
   "fault line: 3 files of the module cli were edited in place in the shared folder and never put: core/src/cli/cli.ml, core/src/cli/cli.mli, core/test/cli/test_cli.ml. Nobody holds it.",
-  "fault line: 1 files of the module core were edited in place in the shared folder and never put: core/README.md. Its holder Dara opens them as they stand: p8 open core-readme-live-page <path>.",
   "fault line: 3 files of the module process were edited in place in the shared folder and never put: .p8/partition.py, .p8/rules.json, .p8/schematic.json. Its holder Hal opens them as they stand: p8 open schematic-matches-tool <path>.",
   "fault line: 2 files of the module site were edited in place in the shared folder and never put: core/src/site/site.ml, core/test/site/test_site.ml. Its holder Eli opens them as they stand: p8 open site-acceptance <path>.",
   "fault line: 1 files of the module skills were edited in place in the shared folder and never put: skills/settings.md. Its holder Fay opens them as they stand: p8 open founding-cards <path>.",
@@ -172,8 +171,8 @@
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "5b31bb2b11c3a1a7be11672a7ceac3dfb2e646ef",
-  "subject": "tool-delivery: the shared folder holds finished files only, edited in a scratch space and put in one step"
+  "commit": "b9004b9b53b463f9839cf88a0cf1aef41e084cd5",
+  "subject": "core: the README describes the page, the registry entries and the caps as they are"
  },
  "working": [
   "Abe",
@@ -183,6 +182,6 @@
   "Fay",
   "Ivy"
  ],
- "written": 1797094092.5,
- "written_at": "2026-12-12 16:48:12 UTC"
+ "written": 1797094095.8,
+ "written_at": "2026-12-12 16:48:15 UTC"
 }
