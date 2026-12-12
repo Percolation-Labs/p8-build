@@ -9,6 +9,7 @@ from p8lib.sync import has_origin
 from p8lib.delivery.drawing import PATH, cards_kept
 from p8lib.delivery.landing import Arrival, hashes, land, landing
 from p8lib.delivery.scratch import SCRATCH, cards, ledger
+from p8lib.delivery.tidying import tidied
 
 def waiting(mine: str, theirs: str) -> list[str]:
     """The local commits whose change main on origin does not hold yet, oldest first. A rebase lands a commit as a
@@ -106,8 +107,10 @@ def say_landed() -> None:
 def cmd_follow(a: Args) -> None:
     """Bring the workspace in step with main on origin, on any machine. Local commits that origin does not have yet
     are replayed on top, and every file the trunk changed is put into the shared folder in one step, all or nothing.
-    It never writes a file some card has open or one with uncommitted work. It ends by naming the pr/* branches on
-    origin that main now holds in full."""
+    It never writes a file some card has open or one with uncommitted work. It first gives up the view checkout and
+    the scratch space of every card that has ended, because being in step is also holding nothing that ended. It
+    ends by naming the pr/* branches on origin that main now holds in full."""
+    tidied()  # before anything that can stop the follow: what ended is given up whether or not the trunk has moved
     if not has_origin():
         sys.exit("p8: no origin to follow")
     git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")
