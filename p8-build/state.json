@@ -38,37 +38,11 @@
    ]
   },
   {
-   "agent": "Dara",
-   "card": "registry-entry-complete",
-   "claimed": 1797092757.223,
-   "last_sign_minutes_ago": 1.5,
-   "minutes_in_hand": 20.9,
-   "minutes_left": null,
-   "module": "registry",
-   "note": "entry fields, then stages and Cli",
-   "of": 4,
-   "reason": "its need on core/src/cli/cli.ml is unanswered",
-   "state": "blocked",
-   "step": 2,
-   "surface": [
-    "registry",
-    "stages",
-    "cli",
-    "book",
-    "faults",
-    "test",
-    "trunk",
-    "db",
-    "site",
-    "check"
-   ]
-  },
-  {
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
    "last_sign_minutes_ago": 5.0,
-   "minutes_in_hand": 47.1,
+   "minutes_in_hand": 47.2,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -101,8 +75,8 @@
    "agent": "Cy",
    "card": "scratch-then-put",
    "claimed": 1797092398.442,
-   "last_sign_minutes_ago": 2.9,
-   "minutes_in_hand": 26.8,
+   "last_sign_minutes_ago": 3.0,
+   "minutes_in_hand": 26.9,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "transaction put, committing the commit side",
@@ -140,7 +114,7 @@
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
    "last_sign_minutes_ago": 12.7,
-   "minutes_in_hand": 12.8,
+   "minutes_in_hand": 12.9,
    "minutes_left": null,
    "module": "tool-stories",
    "note": "measuring where verify's time goes",
@@ -151,6 +125,12 @@
    "surface": [
     "tool-stories"
    ]
+  },
+  {
+   "agent": "Dara",
+   "card": "registry-entry-complete",
+   "minutes_ago": 0.0,
+   "state": "finished"
   }
  ],
  "faults": [
@@ -160,7 +140,6 @@
   "fault line: 1 files of the module tool-settings were edited in place in the shared folder and never put: tools/p8lib/settings/__init__.py. Its holder Fay opens them as they stand: p8 open founding-cards <path>.",
   "fault line: 1 files of the module tool-stories were edited in place in the shared folder and never put: tests/story_kit.py. Its holder Gus opens them as they stand: p8 open verify-in-budget <path>.",
   "fault line: the card pack-facts-whole-project has been in the hands of Eli for 24 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card registry-entry-complete has been in the hands of Dara for 20 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-acceptance has been in the hands of Abe for 47 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card schematic-matches-tool has been in the hands of Hal for 25 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card scratch-then-put has been in the hands of Cy for 26 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
@@ -194,6 +173,6 @@
   "Hal",
   "Ivy"
  ],
- "written": 1797094009.4,
- "written_at": "2026-12-12 16:46:49 UTC"
+ "written": 1797094010.1,
+ "written_at": "2026-12-12 16:46:50 UTC"
 }
