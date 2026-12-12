@@ -137,7 +137,7 @@ let founding_of root ~project ~status trunk =
       let last = List.fold_left (fun best (n, c) -> if of_card card c then Some (n, c) else best) None numbered in
       Option.map
         (fun (n, (c : Git.commit)) ->
-          let readme = (Git.git root [ "show"; c.sha ^ ":./README.md" ]).out in
+          let readme = Option.value (Git.file_at root ~rev:c.sha ~path:"README.md") ~default:"" in
           { brief = first_paragraph readme; by = Option.value e.agent ~default:"Someone"; at = e.t; words = Jx.str e.json "text"; status;
             commit = String.sub c.sha 0 (min 7 (String.length c.sha)); decided = Decisions.of_commits (List.filteri (fun i _ -> i <= n) trunk) })
         last

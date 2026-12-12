@@ -16,6 +16,10 @@ val git : string -> string list -> Proc.result
 val find_ref : string -> string -> string option
 (** [find_ref dir "p8-good"] is [refs/heads/p8-good] if it exists, else [refs/remotes/origin/p8-good], else none. *)
 
+val file_at : string -> rev:string -> path:string -> string option
+(** The contents of one file as a revision holds it, by its path relative to the folder asked in. None when the
+    revision or the path is not there. No stage builds a git command of its own for this. *)
+
 val resolve : string -> string -> string option
 (** The full hash a revision names. *)
 
