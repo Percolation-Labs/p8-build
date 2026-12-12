@@ -1,26 +1,6 @@
 {
  "agents": [
   {
-   "agent": "coord",
-   "card": "coordinator-cuts-one-decision",
-   "claimed": 1797103734.65,
-   "last_sign_minutes_ago": 27.5,
-   "machine": 1.8,
-   "minutes_in_hand": 29.8,
-   "minutes_left": null,
-   "module": "skills",
-   "note": null,
-   "of": null,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "silent",
-   "step": null,
-   "surface": [
-    "skills"
-   ],
-   "worked": 28.0
-  },
-  {
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797102295.67,
@@ -39,10 +19,19 @@
     "ci"
    ],
    "worked": 52.6
+  },
+  {
+   "agent": "coord",
+   "card": "coordinator-cuts-one-decision",
+   "machine": 1.8,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 29.8,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 28.1
   }
  ],
  "faults": [
-  "fault line: the card coordinator-cuts-one-decision has been in the hands of coord for 29 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card install-without-a-version has been in the hands of Ida for 53 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-file-p8-wrote-is-not-an-edit is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -60,8 +49,7 @@
   "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 60 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 57 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: the card coordinator-cuts-one-decision is in the hands of coord, with no sign from coord for 27 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
+  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 57 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 12,
@@ -87,6 +75,6 @@
   "subject": "card: a new project starts with edit.in_place refuse, and the stories work the way the process asks"
  },
  "working": [],
- "written": 1797105522.8,
+ "written": 1797105522.9,
  "written_at": "2026-12-12 19:58:42 UTC"
 }
