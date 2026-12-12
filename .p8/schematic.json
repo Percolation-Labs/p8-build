@@ -1862,6 +1862,16 @@
     "tool-delivery"
    ],
    "accept": "An agent delivering on a busy machine is never told its work is over budget because somebody else was working: the same tree costs the same figure whether one agent runs or four"
+  },
+  {
+   "id": "clauses-of-one-module",
+   "module": "tool-clauses",
+   "title": "p8 clauses takes a module or a prefix and prints only its clauses",
+   "surface": [
+    "tool-clauses",
+    "tool-cli"
+   ],
+   "accept": "in this project p8 clauses with a prefix prints only the clauses of that prefix and a count for it, p8 clauses alone prints what it printed before, and an unknown name is refused with the names there are (issue 43)"
   }
  ]
 }
