@@ -23,27 +23,6 @@
    "worked": 2.8
   },
   {
-   "agent": "mapper",
-   "card": "imports-follow-the-schematic",
-   "claimed": 1797114353.856,
-   "last_sign_minutes_ago": 2.1,
-   "machine": 3.3,
-   "minutes_in_hand": 11.4,
-   "minutes_left": null,
-   "module": "tool-check",
-   "note": "Both original ownership fault and nested private interface bypass caught; ready to verify",
-   "of": 4,
-   "reason": null,
-   "staffed": 0.3,
-   "state": "working",
-   "step": 3,
-   "surface": [
-    "tool-check",
-    "tool-stories"
-   ],
-   "worked": 8.1
-  },
-  {
    "agent": "Tam",
    "card": "the-workspace-tidies-what-ended",
    "machine": 1.8,
@@ -57,15 +36,24 @@
    "agent": "coord",
    "card": "a-lease-expires-and-can-be-taken",
    "machine": 2.3,
-   "minutes_ago": 4.3,
+   "minutes_ago": 4.4,
    "minutes_in_hand": 13.5,
    "staffed": 0.5,
    "state": "finished",
    "worked": 11.2
+  },
+  {
+   "agent": "mapper",
+   "card": "imports-follow-the-schematic",
+   "machine": 3.3,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 11.4,
+   "staffed": 0.3,
+   "state": "finished",
+   "worked": 8.1
   }
  ],
  "faults": [
-  "fault line: the card imports-follow-the-schematic has been in the hands of mapper for 11 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-file-p8-wrote-is-not-an-edit is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-new-project-gets-rules-that-can-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -87,7 +75,7 @@
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 196 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 146 minutes, past the 10 of flow.card_minutes. Asked by Jo. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 196 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
-  "fault line: 1 need on tests/test_tool_story.py, held by mapper on card imports-follow-the-schematic, unclaimed for 148 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
+  "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 148 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by courier on card a-need-can-be-taken-by-id, unclaimed for 219 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 125 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
@@ -126,9 +114,8 @@
   "subject": "tool-check: imports use the schematic's runtime module identities"
  },
  "working": [
-  "courier",
-  "mapper"
+  "courier"
  ],
- "written": 1797115039.8,
- "written_at": "2026-12-12 22:37:19 UTC"
+ "written": 1797115040.3,
+ "written_at": "2026-12-12 22:37:20 UTC"
 }
