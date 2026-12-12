@@ -4,7 +4,7 @@
    "agent": "Nia",
    "card": "clauses-of-one-module",
    "claimed": 1797106078.43,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
    "minutes_in_hand": 16.7,
    "minutes_left": null,
@@ -27,7 +27,7 @@
    "claimed": 1797106969.194,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 1.8,
+   "minutes_in_hand": 1.9,
    "minutes_left": null,
    "module": "tool",
    "note": "written, following card 7 in a throwaway project",
@@ -40,7 +40,7 @@
     "tool",
     "tool-stories"
    ],
-   "worked": 1.8
+   "worked": 1.9
   },
   {
    "agent": "Ida",
@@ -60,7 +60,7 @@
    "surface": [
     "ci"
    ],
-   "worked": 8.7
+   "worked": 8.8
   },
   {
    "agent": "trial-pr",
@@ -68,7 +68,7 @@
    "claimed": 1797106826.458,
    "last_sign_minutes_ago": 0.8,
    "machine": 0.0,
-   "minutes_in_hand": 4.2,
+   "minutes_in_hand": 4.3,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "Two files put; focused acceptance passes; waiting for existing verification sequence before commit",
@@ -80,13 +80,13 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 4.2
+   "worked": 4.3
   },
   {
    "agent": "Oz",
    "card": "the-next-founding-card-is-the-only-fault",
    "claimed": 1797106078.776,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
    "minutes_in_hand": 16.7,
    "minutes_left": null,
@@ -108,7 +108,7 @@
    "claimed": 1797106809.072,
    "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 4.5,
+   "minutes_in_hand": 4.6,
    "minutes_left": null,
    "module": "book",
    "note": "Counts-only summaries preserve output destinations and remove host paths; adding actual stage regressions",
@@ -122,7 +122,7 @@
     "db",
     "proc"
    ],
-   "worked": 4.5
+   "worked": 4.6
   },
   {
    "agent": "Jo",
@@ -138,7 +138,7 @@
    "agent": "Kit",
    "card": "the-site-stays-fast-as-cards-grow",
    "machine": 2.0,
-   "minutes_ago": 9.8,
+   "minutes_ago": 9.9,
    "minutes_in_hand": 14.8,
    "staffed": 1.1,
    "state": "finished",
@@ -155,7 +155,7 @@
   "fault line: the card the-core-tracer-names-nobody-it-cannot-prove is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 278 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
-  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 173 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 174 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 79 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 63 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by Jo. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
@@ -167,7 +167,7 @@
  ],
  "needs_unclaimed": {
   "count": 14,
-  "oldest_minutes": 278.5
+  "oldest_minutes": 278.6
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -188,8 +188,8 @@
  "serves": 10,
  "trunk": {
   "build": null,
-  "commit": "9d50219f9c2e9966aadc5c30abd792a5326eb994",
-  "subject": "tool: p8 init --modules is refused until the card 4-schematic is in hand"
+  "commit": "c331e754ee07dd2c962120c44f817d8972df8f39",
+  "subject": "tool-claim: on a new project only the next founding card is a fault line"
  },
  "working": [
   "Ida",
@@ -199,6 +199,6 @@
   "trial-paths",
   "trial-pr"
  ],
- "written": 1797107080.1,
- "written_at": "2026-12-12 20:24:40 UTC"
+ "written": 1797107083.4,
+ "written_at": "2026-12-12 20:24:43 UTC"
 }
