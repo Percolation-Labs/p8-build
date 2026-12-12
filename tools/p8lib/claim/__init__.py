@@ -8,6 +8,7 @@ from p8lib.record import Card, all_cards, event, events, held_card, read_card, w
 from p8lib.record.needs import needs, tally
 from p8lib.sync import sync
 from p8lib.delivery import Verdict, verified
+from p8lib.delivery.finished import closed, put_only, returned
 from p8lib.settings import setting
 from p8lib.jurisdiction import GROUPS, box_leaks, box_of, changed_paths, declares_jurisdiction, delta, in_box, module_of_path, nested_in, owner_of
 from p8lib.claim.flags import flags
@@ -176,14 +177,16 @@ def refuse_unheld(a: Args) -> None:
         print("p8: nothing was committed. Take the module, or commit with --leave-unowned if your work does not need these files.")
         sys.exit(4)
 
-def take_back(a: Args, new: str, before: str, v: Verdict) -> None:
-    """Move the branch back to the commit before. Working files and the index stay as they are, so nothing is lost."""
+def take_back(a: Args, new: str, before: str, v: Verdict, mine: list[str]) -> None:
+    """Move the branch back to the commit before. Nothing is lost and nothing stays staged: the working files are as
+    they were, and the files of the commit are open in the card's scratch space."""
     moved = git("update-ref", "-m", "p8 commit taken back", "HEAD", before, new, check=False).returncode == 0
     event("taken_back", agent=a.agent, card=a.card, commit=new[:7], why=v.failure)
     print(v.detail)
     print(v.failure)
     if moved:
         print("p8: the commit %s was taken back. Your files are as you left them. Fix them and commit again." % new[:7])
+        returned(a.card, mine, before)
     else:
         print("p8: the commit %s could not be taken back because the branch moved. It is on the trunk and it is broken." % new[:7])
     sys.exit(5)
@@ -197,7 +200,8 @@ def commit_files(mine: list[str], msg: str, agent: str) -> None:
     git("commit", "-q", "-m", msg, "--", *mine, env=identity(agent))
 
 def cmd_commit(a: Args) -> None:
-    """Commit the changed files inside the card's box, and nothing else. It refuses while a changed file sits in no
+    """Commit the files the card put inside its box, and nothing else. A file changed in place and never put is named,
+    and edit.in_place decides whether the commit takes it. It refuses while a changed file sits in no
     module, in a module nobody holds, or in a module of the box that another card took first, unless --leave-unowned
     is given. A file in no module, in a nested project or in a module the card does not solely hold is never committed. The
     commit is then checked from a clean copy of itself and taken back if that fails, unless verify.on_commit is false
@@ -212,6 +216,7 @@ def cmd_commit(a: Args) -> None:
     mine = solely_held(a, [p for p in changed_paths() if in_box(p, card) and p not in holes])
     if not mine:
         sys.exit("p8: nothing changed inside your box")
+    mine = put_only(a.card, a.agent, mine)
     msg = a.message.strip() + "\n\nCard: %s\nAgent: %s" % (a.card, a.agent)
     if a.clauses:
         msg += "\nClauses: " + a.clauses
@@ -221,9 +226,10 @@ def cmd_commit(a: Args) -> None:
     if setting("verify.on_commit") if a.verify is None else a.verify:
         v = verified(a.agent, new)
         if v.failure:
-            take_back(a, new, before, v)
+            take_back(a, new, before, v, mine)
     head = git("rev-parse", "--short", "HEAD").stdout.strip()
     event("commit", agent=a.agent, card=a.card, commit=head, files=len(mine), waited=waited)
+    closed(a.card, mine)
     print("committed %s: %d files" % (head, len(mine)))
     open_join(a, mine)
 

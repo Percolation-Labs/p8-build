@@ -1,0 +1,88 @@
+"""Stories of the transaction: files are edited in a scratch space and arrive in the shared folder whole, by a put or a follow."""
+import json, os, subprocess, sys
+
+from story_kit import designed, git, p8, run, status
+
+BUILD = '"""%s."""\n\n\ndef build() -> object:\n    """The %s."""\n    return object()\n'
+
+
+def scratch(a: str, card: str, path: str, text: str | None = None) -> str:
+    """A file of a card's scratch space, written if text is given."""
+    full = os.path.join(a, ".git", "p8", "scratch", card, path)
+    if text is not None:
+        with open(full, "w") as f:
+            f.write(text)
+    return full
+
+
+def passes(a: str, *cmd: str) -> bool:
+    return subprocess.run(cmd or (sys.executable, "-B", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"), cwd=a, capture_output=True).returncode == 0
+
+
+def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
+    """TXN-1: an agent edits in its card's scratch space, and p8 put brings every finished file into the shared folder in one step.
+    With TXN-2, only the one holder of a file's module opens or puts it, and a shared file that changed since it was opened stops the put."""
+    a = designed(tmp_path, "store,orders")
+    impl, words, theirs = "demo/store/_impl/__init__.py", "demo/store/_impl/words.py", "demo/orders/_impl/__init__.py"
+    p8(a, "claim", "store", "--agent", "Ada"); p8(a, "claim", "orders", "--agent", "Bob")
+    assert "new   " in p8(a, "open", "store", impl, words, "--agent", "Ada")
+    scratch(a, "store", impl, "from demo.store._impl.words import WORDS\n\ndef build( -> object:\n")  # half an edit
+    assert not os.path.exists(os.path.join(a, impl)) and status(a) == ""  # the shared folder holds none of it
+    assert not passes(a, sys.executable, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "tools", "p8.py"),
+                      "try", "store", "--agent", "Ada", "--", sys.executable, "-B", "-c", "import demo.store._impl")  # her view does
+    scratch(a, "store", impl, "from demo.store._impl.words import WORDS\n\n\ndef build() -> object:\n    return WORDS\n")
+    scratch(a, "store", words, 'WORDS: list[str] = ["finished"]\n')
+    p8(a, "try", "store", "--agent", "Ada", "--", sys.executable, "-B", "-c", "from demo.store._impl import build; open('said', 'w').write(build()[0])")
+    assert open(os.path.join(a, ".git", "p8", "view", "store", "said")).read() == "finished"  # finished in her view, and still not in the shared folder
+    r = run(a, "open", "store", theirs, "--agent", "Ada")  # TXN-2
+    assert r.returncode == 4 and "held by Bob on card orders" in r.stdout and "nothing was opened" in r.stdout
+    assert "put 2 files into the shared folder in one step" in p8(a, "put", "store", "--agent", "Ada")
+    assert passes(a) and not [f for f in os.listdir(os.path.join(a, "demo", "store", "_impl")) if ".p8-" in f]
+    scratch(a, "store", words, 'WORDS: list[str] = ["finished", "again"]\n')
+    with open(os.path.join(a, words), "a") as f:
+        f.write("# somebody edited the shared file in place\n")
+    r = run(a, "put", "store", "--agent", "Ada")
+    assert r.returncode == 4 and "changed since you opened it" in r.stdout and "again" not in open(os.path.join(a, words)).read()
+    assert "edited in place in the shared folder and never put: " + words in p8(a, "board")  # TXN-4 has its own story; the board already says it
+
+
+def test_a_commit_takes_what_was_put_and_a_follow_lands_the_trunk(tmp_path):
+    """TXN-3: a commit takes the files its card put, a take-back leaves nothing staged, and a file edited in place is a fault line no commit takes while edit.in_place is refuse.
+    With TXN-5, p8 follow puts the trunk's files into the shared folder of any machine in one step and replays what was not delivered."""
+    a, two = designed(tmp_path, "store,orders", origin=True), str(tmp_path / "two")
+    impl, config = "demo/store/_impl/__init__.py", os.path.join(a, ".p8", "config.json")
+    with open(config) as f:
+        settings = json.load(f)
+    with open(config, "w") as f:
+        json.dump({**settings, "edit": {"in_place": "refuse"}, "delivery": {"pull_requests": False}}, f)
+    git(a, "commit", "-q", "-am", "settings"); git(a, "push", "-q", "origin", "main")
+    git(str(tmp_path), "clone", "-q", str(tmp_path / "origin.git"), two)
+    p8(a, "claim", "store", "--agent", "Ada"); p8(a, "claim", "orders", "--agent", "Bob")
+    p8(a, "open", "store", impl, "--agent", "Ada")
+    scratch(a, "store", impl, "import demo.nothing\n" + BUILD % ("Store", "store"))
+    p8(a, "put", "store", "--agent", "Ada")
+    r = run(a, "commit", "store", "--agent", "Ada", "-m", "store: build")
+    assert r.returncode == 5 and "nothing is left staged" in r.stdout and status(a) == "?? demo/store/_impl/\n" and os.path.exists(scratch(a, "store", impl))
+    os.makedirs(os.path.join(a, "demo", "orders", "_impl"))
+    with open(os.path.join(a, "demo", "orders", "_impl", "__init__.py"), "w") as f:
+        f.write(BUILD % ("Orders", "orders"))  # Bob edits in place
+    assert "1 files of the module orders were edited in place" in p8(a, "board")
+    r = run(a, "commit", "orders", "--agent", "Bob", "-m", "orders: build")
+    assert r.returncode == 4 and "never put, not committed" in r.stdout
+    scratch(a, "store", impl, BUILD % ("Store", "store"))
+    p8(a, "put", "store", "--agent", "Ada")
+    assert "committed" in p8(a, "commit", "store", "--agent", "Ada", "-m", "store: build") and not os.path.exists(scratch(a, "store", impl))
+    assert subprocess.run(["git", "show", "--name-only", "--format=", "HEAD"], cwd=a, capture_output=True, text=True).stdout.split() == [impl]
+    git(a, "push", "-q", "origin", "main")
+    readme = os.path.join(two, "README.md")  # TXN-5: the second machine has a commit of its own and the trunk has moved
+    with open(readme, "a") as f:
+        f.write("a line from the second machine\n")
+    git(two, "commit", "-q", "-am", "readme: a line")
+    with open(readme, "a") as f:
+        f.write("not committed\n")
+    assert "1 local commits replayed on top. 1 files arrived" in p8(two, "follow") and passes(two)
+    assert status(two) == " M README.md\n" and os.path.exists(os.path.join(two, impl))  # uncommitted work the trunk does not touch stays
+    os.remove(os.path.join(a, "README.md"))
+    git(a, "commit", "-q", "-am", "readme leaves"); git(a, "push", "-q", "origin", "main")
+    r = run(two, "follow")
+    assert r.returncode != 0 and "both changed README.md. Two finished files disagree" in r.stderr and os.path.exists(readme)  # never a merge by hand
