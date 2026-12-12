@@ -1242,6 +1242,31 @@
     "tool-claim",
     "tool-jurisdiction"
    ]
+  },
+  {
+   "id": "flags-are-needs",
+   "module": "tool-claim",
+   "title": "The board prints a fault line for every card past its minutes, every open card with no agent, and every need unclaimed past them",
+   "surface": [
+    "tool-claim"
+   ]
+  },
+  {
+   "id": "join-with-contract",
+   "module": "tool-claim",
+   "title": "When a contract changes, a card for the join that builds its users opens in the same step",
+   "surface": [
+    "tool-claim"
+   ]
+  },
+  {
+   "id": "coordinator-skill",
+   "module": "skills",
+   "title": "The coordinator works a loop over the flags and reports what the user gets, where it is, what is blocked and what recurs",
+   "surface": [
+    "skills",
+    "process"
+   ]
   }
  ]
 }
