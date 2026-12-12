@@ -8,6 +8,7 @@ from typing import Any
 
 from shop.api.interface import Api
 from shop.aspects.interface import Log
+from shop.money.interface import Money
 from shop.orders.interface import Line, Order, OrderError, Orders
 from shop.payments.interface import Payment, Payments
 from shop.stock.interface import Level, Stock
@@ -35,42 +36,47 @@ def _field(body: Any, name: str, kind: type) -> Any:
     return value
 
 
-def _line(body: Any) -> Line:
+def _line(body: Any, money: Money) -> Line:
     qty = _field(body, "qty", int)
     if qty <= 0:
         raise _BadRequest("field qty must be positive")
-    return Line(sku=_field(body, "sku", str), qty=qty, price=_field(body, "price", int))
+    try:
+        price = money.parse(_field(body, "price", str))
+    except ValueError:
+        raise _BadRequest("field price must be text like 12.50") from None
+    return Line(sku=_field(body, "sku", str), qty=qty, price=price)
 
 
 def _level(level: Level) -> dict[str, Any]:
     return {"sku": level.sku, "on_hand": level.on_hand, "reserved": level.reserved}
 
 
-def _order(order: Order) -> dict[str, Any]:
+def _order(order: Order, money: Money) -> dict[str, Any]:
     return {
         "id": order.id,
-        "lines": [{"sku": l.sku, "qty": l.qty, "price": l.price} for l in order.lines],
-        "total": order.total,
+        "lines": [{"sku": l.sku, "qty": l.qty, "price": money.format(l.price)} for l in order.lines],
+        "total": money.format(order.total),
         "status": order.status,
         "payment_id": order.payment_id,
     }
 
 
-def _payment(payment: Payment) -> dict[str, Any]:
+def _payment(payment: Payment, money: Money) -> dict[str, Any]:
     return {
         "id": payment.id,
         "order_id": payment.order_id,
-        "amount": payment.amount,
+        "amount": money.format(payment.amount),
         "status": payment.status,
     }
 
 
 class _Api:
-    def __init__(self, orders: Orders, stock: Stock, payments: Payments, log: Log) -> None:
+    def __init__(self, orders: Orders, stock: Stock, payments: Payments, log: Log, money: Money) -> None:
         self._orders = orders
         self._stock = stock
         self._payments = payments
         self._log = log
+        self._money = money
 
     def handle(self, method: str, path: str, body: dict[str, Any] | None = None) -> Response:
         try:
@@ -100,11 +106,11 @@ class _Api:
 
     def _get_order(self, order_id: str) -> Response:
         order = self._orders.get(order_id)
-        return (200, _order(order)) if order else _error(404, f"no such order: {order_id}")
+        return (200, _order(order, self._money)) if order else _error(404, f"no such order: {order_id}")
 
     def _get_payment(self, payment_id: str) -> Response:
         payment = self._payments.status(payment_id)
-        return (200, _payment(payment)) if payment else _error(404, f"no such payment: {payment_id}")
+        return (200, _payment(payment, self._money)) if payment else _error(404, f"no such payment: {payment_id}")
 
     def _receive(self, body: Any) -> Response:
         sku = _field(body, "sku", str)
@@ -118,12 +124,12 @@ class _Api:
     def _place(self, body: Any) -> Response:
         order_id = _field(body, "id", str)
         raw = _field(body, "lines", list)
-        lines = [_line(l) for l in raw]
+        lines = [_line(l, self._money) for l in raw]
         try:
             order = self._orders.place(order_id, lines)
         except OrderError as exc:
             return _error(409, str(exc) or "order refused")
-        return 201, _order(order)
+        return 201, _order(order, self._money)
 
     def _cancel(self, order_id: str) -> Response:
         if self._orders.get(order_id) is None:
@@ -132,8 +138,8 @@ class _Api:
             order = self._orders.cancel(order_id)
         except OrderError as exc:
             return _error(404, str(exc) or f"no such order: {order_id}")
-        return 200, _order(order)
+        return 200, _order(order, self._money)
 
 
-def build(orders: Orders, stock: Stock, payments: Payments, log: Log) -> Api:
-    return _Api(orders, stock, payments, log)
+def build(orders: Orders, stock: Stock, payments: Payments, log: Log, money: Money) -> Api:
+    return _Api(orders, stock, payments, log, money)
