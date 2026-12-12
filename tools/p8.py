@@ -380,7 +380,17 @@ def cmd_park(a: Args) -> None:
     c["status"], c["owner"] = "parked", None
     write_card(a.card, c, sha, "parked", why=a.why)
     sync()
-    print("parked %s. Add it to ROADMAP.md with the reason it waits." % a.card)
+    print("parked %s. p8 roadmap lists it with the reason it waits." % a.card)
+
+def cmd_roadmap(a: Args) -> None:
+    """The cards that wait, each with the reason it waits. The roadmap is read from the board, so no document holds it."""
+    sync()
+    why = {e["card"]: e.get("why") for e in events() if e["kind"] == "parked"}  # the latest reason wins
+    parked = {cid: c for cid, c in all_cards().items() if c["status"] == "parked"}
+    for cid, c in sorted(parked.items()):
+        print("%-18s %s" % (cid, c["title"]))
+        print("    waits: %s" % (why.get(cid) or "no reason was recorded"))
+    print("%d cards on the roadmap" % len(parked))
 
 def _occupied(a: Args, holder: str | None) -> None:
     event("occupied", agent=a.agent, card=a.card, holder=holder)
@@ -978,6 +988,7 @@ def main() -> None:
     add("init-board", cmd_init_board)
     add("board", cmd_board)
     add("park", cmd_park, ("card", {}), ("--why", {"required": True}))
+    add("roadmap", cmd_roadmap)
     add("claim", cmd_claim, ("card", {}), A)
     add("who", cmd_who, ("path", {}))
     add("need", cmd_need, ("path", {}), A, ("--why", {"required": True}))
