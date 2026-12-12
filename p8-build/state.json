@@ -4,9 +4,9 @@
    "agent": "Kit",
    "card": "a-file-p8-wrote-is-not-an-edit",
    "claimed": 1797116081.471,
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 1.0,
    "machine": 0.0,
-   "minutes_in_hand": 0.5,
+   "minutes_in_hand": 1.0,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -18,15 +18,15 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 0.5
+   "worked": 1.0
   },
   {
    "agent": "Pim",
    "card": "a-new-project-gets-rules-that-can-fail",
    "claimed": 1797115841.187,
-   "last_sign_minutes_ago": 4.5,
+   "last_sign_minutes_ago": 5.0,
    "machine": 0.0,
-   "minutes_in_hand": 4.5,
+   "minutes_in_hand": 5.0,
    "minutes_left": null,
    "module": "tool",
    "note": null,
@@ -38,15 +38,15 @@
    "surface": [
     "tool"
    ],
-   "worked": 4.5
+   "worked": 5.0
   },
   {
    "agent": "Joss",
    "card": "docs-say-what-the-tool-does",
    "claimed": 1797116089.298,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.5,
    "machine": 0.0,
-   "minutes_in_hand": 0.4,
+   "minutes_in_hand": 0.9,
    "minutes_left": null,
    "module": "process",
    "note": null,
@@ -58,15 +58,15 @@
    "surface": [
     "process"
    ],
-   "worked": 0.4
+   "worked": 0.9
   },
   {
    "agent": "Joss",
    "card": "one-count-of-the-founding-cards",
    "claimed": 1797116085.121,
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.9,
    "machine": 0.0,
-   "minutes_in_hand": 0.5,
+   "minutes_in_hand": 0.9,
    "minutes_left": null,
    "module": "ci",
    "note": null,
@@ -78,15 +78,15 @@
    "surface": [
     "ci"
    ],
-   "worked": 0.5
+   "worked": 0.9
   },
   {
    "agent": "Noa",
    "card": "the-core-tracer-names-nobody-it-cannot-prove",
    "claimed": 1797115838.233,
-   "last_sign_minutes_ago": 4.5,
+   "last_sign_minutes_ago": 4.9,
    "machine": 0.0,
-   "minutes_in_hand": 4.6,
+   "minutes_in_hand": 5.0,
    "minutes_left": null,
    "module": "trunk",
    "note": null,
@@ -98,7 +98,7 @@
    "surface": [
     "trunk"
    ],
-   "worked": 4.6
+   "worked": 5.0
   },
   {
    "agent": "coord2",
@@ -106,7 +106,7 @@
    "claimed": 1797116088.762,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 0.4,
+   "minutes_in_hand": 0.9,
    "minutes_left": null,
    "module": "skills",
    "note": null,
@@ -120,15 +120,15 @@
     "tool-cli",
     "tool-sync"
    ],
-   "worked": 0.4
+   "worked": 0.9
   },
   {
    "agent": "Vera",
    "card": "the-suite-costs-less",
    "claimed": 1797116067.578,
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 1.2,
    "machine": 0.0,
-   "minutes_in_hand": 0.8,
+   "minutes_in_hand": 1.2,
    "minutes_left": null,
    "module": "tool-gitio",
    "note": null,
@@ -141,7 +141,7 @@
     "tool-gitio",
     "tool-record"
    ],
-   "worked": 0.8
+   "worked": 1.2
   }
  ],
  "faults": [
@@ -163,16 +163,16 @@
   "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 166 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, held by Pim on card a-new-project-gets-rules-that-can-fail, unclaimed for 31 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 237 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Kit on card a-file-p8-wrote-is-not-an-edit, unclaimed for 142 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Kit on card a-file-p8-wrote-is-not-an-edit, unclaimed for 143 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Kit on card a-file-p8-wrote-is-not-an-edit, unclaimed for 20 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Vera on card the-suite-costs-less, unclaimed for 148 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 225 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/sync/__init__.py, held by coord2 on card the-skills-say-what-agents-do, unclaimed for 233 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Vera on card the-suite-costs-less, unclaimed for 149 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 226 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/sync/__init__.py, held by coord2 on card the-skills-say-what-agents-do, unclaimed for 234 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
   "fault line: verifying the trunk takes 91s of processor time, past the 90 of testing.local_budget_secs. Cut a card to make the tests faster."
  ],
  "needs_unclaimed": {
   "count": 20,
-  "oldest_minutes": 429.1
+  "oldest_minutes": 429.5
  },
  "open_unheld": [
   "a-clause-names-its-test",
@@ -214,6 +214,6 @@
   "Vera",
   "coord2"
  ],
- "written": 1797116112.8,
- "written_at": "2026-12-12 22:55:12 UTC"
+ "written": 1797116141.0,
+ "written_at": "2026-12-12 22:55:40 UTC"
 }
