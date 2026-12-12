@@ -19,7 +19,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 src="$1"; keep="${2:-}"
 [ -d "$src" ] && src="file://$(cd "$src" && pwd)"
 T="$(mktemp -d)"; [ "$keep" = "--keep" ] || trap 'rm -rf "$T"' EXIT
-unset P8_OFFLINE P8_VERSION P8_PREFIX P8_RELEASE_URL PYTHONPATH GITHUB_STEP_SUMMARY
+unset P8_OFFLINE P8_VERSION P8_PREFIX P8_RELEASE_URL P8_RELEASES P8_RELEASE_INDEX PYTHONPATH GITHUB_STEP_SUMMARY
 command -v p8 >/dev/null 2>&1 || command -v p8b >/dev/null 2>&1 && { echo "acceptance: this machine already has p8 on its PATH. Run it where it has never been installed."; exit 2; }
 export HOME="$T/home" TMPDIR="$T/tmp" PATH="$T/prefix/bin:$PATH"
 mkdir -p "$HOME" "$TMPDIR" "$T/dl"; cd "$T"
@@ -58,11 +58,25 @@ r p8 --help; want "the first command after the install, p8 --help in the home fo
 mkdir "$T/first"; r sh -c "cd '$T/first' && p8 init . --package myapp --modules store,orders && p8b build"
 first_rc=$rc; first_said="$(said)"; first_secs="$(since "$T0")"
 
-mkdir -p "$T/bad" && cp "$T/dl/SHA256SUMS" "$T/bad/" && curl -fsSL -o "$T/bad/$name" "$src/$name" && echo corrupted >> "$T/bad/$name"
+mkdir -p "$T/hub"; curl -fsSL -o "$T/hub/$name" "$src/$name" || no "the release has no $name at $src"
+mkdir -p "$T/bad" && cp "$T/dl/SHA256SUMS" "$T/hub/$name" "$T/bad/" && echo corrupted >> "$T/bad/$name"
 r env P8_RELEASE_URL="file://$T/bad" sh "$T/dl/install.sh" --prefix "$T/prefix-bad"
 refused "a corrupted download was installed without a word"
 [ -z "$(find "$T/prefix-bad" -type f 2>/dev/null)" ] || no "a corrupted download left files in the prefix"
-line 1 "one command installs p8 and p8b, the download is checked against its sha256, a corrupted one installs nothing"
+
+# The front door, the command the instructions give: no version named. The host's own latest release leaves out
+# pre-releases, so with none named the script reads the newest from a list of releases and says which it found.
+# That list and the downloads are folders here, because nothing in the acceptance reaches a host.
+v="$(tar -tzf "$T/hub/$name" | sed -n '1s|^p8-\([0-9.]*\)/.*|\1|p')"
+mkdir -p "$T/hub/download/v$v" && mv "$T/hub/$name" "$T/hub/download/v$v/" \
+  && cp "$T/dl/SHA256SUMS" "$T/dl/install.sh" "$T/hub/download/v$v/"
+printf '[{"tag_name": "v%s", "prerelease": true}]\n' "$v" > "$T/hub/releases.json"
+r env P8_RELEASES="file://$T/hub" P8_RELEASE_INDEX="file://$T/hub/releases.json" sh "$T/dl/install.sh" --prefix "$T/bare"
+want "install.sh with no version named, the way the instructions say to run it, stopped"
+has "the newest release is $v" "an install with no version named did not say which release it found: $(said)"
+[ "$(cat "$T/bare/libexec/p8/VERSION" 2>/dev/null)" = "$v" ] \
+  || no "an install with no version named put '$(cat "$T/bare/libexec/p8/VERSION" 2>/dev/null)' in the prefix, not $v"
+line 1 "one command installs p8 and p8b with no version named, the download is checked against its sha256, and a corrupted one installs nothing"
 
 # 2. p8 init in an empty folder gives everything this project runs on, with our defaults.
 mkdir -p "$a"; r A p8 init . --package shop --modules store,orders,money; want "p8 init stopped"

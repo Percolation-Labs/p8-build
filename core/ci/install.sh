@@ -4,12 +4,17 @@
 #
 #   install.sh [--prefix DIR] [--version X.Y.Z]
 #
-# The prefix defaults to ~/.local, so the commands land in ~/.local/bin. The version defaults to the latest
-# release. Nothing is installed if the sum does not match.
+# The prefix defaults to ~/.local, so the commands land in ~/.local/bin. With no --version the newest release
+# is read from the host's list of releases, pre-releases and all, and named before anything is downloaded.
+# Nothing is installed if the sum does not match.
 #
-# Fetch this script and check it before you run it. Never pipe it into a shell:
-#   curl -fsSLO https://github.com/Percolation-Labs/p8-build/releases/latest/download/install.sh
-#   curl -fsSLO https://github.com/Percolation-Labs/p8-build/releases/latest/download/SHA256SUMS
+# Three addresses can be moved, for a mirror or a trial: P8_RELEASES is the folder the downloads sit under,
+# P8_RELEASE_INDEX is what names the newest release, P8_RELEASE_URL is a folder holding the tarballs directly.
+#
+# Fetch this script and check it before you run it. Never pipe it into a shell. <version> is the first release
+# listed at https://github.com/Percolation-Labs/p8-build/releases:
+#   r=https://github.com/Percolation-Labs/p8-build/releases/download/v<version>
+#   curl -fsSLO "$r/install.sh" && curl -fsSLO "$r/SHA256SUMS"
 #   grep ' install.sh$' SHA256SUMS | shasum -a 256 -c -
 #   sh install.sh
 set -eu
@@ -23,9 +28,21 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-releases="https://github.com/Percolation-Labs/p8-build/releases"
-if [ -n "$version" ]; then from="$releases/download/v$version"; else from="$releases/latest/download"; fi
-from="${P8_RELEASE_URL:-$from}"   # a folder that holds the tarballs and SHA256SUMS, for a mirror or a trial
+repo="Percolation-Labs/p8-build"
+releases="${P8_RELEASES:-https://github.com/$repo/releases}"
+index="${P8_RELEASE_INDEX:-https://api.github.com/repos/$repo/releases?per_page=1}"
+
+# The host's own `latest` leaves out pre-releases and every p8 release so far is one, so an install that names
+# no version asks the list of releases, which holds them newest first and needs no token. The version is said
+# here, before the download, because from here on it is the one thing that decides what lands on the machine.
+if [ -z "$version" ] && [ -z "${P8_RELEASE_URL:-}" ]; then
+  version="$(curl -fsSL "$index" | tr ',' '\n' | sed -n 's/.*"tag_name"[^"]*"v*\([^"]*\)".*/\1/p' | head -1)"
+  echo "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || {
+    echo "install: $index named no release to install. Pass --version X.Y.Z, from the newest release at $releases." >&2
+    exit 1; }
+  echo "install: the newest release is $version"
+fi
+from="${P8_RELEASE_URL:-$releases/download/v$version}"
 
 name="p8-$(uname -s | tr '[:upper:]' '[:lower:]')-$(uname -m).tar.gz"
 tmp="$(mktemp -d)"
