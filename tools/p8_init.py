@@ -2,7 +2,8 @@
 
     p8 init DIR --package NAME --modules a,b,c
 
-Writes the schematic, the settings, the skills, one contract stub and one box for each module, and the board.
+Works in any folder, inside a Git repository or not. Writes the schematic, every setting at its default, the rules,
+the skills, the philosophy of P8 Build, one contract stub and one box for each module, and the board.
 The contracts are stubs. The design stage fills them in before any agent claims a card.
 """
 import argparse, json, os, re, shutil, subprocess, sys
@@ -67,6 +68,11 @@ Order of work: fill in the contracts and the arrows, write the fakes, then let a
 
 
 RESERVED: dict[str, str] = {"contracts": "CON", "app": "ACC", "project": "PRJ"}  # the modules no builder holds
+TAKEN: dict[str, str] = {"util": "tests/util.py, the helper every contract test imports",
+                         "acceptance": "tests/acceptance, the acceptance tests of the join"}  # a test folder of that name would hide it
+IGNORED = "__pycache__/\n.pytest_cache/\n*.pyc\n.p8/book/\n.p8/site/\n"  # what a run and a build leave behind
+NO_PHILOSOPHY = ("# Philosophy\n\nNot signed off. This copy of p8 did not carry the philosophy of P8 Build, so it is not here. "
+                 "Copy .p8/contracts/philosophy.md from the P8 Build repository before any agent starts.\n")
 
 
 def write(path: str, text: str) -> None:
@@ -103,6 +109,8 @@ def arguments(argv: list[str]) -> tuple[str, str, list[str]]:
     for m in mods:
         if m in RESERVED:
             sys.exit("p8 init: %r is the name of a design module. Choose another name for the module you build." % m)
+        if m in TAKEN:
+            sys.exit("p8 init: a module named %r would hide %s. Choose another name." % (m, TAKEN[m]))
     if len(set(mods)) != len(mods):
         sys.exit("p8 init: a module is listed twice")
     root = os.path.abspath(a.dir)
@@ -153,19 +161,31 @@ def draft_schematic(project: str, package: str, pre: dict[str, str]) -> dict[str
 
 
 def write_settings(root: str, schematic: dict[str, object]) -> None:
+    """The schematic, the skills and the rules that hold for any project. The settings come after, in settings_file."""
     write(os.path.join(root, ".p8", "schematic.json"), json.dumps(schematic, indent=2) + "\n")
-    write(os.path.join(root, ".p8", "config.json"), json.dumps({
-        "delivery": {"pull_requests": True},
-        "testing": {"mode": "after-interfaces", "cap_per_surface": 6, "local_budget_secs": 60},
-        "quality": {"typed": True, "max_function_lines": 40, "max_branches": 10}}, indent=2) + "\n")
     shutil.copytree(os.path.join(HOME, "skills"), os.path.join(root, ".p8", "skills"))
+    shutil.copyfile(os.path.join(HERE, "p8_rules.json"), os.path.join(root, ".p8", "rules.json"))
 
 
-def write_soft_contracts(root: str) -> None:
+def settings_file(root: str) -> None:
+    """Every setting at its default, as the settings module declares them, so the file and p8 settings never differ.
+    The settings module finds its project from the current folder, so it is asked once the schematic is there."""
+    os.chdir(root)
+    sys.path.insert(0, HERE)
+    from p8lib.settings import defaults
+    write(os.path.join(root, ".p8", "config.json"), json.dumps(defaults(), indent=2) + "\n")
+
+
+def write_soft_contracts(root: str) -> bool:
+    """The philosophy of P8 Build as it is signed off, taken from the copy of p8 that runs, and stubs for the
+    language and the design. Says whether this copy carried the philosophy."""
     soft = os.path.join(root, ".p8", "contracts")
-    write(os.path.join(soft, "philosophy.md"), "# Philosophy\n\nNot signed off. State what the product believes and what it refuses, as short statements an agent can decide from.\n")
+    ours = os.path.join(HOME, ".p8", "contracts", "philosophy.md")
+    carried = os.path.exists(ours)
+    write(os.path.join(soft, "philosophy.md"), open(ours).read() if carried else NO_PHILOSOPHY)
     write(os.path.join(soft, "language.md"), "# Language\n\nNot signed off. One word for one thing. List the words the product uses and the words it never uses.\n")
     write(os.path.join(soft, "design", "README.md"), "# Design language\n\nNot signed off. Put the HTML mockups here. A mockup is the contract.\n")
+    return carried
 
 
 def write_code(root: str, package: str, pre: dict[str, str]) -> None:
@@ -187,8 +207,23 @@ def start_board(root: str) -> None:
     inside = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=root, capture_output=True, text=True)
     if inside.returncode:
         subprocess.run(["git", "init", "-q", "-b", "main"], cwd=root, check=True)
+    settings_file(root)
     subprocess.run([sys.executable, os.path.join(HERE, "p8.py"), "init-board"], cwd=root, check=True)
     subprocess.run([sys.executable, os.path.join(HERE, "p8.py"), "guard"], cwd=root, check=True)
+
+
+def missing_on_this_machine(carried: bool) -> list[str]:
+    """What the first build would fail on, said now: the philosophy the package should carry, and pytest in the
+    python3 that verify.commands and the build run the project's tests with."""
+    out: list[str] = []
+    if not carried:
+        out.append("p8 init: this copy of p8 does not carry the philosophy of P8 Build. .p8/contracts/philosophy.md says so and is not signed off.")
+    if not shutil.which("python3"):
+        out.append("p8 init: there is no python3 on your PATH. p8 commit and p8b build run this project's tests with it.")
+    elif subprocess.run(["python3", "-c", "import pytest"], capture_output=True).returncode:
+        out.append("p8 init: the python3 on your PATH (%s) has no pytest. p8 commit and p8b build run this project's tests with it "
+                   "and will fail until it is there. Install it: python3 -m pip install pytest" % shutil.which("python3"))
+    return out
 
 
 def main(argv: list[str]) -> None:
@@ -197,14 +232,16 @@ def main(argv: list[str]) -> None:
     project = os.path.basename(root)
     pre = prefixes(mods)
     write_settings(root, draft_schematic(project, package, pre))
-    write_soft_contracts(root)
+    carried = write_soft_contracts(root)
     write_code(root, package, pre)
-    write(os.path.join(root, ".gitignore"), "__pycache__/\n.pytest_cache/\n*.pyc\n")
+    write(os.path.join(root, ".gitignore"), IGNORED)
     if not os.path.exists(os.path.join(root, "README.md")):
         write(os.path.join(root, "README.md"), README.format(project=project, pkg=package))
     start_board(root)
     print("project %s is ready in %s" % (project, root))
     print("next: fill in the contracts under %s/, add the arrows to .p8/schematic.json, then commit the design." % package)
+    for line in missing_on_this_machine(carried):
+        print(line)
 
 
 if __name__ == "__main__":
