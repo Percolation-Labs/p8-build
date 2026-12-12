@@ -1,23 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Fay",
-   "card": "init-names-missing-pytest",
-   "claimed": 1797092662.435,
-   "last_sign_minutes_ago": 3.4,
-   "minutes_in_hand": 17.9,
-   "minutes_left": null,
-   "module": "tool",
-   "note": "committed ead72c7, running acceptance",
-   "of": 5,
-   "reason": "its need on no named file is unanswered",
-   "state": "working",
-   "step": 4,
-   "surface": [
-    "tool"
-   ]
-  },
-  {
    "agent": "Eli",
    "card": "pack-facts-whole-project",
    "claimed": 1797092510.83,
@@ -83,7 +66,7 @@
    "card": "schematic-matches-tool",
    "claimed": 1797092508.148,
    "last_sign_minutes_ago": 5.1,
-   "minutes_in_hand": 20.4,
+   "minutes_in_hand": 20.5,
    "minutes_left": null,
    "module": "process",
    "note": "committing",
@@ -118,7 +101,7 @@
    "agent": "Ivy",
    "card": "state-in-one-file",
    "claimed": 1797092688.872,
-   "last_sign_minutes_ago": 2.4,
+   "last_sign_minutes_ago": 2.5,
    "minutes_in_hand": 17.4,
    "minutes_left": null,
    "module": "tool-record",
@@ -149,10 +132,15 @@
    "surface": [
     "tool-stories"
    ]
+  },
+  {
+   "agent": "Fay",
+   "card": "init-names-missing-pytest",
+   "minutes_ago": 0.0,
+   "state": "finished"
   }
  ],
  "faults": [
-  "fault line: the card init-names-missing-pytest has been in the hands of Fay for 17 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card pack-facts-whole-project has been in the hands of Eli for 20 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card registry-entry-complete has been in the hands of Dara for 16 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-acceptance has been in the hands of Abe for 42 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
@@ -185,11 +173,10 @@
  "working": [
   "Abe",
   "Cy",
-  "Fay",
   "Gus",
   "Hal",
   "Ivy"
  ],
- "written": 1797093735.1,
+ "written": 1797093735.8,
  "written_at": "2026-12-12 16:42:15 UTC"
 }
