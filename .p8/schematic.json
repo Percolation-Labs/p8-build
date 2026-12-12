@@ -1,0 +1,356 @@
+{
+ "name": "p8-build",
+ "package": "tools",
+ "about": "The schematic of P8 Build itself. Boxes inside the core are OCaml modules and the arrows are what each one may use. stages and cli are the two files every new stage has to touch, so they are the known collision points.",
+ "status": "draft, not signed off. Arrows read from the code with ocamldep on 12 December 2026.",
+ "modules": [
+  {
+   "id": "proc",
+   "name": "Proc",
+   "layer": "aspect",
+   "tier": null,
+   "prefix": "PRC"
+  },
+  {
+   "id": "jx",
+   "name": "Json",
+   "layer": "aspect",
+   "tier": null,
+   "prefix": "JX"
+  },
+  {
+   "id": "schematic",
+   "name": "Schematic",
+   "layer": "utility",
+   "tier": null,
+   "prefix": "SCH"
+  },
+  {
+   "id": "clause",
+   "name": "Clause",
+   "layer": "utility",
+   "tier": null,
+   "prefix": "CLS"
+  },
+  {
+   "id": "git",
+   "name": "Git",
+   "layer": "utility",
+   "tier": null,
+   "prefix": "GIT"
+  },
+  {
+   "id": "pack",
+   "name": "Pack",
+   "layer": "utility",
+   "tier": null,
+   "prefix": "PCK"
+  },
+  {
+   "id": "faults",
+   "name": "Faults",
+   "layer": "domain",
+   "tier": null,
+   "prefix": "FLT"
+  },
+  {
+   "id": "book",
+   "name": "Book",
+   "layer": "domain",
+   "tier": null,
+   "prefix": "BOK"
+  },
+  {
+   "id": "db",
+   "name": "Facts",
+   "layer": "domain",
+   "tier": null,
+   "prefix": "DB"
+  },
+  {
+   "id": "site",
+   "name": "Site",
+   "layer": "domain",
+   "tier": null,
+   "prefix": "SITE"
+  },
+  {
+   "id": "stage",
+   "name": "Stage",
+   "layer": "composition",
+   "tier": null,
+   "prefix": "STG"
+  },
+  {
+   "id": "project",
+   "name": "Project",
+   "layer": "composition",
+   "tier": null,
+   "prefix": "PRJ"
+  },
+  {
+   "id": "stages",
+   "name": "Stages",
+   "layer": "composition",
+   "tier": null,
+   "prefix": "STS"
+  },
+  {
+   "id": "cli",
+   "name": "Cli",
+   "layer": "composition",
+   "tier": null,
+   "prefix": "CLI"
+  },
+  {
+   "id": "core",
+   "name": "OCaml core",
+   "layer": "group",
+   "tier": null,
+   "prefix": "CORE"
+  },
+  {
+   "id": "tool",
+   "name": "Python stand-in",
+   "layer": "group",
+   "tier": null,
+   "prefix": "P8"
+  },
+  {
+   "id": "skills",
+   "name": "Skills",
+   "layer": "group",
+   "tier": null,
+   "prefix": "SKL"
+  },
+  {
+   "id": "ci",
+   "name": "Runner",
+   "layer": "group",
+   "tier": null,
+   "prefix": "BLD"
+  },
+  {
+   "id": "process",
+   "name": "Decisions",
+   "layer": "group",
+   "tier": null,
+   "prefix": "ADR"
+  }
+ ],
+ "arrows": [
+  [
+   "book",
+   "clause"
+  ],
+  [
+   "book",
+   "schematic"
+  ],
+  [
+   "git",
+   "clause"
+  ],
+  [
+   "pack",
+   "schematic"
+  ],
+  [
+   "project",
+   "git"
+  ],
+  [
+   "project",
+   "schematic"
+  ],
+  [
+   "stages",
+   "book"
+  ],
+  [
+   "stages",
+   "db"
+  ],
+  [
+   "stages",
+   "faults"
+  ],
+  [
+   "stages",
+   "git"
+  ],
+  [
+   "stages",
+   "pack"
+  ],
+  [
+   "stages",
+   "project"
+  ],
+  [
+   "stages",
+   "stage"
+  ],
+  [
+   "db",
+   "git"
+  ],
+  [
+   "cli",
+   "project"
+  ],
+  [
+   "cli",
+   "stage"
+  ],
+  [
+   "cli",
+   "stages"
+  ]
+ ],
+ "cards": [
+  {
+   "id": "board-branch",
+   "module": "tool",
+   "title": "Board on a branch, shared across devices",
+   "box": [
+    "tools/p8.py"
+   ]
+  },
+  {
+   "id": "settings",
+   "module": "tool",
+   "title": "Settings, pull requests as ADRs, rebase and follow",
+   "box": [
+    "tools/*",
+    "skills/*",
+    "adr/*"
+   ]
+  },
+  {
+   "id": "supervision",
+   "module": "process",
+   "title": "The developer supervises, agents decide and never wait",
+   "box": [
+    "skills/supervision.md",
+    "adr/0004*"
+   ]
+  },
+  {
+   "id": "core-v0",
+   "module": "core",
+   "title": "OCaml master builder v0: one command builds everything",
+   "box": [
+    "core/*"
+   ]
+  },
+  {
+   "id": "runner",
+   "module": "ci",
+   "title": "The build runs on a runner in about a minute",
+   "box": [
+    ".github/*",
+    "core/ci/*"
+   ]
+  },
+  {
+   "id": "site",
+   "module": "site",
+   "title": "Static site stage and tappable page from build data",
+   "box": [
+    "core/src/site*",
+    "core/site/*",
+    "core/test/*site*"
+   ]
+  },
+  {
+   "id": "verify-trunk",
+   "module": "process",
+   "title": "Local verify under a minute, and one build on the trunk (ADR 0005)",
+   "box": [
+    "adr/0005*",
+    "tools/p8.py",
+    "skills/testing.md"
+   ]
+  },
+  {
+   "id": "builder-schematic",
+   "module": "process",
+   "title": "The builder's own schematic and board",
+   "box": [
+    ".p8/*"
+   ]
+  },
+  {
+   "id": "trunk-build",
+   "module": "ci",
+   "title": "Trunk-only build, last good branch and break tracing on the runner",
+   "box": [
+    ".github/*",
+    "core/ci/*",
+    "core/src/trace*"
+   ]
+  },
+  {
+   "id": "stage-registry",
+   "module": "stages",
+   "title": "A new stage touches no shared file",
+   "box": [
+    "core/src/stages*",
+    "core/src/cli*"
+   ]
+  },
+  {
+   "id": "check-in-core",
+   "module": "core",
+   "title": "Move the contract judgement from Python into the core",
+   "box": [
+    "core/src/check*",
+    "core/packs/*"
+   ]
+  },
+  {
+   "id": "tool-typed",
+   "module": "tool",
+   "title": "Type the Python stand-in so it passes its own quality rule",
+   "box": [
+    "tools/*"
+   ]
+  },
+  {
+   "id": "round-two",
+   "module": "process",
+   "title": "Second round: five agents and a forced contract change",
+   "box": [
+    "examples/*"
+   ]
+  },
+  {
+   "id": "pages",
+   "module": "ci",
+   "title": "Serve the site from a static host",
+   "box": [
+    "docs/hosts/*",
+    ".github/workflows/site*"
+   ]
+  },
+  {
+   "id": "release",
+   "module": "ci",
+   "title": "Release binaries and a brew install",
+   "box": [
+    ".github/workflows/release*",
+    "core/ci/release*"
+   ]
+  },
+  {
+   "id": "signoff",
+   "module": "schematic",
+   "title": "Sign off a schematic with a signed tag",
+   "box": [
+    "tools/signoff*",
+    "core/src/signoff*"
+   ]
+  }
+ ]
+}

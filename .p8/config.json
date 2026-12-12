@@ -1,0 +1,16 @@
+{
+  "delivery": {
+    "pull_requests": true,
+    "merge": "rebase"
+  },
+  "testing": {
+    "mode": "after-interfaces",
+    "cap_per_surface": 6,
+    "local_budget_secs": 60
+  },
+  "quality": {
+    "typed": false,
+    "max_function_lines": 60,
+    "max_branches": 30
+  }
+}

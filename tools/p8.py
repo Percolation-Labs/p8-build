@@ -492,24 +492,27 @@ def quality_problems():
                     bad.append("%s: %d branches, the limit is %d" % (where, branches, q["max_branches"]))
     return bad
 
-def cmd_audit(a):
+def box_leaks():
+    """Files committed outside the box of the card the commit names. Only commits made through p8 commit carry a
+    Card line, so only those are judged. Returns (files judged, list of leaks)."""
     cards = all_cards()
-    boxes = {}
-    for c in cards.values():
-        if c.get("owner"):
-            boxes.setdefault(c["owner"], []).append(c)
-    log = git("log", "--reverse", "--name-only", "--format=@@%h|%an").stdout
-    total = leaks = 0
-    author = sha = None
+    log = git("log", "--reverse", "--name-only", "--format=@@%h|%an|%(trailers:key=Card,valueonly,separator=%x2C)").stdout
+    total, leaks, card, sha, author = 0, [], None, None, None
     for line in log.splitlines():
         if line.startswith("@@"):
-            sha, author = line[2:].split("|")
-        elif line.strip() and author in boxes and local(line) is not None:
+            sha, author, cid = line[2:].split("|", 2)
+            card = cards.get(cid.strip())
+        elif line.strip() and card and local(line) is not None:
             total += 1
-            if not any(in_box(local(line), c) for c in boxes[author]):
-                leaks += 1
-                print("LEAK %s %s touched %s" % (sha, author, line))
-    print("%d files committed by agents, %d outside their box" % (total, leaks))
+            if not in_box(local(line), card):
+                leaks.append((sha, author, line))
+    return total, leaks
+
+def cmd_audit(a):
+    total, leaks = box_leaks()
+    for sha, author, path in leaks:
+        print("LEAK %s %s touched %s" % (sha, author, path))
+    print("%d files committed by agents, %d outside their box" % (total, len(leaks)))
 
 def cmd_events(a):
     ev = events()
@@ -727,12 +730,7 @@ def cmd_export_board(a):
     for c in cards.values():
         if c.get("owner"):
             boxes.setdefault(c["owner"], []).append(c)
-    leaks, author = 0, None
-    for line in git("log", "--name-only", "--format=@@%an").stdout.splitlines():
-        if line.startswith("@@"):
-            author = line[2:]
-        elif line.strip() and author in boxes and local(line) is not None and not any(in_box(local(line), c) for c in boxes[author]):
-            leaks += 1
+    leaks = len(box_leaks()[1])
     waits = [e["waited"] for e in ev if e["kind"] == "commit"]
     words = {"claim": "claimed", "commit": "committed", "done": "closed", "need": "asked for something outside the box on",
              "occupied": "found someone already on"}
@@ -740,7 +738,7 @@ def cmd_export_board(a):
         "project": schematic().get("name", os.path.basename(ROOT)), "generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
         "columns": [{"status": "open", "name": "Open"}, {"status": "doing", "name": "In progress"}, {"status": "done", "name": "Done"}],
         "cards": out_cards,
-        "agents": [{"name": n, "cards": [c["id"] for c in cs], "working": any(c["status"] == "doing" for c in cs)} for n, cs in sorted(boxes.items())],
+        "agents": [{"name": n, "cards": [c["id"] for c in cs if c["status"] == "doing"], "working": any(c["status"] == "doing" for c in cs)} for n, cs in sorted(boxes.items())],
         "measures": {"leaks": leaks, "requests_outside_box": sum(e["kind"] == "need" for e in ev),
                      "occupied": sum(e["kind"] == "occupied" for e in ev), "max_commit_wait_secs": max(waits) if waits else 0,
                      "live_clauses": len(live)},
