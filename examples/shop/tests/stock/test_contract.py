@@ -37,7 +37,10 @@ def test_reserve_cannot_exceed_available(make):
     with pytest.raises(OutOfStock):
         s.reserve("tea", 3)
     assert s.level("tea") == Level("tea", 5, 3)
-    assert s.level("tea").available == 2
+    assert s.reserve("tea", 2) == Level("tea", 5, 5)
+    with pytest.raises(OutOfStock):
+        s.reserve("tea", 1)
+    assert s.level("tea").available == 0
 
 
 def test_release_never_goes_below_zero(make):
@@ -47,6 +50,8 @@ def test_release_never_goes_below_zero(make):
     s.reserve("tea", 2)
     assert s.release("tea", 1) == Level("tea", 5, 1)
     assert s.release("tea", 10) == Level("tea", 5, 0)
+    assert s.release("tea", 1) == Level("tea", 5, 0)
+    assert s.level("tea") == Level("tea", 5, 0)
 
 
 def test_levels_persist_in_the_store(make):
