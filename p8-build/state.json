@@ -4,7 +4,7 @@
    "agent": "Cy",
    "card": "acceptance-eleven-twelve",
    "claimed": 1797094819.795,
-   "last_sign_minutes_ago": 1.5,
+   "last_sign_minutes_ago": 1.6,
    "minutes_in_hand": 2.3,
    "minutes_left": null,
    "module": "tool-delivery",
@@ -23,8 +23,8 @@
    "agent": "Hal",
    "card": "claim-shows-card",
    "claimed": 1797094821.644,
-   "last_sign_minutes_ago": 0.7,
-   "minutes_in_hand": 2.2,
+   "last_sign_minutes_ago": 0.8,
+   "minutes_in_hand": 2.3,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "acceptance carried out, committing",
@@ -46,7 +46,7 @@
    "module": "pack",
    "note": "cross-check under dune",
    "of": 3,
-   "reason": "its need on tools/p8lib/check/__init__.py is unanswered",
+   "reason": "its need on core/src/contract/contract.ml is unanswered",
    "state": "blocked",
    "step": 2,
    "surface": [
@@ -59,8 +59,8 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 20.7,
-   "minutes_in_hand": 62.9,
+   "last_sign_minutes_ago": 20.8,
+   "minutes_in_hand": 63.0,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -75,7 +75,7 @@
   {
    "agent": "Dara",
    "card": "core-readme-live-page",
-   "minutes_ago": 8.4,
+   "minutes_ago": 8.5,
    "state": "finished"
   },
   {
@@ -93,7 +93,7 @@
   {
    "agent": "Ivy",
    "card": "state-in-one-file",
-   "minutes_ago": 2.9,
+   "minutes_ago": 3.0,
    "state": "finished"
   },
   {
@@ -111,8 +111,8 @@
   "fault line: the card release-acceptance is in the hands of Abe, with no sign from Abe for 20 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
-  "count": 5,
-  "oldest_minutes": 76.4
+  "count": 6,
+  "oldest_minutes": 76.5
  },
  "open_unheld": [
   "fewer-git-starts"
@@ -127,6 +127,6 @@
   "Cy",
   "Hal"
  ],
- "written": 1797094955.3,
- "written_at": "2026-12-12 17:02:35 UTC"
+ "written": 1797094957.8,
+ "written_at": "2026-12-12 17:02:37 UTC"
 }
