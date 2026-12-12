@@ -4,9 +4,9 @@
    "agent": "Nia",
    "card": "clauses-of-one-module",
    "claimed": 1797106078.43,
-   "last_sign_minutes_ago": 1.5,
+   "last_sign_minutes_ago": 1.6,
    "machine": 0.0,
-   "minutes_in_hand": 7.7,
+   "minutes_in_hand": 7.8,
    "minutes_left": null,
    "module": "tool-clauses",
    "note": "commit taken back on the 60s budget with two other suites running (109s); retrying once they end, with the story",
@@ -19,15 +19,15 @@
     "tool-clauses",
     "tool-cli"
    ],
-   "worked": 7.7
+   "worked": 7.8
   },
   {
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797106384.977,
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.3,
    "machine": 2.9,
-   "minutes_in_hand": 2.6,
+   "minutes_in_hand": 2.7,
    "minutes_left": null,
    "module": "ci",
    "note": "install.sh bare path proved against the real v0.0.7, formula delivery proved against a bare origin, acceptance 14 of 14, branch pr/install-without-a-version pushed",
@@ -39,13 +39,13 @@
    "surface": [
     "ci"
    ],
-   "worked": -0.3
+   "worked": -0.2
   },
   {
    "agent": "Tam",
    "card": "modules-wait-for-their-card",
    "claimed": 1797106087.716,
-   "last_sign_minutes_ago": 4.0,
+   "last_sign_minutes_ago": 4.1,
    "machine": 0.0,
    "minutes_in_hand": 7.6,
    "minutes_left": null,
@@ -66,9 +66,9 @@
    "agent": "Oz",
    "card": "the-next-founding-card-is-the-only-fault",
    "claimed": 1797106078.776,
-   "last_sign_minutes_ago": 4.6,
+   "last_sign_minutes_ago": 4.7,
    "machine": 0.0,
-   "minutes_in_hand": 7.7,
+   "minutes_in_hand": 7.8,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "accept line proved in a throwaway project; committing",
@@ -80,13 +80,13 @@
    "surface": [
     "tool-claim"
    ],
-   "worked": 7.7
+   "worked": 7.8
   },
   {
    "agent": "Jo",
    "card": "find-break-names-nobody-it-cannot-prove",
    "machine": 2.6,
-   "minutes_ago": 0.0,
+   "minutes_ago": 0.1,
    "minutes_in_hand": 15.6,
    "staffed": 1.1,
    "state": "finished",
@@ -96,7 +96,7 @@
    "agent": "Kit",
    "card": "the-site-stays-fast-as-cards-grow",
    "machine": 2.0,
-   "minutes_ago": 0.8,
+   "minutes_ago": 0.9,
    "minutes_in_hand": 14.8,
    "staffed": 1.1,
    "state": "finished",
@@ -113,7 +113,7 @@
   "fault line: the card the-site-carries-no-home-folder is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 269 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
-  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 164 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 165 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 70 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
@@ -125,7 +125,7 @@
  ],
  "needs_unclaimed": {
   "count": 14,
-  "oldest_minutes": 269.5
+  "oldest_minutes": 269.6
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -157,6 +157,6 @@
   "Oz",
   "Tam"
  ],
- "written": 1797106540.9,
- "written_at": "2026-12-12 20:15:40 UTC"
+ "written": 1797106546.6,
+ "written_at": "2026-12-12 20:15:46 UTC"
 }
