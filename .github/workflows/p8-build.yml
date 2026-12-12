@@ -36,14 +36,15 @@ jobs:
           P8_OFFLINE: "1"   # the Python tool must not push the board from a runner
         run: p8b build
 
-      - name: Keep the book and the facts
+      - name: Keep the book, the facts and the site
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p8-book-and-facts
+          name: p8-book-facts-site
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 3
           path: |
             examples/shop/.p8/book/
+            examples/shop/.p8/site/
             .git/p8/facts/

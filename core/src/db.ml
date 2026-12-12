@@ -43,6 +43,8 @@ let facts ~trunk ~events = agent_facts trunk @ card_facts events @ run_facts eve
 let path ~git_dir ~project =
   List.fold_left Filename.concat git_dir [ "p8"; "facts"; project ^ ".jsonl" ]
 
+let faults_path ~git_dir ~project = List.fold_left Filename.concat git_dir [ "p8"; "facts"; project ^ ".faults.json" ]
+
 let write file facts =
   Proc.mkdir_p (Filename.dirname file);
   Proc.write_file file (String.concat "" (List.map (fun f -> Jx.to_line f ^ "\n") facts))

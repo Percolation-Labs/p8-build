@@ -32,6 +32,15 @@ let board_ref dir =
   let exists r = (git dir [ "rev-parse"; "-q"; "--verify"; r ]).code = 0 in
   List.find_opt exists [ "refs/heads/p8-board"; "refs/remotes/origin/p8-board" ]
 
+let board_cards dir ~project =
+  match board_ref dir with
+  | None -> []
+  | Some r ->
+      let listing = git dir [ "ls-tree"; "--full-tree"; "--name-only"; r; project ^ "/cards/" ] in
+      let paths = List.filter (fun p -> Filename.check_suffix p ".json") (String.split_on_char '\n' listing.out) in
+      let read path = Result.to_option (Jx.parse (git dir [ "cat-file"; "-p"; r ^ ":" ^ path ]).out) in
+      List.filter_map read (List.sort compare paths)
+
 let event_of_body body =
   match String.split_on_char '\n' (String.trim body) with
   | first :: _ when first <> "" && first.[0] = '{' -> (
