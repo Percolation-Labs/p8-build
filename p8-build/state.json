@@ -4,8 +4,8 @@
    "agent": "Eli",
    "card": "culprit-and-stale-needs",
    "claimed": 1797101578.296,
-   "last_sign_minutes_ago": 1.5,
-   "minutes_in_hand": 6.4,
+   "last_sign_minutes_ago": 1.6,
+   "minutes_in_hand": 6.5,
    "minutes_left": null,
    "module": "trunk",
    "note": "committed 5d866e9, verifying",
@@ -25,8 +25,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 84.6,
+   "last_sign_minutes_ago": 0.1,
+   "minutes_in_hand": 84.7,
    "minutes_left": null,
    "module": "ci",
    "note": "waiting on a dispatch I may not send",
@@ -42,8 +42,8 @@
    "agent": "Fay",
    "card": "minutes-and-git-starts",
    "claimed": 1797101819.888,
-   "last_sign_minutes_ago": 0.2,
-   "minutes_in_hand": 2.4,
+   "last_sign_minutes_ago": 0.3,
+   "minutes_in_hand": 2.5,
    "minutes_left": null,
    "module": "tool-record",
    "note": null,
@@ -62,8 +62,8 @@
    "agent": "Cy",
    "card": "workflows-and-single-reads",
    "claimed": 1797101585.42,
-   "last_sign_minutes_ago": 3.1,
-   "minutes_in_hand": 6.3,
+   "last_sign_minutes_ago": 3.2,
+   "minutes_in_hand": 6.4,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "needs taken, files opening",
@@ -84,20 +84,20 @@
  ],
  "needs_unclaimed": {
   "count": 5,
-  "oldest_minutes": 193.2
+  "oldest_minutes": 193.3
  },
  "open_unheld": [],
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "5d866e910b1fecdba980e0146830b6fae579e7fe",
-  "subject": "trunk: a traced commit Git cannot read is named as unreadable, never as a break nobody owns"
+  "commit": "f00f4e23b29f9657924b9dc183480a94f6822469",
+  "subject": "ci: a release reuses what an earlier run compiled and downloaded, so no run pays twice for the same work"
  },
  "working": [
   "Abe",
   "Cy",
   "Eli"
  ],
- "written": 1797101963.7,
- "written_at": "2026-12-12 18:59:23 UTC"
+ "written": 1797101969.0,
+ "written_at": "2026-12-12 18:59:29 UTC"
 }
