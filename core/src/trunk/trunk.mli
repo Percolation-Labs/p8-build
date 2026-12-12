@@ -19,7 +19,14 @@ val trailers : string -> string option * string option
 (** Pure. The [Card:] and [Agent:] trailers of a commit message. *)
 
 val first_bad : string -> string option
-(** Pure. The hash in the line of bisect's output that ends [is the first bad commit]. *)
+(** Pure. The hash in the line of bisect's report that ends [is the first bad commit], wherever that line was
+    found. Only a fallback: {!val:bad_commit} asks Git's ref first. *)
+
+val bad_commit : string -> Proc.result -> string option
+(** The first bad commit after a bisect in the worktree at the given folder. It is read from the ref Git leaves,
+    [refs/bisect/bad], so the answer does not depend on which stream the version of Git chose for its report: 2.43
+    on Linux writes it to standard output, 2.56.1 on macOS to standard error. Both streams of the given result are
+    then read with {!first_bad}, for a Git that leaves no such ref. *)
 
 val summary : result -> string
 val to_json : project:string -> t:float -> result -> Jx.t

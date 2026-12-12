@@ -6,8 +6,14 @@ let trunk_tests () =
   check "the card and agent trailers are read from a commit message"
     (Trunk.trailers "stock: x\n\nwords\n\nCard: stock\nAgent: Bram\nClauses: STK-1" = (Some "stock", Some "Bram")
     && Trunk.trailers "design: x" = (None, None));
-  check "bisect's first bad commit is found in its output"
-    (Trunk.first_bad "running x\nabc123 is the first bad commit\ncommit abc123\n" = Some "abc123" && Trunk.first_bad "bisect found nothing" = None);
+  check "TRK-1 bisect's first bad commit is read from its report in either stream, when there is no ref to read"
+    (let report = "running x\nabc123 is the first bad commit\ncommit abc123\n" in
+     let no_ref = "/nowhere-there-is-no-repository-here" in
+     Trunk.first_bad report = Some "abc123"
+     && Trunk.first_bad "bisect found nothing" = None
+     && Trunk.bad_commit no_ref { Proc.code = 0; out = report; err = "" } = Some "abc123"
+     && Trunk.bad_commit no_ref { Proc.code = 0; out = ""; err = report } = Some "abc123"
+     && Trunk.bad_commit no_ref { Proc.code = 0; out = "bisect found first bad commit"; err = "" } = None);
   let found = { Trunk.head = "h"; good = Some "g"; covered = Some 5; broke = true;
                 trace = Trunk.Found { commit = "0123456789abcdef"; subject = "stock: x"; card = Some "stock"; agent = Some "Bram" } } in
   check "a traced break names the commit, the card and the agent"
