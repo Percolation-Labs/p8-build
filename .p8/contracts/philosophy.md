@@ -48,30 +48,27 @@ Sources are written as: a clause id (`BLD-1`), `README` for the bold paragraphs 
 35. No card that builds something a person sees or reads is claimed before the soft contracts are signed off. [skills/soft-contracts.md, R14]
 36. No second word for a thing a contract already names, and no replaced word left in use. [skills/code-quality.md, skills/soft-contracts.md, R8]
 
+## Settled
+
+These were tensions in the first draft. The supervisor asked for the plain ones to be settled, and each is now one line.
+
+37. A trunk build that waits behind another is not a queue. No agent and no merge waits on it, and the waiting build covers every merge since. [CORE-27, PHIL-1]
+38. "On a pull request" means on the host. An agent runs the project's tests on its own machine before it delivers. [BLD-1, BLD-4, PHIL-2]
+39. While building, an agent runs only the tests of its own surface. Before delivering, `p8 verify` runs the project's tests once. [BLD-4, PHIL-3]
+40. A decision lives in the message of the last commit of a pull request. The empty decision commit is retired. [ADR-2, PHIL-4]
+41. An agent edits a file under `.p8/` only when its card holds the module that file belongs to. [SOFT-3, PHIL-5]
+42. The cap on gating tests is the setting. Six is its default. [CHK-6, PHIL-6]
+43. A bare result that surprises, including a result of nothing, owes a postmortem. [PM-1, PHIL-7]
+44. A general skill names no file of any language. File names belong to the language pack. [CORE-7, PHIL-8]
+
 ## Tensions the supervisor must settle
 
 Each of these is two existing rules that pull against each other. They are listed as found and not resolved here.
 
 T1. Never wait, and wait for sign-off. Statement 2 says the default is never to wait [SUP-1]. Statement 35 stops every card that builds something a person sees until the supervisor signs the soft contracts [skills/soft-contracts.md, R14]. The project is in this state now: the page `core/site/index.html` exists and is being changed while these contracts are a draft. No rule says what an agent holding such a card does in the meantime.
 
-T2. No queue, and a queue of one. The README says agents push to one trunk "without a queue", and `skills/testing.md` says "Expect a postmortem, not a queue". CORE-27 says one trunk build runs at a time and at most one waits. No rule says whether a waiting build is a queue.
-
-T3. No tests before the merge, and tests before the pull request. BLD-1 and SUP-3 say nothing runs on a pull request and it merges as soon as it is pushed. BLD-4 and BLD-5 run the project's tests locally and refuse a pull request that was not verified. Both hold only if "on a pull request" means "on the host". That reading is written nowhere.
-
-T4. Own tests only, and the project's tests. `skills/working-in-a-box.md` says "Run only your own tests. Never run the whole suite", and `skills/testing.md` says an agent runs its own box's tests "and nothing else". The same skill and BLD-4 say `p8 verify` runs the project's tests on the agent's machine.
-
 T5. Git only, and pull requests by default. ADR-3 allows no host feature except the static page. `delivery.pull_requests` defaults to true [SET-2], and a pull request is a host feature. DOC-1 gives a plain Git half for each step, but no rule says what a pull request is when there is no host.
-
-T6. Two live clauses for where a decision lives. ADR-1 says a decision is a commit with no file changed. ADR-2 says it is a block in the message of the last commit. `skills/adr-pull-request.md` says ADR-1 was tried and the host dropped it. ADR-1 is still live.
 
 T7. Work around it, and never work around it. `skills/working-in-a-box.md` says to grow a surface with `p8 extend` and "Never work around it". Eleven lines later it says to run `p8 need` "and then work around it or take other work". `skills/settings.md` says "do not work around it". There are two commands for one situation, and no rule says when a need is right and an extension is wrong.
 
-T8. Nobody edits `.p8/`, and `.p8/contracts` is a module. `skills/working-in-a-box.md` says an agent never edits `.p8/`. SOFT-3 makes `.p8/contracts` a module with a home that a card can hold, and the skill tells an agent that finds a hole to record a need on `.p8/schematic.json`.
-
 T9. No document restates Git, and contracts and skills are documents. Statement 29 refuses any document that restates what Git holds. The skills restate clauses in prose, and this file cites clauses and restates them. No rule says which of a skill, a soft contract and a clause wins when they differ.
-
-T10. The cap is six, and the cap is a setting. TST-1 says a surface has at most six gating tests. CHK-6, CHK-11 and `skills/settings.md` make the cap the setting `testing.cap_per_surface` with a default of six.
-
-T11. The skill owes more postmortems than the clause. `skills/postmortem.md` owes a postmortem for "a bare result that surprises you, including a result of nothing". PM-1 does not list it.
-
-T12. No language in the core, and Python in the general skills. CORE-7 keeps every language behind a pack. `skills/working-in-a-box.md` and `skills/testing.md` name `interface.py`, `_impl/__init__.py`, `test_contract.py` and `scratch_*.py` as the general rule.
