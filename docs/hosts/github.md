@@ -38,6 +38,12 @@ Plain Git half: run `p8b build` on the trunk anywhere, by hand or from any sched
 
 Open the repository in the GitHub app and switch to the branch `p8-board`. The commit list is the activity log and the files are the cards.
 
+## 6. Serve the site
+
+After each build of the trunk the runner writes the read-only site of every project and pushes it as the branch `p8-site`, a single commit that is overwritten each time. Settings, Pages, deploy from a branch, `p8-site`, folder `/`. The address is then `https://<owner>.github.io/<repository>/`.
+
+Plain Git half: the branch holds plain files. Check it out and open `index.html`, or point any static host at it.
+
 ## Other hosts
 
 GitLab, Gitea and a bare Git server all take steps 3 and 5 as they are. Steps 1, 2 and 4 use that host's own settings and runner, or the hook alone.
