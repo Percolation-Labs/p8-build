@@ -19,6 +19,23 @@
    ]
   },
   {
+   "agent": "Hal",
+   "card": "claim-shows-card",
+   "claimed": 1797094821.644,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "tool-claim",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "tool-claim"
+   ]
+  },
+  {
    "agent": "Fay",
    "card": "founding-cards",
    "claimed": 1797093754.258,
@@ -96,12 +113,6 @@
    "state": "finished"
   },
   {
-   "agent": "Hal",
-   "card": "release-in-the-docs",
-   "minutes_ago": 2.2,
-   "state": "finished"
-  },
-  {
    "agent": "Ivy",
    "card": "state-in-one-file",
    "minutes_ago": 0.7,
@@ -119,7 +130,6 @@
   "fault line: the card founding-cards has been in the hands of Fay for 17 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-acceptance has been in the hands of Abe for 60 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card verify-in-budget has been in the hands of Gus for 26 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card claim-shows-card is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 74 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: the card release-acceptance is in the hands of Abe, with no sign from Abe for 18 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
@@ -127,9 +137,7 @@
   "count": 5,
   "oldest_minutes": 74.2
  },
- "open_unheld": [
-  "claim-shows-card"
- ],
+ "open_unheld": [],
  "project": "p8-build",
  "trunk": {
   "build": null,
@@ -140,8 +148,9 @@
   "Cy",
   "Eli",
   "Fay",
-  "Gus"
+  "Gus",
+  "Hal"
  ],
- "written": 1797094819.8,
- "written_at": "2026-12-12 17:00:19 UTC"
+ "written": 1797094821.7,
+ "written_at": "2026-12-12 17:00:21 UTC"
 }
