@@ -83,7 +83,9 @@ def cmd_pr(a: Args) -> None:
     """Deliver the newest verified commit on main as a pull request branch, with everything before it. The description
     is written in ADR language and is checked here. It is not kept as a file in the repository: the pull request is
     where a decision is recorded. Commits made after the verified one wait for the next round, and p8 follow keeps
-    them on top once the branch has landed."""
+    them on top once the branch has landed. The name is bare: a leading pr/ is refused before any work."""
+    if a.name.startswith("pr/"):
+        sys.exit("p8: pass a bare pull request name without the 'pr/' prefix; p8 adds it. Nothing was delivered.")
     if not a.title.startswith("ADR: "):
         sys.exit("p8: a pull request title starts with 'ADR: ' and states the decision")
     with open(a.body) as f:

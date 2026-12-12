@@ -8,6 +8,12 @@ def test_settings_are_enforced(tmp_path):
     """STORY-4: a setting is a choice the team makes and the tool enforces, starting with pull requests."""
     a = designed(tmp_path, origin=True)  # the first push creates main and is allowed
     assert "delivery.pull_requests = true" in p8(a, "settings")
+    before = subprocess.run(["git", "ls-remote", "origin"], cwd=a, capture_output=True, text=True).stdout
+    refused = run(a, "pr", "pr/more", "--title", "ADR: more", "--body", str(tmp_path / "absent.md"))
+    assert refused.returncode != 0 and "bare pull request name" in refused.stderr
+    assert "Nothing was delivered" in refused.stderr  # refused before opening the body or looking for verified work
+    assert subprocess.run(["git", "ls-remote", "origin"], cwd=a, capture_output=True, text=True).stdout == before
+    assert subprocess.run(["git", "show-ref", "--verify", "refs/heads/pr/pr/more"], cwd=a, capture_output=True).returncode != 0
     with open(os.path.join(a, "README.md"), "a") as f:
         f.write("more\n")
     git(a, "commit", "-q", "-am", "more")
