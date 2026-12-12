@@ -9,6 +9,7 @@ from p8lib.record.needs import needs, tally
 from p8lib.sync import sync
 from p8lib.delivery import Verdict, verified
 from p8lib.delivery.finished import closed, put_only, returned
+from p8lib.delivery.scratch import release
 from p8lib.settings import setting
 from p8lib.jurisdiction import Change, GROUPS, box_leaks, box_of, declares_jurisdiction, delta, in_box, module_of_path, nested_in, owner_of
 from p8lib.claim.cheaply import refuse_cheaply, verifying
@@ -258,8 +259,12 @@ def cmd_done(a: Args) -> None:
     card["status"] = "done"
     if not write_card(a.card, card, sha, "done", agent=a.agent):
         sys.exit("p8: the card changed while the tests ran, try again")
+    gone = release(a.card)
     sync()
     print("card %s done" % a.card)
+    if gone:
+        print("gave up %d open file(s): %s. The work is committed, so the copies held nothing the trunk does not."
+              % (len(gone), ", ".join(gone)))
 
 def cmd_audit(a: Args) -> None:
     """Every file an agent committed outside the box of the card its commit names."""

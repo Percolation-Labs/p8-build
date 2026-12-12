@@ -40,6 +40,20 @@ def keep(card: str, book: dict[str, Open]) -> None:
         json.dump({p: asdict(o) for p, o in sorted(book.items())}, f, indent=1)
     os.replace(space(card) + ".new", space(card) + ".json")
 
+def release(card: str) -> list[str]:
+    """Give up everything a card has open. Its ledger and its copies go, the shared folder keeps what the card put
+    there, and the paths released are answered. A card that has ended holds nothing: what it left behind may not
+    stand in the way of another agent."""
+    gone = sorted(ledger(card))
+    for p in gone:
+        full = os.path.join(space(card), p)
+        if os.path.lexists(full):
+            os.unlink(full)
+    if os.path.exists(space(card) + ".json"):
+        os.unlink(space(card) + ".json")
+    shutil.rmtree(space(card), ignore_errors=True)
+    return gone
+
 def cards() -> dict[str, Card]:
     """Every card on the board, read with two calls to Git, because a put has to be quick."""
     t = tip()
