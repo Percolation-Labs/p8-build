@@ -4,8 +4,8 @@
    "agent": "Fay",
    "card": "founding-cards",
    "claimed": 1797093754.258,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 17.7,
+   "last_sign_minutes_ago": 0.1,
+   "minutes_in_hand": 17.8,
    "minutes_left": null,
    "module": "tool",
    "note": "dry run through seven cards to green build; running stories",
@@ -20,11 +20,29 @@
    ]
   },
   {
+   "agent": "Eli",
+   "card": "pack-sees-untracked",
+   "claimed": 1797094819.42,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "pack",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "pack",
+    "core"
+   ]
+  },
+  {
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 18.4,
-   "minutes_in_hand": 60.5,
+   "last_sign_minutes_ago": 18.5,
+   "minutes_in_hand": 60.6,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -40,8 +58,8 @@
    "agent": "Gus",
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
-   "last_sign_minutes_ago": 0.2,
-   "minutes_in_hand": 26.2,
+   "last_sign_minutes_ago": 0.3,
+   "minutes_in_hand": 26.3,
    "minutes_left": null,
    "module": "tool-stories",
    "note": "kit runs the tool in-process from a prepared project: 48-56s cpu down to 33s",
@@ -56,37 +74,31 @@
   {
    "agent": "Cy",
    "card": "scratch-then-put",
-   "minutes_ago": 7.0,
+   "minutes_ago": 7.1,
    "state": "finished"
   },
   {
    "agent": "Dara",
    "card": "core-readme-live-page",
-   "minutes_ago": 6.1,
-   "state": "finished"
-  },
-  {
-   "agent": "Eli",
-   "card": "site-acceptance",
-   "minutes_ago": 0.9,
+   "minutes_ago": 6.2,
    "state": "finished"
   },
   {
    "agent": "Hal",
    "card": "release-in-the-docs",
-   "minutes_ago": 2.1,
+   "minutes_ago": 2.2,
    "state": "finished"
   },
   {
    "agent": "Ivy",
    "card": "state-in-one-file",
-   "minutes_ago": 0.6,
+   "minutes_ago": 0.7,
    "state": "finished"
   },
   {
    "agent": "bootstrap",
    "card": "philosophy-founding",
-   "minutes_ago": 0.0,
+   "minutes_ago": 0.1,
    "state": "finished"
   }
  ],
@@ -97,18 +109,16 @@
   "fault line: the card verify-in-budget has been in the hands of Gus for 26 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card acceptance-eleven-twelve is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card claim-shows-card is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card pack-sees-untracked is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 74 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: the card release-acceptance is in the hands of Abe, with no sign from Abe for 18 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
   "count": 5,
-  "oldest_minutes": 74.1
+  "oldest_minutes": 74.2
  },
  "open_unheld": [
   "acceptance-eleven-twelve",
-  "claim-shows-card",
-  "pack-sees-untracked"
+  "claim-shows-card"
  ],
  "project": "p8-build",
  "trunk": {
@@ -117,9 +127,10 @@
   "subject": "tool: the fault planter plants only in modules that are built, and a founding card says how a file is edited"
  },
  "working": [
+  "Eli",
   "Fay",
   "Gus"
  ],
- "written": 1797094813.4,
- "written_at": "2026-12-12 17:00:13 UTC"
+ "written": 1797094819.5,
+ "written_at": "2026-12-12 17:00:19 UTC"
 }
