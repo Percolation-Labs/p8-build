@@ -106,27 +106,6 @@
    "worked": 20.8
   },
   {
-   "agent": "Mona",
-   "card": "work-in-scratch-is-a-sign",
-   "claimed": 1797117191.437,
-   "last_sign_minutes_ago": 1.2,
-   "machine": 2.5,
-   "minutes_in_hand": 4.9,
-   "minutes_left": null,
-   "module": "tool-claim",
-   "note": "fixed and green in my folder; commit next",
-   "of": 4,
-   "reason": "the module tool-delivery is held by Kit",
-   "staffed": 21.6,
-   "state": "working",
-   "step": 3,
-   "surface": [
-    "tool-claim",
-    "tool-export"
-   ],
-   "worked": 2.4
-  },
-  {
    "agent": "Lars",
    "card": "the-export-follows-a-rebase",
    "machine": 1.5,
@@ -135,6 +114,16 @@
    "staffed": 5.9,
    "state": "finished",
    "worked": 13.9
+  },
+  {
+   "agent": "Mona",
+   "card": "work-in-scratch-is-a-sign",
+   "machine": 2.5,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 4.9,
+   "staffed": 21.6,
+   "state": "finished",
+   "worked": 2.4
   },
   {
    "agent": "Noa",
@@ -152,8 +141,13 @@
   "fault line: the card one-count-of-the-founding-cards has been in the hands of Joss for 23 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-skills-say-what-agents-do has been in the hands of coord2 for 23 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-suite-costs-less has been in the hands of Vera for 23 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card a-clause-names-its-test is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card a-done-card-stays-done is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card the-board-folds-what-is-finished is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card the-first-join-waits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card the-schematic-holds-open-cards is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-site-reads-the-facts-once is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 451 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
@@ -165,11 +159,11 @@
   "fault line: 1 need on tools/p8_founding.py, held by Joss on card one-count-of-the-founding-cards, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 1 need on tools/p8_init.py, held by Joss on card one-count-of-the-founding-cards, unclaimed for 21 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Mona on card work-in-scratch-is-a-sign, unclaimed for 260 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 260 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/cli/__init__.py, held by coord2 on card the-skills-say-what-agents-do, unclaimed for 21 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Kit on card the-budget-is-really-load-proof, unclaimed for 165 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Kit on card the-budget-is-really-load-proof, unclaimed for 43 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/export/state.py, held by Mona on card work-in-scratch-is-a-sign, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Vera on card the-suite-costs-less, unclaimed for 171 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 248 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, held by coord2 on card the-skills-say-what-agents-do, unclaimed for 256 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
@@ -209,9 +203,8 @@
   "subject": "process: the README installs the newest release as it stands, and the host guide names only the settings a release uses"
  },
  "working": [
-  "Kit",
-  "Mona"
+  "Kit"
  ],
- "written": 1797117484.9,
- "written_at": "2026-12-12 23:18:04 UTC"
+ "written": 1797117485.4,
+ "written_at": "2026-12-12 23:18:05 UTC"
 }
