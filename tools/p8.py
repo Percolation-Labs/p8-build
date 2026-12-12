@@ -512,9 +512,11 @@ def changed() -> dict[str, bool]:
     """Every changed file of the project, with whether it is new: one that no commit holds yet."""
     out: dict[str, bool] = {}
     for l in git("status", "--porcelain", "-uall").stdout.splitlines():
-        path = local(l[3:].split(" -> ")[-1].strip('"')) if l.strip() else None
-        if path is not None:
-            out[path] = l[0] in "?A"
+        names = l[3:].split(" -> ")  # a move is two changes: the old path is gone and the new path is new
+        for i, name in enumerate(names):
+            path = local(name.strip('"'))
+            if path is not None:
+                out[path] = l[0] in "?A" or (len(names) == 2 and i == 1)
     return out
 
 def changed_paths() -> list[str]:
@@ -589,7 +591,11 @@ def cmd_commit(a: Args) -> None:
     msg = a.message.strip() + "\n\nCard: %s\nAgent: %s" % (a.card, a.agent)
     if a.clauses:
         msg += "\nClauses: " + a.clauses
-    git("add", "--", *mine)
+    # A file whose removal is already staged is in neither the folder nor the index, so git add cannot name it.
+    # git commit can: it takes each path as the working folder has it, present or gone.
+    present = [p for p in mine if os.path.lexists(os.path.join(ROOT, p)) or not git("ls-files", "--error-unmatch", "--", p, check=False).returncode]
+    if present:
+        git("add", "--", *present)
     git("commit", "-q", "-m", msg, "--", *mine, env=identity(a.agent))
     head = git("rev-parse", "--short", "HEAD").stdout.strip()
     event("commit", agent=a.agent, card=a.card, commit=head, files=len(mine), waited=waited)
