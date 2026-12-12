@@ -1,0 +1,111 @@
+(* Tests for the pure parts of the core. No Git, no files, no language pack. *)
+open P8core
+
+let failures = ref 0
+
+let check name ok =
+  if not ok then begin
+    incr failures;
+    print_endline ("FAIL " ^ name)
+  end
+  else print_endline ("ok   " ^ name)
+
+let ids cs = List.map (fun (c : Clause.t) -> c.id) cs
+
+let clause_tests () =
+  check "a clause line gives id and text"
+    (Clause.parse_line "Clause: STK-2: a reservation never exceeds what is available"
+    = Some (Clause.Introduces ("STK-2", "a reservation never exceeds what is available")));
+  check "text may hold a colon" (Clause.parse_line "Clause: API-1: errors: always a body" = Some (Clause.Introduces ("API-1", "errors: always a body")));
+  check "a supersedes line gives the id" (Clause.parse_line "Supersedes: STK-2 " = Some (Clause.Retires "STK-2"));
+  check "other lines are not clauses"
+    (List.for_all (fun l -> Clause.parse_line l = None) [ ""; "Clauses: STK-1, STK-2"; "  Clause: X-1: indented"; "Card: stock" ]);
+  let st =
+    Clause.of_commits
+      [ ("aaaaaaaaaaaa", "stock: first\n\nClause: STK-1: one\nClause: STK-2: two\nClause: STK-10: ten");
+        ("bbbbbbbbbbbb", "stock: second\n\nSupersedes: STK-2\nClause: STK-3: three\nSupersedes: NOPE-9");
+        ("cccccccccccc", "stock: third\n\nClause: STK-1: one, said again\nClause: STORY-1: a story") ]
+  in
+  check "a superseded clause is no longer live, and ids sort by number" (ids st.live = [ "STK-1"; "STK-3"; "STK-10"; "STORY-1" ]);
+  check "a superseded clause is kept as dead" (ids st.dead = [ "STK-2" ]);
+  check "a clause said again takes the later text and commit"
+    (List.exists (fun (c : Clause.t) -> c.id = "STK-1" && c.text = "one, said again" && c.commit = "cccccccc") st.live);
+  let again = Clause.of_commits [ ("a", "Clause: X-1: old\nSupersedes: X-1"); ("b", "Clause: X-1: new") ] in
+  check "an id can be introduced again after it was superseded" (ids again.live = [ "X-1" ] && ids again.dead = [ "X-1" ]);
+  check "stories are STORY and ACC" (ids (List.filter Clause.is_story st.live) = [ "STORY-1" ] && Clause.prefix "ACC-12" = "ACC")
+
+let schematic_text =
+  {|{"name": "shop", "package": "shop",
+     "modules": [{"id": "store", "name": "Store", "layer": "utility", "tier": "data", "prefix": "STO"},
+                 {"id": "stock", "name": "Stock", "layer": "domain", "tier": null, "prefix": "STK"}],
+     "arrows": [["stock", "store"]],
+     "cards": [{"id": "stock", "module": "stock", "title": "Build stock", "box": ["shop/stock/_impl/*"]}]}|}
+
+let schematic_tests () =
+  (match Schematic.of_string ~default_name:"x" schematic_text with
+  | Error e -> check ("the schematic parses: " ^ e) false
+  | Ok s ->
+      check "name, package and arrows are read" (s.name = "shop" && s.package = "shop" && s.arrows = [ ("stock", "store") ]);
+      check "modules keep their order and a null tier is none"
+        (List.map (fun (m : Schematic.module_) -> (m.id, m.tier)) s.modules = [ ("store", Some "data"); ("stock", None) ]);
+      check "a card has its box" (List.map (fun (c : Schematic.card) -> c.box) s.cards = [ [ "shop/stock/_impl/*" ] ]);
+      check "a prefix finds its module" (Option.map (fun (m : Schematic.module_) -> m.id) (Schematic.module_of_prefix s "STK") = Some "stock"));
+  let bad text = Result.is_error (Schematic.of_string ~default_name:"x" text) in
+  check "the name defaults to the folder"
+    (match Schematic.of_string ~default_name:"folder" {|{"package": "p"}|} with Ok s -> s.name = "folder" | Error _ -> false);
+  check "no package is an error" (bad {|{"name": "x"}|});
+  check "an arrow to a module that is not drawn is an error" (bad {|{"package": "p", "modules": [{"id": "a"}], "arrows": [["a", "b"]]}|});
+  check "text that is not JSON is an error" (bad "{");
+  match Schematic.config_of_string {|{"testing": {"mode": "after-interfaces", "cap_per_surface": 6}, "quality": {"typed": true, "max_branches": 10}}|} with
+  | Ok c -> check "the settings are read" (c.cap_per_surface = Some 6 && c.typed && c.max_branches = Some 10 && c.max_function_lines = None && c.pack = None)
+  | Error e -> check ("the settings parse: " ^ e) false
+
+let git_tests () =
+  let log = "abc\x1fStock\x1f100\x1fstock: one\n\nClause: STK-1: one\n\x1e\ndef\x1fp8\x1f200\x1fshop: x\n\n{\"kind\": \"claim\", \"t\": 1.5, \"agent\": \"Stock\", \"card\": \"stock\", \"project\": \"shop\"}\n\x1e\n" in
+  let commits = Git.parse_log log in
+  check "a log is split into commits" (List.map (fun (c : Git.commit) -> (c.sha, c.author, c.time)) commits = [ ("abc", "Stock", 100.); ("def", "p8", 200.) ]);
+  (match Git.event_of_body "{\"kind\": \"claim\", \"t\": 1.5, \"agent\": \"Stock\", \"card\": \"stock\"}\n" with
+  | Some e -> check "a board event is read from a commit body" (e.kind = "claim" && e.t = 1.5 && e.agent = Some "Stock" && e.card = Some "stock")
+  | None -> check "a board event is read from a commit body" false);
+  check "a body that is not an event is skipped" (Git.event_of_body "just words" = None && Git.event_of_body "{broken" = None)
+
+let faults_tests () =
+  let f killed_by = { Faults.module_id = "stock"; kind = "cmp"; line = 1; killed_by } in
+  let r = Faults.analyse ~tests:[ "a"; "b"; "c"; "d" ] [ f [ "a" ]; f [ "a"; "b" ]; f []; f [ "c"; "b" ] ] in
+  check "faults are counted" (r.planted = 4 && r.caught = 3 && List.length r.uncaught = 1);
+  check "a test with no fault of its own is idle" (r.idle = [ "b"; "c"; "d" ]);
+  check "each test has its catches and its own catches" (r.per_test = [ ("a", 2, 1); ("b", 2, 0); ("c", 1, 0); ("d", 0, 0) ])
+
+let book_db_cli_tests () =
+  let s = Result.get_ok (Schematic.of_string ~default_name:"x" schematic_text) in
+  let st = Clause.of_commits [ ("a", "Clause: STK-1: one\nClause: STORY-1: a story\nClause: ZZ-1: other") ] in
+  let has sub text = let n = String.length sub in let rec go i = i + n <= String.length text && (String.sub text i n = sub || go (i + 1)) in go 0 in
+  let clauses = (Book.clauses_chapter s st).body and stories = (Book.stories_chapter st).body in
+  check "clauses are grouped under the module that owns the prefix" (has "## STK: Stock" clauses && has "## ZZ\n" clauses && has "**STK-1** one" clauses);
+  check "the stories chapter holds only stories" (has "STORY-1" stories && not (has "STK-1" stories));
+  check "the schematic chapter draws the arrows" (has "stock --> store" (Book.schematic_chapter s).body);
+  check "the book has an index and three chapters" (List.length (Book.chapters s st) = 4);
+  let ev body = Option.get (Git.event_of_body body) in
+  let facts =
+    Db.facts
+      ~trunk:[ { Git.sha = "a"; author = "Stock"; time = 10.; message = "" }; { Git.sha = "b"; author = "Stock"; time = 30.; message = "" } ]
+      ~events:[ ev {|{"kind":"claim","t":1.0,"agent":"Stock","card":"stock"}|}; ev {|{"kind":"test","t":2.0,"agent":"Stock","module":"stock","rc":0,"secs":0.4}|};
+                ev {|{"kind":"done","t":5.0,"agent":"Stock","card":"stock"}|} ]
+  in
+  check "facts: one agent, one card with its time, one test run"
+    (List.map Jx.to_line facts
+    = [ {|{"fact":"agent","agent":"Stock","commits":2,"first":10.0,"last":30.0}|};
+        {|{"fact":"card","card":"stock","agent":"Stock","claimed":1.0,"done":5.0,"secs":4.0,"commits":0}|};
+        {|{"fact":"test_run","t":2.0,"agent":"Stock","module":"stock","rc":0,"secs":0.4}|} ]);
+  check "build --faults is read" (match Cli.parse [ "build"; "--faults"; "--project"; "x" ] with Ok c -> c.faults && c.project = "x" | Error _ -> false);
+  check "an unknown command is refused" (Result.is_error (Cli.parse [ "deploy" ]) && Result.is_error (Cli.parse [ "build"; "--nope" ]));
+  let p = Result.get_ok (Pack.of_manifest ~dir:"/x/packs/py" {|{"name":"py","command":["python3","{pack}/pack.py"],"extensions":[".py"]}|}) in
+  check "a pack manifest names its command" (p.command = [ "python3"; "/x/packs/py/pack.py" ] && p.name = "py")
+
+let () =
+  clause_tests ();
+  schematic_tests ();
+  git_tests ();
+  faults_tests ();
+  book_db_cli_tests ();
+  if !failures > 0 then (Printf.printf "%d failed\n" !failures; exit 1)

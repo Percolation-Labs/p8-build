@@ -1,0 +1,11 @@
+opam-version: "2.0"
+name: "p8b"
+version: "0.0.1"
+synopsis: "P8 Build core: the master builder"
+maintainer: "Percolation Labs"
+depends: [
+  "ocaml" {>= "4.14"}
+  "dune" {>= "3.0"}
+  "yojson" {>= "2.0"}
+]
+build: ["dune" "build" "-p" name "-j" jobs]
