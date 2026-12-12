@@ -198,6 +198,7 @@ SAY: dict[str, str] = {
     "follow": "the workspace followed main on origin to {onto}",
     "decision": "{agent} decided: {what}", "note": "{agent}: {text}", "steer": "{agent} to {to}: {text}",
     "progress": "{agent} is at step {step} of {of} on {card}: {note}", "parked": "card {card} moved to the roadmap",
+    "extend": "{agent} asked to extend {card} into the module {module}, granted: {granted}",
     "rebox": "card {card} takes its box from its surface in the schematic", "verified": "{agent} verified the work locally in {secs}s", "retro": "retro held, {items} items reviewed"}
 
 def record(kind: str, _files: dict[str, str] | None = None, _guard: Callable[[str | None], bool] | None = None, **fields: Json) -> bool:
@@ -388,15 +389,20 @@ def clauses() -> tuple[dict[str, Clause], dict[str, Clause]]:
     return live, dead
 
 # ---- commands ----
+def surface_of(drawn: Card, cur: Card) -> list[str]:
+    """The modules a card works on: the ones the schematic gives it, then the ones it was extended into."""
+    drawn_for: list[str] = drawn["surface"]
+    return drawn_for + [m for m in cur.get("extended", []) if m not in drawn_for]
+
 def cmd_init_board(a: Args) -> None:
     s = schematic()
     for c in s["cards"]:
         sha, cur = read_card(c["id"])
         if cur is None:
             write_card(c["id"], {**c, "status": "open", "owner": None}, None, "open")
-        elif "surface" in c and (cur.get("surface") != c["surface"] or "box" in cur):  # the schematic is the source
+        elif "surface" in c and (cur.get("surface") != surface_of(c, cur) or "box" in cur):  # the schematic is the source
             cur = {k: v for k, v in cur.items() if k != "box"}
-            cur["surface"] = c["surface"]
+            cur["surface"] = surface_of(c, cur)
             write_card(c["id"], cur, sha, "rebox")
     sync()
     print("board ready: %d cards" % len(s["cards"]))
@@ -457,6 +463,34 @@ def cmd_claim(a: Args) -> None:
             return
         time.sleep(0.05)
     sys.exit("p8: could not claim, the card kept changing")
+
+def cmd_extend(a: Args) -> None:
+    """Grow the surface of a card you hold by one module. It takes a module, never a path. It is granted at once
+    when no other card in someone's hands has that module, and refused when one does. Either way it is recorded: an
+    extension is a boundary that was drawn too small."""
+    sha, card = held_card(a.card, a.agent)
+    if "surface" not in card:
+        sys.exit("p8: card %s has no surface. Its schematic still uses pattern boxes, and a box grows by module only." % a.card)
+    if a.module not in [m["id"] for m in schematic()["modules"]]:
+        sys.exit("p8: no module %s in the schematic. p8 extend takes a module, never a path. A file that belongs to no module is a hole "
+                 "in the schematic: record it with p8 need .p8/schematic.json --agent %s --why \"...\"" % (a.module, a.agent))
+    cards = all_cards()
+    other = next((k for k, c in sorted(cards.items()) if k != a.card and c["status"] == "doing" and a.module in c.get("surface", [])), None)
+    if other:
+        holder = cards[other].get("owner")
+        event("extend", agent=a.agent, card=a.card, module=a.module, why=a.why, granted=False, other=other, holder=holder)
+        sync()
+        print("occupied by %s: ask them on the bus or work elsewhere" % holder)
+        sys.exit(3)
+    if a.module not in card["surface"]:
+        card["extended"] = card.get("extended", []) + [a.module]
+        card["surface"] = card["surface"] + [a.module]
+    if not write_card(a.card, card, sha, "extend", agent=a.agent, module=a.module, why=a.why, granted=True):
+        sys.exit("p8: the card changed meanwhile, try again")
+    sync()
+    print("extended %s. Your box:" % a.card)
+    for line in box_of(card):
+        print("  " + line)
 
 def cmd_who(a: Args) -> None:
     """Where a path falls: its module, and the card and holder if a card has that module in its surface."""
@@ -1014,6 +1048,8 @@ def cmd_retro(a: Args) -> None:
         ("Decisions agents made", "decision", lambda e: "%s: %s. Why: %s" % (e["agent"], e["what"], e["why"])),
         ("Requests outside a box", "need", lambda e: "%s wanted %s. Why: %s" % (e["agent"], e["path"], e["why"])),
         ("Cards found occupied", "occupied", lambda e: "%s found %s on %s" % (e["agent"], e.get("holder"), e["card"])),
+        ("Boxes drawn too small", "extend", lambda e: "%s asked for the module %s on %s, %s. Why: %s" % (
+            e["agent"], e["module"], e["card"], "granted" if e["granted"] else "refused, %s holds it" % e.get("holder"), e["why"])),
         ("Breaks traced", "break_found", lambda e: "commit %s, card %s" % (e["commit"], e.get("card"))),
         ("Settings changed", "setting", lambda e: "%s = %s" % (e["key"], json.dumps(e["value"])))]
     for title, kind, line in groups:
@@ -1119,7 +1155,7 @@ def measures(d: BoardData) -> dict[str, Json]:
     waits = [e["waited"] for e in d.events if e["kind"] == "commit"]
     return {"leaks": len(box_leaks()[1]), "requests_outside_box": count("need"),
             "occupied": count("occupied"), "max_commit_wait_secs": max(waits) if waits else 0,
-            "live_clauses": len(d.live_clauses), "decisions": count("decision"),
+            "live_clauses": len(d.live_clauses), "decisions": count("decision"), "surface_extensions": count("extend"),
             "known_overlaps": sum(len(v) for v in d.overlaps.values()) // 2}
 
 WORDS: dict[str, str] = {"claim": "claimed", "commit": "committed", "done": "closed", "need": "asked for something outside the box on",
@@ -1162,6 +1198,7 @@ def board_commands() -> list[Command]:
         ("park", cmd_park, [("card", {}), ("--why", {"required": True})]),
         ("roadmap", cmd_roadmap, []),
         ("claim", cmd_claim, [("card", {}), A]),
+        ("extend", cmd_extend, [("card", {}), ("module", {}), A, ("--why", {"required": True})]),
         ("who", cmd_who, [("path", {})]),
         ("need", cmd_need, [("path", {}), A, ("--why", {"required": True})]),
         ("commit", cmd_commit, [("card", {}), A, ("-m", {"dest": "message", "required": True}), ("--clauses", {"default": ""})]),
