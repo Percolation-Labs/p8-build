@@ -4,9 +4,9 @@
    "agent": "coord",
    "card": "a-default-matches-its-skill",
    "claimed": 1797108421.778,
-   "last_sign_minutes_ago": 6.9,
+   "last_sign_minutes_ago": 7.0,
    "machine": 1.2,
-   "minutes_in_hand": 11.0,
+   "minutes_in_hand": 11.1,
    "minutes_left": null,
    "module": "process",
    "note": null,
@@ -24,21 +24,21 @@
    "agent": "Sid",
    "card": "done-takes-the-verification-it-has",
    "claimed": 1797108038.089,
-   "last_sign_minutes_ago": 17.4,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 17.4,
+   "minutes_in_hand": 17.5,
    "minutes_left": null,
    "module": "tool-claim",
    "note": null,
    "of": null,
    "reason": null,
    "staffed": 0.5,
-   "state": "silent",
+   "state": "working",
    "step": null,
    "surface": [
     "tool-claim"
    ],
-   "worked": 17.4
+   "worked": 17.5
   },
   {
    "agent": "Ida",
@@ -58,15 +58,15 @@
    "surface": [
     "ci"
    ],
-   "worked": 42.1
+   "worked": 42.2
   },
   {
    "agent": "trial-paths",
    "card": "the-site-carries-no-home-folder",
    "claimed": 1797106809.072,
-   "last_sign_minutes_ago": 19.9,
+   "last_sign_minutes_ago": 20.0,
    "machine": 0.0,
-   "minutes_in_hand": 37.9,
+   "minutes_in_hand": 38.0,
    "minutes_left": null,
    "module": "book",
    "note": "BLOCKED by local budget: commit308f2c0 rolled back61/60s;15 native checks pass. Patch safe in scratch, shared paths restored via put, no retry.",
@@ -80,7 +80,7 @@
     "db",
     "proc"
    ],
-   "worked": 37.9
+   "worked": 38.0
   },
   {
    "agent": "Rex",
@@ -120,12 +120,11 @@
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 31 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 108 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 116 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: the card done-takes-the-verification-it-has is in the hands of Sid, with no sign from Sid for 17 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on.",
   "fault line: the card install-without-a-version is in the hands of Ida, with no sign from Ida for 42 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
   "count": 21,
-  "oldest_minutes": 311.9
+  "oldest_minutes": 312.0
  },
  "open_unheld": [
   "a-file-p8-wrote-is-not-an-edit",
@@ -153,8 +152,9 @@
   "subject": "tool-delivery: p8 follow keeps the cards two teams drew apart"
  },
  "working": [
+  "Sid",
   "coord"
  ],
- "written": 1797109084.5,
- "written_at": "2026-12-12 20:58:04 UTC"
+ "written": 1797109086.9,
+ "written_at": "2026-12-12 20:58:06 UTC"
 }
