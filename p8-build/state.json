@@ -1,12 +1,32 @@
 {
  "agents": [
   {
+   "agent": "coord",
+   "card": "coordinator-cuts-one-decision",
+   "claimed": 1797103734.65,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "skills",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.0,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "skills"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797102295.67,
    "last_sign_minutes_ago": 3.6,
    "machine": 1.1,
-   "minutes_in_hand": 23.9,
+   "minutes_in_hand": 24.0,
    "minutes_left": null,
    "module": "ci",
    "note": "install.sh bare path proved against the real v0.0.7, formula delivery proved against a bare origin, acceptance 14 of 14, branch pr/install-without-a-version pushed",
@@ -24,7 +44,6 @@
  "faults": [
   "fault line: the card install-without-a-version has been in the hands of Ida for 23 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-file-p8-wrote-is-not-an-edit is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card coordinator-cuts-one-decision is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card init-in-a-folder-with-work-in-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card pr-takes-a-bare-name is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-site-carries-no-home-folder is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -38,11 +57,10 @@
  ],
  "needs_unclaimed": {
   "count": 13,
-  "oldest_minutes": 222.7
+  "oldest_minutes": 222.8
  },
  "open_unheld": [
   "a-file-p8-wrote-is-not-an-edit",
-  "coordinator-cuts-one-decision",
   "init-in-a-folder-with-work-in-it",
   "mac-acceptance",
   "pr-takes-a-bare-name",
@@ -56,7 +74,9 @@
   "commit": "f4cd4f1d915a2caf7ec37cd8ea9f98701ad9961f",
   "subject": "card: the coordinator cuts one decision per card, so an issue naming two faults becomes two cards"
  },
- "working": [],
- "written": 1797103731.8,
- "written_at": "2026-12-12 19:28:51 UTC"
+ "working": [
+  "coord"
+ ],
+ "written": 1797103734.7,
+ "written_at": "2026-12-12 19:28:54 UTC"
 }
