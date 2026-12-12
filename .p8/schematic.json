@@ -1937,6 +1937,16 @@
     "tool-claim"
    ],
    "accept": "closing a card of a module with no tests of its own, right after its commit was verified, runs no test, and with no verification of the trunk as it stands it runs them all (issue 59)"
+  },
+  {
+   "id": "a-blocked-agent-that-stopped-is-silent",
+   "module": "tool-claim",
+   "title": "a card is handed back once its holder is silent, whether or not it said it was blocked",
+   "surface": [
+    "tool-claim",
+    "tool-sync"
+   ],
+   "accept": "a card whose holder recorded a need and then gave no sign past flow.card_minutes is handed back by anyone, and inside those minutes it is not"
   }
  ]
 }
