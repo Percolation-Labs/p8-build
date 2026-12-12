@@ -5,7 +5,7 @@
    "card": "minutes-and-git-starts",
    "claimed": 1797101819.888,
    "last_sign_minutes_ago": 5.2,
-   "minutes_in_hand": 7.3,
+   "minutes_in_hand": 7.4,
    "minutes_left": null,
    "module": "tool-record",
    "note": null,
@@ -24,14 +24,14 @@
    "agent": "Cy",
    "card": "workflows-and-single-reads",
    "claimed": 1797101585.42,
-   "last_sign_minutes_ago": 1.6,
-   "minutes_in_hand": 11.2,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 11.3,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "committed e33d46f, verifying",
    "of": 5,
-   "reason": "its need on tools/p8lib/sync/__init__.py is unanswered",
-   "state": "working",
+   "reason": "its need on tools/p8lib/delivery/__init__.py is unanswered",
+   "state": "blocked",
    "step": 4,
    "surface": [
     "tool-claim",
@@ -55,7 +55,7 @@
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 93 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 8,
+  "count": 9,
   "oldest_minutes": 198.2
  },
  "open_unheld": [
@@ -73,9 +73,8 @@
   "subject": "card: p8 pr refuses a branch name that already begins with pr/ instead of doubling it"
  },
  "working": [
-  "Cy",
   "Fay"
  ],
- "written": 1797102258.9,
- "written_at": "2026-12-12 19:04:18 UTC"
+ "written": 1797102262.1,
+ "written_at": "2026-12-12 19:04:22 UTC"
 }
