@@ -28,9 +28,12 @@ let log dir rev =
 let trunk dir = log dir "HEAD"
 let clauses dir = Clause.of_commits (List.map (fun c -> (c.sha, c.message)) (trunk dir))
 
-let board_ref dir =
+let find_ref dir name =
   let exists r = (git dir [ "rev-parse"; "-q"; "--verify"; r ]).code = 0 in
-  List.find_opt exists [ "refs/heads/p8-board"; "refs/remotes/origin/p8-board" ]
+  List.find_opt exists [ "refs/heads/" ^ name; "refs/remotes/origin/" ^ name ]
+
+let resolve dir rev = Result.to_option (one_line dir [ "rev-parse"; "-q"; "--verify"; rev ^ "^{commit}" ])
+let board_ref dir = find_ref dir "p8-board"
 
 let board_cards dir ~project =
   match board_ref dir with
@@ -58,8 +61,8 @@ let body_of message =
   | Some i -> String.sub message (i + 1) (String.length message - i - 1)
   | None -> ""
 
-let events dir ~project =
-  match board_ref dir with
+let events ?(branch = "p8-board") dir ~project =
+  match find_ref dir branch with
   | None -> []
   | Some r ->
       log dir r

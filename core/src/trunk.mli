@@ -1,0 +1,34 @@
+(** The one build of the trunk (ADR 0005). A build covers every merge since the last trunk that built
+    clean, which the branch [p8-good] points at. When a gate fails, Git bisect finds the first bad commit
+    between [p8-good] and the head, in a spare worktree, by running the gating stages at each step. *)
+
+type culprit = { commit : string; subject : string; card : string option; agent : string option }
+
+type trace =
+  | Clean  (** the gates passed, nothing to trace *)
+  | No_good  (** there is no [p8-good] branch yet *)
+  | Off_trunk  (** [p8-good] is not an ancestor of the head *)
+  | Uncommitted  (** the gates pass on a clean checkout of the head, so the break is in files not committed *)
+  | Found of culprit
+  | Lost of string  (** bisect ran and named no commit *)
+
+type result = { head : string; good : string option; covered : int option; broke : bool; trace : trace }
+(** [covered] is the number of commits since [p8-good]: the merges this build covers. *)
+
+val trailers : string -> string option * string option
+(** Pure. The [Card:] and [Agent:] trailers of a commit message. *)
+
+val first_bad : string -> string option
+(** Pure. The hash in the line of bisect's output that ends [is the first bad commit]. *)
+
+val summary : result -> string
+val to_json : project:string -> t:float -> result -> Jx.t
+(** The build as one event, in the shape of a board event with kind [build]. *)
+
+val find : Project.t -> broke:bool -> gate:(string -> string list) -> result
+(** Look at the trunk. [gate dir] is the command that runs the gating stages on the project in a checkout
+    at [dir] and exits 0 when they pass. It is run only when [broke] is true. *)
+
+val mark : Project.t -> Jx.t -> (string, string) Stdlib.result
+(** Record a build in Git: add its event as one commit on the branch [p8-builds], and move [p8-good] to the
+    built commit when the build did not break. Refuses an event whose commit is not the head. Pushes nothing. *)

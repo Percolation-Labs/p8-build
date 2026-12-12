@@ -1,13 +1,16 @@
 let usage =
   String.concat "\n"
     [ "p8b: the P8 Build master builder"; ""; "usage: p8b <command> [options]"; ""; "commands:";
-      "  build    run every stage in order: check, test, faults, book, db, site";
+      "  build    run every stage in order: check, test, faults, trunk, book, db, site";
       "  check    schematic against code: arrows, interfaces, test cap, quality limits (language pack)";
       "  test     run the tests (language pack)";
       "  faults   plant faults and report which tests earn their place (language pack, slow)";
+      "  trunk    count the merges since the last clean trunk (p8-good) and, if a gate fails, trace the break with bisect";
       "  book     regenerate the book from Git history";
       "  db       rebuild the facts file from Git history";
-      "  site     write a static, read-only view of the project: data.json, data.js and index.html"; ""; "options:";
+      "  site     write a static, read-only view of the project: data.json, data.js and index.html";
+      "  gate     run only the gating stages. Exit 0 pass, 1 fail, 125 could not start. Bisect runs this";
+      "  mark     record the last build here in Git: one commit on p8-builds, and p8-good moves if it was clean"; ""; "options:";
       "  --faults          build: include the faults stage, which is skipped otherwise";
       "  --project DIR     run against the project at or above DIR (default: the current folder)";
       "  --pack NAME       use this language pack";
@@ -17,7 +20,7 @@ let usage =
 
 type command = { name : string; faults : bool; project : string; options : Stages.options }
 
-let commands = [ "build"; "check"; "test"; "faults"; "book"; "db"; "site" ]
+let commands = [ "build"; "check"; "test"; "faults"; "trunk"; "book"; "db"; "site"; "gate"; "mark" ]
 
 let parse args =
   let rec go c = function
@@ -67,6 +70,18 @@ let build (c : command) project =
   summarise title reports;
   if failed = [] then 0 else 1
 
+let gate (c : command) project =
+  let reports = List.map Stage.run (List.filter (fun (s : Stage.t) -> s.gates) (Stages.all project c.options)) in
+  List.iter (show ~all:false) reports;
+  if Stage.gate_failed reports = [] then 0 else 1
+
+let mark project =
+  let file = Db.trunk_path ~git_dir:project.Project.git_dir ~project:project.schematic.name in
+  let event = if Sys.file_exists file then Jx.parse (Proc.read_file file) else Error "no build has run here yet. Run p8b build first." in
+  match Result.bind event (Trunk.mark project) with
+  | Ok said -> print_endline said; 0
+  | Error e -> prerr_endline ("p8b: " ^ e); 2
+
 let single (c : command) project =
   match Stages.find c.name project c.options with
   | None -> 2
@@ -82,7 +97,10 @@ let main argv =
       match parse args with
       | Error e -> prerr_endline ("p8b: " ^ e); prerr_string usage; 2
       | Ok c -> (
-          match Project.load c.project with
-          | Error e -> prerr_endline ("p8b: " ^ e); 2
-          | Ok project -> if c.name = "build" then build c project else single c project))
+          match (Project.load c.project, c.name) with
+          | Error e, name -> prerr_endline ("p8b: " ^ e); if name = "gate" then 125 else 2
+          | Ok project, "build" -> build c project
+          | Ok project, "gate" -> gate c project
+          | Ok project, "mark" -> mark project
+          | Ok project, _ -> single c project))
   | [] -> 2

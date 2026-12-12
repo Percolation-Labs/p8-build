@@ -38,11 +38,16 @@ let run_facts (events : Git.event list) =
       | _ -> None)
     events
 
-let facts ~trunk ~events = agent_facts trunk @ card_facts events @ run_facts events
+let build_facts (builds : Git.event list) =
+  let keys = [ "commit"; "good"; "covered"; "broke"; "trace"; "first_bad"; "card"; "agent" ] in
+  List.map (fun (e : Git.event) -> `Assoc ([ ("fact", `String "trunk_build"); ("t", num e.t) ] @ List.map (fun k -> (k, Jx.field e.json k)) keys)) builds
+
+let facts ?(builds = []) ~trunk ~events () = agent_facts trunk @ card_facts events @ run_facts events @ build_facts builds
 
 let path ~git_dir ~project =
   List.fold_left Filename.concat git_dir [ "p8"; "facts"; project ^ ".jsonl" ]
 
+let trunk_path ~git_dir ~project = List.fold_left Filename.concat git_dir [ "p8"; "facts"; project ^ ".trunk.json" ]
 let faults_path ~git_dir ~project = List.fold_left Filename.concat git_dir [ "p8"; "facts"; project ^ ".faults.json" ]
 
 let write file facts =

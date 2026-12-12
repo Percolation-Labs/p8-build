@@ -87,7 +87,7 @@ let book_db_cli_tests () =
   check "the book has an index and three chapters" (List.length (Book.chapters s st) = 4);
   let ev body = Option.get (Git.event_of_body body) in
   let facts =
-    Db.facts
+    Db.facts ()
       ~trunk:[ { Git.sha = "a"; author = "Stock"; time = 10.; message = "" }; { Git.sha = "b"; author = "Stock"; time = 30.; message = "" } ]
       ~events:[ ev {|{"kind":"claim","t":1.0,"agent":"Stock","card":"stock"}|}; ev {|{"kind":"test","t":2.0,"agent":"Stock","module":"stock","rc":0,"secs":0.4}|};
                 ev {|{"kind":"done","t":5.0,"agent":"Stock","card":"stock"}|} ]
@@ -114,7 +114,9 @@ let site_tests () =
       trunk = [ { Git.sha = "a"; author = "Bram"; time = 10.; message = "" } ];
       clauses = Clause.of_commits [ ("a", "Clause: STK-1: one\nClause: STO-1: kept\nClause: STORY-1: a story\nClause: STK-2: gone\nSupersedes: STK-2") ];
       stages = [ Stage.run stage ];
-      faults = Some ([ "tests/stock/test_contract.py::test_a"; "tests/store/test_contract.py::test_b" ], [ fault "stock" [ "tests/stock/test_contract.py::test_a" ]; fault "stock" [] ]) }
+      faults = Some ([ "tests/stock/test_contract.py::test_a"; "tests/store/test_contract.py::test_b" ], [ fault "stock" [ "tests/stock/test_contract.py::test_a" ]; fault "stock" [] ]);
+      trunk_builds = [ ev {|{"kind":"build","t":3.0,"commit":"c1","covered":4,"broke":false}|}; ev {|{"kind":"build","t":4.0,"commit":"c2","covered":6,"broke":true}|} ];
+      last_trunk = None }
   in
   let d = Site.data inputs in
   let at path = List.fold_left Jx.field d path in
@@ -139,6 +141,7 @@ let site_tests () =
     && List.map (fun c -> Jx.str c "id") (Jx.list (at [ "clauses" ]) "stories") = [ "STORY-1" ]);
   check "the stages of this build are recorded" (Jx.str (nth (at [ "build"; "stages" ]) 0) "result" = "PASS" && Jx.bool (nth (at [ "build"; "stages" ]) 0) "gates");
   check "fault results count idle tests" (Jx.int_opt (at [ "faults" ]) "planted" = Some 2 && Jx.strings (at [ "faults" ]) "idle_tests" = [ "tests/store/test_contract.py::test_b" ]);
+  check "merges and breaks are summed over the recorded trunk builds" (Jx.int_opt (at [ "trunk" ]) "merges" = Some 10 && Jx.int_opt (at [ "trunk" ]) "breaks" = Some 1);
   check "no fault results is null" (Jx.field (Site.data { inputs with faults = None }) "faults" = `Null);
   let js = Site.data_js d in
   check "data.js assigns the same value to window.P8_DATA"
@@ -147,6 +150,26 @@ let site_tests () =
     ((Stage.run ~earlier:[ Stage.run stage ] { stage with run = (fun earlier -> Stage.pass (string_of_int (List.length earlier))) }).outcome.summary = "1");
   check "site-dir is read" (match Cli.parse [ "site"; "--site-dir"; "d" ] with Ok c -> c.options.site_dir = Some "d" | Error _ -> false)
 
+let trunk_tests () =
+  check "the card and agent trailers are read from a commit message"
+    (Trunk.trailers "stock: x\n\nwords\n\nCard: stock\nAgent: Bram\nClauses: STK-1" = (Some "stock", Some "Bram")
+    && Trunk.trailers "design: x" = (None, None));
+  check "bisect's first bad commit is found in its output"
+    (Trunk.first_bad "running x\nabc123 is the first bad commit\ncommit abc123\n" = Some "abc123" && Trunk.first_bad "bisect found nothing" = None);
+  let found = { Trunk.head = "h"; good = Some "g"; covered = Some 5; broke = true;
+                trace = Trunk.Found { commit = "0123456789abcdef"; subject = "stock: x"; card = Some "stock"; agent = Some "Bram" } } in
+  check "a traced break names the commit, the card and the agent"
+    (Trunk.summary found = "5 merges since p8-good, broken by 01234567 stock: x. Card: stock. Agent: Bram");
+  let j = Trunk.to_json ~project:"shop" ~t:1.0 found in
+  check "a build is one event with the merges it covered and whether it broke"
+    (Jx.str j "kind" = "build" && Jx.int_opt j "covered" = Some 5 && Jx.bool j "broke" && Jx.str j "first_bad" = "0123456789abcdef" && Jx.str j "card" = "stock");
+  check "a clean build with no p8-good says so"
+    (Trunk.summary { found with good = None; covered = None; broke = false; trace = Trunk.No_good } = "clean. No p8-good branch yet");
+  let ev body = Option.get (Git.event_of_body body) in
+  let facts = Db.facts ~builds:[ ev (Jx.to_line j) ] ~trunk:[] ~events:[] () in
+  check "a recorded build becomes a trunk_build fact"
+    (List.map Jx.to_line facts = [ {|{"fact":"trunk_build","t":1.0,"commit":"h","good":"g","covered":5,"broke":true,"trace":"found","first_bad":"0123456789abcdef","card":"stock","agent":"Bram"}|} ])
+
 let () =
   clause_tests ();
   schematic_tests ();
@@ -154,4 +177,5 @@ let () =
   faults_tests ();
   book_db_cli_tests ();
   site_tests ();
+  trunk_tests ();
   if !failures > 0 then (Printf.printf "%d failed\n" !failures; exit 1)

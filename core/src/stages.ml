@@ -44,6 +44,23 @@ let faults p o =
             in
             Stage.pass ~detail:(Faults.lines r) summary)) }
 
+(* The command bisect runs at each step: this same executable, gating stages only, on the checkout it is given. *)
+let gate_command o dir =
+  let exe = try Unix.realpath Sys.executable_name with Unix.Unix_error _ -> Sys.executable_name in
+  [ exe; "gate"; "--project"; dir ] @ match o.pack_name with Some n -> [ "--pack"; n ] | None -> []
+
+let trunk (p : Project.t) o =
+  { Stage.name = "trunk"; gates = false;
+    run =
+      (fun earlier ->
+        let gates = List.filter (fun (r : Stage.report) -> r.stage.gates) earlier in
+        let gates = if gates = [] then List.map Stage.run [ check p o; test p o ] else gates in
+        let r = Trunk.find p ~broke:(Stage.gate_failed gates <> []) ~gate:(gate_command o) in
+        let kept = Db.trunk_path ~git_dir:p.git_dir ~project:p.schematic.name in
+        Proc.mkdir_p (Filename.dirname kept);
+        Proc.write_file kept (Jx.to_line (Trunk.to_json ~project:p.schematic.name ~t:(Unix.gettimeofday ()) r) ^ "\n");
+        Stage.pass (Trunk.summary r)) }
+
 let book (p : Project.t) o =
   { Stage.name = "book"; gates = false;
     run =
@@ -61,7 +78,8 @@ let db (p : Project.t) _ =
   { Stage.name = "db"; gates = false;
     run =
       (fun _ ->
-        let facts = Db.facts ~trunk:(Git.trunk p.root) ~events:(Git.events p.root ~project:p.schematic.name) in
+        let name = p.schematic.name in
+        let facts = Db.facts ~builds:(Git.events ~branch:"p8-builds" p.root ~project:name) ~trunk:(Git.trunk p.root) ~events:(Git.events p.root ~project:name) () in
         let file = Db.path ~git_dir:p.git_dir ~project:p.schematic.name in
         Db.write file facts;
         let board = if Git.board_ref p.root = None then ", no board branch found" else "" in
@@ -70,6 +88,8 @@ let db (p : Project.t) _ =
 let now_utc () =
   let t = Unix.gmtime (Unix.time ()) in
   Printf.sprintf "%04d-%02d-%02dT%02d:%02d:%02dZ" (t.tm_year + 1900) (t.tm_mon + 1) t.tm_mday t.tm_hour t.tm_min t.tm_sec
+
+let kept_json file = if Sys.file_exists file then Result.to_option (Jx.parse (Proc.read_file file)) else None
 
 let kept_faults (p : Project.t) =
   let file = Db.faults_path ~git_dir:p.git_dir ~project:p.schematic.name in
@@ -84,11 +104,13 @@ let site (p : Project.t) o =
           Site.data
             { Site.generated = now_utc (); commit = Git.head p.root; schematic = p.schematic; config = p.config;
               board = Git.board_cards p.root ~project:name; events = Git.events p.root ~project:name; trunk = Git.trunk p.root;
-              clauses = Git.clauses p.root; stages = earlier; faults = kept_faults p }
+              clauses = Git.clauses p.root; stages = earlier; faults = kept_faults p;
+              trunk_builds = Git.events ~branch:"p8-builds" p.root ~project:name;
+              last_trunk = kept_json (Db.trunk_path ~git_dir:p.git_dir ~project:name) }
         in
         let dir = Option.value o.site_dir ~default:(List.fold_left Filename.concat p.root [ ".p8"; "site" ]) in
         Site.write ~dir data;
         Stage.pass (Printf.sprintf "%d files in %s" (List.length Site.files) dir)) }
 
-let all p o = [ check p o; test p o; faults p o; book p o; db p o; site p o ]
+let all p o = [ check p o; test p o; faults p o; trunk p o; book p o; db p o; site p o ]
 let find name p o = List.find_opt (fun (s : Stage.t) -> s.name = name) (all p o)

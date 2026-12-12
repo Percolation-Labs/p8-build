@@ -1,22 +1,25 @@
 name: p8-build
 
+# The one build of the trunk (ADR 0005). Tests never run on a pull request or a branch.
 # The runner does what a developer does: core/ci/setup.sh, then `p8b build` in the project.
 # There is no build logic in this file. If the runner needs something, it goes in the tool or in core/ci.
 
-# Cost: runs only for pull requests, never twice for the same branch, never for text-only changes,
-# and stops at ten minutes. OCaml comes from the runner's own package manager, which takes seconds.
+# Cost: runs only for the trunk, never for text-only changes, and stops at ten minutes.
+# OCaml comes from the runner's own package manager, which takes seconds.
 on:
-  pull_request:
+  push:
+    branches: [main]
     paths-ignore: ["**.md", "adr/**", "docs/**", "skills/**"]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # the runner pushes the branches p8-good and p8-builds
 
-# A newer push to the same branch replaces the run still in progress.
+# One build runs and at most one waits. A newer merge replaces the one waiting, never the one running,
+# so a steady stream of merges cannot cancel every build before it finishes.
 concurrency:
-  group: p8-build-${{ github.ref }}
-  cancel-in-progress: true
+  group: p8-trunk
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -25,16 +28,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0   # the book and the facts are rebuilt from the whole history
+          ref: main        # the tip of the trunk when the job starts, not the commit that triggered it
+          fetch-depth: 0   # the book, the facts and the trace of a break need the whole history
 
       - name: Set up (build p8b, pytest, board branch)
         run: core/ci/setup.sh
 
       - name: p8b build
+        id: build
         working-directory: examples/shop
         env:
           P8_OFFLINE: "1"   # the Python tool must not push the board from a runner
         run: p8b build
+
+      - name: Record the build (p8-builds, and p8-good when it was clean)
+        if: ${{ !cancelled() && steps.build.outcome != 'skipped' }}
+        working-directory: examples/shop
+        run: ../../core/ci/publish.sh
 
       - name: Keep the book, the facts and the site
         if: always()

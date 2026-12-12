@@ -9,6 +9,8 @@ type inputs = {
   clauses : Clause.state;
   stages : Stage.report list;
   faults : (string list * Faults.fault list) option;
+  trunk_builds : Git.event list;
+  last_trunk : Jx.t option;
 }
 
 let str s = `String s
@@ -31,7 +33,7 @@ let clauses_json (s : Schematic.t) (st : Clause.state) =
 (* A card as the schematic draws it, with its state from the board and its times from the event log. *)
 let card_json i (c : Schematic.card) =
   let on_board = List.find_opt (fun b -> Jx.str_opt b "id" = Some c.card_id) i.board in
-  let fact = List.find_opt (fun f -> Jx.str_opt f "card" = Some c.card_id) (facts_of "card" (Db.facts ~trunk:[] ~events:i.events)) in
+  let fact = List.find_opt (fun f -> Jx.str_opt f "card" = Some c.card_id) (facts_of "card" (Db.facts ~trunk:[] ~events:i.events ())) in
   let from src key = match src with Some j -> Jx.field j key | None -> `Null in
   `Assoc
     [ ("id", str c.card_id); ("module", str c.module_id); ("title", str c.title); ("box", strs c.box);
@@ -87,7 +89,7 @@ let events_json i =
   let by_kind = List.map (fun k -> (k, `Int (count (fun (e : Git.event) -> e.kind = k) i.events))) kinds in
   `Assoc
     [ ("count", `Int (List.length i.events)); ("by_kind", `Assoc by_kind);
-      ("test_runs", `List (facts_of "test_run" (Db.facts ~trunk:[] ~events:i.events))) ]
+      ("test_runs", `List (facts_of "test_run" (Db.facts ~trunk:[] ~events:i.events ()))) ]
 
 let stage_json (r : Stage.report) =
   let detail = if r.outcome.status = Stage.Fail then List.filteri (fun n _ -> n < 50) r.outcome.detail else [] in
@@ -106,6 +108,14 @@ let faults_json = function
         [ ("planted", `Int r.planted); ("caught", `Int r.caught); ("modules", `List (List.map per (Faults.per_module planted)));
           ("uncaught", `List (List.map lost r.uncaught)); ("idle_tests", strs r.idle); ("tests", `List (List.map test r.per_test)) ]
 
+(* Merges per break is read off these: every recorded build of the trunk, the merges each covered and whether it broke. *)
+let trunk_json i =
+  let covered (e : Git.event) = Option.value (Jx.int_opt e.json "covered") ~default:0 in
+  `Assoc
+    [ ("last", Option.value i.last_trunk ~default:`Null); ("builds", `List (List.map (fun (e : Git.event) -> e.json) i.trunk_builds));
+      ("merges", `Int (List.fold_left (fun n e -> n + covered e) 0 i.trunk_builds));
+      ("breaks", `Int (count (fun (e : Git.event) -> Jx.bool e.json "broke") i.trunk_builds)) ]
+
 let data i =
   let s = i.schematic in
   `Assoc
@@ -115,7 +125,7 @@ let data i =
       ("arrows", `List (List.map (fun (a, b) -> `Assoc [ ("from", str a); ("to", str b) ]) s.arrows));
       ("cards", `List (List.map (card_json i) s.cards)); ("agents", agents_json i); ("events", events_json i);
       ("clauses", clauses_json s i.clauses); ("settings", i.config.raw_config);
-      ("build", `Assoc [ ("stages", `List (List.map stage_json i.stages)) ]); ("faults", faults_json i.faults) ]
+      ("build", `Assoc [ ("stages", `List (List.map stage_json i.stages)) ]); ("faults", faults_json i.faults); ("trunk", trunk_json i) ]
 
 let files = [ "data.json"; "data.js"; "index.html" ]
 let data_js j = "window.P8_DATA = " ^ Jx.to_line j ^ ";\n"
