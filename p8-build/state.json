@@ -4,9 +4,9 @@
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797102295.67,
-   "last_sign_minutes_ago": 4.6,
+   "last_sign_minutes_ago": 4.7,
    "machine": 0.0,
-   "minutes_in_hand": 4.6,
+   "minutes_in_hand": 4.7,
    "minutes_left": null,
    "module": "ci",
    "note": null,
@@ -18,20 +18,20 @@
    "surface": [
     "ci"
    ],
-   "worked": 4.6
+   "worked": 4.7
   },
   {
    "agent": "Fay",
    "card": "minutes-and-git-starts",
    "claimed": 1797101819.888,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": -0.0,
    "machine": 0.0,
    "minutes_in_hand": 12.6,
    "minutes_left": null,
    "module": "tool-record",
    "note": "four needs answered, tests green, counting git starts",
    "of": 6,
-   "reason": "its need on tools/p8lib/settings/__init__.py is unanswered",
+   "reason": "its need on .p8/schematic.json is unanswered",
    "staffed": 0.1,
    "state": "blocked",
    "step": 4,
@@ -48,7 +48,7 @@
    "agent": "Cy",
    "card": "workflows-and-single-reads",
    "machine": 1.5,
-   "minutes_ago": 4.8,
+   "minutes_ago": 4.9,
    "minutes_in_hand": 11.6,
    "staffed": 0.2,
    "state": "finished",
@@ -58,7 +58,7 @@
    "agent": "Eli",
    "card": "culprit-and-stale-needs",
    "machine": 2.2,
-   "minutes_ago": 8.9,
+   "minutes_ago": 9.0,
    "minutes_in_hand": 7.7,
    "staffed": 0.1,
    "state": "finished",
@@ -74,7 +74,7 @@
   "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 11,
+  "count": 12,
   "oldest_minutes": 203.4
  },
  "open_unheld": [
@@ -95,6 +95,6 @@
  "working": [
   "Ida"
  ],
- "written": 1797102573.4,
- "written_at": "2026-12-12 19:09:33 UTC"
+ "written": 1797102576.0,
+ "written_at": "2026-12-12 19:09:36 UTC"
 }
