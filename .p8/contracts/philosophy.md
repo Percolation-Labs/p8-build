@@ -61,6 +61,8 @@ These were tensions in the first draft. The supervisor asked for the plain ones 
 43. A bare result that surprises, including a result of nothing, owes a postmortem. [PM-1, PHIL-7]
 44. A general skill names no file of any language. File names belong to the language pack. [CORE-7, PHIL-8]
 45. Sign-off never stops work. An agent that meets something unclear takes the sensible default from good practice, flags that it was unclear and carries on. The flags are gone through together in a daily review, which tightens the contract or the philosophy and looks at any choice that was wrong. An agent builds against a draft contract, and a later sign-off that changes it makes cards. [SUP-1, PHIL-9]
+46. When a choice is unclear and teams could differ on it, the agent makes it a setting with a default. Nothing is lost by that. Too many settings is a thing the caps prune later. [SET-1, PHIL-10]
+47. There are no exceptions to never waiting. An act that cannot be undone, such as deleting, publishing or spending, is covered by a policy set before the work starts, with a budget where money is involved. An agent acts inside the policy and never beyond it. A project with no policy for such an act does not do it. [PHIL-11]
 
 ## Tensions the supervisor must settle
 
