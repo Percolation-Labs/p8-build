@@ -5,7 +5,7 @@
    "card": "build-in-a-second",
    "claimed": 1797095959.134,
    "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 0.0,
+   "minutes_in_hand": 1.8,
    "minutes_left": null,
    "module": "pack",
    "note": null,
@@ -22,15 +22,15 @@
    "agent": "Ivy",
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 10.5,
-   "minutes_in_hand": 10.5,
+   "last_sign_minutes_ago": 0.9,
+   "minutes_in_hand": 12.3,
    "minutes_left": null,
    "module": "tool-record",
-   "note": null,
-   "of": null,
+   "note": "measured: the event log is read whole 3-4 times per state; acceptance aging did not reproduce (1.07s, 0.82s)",
+   "of": 5,
    "reason": null,
-   "state": "silent",
-   "step": null,
+   "state": "working",
+   "step": 2,
    "surface": [
     "tool-record",
     "tool-export"
@@ -40,8 +40,8 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 7.1,
-   "minutes_in_hand": 79.6,
+   "last_sign_minutes_ago": 8.9,
+   "minutes_in_hand": 81.4,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -56,37 +56,36 @@
   {
    "agent": "Cy",
    "card": "rules-ask-the-tool",
-   "minutes_ago": 4.0,
+   "minutes_ago": 5.8,
    "state": "finished"
   },
   {
    "agent": "Fay",
    "card": "edit-in-place-declared",
-   "minutes_ago": 0.3,
+   "minutes_ago": 2.1,
    "state": "finished"
   },
   {
    "agent": "Gus",
    "card": "fewer-git-starts",
-   "minutes_ago": 1.0,
+   "minutes_ago": 2.8,
    "state": "finished"
   },
   {
    "agent": "Hal",
    "card": "cut-is-a-command",
-   "minutes_ago": 5.3,
+   "minutes_ago": 7.1,
    "state": "finished"
   }
  ],
  "faults": [
-  "fault line: the card cost-flat-with-age has been in the hands of Ivy for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card release-acceptance has been in the hands of Abe for 79 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 3 needs on no named file, in no module, unclaimed for 93 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
-  "fault line: the card cost-flat-with-age is in the hands of Ivy, with no sign from Ivy for 10 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
+  "fault line: the card cost-flat-with-age has been in the hands of Ivy for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card release-acceptance has been in the hands of Abe for 81 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: 3 needs on no named file, in no module, unclaimed for 94 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae."
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 93.2
+  "oldest_minutes": 94.9
  },
  "open_unheld": [],
  "project": "p8-build",
@@ -97,8 +96,9 @@
  },
  "working": [
   "Abe",
-  "Eli"
+  "Eli",
+  "Ivy"
  ],
- "written": 1797095959.1,
- "written_at": "2026-12-12 17:19:19 UTC"
+ "written": 1797096066.1,
+ "written_at": "2026-12-12 17:21:06 UTC"
 }
