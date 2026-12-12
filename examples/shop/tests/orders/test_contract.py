@@ -1,10 +1,10 @@
 """Contract tests for Orders. Each docstring starts with the clause it tests."""
 import pytest
 
-from fakes import FakeOrders, FakePayments, FakeStock, FakeStore, FixedClock, ListLog
+from fakes import FakeMoney, FakeOrders, FakePayments, FakeStock, FakeStore, FixedClock, ListLog
 from shop.orders.interface import Line, OrderError
 from shop.stock.interface import Level
-from tests.util import KINDS, real
+from tests.util import KINDS, await_contract, real, takes
 
 
 class World:
@@ -19,7 +19,13 @@ class World:
     def again(self):
         if self.kind == "fake":
             return FakeOrders(self.stock, self.payments)
-        return self.build(self.store, self.stock, self.payments, FixedClock(), ListLog())
+        return build_orders(self.build, self.store, self.stock, self.payments, ListLog())
+
+
+def build_orders(build, store, stock, payments, log):
+    """Orders built to the money contract, or to the contract before it while the real orders is being rebuilt."""
+    deps = [store, stock, payments, FixedClock(), log]
+    return build(*deps, FakeMoney()) if takes(build, "money") else build(*deps)
 
 
 @pytest.fixture(params=KINDS)
@@ -65,7 +71,8 @@ def test_a_failed_charge_or_a_bad_quantity_undoes_the_order(w):
 
 def test_cancel_releases_and_refunds(w):
     """ORD-4: cancel releases every line and refunds the payment, once.
-    ORD-5: cancel of an unknown order raises OrderError and get returns None."""
+    ORD-5: cancel of an unknown order raises OrderError and get returns None.
+    ORD-9: total is the sum of price * qty over the order's lines, before and after cancel; unknown id raises OrderError."""
     w.orders.place("o1", [TEA2, CUP1])
     o = w.orders.cancel("o1")
     assert o.status == "cancelled"
@@ -77,6 +84,13 @@ def test_cancel_releases_and_refunds(w):
     assert w.orders.get("nope") is None
     with pytest.raises(OrderError):
         w.orders.cancel("nope")
+    if w.kind == "real":
+        await_contract(w.build, "money")
+    assert w.orders.total("o1") == 850
+    w.orders.place("o2", [TEA2, CUP1])
+    assert w.orders.total("o2") == 850
+    with pytest.raises(OrderError):
+        w.orders.total("nope")
 
 
 def test_orders_persist_in_the_store(w):
@@ -91,7 +105,7 @@ def test_orders_reports_what_it_did():
     """ASP-2: place and cancel each write to the log they were given."""
     log, stock = ListLog(), FakeStock()
     stock.receive("tea", 5)
-    orders = real("orders")(FakeStore(), stock, FakePayments(), FixedClock(), log)
+    orders = build_orders(real("orders"), FakeStore(), stock, FakePayments(), log)
     for act in [lambda: orders.place("o1", [TEA2]), lambda: orders.cancel("o1")]:
         before = len(log.events)
         act()

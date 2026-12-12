@@ -133,6 +133,12 @@ class FakeOrders:
         self.by_id[order_id] = Order(order_id, tuple(lines), total, "placed", payment.id)
         return self.by_id[order_id]
 
+    def total(self, order_id):
+        o = self.by_id.get(order_id)
+        if o is None:
+            raise OrderError("unknown order " + order_id)
+        return sum(l.qty * l.price for l in o.lines)
+
     def cancel(self, order_id):
         o = self.by_id.get(order_id)
         if o is None:
@@ -144,3 +150,30 @@ class FakeOrders:
             self.payments.refund(o.payment_id)
         self.by_id[order_id] = Order(o.id, o.lines, o.total, "cancelled", o.payment_id)
         return self.by_id[order_id]
+
+
+class FakeMoney:
+    @staticmethod
+    def _pence(*values):
+        for v in values:
+            if type(v) is not int or v < 0:
+                raise ValueError("not a whole, non-negative amount: %r" % (v,))
+
+    def add(self, a, b):
+        self._pence(a, b)
+        return a + b
+
+    def times(self, amount, qty):
+        self._pence(amount, qty)
+        return amount * qty
+
+    def parse(self, text):
+        ok = isinstance(text, str) and text.isascii() and text.replace(".", "", 1).isdigit() and "\n" not in text
+        whole, _, cents = text.partition(".") if ok else ("", "", "")
+        if not whole or ("." in text and len(cents) not in (1, 2)):
+            raise ValueError("not a price: %r" % (text,))
+        return int(whole) * 100 + int(cents.ljust(2, "0") or 0)
+
+    def format(self, pence):
+        self._pence(pence)
+        return "%d.%02d" % divmod(pence, 100)

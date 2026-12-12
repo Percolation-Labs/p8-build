@@ -1,4 +1,5 @@
 import importlib
+import inspect
 import os
 
 import pytest
@@ -20,3 +21,16 @@ def real(module: str):
     if not hasattr(impl, "build"):
         pytest.skip("%s has no build() yet" % module)
     return impl.build
+
+
+def takes(build, dependency: str) -> bool:
+    """Whether a real build function already accepts a dependency that its contract has since added."""
+    return dependency in inspect.signature(build).parameters
+
+
+def await_contract(build, dependency: str) -> None:
+    """Skip the rest of a test whose remaining assertions need an implementation built to the widened contract.
+    A contract is published before the modules that use it are rebuilt. Until a module's build takes the new
+    dependency, the clauses that need it are pending for that module, the same way real() treats a module not built."""
+    if not takes(build, dependency):
+        pytest.skip("not built to the %s contract yet" % dependency)
