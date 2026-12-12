@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "agent": "courier",
-   "card": "a-need-can-be-taken-by-id",
-   "claimed": 1797114870.431,
-   "last_sign_minutes_ago": 0.3,
-   "machine": 1.5,
-   "minutes_in_hand": 6.2,
-   "minutes_left": null,
-   "module": "tool-record",
-   "note": "Fix put; regression catches original pathless replay omission; independent review before commit",
-   "of": 4,
-   "reason": null,
-   "staffed": 8.4,
-   "state": "working",
-   "step": 3,
-   "surface": [
-    "tool-record",
-    "tool-cli",
-    "tool-claim"
-   ],
-   "worked": 4.7
-  },
-  {
    "agent": "Tam",
    "card": "the-workspace-tidies-what-ended",
    "machine": 1.8,
@@ -41,6 +19,16 @@
    "staffed": 0.5,
    "state": "finished",
    "worked": 11.2
+  },
+  {
+   "agent": "courier",
+   "card": "a-need-can-be-taken-by-id",
+   "machine": 1.5,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 6.2,
+   "staffed": 8.4,
+   "state": "finished",
+   "worked": 4.7
   },
   {
    "agent": "mapper",
@@ -64,6 +52,7 @@
   "fault line: the card one-count-of-the-founding-cards is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card the-board-folds-what-is-finished is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-budget-is-really-load-proof is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-core-tracer-names-nobody-it-cannot-prove is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-launcher-refuses-an-old-python is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -71,14 +60,14 @@
   "fault line: the card where-the-macos-minutes-go is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 414 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 309 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 310 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 3 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 215 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 199 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 149 minutes, past the 10 of flow.card_minutes. Asked by Jo. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 199 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
   "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 151 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by courier on card a-need-can-be-taken-by-id, unclaimed for 222 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 222 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 128 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 134 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 211 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
@@ -115,9 +104,7 @@
   "commit": "c60f87aaf08af05ba858a56c2757a7ee7687082a",
   "subject": "tool-claim: a recorded need can be taken by identity without naming a file"
  },
- "working": [
-  "courier"
- ],
- "written": 1797115242.1,
+ "working": [],
+ "written": 1797115242.6,
  "written_at": "2026-12-12 22:40:42 UTC"
 }
