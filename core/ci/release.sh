@@ -139,9 +139,15 @@ Formula/p8.rb installs $v. The sums are the ones in SHA256SUMS of the release.
 brew upgrade p8 moves to $v. Nothing is built or tested by this change.
 ## Alternatives rejected
 A direct push to main: main moves only through a pull request."
-  gh pr create --repo "$host_repo" --base main --head "$branch" --title "ADR: brew installs p8 $v" --body "$body" \
-    || die "the branch $branch is pushed but the pull request could not be opened. Open it by hand and it merges itself. To let the runner open it: Settings, Actions, General, allow GitHub Actions to create pull requests."
-  gh pr merge "$branch" --repo "$host_repo" --rebase
+  # The release is out by now. A runner that may not open or merge the pull request says so and the run stays green.
+  if ! gh pr create --repo "$host_repo" --base main --head "$branch" --title "ADR: brew installs p8 $v" --body "$body"; then
+    echo "::warning::publish: release $v is out, but the runner may not open pull requests, so the formula waits on the branch $branch. Open its pull request by hand, or allow it once: Settings, Actions, General, allow GitHub Actions to create pull requests."
+    return 0
+  fi
+  if ! gh pr merge "$branch" --repo "$host_repo" --rebase; then
+    echo "::warning::publish: release $v is out and the pull request of $branch is open, but the runner could not merge it. Merge it by rebase."
+    return 0
+  fi
   echo "publish: the formula for $v is on main"
 }
 
