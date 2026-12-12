@@ -1853,6 +1853,15 @@
     "proc"
    ],
    "accept": "A person reading any trace, report or page from the builder can trust no part of it was composed from a command that failed, because the compiler refuses the code that would do that"
+  },
+  {
+   "id": "the-budget-is-really-load-proof",
+   "module": "tool-delivery",
+   "title": "the verify budget is measured so that another agent on the machine cannot spend it",
+   "surface": [
+    "tool-delivery"
+   ],
+   "accept": "An agent delivering on a busy machine is never told its work is over budget because somebody else was working: the same tree costs the same figure whether one agent runs or four"
   }
  ]
 }
