@@ -13,12 +13,12 @@ from p8lib.delivery.scratch import release
 from p8lib.settings import setting
 from p8lib.jurisdiction import Change, GROUPS, box_leaks, box_of, declares_jurisdiction, delta, in_box, module_of_path, nested_in, owner_of
 from p8lib.claim.cheaply import refuse_cheaply, verifying
-from p8lib.claim.flags import flags, notes
+from p8lib.claim.flags import flags, notes, place
 from p8lib.claim.founding import card_lines, drawn, refuse_unfounded
 from p8lib.claim.parking import handed_back_line, taken_over
 from p8lib.claim.joining import open_join
 from p8lib.claim.proving import committed_tests, run_tests, verified_already
-from p8lib.claim.holding import fault_lines, held_elsewhere, owes_commit, refuse_held, solely_held, take
+from p8lib.claim.holding import fault_lines, held_elsewhere, owes_commit, refuse_done, refuse_held, solely_held, take
 
 def surface_of(drawn: Card, cur: Card) -> list[str]:
     """The modules a card works on: the ones the schematic gives it, then the ones it was extended into."""
@@ -76,14 +76,15 @@ def refuse_what_is_held(a: Args, c: Card) -> None:
 
 def cmd_claim(a: Args) -> None:
     """Take a card, and with it every module in its surface. The first claim to reach the board holds it and any other
-    is told who does. It is refused while a card in play holds one of its modules: a module has one holder at a time, and while the founding
-    is not accepted and the card is drawn after it. The claim prints what the card says: what to do, its rule and what closes it."""
+    is told who does. It is refused when the card is done, while a card in play holds one of its modules, since a module has one holder at a
+    time, and while the founding is not accepted and the card is drawn after it. The claim prints what the card says: what to do, its rule and what closes it."""
     refuse_unfounded(a.card, schematic())
     sync()
     for _ in range(20):
         sha, c = read_card(a.card)
         if c is None:
             sys.exit("p8: no such card " + a.card)
+        refuse_done(a, c)
         if c.get("owner") and c["owner"] != a.agent:
             occupied(a, c["owner"])
         refuse_what_is_held(a, c)
@@ -128,9 +129,9 @@ def cmd_extend(a: Args) -> None:
         print("  " + line)
 
 def cmd_who(a: Args) -> None:
-    """Where a path falls: its module, and the card and holder if a card has that module in its surface."""
+    """Where a path falls: its module, and the card and holder if a card in someone's hands has that module."""
     cid, owner = owner_of(a.path, all_cards())
-    held = "card %s, held by %s" % (cid, owner) if cid else "no card"
+    held = "card %s, held by %s" % (cid, owner) if cid else "no card in hand"
     if nested_in(a.path):
         print("%s: inside the nested project %s. Its own modules and cards hold it, and no card of this project can. Run p8 from that folder." % (a.path, nested_in(a.path)))
     elif not declares_jurisdiction(schematic()):
@@ -144,7 +145,7 @@ def cmd_need(a: Args) -> None:
     """Record that the work needs something outside the box. The file is not edited."""
     cid, owner = owner_of(a.path, all_cards())
     event("need", agent=a.agent, path=a.path, why=a.why, card=cid, holder=owner)
-    print("logged. %s belongs to %s. Do not edit it. Work around it or stop and report." % (a.path, owner or "the design stage"))
+    print("logged. %s is %s. Do not edit it. Work around it or stop and report." % (a.path, place(a.path, all_cards())))
 
 def cmd_delta(a: Args) -> None:
     """What Git sees against what the board says: every changed file with the module and the card it falls under,
