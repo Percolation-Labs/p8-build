@@ -33,6 +33,8 @@ You share one working directory and one trunk with other agents. Nobody has a pr
 
 - Never run `git add`, `git commit`, `git push`, `git checkout`, `git stash`, `git reset` or `git clean` yourself. Other agents' unfinished work is in the same directory.
 - Commit with `p8 commit <card> --agent <you> -m "<spec message>" --clauses "<ids>"`. It commits only the files in your box.
+- A new file must match a pattern of your box before you create it. Check with `p8 who <path>`. A file outside every box is not committed, and the commit you make without it will not build for anyone else.
+- Every commit must build and pass from a clean copy of exactly what was committed, never only in the shared folder.
 - Finish with `p8 done <card> --agent <you>`. It runs your contract tests and closes the card only if they pass.
 
 ## The board

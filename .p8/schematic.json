@@ -392,7 +392,7 @@
    "module": "stages",
    "title": "Every stage registers itself, so a new stage touches no shared file",
    "box": [
-    "core/src/stages.ml*",
+    "core/src/stages*",
     "core/src/cli.ml*",
     "core/src/stage.ml*",
     "core/src/book.ml",
@@ -494,6 +494,15 @@
    "box": [
     "skills/verifier.md",
     ".p8/*"
+   ]
+  },
+  {
+   "id": "postmortem-b2732db",
+   "module": "process",
+   "title": "Postmortem: a commit that did not build reached the shared trunk",
+   "box": [
+    ".p8/*",
+    "skills/working-in-a-box.md"
    ]
   }
  ]
