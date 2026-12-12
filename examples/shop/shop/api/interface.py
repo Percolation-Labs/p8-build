@@ -18,6 +18,8 @@ Routes. Every response is (status, json dict). Every error body is {"error": "<m
     payment = {"id", "order_id", "amount", "status"}
 
 Any other route is 404. A body missing a required field, or a quantity that stock rejects, is 400.
+That holds for POST /orders too: an order line whose qty is not positive is a bad body, 400, decided by the API
+before orders is called, so nothing is reserved or charged. 409 is kept for an order that is well formed and refused.
 """
 from typing import Any, Protocol
 
