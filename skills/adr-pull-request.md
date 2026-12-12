@@ -11,7 +11,8 @@ Read the setting `delivery.pull_requests` with `p8 settings`.
 - Nothing is pushed to main on origin. The pre-push hook refuses it.
 - Work is committed in the workspace as usual and delivered with `p8 pr <name> --title "ADR: <the decision>" --adr <file>`. That pushes a branch and prints the link to open the pull request.
 - Every pull request is an ADR. For work that stays inside one box and keeps its contract the ADR is short. For a change to an interface, to the schematic or to a clause it is full.
-- Merge with a merge commit, so the workspace can follow main without rewriting history.
+- The setting `delivery.merge` says how it lands. The default is `rebase`, which keeps one line of history and every spec commit. Never squash. A squash destroys the clauses.
+- After it lands, run `p8 follow`. It brings the workspace in step with main and touches no working file.
 
 **false**
 

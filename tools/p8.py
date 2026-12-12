@@ -76,6 +76,9 @@ PARAMS = {
     "delivery.pull_requests": {"default": True, "choices": [True, False],
         "means": "true: work reaches main on origin only through a pull request written as an ADR. false: push straight to main.",
         "enforced": "a pre-push hook refuses a push to main, and p8 pr refuses a pull request without the ADR sections"},
+    "delivery.merge": {"default": "rebase", "choices": ["rebase", "merge"],
+        "means": "rebase: a pull request lands as its own commits replayed on main, so history is one line and every spec commit survives. merge: it lands under a merge commit. Squashing is not offered because it destroys the clauses in the commits.",
+        "enforced": "p8 follow brings the workspace in step after either kind and refuses a main it cannot match to the work it delivered"},
     "testing.mode": {"default": "after-interfaces", "choices": ["after-interfaces", "as-you-go"],
         "means": "after-interfaces: no gating tests until the schematic is proven at its interfaces, then harden where there is risk. as-you-go: gating tests may be added while building.",
         "enforced": "boxes keep gating tests out of an agent's reach, and p8 check holds the cap"},
@@ -155,7 +158,8 @@ SAY = {"claim": "{agent} claimed {card}", "done": "{agent} closed {card}", "comm
        "test": "{agent} ran the {module} tests", "check": "schematic check, {violations} problems",
        "unowned_dirty": "{agent} saw changes in no box", "open": "card {card} opened",
        "setting": "setting {key} is now {value}", "pr": "pull request {name}: {title}",
-       "break_found": "the break was traced to commit {commit}"}
+       "break_found": "the break was traced to commit {commit}",
+       "follow": "the workspace followed main on origin to {onto}"}
 
 def record(kind, _files=None, _guard=None, **fields):
     """Add one event to the board, with any card files it changes. guard(tip) may refuse. Returns False if refused."""
@@ -606,6 +610,38 @@ def cmd_find_break(a):
         run("bisect", "reset")
         git("worktree", "remove", "--force", work, check=False)
 
+def tree_of(commit):
+    return git("rev-parse", commit + "^{tree}").stdout.strip()
+
+def cmd_follow(a):
+    """Bring the workspace's main in step with main on origin after a pull request has landed.
+    No working file is touched. Local commits that origin does not have yet are replayed on top."""
+    if not has_origin():
+        sys.exit("p8: no origin to follow")
+    git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")
+    mine, theirs = tip("HEAD"), tip("refs/remotes/origin/main")
+    if mine == theirs or git("merge-base", "--is-ancestor", theirs, mine, check=False).returncode == 0:
+        print("main already holds everything on origin")
+        return
+    base = git("merge-base", mine, theirs, check=False).stdout.strip()
+    local = git("rev-list", "--first-parent", ("%s..%s" % (base, mine)) if base else mine).stdout.split()
+    want = tree_of(theirs)
+    delivered = next((c for c in local if tree_of(c) == want), None)
+    if delivered is None and tree_of(base or mine) != want and local:
+        sys.exit("p8: main on origin holds work this workspace never delivered. Following that needs a real merge, which v0 does not do in a shared directory.")
+    new = theirs
+    later = local[:local.index(delivered)] if delivered else local
+    for c in reversed(later):  # the same trees on a new parent, so files and index stay as they are
+        who, mail, when = git("log", "-1", "--format=%an|%ae|%at", c).stdout.strip().split("|")
+        env = dict(os.environ, GIT_AUTHOR_NAME=who, GIT_AUTHOR_EMAIL=mail, GIT_AUTHOR_DATE=when + " +0000",
+                   GIT_COMMITTER_NAME=who, GIT_COMMITTER_EMAIL=mail, GIT_COMMITTER_DATE=when + " +0000")
+        new = git("commit-tree", tree_of(c), "-p", new, "-m", git("log", "-1", "--format=%B", c).stdout, env=env).stdout.strip()
+    if tree_of(new) != tree_of(mine):
+        sys.exit("p8: following would change files in the shared directory, so nothing was moved")
+    git("update-ref", "-m", "p8 follow", "HEAD", new, mine)
+    event("follow", onto=theirs[:8], replayed=len(later))
+    print("main now sits on origin (%s) with %d local commits replayed on top" % (theirs[:8], len(later)))
+
 def cmd_sync(a):
     dropped = sync()
     for d in dropped:
@@ -689,6 +725,7 @@ def main():
     add("export-board", cmd_export_board)
     add("sync", cmd_sync)
     add("find-break", cmd_find_break, ("--good", {"default": None}), ("--tests", {"default": "tests"}))
+    add("follow", cmd_follow)
     add("settings", cmd_settings)
     add("set", cmd_set, ("key", {}), ("value", {}))
     add("guard", cmd_guard)

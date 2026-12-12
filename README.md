@@ -11,6 +11,8 @@ This is v0. The core is a Python stand-in so the process can be tried today. The
 - The board is the branch `p8-board`: one file per card for each project and one commit per event. `p8 sync` brings it in step with origin, so any clone on any device sees who holds what. A claim that loses a race to another device is dropped and reported.
 - `tools/plant_faults.py` plants one small fault at a time and records which tests catch it. Tests earn their place this way.
 - `skills/` holds the rules agents follow: working in a box, code quality, spec commits, ADR pull requests and testing. `skills/packs/` holds the rules for one language. Python is the first.
+- `core/` is the OCaml master builder, `p8b`. One command, `p8b build`, runs the contract checks, the tests, the fault planter, the book and the facts rebuild, the same way on a laptop and on a runner. Python sits behind a language pack.
+- `docs/hosts/github.md` is a recipe for teams on GitHub. The process itself needs only Git.
 - `adr/` holds the decisions, one file each. A pull request body is one of these files.
 - `examples/shop/` is the first project built under the process. Five agents built its five modules at once in one working directory.
 
@@ -24,6 +26,7 @@ This writes the schematic, the settings, the skills, a contract stub and a box f
 
 The process is parametric. A team chooses some things and the tool enforces the choice. `p8 settings` lists them and `p8 set <key> <value>` changes one.
 
+- `delivery.merge`, default rebase. A pull request lands as its own commits on one line of history. `p8 follow` brings the workspace in step afterwards without touching a working file.
 - `delivery.pull_requests`, default true. Main on origin moves only through a pull request written as an ADR. A pre-push hook refuses a direct push. `p8 pr` pushes the branch and refuses an ADR with a missing section.
 - `testing.mode`, default after-interfaces. The other value is as-you-go.
 - `testing.cap_per_surface` and the `quality` limits.
@@ -53,5 +56,4 @@ The acceptance story for P8 Build itself runs from the top: `python3 -m pytest t
 
 ## Not here yet
 
-- The book compiled from Git history.
 - The schematic as a signed-off drawing.

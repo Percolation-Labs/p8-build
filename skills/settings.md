@@ -7,6 +7,7 @@ Run `p8 settings` before you start. It prints every setting, its value, what it 
 ## The settings
 
 - `delivery.pull_requests`, default `true`. Work reaches main on origin only through a pull request written as an ADR. When `false`, work is pushed straight to main.
+- `delivery.merge`, default `rebase`. The other value is `merge`. Squashing is never allowed.
 - `testing.mode`, default `after-interfaces`. See `testing.md`. The other value is `as-you-go`.
 - `testing.cap_per_surface`, default `6`.
 - `quality.typed`, `quality.max_function_lines`, `quality.max_branches`. See `code-quality.md`.
