@@ -4,8 +4,8 @@
    "agent": "Cy",
    "card": "acceptance-eleven-twelve",
    "claimed": 1797094819.795,
-   "last_sign_minutes_ago": 0.5,
-   "minutes_in_hand": 3.1,
+   "last_sign_minutes_ago": 0.7,
+   "minutes_in_hand": 3.2,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -23,8 +23,8 @@
    "agent": "Fay",
    "card": "founding-delivered",
    "claimed": 1797094978.698,
-   "last_sign_minutes_ago": 0.4,
-   "minutes_in_hand": 0.4,
+   "last_sign_minutes_ago": 0.5,
+   "minutes_in_hand": 0.5,
    "minutes_left": null,
    "module": "tool",
    "note": null,
@@ -40,8 +40,8 @@
    "agent": "Eli",
    "card": "pack-sees-untracked",
    "claimed": 1797094819.42,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 3.1,
+   "last_sign_minutes_ago": 0.1,
+   "minutes_in_hand": 3.2,
    "minutes_left": null,
    "module": "pack",
    "note": "cross-check under dune",
@@ -59,8 +59,8 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 21.6,
-   "minutes_in_hand": 63.7,
+   "last_sign_minutes_ago": 21.7,
+   "minutes_in_hand": 63.8,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -75,31 +75,31 @@
   {
    "agent": "Dara",
    "card": "core-readme-live-page",
-   "minutes_ago": 9.3,
+   "minutes_ago": 9.4,
    "state": "finished"
   },
   {
    "agent": "Gus",
    "card": "verify-in-budget",
-   "minutes_ago": 2.5,
+   "minutes_ago": 2.6,
    "state": "finished"
   },
   {
    "agent": "Hal",
    "card": "claim-shows-card",
-   "minutes_ago": 0.3,
+   "minutes_ago": 0.4,
    "state": "finished"
   },
   {
    "agent": "Ivy",
    "card": "state-in-one-file",
-   "minutes_ago": 3.7,
+   "minutes_ago": 3.9,
    "state": "finished"
   },
   {
    "agent": "bootstrap",
    "card": "philosophy-founding",
-   "minutes_ago": 3.2,
+   "minutes_ago": 3.3,
    "state": "finished"
   }
  ],
@@ -111,8 +111,8 @@
   "fault line: the card release-acceptance is in the hands of Abe, with no sign from Abe for 21 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
-  "count": 5,
-  "oldest_minutes": 77.3
+  "count": 6,
+  "oldest_minutes": 77.4
  },
  "open_unheld": [
   "fewer-git-starts"
@@ -120,14 +120,14 @@
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "3bfedb29627f49f868c50dae594bb5c11b9b04c6",
-  "subject": "pack: the core's check judges the files the tool's check judges, asked of the tool, and their agreement is tested with the core"
+  "commit": "58328bf7ce05606e624d1f4dab8441076345484e",
+  "subject": "tool-delivery: p8 pr refuses when nothing verified is new, and p8 check judges every file a commit could take"
  },
  "working": [
   "Cy",
   "Eli",
   "Fay"
  ],
- "written": 1797095004.1,
- "written_at": "2026-12-12 17:03:24 UTC"
+ "written": 1797095011.1,
+ "written_at": "2026-12-12 17:03:31 UTC"
 }
