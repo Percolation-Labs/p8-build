@@ -1,12 +1,33 @@
 {
  "agents": [
   {
+   "agent": "Nia",
+   "card": "clauses-of-one-module",
+   "claimed": 1797106078.43,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "tool-clauses",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.8,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "tool-clauses",
+    "tool-cli"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "Jo",
    "card": "find-break-names-nobody-it-cannot-prove",
    "claimed": 1797105604.565,
-   "last_sign_minutes_ago": 3.8,
+   "last_sign_minutes_ago": 4.5,
    "machine": 0.0,
-   "minutes_in_hand": 7.2,
+   "minutes_in_hand": 7.9,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "fault reproduced on 0.0.7, three cases",
@@ -18,15 +39,15 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 7.2
+   "worked": 7.9
   },
   {
    "agent": "Kit",
    "card": "the-site-stays-fast-as-cards-grow",
    "claimed": 1797105601.442,
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 1.4,
    "machine": 0.0,
-   "minutes_in_hand": 7.3,
+   "minutes_in_hand": 7.9,
    "minutes_left": null,
    "module": "site",
    "note": "both fixes written: facts read once, board read in one git process; tests pass",
@@ -40,13 +61,13 @@
     "db",
     "git"
    ],
-   "worked": 7.3
+   "worked": 7.9
   },
   {
    "agent": "coord",
    "card": "coordinator-cuts-one-decision",
    "machine": 1.8,
-   "minutes_ago": 8.6,
+   "minutes_ago": 9.3,
    "minutes_in_hand": 29.8,
    "staffed": 0.0,
    "state": "finished",
@@ -56,7 +77,6 @@
  "faults": [
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-new-project-gets-rules-that-can-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card clauses-of-one-module is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card docs-say-what-the-tool-does is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card first-cards-are-cut-by-the-tool is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card init-in-a-folder-with-work-in-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -70,24 +90,23 @@
   "fault line: the card the-next-founding-card-is-the-only-fault is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 261 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
-  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 156 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 157 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 62 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 46 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 46 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 69 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Jo on card find-break-names-nobody-it-cannot-prove, unclaimed for 62 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 57 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 70 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Jo on card find-break-names-nobody-it-cannot-prove, unclaimed for 63 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 58 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 66 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 12,
-  "oldest_minutes": 261.1
+  "oldest_minutes": 261.8
  },
  "open_unheld": [
   "a-default-matches-its-skill",
   "a-file-p8-wrote-is-not-an-edit",
   "a-new-project-gets-rules-that-can-fail",
-  "clauses-of-one-module",
   "docs-say-what-the-tool-does",
   "first-cards-are-cut-by-the-tool",
   "init-in-a-folder-with-work-in-it",
@@ -113,8 +132,9 @@
  },
  "working": [
   "Jo",
-  "Kit"
+  "Kit",
+  "Nia"
  ],
- "written": 1797106037.7,
- "written_at": "2026-12-12 20:07:17 UTC"
+ "written": 1797106078.4,
+ "written_at": "2026-12-12 20:07:58 UTC"
 }
