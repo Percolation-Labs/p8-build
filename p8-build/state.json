@@ -4,8 +4,8 @@
    "agent": "Ivy",
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 17.6,
-   "minutes_in_hand": 29.0,
+   "last_sign_minutes_ago": 17.8,
+   "minutes_in_hand": 29.2,
    "minutes_left": null,
    "module": "tool-record",
    "note": "measured: the event log is read whole 3-4 times per state; acceptance aging did not reproduce (1.07s, 0.82s)",
@@ -22,8 +22,8 @@
    "agent": "Hal",
    "card": "hand-back-a-card",
    "claimed": 1797096923.225,
-   "last_sign_minutes_ago": 2.4,
-   "minutes_in_hand": 2.4,
+   "last_sign_minutes_ago": 2.6,
+   "minutes_in_hand": 2.6,
    "minutes_left": null,
    "module": "tool-claim",
    "note": null,
@@ -39,8 +39,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 3.0,
-   "minutes_in_hand": 3.0,
+   "last_sign_minutes_ago": 3.2,
+   "minutes_in_hand": 3.2,
    "minutes_left": null,
    "module": "ci",
    "note": null,
@@ -55,24 +55,24 @@
   {
    "agent": "Dara",
    "card": "stage-times-in-cpu",
-   "minutes_ago": 1.6,
+   "minutes_ago": 1.8,
    "state": "finished"
   },
   {
    "agent": "Fay",
    "card": "verifier-reads-skills",
-   "minutes_ago": 5.3,
+   "minutes_ago": 5.5,
    "state": "finished"
   },
   {
    "agent": "bootstrap",
    "card": "refuse-in-place",
-   "minutes_ago": 3.1,
+   "minutes_ago": 3.3,
    "state": "finished"
   }
  ],
  "faults": [
-  "fault line: the card cost-flat-with-age has been in the hands of Ivy for 28 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card cost-flat-with-age has been in the hands of Ivy for 29 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 111 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 21 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/README.md --agent <you>",
   "fault line: 1 need on core/src/git/git.mli, in the module git, which nobody holds, unclaimed for 21 minutes, past the 10 of flow.card_minutes. Asked by Eli. Take it: p8 take core/src/git/git.mli --agent <you>",
@@ -84,19 +84,19 @@
  ],
  "needs_unclaimed": {
   "count": 13,
-  "oldest_minutes": 111.6
+  "oldest_minutes": 111.8
  },
  "open_unheld": [],
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "26b2ad63fc7e022b7f90c61e2aa5eca8c71686a9",
+  "commit": "016105e09be28ea11f132e3a997db48b128750e6",
   "subject": "card: A card whose holder has gone silent can be handed back, so one stopped agent cannot lock a module for good"
  },
  "working": [
   "Abe",
   "Hal"
  ],
- "written": 1797097066.7,
- "written_at": "2026-12-12 17:37:46 UTC"
+ "written": 1797097079.7,
+ "written_at": "2026-12-12 17:37:59 UTC"
 }
