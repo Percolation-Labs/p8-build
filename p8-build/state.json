@@ -24,9 +24,9 @@
    "agent": "Noa",
    "card": "the-core-tracer-names-nobody-it-cannot-prove",
    "claimed": 1797115838.233,
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.9,
    "machine": 0.0,
-   "minutes_in_hand": 0.9,
+   "minutes_in_hand": 1.0,
    "minutes_left": null,
    "module": "trunk",
    "note": null,
@@ -38,7 +38,7 @@
    "surface": [
     "trunk"
    ],
-   "worked": 0.9
+   "worked": 1.0
   }
  ],
  "faults": [
@@ -59,6 +59,7 @@
   "fault line: the card the-suite-costs-less is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card where-the-macos-minutes-go is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card work-in-scratch-is-a-sign is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 425 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 22 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 320 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
@@ -77,7 +78,7 @@
  ],
  "needs_unclaimed": {
   "count": 22,
-  "oldest_minutes": 425.4
+  "oldest_minutes": 425.5
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -98,20 +99,21 @@
   "the-launcher-refuses-an-old-python",
   "the-suite-costs-less",
   "the-tool-judges-its-own-modules",
-  "where-the-macos-minutes-go"
+  "where-the-macos-minutes-go",
+  "work-in-scratch-is-a-sign"
  ],
  "processors": 10,
  "project": "p8-build",
  "serves": 10,
  "trunk": {
   "build": null,
-  "commit": "42c6929d18572b1ed377c804e91fb0565a744d43",
-  "subject": "card: a done card is not opened again by a claim, and p8 who names only a card in hand"
+  "commit": "be86e3921320c10e81d0feec62709c50f94c1674",
+  "subject": "card: an agent that edits in its scratch space is heard from"
  },
  "working": [
   "Noa",
   "Pim"
  ],
- "written": 1797115894.8,
- "written_at": "2026-12-12 22:51:34 UTC"
+ "written": 1797115897.6,
+ "written_at": "2026-12-12 22:51:37 UTC"
 }
