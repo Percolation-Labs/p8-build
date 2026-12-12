@@ -263,6 +263,52 @@ def cmd_events(a):
     if waits:
         print("commit lock waits: max %.3fs, total %.3fs over %d commits" % (max(waits), sum(waits), len(waits)))
 
+def cmd_export_board(a):
+    """Everything an interface needs to draw the board, as JSON on stdout."""
+    s, cards, ev = schematic(), all_cards(), events()
+    live, _ = clauses()
+    prefix = {m["id"]: m["prefix"] for m in s["modules"]}
+    subjects = dict(l.split("|", 1) for l in git("log", "--format=%h|%s").stdout.splitlines())
+    claims = [e["t"] for e in ev if e["kind"] == "claim"]
+    t0 = min(claims) if claims else None
+    rel = lambda t: round(t - t0, 1) if t0 is not None else None
+    out_cards = []
+    for cid, c in sorted(cards.items()):
+        mine = [e for e in ev if e.get("card") == cid]
+        tests = [e for e in ev if e["kind"] == "test" and e["module"] == c["module"]]
+        first = lambda kind: next((rel(e["t"]) for e in mine if e["kind"] == kind), None)
+        out_cards.append({
+            "id": cid, "title": c["title"], "module": c["module"], "status": c["status"], "owner": c.get("owner"),
+            "box": c["box"], "claimed_at": first("claim"), "done_at": first("done"),
+            "commits": [{"sha": e["commit"], "subject": subjects.get(e["commit"], ""), "files": e["files"]} for e in mine if e["kind"] == "commit"],
+            "clauses": sorted(k for k in live if k.startswith(prefix[c["module"]] + "-")),
+            "tests": {"runs": len(tests), "last_secs": tests[-1]["secs"] if tests else None, "last_passed": (tests[-1]["rc"] == 0) if tests else None},
+        })
+    boxes = {}
+    for c in cards.values():
+        if c.get("owner"):
+            boxes.setdefault(c["owner"], []).append(c)
+    leaks, author = 0, None
+    for line in git("log", "--name-only", "--format=@@%an").stdout.splitlines():
+        if line.startswith("@@"):
+            author = line[2:]
+        elif line.strip() and author in boxes and not any(in_box(line, c) for c in boxes[author]):
+            leaks += 1
+    waits = [e["waited"] for e in ev if e["kind"] == "commit"]
+    words = {"claim": "claimed", "commit": "committed", "done": "closed", "need": "asked for something outside the box on",
+             "occupied": "found someone already on"}
+    print(json.dumps({
+        "project": os.path.basename(ROOT), "generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
+        "columns": [{"status": "open", "name": "Open"}, {"status": "doing", "name": "In progress"}, {"status": "done", "name": "Done"}],
+        "cards": out_cards,
+        "agents": [{"name": n, "cards": [c["id"] for c in cs], "working": any(c["status"] == "doing" for c in cs)} for n, cs in sorted(boxes.items())],
+        "measures": {"leaks": leaks, "requests_outside_box": sum(e["kind"] == "need" for e in ev),
+                     "occupied": sum(e["kind"] == "occupied" for e in ev), "max_commit_wait_secs": max(waits) if waits else 0,
+                     "live_clauses": len(live)},
+        "activity": [{"at": rel(e["t"]), "agent": e["agent"], "what": words[e["kind"]], "card": e.get("card")}
+                     for e in ev if e["kind"] in words],
+    }, indent=1))
+
 def cmd_clauses(a):
     live, dead = clauses()
     for c in sorted(live.values(), key=lambda c: c["id"]):
@@ -290,6 +336,7 @@ def main():
     add("audit", cmd_audit)
     add("events", cmd_events)
     add("clauses", cmd_clauses)
+    add("export-board", cmd_export_board)
     a = p.parse_args()
     a.fn(a)
 
