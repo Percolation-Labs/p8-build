@@ -1,0 +1,72 @@
+"""Stories of the delivery module: pull requests as decisions, tracing a break, and following main."""
+import os, subprocess
+
+from story_kit import adr, designed, git, p8, run, status
+
+
+def test_settings_are_enforced(tmp_path):
+    """STORY-4: a setting is a choice the team makes and the tool enforces, starting with pull requests."""
+    a = designed(tmp_path, origin=True)  # the first push creates main and is allowed
+    assert "delivery.pull_requests = true" in p8(a, "settings")
+    with open(os.path.join(a, "README.md"), "a") as f:
+        f.write("more\n")
+    git(a, "commit", "-q", "-am", "more")
+    r = subprocess.run(["git", "push", "origin", "main"], cwd=a, capture_output=True, text=True)
+    assert r.returncode != 0 and "pull request" in r.stderr
+    pr = ("pr", "more", "--title", "ADR: more", "--body")
+    assert "Consequences" in run(a, *pr, adr(tmp_path, "")).stderr  # a section left empty
+    assert "not been verified" in run(a, *pr, adr(tmp_path)).stderr
+    assert "verified in" in p8(a, "verify")
+    assert "pushed pr/more" in p8(a, *pr, adr(tmp_path))
+    p8(a, "set", "testing.local_budget_secs", "0", ok=False)  # a budget is a positive whole number
+    p8(a, "set", "testing.mode", "sometimes", ok=False)  # not one of the choices
+    assert 'testing.mode = "after-interfaces"' in p8(a, "settings")  # a refused value never reached the file
+    p8(a, "set", "delivery.pull_requests", "false")
+    git(a, "commit", "-q", "-am", "settings")
+    git(a, "push", "-q", "origin", "main")
+
+
+def test_a_break_is_traced_to_its_commit(tmp_path):
+    """STORY-5: when the tests break, the tool names the commit, the card and the agent that broke them."""
+    a = designed(tmp_path)
+    p8(a, "claim", "store", "--agent", "Ada")
+    impl = os.path.join(a, "demo", "store", "_impl", "__init__.py")
+    os.makedirs(os.path.dirname(impl))
+    for body, msg in (("def build() -> object:\n    return object()\n", "store: build"),
+                      ("def build() -> object:\n    return object()\n\n\nX = 1\n", "store: harmless"),
+                      ("def builder() -> object:\n    return object()\n", "store: renamed by mistake"),
+                      ("def builder() -> object:\n    return object()\n\n\nY = 2\n", "store: later work")):
+        with open(impl, "w") as f:
+            f.write(body)
+        p8(a, "commit", "store", "--agent", "Ada", "-m", msg)
+    out = p8(a, "find-break", "--good", "HEAD~3")
+    assert "store: renamed by mistake" in out and "Agent: Ada" in out and "Card: store" in out
+
+
+def test_the_workspace_follows_a_rebased_pull_request(tmp_path):
+    """STORY-6: after a pull request lands by rebase, the workspace follows main without touching a working file."""
+    a, origin, host = designed(tmp_path, origin=True), str(tmp_path / "origin.git"), str(tmp_path / "host")
+
+    def change(text, msg):
+        with open(os.path.join(a, "README.md"), "a") as f:
+            f.write(text)
+        git(a, "commit", "-q", "-am", msg)
+
+    change("one\n", "first"); change("two\n", "second")
+    p8(a, "verify")
+    p8(a, "pr", "work", "--title", "ADR: work", "--body", adr(tmp_path))
+    change("three\n", "later, not yet delivered")
+    with open(os.path.join(a, "unfinished.txt"), "w") as f:
+        f.write("another agent's half-built file\n")
+    # the host lands the pull request by rebase: the same changes as new commits with a new committer
+    git(str(tmp_path), "clone", "-q", origin, host)
+    subprocess.run(["git", "-c", "user.name=host", "-c", "user.email=host@x", "pull", "-q", "--rebase", "origin", "pr/work"], cwd=host, check=True, capture_output=True)
+    subprocess.run(["git", "-c", "user.name=host", "-c", "user.email=host@x", "commit", "-q", "--amend", "--no-edit", "--reset-author"], cwd=host, check=True, capture_output=True)
+    subprocess.run(["git", "push", "-q", "--no-verify", "origin", "main"], cwd=host, check=True, capture_output=True)
+    assert "1 local commits replayed" in p8(a, "follow")
+    log = subprocess.run(["git", "log", "--format=%s"], cwd=a, capture_output=True, text=True).stdout.split("\n")
+    assert log[:3] == ["later, not yet delivered", "second", "first"]
+    body = subprocess.run(["git", "log", "-1", "--format=%B", "HEAD~1"], cwd=a, capture_output=True, text=True).stdout
+    assert "Decision: work" in body and "## Alternatives rejected" in body  # the decision is in Git, on the last commit
+    assert subprocess.run(["git", "merge-base", "--is-ancestor", "origin/main", "HEAD"], cwd=a).returncode == 0
+    assert status(a).strip() == "?? unfinished.txt"
