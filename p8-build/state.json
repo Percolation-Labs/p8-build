@@ -4,8 +4,8 @@
    "agent": "Eli",
    "card": "culprit-and-stale-needs",
    "claimed": 1797101578.296,
-   "last_sign_minutes_ago": 0.3,
-   "minutes_in_hand": 3.1,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 3.5,
    "minutes_left": null,
    "module": "trunk",
    "note": "culprit fixed, tests pass; proving the shop build",
@@ -25,8 +25,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 8.4,
-   "minutes_in_hand": 81.3,
+   "last_sign_minutes_ago": 8.9,
+   "minutes_in_hand": 81.8,
    "minutes_left": null,
    "module": "ci",
    "note": "waiting on a dispatch I may not send",
@@ -42,15 +42,15 @@
    "agent": "Cy",
    "card": "workflows-and-single-reads",
    "claimed": 1797101585.42,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 3.0,
+   "last_sign_minutes_ago": 0.2,
+   "minutes_in_hand": 3.4,
    "minutes_left": null,
    "module": "tool-claim",
-   "note": null,
-   "of": null,
+   "note": "needs taken, files opening",
+   "of": 5,
    "reason": null,
    "state": "working",
-   "step": null,
+   "step": 1,
    "surface": [
     "tool-claim",
     "tool-check"
@@ -59,7 +59,7 @@
  ],
  "faults": [
   "fault line: the card mac-acceptance has been in the hands of Abe for 81 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 3 needs on no named file, in no module, unclaimed for 189 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
+  "fault line: 3 needs on no named file, in no module, unclaimed for 190 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, held by Eli on card culprit-and-stale-needs, unclaimed for 85 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 59 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/record/__init__.py, in the module tool-record, which nobody holds, unclaimed for 99 minutes, past the 10 of flow.card_minutes. Asked by Fay, Gus. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
@@ -67,7 +67,7 @@
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 189.9
+  "oldest_minutes": 190.4
  },
  "open_unheld": [],
  "project": "p8-build",
@@ -81,6 +81,6 @@
   "Cy",
   "Eli"
  ],
- "written": 1797101764.8,
- "written_at": "2026-12-12 18:56:04 UTC"
+ "written": 1797101790.9,
+ "written_at": "2026-12-12 18:56:30 UTC"
 }
