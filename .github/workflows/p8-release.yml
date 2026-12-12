@@ -15,8 +15,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write        # the tag, the release, and the branch pr/release-<version>
-  pull-requests: write   # the pull request that carries the formula to main
+  contents: write   # the tag, the release, the branch pr/release-<version> and the push of it to main
+  actions: write    # the trunk build, which a push made with this token does not start
 
 concurrency:
   group: p8-release
@@ -177,6 +177,20 @@ jobs:
 
       - name: Install the published package and carry out the acceptance
         run: core/ci/acceptance.sh "https://github.com/${{ github.repository }}/releases/download/v$P8_VERSION"
+
+      # The front door, against the real host: the command the instructions give a stranger, with no version
+      # named. The acceptance reaches no host, so this is the only step that can say whether the host answers
+      # which release is newest. Its own latest release leaves out pre-releases and every release so far is one.
+      - name: Install the way the instructions say, with no version named
+        run: |
+          want="$P8_VERSION"
+          export HOME="$(mktemp -d)"
+          curl -fsSL -o "$HOME/install.sh" "https://github.com/${{ github.repository }}/releases/download/v$want/install.sh"
+          env -u P8_VERSION sh "$HOME/install.sh" --prefix "$HOME/prefix" | tee "$HOME/said"
+          grep -q "the newest release is $want" "$HOME/said" \
+            || { echo "accept: an install with no version named did not find $want as the newest release"; exit 1; }
+          got="$(cat "$HOME/prefix/libexec/p8/VERSION")"
+          [ "$got" = "$want" ] || { echo "accept: an install with no version named put $got in the prefix, not $want"; exit 1; }
 
       # A release that an item did not accept on a platform it holds is a pre-release and says which.
       - name: This platform did not accept the release
