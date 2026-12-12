@@ -1,7 +1,7 @@
 """The repository and the project in it: where the project is, its schematic, and every call to Git."""
 from __future__ import annotations
 
-import argparse, json, os, subprocess, sys, tempfile
+import argparse, json, os, subprocess, sys, tempfile, time
 from typing import Any
 
 Json = Any                      # a value read from JSON: the schematic, the settings, a card or an event
@@ -42,13 +42,22 @@ ENTRY = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abs
 
 ZERO = "0" * 40
 
+LOCK_TRIES = 300                  # thirty seconds: longer than any one Git command holds the index
+
+os.environ.setdefault("GIT_OPTIONAL_LOCKS", "0")  # a command that only reads never takes the index lock
+
 BOARD = "refs/heads/p8-board"      # the board is a branch, so any clone and any device can read it
 
 REMOTE = "refs/remotes/origin/p8-board"
 
 def git(*a: str, inp: str | None = None, check: bool = True, env: dict[str, str] | None = None) -> Done:
-    """One git command run in the project root. The tool stops if it fails, unless check is False."""
-    r = subprocess.run(["git", *a], cwd=ROOT, input=inp, capture_output=True, text=True, env=env)
+    """One git command run in the project root. The tool stops if it fails, unless check is False. Git lets one
+    process at a time write the index, so a command that finds it locked by another agent's waits and tries again."""
+    for _ in range(LOCK_TRIES):
+        r = subprocess.run(["git", *a], cwd=ROOT, input=inp, capture_output=True, text=True, env=env)
+        if not (r.returncode and "index.lock" in r.stderr):
+            break
+        time.sleep(0.1)
     if check and r.returncode:
         sys.exit("p8: git %s failed: %s" % (" ".join(a), r.stderr.strip()))
     return r

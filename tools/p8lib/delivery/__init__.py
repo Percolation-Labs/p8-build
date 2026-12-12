@@ -51,8 +51,6 @@ def decided(commit: str, title: str, body: str) -> str:
     msg = git("log", "-1", "--format=%B", commit).stdout.rstrip("\n")
     if "\nDecision: " in msg:
         return commit
-    if git("branch", "-r", "--contains", commit).stdout.strip():
-        sys.exit("p8: the newest verified commit, %s, is already on origin, so there is nothing new to deliver. Verify the work this decision delivers first: p8 verify." % commit[:8])
     parents = [x for p in git("log", "-1", "--format=%P", commit).stdout.split() for x in ("-p", p)]
     message = with_decision(msg, "Decision: %s\n\n%s" % (title, body.strip()))
     return git("commit-tree", tree_of(commit), *parents, "-m", message, env=identity_of(commit)).stdout.strip()
@@ -92,6 +90,9 @@ def cmd_pr(a: Args) -> None:
     if gaps:
         sys.exit("p8: the description needs text under each of: %s. Missing or empty: %s" % (", ".join(ADR_SECTIONS), ", ".join(gaps)))
     commit, later = newest_verified()
+    if git("branch", "-r", "--contains", commit).stdout.strip():  # asked first: a landed commit carries a decision already
+        sys.exit("p8: this work has not been verified. The newest verified commit, %s, is already on origin and the %d commits "
+                 "made since have not passed p8 verify, so there is nothing to deliver. Run p8 verify first." % (commit[:8], later))
     branch = "pr/" + a.name
     deliver_branch(branch, decided(commit, a.title[5:], body))
     if later:
