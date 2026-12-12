@@ -4,7 +4,7 @@
    "agent": "Ivy",
    "card": "cost-flat-with-age",
    "claimed": 1797095329.013,
-   "last_sign_minutes_ago": 9.6,
+   "last_sign_minutes_ago": 9.7,
    "minutes_in_hand": 21.0,
    "minutes_left": null,
    "module": "tool-record",
@@ -23,7 +23,7 @@
    "card": "release-acceptance",
    "claimed": 1797091180.644,
    "last_sign_minutes_ago": 17.6,
-   "minutes_in_hand": 90.1,
+   "minutes_in_hand": 90.2,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -55,7 +55,7 @@
   {
    "agent": "Eli",
    "card": "build-in-a-second",
-   "minutes_ago": 7.0,
+   "minutes_ago": 7.1,
    "state": "finished"
   },
   {
@@ -66,7 +66,7 @@
   }
  ],
  "faults": [
-  "fault line: the card cost-flat-with-age has been in the hands of Ivy for 20 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card cost-flat-with-age has been in the hands of Ivy for 21 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card release-acceptance has been in the hands of Abe for 90 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card verifier-reads-skills is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 103 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
@@ -79,7 +79,7 @@
  ],
  "needs_unclaimed": {
   "count": 9,
-  "oldest_minutes": 103.6
+  "oldest_minutes": 103.7
  },
  "open_unheld": [
   "verifier-reads-skills"
@@ -94,6 +94,6 @@
   "Dara",
   "Ivy"
  ],
- "written": 1797096586.9,
- "written_at": "2026-12-12 17:29:46 UTC"
+ "written": 1797096589.8,
+ "written_at": "2026-12-12 17:29:49 UTC"
 }
