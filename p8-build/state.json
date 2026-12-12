@@ -4,29 +4,29 @@
    "agent": "courier",
    "card": "a-need-can-be-taken-by-id",
    "claimed": 1797114870.431,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 3.3,
+   "minutes_in_hand": 3.4,
    "minutes_left": null,
    "module": "tool-record",
-   "note": "Focused story passes: pathless id race, exact answer, named path separation; planting replay fault",
+   "note": "Fix put; regression catches original pathless replay omission; independent review before commit",
    "of": 4,
    "reason": null,
    "staffed": 8.4,
    "state": "working",
-   "step": 2,
+   "step": 3,
    "surface": [
     "tool-record",
     "tool-cli",
     "tool-claim"
    ],
-   "worked": 3.3
+   "worked": 3.4
   },
   {
    "agent": "Tam",
    "card": "the-workspace-tidies-what-ended",
    "machine": 1.8,
-   "minutes_ago": 4.4,
+   "minutes_ago": 4.5,
    "minutes_in_hand": 13.8,
    "staffed": 0.6,
    "state": "finished",
@@ -36,7 +36,7 @@
    "agent": "coord",
    "card": "a-lease-expires-and-can-be-taken",
    "machine": 2.3,
-   "minutes_ago": 4.8,
+   "minutes_ago": 4.9,
    "minutes_in_hand": 13.5,
    "staffed": 0.5,
    "state": "finished",
@@ -46,7 +46,7 @@
    "agent": "mapper",
    "card": "imports-follow-the-schematic",
    "machine": 3.3,
-   "minutes_ago": 0.5,
+   "minutes_ago": 0.6,
    "minutes_in_hand": 11.4,
    "staffed": 0.3,
    "state": "finished",
@@ -75,7 +75,7 @@
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 196 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 147 minutes, past the 10 of flow.card_minutes. Asked by Jo. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 196 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
-  "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 148 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
+  "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 149 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by courier on card a-need-can-be-taken-by-id, unclaimed for 220 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 125 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
@@ -85,7 +85,7 @@
  ],
  "needs_unclaimed": {
   "count": 23,
-  "oldest_minutes": 411.7
+  "oldest_minutes": 411.8
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -116,6 +116,6 @@
  "working": [
   "courier"
  ],
- "written": 1797115069.9,
- "written_at": "2026-12-12 22:37:49 UTC"
+ "written": 1797115075.0,
+ "written_at": "2026-12-12 22:37:55 UTC"
 }
