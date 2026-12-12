@@ -104,15 +104,17 @@ def file_facts(root: str, path: str, package: str) -> tuple[dict[str, object], l
     return fact, [function_fact(path, f) for f in sorted(functions, key=lambda f: (f.lineno, f.col_offset))]
 
 
-MARK = "/.p8/schematic.json"  # a folder that holds this is a project of its own, judged by the check run there
+JUDGED = ("import sys; sys.path.insert(0, sys.argv[1]); from p8lib.check import own_files; from p8lib.jurisdiction import tracked; "
+          "sys.stdout.write('\\0'.join(own_files(tracked())))")
 
 
-def tracked(root: str) -> list[str]:
-    """Every file Git tracks under the project root that is this project's own, relative to the root, sorted."""
-    listed = run(["git", "ls-files", "-z"], root).stdout.split("\0")
-    marks = run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", ":(glob)**" + MARK], root).stdout.split("\0")
-    inner = tuple(m[:-len(MARK)] + "/" for m in marks if m.endswith(MARK))
-    return sorted(f for f in listed if f and not f.startswith(inner) and os.path.isfile(os.path.join(root, f)))
+def judged(root: str) -> list[str]:
+    """The files the caps are judged on, relative to the project root, sorted. The list is asked of the tool, which
+    builds it for its own check, so `p8b check` and `p8 check` can never judge different files."""
+    r = run([sys.executable, "-c", JUDGED, TOOLS], root)
+    if r.returncode:
+        raise RuntimeError("the tool could not say which files its check judges: %s" % (r.stderr.strip() or r.stdout.strip())[-400:])
+    return sorted(f for f in r.stdout.split("\0") if f)
 
 
 def tests_in(root: str, path: str) -> int:
@@ -130,14 +132,14 @@ def tests_in(root: str, path: str) -> int:
 
 
 def test_facts(root: str, paths: list[str]) -> list[dict[str, object]]:
-    """Every tracked file pytest collects by its name, with the number of tests in it."""
+    """Every judged file pytest collects by its name, with the number of tests in it."""
     def collected(name: str) -> bool:
         return name.endswith(".py") and (name.startswith("test_") or name.endswith("_test.py"))
     return [{"path": p, "tests": tests_in(root, p)} for p in paths if collected(os.path.basename(p))]
 
 
 def text_facts(root: str, paths: list[str]) -> list[dict[str, object]]:
-    """Every tracked text file with its number of lines. A file that is not UTF-8, or holds a zero byte, is not text."""
+    """Every judged text file with its number of lines. A file that is not UTF-8, or holds a zero byte, is not text."""
     found = []
     for p in paths:
         with open(os.path.join(root, p), "rb") as f:
@@ -158,7 +160,8 @@ def facts(req: dict) -> dict:
         fact, found = file_facts(root, path, package)
         files.append(fact)
         functions += found
-    paths = tracked(root)
+    tool("p8.py")
+    paths = judged(root)
     return {"ok": True, "files": files, "tests": test_facts(root, paths), "texts": text_facts(root, paths), "functions": functions}
 
 

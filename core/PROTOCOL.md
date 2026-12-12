@@ -85,11 +85,11 @@ What is true of the code, with no judgement. The pack reports. The core judges, 
 - `imports` has one entry for each import, in the order of the source. `name` is the imported name as written. `target` is the module of this project the import lands in, or `null` when it lands outside the package. `interface` says whether the import goes through the interface of `target`. `fake` says whether it brings in a fake.
 - `unparsed` is `null`, or one phrase saying why the pack could not read the file. Such a file has no imports and no functions.
 
-`tests` has one entry for each tracked file that the language's test runner collects, wherever it sits, with the number of tests in it. The pack does not say which module a test gates. The core reads that from the schematic: the module whose home folder the file sits in, or else the module that lists it.
+`tests` has one entry for each judged file that the language's test runner collects, wherever it sits, with the number of tests in it. The pack does not say which module a test gates. The core reads that from the schematic: the module whose home folder the file sits in, or else the module that lists it.
 
-`texts` has one entry for each tracked text file of the project, whatever it holds, with its number of lines. A file that is not text has no entry.
+`texts` has one entry for each judged text file of the project, whatever it holds, with its number of lines. A file that is not text has no entry.
 
-"Tracked" means tracked by Git under the project root. A folder below the root with a `.p8/schematic.json` of its own is another project, and its files are left out of both lists.
+Both lists are drawn from one set of files: the files the project's own tool judges in its check. The Python pack asks `tools/p8lib` for that set and builds none of its own, so `p8b check` and `p8 check` cannot judge different files. A folder below the root with a `.p8/schematic.json` of its own is another project, and its files are left out. `core/test/contract/equivalence.sh` runs with the core's tests and fails when the two verdicts differ.
 
 `functions` has one entry for each function or method in the source files: `untyped` names the parameters that carry no type (empty when all do; a receiver such as `self` is not a parameter), `return_typed` says whether the return is typed, `lines` is the length from the first line of the definition to the last, and `branches` counts the places where control can go more than one way.
 
