@@ -5,7 +5,7 @@
    "card": "cut-is-a-command",
    "claimed": 1797095026.435,
    "last_sign_minutes_ago": 2.9,
-   "minutes_in_hand": 4.6,
+   "minutes_in_hand": 4.7,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "writing cut, queued and waiting in scratch",
@@ -22,8 +22,8 @@
    "agent": "Eli",
    "card": "pack-sees-untracked",
    "claimed": 1797094819.42,
-   "last_sign_minutes_ago": 1.1,
-   "minutes_in_hand": 8.0,
+   "last_sign_minutes_ago": 1.2,
+   "minutes_in_hand": 8.1,
    "minutes_left": null,
    "module": "pack",
    "note": "cross-check under dune",
@@ -41,7 +41,7 @@
    "agent": "Abe",
    "card": "release-acceptance",
    "claimed": 1797091180.644,
-   "last_sign_minutes_ago": 26.5,
+   "last_sign_minutes_ago": 26.6,
    "minutes_in_hand": 68.7,
    "minutes_left": null,
    "module": "ci",
@@ -75,7 +75,7 @@
   {
    "agent": "Ivy",
    "card": "state-in-one-file",
-   "minutes_ago": 8.7,
+   "minutes_ago": 8.8,
    "state": "finished"
   },
   {
@@ -88,15 +88,17 @@
  "faults": [
   "fault line: 1 files of the module process were edited in place in the shared folder and never put: .p8/schematic.json. Nobody holds it.",
   "fault line: the card release-acceptance has been in the hands of Abe for 68 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card cost-flat-with-age is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card fewer-git-starts is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 82 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: the card release-acceptance is in the hands of Abe, with no sign from Abe for 26 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
  ],
  "needs_unclaimed": {
   "count": 9,
-  "oldest_minutes": 82.2
+  "oldest_minutes": 82.3
  },
  "open_unheld": [
+  "cost-flat-with-age",
   "fewer-git-starts"
  ],
  "project": "p8-build",
@@ -109,6 +111,6 @@
   "Eli",
   "Hal"
  ],
- "written": 1797095301.9,
- "written_at": "2026-12-12 17:08:21 UTC"
+ "written": 1797095305.4,
+ "written_at": "2026-12-12 17:08:25 UTC"
 }
