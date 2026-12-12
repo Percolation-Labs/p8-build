@@ -17,7 +17,6 @@ This is v0. The core is a Python stand-in so the process can be tried today. The
 - `skills/` holds the rules agents follow: working in a box, code quality, spec commits, ADR pull requests and testing. `skills/packs/` holds the rules for one language. Python is the first.
 - `core/` is the OCaml master builder, `p8b`. One command, `p8b build`, runs the contract checks, the tests, the fault planter, the book and the facts rebuild, the same way on a laptop and on a runner. Python sits behind a language pack.
 - `docs/hosts/github.md` is a recipe for teams on GitHub. The process itself needs only Git.
-- `adr/` holds the decisions, one file each. A pull request body is one of these files.
 - `examples/shop/` is the first project built under the process. Five agents built its five modules at once in one working directory.
 
 ## Start a project

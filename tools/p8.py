@@ -18,7 +18,7 @@ def _pre_push():
         parts = line.split()
         if len(parts) == 4 and parts[2] == "refs/heads/main" and parts[3] != "0" * 40:
             sys.exit("p8: delivery.pull_requests is true, so main on origin moves only through a pull request.\n"
-                     "    Use: p8 pr <name> --title \"ADR: ...\" --adr <file>\n"
+                     "    Use: p8 pr <name> --title \"ADR: ...\" --body <file>\n"
                      "    To push straight to main, a person sets: p8 set delivery.pull_requests false")
     sys.exit(0)
 
@@ -163,7 +163,7 @@ SAY = {"claim": "{agent} claimed {card}", "done": "{agent} closed {card}", "comm
        "setting": "setting {key} is now {value}", "pr": "pull request {name}: {title}",
        "break_found": "the break was traced to commit {commit}",
        "follow": "the workspace followed main on origin to {onto}",
-       "decision": "{agent} decided: {what}", "verified": "{agent} verified the work locally in {secs}s", "retro": "retro held, {items} items reviewed"}
+       "decision": "{agent} decided: {what}", "parked": "card {card} moved to the roadmap", "verified": "{agent} verified the work locally in {secs}s", "retro": "retro held, {items} items reviewed"}
 
 def record(kind, _files=None, _guard=None, **fields):
     """Add one event to the board, with any card files it changes. guard(tip) may refuse. Returns False if refused."""
@@ -308,8 +308,24 @@ def cmd_init_board(a):
 
 def cmd_board(a):
     sync()
-    for cid, c in sorted(all_cards().items()):
-        print("%-10s %-6s %-6s %s" % (cid, c["status"], c.get("owner") or "-", c["title"]))
+    cards = {k: c for k, c in all_cards().items() if c["status"] != "parked"}
+    for cid, c in sorted(cards.items()):
+        print("%-18s %-6s %-10s %s" % (cid, c["status"], c.get("owner") or "-", c["title"]))
+    idle = [cid for cid, c in cards.items() if c["status"] == "open"]
+    if idle:
+        print("idle: %s. A card on the board should be in someone's hands. Claim it, or park it on the roadmap with p8 park." % ", ".join(sorted(idle)))
+
+def cmd_park(a):
+    """Take a card off the board. Work that nobody is doing now belongs on the roadmap, not on the board."""
+    sha, c = read_card(a.card)
+    if c is None:
+        sys.exit("p8: no such card " + a.card)
+    if c["status"] == "doing":
+        sys.exit("p8: %s holds that card. It is in progress, so it stays on the board." % c.get("owner"))
+    c["status"], c["owner"] = "parked", None
+    write_card(a.card, c, sha, "parked", why=a.why)
+    sync()
+    print("parked %s. Add it to ROADMAP.md with the reason it waits." % a.card)
 
 def cmd_claim(a):
     sync()
@@ -392,7 +408,8 @@ def cmd_done(a):
     sha, card = read_card(a.card)
     if card is None or card.get("owner") != a.agent:
         sys.exit("p8: %s does not hold card %s" % (a.agent, a.card))
-    rc, secs, out = run_tests("tests/" + card["module"])
+    target = "tests/" + card["module"]
+    rc, secs, out = run_tests(target if os.path.isdir(os.path.join(ROOT, target)) else "tests")
     event("test", agent=a.agent, module=card["module"], rc=rc, secs=secs)
     if rc:
         print("\n".join(out.strip().splitlines()[-25:]))
@@ -454,7 +471,8 @@ def cmd_check(a):
                 if n > cap:
                     bad.append("tests/%s: %d gating tests, the cap is %d. Remove or merge one." % (m["id"], n, cap))
     bad += quality_problems()
-    event("check", violations=len(bad))
+    if not os.environ.get("P8_NO_RECORD"):  # a build or a bisect step checks many times and must not fill the board
+        event("check", violations=len(bad))
     print("\n".join(bad) if bad else "schematic and imports agree")
     sys.exit(1 if bad else 0)
 
@@ -566,17 +584,26 @@ def cmd_guard(a):
 ADR_SECTIONS = ["## Context", "## Decision", "## Consequences", "## Alternatives rejected"]
 
 def cmd_pr(a):
-    """Push the work as a branch and print what the pull request must say. The body is an ADR."""
+    """Push the work as a branch. The description of the pull request is written in ADR language and is checked here.
+    It is not kept as a file in the repository: the pull request is where a decision is recorded."""
     if not a.title.startswith("ADR: "):
         sys.exit("p8: a pull request title starts with 'ADR: ' and states the decision")
-    body = open(a.adr).read()
+    body = open(a.body).read()
     missing = [h for h in ADR_SECTIONS if h not in body]
     empty = [h for h in ADR_SECTIONS if h in body and not body.split(h, 1)[1].split("\n## ", 1)[0].strip()]
     if missing or empty:
-        sys.exit("p8: the ADR needs text under each of: %s. Missing or empty: %s" % (", ".join(ADR_SECTIONS), ", ".join(missing + empty)))
+        sys.exit("p8: the description needs text under each of: %s. Missing or empty: %s" % (", ".join(ADR_SECTIONS), ", ".join(missing + empty)))
     if not any(e["kind"] == "verified" and e.get("tree") == tree_of("HEAD") for e in events()):
         sys.exit("p8: this exact work has not been verified. Run p8 verify first. The trunk build is not there to catch what you could have caught.")
     branch = "pr/" + a.name
+    # The decision goes into Git as a commit at the tip of the pull request. It changes no file. Its message is the
+    # description. The book can then be rebuilt from history alone, on any host.
+    head = tip("HEAD")
+    if git("log", "-1", "--format=%s", head).stdout.strip() != a.title:
+        who = git("config", "user.name", check=False).stdout.strip() or "p8"
+        env = dict(os.environ, GIT_AUTHOR_NAME=who, GIT_AUTHOR_EMAIL=who + "@p8.local", GIT_COMMITTER_NAME=who, GIT_COMMITTER_EMAIL=who + "@p8.local")
+        note = git("commit-tree", tree_of(head), "-p", head, "-m", a.title + "\n\n" + body.strip() + "\n", env=env).stdout.strip()
+        git("update-ref", "-m", "p8 pr decision", "HEAD", note, head)
     if has_origin():
         base = tip("refs/remotes/origin/main")
         git("push", "-q", "origin", "HEAD:refs/heads/" + branch)
@@ -653,24 +680,36 @@ def cmd_follow(a):
 
 def cmd_verify(a):
     """What a contributor owes before delivering: the schematic check and the project's tests, on their own machine,
-    inside the time budget. Nothing here runs on a pull request or a branch."""
+    inside the time budget. It tests the committed work in a spare checkout, never the working directory, so what is
+    verified is exactly what will be delivered. Nothing here runs on a pull request or a branch."""
     budget = setting("testing.local_budget_secs")
-    bad = quality_problems()
-    chk = subprocess.run([sys.executable, os.path.abspath(__file__), "check"], cwd=ROOT, capture_output=True, text=True)
-    if chk.returncode:
-        print(chk.stdout.strip())
-        sys.exit("p8: the schematic check fails, so this is not verified")
-    t0 = time.time()
-    r = subprocess.run([sys.executable, "-B", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"], cwd=ROOT, capture_output=True, text=True)
-    secs = round(time.time() - t0, 2)
+    head = tip("HEAD")
+    work = tempfile.mkdtemp(prefix="p8-verify-")
+    os.rmdir(work)
+    git("worktree", "add", "-q", "--detach", work, head)
+    where = os.path.join(work, PREFIX) if PREFIX else work
+    env = dict(os.environ, P8_NO_RECORD="1", P8_OFFLINE="1")
+    try:
+        chk = subprocess.run([sys.executable, os.path.abspath(__file__), "check"], cwd=where, capture_output=True, text=True, env=env)
+        if chk.returncode:
+            print(chk.stdout.strip() or chk.stderr.strip())
+            sys.exit("p8: the schematic check fails on the committed work, so this is not verified")
+        t0 = time.time()
+        r = subprocess.run([sys.executable, "-B", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"], cwd=where, capture_output=True, text=True, env=env)
+        secs = round(time.time() - t0, 2)
+    finally:
+        git("worktree", "remove", "--force", work, check=False)
     summary = (r.stdout.strip().splitlines() or [""])[-1]
     if r.returncode:
         print("\n".join(r.stdout.strip().splitlines()[-15:]))
-        sys.exit("p8: tests fail locally, so this is not verified")
+        sys.exit("p8: tests fail on the committed work, so this is not verified")
     if secs > budget:
         sys.exit("p8: the tests took %.0fs and the budget is %ds. Make them faster or fewer before you deliver." % (secs, budget))
-    event("verified", agent=a.agent, tree=tree_of("HEAD"), secs=secs, summary=summary)
+    left = [p for p in changed_paths() if not git("ls-files", "--error-unmatch", "--", p, check=False).returncode]
+    event("verified", agent=a.agent, tree=tree_of(head), secs=secs, summary=summary)
     print("verified in %.2fs (budget %ds): %s" % (secs, budget, summary))
+    if left:
+        print("note: %d changed files are not committed and were not part of this. They will not be delivered." % len(left))
 
 def cmd_decide(a):
     """An agent records a choice it made on its own, so the supervisor can review it at the retro."""
@@ -715,6 +754,7 @@ def cmd_export_board(a):
     t0 = min(claims) if claims else None
     rel = lambda t: round(t - t0, 1) if t0 is not None else None
     out_cards = []
+    cards = {k: c for k, c in cards.items() if c["status"] != "parked"}
     for cid, c in sorted(cards.items()):
         mine = [e for e in ev if e.get("card") == cid]
         tests = [e for e in ev if e["kind"] == "test" and e["module"] == c["module"]]
@@ -763,6 +803,7 @@ def main():
     A = ("--agent", {"required": True})
     add("init-board", cmd_init_board)
     add("board", cmd_board)
+    add("park", cmd_park, ("card", {}), ("--why", {"required": True}))
     add("claim", cmd_claim, ("card", {}), A)
     add("who", cmd_who, ("path", {}))
     add("need", cmd_need, ("path", {}), A, ("--why", {"required": True}))
@@ -783,7 +824,7 @@ def main():
     add("settings", cmd_settings)
     add("set", cmd_set, ("key", {}), ("value", {}))
     add("guard", cmd_guard)
-    add("pr", cmd_pr, ("name", {}), ("--title", {"required": True}), ("--adr", {"required": True}))
+    add("pr", cmd_pr, ("name", {}), ("--title", {"required": True}), ("--body", {"required": True}))
     a = p.parse_args()
     a.fn(a)
 

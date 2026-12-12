@@ -1,8 +1,8 @@
 {
  "name": "p8-build",
  "package": "tools",
- "about": "The schematic of P8 Build itself. Boxes inside the core are OCaml modules and the arrows are what each one may use. stages and cli are the two files every new stage has to touch, so they are the known collision points.",
- "status": "draft, not signed off. Arrows read from the code with ocamldep on 12 December 2026.",
+ "about": "The schematic of P8 Build itself. Boxes inside the core are OCaml modules and the arrows are what each one uses, read from the code with ocamldep. stages and cli are the files every stage edits today, so they are the known collision points. registry is the contract that removes them: a stage registers itself from its own file.",
+ "status": "draft, not signed off",
  "modules": [
   {
    "id": "proc",
@@ -136,6 +136,20 @@
    "layer": "group",
    "tier": null,
    "prefix": "ADR"
+  },
+  {
+   "id": "registry",
+   "name": "Registry",
+   "layer": "composition",
+   "tier": null,
+   "prefix": "REG"
+  },
+  {
+   "id": "trunk",
+   "name": "Trunk",
+   "layer": "domain",
+   "tier": null,
+   "prefix": "TRK"
   }
  ],
  "arrows": [
@@ -146,6 +160,30 @@
   [
    "book",
    "schematic"
+  ],
+  [
+   "cli",
+   "db"
+  ],
+  [
+   "cli",
+   "project"
+  ],
+  [
+   "cli",
+   "stage"
+  ],
+  [
+   "cli",
+   "stages"
+  ],
+  [
+   "cli",
+   "trunk"
+  ],
+  [
+   "db",
+   "git"
   ],
   [
    "git",
@@ -162,6 +200,42 @@
   [
    "project",
    "schematic"
+  ],
+  [
+   "registry",
+   "project"
+  ],
+  [
+   "registry",
+   "stage"
+  ],
+  [
+   "site",
+   "book"
+  ],
+  [
+   "site",
+   "clause"
+  ],
+  [
+   "site",
+   "db"
+  ],
+  [
+   "site",
+   "faults"
+  ],
+  [
+   "site",
+   "git"
+  ],
+  [
+   "site",
+   "schematic"
+  ],
+  [
+   "site",
+   "stage"
   ],
   [
    "stages",
@@ -189,23 +263,23 @@
   ],
   [
    "stages",
+   "site"
+  ],
+  [
+   "stages",
    "stage"
   ],
   [
-   "db",
+   "stages",
+   "trunk"
+  ],
+  [
+   "trunk",
    "git"
   ],
   [
-   "cli",
+   "trunk",
    "project"
-  ],
-  [
-   "cli",
-   "stage"
-  ],
-  [
-   "cli",
-   "stages"
   ]
  ],
  "cards": [
@@ -294,10 +368,11 @@
   {
    "id": "stage-registry",
    "module": "stages",
-   "title": "A new stage touches no shared file",
+   "title": "Every stage registers itself, so a new stage touches no shared file",
    "box": [
-    "core/src/stages*",
-    "core/src/cli*"
+    "core/src/*",
+    "core/bin/*",
+    "core/test/*"
    ]
   },
   {
@@ -305,14 +380,16 @@
    "module": "core",
    "title": "Move the contract judgement from Python into the core",
    "box": [
-    "core/src/check*",
-    "core/packs/*"
+    "core/src/contract*",
+    "core/packs/*",
+    "core/PROTOCOL.md",
+    "core/test/contract/*"
    ]
   },
   {
    "id": "tool-typed",
    "module": "tool",
-   "title": "Type the Python stand-in so it passes its own quality rule",
+   "title": "Type the Python stand-in, and clear its small smells",
    "box": [
     "tools/*"
    ]
@@ -328,10 +405,10 @@
   {
    "id": "pages",
    "module": "ci",
-   "title": "Serve the site from a static host",
+   "title": "Serve the site and the board from a static host, always current",
    "box": [
-    "docs/hosts/*",
-    ".github/workflows/site*"
+    ".github/workflows/site*",
+    "docs/hosts/*"
    ]
   },
   {
@@ -350,6 +427,23 @@
    "box": [
     "tools/signoff*",
     "core/src/signoff*"
+   ]
+  },
+  {
+   "id": "shop-gaps",
+   "module": "process",
+   "title": "Close the test gaps the fault planter and the agents found in the shop",
+   "box": [
+    "examples/shop/tests/*"
+   ]
+  },
+  {
+   "id": "book-decisions",
+   "module": "book",
+   "title": "The book gets a decisions chapter from decision commits, and clauses by project",
+   "box": [
+    "core/src/decisions*",
+    "core/test/decisions/*"
    ]
   }
  ]
