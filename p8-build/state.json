@@ -4,8 +4,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 0.5,
-   "minutes_in_hand": 86.2,
+   "last_sign_minutes_ago": 0.7,
+   "minutes_in_hand": 86.4,
    "minutes_left": null,
    "module": "ci",
    "note": "waiting on a dispatch I may not send",
@@ -21,8 +21,8 @@
    "agent": "Fay",
    "card": "minutes-and-git-starts",
    "claimed": 1797101819.888,
-   "last_sign_minutes_ago": 1.8,
-   "minutes_in_hand": 3.9,
+   "last_sign_minutes_ago": 2.0,
+   "minutes_in_hand": 4.2,
    "minutes_left": null,
    "module": "tool-record",
    "note": null,
@@ -41,15 +41,15 @@
    "agent": "Cy",
    "card": "workflows-and-single-reads",
    "claimed": 1797101585.42,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 7.8,
+   "last_sign_minutes_ago": 0.2,
+   "minutes_in_hand": 8.1,
    "minutes_left": null,
    "module": "tool-claim",
-   "note": "needs taken, files opening",
+   "note": "three needs answered in the scratch space, put, committing",
    "of": 5,
    "reason": null,
    "state": "working",
-   "step": 1,
+   "step": 3,
    "surface": [
     "tool-claim",
     "tool-check"
@@ -58,18 +58,18 @@
   {
    "agent": "Eli",
    "card": "culprit-and-stale-needs",
-   "minutes_ago": 0.3,
+   "minutes_ago": 0.5,
    "state": "finished"
   }
  ],
  "faults": [
   "fault line: the card mac-acceptance has been in the hands of Abe for 86 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 3 needs on no named file, in no module, unclaimed for 194 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
+  "fault line: 3 needs on no named file, in no module, unclaimed for 195 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 90 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 5,
-  "oldest_minutes": 194.8
+  "oldest_minutes": 195.0
  },
  "open_unheld": [],
  "project": "p8-build",
@@ -83,6 +83,6 @@
   "Cy",
   "Fay"
  ],
- "written": 1797102055.0,
- "written_at": "2026-12-12 19:00:55 UTC"
+ "written": 1797102069.5,
+ "written_at": "2026-12-12 19:01:09 UTC"
 }
