@@ -72,6 +72,23 @@ def test_a_commit_that_fails_from_a_clean_copy_is_taken_back(tmp_path):
         f.write(body.replace('"..", "..", "words.txt"', '"words.txt"'))
     assert p8(a, "commit", "store", "--agent", "Ada", "-m", "store: build").splitlines()[-1].startswith("committed")  # whole, it passes from a clean copy
     assert "pr/x" in p8(a, "pr", "x", "--title", "ADR: x", "--body", adr(tmp_path))  # the commit was verified when it was made, so it can be delivered
+    # HOLD-5: the module app has no tests of its own, so closing its card takes the verification its commit has just had
+    other = os.path.join(a, "demo", "orders", "_impl", "__init__.py")
+    os.makedirs(os.path.dirname(other))
+    with open(other, "w") as f:
+        f.write("def build() -> object:\n    return object()\n")
+    git(a, "add", "-A"); git(a, "commit", "-q", "-m", "orders: build")
+    p8(a, "cut", "wire", "--module", "app", "--title", "Wire it", "--surface", "app", "--agent", "Cy"); p8(a, "claim", "wire", "--agent", "Cy")
+    with open(os.path.join(a, "demo", "app.py"), "a") as f:
+        f.write("\nWIRED = True\n")
+    p8(a, "commit", "wire", "--agent", "Cy", "-m", "app: wired")
+    p8(a, "done", "wire", "--agent", "Cy")
+    assert '"secs": 0.0' in p8(a, "hear", "--kind", "test", "--last", "1")
+    p8(a, "cut", "more", "--module", "app", "--title", "More", "--surface", "app", "--agent", "Cy"); p8(a, "claim", "more", "--agent", "Cy")
+    with open(os.path.join(a, "demo", "app.py"), "a") as f:
+        f.write("MORE = True\n")
+    p8(a, "commit", "more", "--agent", "Cy", "--no-verify", "-m", "app: more"); p8(a, "done", "more", "--agent", "Cy")  # never verified, so the tests run
+    assert '"secs": 0.0' not in p8(a, "hear", "--kind", "test", "--last", "1")
     p8(a, "set", "verify.commands", '["false"]')
     git(a, "commit", "-q", "-m", "settings", ".p8/config.json")
     assert "`false` fails on the committed work" in run(a, "verify").stderr
