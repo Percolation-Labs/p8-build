@@ -1,0 +1,58 @@
+type commit = { sha : string; author : string; time : float; message : string }
+type event = { t : float; kind : string; agent : string option; card : string option; json : Jx.t }
+
+let git dir args = Proc.run "git" ("-C" :: dir :: args)
+
+let one_line dir args =
+  let r = git dir args in
+  if r.code = 0 then Ok (String.trim r.out) else Error (String.trim r.err)
+
+let toplevel dir = one_line dir [ "rev-parse"; "--show-toplevel" ]
+let git_dir dir = one_line dir [ "rev-parse"; "--absolute-git-dir" ]
+let head dir = Result.to_option (one_line dir [ "rev-parse"; "--short"; "HEAD" ])
+let log_format = "--format=%H%x1f%an%x1f%at%x1f%B%x1e"
+
+let parse_log out =
+  let record r =
+    match String.split_on_char '\x1f' r with
+    | [ sha; author; time; message ] ->
+        Some { sha = String.trim sha; author; time = Option.value (float_of_string_opt time) ~default:0.; message }
+    | _ -> None
+  in
+  List.filter_map record (String.split_on_char '\x1e' out)
+
+let log dir rev =
+  let r = git dir [ "log"; "--reverse"; log_format; rev ] in
+  if r.code = 0 then parse_log r.out else []
+
+let trunk dir = log dir "HEAD"
+let clauses dir = Clause.of_commits (List.map (fun c -> (c.sha, c.message)) (trunk dir))
+
+let board_ref dir =
+  let exists r = (git dir [ "rev-parse"; "-q"; "--verify"; r ]).code = 0 in
+  List.find_opt exists [ "refs/heads/p8-board"; "refs/remotes/origin/p8-board" ]
+
+let event_of_body body =
+  match String.split_on_char '\n' (String.trim body) with
+  | first :: _ when first <> "" && first.[0] = '{' -> (
+      match Jx.parse first with
+      | Ok json ->
+          Some
+            { t = Option.value (Jx.float_opt json "t") ~default:0.; kind = Jx.str json "kind";
+              agent = Jx.str_opt json "agent"; card = Jx.str_opt json "card"; json }
+      | Error _ -> None)
+  | _ -> None
+
+(* The body is the message after the subject line and the blank line under it. *)
+let body_of message =
+  match String.index_opt message '\n' with
+  | Some i -> String.sub message (i + 1) (String.length message - i - 1)
+  | None -> ""
+
+let events dir ~project =
+  match board_ref dir with
+  | None -> []
+  | Some r ->
+      log dir r
+      |> List.filter_map (fun c -> event_of_body (body_of c.message))
+      |> List.filter (fun e -> Jx.str_opt e.json "project" = Some project)
