@@ -61,6 +61,19 @@ jobs:
         with:
           ocaml-compiler: "4.14"
 
+      # A cold build of the core and its tests costs 1m44s on macOS and nothing of it is kept. Dune's cache is
+      # content-addressed, so an unchanged module is restored instead of compiled and a miss still reuses most
+      # objects from the newest cache of this platform. Both paths are named because the folder differs by OS
+      # and a path that is not there is skipped.
+      - name: What dune already compiled
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/dune
+            ~/Library/Caches/dune
+          key: dune-${{ matrix.os }}-${{ hashFiles('core/**/*.ml', 'core/**/*.mli', 'core/**/dune', 'core/dune-project') }}
+          restore-keys: dune-${{ matrix.os }}-
+
       # What the build needs, named here in one line each, so a missing piece is not found inside the build.
       - name: The toolchain of this machine
         run: |
@@ -70,6 +83,8 @@ jobs:
       - name: Set up (build p8b, run the core's tests)
         env:
           P8_OFFLINE: "1"
+          DUNE_CACHE: enabled
+          DUNE_CACHE_STORAGE_MODE: copy
         run: core/ci/setup.sh
 
       - name: Pack
@@ -126,6 +141,14 @@ jobs:
       # The acceptance runs as a stranger with a home of its own, so nothing it needs may sit under this
       # runner's home: the browsers go to the tool cache, named through the environment because the runner
       # context is not one a job's env may read, and pytest to the python3 on PATH, never a user site.
+      # Chromium is a 120MB download and the same one every run. It lives in the tool cache rather than this
+      # runner's home, because the acceptance runs as a stranger who cannot see that home.
+      - name: The browser an earlier run already downloaded
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.tool_cache }}/ms-playwright
+          key: playwright-1.49.1-${{ matrix.os }}
+
       - name: What a stranger's machine needs
         run: |
           echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TOOL_CACHE/ms-playwright" >> "$GITHUB_ENV"
