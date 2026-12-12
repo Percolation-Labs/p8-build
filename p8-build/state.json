@@ -22,7 +22,7 @@
    "agent": "Fay",
    "card": "founding-cards",
    "claimed": 1797093754.258,
-   "last_sign_minutes_ago": 2.8,
+   "last_sign_minutes_ago": 2.9,
    "minutes_in_hand": 9.6,
    "minutes_left": null,
    "module": "tool",
@@ -42,7 +42,7 @@
    "card": "release-acceptance",
    "claimed": 1797091180.644,
    "last_sign_minutes_ago": 10.3,
-   "minutes_in_hand": 52.4,
+   "minutes_in_hand": 52.5,
    "minutes_left": null,
    "module": "ci",
    "note": "acceptance run: 7 of 14 pass, card stays open",
@@ -58,8 +58,8 @@
    "agent": "Hal",
    "card": "release-in-the-docs",
    "claimed": 1797094319.255,
-   "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 0.1,
+   "last_sign_minutes_ago": 0.1,
+   "minutes_in_hand": 0.2,
    "minutes_left": null,
    "module": "process",
    "note": "writing install and release",
@@ -76,7 +76,7 @@
    "card": "scratch-then-put",
    "claimed": 1797092398.442,
    "last_sign_minutes_ago": 0.0,
-   "minutes_in_hand": 32.1,
+   "minutes_in_hand": 32.2,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "transaction put, committing the commit side",
@@ -95,7 +95,7 @@
    "card": "site-acceptance",
    "claimed": 1797094037.474,
    "last_sign_minutes_ago": 1.3,
-   "minutes_in_hand": 4.8,
+   "minutes_in_hand": 4.9,
    "minutes_left": null,
    "module": "site",
    "note": "committing, then the acceptance",
@@ -111,7 +111,7 @@
    "agent": "Ivy",
    "card": "state-in-one-file",
    "claimed": 1797092688.872,
-   "last_sign_minutes_ago": 5.0,
+   "last_sign_minutes_ago": 5.1,
    "minutes_in_hand": 27.3,
    "minutes_left": null,
    "module": "tool-record",
@@ -130,22 +130,21 @@
    "agent": "Gus",
    "card": "verify-in-budget",
    "claimed": 1797093238.627,
-   "last_sign_minutes_ago": 18.0,
-   "minutes_in_hand": 18.1,
+   "last_sign_minutes_ago": 0.0,
+   "minutes_in_hand": 18.2,
    "minutes_left": null,
    "module": "tool-stories",
-   "note": "measuring where verify's time goes",
+   "note": "kit runs the tool in-process from a prepared project: 48-56s cpu down to 33s",
    "of": 5,
    "reason": null,
-   "state": "silent",
-   "step": 1,
+   "state": "working",
+   "step": 3,
    "surface": [
     "tool-stories"
    ]
   }
  ],
  "faults": [
-  "fault line: 3 files of the module cli were edited in place in the shared folder and never put: core/src/cli/cli.ml, core/src/cli/cli.mli, core/test/cli/test_cli.ml. Its holder Dara opens them as they stand: p8 open core-readme-live-page <path>.",
   "fault line: 10 files of the module site were edited in place in the shared folder and never put: core/site/board.js, core/site/index.html, core/site/main.js and 7 more. Its holder Eli opens them as they stand: p8 open site-acceptance <path>.",
   "fault line: 1 files of the module skills were edited in place in the shared folder and never put: skills/settings.md. Its holder Fay opens them as they stand: p8 open founding-cards <path>.",
   "fault line: 5 files of the module tool were edited in place in the shared folder and never put: tools/p8.py, tools/p8_init.py, tools/p8_rules.json and 2 more. Its holder Fay opens them as they stand: p8 open founding-cards <path>.",
@@ -155,9 +154,8 @@
   "fault line: the card scratch-then-put has been in the hands of Cy for 32 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card state-in-one-file has been in the hands of Ivy for 27 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card verify-in-budget has been in the hands of Gus for 18 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 3 needs on no named file, in no module, unclaimed for 65 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: the card verify-in-budget is in the hands of Gus, with no sign from Gus for 18 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on."
+  "fault line: 3 needs on no named file, in no module, unclaimed for 66 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
+  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by bootstrap. Take it: p8 take .p8/contracts/philosophy.md --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 7,
@@ -167,17 +165,18 @@
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "ce863101dfa28e1c5af42bdb7127d19b7d137474",
-  "subject": "tool-delivery: p8 pr delivers the newest verified commit on main, however far main has moved since"
+  "commit": "4d8e4b895f420a5ab7a122fcd20a03f9ad85510f",
+  "subject": "cli: --help after a command prints the usage and exits 0"
  },
  "working": [
   "Cy",
   "Dara",
   "Eli",
   "Fay",
+  "Gus",
   "Hal",
   "Ivy"
  ],
- "written": 1797094327.3,
- "written_at": "2026-12-12 16:52:07 UTC"
+ "written": 1797094329.3,
+ "written_at": "2026-12-12 16:52:09 UTC"
 }
