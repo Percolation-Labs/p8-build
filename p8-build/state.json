@@ -4,9 +4,9 @@
    "agent": "Nia",
    "card": "clauses-of-one-module",
    "claimed": 1797106078.43,
-   "last_sign_minutes_ago": 2.9,
+   "last_sign_minutes_ago": 3.0,
    "machine": 0.0,
-   "minutes_in_hand": 12.4,
+   "minutes_in_hand": 12.5,
    "minutes_left": null,
    "module": "tool-clauses",
    "note": "commit taken back on the 60s budget with two other suites running (109s); retrying once they end, with the story",
@@ -19,15 +19,15 @@
     "tool-clauses",
     "tool-cli"
    ],
-   "worked": 12.4
+   "worked": 12.5
   },
   {
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797106384.977,
-   "last_sign_minutes_ago": 4.9,
+   "last_sign_minutes_ago": 5.0,
    "machine": 2.9,
-   "minutes_in_hand": 7.3,
+   "minutes_in_hand": 7.4,
    "minutes_left": null,
    "module": "ci",
    "note": "install.sh bare path proved against the real v0.0.7, formula delivery proved against a bare origin, acceptance 14 of 14, branch pr/install-without-a-version pushed",
@@ -39,7 +39,7 @@
    "surface": [
     "ci"
    ],
-   "worked": 4.4
+   "worked": 4.5
   },
   {
    "agent": "Tam",
@@ -63,12 +63,32 @@
    "worked": 12.3
   },
   {
+   "agent": "trial-pr",
+   "card": "pr-takes-a-bare-name",
+   "claimed": 1797106826.458,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "tool-delivery",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 76.2,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "tool-delivery"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "Oz",
    "card": "the-next-founding-card-is-the-only-fault",
    "claimed": 1797106078.776,
    "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 12.4,
+   "minutes_in_hand": 12.5,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "accept line proved in a throwaway project; committing",
@@ -80,15 +100,15 @@
    "surface": [
     "tool-claim"
    ],
-   "worked": 12.4
+   "worked": 12.5
   },
   {
    "agent": "trial-paths",
    "card": "the-site-carries-no-home-folder",
    "claimed": 1797106809.072,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 0.2,
+   "minutes_in_hand": 0.3,
    "minutes_left": null,
    "module": "book",
    "note": null,
@@ -101,13 +121,13 @@
     "book",
     "db"
    ],
-   "worked": 0.2
+   "worked": 0.3
   },
   {
    "agent": "Jo",
    "card": "find-break-names-nobody-it-cannot-prove",
    "machine": 2.6,
-   "minutes_ago": 4.7,
+   "minutes_ago": 4.8,
    "minutes_in_hand": 15.6,
    "staffed": 1.1,
    "state": "finished",
@@ -117,7 +137,7 @@
    "agent": "Kit",
    "card": "the-site-stays-fast-as-cards-grow",
    "machine": 2.0,
-   "minutes_ago": 5.5,
+   "minutes_ago": 5.6,
    "minutes_in_hand": 14.8,
    "staffed": 1.1,
    "state": "finished",
@@ -130,9 +150,7 @@
   "fault line: the card modules-wait-for-their-card has been in the hands of Tam for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-next-founding-card-is-the-only-fault has been in the hands of Oz for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card a-file-p8-wrote-is-not-an-edit is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card docs-say-what-the-tool-does is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card pr-takes-a-bare-name is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-core-tracer-names-nobody-it-cannot-prove is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -143,13 +161,13 @@
   "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 59 minutes, past the 10 of flow.card_minutes. Asked by Ida. Take it: p8 take docs/hosts/github.md --agent <you>",
   "fault line: 1 need on tests/test_tool_story.py, held by Tam on card modules-wait-for-their-card, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, held by Oz on card the-next-founding-card-is-the-only-fault, unclaimed for 82 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 76 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by trial-pr on card pr-takes-a-bare-name, unclaimed for 76 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 70 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 79 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 14,
-  "oldest_minutes": 274.2
+  "oldest_minutes": 274.3
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -160,7 +178,6 @@
   "init-in-a-folder-with-work-in-it",
   "mac-acceptance",
   "one-count-of-the-founding-cards",
-  "pr-takes-a-bare-name",
   "refuse-is-the-default",
   "the-board-folds-what-is-finished",
   "the-core-tracer-names-nobody-it-cannot-prove",
@@ -180,8 +197,9 @@
   "Nia",
   "Oz",
   "Tam",
-  "trial-paths"
+  "trial-paths",
+  "trial-pr"
  ],
- "written": 1797106823.7,
- "written_at": "2026-12-12 20:20:23 UTC"
+ "written": 1797106826.5,
+ "written_at": "2026-12-12 20:20:26 UTC"
 }
