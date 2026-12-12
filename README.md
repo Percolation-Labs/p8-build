@@ -28,16 +28,17 @@ With Homebrew:
     brew tap percolation-labs/p8 https://github.com/Percolation-Labs/p8-build
     brew install p8
 
-Without Homebrew, fetch the install script and the sums of the release, check the script against its sum, then run it. Never pipe it into a shell.
+Without Homebrew, fetch the install script and the sums of the newest release, check the script against its sum, then run it. Never pipe it into a shell.
 
-    curl -fsSLO https://github.com/Percolation-Labs/p8-build/releases/download/v<version>/install.sh
-    curl -fsSLO https://github.com/Percolation-Labs/p8-build/releases/download/v<version>/SHA256SUMS
+    v=$(curl -fsSL "https://api.github.com/repos/Percolation-Labs/p8-build/releases?per_page=1" | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p')
+    curl -fsSLO "https://github.com/Percolation-Labs/p8-build/releases/download/$v/install.sh"
+    curl -fsSLO "https://github.com/Percolation-Labs/p8-build/releases/download/$v/SHA256SUMS"
     grep ' install.sh$' SHA256SUMS | shasum -a 256 -c -
-    sh install.sh --version <version>
+    sh install.sh
+
+The first line asks the host for its newest release, pre-releases included, because only the address that fetches the script needs a version. The script finds the newest release the same way and names it before it downloads anything. To install another one, pass `--version <version>`.
 
 The script checks the download against its sha256 and installs nothing if they differ. `p8` and `p8b` land in `~/.local/bin`, or under the folder given with `--prefix`. Put that folder on your PATH.
-
-Versions 0.0.x are pre-releases. The host's latest release never points at one, so the version is in both addresses and after `--version`. Take `<version>` from the newest release on the project's releases page; the file VERSION in the trunk says which that is. From 0.1.0 the addresses read `releases/latest/download` and `--version` can go.
 
 ## Start a project
 
