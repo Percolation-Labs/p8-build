@@ -4,9 +4,9 @@
    "agent": "Ida",
    "card": "install-without-a-version",
    "claimed": 1797102295.67,
-   "last_sign_minutes_ago": 6.5,
+   "last_sign_minutes_ago": 7.5,
    "machine": 0.0,
-   "minutes_in_hand": 6.5,
+   "minutes_in_hand": 7.5,
    "minutes_left": null,
    "module": "ci",
    "note": null,
@@ -18,15 +18,15 @@
    "surface": [
     "ci"
    ],
-   "worked": 6.5
+   "worked": 7.5
   },
   {
    "agent": "Fay",
    "card": "minutes-and-git-starts",
    "claimed": 1797101819.888,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 1.0,
    "machine": 1.3,
-   "minutes_in_hand": 14.4,
+   "minutes_in_hand": 15.5,
    "minutes_left": null,
    "module": "tool-record",
    "note": "four needs answered, tests green, counting git starts",
@@ -42,13 +42,13 @@
     "tool-delivery",
     "tool-sync"
    ],
-   "worked": 13.1
+   "worked": 14.1
   },
   {
    "agent": "Cy",
    "card": "workflows-and-single-reads",
    "machine": 1.5,
-   "minutes_ago": 6.7,
+   "minutes_ago": 7.8,
    "minutes_in_hand": 11.6,
    "staffed": 0.2,
    "state": "finished",
@@ -56,19 +56,19 @@
   }
  ],
  "faults": [
-  "fault line: the card minutes-and-git-starts has been in the hands of Fay for 14 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card minutes-and-git-starts has been in the hands of Fay for 15 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card init-in-a-folder-with-work-in-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-site-carries-no-home-folder is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 3 needs on no named file, in no module, unclaimed for 205 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
-  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 100 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 1 need on core/ci/check-workflows.sh, held by Ida on card install-without-a-version, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take core/ci/check-workflows.sh --agent <you>",
-  "fault line: 1 need on core/ci/release.sh, held by Ida on card install-without-a-version, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take core/ci/release.sh --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/sync/__init__.py, held by Fay on card minutes-and-git-starts, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
+  "fault line: 3 needs on no named file, in no module, unclaimed for 206 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
+  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 101 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 1 need on core/ci/check-workflows.sh, held by Ida on card install-without-a-version, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take core/ci/check-workflows.sh --agent <you>",
+  "fault line: 1 need on core/ci/release.sh, held by Ida on card install-without-a-version, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take core/ci/release.sh --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 14 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/sync/__init__.py, held by Fay on card minutes-and-git-starts, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 12,
-  "oldest_minutes": 205.3
+  "oldest_minutes": 206.3
  },
  "open_unheld": [
   "a-file-p8-wrote-is-not-an-edit",
@@ -89,6 +89,6 @@
   "Fay",
   "Ida"
  ],
- "written": 1797102685.7,
- "written_at": "2026-12-12 19:11:25 UTC"
+ "written": 1797102747.9,
+ "written_at": "2026-12-12 19:12:27 UTC"
 }
