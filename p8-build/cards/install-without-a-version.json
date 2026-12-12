@@ -1,0 +1,11 @@
+{
+ "accept": "A stranger runs sh install.sh with no arguments, or brew install p8, and gets the newest published release rather than a 404 or 0.0.2",
+ "id": "install-without-a-version",
+ "module": "ci",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "ci"
+ ],
+ "title": "install.sh with no version installs the newest release, and the formula says which version it installs"
+}

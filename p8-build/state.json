@@ -4,8 +4,8 @@
    "agent": "Abe",
    "card": "mac-acceptance",
    "claimed": 1797096885.6,
-   "last_sign_minutes_ago": 3.0,
-   "minutes_in_hand": 88.7,
+   "last_sign_minutes_ago": 3.3,
+   "minutes_in_hand": 89.0,
    "minutes_left": null,
    "module": "ci",
    "note": "waiting on a dispatch I may not send",
@@ -21,8 +21,8 @@
    "agent": "Fay",
    "card": "minutes-and-git-starts",
    "claimed": 1797101819.888,
-   "last_sign_minutes_ago": 4.3,
-   "minutes_in_hand": 6.5,
+   "last_sign_minutes_ago": 4.6,
+   "minutes_in_hand": 6.8,
    "minutes_left": null,
    "module": "tool-record",
    "note": null,
@@ -41,8 +41,8 @@
    "agent": "Cy",
    "card": "workflows-and-single-reads",
    "claimed": 1797101585.42,
-   "last_sign_minutes_ago": 0.8,
-   "minutes_in_hand": 10.4,
+   "last_sign_minutes_ago": 1.1,
+   "minutes_in_hand": 10.7,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "committed e33d46f, verifying",
@@ -58,32 +58,34 @@
   {
    "agent": "Eli",
    "card": "culprit-and-stale-needs",
-   "minutes_ago": 2.9,
+   "minutes_ago": 3.2,
    "state": "finished"
   }
  ],
  "faults": [
-  "fault line: the card mac-acceptance has been in the hands of Abe for 88 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card mac-acceptance has been in the hands of Abe for 89 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card workflows-and-single-reads has been in the hands of Cy for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 3 needs on no named file, in no module, unclaimed for 197 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae.",
-  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 92 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>"
+  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 93 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 197.3
+  "oldest_minutes": 197.6
  },
- "open_unheld": [],
+ "open_unheld": [
+  "install-without-a-version"
+ ],
  "project": "p8-build",
  "trunk": {
   "build": null,
-  "commit": "e33d46fada0a8beb195a5af79ac411df38a158dc",
-  "subject": "tool-check: p8 check says whether the host will load the project's workflows, and a commit reads the folder once"
+  "commit": "fdfb69295927c82ae491886a9110b315056f4a8e",
+  "subject": "card: install.sh with no version installs the newest release, and the formula says which version it installs"
  },
  "working": [
   "Abe",
   "Cy",
   "Fay"
  ],
- "written": 1797102208.8,
- "written_at": "2026-12-12 19:03:28 UTC"
+ "written": 1797102228.0,
+ "written_at": "2026-12-12 19:03:47 UTC"
 }
