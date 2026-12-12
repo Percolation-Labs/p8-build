@@ -62,27 +62,6 @@
    "worked": 0.5
   },
   {
-   "agent": "Lars",
-   "card": "the-export-follows-a-rebase",
-   "claimed": 1797116261.102,
-   "last_sign_minutes_ago": 0.0,
-   "machine": 1.5,
-   "minutes_in_hand": 15.4,
-   "minutes_left": null,
-   "module": "tool-export",
-   "note": "taken back by the time budget (116 s of 90, 91 before); measuring and trimming my story, then one retry after Vera",
-   "of": 4,
-   "reason": "the module tool-stories is held by Vera",
-   "staffed": 5.9,
-   "state": "working",
-   "step": 3,
-   "surface": [
-    "tool-export",
-    "tool-heliograph"
-   ],
-   "worked": 13.9
-  },
-  {
    "agent": "coord2",
    "card": "the-skills-say-what-agents-do",
    "claimed": 1797116088.762,
@@ -127,6 +106,16 @@
    "worked": 15.8
   },
   {
+   "agent": "Lars",
+   "card": "the-export-follows-a-rebase",
+   "machine": 1.5,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 15.4,
+   "staffed": 5.9,
+   "state": "finished",
+   "worked": 13.9
+  },
+  {
    "agent": "Noa",
    "card": "the-core-tracer-names-nobody-it-cannot-prove",
    "machine": 1.3,
@@ -140,7 +129,6 @@
  "faults": [
   "fault line: the card docs-say-what-the-tool-does has been in the hands of Joss for 18 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card one-count-of-the-founding-cards has been in the hands of Joss for 18 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card the-export-follows-a-rebase has been in the hands of Lars for 15 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-skills-say-what-agents-do has been in the hands of coord2 for 18 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-suite-costs-less has been in the hands of Vera for 18 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-clause-names-its-test is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -152,6 +140,7 @@
   "fault line: the card the-schematic-holds-open-cards is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-site-reads-the-facts-once is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card work-in-scratch-is-a-sign is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 446 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 44 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/rules.json, held by Joss on card docs-say-what-the-tool-does, unclaimed for 342 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
@@ -164,7 +153,7 @@
   "fault line: 1 need on tools/p8lib/cli/__init__.py, held by coord2 on card the-skills-say-what-agents-do, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Kit on card the-budget-is-really-load-proof, unclaimed for 160 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Kit on card the-budget-is-really-load-proof, unclaimed for 37 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/export/state.py, held by Lars on card the-export-follows-a-rebase, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Vera on card the-suite-costs-less, unclaimed for 166 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 243 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, held by coord2 on card the-skills-say-what-agents-do, unclaimed for 251 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
@@ -206,9 +195,8 @@
  },
  "working": [
   "Joss",
-  "Kit",
-  "Lars"
+  "Kit"
  ],
- "written": 1797117183.4,
+ "written": 1797117183.6,
  "written_at": "2026-12-12 23:13:03 UTC"
 }
