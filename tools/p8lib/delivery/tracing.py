@@ -24,9 +24,13 @@ exit $rc
 """
 
 
-def step_script(tests: str) -> str:
-    """The shell the search runs at every commit, including the two it checks before the search starts."""
-    return STEP % {"dir": PREFIX or ".", "tests": tests, "py": sys.executable, "skip": SKIP}
+def step_script(tests: str, path: str) -> str:
+    """Write the shell the search runs at every commit, including the two it checks before the search starts. It is
+    a file and not an argument, so what Git echoes at each step is one short line and its report stays readable."""
+    with open(path, "w") as f:
+        f.write(STEP % {"dir": PREFIX or ".", "tests": tests, "py": sys.executable, "skip": SKIP})
+    os.chmod(path, 0o755)
+    return path
 
 
 def runner_missing(py: str) -> str | None:
@@ -40,7 +44,7 @@ def runner_missing(py: str) -> str | None:
 
 def ran(script: str, work: str) -> int:
     """The verdict of one commit, already checked out: 0 passed, SKIP could not be tested, anything else failed."""
-    return subprocess.run(["sh", "-c", script], cwd=work, capture_output=True).returncode
+    return subprocess.run(["sh", script], cwd=work, capture_output=True).returncode
 
 
 def skipped_commits(log: str) -> list[str]:
@@ -76,7 +80,7 @@ def undecided(out: str, left: list[str], good: str) -> str:
 def search(run: Callable[..., Done], script: str, head: str, good: str) -> None:
     """Bisect between the two commits this has already tested, and report only what it can prove."""
     run("bisect", "start", head, good)
-    done = run("bisect", "run", "sh", "-c", script)
+    done = run("bisect", "run", script)
     out = done.stdout + "\n" + done.stderr  # which stream Git writes its report to is not the same on every platform
     left = skipped_commits(run("bisect", "log").stdout)
     first = [l for l in out.splitlines() if "is the first bad commit" in l]
@@ -115,10 +119,11 @@ def trace(good: str | None, tests: str) -> None:
     os.rmdir(work)
     git("worktree", "add", "-q", "--detach", work, head)
     run: Callable[..., Done] = lambda *c: subprocess.run(["git", *c], cwd=work, capture_output=True, text=True)
-    script = step_script(tests)
+    script = step_script(tests, work + ".sh")
     try:
         if before_the_search(work, run, script, good):
             search(run, script, head, good)
     finally:
         run("bisect", "reset")
         git("worktree", "remove", "--force", work, check=False)
+        os.unlink(script)
