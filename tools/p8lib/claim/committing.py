@@ -1,9 +1,9 @@
-"""The commit: the files a card put, made into one commit, verified, and taken back when they do not pass."""
+"""The commit: the files a card put, made beside the trunk, verified, recorded on the board, and only then made the trunk."""
 from __future__ import annotations
 
 import os, sys
 
-from p8lib.gitio import Args, ROOT, ZERO, commit_at, git, identity, tip
+from p8lib.gitio import Args, P8DIR, ZERO, git, identity, tip
 from p8lib.record import Card, event, held_card
 from p8lib.delivery.blame import red_before
 from p8lib.delivery.finished import closed, put_only, returned
@@ -37,21 +37,18 @@ def refuse_unheld(a: Args, groups: dict[str, list[Change]]) -> None:
     print("p8: nothing was committed. Take the module, or commit with --leave-unowned if your work does not need these files.")
     sys.exit(4)
 
-def take_back(a: Args, new: str, before: str, v: Verdict, mine: list[str]) -> None:
-    """Move the branch back to the commit before. Nothing is lost and nothing stays staged: the working files are as
-    they were, and the files of the commit are open in the card's scratch space."""
-    moved = git("update-ref", "-m", "p8 commit taken back", "HEAD", before, new, check=False).returncode == 0
+def refuse_failed(a: Args, new: str, before: str, v: Verdict, mine: list[str]) -> None:
+    """Refuse a commit that failed from a clean copy of itself. It never reached the trunk, since the trunk moves only
+    after a commit is verified and recorded, so nothing is moved back: the record says it was taken back, the working
+    files are as they were, and the files of the commit are open in the card's scratch space."""
     event("taken_back", agent=a.agent, card=a.card, commit=new[:7], why=v.failure)
     print(v.detail)
     print(v.failure)
     red = red_before(before, v)
     if red:
         print("\n".join(red))
-    if moved:
-        print("p8: the commit %s was taken back. Your files are as you left them.%s" % (new[:7], "" if red else " Fix them and commit again."))
-        returned(a.card, mine, before)
-    else:
-        print("p8: the commit %s could not be taken back because the branch moved. It is on the trunk and it is broken." % new[:7])
+    print("p8: the commit %s was taken back before it reached the trunk. Your files are as you left them.%s" % (new[:7], "" if red else " Fix them and commit again."))
+    returned(a.card, mine, before)
     sys.exit(5)
 
 def spec(a: Args) -> str:
@@ -61,27 +58,44 @@ def spec(a: Args) -> str:
     body = "\n\n" + rest.lstrip("\n") if rest.strip() else ""
     return "%s%s\n\nCard: %s\nAgent: %s%s" % (subject, body, a.card, a.agent, "\nClauses: " + a.clauses if a.clauses else "")
 
-def commit_files(mine: list[str], msg: str, agent: str) -> None:
-    # A file whose removal is already staged is in neither the folder nor the index, so git add cannot name it.
-    # git commit can: it takes each path as the working folder has it, present or gone.
-    present = [p for p in mine if os.path.lexists(os.path.join(ROOT, p)) or not git("ls-files", "--error-unmatch", "--", p, check=False).returncode]
-    if present:
-        git("add", "--", *present)
-    git("commit", "-q", "-m", msg, "--", *mine, env=identity(agent))
+def built(mine: list[str], msg: str, agent: str, before: str) -> str:
+    """The commit of these files on top of before, made in an index of its own, so neither the trunk nor the shared
+    index moves. Each path is taken as the folder has it, present or gone."""
+    index = os.path.join(P8DIR, "index-%d" % os.getpid())
+    env = dict(identity(agent), GIT_INDEX_FILE=index)
+    try:
+        git("read-tree", *([before] if before != ZERO else ["--empty"]), env=env)
+        git("update-index", "--add", "--remove", "--", *mine, env=env)
+        tree = git("write-tree", env=env).stdout.strip()
+        return git("commit-tree", tree, *(["-p", before] if before != ZERO else []), "-m", msg, env=env).stdout.strip()
+    finally:
+        if os.path.exists(index):
+            os.remove(index)
+
+def moved_onto(a: Args, new: str, before: str, mine: list[str]) -> None:
+    """Move the trunk onto a commit the record already names, and bring the shared index in step for its files. The
+    trunk moves only from the tip the commit was made on, so a trunk that moved meanwhile takes nothing."""
+    if git("update-ref", "-m", "p8 commit", "HEAD", new, before, check=False).returncode:
+        event("taken_back", agent=a.agent, card=a.card, commit=new[:7], why="the trunk moved while it was verified")
+        returned(a.card, mine, before)
+        sys.exit("p8: the trunk moved while %s was verified, so it was not moved onto it. Your files are as you left them. Commit again." % new[:7])
+    git("reset", "-q", new, "--", *mine)
 
 def cmd_commit(a: Args) -> None:
     """Commit the files the card put inside its box, and nothing else. A file changed in place and never put is named,
     and edit.in_place decides whether the commit takes it. It refuses while a changed file sits in no
     module, in a module nobody holds, or in a module of the box that another card took first, unless --leave-unowned
     is given. A file in no module, in a nested project or in a module the card does not solely hold is never committed. The
-    commit is then checked from a clean copy of itself and taken back if that fails, unless verify.on_commit is false
-    or --no-verify is given. A commit that changes a contract other modules use opens the card of the join that builds them, once all of them are built."""
+    commit is made beside the trunk and checked from a clean copy of itself, unless verify.on_commit is false or
+    --no-verify is given. One that fails never reaches the trunk. One that passes is recorded on the board and only then
+    becomes the trunk. A commit that changes a contract other modules use opens the card of the join that builds them, once all of them are built."""
     _, card = held_card(a.card, a.agent)
     with trunk_still("%s on the card %s" % (a.agent, a.card), "commit") as waited:  # so nothing lands on a commit that may be taken back
         commit_put(a, card, waited)
 
 def commit_put(a: Args, card: Card, waited: float) -> None:
-    """Make the commit, verify it and close its files, with the trunk held still."""
+    """Make the commit, verify it, record it and only then move the trunk onto it, with the trunk held still. A command
+    stopped at any point leaves no commit on the trunk, or one the record names."""
     groups = delta(a.agent)  # the one read of the folder this command makes: every changed file under its group
     refuse_unheld(a, groups)
     holes = {c.path for c in groups["hole"]}
@@ -92,14 +106,14 @@ def commit_put(a: Args, card: Card, waited: float) -> None:
     if verifying(a):
         refuse_cheaply(mine)  # the cheapest point: a commit that cannot stand is never made [PHIL-22]
     before = tip("HEAD") or ZERO
-    commit_files(mine, spec(a), a.agent)
-    new = commit_at("HEAD")
+    new = built(mine, spec(a), a.agent, before)  # the trunk does not move until the record names what moves it
     if verifying(a):
         v = verified(a.agent, new, a.card)
         if v.failure:
-            take_back(a, new, before, v, mine)
-    head = git("rev-parse", "--short", "HEAD").stdout.strip()
-    event("commit", agent=a.agent, card=a.card, commit=head, files=len(mine), waited=waited)
+            refuse_failed(a, new, before, v, mine)
+    short = git("rev-parse", "--short", new).stdout.strip()
+    event("commit", agent=a.agent, card=a.card, commit=short, files=len(mine), waited=waited)
+    moved_onto(a, new, before, mine)
     closed(a.card, a.agent, mine)
-    print("committed %s: %d files" % (head, len(mine)))
+    print("committed %s: %d files" % (short, len(mine)))
     open_join(a, mine)

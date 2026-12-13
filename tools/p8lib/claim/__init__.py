@@ -13,6 +13,7 @@ from p8lib.claim.committing import cmd_commit as cmd_commit
 from p8lib.claim.flags import place
 from p8lib.claim.founding import card_lines, drawn, refuse_unfounded
 from p8lib.claim.parking import handed_back_line, taken_over
+from p8lib.claim.recording import refuse_unverified
 from p8lib.claim.proving import committed_tests, run_tests, say_untested, tests_of, verified_already
 from p8lib.claim.holding import fault_lines, held_elsewhere, owes_commit, refuse_done, refuse_held, take
 
@@ -156,12 +157,14 @@ def cmd_test(a: Args) -> None:
 
 def cmd_done(a: Args) -> None:
     """Close a card. It closes only when a commit carries its Card line, unless the schematic marks the card no_commit
-    with the reason, and when its contract tests ran and passed on the committed work, in a clean copy of the last
-    commit. A skipped test does not count. What p8 commit has verified on that very tree is not run again."""
+    with the reason, when the record holds a verification of the card made at or after its last commit on the trunk,
+    and when its contract tests ran and passed on the committed work, in a clean copy of the last commit. A skipped
+    test does not count. What p8 commit has verified on that very tree is not run again."""
     sha, card = held_card(a.card, a.agent)
     if owes_commit(a.card, card):
         sys.exit("p8: no commit carries 'Card: %s', so there is no work to close. Commit it with p8 commit. A card that needs no "
                  "commit says so in the schematic: \"no_commit\": \"<the reason>\". The card stays open." % a.card)
+    refuse_unverified(a.card, a.agent)
     known = verified_already(card["module"])
     rc, secs, out = (0, 0.0, known) if known else committed_tests(card["module"])
     event("test", agent=a.agent, module=card["module"], rc=rc, secs=secs)
