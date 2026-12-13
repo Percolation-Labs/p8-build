@@ -6,7 +6,7 @@
    "claimed": 1797203618.806,
    "last_sign_minutes_ago": 4.6,
    "machine": 0.0,
-   "minutes_in_hand": 34.6,
+   "minutes_in_hand": 34.7,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "verifying a commit",
@@ -18,7 +18,7 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 34.6
+   "worked": 34.7
   },
   {
    "agent": "Ula",
@@ -47,7 +47,8 @@
     "tool-sync",
     "tool-heliograph",
     "tool-export",
-    "tool-jurisdiction"
+    "tool-jurisdiction",
+    "tool-clauses"
    ],
    "worked": 5.2
   },
@@ -84,12 +85,12 @@
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 127 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, which nobody holds, unclaimed for 373 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 339 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
-  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 215 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
+  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 216 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, which nobody holds, unclaimed for 252 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, which nobody holds, unclaimed for 217 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 386 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 386 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
-  "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card stories-load-the-tool-once (Ula) works, unclaimed for 288 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
+  "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card stories-load-the-tool-once (Ula) works, unclaimed for 289 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, where card stories-load-the-tool-once (Ula) works, unclaimed for 339 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, where card stories-load-the-tool-once (Ula) works, unclaimed for 99 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card stories-load-the-tool-once (Ula) works, unclaimed for 318 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
@@ -110,7 +111,7 @@
  ],
  "needs_unclaimed": {
   "count": 37,
-  "oldest_minutes": 393.7
+  "oldest_minutes": 393.8
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -215,7 +216,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 655.5,
+   "last_sign_minutes_ago": 655.6,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -228,7 +229,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 375.0,
+   "last_sign_minutes_ago": 375.1,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -241,7 +242,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 397.7,
+   "last_sign_minutes_ago": 397.8,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -267,7 +268,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 223.1,
+   "last_sign_minutes_ago": 223.2,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -280,7 +281,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 590.3,
+   "last_sign_minutes_ago": 590.4,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -341,7 +342,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 144.5,
+   "last_sign_minutes_ago": 144.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -354,7 +355,7 @@
    "cards": [
     "contract-deltas-with-stubs"
    ],
-   "last_sign_minutes_ago": 7.5,
+   "last_sign_minutes_ago": 7.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -391,7 +392,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 555.5,
+   "last_sign_minutes_ago": 555.6,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -404,7 +405,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 566.2,
+   "last_sign_minutes_ago": 566.3,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -434,6 +435,6 @@
   "Sage",
   "Ula"
  ],
- "written": 1797205697.2,
- "written_at": "2026-12-13 23:48:17 UTC"
+ "written": 1797205699.9,
+ "written_at": "2026-12-13 23:48:19 UTC"
 }
