@@ -6,7 +6,7 @@
    "claimed": 1797182900.988,
    "last_sign_minutes_ago": 0.0,
    "machine": 5.1,
-   "minutes_in_hand": 122.6,
+   "minutes_in_hand": 122.7,
    "minutes_left": null,
    "module": "test",
    "note": "baseline runs: pre-file-lease tree and trunk 7ed7895, then the core set timing",
@@ -29,7 +29,7 @@
     "tool-claim",
     "tool-cli"
    ],
-   "worked": 117.5
+   "worked": 117.6
   },
   {
    "agent": "Lux",
@@ -37,7 +37,7 @@
    "claimed": 1797189590.687,
    "last_sign_minutes_ago": 2.3,
    "machine": 1.5,
-   "minutes_in_hand": 11.1,
+   "minutes_in_hand": 11.2,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "M7 put (verify outside the lock, overlap rule at commit and at landing); refuse_what_is_held removed; running S13/S14/S3/S22",
@@ -50,7 +50,7 @@
     "tool-delivery",
     "tool-claim"
    ],
-   "worked": 9.6
+   "worked": 9.7
   },
   {
    "agent": "Vale",
@@ -99,12 +99,12 @@
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 116 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 136 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 81 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, where card commits-verify-side-by-side (Lux) works, unclaimed for 81 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, where card commits-verify-side-by-side (Lux) works, unclaimed for 82 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/scratch.py, leased by Vale on card derived-files-are-never-held, unclaimed for 78 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card commits-verify-side-by-side (Lux) works, unclaimed for 105 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card commits-verify-side-by-side (Lux) works, unclaimed for 109 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 112 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, leased by Quin on card agents-are-measured-in-scenarios, unclaimed for 103 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 103 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, leased by Vale on card derived-files-are-never-held, unclaimed for 128 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
   "fault line: 3 agents are working and this machine can serve 2. Every wall-clock figure is 3/2 times its processor time. Park a card or raise flow.agents."
  ],
@@ -129,7 +129,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 347.2,
+   "last_sign_minutes_ago": 347.3,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -153,7 +153,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 371.4,
+   "last_sign_minutes_ago": 371.5,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -192,7 +192,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 397.9,
+   "last_sign_minutes_ago": 398.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -257,7 +257,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 374.0,
+   "last_sign_minutes_ago": 374.1,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -331,7 +331,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 59.5,
+   "last_sign_minutes_ago": 59.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -357,7 +357,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 298.2,
+   "last_sign_minutes_ago": 298.3,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -370,7 +370,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 308.9,
+   "last_sign_minutes_ago": 309.0,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -393,14 +393,14 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "5f5a2dbcf9564be41e0d9705d62e36d1c24f8247",
-  "subject": "tool-claim: a commit verifies outside the trunk lock and holds it only to move the trunk, verifying again on a new tip only when what landed meets it; a landing lets the local work's verification stand the same way"
+  "commit": "c6a8ba500c5ae9b4e75682071b6535da51f51104",
+  "subject": "tool-gitio, tool-sync: a board event that gave a lease back is replayed by taking the lease file out of the board, never by writing a blob of zeros"
  },
  "working": [
   "Lux",
   "Quin",
   "Vale"
  ],
- "written": 1797190257.6,
- "written_at": "2026-12-13 19:30:57 UTC"
+ "written": 1797190260.5,
+ "written_at": "2026-12-13 19:31:00 UTC"
 }
