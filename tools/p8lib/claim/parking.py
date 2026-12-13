@@ -73,12 +73,15 @@ def taken_over(by: str, h: Hold, now: float) -> bool:
     return True
 
 def say_what_stays_open(card: str) -> None:
-    """What a card handed back still has open, for whoever takes it next. The copies stay: a hand-back may come
-    mid-edit. They hold nobody's module, because a lease ends with the holding."""
+    """What a card handed back still has open, for whoever takes it next, and the files whose leases it keeps. The
+    copies stay: a hand-back may come mid-edit. Its leases stay on the card, so what it put keeps an owner."""
     still = sorted(ledger(card))
     if still:
-        print("%d file(s) stay open in its scratch space for whoever takes it next: %s. They hold nobody's module now."
-              % (len(still), ", ".join(still)))
+        print("%d file(s) stay open in its scratch space for whoever takes it next: %s." % (len(still), ", ".join(still)))
+    kept = sorted((read_card(card)[1] or {}).get("files") or [])
+    if kept:
+        print("the card keeps its file leases on %s, so nothing it put is left with no owner. Whoever claims it next commits them; "
+              "another card that opens one carries what was put in it." % ", ".join(kept))
 
 def refuse_while_heard(a: Args, holder: str, sign: Json) -> None:
     """Refuse a hand-back by anyone but the holder while the holder is still heard from: inside a step it declared

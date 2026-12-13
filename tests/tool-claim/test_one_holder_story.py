@@ -30,12 +30,13 @@ signal("Cy", card="another", step=1, of=2, note=""); asked()
 EARLIER = ("import os, runpy, sys, time; sys.path.insert(0, %r); then = time.time() - 150; time.time = lambda: then\n"
            "from p8lib.gitio import Args; from p8lib.record import read_card; from p8lib.claim.holding import take; from p8lib.sync import sync\n"
            "from p8lib.delivery.scratch import space\n"
+           "import p8lib.claim.asking as asking; asking.core = lambda: None\n"  # the core stamps its events with the clock, not this earlier time
            "def tool(*args):\n"
            "    sys.argv = [%r, *args]\n"
            "    try: runpy.run_path(sys.argv[0], run_name='__main__')\n"
            "    except SystemExit as stop:\n"
            "        if stop.code: raise\n"
-           "sha, c = read_card('store'); c['owner'], c['status'] = 'Ada', 'doing'\n"
+           "sha, c = read_card('store'); c['owner'], c['status'], c['files'] = 'Ada', 'doing', ['demo/store/_impl/__init__.py']\n"
            "take(Args(card='store', agent='Ada'), c, sha, 'claim', c['surface']); sync()\n"
            "tool('open', 'store', 'demo/store/_impl/words.py', '--agent', 'Ada')\n"
            "with open(os.path.join(space('store'), 'demo', 'store', '_impl', 'words.py'), 'w') as f: f.write('WORDS = 1\\n')\n"
@@ -50,7 +51,7 @@ SILENT = ("import sys; sys.path.insert(0, %r); from p8lib.gitio import Args; fro
 
 
 def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
-    """HOLD-1: a module has one holder at a time: claim and extend refuse a module that a card in play holds, and say who holds it.
+    """HOLD-7: a file has one holder at a time: a card claims a module another card works in, and p8 open refuses a file another card has open, saying who holds it.
     With HOLD-2, a nested project's files are never an outer card's, HOLD-3, a card with no commit does not close, and BACK-1,
     the one escape from the rule: a card whose holder gave no sign past the target is handed back and its modules are free,
     which with BACK-2 holds too for one that said what blocks it and then stopped. With LEASE-2,
@@ -65,8 +66,11 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     git(a, "add", "-A"); git(a, "commit", "-q", "-m", "design the shop inside")
     p8(a, "init-board")
     p8(a, "claim", "root", "--agent", "Cy")
-    r = run(a, "claim", "store", "--agent", "Ada")  # HOLD-1: the wide card holds the module, so its own card cannot be taken too
-    assert r.returncode == 3 and "occupied: the module store is held by Cy on card root" in r.stdout and "p8 need <path> --agent Ada" in r.stdout
+    p8(a, "open", "root", "demo/store/_impl/__init__.py", "--agent", "Cy")
+    assert "claimed store" in p8(a, "claim", "store", "--agent", "Ada")  # HOLD-7: the wide card works in the module, and its own card is taken too
+    r = run(a, "open", "store", "demo/store/_impl/__init__.py", "--agent", "Ada")  # but the file Cy has open is Cy's
+    assert r.returncode == 3 and "occupied: the file demo/store/_impl/__init__.py is held by Cy on card root" in r.stdout
+    p8(a, "hand-back", "store", "--agent", "Ada", "--why", "Cy has the file")
     r = run(a, "done", "root", "--agent", "Cy")  # HOLD-3: nothing was committed on the card, so there is nothing to close
     assert r.returncode == 1 and "no commit carries 'Card: root'" in r.stderr and "root               doing" in p8(a, "board")
     p8(shop, "claim", "stock", "--agent", "Dee")  # HOLD-2: the shop's own card holds the shop's files
@@ -93,22 +97,22 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
             "silent for 26 minutes.") in out
     # LEASE-2: a lease runs out on silence alone, and is taken when the next agent wants the module, never on a timer
     p8(a, "hand-back", "root", "--agent", "Dov", "--why", "Cy picks it up again")
-    p8(a, "claim", "root", "--agent", "Cy")
-    r = run(a, "claim", "store", "--agent", "Ada")  # Cy has just been heard from, so its lease holds and the module is its own
-    assert r.returncode == 3 and "occupied: the module store is held by Cy on card root, last heard from" in r.stdout
+    p8(a, "claim", "root", "--agent", "Cy"); p8(a, "claim", "store", "--agent", "Ada")
+    r = run(a, "open", "store", "demo/store/_impl/__init__.py", "--agent", "Ada")  # Cy has just been heard from, so its lease holds and the file is its own
+    assert r.returncode == 3 and "occupied: the file demo/store/_impl/__init__.py is held by Cy on card root, last heard from" in r.stdout
     # LEASE-2: an edit in the scratch space, a flash and a try are signs, so a lease is neither silent nor taken after one
     p8(a, "open", "root", "examples/README.md", "--agent", "Cy")
     p8(a, "try", "root", "--agent", "Cy")
     took = subprocess.run([sys.executable, "-c", TAKEN], cwd=a, capture_output=True, text=True, env=ENV).stdout.splitlines()  # as it stands past the lease
     assert took[:3] == ["True", "working False", "working False"]  # only the try is left, then a copy saved a minute before, then only a flash
     assert "took over an expired lease: its lease ran out: Cy was silent on it" in took[3] and took[-1] == "silent True"
-    assert "the card root is open and in nobody's hands" in p8(a, "board")  # the card went back to the board, its modules with it
-    assert "claimed store" in p8(a, "claim", "store", "--agent", "Ada")  # and the module Ada wanted is free
+    assert "root               open   -" in p8(a, "board")  # the card went back to the board
+    assert "the file demo/store/_impl/__init__.py to store." in p8(a, "open", "store", "demo/store/_impl/__init__.py", "--agent", "Ada")  # and carries the file Ada wanted
     quiet_on_another_clone(tmp_path)
 
 
 def quiet_on_another_clone(tmp_path) -> None:
-    """LEASE-4, part of the one-holder story: an extend asks for a module through the same decision as a claim, so a
+    """LEASE-4, part of the one-holder story: an open asks for a file through the same decision as a claim, so a
     holder silent past flow.lease_minutes gives it up to an extend on another clone at once, and a holder still heard
     from keeps it. Where the core came with the tool it also closes the silent card whose work is in (CLI-2) and says
     when a running lease runs out (CLI-3). With LEASE-7, the holder whose card was taken is told so on its next command
@@ -120,15 +124,17 @@ def quiet_on_another_clone(tmp_path) -> None:
     core = subprocess.run([sys.executable, "-c", CORE], cwd=a, capture_output=True, text=True, env=ENV).stdout.strip() == "True"
     subprocess.run([sys.executable, "-c", EARLIER], cwd=a, capture_output=True, text=True, env=ENV, check=True)
     git(a, "push", "-q", "--no-verify", "origin", "main")
-    p8(a, "claim", "api", "--agent", "Cy")  # Cy is heard from now
+    p8(a, "claim", "api", "--agent", "Cy"); p8(a, "open", "api", "demo/api/_impl/__init__.py", "--agent", "Cy")  # Cy is heard from now
     b = os.path.join(str(tmp_path), "two", "b")
     git(os.path.dirname(b), "clone", "-q", "origin.git", b)
     p8(b, "claim", "orders", "--agent", "Bram")
-    r = run(b, "extend", "orders", "api", "--agent", "Bram", "--why", "orders posts to the api")
-    assert r.returncode == 3 and "occupied: the module api is held by Cy on card api, last heard from 0 minutes ago" in r.stdout
+    p8(b, "extend", "orders", "api", "--agent", "Bram", "--why", "orders posts to the api")
+    r = run(b, "open", "orders", "demo/api/_impl/__init__.py", "--agent", "Bram")
+    assert r.returncode == 3 and "occupied: the file demo/api/_impl/__init__.py is held by Cy on card api, last heard from 0 minutes ago" in r.stdout
     assert "Its lease runs out in 1 minute, at " in r.stdout or not core
-    out = p8(b, "extend", "orders", "store", "--agent", "Bram", "--why", "orders reads the store")  # granted at once, asked once
-    assert "demo/store/" in out and ("closed store for Ada: its work is in" in out if core else "took over an expired lease" in out)
+    assert "demo/store/" in p8(b, "extend", "orders", "store", "--agent", "Bram", "--why", "orders reads the store")
+    out = p8(b, "open", "orders", "demo/store/_impl/__init__.py", "--agent", "Bram")  # granted at once, asked once
+    assert ("closed store for Ada: its work is in" in out if core else "took over an expired lease" in out)
     p8(a, "sync")
     for clone in (a, b):
         assert ("store              done   Ada" if core else "store              open   -") in p8(clone, "board", "--all")

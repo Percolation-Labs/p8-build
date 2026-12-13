@@ -10,13 +10,15 @@ def test_delta_shows_where_every_changed_file_falls(tmp_path):
     a = designed(tmp_path, "store,orders,api")
     p8(a, "claim", "store", "--agent", "Ada")
     p8(a, "claim", "orders", "--agent", "Bram")
-    # SRF-1: an agent grows its box only with p8 extend, granted at once when no other card in play holds that surface.
+    # SRF-15: an agent grows where it may work only with p8 extend, granted at once, since a module is shared and only files and contracts are held.
     # Merged here: both stories catch a file taken for the wrong card, the extension by moving a module and delta by showing where each file falls.
     out = p8(a, "extend", "store", "api", "--agent", "Ada", "--why", "the store needs a route to seed it")
     assert "demo/api/" in out and "tests/api/" in out  # granted at once, and the box is the modules' homes
     assert "module api, card store, held by Ada" in p8(a, "who", "demo/api/_impl/__init__.py")
-    r = run(a, "extend", "store", "orders", "--agent", "Ada", "--why", "wanted to fix orders")
-    assert r.returncode == 3 and "occupied: the module orders is held by Bram on card orders" in r.stdout and "p8 need <path> --agent Ada" in r.stdout
+    p8(a, "open", "orders", "tests/orders/__init__.py", "--agent", "Bram")
+    assert "extended store into the module orders" in p8(a, "extend", "store", "orders", "--agent", "Ada", "--why", "wanted to fix orders")
+    r = run(a, "open", "store", "tests/orders/__init__.py", "--agent", "Ada")  # Bram's open file is his: the lease refuses it at once
+    assert r.returncode == 3 and "occupied: the file tests/orders/__init__.py is held by Bram on card orders" in r.stdout and "Its lease runs out in" in r.stdout
     r = run(a, "extend", "store", "demo/api/x.py", "--agent", "Ada", "--why", "a path is not a module")
     assert r.returncode == 1 and "takes a module, never a path" in r.stderr  # SRF-9
     p8(a, "init-board")

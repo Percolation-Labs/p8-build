@@ -50,6 +50,8 @@ tagged Event by kind
     holder : string
     module : string optional
     wanted : string optional
+    # The file an open was refused on.
+    path : string optional
     # Minutes the holder's lease had left when the ask was refused.
     left : float optional
   case extend
@@ -66,6 +68,18 @@ tagged Event by kind
     card : string
     agent : string optional
     why : string optional
+  # p8 open granted the card a file lease on each of these files, and a put a contract lease on each of these modules.
+  case lease
+    agent : string
+    card : string
+    files : list string
+    contracts : list string optional
+  # A commit or a drop gave the card's file leases on these files back.
+  case release
+    agent : string
+    card : string
+    files : list string
+    why : string
   case rebox
     card : string
   case waiting

@@ -9,9 +9,9 @@ BUILD = '"""%s."""\n\n\ndef build() -> object:\n    """The %s."""\n    return ob
 
 SILENT = ("import sys, time; sys.path.insert(0, %r); then = time.time() - 150; time.time = lambda: then\n"
           "from p8lib.gitio import Args; from p8lib.record import read_card; from p8lib.claim.holding import take; from p8lib.sync import sync\n"
-          "sha, c = read_card('store'); c['owner'], c['status'] = 'Ada', 'doing'\n"
+          "sha, c = read_card('store'); c['owner'], c['status'], c['files'] = 'Ada', 'doing', ['demo/store/_impl/words.py']\n"
           "take(Args(card='store', agent='Ada'), c, sha, 'claim', c['surface']); sync()"
-          % os.path.dirname(P8))  # Ada claims store two and a half minutes ago, then says nothing
+          % os.path.dirname(P8))  # Ada claims store with a file open two and a half minutes ago, then says nothing
 
 
 def scratch(a: str, card: str, path: str, text: str | None = None) -> str:
@@ -29,8 +29,8 @@ def passes(a: str, *cmd: str) -> bool:
 
 def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
     """TXN-1: an agent edits in its card's scratch space, and p8 put brings every finished file into the shared folder in one step.
-    With TXN-15, only the one holder of a file's module puts it: a put asks the lease for each module its card lacks, opening only copies,
-    and a shared file that changed since it was opened stops the put. With LEASE-5, that ask hands over a silent holder's module on another clone.
+    With TXN-16, only the one holder of a file puts it: p8 open asks the lease for the file before it copies anything, so a file
+    another card has open is refused at open, and a shared file that changed since it was opened stops the put. With LEASE-5, that ask hands over a silent holder's module on another clone.
     With TXN-11, a file a p8 command wrote counts as put, and with TXN-12, a commit prints the p8 open line for the files it closed."""
     a = designed(tmp_path, "store,orders")
     impl, words, theirs = "demo/store/_impl/__init__.py", "demo/store/_impl/words.py", "demo/orders/_impl/__init__.py"
@@ -44,11 +44,10 @@ def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
     scratch(a, "store", words, 'WORDS: list[str] = ["finished"]\n')
     p8(a, "try", "store", "--agent", "Ada", "--", sys.executable, "-B", "-c", "from demo.store._impl import build; open('said', 'w').write(build()[0])")
     assert open(os.path.join(a, ".git", "p8", "view", "store", "said")).read() == "finished"  # finished in her view, and still not in the shared folder
-    assert "held now by Bob on card orders" in p8(a, "open", "store", theirs, "--agent", "Ada")  # TXN-15: opening only copies
-    scratch(a, "store", theirs, "ADA = 1\n")
-    r = run(a, "put", "store", "--agent", "Ada")  # the put asks the lease, and Bob was heard from on his card just now
-    assert r.returncode == 3 and "held by Bob on card orders" in r.stdout and "nothing was put" in r.stdout and not os.path.exists(os.path.join(a, theirs))
-    p8(a, "drop", "store", theirs, "--agent", "Ada")
+    p8(a, "open", "orders", theirs, "--agent", "Bob")
+    r = run(a, "open", "store", theirs, "--agent", "Ada")  # TXN-16: the open asks the lease, and Bob has that file open and was heard from just now
+    assert r.returncode == 3 and "occupied: the file %s is held by Bob on card orders" % theirs in r.stdout and "Its lease runs out in" in r.stdout
+    assert not os.path.exists(os.path.join(a, ".git", "p8", "scratch", "store", theirs))  # refused whole: nothing was copied
     assert "put 2 files into the shared folder in one step" in p8(a, "put", "store", "--agent", "Ada")
     assert passes(a) and not [f for f in os.listdir(os.path.join(a, "demo", "store", "_impl")) if ".p8-" in f]
     scratch(a, "store", words, 'WORDS: list[str] = ["finished", "again"]\n')
@@ -81,8 +80,8 @@ def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
 
 
 def quiet_on_another_clone(tmp_path) -> None:
-    """LEASE-5, part of the transaction story: p8 put asks for a module through the same decision as claim and extend,
-    so a holder silent past flow.lease_minutes on another clone gives it up on that one put."""
+    """LEASE-5, part of the transaction story: p8 open asks for a file through the same decision as a claim, so a
+    holder silent past flow.lease_minutes on another clone gives it up on that one open."""
     a = designed(os.path.join(str(tmp_path), "two"), "store,orders", origin=True)
     p8(a, "set", "flow.lease_minutes", "1")
     git(a, "commit", "-q", "-am", "a lease of one minute"); git(a, "push", "-q", "--no-verify", "origin", "main")
@@ -92,12 +91,13 @@ def quiet_on_another_clone(tmp_path) -> None:
     git(os.path.dirname(b), "clone", "-q", "origin.git", b)
     p8(b, "claim", "orders", "--agent", "Bob")
     ours, theirs = "demo/orders/_impl/words.py", "demo/store/_impl/words.py"
-    p8(b, "open", "orders", ours, theirs, "--agent", "Bob")
+    opened = p8(b, "open", "orders", ours, theirs, "--agent", "Bob")  # one ask, granted at once: Ada's lease on the file ran out
+    assert "took over an expired lease" in opened and "the file %s to orders." % theirs in opened
     scratch(b, "orders", ours, "WORDS = 1\n")
     assert "put 1 files" in p8(b, "put", "orders", "--agent", "Bob")  # the card holds a file it put under the neighbour
     scratch(b, "orders", theirs, "WORDS = 2\n")
-    out = p8(b, "put", "orders", "--agent", "Bob")  # one ask, granted at once
-    assert "took over an expired lease" in out and "put 1 files" in out and open(os.path.join(b, theirs)).read() == "WORDS = 2\n"
+    out = p8(b, "put", "orders", "--agent", "Bob")
+    assert "put 1 files" in out and open(os.path.join(b, theirs)).read() == "WORDS = 2\n"
     p8(a, "sync")
     for clone in (a, b):
         assert "store              open   -" in p8(clone, "board", "--all")

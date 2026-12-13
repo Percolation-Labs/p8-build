@@ -1,18 +1,29 @@
-type hold = { module_ : string; card : string; holder : string }
+type thing = File of string | Contract of string
+
+type by = In_hand | Kept
+
+type hold = { thing : thing; card : string; holder : string; by : by }
 
 type seen = { events : Git.event list; flashes : Flash_types.flash list; worked : (string * float) list; carried : string list }
 
-type outcome = Handed_back | Closed
+type outcome = Handed_back | Closed | Carried
 
 type verdict = Granted | Taken_over of (hold * outcome) list | Refused of (hold * float option) list
 
+let listed = Option.value ~default:[]
+
+(* What a card holds: in hand, its files and its contracts; handed back open, the files it kept; otherwise nothing. *)
 let holds_of (c : Card_types.card) : hold list =
-  match (c.status, c.owner) with
-  | Card_types.Doing, Some holder when holder <> "" -> List.map (fun m -> { module_ = m; card = c.id; holder }) c.surface
-  | (Card_types.Doing | Open | Waiting | Done | Parked), _ -> []
+  let make by holder thing = { thing; card = c.id; holder; by } in
+  let files = List.map (fun p -> File p) (listed c.files) in
+  match (c.status, c.owner, c.handed_back) with
+  | Card_types.Doing, Some holder, _ when holder <> "" ->
+      List.map (make In_hand holder) (files @ List.map (fun m -> Contract m) (listed c.contract))
+  | Card_types.Open, _, Some (b : Card_types.handback) -> List.map (make Kept b.held_by) files
+  | (Card_types.Doing | Open | Waiting | Done | Parked), _, _ -> []
 
 let holds (cards : Card_types.card list) : hold list =
-  List.concat_map holds_of cards |> List.sort (fun a b -> compare (a.card, a.module_) (b.card, b.module_))
+  List.concat_map holds_of cards |> List.sort (fun a b -> compare (a.card, a.thing) (b.card, b.thing))
 
 let flash_time (holder : string) (card : string) (f : Flash_types.flash) : float option =
   if f.agent = holder && f.card = card then Some f.t else None
@@ -51,18 +62,24 @@ let left (seen : seen) ~(now : float) ~(term : float) ~(cap : float) (h : hold) 
       let minutes = Float.max by_silence by_step in
       if minutes < 0. then Run_out else Runs_for minutes
 
-let in_the_way (holds : hold list) ~(card : string) (modules : string list) : hold list =
-  List.concat_map (fun m -> List.filter (fun h -> h.module_ = m && h.card <> card) holds) modules
+let in_the_way (holds : hold list) ~(card : string) (things : thing list) : hold list =
+  List.concat_map (fun t -> List.filter (fun h -> h.thing = t && h.card <> card) holds) things
 
 let running (seen : seen) ~(now : float) ~(term : float) ~(cap : float) (h : hold) : (hold * float option) option =
-  match left seen ~now ~term ~cap h with Runs_for m -> Some (h, Some m) | Not_started -> Some (h, None) | Run_out -> None
+  match (h.by, left seen ~now ~term ~cap h) with
+  | Kept, _ | In_hand, Run_out -> None
+  | In_hand, Runs_for m -> Some (h, Some m)
+  | In_hand, Not_started -> Some (h, None)
+
+let outcome (seen : seen) (h : hold) : outcome =
+  match h.by with Kept -> Carried | In_hand -> if closable seen h.card then Closed else Handed_back
 
 let ask ?step_cap_minutes ~(now : float) ~(term_minutes : int) (seen : seen) ~(holds : hold list) ~(card : string)
-    ~(modules : string list) : verdict =
+    ~(things : thing list) : verdict =
   let term = float_of_int term_minutes in
   let cap = float_of_int (Option.value step_cap_minutes ~default:(4 * term_minutes)) in
-  let found = in_the_way holds ~card modules in
+  let found = in_the_way holds ~card things in
   let still = List.filter_map (running seen ~now ~term ~cap) found in
   if found = [] then Granted
   else if still <> [] then Refused still
-  else Taken_over (List.map (fun h -> (h, if closable seen h.card then Closed else Handed_back)) found)
+  else Taken_over (List.map (fun h -> (h, outcome seen h)) found)

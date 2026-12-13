@@ -8,8 +8,9 @@ from p8lib.gitio import Args, P8DIR, PROJECT, ROOT, git, tip
 from p8lib.record import Card, event, held_card
 from p8lib.settings import setting
 from p8lib.check.caps import over_the_caps
-from p8lib.jurisdiction import changed_paths, in_box, lost_to, module_of_path, owner_of
+from p8lib.jurisdiction import changed_paths, in_box, module_of_path, owner_of
 from p8lib.delivery.landing import Arrival, hashes, land, landing
+from p8lib.delivery.contracts import contracts_changed
 
 SCRATCH = os.path.join(P8DIR, "scratch")
 
@@ -75,20 +76,14 @@ def in_place() -> str:
     return found
 
 def not_held(cid: str, card: Card, paths: list[str]) -> list[str]:
-    """One line for each file this card may not write: in no module, in a module outside its surface, or in a module
-    another card took first. Only the one holder of a file's module writes it."""
-    every = cards()
-    doing = {k: c for k, c in every.items() if c.get("status") == "doing"}
-    lost = lost_to(cid, every)
+    """One line for each file this card may not write: in no module, or in a module outside its surface. Who holds a
+    file is not judged here: that is the one decision of the lease, which p8 open asks before it copies anything."""
     out: list[str] = []
     for p in paths:
-        module = module_of_path(p)
-        other, holder = owner_of(p, {k: c for k, c in doing.items() if k != cid}) if module else (None, None)
-        if module is None:
+        if module_of_path(p) is None:
             out.append("%s: in no module, so no card can hold it" % p)
-        elif module in lost or not in_box(p, card):
-            held = "held by %s on card %s" % (holder, other) if other else "which your card does not hold"
-            out.append("%s: in the module %s, %s" % (p, module, held))
+        elif not in_box(p, card):
+            out.append("%s: in the module %s, which your card does not hold" % (p, module_of_path(p)))
     return out
 
 def wanted(card: Card, paths: list[str]) -> list[str]:
@@ -131,6 +126,16 @@ def ask_lease(a: Args, card: Card, book: dict[str, Open]) -> Card:
             raise
     return held_card(a.card, a.agent)[1] if changed else card
 
+def ask_contracts(a: Args, book: dict[str, Open]) -> None:
+    """Before a put, ask for the contract lease of each module whose contract a changed file changes: an .mli diff, a
+    public name changed or removed, or the module's schematic entry. A refusal names the contract holder and ends the
+    put with status 3, nothing put. A change behind the contract needs only its file leases."""
+    from p8lib.claim.asking import lease
+    mods = contracts_changed({p: book[p].base for p in book}, space(a.card))
+    if mods:
+        print("this put changes the contract of %s, so it asks for the contract lease." % ", ".join(mods))
+        lease(a, [], mods)
+
 def refuse(a: Args, lines: list[str], what: str) -> None:
     """Say why nothing was done, record it and end with status 4."""
     for line in lines:
@@ -153,7 +158,10 @@ def cmd_open(a: Args) -> None:
     if bad:
         refuse(a, bad, "opened")
     say_wanted(card, paths)
-    book, found, loose = ledger(a.card), hashes(paths), set(changed_paths())
+    book = ledger(a.card)
+    from p8lib.claim.asking import lease  # asked here, not at the top: p8lib.claim imports this module for release
+    granted = lease(a, [p for p in paths if p not in book], later=True)  # the one decision; a refusal ends it with status 3, nothing copied
+    found, loose = hashes(paths), set(changed_paths())
     for p in paths:
         there = os.path.join(space(a.card), p)
         if p in book:
@@ -166,6 +174,7 @@ def cmd_open(a: Args) -> None:
         book[p] = Open(found[p], found[p] if p in loose else None)
         print("%s  %s" % ("opened" if found[p] else "new   ", there))
     keep(a.card, book)
+    sys.stdout.write(granted)
     print("Edit there. Run it over everyone's finished files: p8 try %s --agent %s -- <command>" % (a.card, a.agent))
     print("Put it in the shared folder in one step: p8 put %s --agent %s" % (a.card, a.agent))
 
@@ -181,6 +190,8 @@ def cmd_drop(a: Args) -> None:
             os.unlink(os.path.join(space(a.card), p))
         print("dropped  %s" % p)
     keep(a.card, book)
+    from p8lib.claim.asking import release as give_back
+    give_back(a, [os.path.normpath(p) for p in a.paths], "dropped")
 
 def arrivals(card: str, moving: list[str]) -> list[Arrival]:
     """The files a put carries, read from the scratch space. A file deleted there leaves the shared folder."""
@@ -216,6 +227,7 @@ def cmd_put(a: Args) -> None:
     _, card = held_card(a.card, a.agent)
     book = ledger(a.card)
     card = ask_lease(a, card, book)
+    ask_contracts(a, book)
     with landing():
         mine, shared = hashes(list(book), space(a.card)), hashes(list(book))
         moving = [p for p in book if mine[p] != book[p].base]

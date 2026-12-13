@@ -154,6 +154,6 @@ let main argv =
   match (Array.to_list argv, Registry.entries ()) with
   | exception Invalid_argument e -> prerr_endline ("p8b: " ^ e); 2
   | _ :: args, entries when help_asked args -> print_string (usage entries); 0
-  | _ :: (("claim" | "extend") :: _ as args), _ -> ask args
+  | _ :: (("claim" | "extend" | "open" | "release") :: _ as args), _ -> ask args
   | _ :: args, entries -> run entries args
   | [], _ -> 2

@@ -36,19 +36,23 @@ let cli_tests () =
 (* CLI-3: a refusal says when each running lease runs out, so nobody asks in a loop. *)
 let refusal_tests () =
   let seen = { Lease.events = []; flashes = [ { Flash_types.agent = "Ada"; card = "store"; t = 0.; step = 1; of_ = 2; note = "n" } ]; worked = []; carried = [] } in
-  let hold = { Lease.module_ = "store"; card = "store"; holder = "Ada" } in
+  let hold = { Lease.thing = Lease.File "src/store/store.ml"; card = "store"; holder = "Ada"; by = Lease.In_hand } in
   let said = Asking.refusal seen ~now:600. (hold, Some 14.2) in
   check "CLI-3 a refusal names the holder, when it was last heard from, and the minutes and time its lease runs out"
-    (has "occupied: the module store is held by Ada on card store, last heard from 10 minutes ago." said
+    (has "occupied: the file src/store/store.ml is held by Ada on card store, last heard from 10 minutes ago." said
     && has "Its lease runs out in 15 minutes, at 00:24 UTC" said);
   check "CLI-3 a lease whose holder was never heard from has not started to run"
     (has "not yet heard from on that card" (Asking.refusal { seen with flashes = [] } ~now:600. (hold, None)));
   check "an ask reads its card, its module and who asks, and refuses an extension without a reason"
     (Asking.parse [ "extend"; "orders"; "store"; "--agent"; "Bram"; "--why"; "w"; "--worked"; "store=5";
                     "--state-by"; "/usr/bin/python3"; "--state-by"; "/opt/p8/tools/p8.py" ]
-     = Ok (".", { Asking.card = "orders"; agent = "Bram"; module_ = Some "store"; why = "w"; worked = [ ("store", 5.) ];
+     = Ok (".", { Asking_words.card = "orders"; agent = "Bram"; want = Extend { module_ = "store"; why = "w" }; worked = [ ("store", 5.) ];
                   state_by = [ "/usr/bin/python3"; "/opt/p8/tools/p8.py" ] })
     && Result.is_error (Asking.parse [ "extend"; "orders"; "store"; "--agent"; "Bram" ]));
+  check "an open reads each file and contract it leases, in order, and refuses one that names none"
+    (Result.map (fun (_, (a : Asking.ask)) -> a.want) (Asking.parse [ "open"; "orders"; "--agent"; "Bram"; "--file"; "a.ml"; "--contract"; "store"; "--file"; "b.ml" ])
+     = Ok (Asking_words.Lease [ Lease.File "a.ml"; Lease.File "b.ml"; Lease.Contract "store" ])
+    && Result.is_error (Asking.parse [ "open"; "orders"; "--agent"; "Bram" ]));
   check "flow.lease_minutes is read, 25 when it is not a positive whole number"
     (Asking.term (`Assoc [ ("flow", `Assoc [ ("lease_minutes", `Int 1) ]) ]) = 1 && Asking.term (`Assoc []) = 25)
 
@@ -63,7 +67,7 @@ let project_at url =
   let card : Card_types.card =
     { id = "stock"; module_ = "stock"; title = "Build stock"; accept = None; owner = None; status = Open; surface = [ "stock" ]; extended = None;
       handed_back = None; closed_by = None; opened_for = None; resumed = None; waits_on = None; waits_why = None; box = None; do_ = None;
-      rule = None; no_commit = None }
+      rule = None; no_commit = None; files = None; contract = None }
   in
   let opened = { Board.author = "p8"; body = Event_types.Note { agent = "p8"; text = ""; to_ = None; card = None }; say = "stock opened" } in
   ignore (Board.write_card root ~project:"shop" ~blob:None card opened);

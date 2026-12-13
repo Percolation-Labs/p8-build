@@ -1,4 +1,4 @@
-"""One holder for each module: what a claim, an extension, a commit and a closing card owe to that rule."""
+"""One holder for each file and each contract: what a claim, an extension, a commit and a closing card owe to that rule."""
 from __future__ import annotations
 
 import json, sys, time
@@ -6,7 +6,7 @@ import json, sys, time
 from p8lib.gitio import Args, Json, blob_at, git
 from p8lib.record import Card, all_cards, card_path, record
 from p8lib.settings import raw_config
-from p8lib.jurisdiction import Hold, lost_to, module_of_path, overlaps
+from p8lib.jurisdiction import Hold, leased, lost_to, module_of_path, overlaps
 from p8lib.claim.signs import declared_step, silent_minutes
 from p8lib.claim.recording import landed
 
@@ -64,29 +64,32 @@ def take(a: Args, card: Card, sha: str | None, kind: str, modules: list[str], **
                   _guard=lambda t: blob_at(t, path) == sha and not held_elsewhere(a.card, modules, all_cards()))
 
 def fault_lines(cards: dict[str, Card], only: str | None = None) -> list[str]:
-    """One line for each module with more than one holder, or only those that touch one card. The board can hold
-    such an overlap from before the rule, or from two devices that claimed apart."""
+    """One line for each file more than one card leases, or only those that touch one card. The lease decides once,
+    so only a board written apart on two devices can hold such an overlap."""
     out: list[str] = []
-    for m, hs in sorted(overlaps(cards).items()):
+    for p, hs in sorted(overlaps(cards).items()):
         if only is None or any(h.card == only for h in hs):
             rest = ", ".join("%s on card %s" % (h.holder, h.card) for h in hs[1:])
-            out.append("fault line: the module %s has %d holders. %s took it first on card %s and commits it. %s cannot commit it "
-                       "and asks with p8 need." % (m, len(hs), hs[0].holder, hs[0].card, rest))
+            out.append("fault line: the file %s has %d holders. %s leased it first on card %s and commits it. %s cannot commit it "
+                       "and asks with p8 need." % (p, len(hs), hs[0].holder, hs[0].card, rest))
     return out
 
 def solely_held(a: Args, paths: list[str]) -> list[str]:
-    """The files of a card's box that its commit may take: those in modules the card alone holds. A file in a
-    module another card took first is named and stops the commit, unless the agent said to leave such files."""
-    lost = lost_to(a.card, all_cards())
-    theirs = [p for p in paths if module_of_path(p) in lost]
+    """The files of a card's box that its commit may take: those no other card leases. Two cards work in one module
+    on files apart, so a file another card leases is its work, and this commit leaves it where it is. A file this card
+    leases that another card leased first is named and stops the commit, unless the agent said to leave such files."""
+    cards = all_cards()
+    lost = lost_to(a.card, cards)
+    others = {p for k, c in cards.items() if k != a.card for p in leased(c)}
+    theirs = [p for p in paths if p in lost]
     for p in theirs:
-        h = lost[module_of_path(p) or ""]
-        print("%s: the module %s was taken first by %s on card %s, not committed" % (p, h.module, h.holder, h.card))
+        h = lost[p]
+        print("%s: leased first by %s on card %s, not committed" % (p, h.holder, h.card))
         print('    ask for it: p8 need %s --agent %s --why "..."' % (p, a.agent))
     if theirs and not a.leave_unowned:
-        print("p8: nothing was committed. A module has one holder at a time. Commit with --leave-unowned if your work does not need these files.")
+        print("p8: nothing was committed. A file has one holder at a time. Commit with --leave-unowned if your work does not need these files.")
         sys.exit(4)
-    return [p for p in paths if p not in theirs]
+    return [p for p in paths if p not in theirs and p not in others]
 
 def owes_commit(cid: str, card: Card) -> bool:
     """Whether a card may not close yet: no commit carries its Card line, and the design did not mark it no_commit."""
