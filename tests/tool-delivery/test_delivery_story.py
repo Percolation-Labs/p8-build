@@ -76,8 +76,8 @@ def test_a_break_is_traced_to_its_commit(tmp_path, monkeypatch):
                       ("def build() -> object:\n    return object()\n\n\nX = 1\n", "store: harmless"),
                       ("def builder() -> object:\n    return object()\n", "store: renamed by mistake"),
                       ("def builder() -> object:\n    return object()\n\n\nY = 2\n", "store: later work")):
-        put(a, "store", "Ada", {impl: body})
-        p8(a, "commit", "store", "--agent", "Ada", "-m", msg)
+        put(a, "store", "Ada", {impl: body})  # the search needs the commits, and BLD-15 needs only the last one verified
+        p8(a, "commit", "store", "--agent", "Ada", "-m", msg, *([] if msg == "store: later work" else ["--no-verify"]))
     assert '"card": "store"' in p8(a, "hear", "--kind", "verified", "--last", "1")  # BLD-15: not words, which she took last
     out = p8(a, "find-break", "--good", "HEAD~3")
     assert "store: renamed by mistake" in out and "Agent: Ada" in out and "Card: store" in out
