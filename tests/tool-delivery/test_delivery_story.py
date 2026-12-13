@@ -8,7 +8,8 @@ from story_kit import adr, designed, ENV, git, P8, p8, put, run, schematic, stat
 def test_settings_are_enforced(tmp_path):
     """STORY-4: a setting is a choice the team makes and the tool enforces, starting with pull requests.
     With VFY-5: a story is owed by the modules its first line says it proves, and may not name one it never calls.
-    With VFY-4: under verify.mode surface a commit runs only the tests of the modules it touched, a delivery those of their users one arrow away too, and none twice on the same content."""
+    With VFY-4: under verify.mode surface a commit runs only the tests of the modules it touched, a delivery those of their users one arrow away too, and none twice on the same content.
+    With VFY-9: a delivery owes the users' stories only of the modules whose face the change moved."""
     a = designed(tmp_path, origin=True)  # the first push creates main and is allowed
     assert "delivery.pull_requests = true" in p8(a, "settings")
     before = subprocess.run(["git", "ls-remote", "origin"], cwd=a, capture_output=True, text=True).stdout
@@ -43,6 +44,14 @@ def test_settings_are_enforced(tmp_path):
     said = subprocess.run([sys.executable, "-c", ask], cwd=a, capture_output=True, text=True, env=ENV)
     # VFY-5: a story that declares b on its first line is owed by a commit to b and by a delivery of a, b's user, and not by a commit to a
     assert said.stdout.strip() == "['tests/a/test_a.py'] ['tests/a/test_a.py', 'tests/b/test_b.py', 'tests/c/test_c.py'] ['tests/b/test_b.py', 'tests/c/test_c.py'] []", said.stdout + said.stderr
+    ask = ("import sys; sys.path.insert(0, %r); from p8lib.delivery.surface import decide; from p8lib.delivery.interface import faces; "  # VFY-9: behind an unchanged face a delivery owes no user's story
+           "s = {'modules': [{'id': 'a', 'homes': ['a', 'tests/a']}, {'id': 'b', 'homes': ['b', 'tests/b']}], 'arrows': [['b', 'a']]}; "
+           "f = {'a/x.py': '1', 'b/y.py': '2', 'tests/a/test_a.py': '3', 'tests/b/test_b.py': '4'}; "
+           "t = {'base': 'def f(x):\\n    return 1\\n', 'body': 'def f(x):\\n    return 2\\n', 'args': 'def f(x, y):\\n    return 1\\n'}; "
+           "seen = [faces(['a/x.py'], {'a/x.py': 'a'}, lambda p, side: t['base'] if side == 'base' else t[k], set(f)) for k in ('body', 'args')]; "
+           "print(seen, decide('surface', 'delivery', ['a/x.py'], f, s, {}, {}, seen[0]).tests, decide('surface', 'delivery', ['a/x.py'], f, s, {}, {}, seen[1]).tests)" % os.path.dirname(P8))
+    said = subprocess.run([sys.executable, "-c", ask], cwd=a, capture_output=True, text=True, env=ENV)
+    assert said.stdout.strip() == "[set(), {'a'}] ['tests/a/test_a.py'] ['tests/a/test_a.py', 'tests/b/test_b.py']", said.stdout + said.stderr
     ask = ("import sys; sys.path.insert(0, %r); from p8lib.check.stories import problems, traced; "  # VFY-5: a declared module the traced run never called into is named
            "s = {'modules': [{'id': 'b', 'homes': ['b']}, {'id': 'c', 'homes': ['c', 'tests/c']}], 'things': [{'id': 'command bx', 'owner': 'b'}]}; "
            "t = {'tests/c/test_c.py': '# covers: c, b\\nx'}; ran = lambda r: problems(traced({'tests/c/test_c.py': r}, t, s), t, s); "

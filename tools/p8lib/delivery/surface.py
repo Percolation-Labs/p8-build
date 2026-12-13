@@ -3,7 +3,8 @@ already stand on the same content, so nothing is run twice on what it already pa
 
 A test sits in a module's home, and a story says on its first line the modules whose clauses it proves (# covers:
 ..., p8lib.check.stories), which the trace of its runs holds it to. A change owes the tests of the modules it
-touches and the stories that declare them, and at a delivery those of the modules one arrow away that use them. Under
+touches and the stories that declare them, and at a delivery those of the modules one arrow away that use the ones
+whose face it moved (p8lib.delivery.interface); behind an unchanged face the trunk build is the net. Under
 verify.mode surface a commit owes the first, so it takes seconds, and a delivery owes both; lucky owes less and strict
 owes every command of verify.commands. What a test ran on is itself, the files beside and above it that are not tests, and every file of the modules reachable by the arrows from its own module, from the modules it declares and from the module of the
 tool's entry. Same content, same result: it is not run again. The trunk build runs everything and is the net.
@@ -17,6 +18,7 @@ from p8lib.gitio import ENTRY, Json, OBJECTS, P8DIR, TOP, git, local, tip
 from p8lib.check.stories import covers
 from p8lib.jurisdiction import owners, schematic_at
 from p8lib.delivery.core import CORE
+from p8lib.delivery.interface import faces
 
 PASSED = os.path.join(P8DIR, "verify-passed.json")  # the content each test passed on here. This machine's own
 
@@ -53,14 +55,14 @@ def reach_of(arrows: list[list[str]], start: set[str]) -> set[str]:
                 todo.append(b)
     return seen
 
-def owed(mode: str, tier: str, touched: set[str], arrows: list[list[str]]) -> set[str]:
+def owed(mode: str, tier: str, touched: set[str], arrows: list[list[str]], faced: set[str] | None = None) -> set[str]:
     """The modules whose tests a change owes. surface: a commit owes its own modules' tests, a delivery those and the
-    tests of every module one arrow away that uses them, so the stories that run what it changed are owed at the push.
+    tests of every module one arrow away that uses one whose face moved (faced, or every module touched when None).
     lucky: a commit owes none, a delivery its own modules'. A test whose own file or support the change touched is
     owed whatever its module, except at a lucky commit."""
     if mode == "lucky":
         return set() if tier == "commit" else set(touched)
-    return set(touched) if tier == "commit" else touched | users_of(arrows, touched)
+    return set(touched) if tier == "commit" else touched | users_of(arrows, touched if faced is None else faced)
 
 def support_of(test: str, files: dict[str, str]) -> list[str]:
     """The files beside and above a test, below the project root, that are not tests: what pytest loads with it."""
@@ -107,10 +109,11 @@ def plan_for(reach: set[str], moved: set[str], files: dict[str, str], s: Json, k
     keys = {t: key_of(t, files, module_of, reach_of(arrows, {homes[t], module_of.get(t, homes[t])} | entry | declared.get(t, set()))) for t in tests}
     return Plan([t for t in tests if keys[t] not in known], [t for t in tests if keys[t] in known], keys, sorted(reach))
 
-def decide(mode: str, tier: str, changed: list[str], files: dict[str, str], s: Json, known: dict[str, str], declared: dict[str, set[str]]) -> Plan:
+def decide(mode: str, tier: str, changed: list[str], files: dict[str, str], s: Json, known: dict[str, str], declared: dict[str, set[str]],
+           faced: set[str] | None = None) -> Plan:
     """Pure: the plan for a change, given the files of the commit with their content names, the paths the change
     touched, the schematic it was made under, the keys tests already passed on and what each story declares."""
-    reach = owed(mode, tier, set(owner_of(changed, s.get("modules", [])).values()), s.get("arrows", []))
+    reach = owed(mode, tier, set(owner_of(changed, s.get("modules", [])).values()), s.get("arrows", []), faced)
     return plan_for(reach, set() if (mode, tier) == ("lucky", "commit") else set(changed), files, s, known, declared)
 
 def declared_in(files: dict[str, str]) -> dict[str, set[str]]:
@@ -166,8 +169,18 @@ def base_of(tier: str, head: str) -> str | None:
 
 def planned(mode: str, tier: str, head: str) -> Plan:
     """The plan for one commit at one tier, read from Git: what it touched, under the schematic it was made with."""
-    files = files_at(head)
-    return decide(mode, tier, changed_between(base_of(tier, head), head), files, schematic_at(head) or {}, passed_here(), declared_in(files))
+    files, base = files_at(head), base_of(tier, head)
+    changed, s = changed_between(base, head), schematic_at(head) or {}
+    faced = moved_faces(changed, files, files_at(base) if base else {}, s) if tier == "delivery" else None
+    return decide(mode, tier, changed, files, s, passed_here(), declared_in(files), faced)
+
+def moved_faces(changed: list[str], head: dict[str, str], base: dict[str, str], s: Json) -> set[str]:
+    """The modules a delivery gave a new face to, read from the objects on either side of it."""
+    def read(path: str, side: str) -> str | None:
+        blob = (base if side == "base" else head).get(path)
+        found = OBJECTS.read(blob) if blob else None
+        return found[2].decode(errors="replace") if found else None
+    return faces(changed, owner_of(changed, s.get("modules", [])), read, set(head))
 
 def told(plan: Plan, summary: str) -> str:
     """What a run says once it is planned: how many tests ran and what they said, how many stood already, and for

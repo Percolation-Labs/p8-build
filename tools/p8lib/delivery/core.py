@@ -3,7 +3,8 @@
 A clean checkout holds no build, and the tool asks p8b for leases only when one is built beside it, so without this
 a clean copy proves the Python path alone while every user with a built core runs the other one. The copy is given
 p8b built from its own core/. A build is kept in the Git folder under the tree of core/ it was built from, so a
-core that did not change costs a copy and no build. A core that does not build fails verification.
+core that did not change costs a copy and no build. A core that does not build, or whose own tests (dune test) fail,
+fails verification: the core's tests are owed once for each content of core/, at a commit and a push alike.
 """
 from __future__ import annotations
 
@@ -36,15 +37,23 @@ def built(work: str, head: str) -> tuple[str | None, float]:
     shutil.copy2(kept, place)
     return None, round(cpu() - began, 2)
 
+def tail(r: subprocess.CompletedProcess[str]) -> str:
+    """The last lines of what dune said, the failures among them."""
+    said = r.stderr.strip() or r.stdout.strip()
+    return "\n".join([s for s in said.splitlines() if s.startswith("FAIL")][:10] or said.splitlines()[-15:])
+
 def build(core: str, kept: str) -> str | None:
-    """Build p8b with dune in a copy's core and keep it. Says why it failed, or None."""
+    """Build p8b with dune in a copy's core, run the core's own tests, and keep p8b only when both pass. Says why
+    not, or None. A core tree is built and tested here once, so the tests stand for that content."""
     try:
         r = subprocess.run(["dune", "build", "--root", core, "@install"], capture_output=True, text=True)
     except FileNotFoundError:
         return "p8: dune is not here, so the core of the committed work cannot be built and the stories cannot run with it"
     if r.returncode or not os.path.exists(os.path.join(core, BUILT)):
-        tail = "\n".join((r.stderr.strip() or r.stdout.strip()).splitlines()[-15:])
-        return "p8: the core of the committed work does not build, so this is not verified\n" + tail
+        return "p8: the core of the committed work does not build, so this is not verified\n" + tail(r)
+    r = subprocess.run(["dune", "test", "--root", core], capture_output=True, text=True)
+    if r.returncode:
+        return "p8: the core's own tests fail on the committed work, so this is not verified\n" + tail(r)
     os.makedirs(os.path.dirname(kept), exist_ok=True)
     shutil.copy2(os.path.join(core, BUILT), kept + ".new")
     os.replace(kept + ".new", kept)
