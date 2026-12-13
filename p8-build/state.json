@@ -13,7 +13,7 @@
    "of": 6,
    "reason": "its need on tools/p8lib/export/__init__.py is unanswered",
    "staffed": 17.9,
-   "state": "blocked",
+   "state": "working",
    "step": 3,
    "surface": [
     "tool-claim",
@@ -66,7 +66,7 @@
   }
  ],
  "faults": [
-  "fault line: the card a-lease-holds-files has been in the hands of Vale for 15 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card a-lease-holds-files has been in the hands of Vale for 16 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card agents-are-measured-in-scenarios has been in the hands of Quin for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -77,7 +77,7 @@
   "fault line: 1 need on core/types/event.types, held by Vale on card a-lease-holds-files, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, held by Vale on card a-lease-holds-files, unclaimed for 24 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, held by Vale on card a-lease-holds-files, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 7,
@@ -100,7 +100,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 235.1,
+   "last_sign_minutes_ago": 235.2,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -111,7 +111,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 16.3,
+   "last_sign_minutes_ago": 16.4,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -124,7 +124,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 259.3,
+   "last_sign_minutes_ago": 259.4,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -137,7 +137,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 251.7,
+   "last_sign_minutes_ago": 251.8,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -150,7 +150,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 285.8,
+   "last_sign_minutes_ago": 285.9,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -163,7 +163,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 86.8,
+   "last_sign_minutes_ago": 86.9,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -215,7 +215,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 261.9,
+   "last_sign_minutes_ago": 262.0,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -265,7 +265,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 210.6,
+   "last_sign_minutes_ago": 210.7,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -276,7 +276,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 25.7,
+   "last_sign_minutes_ago": 25.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -303,10 +303,10 @@
     "a-lease-holds-files"
    ],
    "last_sign_minutes_ago": 0.0,
-   "reason": "its need on tools/p8lib/export/__init__.py is unanswered",
+   "reason": null,
    "role": "builder",
    "started": 1797181895.703,
-   "state": "blocked"
+   "state": "working"
   },
   {
    "agent": "Vik",
@@ -341,7 +341,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 178.2,
+   "last_sign_minutes_ago": 178.3,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -358,8 +358,9 @@
   "Cleo",
   "Quin",
   "Rook",
-  "Toby"
+  "Toby",
+  "Vale"
  ],
- "written": 1797183530.6,
- "written_at": "2026-12-13 17:38:50 UTC"
+ "written": 1797183532.9,
+ "written_at": "2026-12-13 17:38:52 UTC"
 }
