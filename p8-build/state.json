@@ -6,7 +6,7 @@
    "claimed": 1797198217.265,
    "last_sign_minutes_ago": 0.0,
    "machine": 1.6,
-   "minutes_in_hand": 21.5,
+   "minutes_in_hand": 21.6,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "verifying a commit",
@@ -27,7 +27,7 @@
    "claimed": 1797198534.628,
    "last_sign_minutes_ago": 2.1,
    "machine": 0.6,
-   "minutes_in_hand": 16.2,
+   "minutes_in_hand": 16.3,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "built: delta records, stub, breaking need, give, open refusal, hold; running S23 S25 in my clone",
@@ -45,7 +45,7 @@
     "tool-cli",
     "types"
    ],
-   "worked": 15.6
+   "worked": 15.7
   }
  ],
  "faults": [
@@ -79,12 +79,12 @@
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 236 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 215 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 270 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/committing.py, leased by Iris on card a-card-keeps-to-its-own-puts, unclaimed for 83 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 83 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 81 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 290 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 236 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 236 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, leased by Iris on card a-card-keeps-to-its-own-puts, unclaimed for 232 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 232 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 259 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 264 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 266 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
@@ -122,7 +122,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 501.4,
+   "last_sign_minutes_ago": 501.5,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -146,7 +146,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 525.6,
+   "last_sign_minutes_ago": 525.7,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -172,7 +172,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 518.0,
+   "last_sign_minutes_ago": 518.1,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -185,7 +185,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 552.1,
+   "last_sign_minutes_ago": 552.2,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -198,7 +198,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 353.1,
+   "last_sign_minutes_ago": 353.2,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -250,7 +250,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 528.2,
+   "last_sign_minutes_ago": 528.3,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -313,7 +313,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 476.9,
+   "last_sign_minutes_ago": 477.0,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -324,7 +324,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 292.0,
+   "last_sign_minutes_ago": 292.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -348,7 +348,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 148.7,
+   "last_sign_minutes_ago": 148.8,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -387,7 +387,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 444.5,
+   "last_sign_minutes_ago": 444.6,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -397,13 +397,13 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "02b02df384ac92f63bbb5bdaf065687a95c254d7",
-  "subject": "cli: p8b who names a module's contract holder with --contract, and a claim another clone won first is asked again, like a lease"
+  "commit": "43ccce75fe0d07497ae76a82eaabd44c00828dcc",
+  "subject": "tool-delivery, tool-claim: a commit never leaves out a file its card put, and a drop never touches a file another card put, so every card's ledger matches the shared folder"
  },
  "working": [
   "Iris",
   "Pell"
  ],
- "written": 1797199509.0,
- "written_at": "2026-12-13 22:05:08 UTC"
+ "written": 1797199511.1,
+ "written_at": "2026-12-13 22:05:11 UTC"
 }
