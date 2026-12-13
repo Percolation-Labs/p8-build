@@ -1742,17 +1742,6 @@
    "accept": "with verify.mode lucky, a planted break that only the full suite catches reaches the trunk; the trunk build names the commit, card and agent, counts it as an escape, and after the configured number of escapes in the window (default 2 in 24 hours) or a red trunk older than its limit, sets the mode one step stricter, records why on the board and wakes the coordinator; p8 status shows the mode, the escapes and the time since the trunk was last green"
   },
   {
-   "id": "edges-have-kinds",
-   "module": "process",
-   "title": "the schematic's edges have kinds (data flow, shared state, invocation, sequence) and every data flow names a globally defined type, so the check judges every crossing and not only imports",
-   "surface": [
-    "process",
-    "tool-check",
-    "pack"
-   ],
-   "accept": "the schematic of p8-build declares its real crossings with kinds, including Python running p8b, the board's card and event shapes, the p8-board and p8-now refs and the settings both tools read; one global place defines those types once and both the OCaml and the Python side use types generated from it, with no hand-written JSON at the boundary; p8 check names an undeclared crossing of each kind it can see, shown on a scratch project; culture (style, format, toolchain) is stated in the manifesto and is not an edge"
-  },
-  {
    "id": "a-failed-read-takes-no-lease",
    "module": "cli",
    "title": "the claim path takes the board's results: a board or signal that Git cannot read refuses the ask, and never makes a live holder look silent",
@@ -1760,15 +1749,6 @@
     "cli"
    ],
    "accept": "with p8-now unreadable (a broken ref in a scratch clone) and a live holder on module m, p8 extend into m is refused with the read error named, and no lease is taken; with both readable, the stale-holder acceptance of ea4a965 still passes; write_card is given the module guard"
-  },
-  {
-   "id": "surfaces-can-be-played",
-   "module": "site",
-   "title": "every build writes what the page needs to play the system: each recorded motif can be replayed on the schematic from the board's history, and each edge can be played once it names its global type",
-   "surface": [
-    "site"
-   ],
-   "accept": "after p8b build on p8-build, the Pages site opens on the schematic; choosing the motif 'a quiet holder gives up what it held' replays the real 13 Dec events (claim, silence, the ask, the take-over or close) step by step on the nodes and edges, with each step's time and agent; the data file the page reads is written by the build stage and nothing is hand-made; an edge that names a global type shows that type and plays generated sample values once the types exist"
   },
   {
    "id": "dynamics-are-claims",
@@ -1788,6 +1768,17 @@
     "git"
    ],
    "accept": "pointed at a broken repository, p8b trunk fails with Git's error instead of reporting a clean trunk; on p8-build it reports as before; no caller of find_ref remains"
+  },
+  {
+   "id": "core-writes-the-global-types",
+   "module": "board",
+   "title": "the core writes cards, events and flashes only through the generated global types, so the cli's float/int lease field and watch's odd event encoding cannot happen",
+   "surface": [
+    "board",
+    "cli",
+    "watch"
+   ],
+   "accept": "every card, event and flash the core writes on p8-build round-trips byte for byte through the generated types (quote the counts as Kai did: N read, N byte for byte, 0 refused); handed_back.silent_minutes has one type on both sides; watch's seen event is byte-compatible; no hand-built Jx for a card, event or flash remains in board, cli or watch"
   }
  ]
 }
