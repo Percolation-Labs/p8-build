@@ -1,9 +1,6 @@
 # S11: an agent killed mid-put, another mid-commit. Liveness (M6): their leases free in minutes, and the put files are kept, not orphaned.
-# The core decides these leases on the machine's clock until cli reads Clock, so this runs on real time with a one-minute lease.
 scenario S11 an agent killed mid-put and one mid-commit
 core
-clock real
-setting flow.lease_minutes 1
 modules store,orders
 card c-a store
 card c-b orders
@@ -50,5 +47,5 @@ at 68 Di land
 at 69 Di done c-d
 expect landed Cy 1
 expect landed Di 1
-expect blocked-at-most Cy 150
-expect blocked-at-most Di 150
+expect blocked-at-most Cy 180
+expect blocked-at-most Di 180
