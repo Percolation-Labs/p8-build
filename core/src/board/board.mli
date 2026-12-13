@@ -19,21 +19,25 @@ type message = {
   say : string;  (** the subject after [<project>: ], a plain sentence a person can read on a phone *)
 }
 
+type file = { path : string; contents : string }
+(** A file an event changes: its path on the board, from the top of the repository, and what it holds after. *)
+
 val card_path : project:string -> string -> string
 (** [card_path ~project card] is [<project>/cards/<card>.json], where the board keeps a card. *)
 
 val record :
-  ?files:(string * string) list -> ?guard:(string option -> bool) -> string -> project:string -> message ->
+  ?files:file list -> ?guard:(string option -> bool) -> string -> project:string -> message ->
   (bool, string) result
 (** [record dir ~project m] adds one event to the board of the repository holding [dir], at the time it is written,
-    with the files it changes, as (path on the board, contents). [guard] is asked about the tip the commit would go
+    with the files it changes. [guard] is asked about the tip the commit would go
     on, none when there is no board yet, and may refuse. When another writer moves the tip first, it starts again from
     the new tip and asks [guard] again, so a guard always holds over the tip the event lands on. [Ok true] when the
     event was written, [Ok false] when [guard] refused, and an error when Git failed or the board kept moving. *)
 
 val read_card : string -> project:string -> string -> (string * Jx.t) option
 (** [read_card dir ~project card]: the card as the tip of the board holds it, with the hash of the blob it was read
-    from. None when the board has no such card. *)
+    from. None when the board has no such card, and also, until core/src/cli takes a result, when Git could not read
+    the board or the card is not JSON. *)
 
 val write_card :
   ?guard:(string option -> bool) -> string -> project:string -> card:string -> blob:string option -> Jx.t -> message ->
@@ -45,9 +49,10 @@ val write_card :
     hold one of its modules meanwhile (see {!cards_at}): of two cards taking one module at once, one wins. [Ok false]
     when the card had changed or [guard] refused. *)
 
-val cards_at : string -> project:string -> string option -> Jx.t list
+val cards_at : string -> project:string -> string option -> (Jx.t list, string) result
 (** [cards_at dir ~project tip]: the cards of the project as the board commit [tip] holds them, sorted by path; none
-    for no tip. What a [guard] reads to ask who holds what at the tip it is asked about. *)
+    for no tip. What a [guard] reads to ask who holds what at the tip it is asked about. An error when Git could not
+    list the tip or a card is not JSON, so a guard never reads an unreadable board as one nobody holds. *)
 
 type flash = {
   agent : string;  (** the agent, as its file [<project>/<agent>.json] names it *)
@@ -59,14 +64,15 @@ type flash = {
 }
 (** One flash, as [p8 progress] writes it on the signal branch [p8-now]. *)
 
-val latest_flashes : string -> project:string -> flash list
+val latest_flashes : string -> project:string -> (flash list, string) result
 (** The latest flash of each agent of the project, newer of this clone's and origin's as the last {!sync} brought it
     in, sorted by agent; of two with the same time, origin's. A flash that lacks one of the fields above is not read.
-    Read only: the flashes a lease is measured by. *)
+    An error when Git could not read a signal branch. Read only: the flashes a lease is measured by. *)
 
 val flashes : string -> project:string -> Jx.t list
 (** {!latest_flashes}, each as the JSON object Python wrote, with [agent], [card], [note], [of], [step] and [t]: the
-    shape {!Lease.seen} takes until it takes {!flash}. *)
+    shape {!Lease.seen} takes until it takes {!flash}. Until core/src/cli takes a result, a signal branch Git could
+    not read gives none. *)
 
 val sync : string -> (string list, string) result
 (** Bring the board in step with origin: fetch origin's board and its signal branch, take origin's board when this
