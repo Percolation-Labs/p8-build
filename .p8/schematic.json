@@ -1061,15 +1061,6 @@
    ]
   },
   {
-   "id": "git-speaks-types",
-   "module": "git",
-   "title": "the Git module hands out types, not strings and loose JSON: an event's kind is a variant, a failed read is an error and never an empty history",
-   "surface": [
-    "git"
-   ],
-   "accept": "every caller of Git in core builds and its tests pass unchanged in behaviour; Vee's need on core/src/git/git.ml is answered; a log that Git fails to read is reported as an error by the stage that asked, shown by a test that points a stage at a broken repository"
-  },
-  {
    "id": "working-renews-the-lease",
    "module": "tool-claim",
    "title": "working on a card renews its lease on every machine, an agent can declare how long its step will take, and a holder whose card was taken is told so and keeps its scratch work",
@@ -1137,6 +1128,16 @@
     "dynamics"
    ],
    "accept": "the lease handover and the card lifecycle (claim, put, commit, verified, done) are declared as sequences; p8b build reads the board's history of p8-build and reports each instance that fits and each that does not, with time, card and agent; a planted out-of-order history in a scratch project (a done with no verified before it) is named as an escape; the stage takes seconds"
+  },
+  {
+   "id": "trunk-reads-results",
+   "module": "trunk",
+   "title": "the trunk stage reads Git through results, so a ref or a log it cannot read fails the stage, and Git.find_ref, head and resolve are gone or return results",
+   "surface": [
+    "trunk",
+    "git"
+   ],
+   "accept": "pointed at a broken repository, p8b trunk fails with Git's error instead of reporting a clean trunk; on p8-build it reports as before; no caller of find_ref remains"
   }
  ]
 }
