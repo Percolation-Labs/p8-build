@@ -1,0 +1,11 @@
+{
+ "accept": "p8b build on p8-build twice in a row: the second trunk stage takes under 10 s on the clock, and the stage reports what it took from memory",
+ "id": "the-trunk-stage-takes-seconds",
+ "module": "trunk",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "trunk"
+ ],
+ "title": "the trunk stage of p8b build takes seconds, not 120: it remembers what it judged by content and repeats no clean checkout or gate run it already has an answer for"
+}
