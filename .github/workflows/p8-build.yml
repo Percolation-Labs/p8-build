@@ -45,7 +45,7 @@ jobs:
       group: p8-trunk
       cancel-in-progress: false
     runs-on: ubuntu-24.04
-    timeout-minutes: 20   # the tool's suite is about two minutes here, and a trace of a break runs it once per bisect step
+    timeout-minutes: 25   # the tool's suite is about two minutes here, a trace of a break runs it once per bisect step, and the packed acceptance takes about three
     steps:
       - uses: actions/checkout@v4
         with:
@@ -80,6 +80,26 @@ jobs:
       - name: Record the tool's build (p8-builds, and p8-good when it was clean)
         if: ${{ !cancelled() && steps.tool.outcome != 'skipped' }}
         run: core/ci/publish.sh
+
+      # The packed release's acceptance, moved here from p8 pr, which runs a quick install smoke instead: the trunk
+      # is packed as a release would be, installed in a fresh prefix and carried through all fourteen items of
+      # core/ci/acceptance.sh, so an install fault the smoke cannot see makes the trunk red. Item 10 opens the page
+      # with Playwright's chromium, kept in the tool cache where the stranger the acceptance plays can see it.
+      - name: The browser an earlier run already downloaded
+        if: ${{ !cancelled() }}
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.tool_cache }}/ms-playwright
+          key: playwright-1.49.1-ubuntu-24.04
+
+      - name: The packed release's acceptance (release.sh try)
+        if: ${{ !cancelled() }}
+        run: |
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TOOL_CACHE/ms-playwright"
+          npm install --global --no-fund --no-audit playwright@1.49.1
+          npx --yes playwright@1.49.1 install chromium
+          export NODE_PATH="$(npm root --global)"
+          core/ci/release.sh try "$RUNNER_TEMP/dist"
 
       - name: Publish the site (branch p8-site, one commit, overwritten)
         if: ${{ !cancelled() && steps.build.outcome != 'skipped' }}
