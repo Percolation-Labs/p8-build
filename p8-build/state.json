@@ -1,26 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Lux",
-   "card": "a-landing-moves-the-trunk-only-to-verified-content",
-   "claimed": 1797185333.116,
-   "last_sign_minutes_ago": 0.0,
-   "machine": 2.0,
-   "minutes_in_hand": 10.2,
-   "minutes_left": null,
-   "module": "tool-delivery",
-   "note": "fix proven in Quin's harness: S3/S22 recorded holds, S14 strict refused; committing",
-   "of": 4,
-   "reason": "its need on tools/p8lib/delivery/surface.py is unanswered",
-   "staffed": 0.1,
-   "state": "blocked",
-   "step": 3,
-   "surface": [
-    "tool-delivery"
-   ],
-   "worked": 8.2
-  },
-  {
    "agent": "Vale",
    "card": "a-lease-holds-files",
    "claimed": 1797182571.409,
@@ -77,10 +57,19 @@
     "tool-settings"
    ],
    "worked": 48.7
+  },
+  {
+   "agent": "Lux",
+   "card": "a-landing-moves-the-trunk-only-to-verified-content",
+   "machine": 2.0,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 10.2,
+   "staffed": 0.1,
+   "state": "finished",
+   "worked": 8.2
   }
  ],
  "faults": [
-  "fault line: the card a-landing-moves-the-trunk-only-to-verified-content has been in the hands of Lux for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-lease-holds-files has been in the hands of Vale for 56 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card agents-are-measured-in-scenarios has been in the hands of Quin for 50 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -96,9 +85,9 @@
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, held by Vale on card a-lease-holds-files, unclaimed for 44 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, held by Vale on card a-lease-holds-files, unclaimed for 64 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/following.py, held by Lux on card a-landing-moves-the-trunk-only-to-verified-content, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/surface.py, held by Lux on card a-landing-moves-the-trunk-only-to-verified-content, unclaimed for 33 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, held by Lux on card a-landing-moves-the-trunk-only-to-verified-content, unclaimed for 38 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/following.py, held by Vale on card a-lease-holds-files, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/surface.py, held by Vale on card a-lease-holds-files, unclaimed for 33 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, held by Vale on card a-lease-holds-files, unclaimed for 38 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, held by Vale on card a-lease-holds-files, unclaimed for 40 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Quin on card agents-are-measured-in-scenarios, unclaimed for 31 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, held by Vale on card a-lease-holds-files, unclaimed for 56 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
@@ -176,10 +165,10 @@
     "a-landing-moves-the-trunk-only-to-verified-content"
    ],
    "last_sign_minutes_ago": 0.0,
-   "reason": "its need on tools/p8lib/delivery/surface.py is unanswered",
+   "reason": null,
    "role": null,
    "started": null,
-   "state": "blocked"
+   "state": "finished"
   },
   {
    "agent": "Milo",
@@ -398,6 +387,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797185944.2,
+ "written": 1797185944.4,
  "written_at": "2026-12-13 18:19:04 UTC"
 }
