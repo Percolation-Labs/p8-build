@@ -2031,6 +2031,16 @@
     "schematic"
    ],
    "accept": "git grep for the literal default 25 next to lease_minutes finds one place; p8 settings lists flow.step_cap_minutes; Asking.term, Dynamics_stage and Site read the setting through the type"
+  },
+  {
+   "id": "every-machine-check-is-seen-to-fail",
+   "module": "tool-stories",
+   "title": "every machine check has a story that plants its fault and sees it go red: each machine rule of tools/p8_rules.json, p8 check's crossings, and the OCaml function caps (QLT-14)",
+   "surface": [
+    "tool-stories",
+    "process"
+   ],
+   "accept": "the suite founds a project and turns each machine rule red under the fault its fails_when names; a planted undrawn ref, file, env, setting and command are each named by p8 check; a 41-line and an 11-branch OCaml function are named, 40 and 10 pass; this project's rules.json carries the template's R2, R3 and R23 within its cap of 25"
   }
  ]
 }
