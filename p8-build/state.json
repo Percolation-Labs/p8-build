@@ -4,7 +4,7 @@
    "agent": "Pell",
    "card": "contract-deltas-with-stubs",
    "claimed": 1797198534.628,
-   "last_sign_minutes_ago": 4.3,
+   "last_sign_minutes_ago": 4.4,
    "machine": 0.6,
    "minutes_in_hand": 18.5,
    "minutes_left": null,
@@ -28,13 +28,25 @@
   },
   {
    "agent": "Iris",
-   "card": "a-card-keeps-to-its-own-puts",
-   "machine": 1.6,
-   "minutes_ago": 2.0,
-   "minutes_in_hand": 21.7,
-   "staffed": 0.1,
-   "state": "finished",
-   "worked": 20.1
+   "card": "the-dynamics-read-every-event",
+   "claimed": 1797199646.56,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "dynamics",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.0,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "dynamics",
+    "types",
+    "tool-delivery"
+   ],
+   "worked": 0.0
   }
  ],
  "faults": [
@@ -49,7 +61,6 @@
   "fault line: the card settings-are-one-global-type is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card shared-files-merge-by-entry is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card stories-cost-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card the-dynamics-read-every-event is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -74,16 +85,16 @@
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card contract-deltas-with-stubs (Pell) works, unclaimed for 238 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card contract-deltas-with-stubs (Pell) works, unclaimed for 238 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card contract-deltas-with-stubs (Pell) works, unclaimed for 234 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card contract-deltas-with-stubs (Pell) works, unclaimed for 261 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card contract-deltas-with-stubs (Pell) works, unclaimed for 262 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card contract-deltas-with-stubs (Pell) works, unclaimed for 266 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 268 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 260 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 284 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 285 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
   "fault line: verifying the trunk takes 98s of processor time, past the 90 of testing.local_budget_secs. Cut a card to make the tests faster."
  ],
  "needs_unclaimed": {
   "count": 35,
-  "oldest_minutes": 292.8
+  "oldest_minutes": 292.9
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -96,7 +107,6 @@
   "settings-are-one-global-type",
   "shared-files-merge-by-entry",
   "stories-cost-seconds",
-  "the-dynamics-read-every-event",
   "the-replay-fits-a-phone",
   "the-tool-judges-its-own-modules",
   "the-trunk-stage-takes-seconds",
@@ -147,13 +157,13 @@
    "aliases": [],
    "at": null,
    "cards": [
-    "a-card-keeps-to-its-own-puts"
+    "the-dynamics-read-every-event"
    ],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "finished"
+   "state": "working"
   },
   {
    "agent": "Lin",
@@ -201,7 +211,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 554.6,
+   "last_sign_minutes_ago": 554.7,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -214,7 +224,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 274.1,
+   "last_sign_minutes_ago": 274.2,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -227,7 +237,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 296.8,
+   "last_sign_minutes_ago": 296.9,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -253,7 +263,7 @@
    "cards": [
     "contract-deltas-with-stubs"
    ],
-   "last_sign_minutes_ago": 4.3,
+   "last_sign_minutes_ago": 4.4,
    "reason": null,
    "role": null,
    "started": null,
@@ -266,7 +276,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 122.2,
+   "last_sign_minutes_ago": 122.3,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -279,7 +289,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 489.4,
+   "last_sign_minutes_ago": 489.5,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -327,7 +337,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 43.6,
+   "last_sign_minutes_ago": 43.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -351,7 +361,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 454.6,
+   "last_sign_minutes_ago": 454.7,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -391,8 +401,9 @@
   "subject": "card: the dynamics stage reads every event kind and declares the coordination: file leases, release, occupied, beats, takeover by quietness and waits; it gates once the trunk's board is clean, each real escape answered by a postmortem"
  },
  "working": [
+  "Iris",
   "Pell"
  ],
- "written": 1797199643.8,
- "written_at": "2026-12-13 22:07:23 UTC"
+ "written": 1797199646.7,
+ "written_at": "2026-12-13 22:07:26 UTC"
 }
