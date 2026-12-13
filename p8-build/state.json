@@ -48,16 +48,16 @@
    "agent": "Pax",
    "card": "surfaces-can-be-played",
    "claimed": 1797167181.951,
-   "last_sign_minutes_ago": 5.8,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
    "minutes_in_hand": 10.2,
    "minutes_left": null,
    "module": "site",
    "note": "committed e2108fb, 51bb64d; running the acceptance: p8b build, Chromium replay of 13 Dec",
    "of": 8,
-   "reason": null,
+   "reason": "its need on core/src/types is unanswered",
    "staffed": 7.9,
-   "state": "working",
+   "state": "blocked",
    "step": 6,
    "surface": [
     "site"
@@ -151,10 +151,10 @@
   "fault line: 1 need on tools/p8lib/export/state.py, held by Ash on card luck-with-a-watchdog, unclaimed for 856 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, held by Ash on card luck-with-a-watchdog, unclaimed for 18 minutes, past the 10 of flow.card_minutes. Asked by Lin. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 845 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 3 agents are working and this machine can serve 2. Every wall-clock figure is 3/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 70,
+  "count": 71,
   "oldest_minutes": 892.5
  },
  "open_unheld": [
@@ -223,7 +223,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 23.5,
+   "last_sign_minutes_ago": 23.6,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -249,11 +249,11 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 5.8,
-   "reason": null,
+   "last_sign_minutes_ago": 0.0,
+   "reason": "its need on core/src/types is unanswered",
    "role": "builder",
    "started": 1797166749.042,
-   "state": "working"
+   "state": "blocked"
   },
   {
    "agent": "Rook",
@@ -288,10 +288,9 @@
  },
  "working": [
   "Lin",
-  "Pax",
   "Rook",
   "Toby"
  ],
- "written": 1797167793.8,
- "written_at": "2026-12-13 13:16:33 UTC"
+ "written": 1797167794.1,
+ "written_at": "2026-12-13 13:16:34 UTC"
 }
