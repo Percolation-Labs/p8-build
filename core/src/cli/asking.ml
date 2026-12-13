@@ -62,10 +62,13 @@ let carried (p : Project.t) =
   let r = Git.git p.root [ "log"; "--format=%(trailers:key=Card,valueonly)"; "--"; "." ] in
   List.sort_uniq compare (List.filter (( <> ) "") (List.map String.trim (String.split_on_char '\n' r.out)))
 
-(* Board and Git are given the top of the repository, because the board is one branch of the whole repository. *)
-let seen (p : Project.t) worked =
+(* Board and Git are given the top of the repository, because the board is one branch of the whole repository. A board
+   Git cannot read is an error, so it is never taken for a board on which nobody holds anything. *)
+let read_board (p : Project.t) worked =
   let project = p.schematic.name in
-  { Lease.events = Git.events p.repo ~project; flashes = Board.flashes p.repo ~project; worked; carried = carried p }
+  let* events = Git.read_events p.repo ~project in
+  let* cards = Git.read_board_cards p.repo ~project in
+  Ok ({ Lease.events; flashes = Board.flashes p.repo ~project; worked; carried = carried p }, Lease.holds cards)
 
 let set k v = function `Assoc kv -> `Assoc (List.remove_assoc k kv @ [ (k, v) ]) | j -> j
 let drop k = function `Assoc kv -> `Assoc (List.remove_assoc k kv) | j -> j
@@ -190,13 +193,15 @@ let rec attempt (p : Project.t) a ~tries =
 
 (* The one decision, and what it says to write: the cards whose lease ran out first, each once, then the ask itself. *)
 and decide p a (blob, c) ~tries =
-  let now = Unix.gettimeofday () and seen = seen p a.worked and term = term p.config.raw_config in
-  let holds = Lease.holds (Git.board_cards p.repo ~project:p.schematic.name) in
+  let now = Unix.gettimeofday () and term = term p.config.raw_config in
+  match read_board p a.worked with
+  | Error e -> prerr_endline ("p8b: could not read the board: " ^ e); 1
+  | Ok (seen, holds) -> (
   match Lease.ask ~now ~term_minutes:term seen ~holds ~card:a.card ~modules:(asked a c) with
   | Lease.Refused held -> refuse p a seen ~now held
   | Lease.Granted -> written p a ~tries (grant p a (blob, c) ~now)
   | Lease.Taken_over taken ->
-      written p a ~tries (Result.bind (hand_all p a seen ~now ~term taken) (fun all -> if all then grant p a (blob, c) ~now else Ok false))
+      written p a ~tries (Result.bind (hand_all p a seen ~now ~term taken) (fun all -> if all then grant p a (blob, c) ~now else Ok false)))
 
 and written p a ~tries = function
   | Ok true -> settle p a
