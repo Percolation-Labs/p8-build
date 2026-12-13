@@ -1,0 +1,13 @@
+{
+ "accept": "p8b dynamics on the shared board: every event kind is read (a kind no sequence has is said once), a replayed commit is a landing and no escape, each remaining escape has a postmortem, and the stage gates",
+ "id": "the-dynamics-read-every-event",
+ "module": "dynamics",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "dynamics",
+  "types",
+  "tool-delivery"
+ ],
+ "title": "the dynamics stage reads every event kind and declares the coordination: file leases, release, occupied, beats, takeover by quietness and waits; it gates once the trunk's board is clean, each real escape answered by a postmortem"
+}
