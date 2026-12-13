@@ -3,19 +3,33 @@ from __future__ import annotations
 
 import os
 
-from p8lib.gitio import Args, BOARD, REMOTE, ZERO, blob_at, git, is_ancestor, new_commit, tip
+from p8lib.gitio import Args, BOARD, REMOTE, ZERO, Done, blob_at, git, is_ancestor, line_from, new_commit, tip
 
 # Where this device keeps what origin's signal channel held when it last looked. The channel is the branch p8-now.
 SIGNAL_REMOTE = "refs/remotes/origin/p8-now"
+
+# The board and the signal, each as a pattern that matches its one branch: a pattern that matches nothing on origin is
+# no error, so one fetch brings in both whichever exist, and with --prune one that is gone from origin is gone here.
+CHANNELS = ("+refs/heads/p8-board*:" + REMOTE + "*", "+refs/heads/p8-now*:" + SIGNAL_REMOTE + "*")
+
+# What origin answered the one fetch of this command. A sync after it fetches again only when its push was refused,
+# since that alone says origin moved, so one command reads origin once.
+FETCHED: list[Done] = []
 
 def has_origin() -> bool:
     """Whether there is an origin to share with, and the tool is not told to stay offline."""
     return not os.environ.get("P8_OFFLINE") and git("remote", "get-url", "origin", check=False).returncode == 0
 
+def fetched(again: bool = False) -> Done:
+    """Origin's board and signal, brought in once for the whole command, or again when origin is known to have moved."""
+    if again or not FETCHED:
+        FETCHED[:] = [git("fetch", "-q", "--prune", "origin", *CHANNELS, check=False)]
+    return FETCHED[0]
+
 def fetch_signal() -> None:
     """Bring in origin's signal channel, so a flash made on another device is seen here. Nothing local is changed."""
     if has_origin():
-        git("fetch", "-q", "origin", "+refs/heads/p8-now:" + SIGNAL_REMOTE, check=False)
+        fetched()
 
 def unmoved_files(commit: str, onto: str) -> dict[str, str] | None:
     """The files one board event changes, or None if any of them is no longer what the event started from."""
@@ -47,6 +61,8 @@ def replay(mine: str, theirs: str, dropped: list[str]) -> str:
 
 def take_in(mine: str | None, theirs: str, dropped: list[str]) -> bool:
     """Make the local board hold what origin has. False if the board moved meanwhile, so the caller starts again."""
+    if mine and line_from(theirs, mine) is not None:  # only this device moved, as after its own event: read, not asked
+        return True
     if not mine or is_ancestor(mine, theirs):
         return git("update-ref", BOARD, theirs, mine or ZERO, check=False).returncode == 0
     if is_ancestor(theirs, mine):
@@ -57,7 +73,8 @@ def push_board(mine: str) -> bool:
     """Push the board. False only when origin moved first, so the caller fetches again."""
     p = git("push", "-q", "origin", BOARD + ":" + BOARD, check=False)
     if p.returncode == 0:
-        git("update-ref", REMOTE, mine)
+        if tip(REMOTE) != mine:  # Git moves it itself where origin's branches are fetched to refs/remotes/origin
+            git("update-ref", REMOTE, mine)
         return True
     if "rejected" not in p.stderr and "fetch first" not in p.stderr:
         print("p8: could not push the board: " + (p.stderr.strip().splitlines() or ["unknown error"])[-1])
@@ -69,18 +86,19 @@ def sync() -> list[str]:
     if not has_origin():
         return []
     dropped: list[str] = []
-    fetch_signal()
+    refused = False
     for _ in range(5):
-        f = git("fetch", "-q", "origin", "+refs/heads/p8-board:" + REMOTE, check=False)
-        if f.returncode and "couldn't find remote ref" not in f.stderr:
+        if fetched(again=refused).returncode:
             print("p8: could not reach origin, working on the local board")
             return dropped
-        theirs, mine = tip(REMOTE) if f.returncode == 0 else None, tip()
+        theirs, mine = tip(REMOTE), tip()
+        refused = False
         if theirs and mine != theirs and not take_in(mine, theirs, dropped):
             continue
         mine = tip()
         if not mine or mine == tip(REMOTE) or push_board(mine):
             return dropped
+        refused = True
     print("p8: the board on origin kept moving, try p8 sync again")
     return dropped
 

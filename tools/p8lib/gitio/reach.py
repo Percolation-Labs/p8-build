@@ -9,6 +9,13 @@ NETWORK = ("fetch", "push")       # the Git commands of the tool that talk to or
 
 DEAD = re.compile(r"Operation too slow|timed out|Timeout, server|not responding", re.I)  # how Git and ssh say that nothing came
 
+# What the tool's own fetches and pushes leave out, on those calls only and never in anyone's configuration: the
+# housekeeping Git starts after a fetch (a maintenance or a gc process), and the round of negotiation a push makes
+# before it sends. The tool moves a few small objects at a time, so each is a start of Git that buys nothing.
+OWN = ("-c", "maintenance.auto=false", "-c", "gc.auto=0", "-c", "push.negotiate=false")
+
+CHANNELS = "refs/heads/p8-"       # the branches of the tool's own channels: the board, the signal. None is the trunk.
+
 SSH_URL = re.compile(r"ssh://|[^/:]+:(?!/)|[^/:]+@[^/:]+:")  # ssh://host/path, host:path and user@host:/path
 
 def limit_http() -> None:
@@ -16,6 +23,12 @@ def limit_http() -> None:
     limit in the environment keeps it."""
     os.environ.setdefault("GIT_HTTP_LOW_SPEED_LIMIT", "1")
     os.environ.setdefault("GIT_HTTP_LOW_SPEED_TIME", str(SILENT))
+
+def channels_only(a: tuple[str, ...]) -> bool:
+    """Whether a push writes on origin nothing but the tool's own channels, each named in full."""
+    named = [x for x in a[1:] if not x.startswith("-")][1:]  # what follows the remote
+    written = [x.lstrip("+").rpartition(":")[2] for x in named]
+    return bool(written) and all(w.startswith(CHANNELS) for w in written)
 
 def over_ssh(url: str) -> bool:
     """Whether Git reaches this address through ssh."""
