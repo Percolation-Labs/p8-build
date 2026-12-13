@@ -18,6 +18,7 @@ type t = {
   copies : copy list;
   blobs : string list;
   on_trunk : (string * string) list;
+  founded : (string * string) list;
   shared : (string * string) list;
 }
 
@@ -33,7 +34,7 @@ let rec all = function
 
 (* Board commits, oldest first, each with the event it carries and the card files it changed. *)
 let board_log (w : W.t) =
-  let* out = git w w.origin [ "log"; "--reverse"; "--format=%x1e%H%x1f%B%x1f"; "--name-only"; "p8-board"; "--"; w.project ^ "/cards/" ] in
+  let* out = git w w.origin [ "log"; "--reverse"; "--format=%x1e%H%x1f%b%x1f"; "--name-only"; "p8-board"; "--"; w.project ^ "/cards/" ] in
   let record r =
     match String.split_on_char '\x1f' r with
     | [ sha; body; names ] -> Some (sha, Result.to_option (Git.parse_event (String.trim body)), lines names)
@@ -92,7 +93,8 @@ let written (e : Git.event) = { kind = e.kind; agent = e.agent; card = e.card; p
 let build (w : W.t) =
   let* _ = git w w.trunk [ "fetch"; "-q"; "origin" ] in
   let* _ = git w w.trunk [ "checkout"; "-q"; "--detach"; "origin/main" ] in
-  match W.run_in w ~dir:w.trunk [ "python3"; "-B"; "-m"; "pytest"; "-q"; "-p"; "no:cacheprovider"; "tests" ] with
+  (* The trunk's tests see the run's clock file as every agent's did, so a test that reads it behaves alike. *)
+  match W.run_in w ~dir:w.trunk [ "env"; "P8_CLOCK=" ^ w.clock_file; "python3"; "-B"; "-m"; "pytest"; "-q"; "-p"; "no:cacheprovider"; "tests" ] with
   | Ok _ -> Ok Green
   | Error out -> Ok (Red (List.filter (fun l -> String.starts_with ~prefix:"FAILED" l || String.starts_with ~prefix:"ERROR" l) (lines out)))
 
@@ -128,7 +130,9 @@ let read (w : W.t) (run : Scenario_run.t) =
   let built_at = run.finish +. (Unix.gettimeofday () -. t0) in
   let* blobs = blobs w in
   Ok { snapshots; takeovers = List.filter_map takeover evs; recorded = List.filter_map (recorded w) evs; landed; written = List.map written evs; build;
-       built_at; copies = List.concat_map (scratch_files w) w.clones; blobs; on_trunk = texts w.trunk (paths run); shared = shared w run }
+       built_at; copies = List.concat_map (scratch_files w) w.clones; blobs; on_trunk = texts w.trunk (paths run);
+       founded = List.filter_map (fun p -> Result.to_option (Result.map (fun t -> (p, t)) (git w w.origin [ "show"; w.founding ^ ":" ^ p ]))) (paths run);
+       shared = shared w run }
 
 let blob_of (w : W.t) text =
   let file = Filename.temp_file "p8blob" ".txt" in

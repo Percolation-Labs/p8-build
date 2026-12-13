@@ -35,6 +35,7 @@ type t = {
   copies : copy list;
   blobs : string list;  (** every blob any clone or origin holds in any ref, sorted *)
   on_trunk : (string * string) list;  (** each path an agent wrote, with the text origin's main holds there *)
+  founded : (string * string) list;  (** each path an agent wrote, with the text the founding held there *)
   shared : (string * string) list;  (** each path an agent wrote, with the text a clone's working folder holds there *)
 }
 

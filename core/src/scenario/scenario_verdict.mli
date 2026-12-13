@@ -4,7 +4,7 @@
 type outcome =
   | Ok_  (** it did what was asked *)
   | Refused of { holder : string option; retry_in : float option }
-      (** an ask for a module or a card was refused because another holds it: who, when the tool named them, and
+      (** an ask for a card, a module or a file (claim, extend, open, put) exiting with status 3 was refused because another holds it: who, when the tool named them, and
           in how many seconds the tool said to ask again, when it said *)
   | Trunk_moved  (** a landing found origin's main moved under it; done again at once *)
   | Failed of string  (** anything else that did not succeed, with the first line the tool said about it *)

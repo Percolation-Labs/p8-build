@@ -25,6 +25,17 @@ let () =
   check "SCN-1: a text used before it is written is refused"
     (Result.is_error (Scenario.parse "scenario S1 x\nmodules a\nat 0 Ada write c1 p t9\n"))
 
+(* Every file of the catalogue reads, so a scenario that names a step the parser does not know never reaches the trunk. *)
+let () =
+  let dir = "../../scenarios" in
+  let files = List.filter (fun f -> Filename.check_suffix f ".scn") (Array.to_list (Sys.readdir dir)) in
+  check "SCN-1: the catalogue holds the 27 scenarios of the decision" (List.length files = 27);
+  List.iter
+    (fun f ->
+      let text = In_channel.with_open_bin (Filename.concat dir f) In_channel.input_all in
+      check ("SCN-1: " ^ f ^ " reads") (match Scenario.parse text with Ok _ -> true | Error e -> print_endline e; false))
+    (List.sort compare files)
+
 let refusal =
   "occupied: the module store is held by Ada on card c1, last heard from 0 minutes ago. A module has one holder at a time. Its lease runs out in 25 minutes, at 18:03 UTC: ask again then, not before."
 

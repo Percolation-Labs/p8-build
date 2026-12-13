@@ -12,6 +12,7 @@ type agent = {
   idle : float;
   refusals : int;
   failures : int;
+  said : string list;
   landed : int;
   commands : int;
 }
@@ -58,8 +59,16 @@ let recorded (f : F.t) =
   let unrecorded (l : F.landed) = if List.exists (matches l) f.recorded then None else Some (Printf.sprintf "%s (card %s) has no commit event" (String.sub l.sha 0 8) (opt l.card)) in
   invariant "recorded" (List.filter_map unrecorded f.landed)
 
+(* A text whose every line the founding did not have is in the trunk's file, or a clone's, was taken in by a merge. *)
+let merged (f : F.t) (w : A.write) =
+  let lines t = List.filter (fun l -> String.trim l <> "") (String.split_on_char '\n' t) in
+  let base = lines (Option.value (List.assoc_opt w.path f.founded) ~default:"") in
+  let own = List.filter (fun l -> not (List.mem l base)) (lines w.text) in
+  let holds (p, t) = p = w.path && List.for_all (fun l -> List.mem l (lines t)) own in
+  List.exists holds f.on_trunk || List.exists holds f.shared
+
 let survives (f : F.t) ((w : A.write), blob) =
-  List.mem blob f.blobs
+  List.mem blob f.blobs || merged f w
   || List.exists (fun (c : F.copy) -> c.path = w.path && c.text = w.text) f.copies
   || List.exists (fun (p, t) -> p = w.path && t = w.text) f.shared
 
@@ -94,12 +103,12 @@ let board_kind (v : Scenario.verb) : Git.kind option =
   | Hand_back _ -> Some Handed_back
   | Need _ -> Some Need
   | Step _ -> Some Progress
-  | Write _ | Put _ | Commit _ | Land | Sync | Flash _ | Stop | Kill _ | Offline | Online | Rebase_trunk -> None
+  | Write _ | Insert _ | Put _ | Commit _ | Land | Follow | Sync | Flash _ | Stop | Kill _ | Offline | Online | Rebase_trunk -> None
 
 let card_of (v : Scenario.verb) =
   match v with
   | Claim c | Done c | Hand_back c | Step { card = c; _ } | Extend { card = c; _ } -> Some c
-  | Need _ | Write _ | Put _ | Commit _ | Land | Sync | Flash _ | Stop | Kill _ | Offline | Online | Rebase_trunk -> None
+  | Need _ | Write _ | Insert _ | Put _ | Commit _ | Land | Follow | Sync | Flash _ | Stop | Kill _ | Offline | Online | Rebase_trunk -> None
 
 let stale (run : R.t) (f : F.t) =
   let on_board (e : R.entry) k =
@@ -117,10 +126,10 @@ let invariants run f blobs = [ one_holder f; recorded f; lost f blobs; stolen ru
 
 let agent (run : R.t) (f : F.t) (a : A.t) =
   let mine = List.filter (fun (e : R.entry) -> e.agent = a.name) run.entries in
-  let failed (e : R.entry) = match e.outcome with Scenario_verdict.Failed _ -> true | Ok_ | Refused _ | Trunk_moved | Killed -> false in
+  let said (e : R.entry) = match e.outcome with Scenario_verdict.Failed l -> Some (Printf.sprintf "line %d: %s" e.line l) | Ok_ | Refused _ | Trunk_moved | Killed -> None in
   let to_land = match (a.first, a.landed) with Some f0, last :: _ -> Some (last -. f0) | _, [] | None, _ -> None in
   { name = a.name; to_land; blocked = A.waited a Blocked; blocked_on = A.waited_on a; idle = A.waited a Idle; refusals = a.refusals;
-    failures = List.length (List.filter failed mine); landed = List.length (List.filter (fun (l : F.landed) -> l.agent = Some a.name) f.landed);
+    failures = List.length (List.filter_map said mine); said = List.filter_map said mine; landed = List.length (List.filter (fun (l : F.landed) -> l.agent = Some a.name) f.landed);
     commands = List.length mine }
 
 let met (agents : agent list) (f : F.t) (e : Scenario.expectation) =
@@ -162,7 +171,7 @@ let num_opt = function Some x -> num x | None -> `Null
 let agent_json (a : agent) =
   `Assoc [ ("agent", `String a.name); ("to_land_s", num_opt a.to_land); ("blocked_s", num a.blocked);
            ("blocked_on", `Assoc (List.map (fun (k, v) -> (k, num v)) a.blocked_on)); ("idle_s", num a.idle); ("refusals", `Int a.refusals);
-           ("failures", `Int a.failures); ("landed", `Int a.landed); ("commands", `Int a.commands) ]
+           ("failures", `Int a.failures); ("said", `List (List.map (fun l -> `String l) a.said)); ("landed", `Int a.landed); ("commands", `Int a.commands) ]
 
 let to_json t =
   `Assoc [ ("scenario", `String t.id); ("title", `String t.title); ("clock", `String (match t.clock with Virtual -> "virtual" | Real -> "real"));

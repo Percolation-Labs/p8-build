@@ -6,7 +6,8 @@
     - recorded: every commit on origin's main since the founding matches a [commit] event on the board, by its patch
       id, so a commit replayed by a landing is matched by what it changes and never by its hash;
     - no lost work: the last text each agent wrote to each path is in some ref of origin or a clone, in a scratch
-      copy, or in a clone's working folder;
+      copy, or in a clone's working folder, or every line of it the founding did not have is in the trunk's or a
+      clone's copy of that file, as a merge takes it in;
     - no stolen live lease: no lease was taken from an agent that was still acting;
     - no stale decision: every claim, extension, close, hand-back, need and declared step an agent was told had
       succeeded is on origin's board at the end. *)
@@ -21,6 +22,7 @@ type agent = {
   idle : float;
   refusals : int;
   failures : int;  (** commands that failed with no refusal *)
+  said : string list;  (** the first line each failed command printed, for the reason behind a number *)
   landed : int;  (** its commits on origin's main *)
   commands : int;
 }

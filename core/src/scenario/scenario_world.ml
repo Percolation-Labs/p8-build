@@ -68,13 +68,18 @@ let drawing (s : Scenario.t) json =
   let arrows = List.map (fun (a, b) -> `List [ `String a; `String b ]) s.arrows in
   set_path (set_path json [ "cards" ] (`List (List.map card s.cards))) [ "arrows" ] (`List arrows)
 
+(* Every module starts built, so a card that changes one closes on its contract tests; a scenario's own file wins. *)
+let built (s : Scenario.t) =
+  let impl m = ("demo/" ^ m ^ "/_impl/__init__.py", "\"\"\"Built at the founding.\"\"\"\n\n\ndef build() -> object:\n    return None\n") in
+  List.filter (fun (p, _) -> not (List.mem_assoc p s.files)) (List.map impl s.modules) @ s.files
+
 let write_files root (s : Scenario.t) =
   List.iter
     (fun (path, text) ->
       let full = Filename.concat root path in
       Proc.mkdir_p (Filename.dirname full);
       Proc.write_file full text)
-    s.files
+    (built s)
 
 let found tool (s : Scenario.t) dir =
   let root = Filename.concat dir project_name in
