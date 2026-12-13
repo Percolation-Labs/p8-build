@@ -130,7 +130,7 @@ def handed_back_line(c: Card) -> list[str]:
     back: Json = c.get(BACK)
     if not back:
         return []
-    silent = ", silent for %s minutes" % back["silent_minutes"] if back.get("silent_minutes") is not None else ""
+    silent = ", silent for %d minutes" % back["silent_minutes"] if back.get("silent_minutes") is not None else ""
     return ["Handed back by %s: %s. %s held it and left it at %s%s." % (
         back["by"], back["why"], back["held_by"], step_of(back), silent)]
 

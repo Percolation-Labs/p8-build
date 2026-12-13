@@ -2,7 +2,7 @@
 and the trunk. It is read from local refs with no network, printed by p8 status, and kept as one file on the board."""
 from __future__ import annotations
 
-import json, time
+import json, sys, time
 
 from p8lib.gitio import Args, Json, PROJECT, git, schematic, tip
 from p8lib.record import Card, Event, FOLLOW, all_cards, events, state_path
@@ -189,5 +189,12 @@ def cmd_status(a: Args) -> None:
     and its last build. The same JSON is kept on the board as one file, written in the commit of every event."""
     s = state()
     print(json.dumps(s, sort_keys=True, indent=1) if a.json else "\n".join(lines(s) + [watch_line(time.time())]))
+
+def cmd_state_file(a: Args) -> None:
+    """The state file a board commit not made yet must carry, printed: worked out from the commit it is made on
+    (--parent, none for a first commit), the files it changes (--changed path=blob) and its event, one line of JSON on
+    stdin. How p8b writes the same state.json in its own board commits as this tool does, from the one writer."""
+    files = dict(c.split("=", 1) for c in a.changed)
+    sys.stdout.write(written(a.parent, files, json.loads(sys.stdin.read())))
 
 FOLLOW[state_path()] = written  # the board keeps this file in step by itself: nobody writes it and no command has to remember it

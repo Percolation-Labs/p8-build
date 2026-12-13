@@ -1197,6 +1197,11 @@
    "does": "write"
   },
   {
+   "from": "cli",
+   "to": "file state.json",
+   "does": "write"
+  },
+  {
    "from": "tool",
    "to": "type Card",
    "does": "read"

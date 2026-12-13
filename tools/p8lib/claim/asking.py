@@ -34,7 +34,8 @@ def ask(p8b: str, a: Args, words: list[str]) -> None:
     ask, and says the verdict. What it says is passed on as it is. A refusal ends here with its status, 3 when a
     module is held on a lease that still runs."""
     seen = worked(time.time())
-    r = subprocess.run([p8b, *words, "--agent", a.agent, "--project", ROOT] + (["--worked", seen] if seen else []),
+    tool = ["--state-by", os.path.join(TOP, "p8")]  # every board commit p8b makes carries state.json from this tool's one writer
+    r = subprocess.run([p8b, *words, "--agent", a.agent, "--project", ROOT] + tool + (["--worked", seen] if seen else []),
                        capture_output=True, text=True)
     sys.stdout.write(r.stdout)
     sys.stderr.write(r.stderr)
