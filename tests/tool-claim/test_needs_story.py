@@ -1,9 +1,22 @@
 """Stories of needs: read by file, taken by one taker, one at a time or all at once, and closed by the line that answers them."""
-import json, os, subprocess, sys
+import json, os, subprocess, sys, time
 
 from story_kit import ENV, P8, designed, more, p8, put, run
 
 FILE = "demo/orders/interface.py"
+
+
+def words_only(a: str, text: str) -> None:
+    """A need with words and no file, as the record holds it from before a need named a file. The tool no longer writes
+    one (an event is a case of the type Event), so the story writes that commit itself, as the tool wrote it then."""
+    def out(*args: str) -> str:
+        return subprocess.run(["git", "-c", "user.name=Eve", "-c", "user.email=Eve@p8.local", *args], cwd=a, check=True,
+                              capture_output=True, text=True).stdout.strip()
+    old = {"agent": "Eve", "kind": "need", "project": os.path.basename(a), "t": round(time.time(), 3), "text": text}
+    tip = out("rev-parse", "p8-board")
+    made = out("commit-tree", tip + "^{tree}", "-p", tip, "-m", "%s: Eve: %s\n\n%s" % (old["project"], text, json.dumps(old, sort_keys=True)))
+    out("update-ref", "refs/heads/p8-board", made, tip)
+    p8(a, "sync")
 
 
 def asked(tmp_path) -> tuple[str, str]:
@@ -12,7 +25,7 @@ def asked(tmp_path) -> tuple[str, str]:
     b = os.path.join(str(tmp_path), "b")
     subprocess.run(["git", "clone", "-q", os.path.join(str(tmp_path), "origin.git"), b], check=True, capture_output=True)
     p8(a, "need", FILE, "--agent", "Ada", "--why", "a total on an order")
-    p8(a, "say", "need", "--agent", "Eve", "--text", "a need with words only")  # any record reads, whatever fields it has
+    words_only(a, "a need with words only")  # any record reads, whatever fields it has
     p8(b, "need", FILE, "--agent", "Bram", "--why", "the total as text")
     return a, b
 
@@ -66,7 +79,7 @@ def apart(a: str) -> None:
 
 def unfiled(a: str, b: str) -> None:
     """NEED-5: a bus-only need is taken by id once and answered without assigning a fictitious file."""
-    p8(a, "say", "need", "--agent", "Eve", "--text", "a second need with words only")
+    words_only(a, "a second need with words only")
     ids = named(a)
     first, second = ids["a need with words only"], ids["a second need with words only"]
     assert run(a, "take", "--agent", "Ada").returncode != 0
