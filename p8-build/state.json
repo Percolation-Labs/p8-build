@@ -4,9 +4,9 @@
    "agent": "Kai",
    "card": "edges-have-kinds",
    "claimed": 1797166247.053,
-   "last_sign_minutes_ago": 2.7,
+   "last_sign_minutes_ago": 2.8,
    "machine": 0.0,
-   "minutes_in_hand": 3.8,
+   "minutes_in_hand": 3.9,
    "minutes_left": null,
    "module": "process",
    "note": "reading: schematic shape, check, board shapes; plan: edges with kinds, global types, declared crossings, check",
@@ -20,15 +20,15 @@
     "tool-check",
     "pack"
    ],
-   "worked": 3.8
+   "worked": 3.9
   },
   {
    "agent": "Gil",
    "card": "git-speaks-types",
    "claimed": 1797164797.342,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 2.1,
-   "minutes_in_hand": 28.0,
+   "minutes_in_hand": 28.1,
    "minutes_left": null,
    "module": "git",
    "note": "reads return results; db, book and site fail with Git's error; GIT-6 and DB-2 pass; putting",
@@ -84,7 +84,7 @@
    "agent": "Milo",
    "card": "refuse-is-the-default",
    "machine": 2.0,
-   "minutes_ago": 1.7,
+   "minutes_ago": 1.8,
    "minutes_in_hand": 16.7,
    "staffed": null,
    "state": "finished",
@@ -114,7 +114,7 @@
    "agent": "Uri",
    "card": "put-asks-the-lease",
    "machine": 0.9,
-   "minutes_ago": 8.2,
+   "minutes_ago": 8.3,
    "minutes_in_hand": 23.1,
    "staffed": 0.3,
    "state": "finished",
@@ -128,7 +128,7 @@
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 865 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 1 need on .p8/rules.json, held by Kai on card edges-have-kinds, unclaimed for 834 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, held by Kai on card edges-have-kinds, unclaimed for 113 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on README.md, held by Kai on card edges-have-kinds, unclaimed for 815 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
+  "fault line: 1 need on README.md, held by Kai on card edges-have-kinds, unclaimed for 816 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 39 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take core/README.md --agent <you>",
   "fault line: 2 needs on core/packs/python/pack.py, held by Kai on card edges-have-kinds, unclaimed for 24 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take core/packs/python/pack.py --agent <you>",
   "fault line: 1 need on core/src/board/board.mli, held by Gil on card git-speaks-types, unclaimed for 20 minutes, past the 10 of flow.card_minutes. Asked by Lin. Take it: p8 take core/src/board/board.mli --agent <you>",
@@ -138,7 +138,7 @@
   "fault line: 1 need on core/src/contract/contract.ml, in the module contract, which nobody holds, unclaimed for 29 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/contract/contract.ml --agent <you>",
   "fault line: 1 need on core/src/db/db.ml, held by Gil on card git-speaks-types, unclaimed for 29 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/db/db.ml --agent <you>",
   "fault line: 1 need on core/src/decisions/decisions.ml, held by Gil on card git-speaks-types, unclaimed for 29 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/decisions/decisions.ml --agent <you>",
-  "fault line: 1 need on core/src/faults/faults.ml, in the module faults, which nobody holds, unclaimed for 29 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/faults/faults.ml --agent <you>",
+  "fault line: 1 need on core/src/faults/faults.ml, in the module faults, which nobody holds, unclaimed for 30 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/faults/faults.ml --agent <you>",
   "fault line: 1 need on core/src/jx/jx.ml, in the module jx, which nobody holds, unclaimed for 30 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/jx/jx.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, held by Gil on card git-speaks-types, unclaimed for 30 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/pack/pack.ml, held by Kai on card edges-have-kinds, unclaimed for 29 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/pack/pack.ml --agent <you>",
@@ -169,7 +169,7 @@
  ],
  "needs_unclaimed": {
   "count": 47,
-  "oldest_minutes": 870.6
+  "oldest_minutes": 870.7
  },
  "open_unheld": [
   "commit-in-seconds",
@@ -209,7 +209,7 @@
    "cards": [
     "git-speaks-types"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -222,7 +222,7 @@
    "cards": [
     "edges-have-kinds"
    ],
-   "last_sign_minutes_ago": 2.7,
+   "last_sign_minutes_ago": 2.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -233,7 +233,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 3.0,
+   "last_sign_minutes_ago": 3.1,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -246,7 +246,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1.6,
+   "last_sign_minutes_ago": 1.7,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -270,7 +270,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -332,6 +332,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797166478.0,
- "written_at": "2026-12-13 12:54:38 UTC"
+ "written": 1797166481.1,
+ "written_at": "2026-12-13 12:54:41 UTC"
 }
