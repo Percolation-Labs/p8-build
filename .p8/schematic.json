@@ -1061,6 +1061,16 @@
     "lease"
    ],
    "accept": "two clones, flow.lease_minutes 1: agent A on clone a runs only p8 open, p8 try and p8 test on its card for two minutes with no flash; agent B on clone b asks for A's module and is refused, with the minutes left. Then A declares a step of 5 minutes and goes quiet; B is refused until the 5 minutes pass. Then A stops; B takes the module; A's next p8 command says its card was handed back to B, and A's scratch copies are still there"
+  },
+  {
+   "id": "commit-in-seconds",
+   "module": "tool-delivery",
+   "title": "a commit is verified in seconds and a delivery in under two minutes, by running only what the change's surface can break and never running again what already passed on the same content",
+   "surface": [
+    "tool-delivery",
+    "tool-settings"
+   ],
+   "accept": "on a quiet machine: a commit touching one module verifies in under 10 seconds of processor time; a commit that changes nothing a test depends on runs no test; a delivery (p8 pr) runs only the stories whose surface the delivered commits touch, in under 2 minutes and the aim is 10 seconds; the full suite still runs on the trunk build; numbers quoted before and after"
   }
  ]
 }
