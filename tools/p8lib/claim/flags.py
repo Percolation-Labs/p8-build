@@ -11,6 +11,7 @@ from p8lib.claim.holding import fault_lines, held_elsewhere
 from p8lib.claim.recording import unheard_lines
 from p8lib.delivery.budget import slow_trunk
 from p8lib.delivery.finished import in_place_lines
+from p8lib.delivery.ground import Ground, ground
 
 def limit() -> int:
     """The minutes a card may be in hand and a need may wait: flow.card_minutes, ten when the project does not say."""
@@ -62,28 +63,33 @@ def unclaimed(found: list[Need], now: float) -> dict[str, list[Need]]:
             waiting.setdefault(n.path or "", []).append(n)
     return waiting
 
-def late_needs(cards: dict[str, Card], found: list[Need], now: float) -> list[str]:
-    """One line for each file whose needs nobody took within the limit, with who holds the file and the minutes."""
+def late_needs(cards: dict[str, Card], found: list[Need], now: float, nested: tuple[str, ...]) -> list[str]:
+    """One line for each file whose needs nobody took within the limit, with who holds the file and the minutes.
+    nested is the folders of the projects nested in this one, as the shared folder was last read."""
     waiting = unclaimed(found, now)
     doing = {k: c for k, c in cards.items() if c.get("status") == "doing"}
     return ["fault line: %s on %s, %s, unclaimed for %d minutes, past the %d of flow.card_minutes. Asked by %s.%s" % (
-        "1 need" if len(ns) == 1 else "%d needs" % len(ns), path or "no named file", place(path, doing),
+        "1 need" if len(ns) == 1 else "%d needs" % len(ns), path or "no named file", place(path, doing, nested),
         (now - min(n.t for n in ns)) / 60, limit(), ", ".join(sorted({n.agent for n in ns})),
         " Take it: p8 take %s --agent <you>" % path if path else "") for path, ns in sorted(waiting.items())]
 
-def place(path: str, doing: dict[str, Card]) -> str:
-    """Where a file that is asked for falls, in the words of a fault line."""
+def place(path: str, doing: dict[str, Card], nested: tuple[str, ...] | None = None) -> str:
+    """Where a file that is asked for falls, in the words of a fault line: among the nested projects given, or those
+    in the folder now when none are given."""
     cid, holder = owner_of(path, doing) if path else (None, None)
     if cid:
         return "held by %s on card %s" % (holder, cid)
-    if path and nested_in(path):
-        return "inside the nested project %s, whose own board holds it" % nested_in(path)
+    inside = nested_in(path, nested) if path else None
+    if inside:
+        return "inside the nested project %s, whose own board holds it" % inside
     module = module_of_path(path) if path else None
     return "in the module %s, which nobody holds" % module if module else "in no module"
 
-def flags(cards: dict[str, Card], found: list[Need], now: float) -> list[str]:
+def flags(cards: dict[str, Card], found: list[Need], now: float, read: Ground | None = None) -> list[str]:
     """Every fault line of the board: a module with two holders, a file edited in place, a trunk commit the record never heard of, a card in
     hand too long, an open card nobody has, a need nobody took, and a trunk whose own tests are past the time budget. The time is given, so
-    the same board can be read as it will stand later."""
-    return (fault_lines(cards) + in_place_lines(cards) + unheard_lines(cards) + late_cards(cards, now) + idle_cards(cards)
-            + late_needs(cards, found, now) + slow_trunk())
+    the same board can be read as it will stand later. read is the shared folder as last read, given by a board event
+    that kept it; without it the folder is read now."""
+    g = read or ground(fresh=True)
+    return (fault_lines(cards) + in_place_lines(cards, g.edited) + unheard_lines(cards) + late_cards(cards, now) + idle_cards(cards)
+            + late_needs(cards, found, now, g.nested) + slow_trunk())

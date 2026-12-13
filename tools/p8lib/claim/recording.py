@@ -46,7 +46,7 @@ class Trunk:
     at its own hash, or, once p8 follow replayed it, at the commit that makes its change again."""
 
     def __init__(self) -> None:
-        self.order = git("rev-list", "--reverse", "HEAD", check=False).stdout.split()
+        self.order = git("log", "--reverse", "--format=%H", "HEAD", check=False).stdout.split()  # kept while HEAD stays
         self.at = {h: i for i, h in enumerate(self.order)}
         self.by_start: dict[str, list[str]] = {}
         for h in self.order:
