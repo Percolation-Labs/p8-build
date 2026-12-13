@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os, re, sys
 
-from p8lib.gitio import Args, ENTRY, commit_at, git, git_out, identity_of, tree_of
+from p8lib.gitio import Args, ENTRY, GUARD, HOOK, commit_at, git, identity_of, tree_of
 from p8lib.record import event, events
 from p8lib.settings import setting, verify_mode
 from p8lib.sync import has_origin, sync
@@ -14,19 +14,13 @@ from p8lib.delivery.release import release_accepted
 from p8lib.delivery.tracing import trace
 from p8lib.delivery.verifying import judge as judge, verified  # judge is called by name in the tool of the commit that is judged
 
-HOOK = """#!/bin/sh
-# Installed by p8 guard. Refuses a push to main while delivery.pull_requests is true.
-exec python3 "%s" pre-push "$@"
-"""
-
 def cmd_guard(a: Args) -> None:
-    """Install the hook that refuses a push to main while pull requests are required."""
-    hooks = os.path.join(git_out("rev-parse", "--absolute-git-dir"), "hooks")
-    os.makedirs(hooks, exist_ok=True)
-    path = os.path.join(hooks, "pre-push")
-    with open(path, "w") as f:
-        f.write(HOOK % ENTRY)
-    os.chmod(path, 0o755)
+    """Install the hook that refuses a push to main while pull requests are required, with gitio's text where Git
+    looks for it, so gitio knows the hook as its own and leaves it out of the pushes of the tool's own channels."""
+    os.makedirs(os.path.dirname(HOOK), exist_ok=True)
+    with open(HOOK, "w") as f:
+        f.write(GUARD % ENTRY)
+    os.chmod(HOOK, 0o755)
     print("guard installed: a push to main is refused while delivery.pull_requests is true")
 
 ADR_SECTIONS = ["## Context", "## Decision", "## Consequences", "## Alternatives rejected"]
