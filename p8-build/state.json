@@ -121,7 +121,7 @@
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card a-quiet-holder-is-stopped (Moss) works, unclaimed for 118 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, where card derived-files-are-never-held (Wren) works, unclaimed for 31 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 165 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
-  "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 164 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
+  "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 165 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tests/tool-claim/test_one_holder_story.py, leased by Moss on card a-quiet-holder-is-stopped, unclaimed for 67 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 118 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, leased by Wren on card cut-queues-on-contract-overlap, unclaimed for 97 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
@@ -169,7 +169,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 164.7,
+   "last_sign_minutes_ago": 164.8,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -195,7 +195,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 400.1,
+   "last_sign_minutes_ago": 400.2,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -234,7 +234,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 235.2,
+   "last_sign_minutes_ago": 235.3,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -323,7 +323,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -336,7 +336,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 359.0,
+   "last_sign_minutes_ago": 359.1,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -347,7 +347,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 174.1,
+   "last_sign_minutes_ago": 174.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -425,7 +425,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 326.6,
+   "last_sign_minutes_ago": 326.7,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -435,14 +435,14 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "4bf5ba81d7d5f00447ddfe45c39b1823f140dfe8",
-  "subject": "scenario, tool-delivery: a scenario declares a derived file with the command that rebuilds it, and a replay rebuilds it instead of calling two versions a disagreement"
+  "commit": "567dd40691835e49e4ffc435783070d2b6fb8ef4",
+  "subject": "card: A push runs the push set of scenarios"
  },
  "working": [
   "Moss",
   "Rook",
   "Wren"
  ],
- "written": 1797192433.8,
- "written_at": "2026-12-13 20:07:13 UTC"
+ "written": 1797192435.6,
+ "written_at": "2026-12-13 20:07:15 UTC"
 }
