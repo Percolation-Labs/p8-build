@@ -4,21 +4,21 @@
    "agent": "Lux",
    "card": "a-landing-moves-the-trunk-only-to-verified-content",
    "claimed": 1797185333.116,
-   "last_sign_minutes_ago": 2.3,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 6.6,
+   "minutes_in_hand": 6.7,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "at work: p8 open",
    "of": 0,
-   "reason": null,
+   "reason": "the file tools/p8lib/delivery/surface.py is held by Ivo",
    "staffed": 0.1,
-   "state": "working",
+   "state": "blocked",
    "step": 0,
    "surface": [
     "tool-delivery"
    ],
-   "worked": 6.6
+   "worked": 6.7
   },
   {
    "agent": "Vale",
@@ -48,13 +48,13 @@
     "tool-sync",
     "tool-record"
    ],
-   "worked": 44.3
+   "worked": 44.4
   },
   {
    "agent": "Quin",
    "card": "agents-are-measured-in-scenarios",
    "claimed": 1797182900.988,
-   "last_sign_minutes_ago": 2.9,
+   "last_sign_minutes_ago": 3.0,
    "machine": 2.1,
    "minutes_in_hand": 47.2,
    "minutes_left": null,
@@ -82,7 +82,7 @@
    "agent": "Ivo",
    "card": "commit-in-seconds",
    "claimed": 1797184304.443,
-   "last_sign_minutes_ago": 3.1,
+   "last_sign_minutes_ago": 3.2,
    "machine": 3.3,
    "minutes_in_hand": 23.8,
    "minutes_left": null,
@@ -125,11 +125,11 @@
   "fault line: 1 need on tools/p8lib/export/__init__.py, held by Vale on card a-lease-holds-files, unclaimed for 36 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Quin on card agents-are-measured-in-scenarios, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, held by Vale on card a-lease-holds-files, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: 6 agents are working and this machine can serve 2. Every wall-clock figure is 6/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 17,
-  "oldest_minutes": 60.9
+  "oldest_minutes": 61.0
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -159,7 +159,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 53.0,
+   "last_sign_minutes_ago": 53.1,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -185,7 +185,7 @@
    "cards": [
     "commit-in-seconds"
    ],
-   "last_sign_minutes_ago": 3.1,
+   "last_sign_minutes_ago": 3.2,
    "reason": null,
    "role": null,
    "started": null,
@@ -211,11 +211,11 @@
    "cards": [
     "a-landing-moves-the-trunk-only-to-verified-content"
    ],
-   "last_sign_minutes_ago": 2.3,
-   "reason": null,
+   "last_sign_minutes_ago": 0.0,
+   "reason": "the file tools/p8lib/delivery/surface.py is held by Ivo",
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "blocked"
   },
   {
    "agent": "Milo",
@@ -250,7 +250,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 322.7,
+   "last_sign_minutes_ago": 322.8,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -276,7 +276,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 64.9,
+   "last_sign_minutes_ago": 65.0,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -302,7 +302,7 @@
    "cards": [
     "agents-are-measured-in-scenarios"
    ],
-   "last_sign_minutes_ago": 2.9,
+   "last_sign_minutes_ago": 3.0,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -326,7 +326,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 24.2,
+   "last_sign_minutes_ago": 24.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -363,7 +363,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 4.2,
+   "last_sign_minutes_ago": 4.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -430,12 +430,11 @@
  },
  "working": [
   "Ivo",
-  "Lux",
   "Quin",
   "Rook",
   "Toby",
   "Vale"
  ],
- "written": 1797185730.8,
- "written_at": "2026-12-13 18:15:30 UTC"
+ "written": 1797185732.7,
+ "written_at": "2026-12-13 18:15:32 UTC"
 }
