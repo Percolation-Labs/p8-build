@@ -4,9 +4,9 @@
    "agent": "Dee",
    "card": "dynamics-are-claims",
    "claimed": 1797167033.714,
-   "last_sign_minutes_ago": 1.8,
+   "last_sign_minutes_ago": 1.9,
    "machine": 0.0,
-   "minutes_in_hand": 10.5,
+   "minutes_in_hand": 10.6,
    "minutes_left": null,
    "module": "dynamics",
    "note": "dynamics stage reads the history once: 0.03s cpu, 12 escapes on the real board; committing",
@@ -18,7 +18,7 @@
    "surface": [
     "dynamics"
    ],
-   "worked": 10.5
+   "worked": 10.6
   },
   {
    "agent": "Kai",
@@ -26,12 +26,12 @@
    "claimed": 1797166247.053,
    "last_sign_minutes_ago": 0.0,
    "machine": 1.9,
-   "minutes_in_hand": 23.6,
+   "minutes_in_hand": 23.7,
    "minutes_left": null,
    "module": "process",
    "note": "p8 check names undrawn crossings (ref, file, setting, env, command, bad edges); p8-build redrawn: 31 things, 99 edges; committing",
    "of": 6,
-   "reason": "its need on core/src/cli/asking.ml is unanswered",
+   "reason": "its need on core/src/lease/lease.ml is unanswered",
    "staffed": 0.6,
    "state": "blocked",
    "step": 5,
@@ -42,15 +42,15 @@
     "contracts",
     "types"
    ],
-   "worked": 21.7
+   "worked": 21.8
   },
   {
    "agent": "Ash",
    "card": "luck-with-a-watchdog",
    "claimed": 1797167129.084,
-   "last_sign_minutes_ago": 2.1,
+   "last_sign_minutes_ago": 2.2,
    "machine": 0.0,
-   "minutes_in_hand": 8.9,
+   "minutes_in_hand": 9.0,
    "minutes_left": null,
    "module": "tool-settings",
    "note": "watchdog, per-project good ref, tool build on the trunk and a fix to the memory key written; running core tests and the suite",
@@ -66,15 +66,15 @@
     "tool-delivery",
     "tool-export"
    ],
-   "worked": 8.9
+   "worked": 9.0
   },
   {
    "agent": "Pax",
    "card": "surfaces-can-be-played",
    "claimed": 1797167181.951,
-   "last_sign_minutes_ago": 3.6,
+   "last_sign_minutes_ago": 3.7,
    "machine": 0.0,
-   "minutes_in_hand": 8.0,
+   "minutes_in_hand": 8.1,
    "minutes_left": null,
    "module": "site",
    "note": "committed e2108fb, 51bb64d; running the acceptance: p8b build, Chromium replay of 13 Dec",
@@ -86,7 +86,7 @@
    "surface": [
     "site"
    ],
-   "worked": 8.0
+   "worked": 8.1
   },
   {
    "agent": "Lin",
@@ -94,7 +94,7 @@
    "claimed": 1797167153.098,
    "last_sign_minutes_ago": 3.9,
    "machine": 0.0,
-   "minutes_in_hand": 8.5,
+   "minutes_in_hand": 8.6,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "stories pass in the view; full suite, then put and commit",
@@ -110,13 +110,13 @@
     "tool-heliograph",
     "cli"
    ],
-   "worked": 8.5
+   "worked": 8.6
   },
   {
    "agent": "Gil",
    "card": "git-speaks-types",
    "machine": 8.0,
-   "minutes_ago": 8.6,
+   "minutes_ago": 8.7,
    "minutes_in_hand": 39.2,
    "staffed": 0.7,
    "state": "finished",
@@ -151,7 +151,7 @@
   "fault line: 1 need on core/src/registry/registry.ml, in the module registry, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/registry/registry.ml --agent <you>",
   "fault line: 1 need on core/src/schematic/schematic.ml, in the module schematic, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/schematic/schematic.ml --agent <you>",
   "fault line: 1 need on core/src/site/site.ml, held by Pax on card surfaces-can-be-played, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/site/site.ml --agent <you>",
-  "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stage/stage.ml --agent <you>",
+  "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 50 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stage/stage.ml --agent <you>",
   "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
   "fault line: 1 need on core/src/test/test.ml, in the module test, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/test/test.ml --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/watch/watch.ml --agent <you>",
@@ -175,7 +175,7 @@
   "fault line: 6 agents are working and this machine can serve 2. Every wall-clock figure is 6/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 59,
+  "count": 60,
   "oldest_minutes": 890.4
  },
  "open_unheld": [
@@ -191,7 +191,7 @@
    "cards": [
     "luck-with-a-watchdog"
    ],
-   "last_sign_minutes_ago": 2.1,
+   "last_sign_minutes_ago": 2.2,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -204,7 +204,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1.8,
+   "last_sign_minutes_ago": 1.9,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -217,7 +217,7 @@
    "cards": [
     "git-speaks-types"
    ],
-   "last_sign_minutes_ago": 8.5,
+   "last_sign_minutes_ago": 8.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -231,7 +231,7 @@
     "edges-have-kinds"
    ],
    "last_sign_minutes_ago": 0.0,
-   "reason": "its need on core/src/cli/asking.ml is unanswered",
+   "reason": "its need on core/src/lease/lease.ml is unanswered",
    "role": null,
    "started": null,
    "state": "blocked"
@@ -256,7 +256,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 21.4,
+   "last_sign_minutes_ago": 21.5,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -269,7 +269,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 21.6,
+   "last_sign_minutes_ago": 21.7,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -282,7 +282,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 3.6,
+   "last_sign_minutes_ago": 3.7,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -293,7 +293,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 7.8,
+   "last_sign_minutes_ago": 7.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -306,7 +306,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 6.3,
+   "last_sign_minutes_ago": 6.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -327,6 +327,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797167664.9,
- "written_at": "2026-12-13 13:14:24 UTC"
+ "written": 1797167668.2,
+ "written_at": "2026-12-13 13:14:28 UTC"
 }
