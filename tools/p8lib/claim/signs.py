@@ -11,8 +11,8 @@ from p8lib.heliograph import signals
 def worked_here(card: str, now: float) -> float | None:
     """When the scratch space of a card last changed, read from this machine's file times. A saved or deleted copy
     counts, p8 open counts because it writes the ledger, and p8 try because it lays every open file into the card's view
-    anew, which gives the folder it lies in a new time. Nothing goes on the board for it, so another
-    machine does not see it: there an agent is heard from by its events and its flashes alone."""
+    anew, which gives the folder it lies in a new time. Another machine does not see file times: there an
+    agent is heard from by its events and its flashes, and every command on a card flashes it (working.py)."""
     home = space(card)
     tried = [os.path.join(P8DIR, "view", card, PREFIX, os.path.dirname(p)) for p in ledger(card)]
     paths = tried + [home + ".json"] + [p for d, _, files in os.walk(home) for p in [d] + [os.path.join(d, f) for f in files]]
@@ -26,6 +26,13 @@ def last_heard(holder: str | None, card: str, now: float) -> float | None:
     flash = signals().get(holder or "", {})
     seen += [float(flash["t"])] if flash.get("card") == card and flash.get("t") else []
     return max(seen + [t for t in [worked_here(card, now)] if t], default=None)
+
+def declared_step(holder: str | None, card: str) -> tuple[float, float] | None:
+    """The newest step the holder declared on a card with p8 progress --minutes: when, and how many minutes it said.
+    It is a progress event on the board, so every machine reads the same one."""
+    said = [(float(e["t"]), float(e["minutes"])) for e in events() if e.get("kind") == "progress" and e.get("agent") == holder
+            and e.get("card") == card and isinstance(e.get("minutes"), (int, float)) and e["minutes"] > 0]
+    return said[-1] if said else None
 
 def silent_minutes(holder: str | None, card: str, now: float) -> float | None:
     """How long since the agent holding this card was last heard from on it. None when it never was, which is a card
