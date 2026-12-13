@@ -37,4 +37,8 @@ val find_root : string -> string option
 val load : string -> (t * config, string) result
 (** Read both files from a project root. A missing config file is [no_config]. *)
 
+val finished : t -> Jx.t list -> card list
+(** Pure. The cards that are done on the board, given as its card files, and no longer in the drawing: p8 cut takes a
+    card out when it is done, and the board keeps it. In the order of the board. *)
+
 val module_of_prefix : t -> string -> module_ option

@@ -174,14 +174,16 @@ def schematic_at(commit: str) -> Json | None:
 
 def in_box_at(path: str, card: Card, then: Json | None) -> bool:
     """Whether a card's box took in a file when a commit was made. A file may have moved to another module since,
-    so the commit is judged by the schematic it was made under, with the modules the card was extended into."""
+    so the commit is judged by the schematic it was made under, with the modules the card was extended into. A card
+    that schematic does not draw, because it was done and out of the drawing before its work landed or was opened on
+    the board alone, is judged by the surface the board gives it."""
     drawn = next((c for c in (then or {}).get("cards", []) if c["id"] == card["id"]), None)
-    if then is None or drawn is None:
+    if then is None or (drawn is None and not ("surface" in card and declares_jurisdiction(then))):
         return in_box(path, card)
-    if "surface" not in drawn:
+    if drawn is not None and "surface" not in drawn:
         return matches(path, drawn.get("box", []))
     found = owners(path, then["modules"])
-    return bool(found) and found[0] in drawn["surface"] + card.get("extended", [])
+    return bool(found) and found[0] in (drawn or card)["surface"] + card.get("extended", [])
 
 def box_leaks() -> tuple[int, list[tuple[str, str, str]]]:
     """Files committed outside the box of the card the commit names, as that box stood at the commit. Only commits

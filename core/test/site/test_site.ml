@@ -33,6 +33,10 @@ let site_tests () =
   check "the data carries its time and its commit" (Jx.str d "generated" = "2026-01-01T00:00:00Z" && Jx.str d "commit" = "abc1234");
   check "a module takes status and owner from its card on the board" (Jx.str stock "status" = "doing" && Jx.str stock "owner" = "Bram" && Jx.str stock "card" = "stock");
   check "a module with no card has no status" (Jx.field store "status" = `Null && Jx.field store "card" = `Null);
+  let left = Result.get_ok (Jx.parse {|{"id":"rows","module":"store","status":"done","owner":"Mia"}|}) in
+  let kept = nth (Jx.field (Site.data { inputs with board = inputs.board @ [ left ] }) "modules") 0 in
+  check "SITE-41 a module whose cards are done and out of the drawing keeps its card, status and owner"
+    (Jx.str kept "card" = "rows" && Jx.str kept "status" = "done" && Jx.str kept "owner" = "Mia");
   check "a module lists its live clauses, its tests and its fault score"
     (Jx.strings stock "clauses" = [ "STK-1" ] && Jx.strings stock "tests" = [ "tests/stock/test_contract.py::test_a" ]
     && Jx.to_line (Jx.field stock "faults") = {|{"planted":2,"caught":1}|} && Jx.field store "faults" = `Null);

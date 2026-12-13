@@ -55,7 +55,7 @@ def cmd_board(a: Args) -> None:
             continue
         asked = " [needs %d, answered %d]" % attached[cid] if cid in attached else ""
         print("%-18s %-6s %-10s %s%s" % (cid, c.get("status"), c.get("owner") or "-", c.get("title"), asked))
-        for note in notes(cid, c, cards, drawn(cid, s).get("accept")):
+        for note in notes(cid, c, cards, (drawn(cid, s) or c).get("accept")):
             print("    " + note)
     for line in ([] if a.all else folded(cards, attached)) + flags(cards, found, time.time()):
         print(line)

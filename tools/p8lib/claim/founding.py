@@ -22,15 +22,16 @@ def card_lines(c: Card) -> list[str]:
     out += ["Rule: %s" % c["rule"]] if c.get("rule") else []
     return out + (["Accept: %s" % c["accept"]] if c.get("accept") else [])
 
+def founding(s: Json) -> list[str]:
+    """The founding cards of a schematic, in order: every card up to the acceptance, then the one that cuts the first
+    building cards. A schematic with no acceptance card was not started from a name alone and has none."""
+    ids = [c["id"] for c in s["cards"]]
+    return ids[:ids.index(ACCEPTANCE) + 1] + [LAST] if ACCEPTANCE in ids else []
+
 def founding_ahead(cards: dict[str, Card], s: Json) -> list[str]:
     """The founding cards whose turn has not come. They are worked in order, so every one after the first that is
-    not done waits for it. A parked card is not on the board and holds no turn. A schematic with no acceptance card
-    was not started from a name alone and has none."""
-    ids = [c["id"] for c in s["cards"]]
-    if ACCEPTANCE not in ids:
-        return []
-    founding = ids[:ids.index(ACCEPTANCE) + 1] + [LAST]
-    return [cid for cid in founding if cid in cards and cards[cid].get("status") != "done"][1:]
+    not done waits for it. A parked card is not on the board and holds no turn."""
+    return [cid for cid in founding(s) if cid in cards and cards[cid].get("status") != "done"][1:]
 
 def refuse_unfounded(cid: str, s: Json) -> None:
     """Refuse the claim of every card but the founding cards up to the acceptance while the founding is not signed

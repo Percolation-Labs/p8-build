@@ -57,7 +57,7 @@ def cmd_claim(a: Args) -> None:
                 occupied(a, holder)
             print("claimed %s. Your box:" % a.card)
             print("\n".join(["  " + pat for pat in box_of(c) + fault_lines(all_cards(), a.card)]
-                            + handed_back_line(c) + card_lines(drawn(a.card, schematic()))))
+                            + handed_back_line(c) + card_lines(drawn(a.card, schematic()) or c)))
             return
         time.sleep(0.05)
     sys.exit("p8: could not claim, the card kept changing")
