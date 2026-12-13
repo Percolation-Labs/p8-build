@@ -1063,16 +1063,6 @@
    ]
   },
   {
-   "id": "claim-and-extend-through-the-core",
-   "module": "cli",
-   "title": "p8 claim and p8 extend ask the core for the lease decision and the board write, so a quiet holder gives up what it held on either path",
-   "surface": [
-    "cli",
-    "tool-claim"
-   ],
-   "accept": "two clones of a scratch project with a bare origin: agent A claims a card holding module m, commits and is recorded verified, then is silent past flow.lease_minutes; agent B on the other clone runs p8 extend into m and is granted at once with no second ask, A's card shows done on both clones after sync, and a refusal while A is still heard from prints the minutes until A's lease runs out"
-  },
-  {
    "id": "ocaml-standards",
    "module": "skills",
    "title": "the OCaml pack says in a few strong rules how core code is written, and every core module is judged against them",
@@ -1089,6 +1079,16 @@
     "board"
    ],
    "accept": "behaviour is unchanged: Pia's acceptance (two clones, OCaml and Python events both reach origin, one winner of ten racing claims, card bytes equal to Python's) passes again, quoted; no magic hash, no tuple of anonymous strings and no loose JSON crosses a function boundary in core/src/board"
+  },
+  {
+   "id": "put-asks-the-lease",
+   "module": "tool-delivery",
+   "title": "p8 put asks the same lease decision as claim and extend, so a quiet holder gives up what it held on every path",
+   "surface": [
+    "tool-delivery",
+    "cli"
+   ],
+   "accept": "two clones, flow.lease_minutes 1: agent A holds module m and goes silent; agent B, whose card already holds a file it put under m's neighbour, runs p8 put on a file in m and gets the module on that one ask, with A's card closed or handed back as Lease decides"
   }
  ]
 }
