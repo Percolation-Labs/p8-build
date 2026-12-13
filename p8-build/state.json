@@ -24,7 +24,7 @@
    "agent": "Lux",
    "card": "a-quiet-holder-is-stopped",
    "claimed": 1797191791.236,
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
    "minutes_in_hand": 6.5,
    "minutes_left": null,
@@ -33,7 +33,7 @@
    "of": 4,
    "reason": "the file tests/tool-sync/test_state_story.py is held by Wren",
    "staffed": 6.8,
-   "state": "blocked",
+   "state": "working",
    "step": 3,
    "surface": [
     "lease",
@@ -73,7 +73,7 @@
    "agent": "Wren",
    "card": "cut-queues-on-contract-overlap",
    "claimed": 1797191672.535,
-   "last_sign_minutes_ago": 4.2,
+   "last_sign_minutes_ago": 4.3,
    "machine": 0.0,
    "minutes_in_hand": 8.5,
    "minutes_left": null,
@@ -156,7 +156,7 @@
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 160 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 160 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tests/tool-claim/test_one_holder_story.py, leased by Wren on card cut-queues-on-contract-overlap, unclaimed for 63 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 113 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 114 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, leased by Wren on card cut-queues-on-contract-overlap, unclaimed for 93 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-quiet-holder-is-stopped (Lux) works, unclaimed for 148 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, leased by Lux on card a-quiet-holder-is-stopped, unclaimed for 168 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
@@ -168,7 +168,8 @@
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, where card a-quiet-holder-is-stopped (Lux) works, unclaimed for 144 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 135 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, where card derived-files-are-never-held (Wren) works, unclaimed for 160 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: the card nightly-scenarios is in the hands of Quin, with no sign from Quin for 11 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on."
+  "fault line: the card nightly-scenarios is in the hands of Quin, with no sign from Quin for 11 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on.",
+  "fault line: 3 agents are working and this machine can serve 2. Every wall-clock figure is 3/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 26,
@@ -202,7 +203,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 160.5,
+   "last_sign_minutes_ago": 160.6,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -228,7 +229,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 395.9,
+   "last_sign_minutes_ago": 396.0,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -241,11 +242,11 @@
    "cards": [
     "a-quiet-holder-is-stopped"
    ],
-   "last_sign_minutes_ago": 0.2,
-   "reason": "the file tests/tool-sync/test_state_story.py is held by Wren",
+   "last_sign_minutes_ago": 0.0,
+   "reason": null,
    "role": null,
    "started": null,
-   "state": "blocked"
+   "state": "working"
   },
   {
    "agent": "Milo",
@@ -473,9 +474,10 @@
   "subject": "card: a card is queued only behind a card in play that holds a contract it was cut with, never behind a module in play; and p8 need names a leased file's holder as the lease decides it"
  },
  "working": [
+  "Lux",
   "Quin",
   "Wren"
  ],
- "written": 1797192182.7,
- "written_at": "2026-12-13 20:03:02 UTC"
+ "written": 1797192183.3,
+ "written_at": "2026-12-13 20:03:03 UTC"
 }
