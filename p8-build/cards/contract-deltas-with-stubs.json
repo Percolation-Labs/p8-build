@@ -6,10 +6,19 @@
  "extended": [
   "scenario"
  ],
+ "handed_back": {
+  "by": "Juno",
+  "held_by": "Juno",
+  "note": "verifying a commit",
+  "of": 5,
+  "silent_minutes": 0.1,
+  "step": 1,
+  "why": "Juno's context is nearly spent. Committed 02b02df (verified): p8b who --contract M (HOLD-10), a lost claim is asked again (Iris's 6f84d5d did the lease case; S21 3/3 one refusal), SCN-3 label. Not started, Python: delta record + same-name refusal naming the first, stub raising 'pending: <card>', breaking delta as a need on the contract holder, p8 give <file> --to <card>, open refusal of another card's put-not-committed file (decided: in cmd_open from the other cards' ledgers, not in Lease, because S11's survivor must still take over). Design, trunk baseline and reasons: /tmp/claude-0/s/096856933444/scratchpad/juno/design.md"
+ },
  "id": "contract-deltas-with-stubs",
  "module": "tool-claim",
- "owner": "Juno",
- "status": "doing",
+ "owner": null,
+ "status": "open",
  "surface": [
   "tool-claim",
   "tool-delivery",
