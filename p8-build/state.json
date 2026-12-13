@@ -25,7 +25,7 @@
     "types",
     "dynamics"
    ],
-   "worked": 8.1
+   "worked": 8.2
   },
   {
    "agent": "Rhea",
@@ -39,7 +39,7 @@
   }
  ],
  "faults": [
-  "fault line: the card contract-deltas-with-stubs has been in the hands of Zoe for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card contract-deltas-with-stubs has been in the hands of Zoe for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-clause-id-is-never-reused is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-command-starts-few-gits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-need-closes-on-the-commit-that-answered-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -64,7 +64,7 @@
   "fault line: 2 needs on core/src/scenario/scenario.mli, leased by Zoe on card contract-deltas-with-stubs, unclaimed for 200 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 166 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 334 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
-  "fault line: 1 need on core/types/event.types, leased by Zoe on card contract-deltas-with-stubs, unclaimed for 334 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
+  "fault line: 1 need on core/types/event.types, in the module types, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 334 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 237 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 287 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 48 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
@@ -74,7 +74,7 @@
   "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 133 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 342 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 287 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 287 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 288 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 284 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 311 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 315 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
@@ -204,7 +204,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 323.7,
+   "last_sign_minutes_ago": 323.8,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -217,7 +217,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 346.4,
+   "last_sign_minutes_ago": 346.5,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -243,7 +243,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 171.8,
+   "last_sign_minutes_ago": 171.9,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -256,7 +256,7 @@
    "cards": [
     "the-dynamics-read-every-event"
    ],
-   "last_sign_minutes_ago": 7.1,
+   "last_sign_minutes_ago": 7.2,
    "reason": null,
    "role": null,
    "started": null,
@@ -269,7 +269,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 539.0,
+   "last_sign_minutes_ago": 539.1,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -280,7 +280,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 64.5,
+   "last_sign_minutes_ago": 64.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -317,7 +317,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 93.2,
+   "last_sign_minutes_ago": 93.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -341,7 +341,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 504.2,
+   "last_sign_minutes_ago": 504.3,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -354,7 +354,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 514.9,
+   "last_sign_minutes_ago": 515.0,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -390,12 +390,12 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "cfd5ed7bec1dbc2a25c5dd06202eede98141c39c",
-  "subject": "dynamics, types: an escape a postmortem names reads as explained, and the dynamics stage gates on any escape no postmortem answers"
+  "commit": "f1855ed7a681de88ab037396e5a0a09038097722",
+  "subject": "tool-claim, types, dynamics: p8 contract --add grants a name on a module's contract at once with a stub that fails 'pending: <card>', a second card adding the same name is refused naming the first, and --change is a need on the contract's holder"
  },
  "working": [
   "Zoe"
  ],
- "written": 1797202618.7,
- "written_at": "2026-12-13 22:56:58 UTC"
+ "written": 1797202621.1,
+ "written_at": "2026-12-13 22:57:01 UTC"
 }
