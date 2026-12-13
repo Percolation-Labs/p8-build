@@ -5,7 +5,8 @@
   "tool-export",
   "tool",
   "tool-claim",
-  "tool-cli"
+  "tool-cli",
+  "process"
  ],
  "id": "core-writes-the-global-types",
  "module": "board",
@@ -19,7 +20,8 @@
   "tool-export",
   "tool",
   "tool-claim",
-  "tool-cli"
+  "tool-cli",
+  "process"
  ],
  "title": "the core writes cards, events and flashes only through the generated global types, so the cli's float/int lease field and watch's odd event encoding cannot happen"
 }
