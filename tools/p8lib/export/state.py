@@ -11,6 +11,7 @@ from p8lib.settings import cores, setting, watch_line
 from p8lib.claim.flags import flags, limit, queued_behind
 from p8lib.claim.founding import founding_ahead
 from p8lib.claim.signs import worked_here
+from p8lib.delivery.ground import ground
 from p8lib.heliograph import signals
 from p8lib.heliograph.roster import by_name
 from p8lib.export.agents import agent_lines, current, roster_view
@@ -18,6 +19,10 @@ from p8lib.export.agents import agent_lines, current, roster_view
 State = dict[str, Json]         # the state as it is written to the board and printed with --json
 
 BUILDS: tuple[str, str] = ("refs/heads/p8-builds", "refs/remotes/origin/p8-builds")  # where a trunk build is recorded
+
+MOVES: tuple[str, ...] = ("put", "commit", "taken_back", "follow", "in_place")  # the events after which the shared folder may
+# differ from what was read before them, so the state they leave reads it again. Any other event is given the read kept
+# at the same trunk commit and index, and starts no git status, ls-files or hash-object.
 
 RUNS: tuple[str, str, str] = ("test", "verified", "taken_back")  # the events a run of the tool records, each with the processor seconds it spent
 
@@ -133,7 +138,8 @@ def unstaffed(cards: dict[str, Card]) -> list[str]:
 
 def state(at: str | None = None, changed: dict[str, str] | None = None, added: Event | None = None) -> State:
     """The whole state, from the board as it stands now or stood at a commit, with the files and the event of a board
-    commit that is not made yet read on top of it, the signal channel and the trunk."""
+    commit that is not made yet read on top of it, the signal channel and the trunk. The shared folder is read again
+    for p8 status and for an event that may have moved it, and otherwise taken as it was last read here."""
     now, at = time.time(), at or tip()
     cards = {k: c for k, c in all_cards(at, changed).items() if c.get("status") != "parked"}
     ev, found, flashes = events(at, added), needs(at, changed, added), signals()
@@ -149,7 +155,7 @@ def state(at: str | None = None, changed: dict[str, str] | None = None, added: E
             "agents": rows, "roster": roster,
             "open_unheld": unstaffed(cards),
             "needs_unclaimed": {"count": len(free), "oldest_minutes": ago(min(free, default=None), now)},
-            "faults": flags(cards, found, now) + no_sign(held) + oversubscribed(working, serves), "trunk": trunk()}
+            "faults": flags(cards, found, now, ground(added is None or added.get("kind") in MOVES)) + no_sign(held) + oversubscribed(working, serves), "trunk": trunk()}
 
 def written(parent: str | None, files: dict[str, str], event: Event) -> str:
     """The state file as the board keeps it: the state the event leaves the board in, worked out from the commit the

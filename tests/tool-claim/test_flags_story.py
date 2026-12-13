@@ -1,5 +1,5 @@
 """The story of flags: the board itself says what waits on someone, so no flag depends on a person remembering it."""
-import os, runpy, subprocess, sys
+import json, os, runpy, subprocess, sys
 
 from story_kit import ENV, P8, designed, git, more, p8, put, run, schematic
 
@@ -12,12 +12,14 @@ TURNS = ("import sys; sys.path.insert(0, %r); from p8lib.gitio import schematic;
          "idle(); idle(**{'1-brief': 'doing', 'till': 'done'}); idle(**{'1-brief': 'done'})" % os.path.dirname(P8))
 
 
-def test_the_board_raises_every_flag_itself(tmp_path):
+def test_the_board_raises_every_flag_itself(tmp_path, monkeypatch):
     """FLAG-2: p8 board and p8 status print a fault line for every card in hand past flow.card_minutes, every need unclaimed past them and every open
     card nobody has, except a founding card whose turn has not come: of the founding cards only the first that is not done can be one.
     FLAG-3: they print one for each trunk commit of a card not done that the record holds no event of.
     With FLAG-4 and DONE-3: an event answers the trunk commit whose hash it names, or the one p8 follow made again with the same change,
     never one made in the same second, so a commit by hand is named and p8 done refuses it.
+    FLAG-5: a board event that moves neither the shared folder nor the trunk reads neither: its state file takes the fault lines of the
+    folder from the last read here at the same trunk commit and index, and p8 status, p8 board or the next event that moves the folder reads it again.
     With JOIN-2, merged here because both catch work that waits with nobody on it: a changed contract opens the card of the join, once what it joins is built."""
     a = designed(tmp_path, "store,orders,api", origin=True)
     schematic(a, lambda s: s["arrows"].append(["api", "orders"]))
@@ -85,6 +87,21 @@ def test_the_board_raises_every_flag_itself(tmp_path):
         "fault line: the trunk commit %s carries Card: orders and the record holds no event of it, so it was made outside p8 commit or by one "
         "stopped before it was recorded. Its holder verifies it so the record holds it: p8 verify --agent Dov" % again]
     p8(a, "verify", "--agent", "Dov"); p8(a, "done", "orders", "--agent", "Dov")  # verified after the replay, so the card closes
+    # FLAG-5: an edit by hand is read by p8 status, and a say made before that read is not paid for with one
+    p8(a, "status")
+    with open(os.path.join(a, "README.md"), "a") as f:
+        f.write("by hand\n")
+    monkeypatch.setenv("GIT_TRACE", str(tmp_path / "starts"))
+    p8(a, "say", "note", "--agent", "Ada", "--text", "the folder is not read for this")
+    monkeypatch.delenv("GIT_TRACE")
+    starts = [l.split("git ", 1)[1].split()[0] for l in (tmp_path / "starts").read_text().splitlines() if "built-in: git " in l]
+    assert not {"status", "ls-files", "hash-object"} & set(starts), starts
+    path = next(p for p in subprocess.run(["git", "ls-tree", "-r", "--name-only", "p8-board"], cwd=a, capture_output=True, text=True).stdout.split() if p.endswith("/state.json"))
+    faults = lambda: json.loads(subprocess.run(["git", "show", "p8-board:" + path], cwd=a, capture_output=True, text=True).stdout)["faults"]
+    assert not any("edited in place" in l for l in faults())  # as the folder was read before the edit
+    assert "fault line: 1 files of the module project were edited in place in the shared folder and never put: README.md." in p8(a, "status")
+    p8(a, "say", "note", "--agent", "Ada", "--text", "the read p8 status made is kept")
+    assert any(l.startswith("fault line: 1 files of the module project were edited in place") for l in faults())
     # the seven founding cards and a building card: all open, then with the first in hand, then with the first done
     founding = runpy.run_path(os.path.join(os.path.dirname(P8), "p8_founding.py"))["founding_cards"]()
     schematic(a, lambda s: s.update(cards=founding + [{"id": "till", "title": "Build the till", "surface": ["app"]}]))

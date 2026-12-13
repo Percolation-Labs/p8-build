@@ -7,6 +7,7 @@ from p8lib.gitio import Args, ROOT, schematic
 from p8lib.record import Card, all_cards, event, held_card, read_card, write_card
 from p8lib.sync import sync
 from p8lib.delivery.scratch import release
+from p8lib.delivery.ground import ground
 from p8lib.jurisdiction import GROUPS, box_leaks, box_of, declares_jurisdiction, delta, module_of_path, nested_in, owner_of
 from p8lib.claim.asking import ask, core
 from p8lib.claim.committing import cmd_commit as cmd_commit
@@ -134,7 +135,8 @@ def cmd_need(a: Args) -> None:
     """Record that the work needs something outside the box. The file is not edited."""
     cid, owner = owner_of(a.path, all_cards())
     event("need", agent=a.agent, path=a.path, why=a.why, card=cid, holder=owner)
-    print("logged. %s is %s. Do not edit it. Work around it or stop and report." % (a.path, place(a.path, all_cards())))
+    where = place(a.path, all_cards(), ground(fresh=False).nested)  # the folder as the event's own state read it
+    print("logged. %s is %s. Do not edit it. Work around it or stop and report." % (a.path, where))
 
 def cmd_delta(a: Args) -> None:
     """What Git sees against what the board says: every changed file with the module and the card it falls under,
