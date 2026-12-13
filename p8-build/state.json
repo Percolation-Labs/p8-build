@@ -44,22 +44,11 @@
   {
    "agent": "Ines",
    "card": "the-roster-says-who-is-where",
-   "claimed": 1797163720.097,
-   "last_sign_minutes_ago": 0.2,
    "machine": 0.8,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 3.2,
-   "minutes_left": null,
-   "module": "tool-heliograph",
-   "note": "roster works across two clones; committing",
-   "of": 4,
-   "reason": null,
    "staffed": 2.5,
-   "state": "working",
-   "step": 3,
-   "surface": [
-    "tool-heliograph",
-    "tool-cli"
-   ],
+   "state": "finished",
    "worked": 2.3
   },
   {
@@ -104,7 +93,7 @@
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 784 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Sol on card claim-and-extend-through-the-core, unclaimed for 1034 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Sol on card claim-and-extend-through-the-core, unclaimed for 778 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/cli/__init__.py, held by Ines on card the-roster-says-who-is-where, unclaimed for 795 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 795 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 939 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, in the module tool-delivery, which nobody holds, unclaimed for 67 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 816 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
@@ -137,10 +126,9 @@
   "subject": "tool-heliograph: every agent says who it is and where it runs, and a rename keeps the identity"
  },
  "working": [
-  "Ines",
   "Oren",
   "Sol"
  ],
- "written": 1797163911.6,
+ "written": 1797163911.7,
  "written_at": "2026-12-13 12:11:51 UTC"
 }
