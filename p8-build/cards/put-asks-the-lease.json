@@ -2,8 +2,8 @@
  "accept": "two clones, flow.lease_minutes 1: agent A holds module m and goes silent; agent B, whose card already holds a file it put under m's neighbour, runs p8 put on a file in m and gets the module on that one ask, with A's card closed or handed back as Lease decides",
  "id": "put-asks-the-lease",
  "module": "tool-delivery",
- "owner": null,
- "status": "open",
+ "owner": "Uri",
+ "status": "doing",
  "surface": [
   "tool-delivery",
   "cli"
