@@ -3,13 +3,15 @@ from __future__ import annotations
 
 import os, sys
 
-from p8lib.gitio import Args, P8DIR, ZERO, git, identity, tip
+from p8lib.gitio import Args, P8DIR, ZERO, git, identity, tip, tree_of
 from p8lib.record import Card, event, held_card
 from p8lib.delivery.blame import red_before
 from p8lib.delivery.finished import closed, put_only, returned
 from p8lib.delivery.landing import trunk_still
 from p8lib.delivery.verifying import Verdict, verified
-from p8lib.jurisdiction import Change, delta, in_box
+from p8lib.delivery.overlap import met
+from p8lib.jurisdiction import Change, delta, in_box, schematic_at
+from p8lib.settings import verify_mode
 from p8lib.claim.cheaply import refuse_cheaply, verifying
 from p8lib.claim.holding import solely_held
 from p8lib.claim.joining import open_join
@@ -87,15 +89,30 @@ def cmd_commit(a: Args) -> None:
     module, in a module nobody holds, or in a module of the box that another card took first, unless --leave-unowned
     is given. A file in no module, in a nested project or in a module the card does not solely hold is never committed. The
     commit is made beside the trunk and checked from a clean copy of itself, unless verify.on_commit is false or
-    --no-verify is given. One that fails never reaches the trunk. One that passes is recorded on the board and only then
-    becomes the trunk. A commit that changes a contract other modules use opens the card of the join that builds them, once all of them are built."""
+    --no-verify is given, with no lock held, so commits of different agents verify side by side. One that fails never
+    reaches the trunk. One that passes is recorded on the board and only then becomes the trunk, with the trunk held
+    still only to move it. A commit that changes a contract other modules use opens the card of the join that builds
+    them, once all of them are built."""
     _, card = held_card(a.card, a.agent)
-    with trunk_still("%s on the card %s" % (a.agent, a.card), "commit") as waited:  # so nothing lands on a commit that may be taken back
-        commit_put(a, card, waited)
+    mine = taken(a, card)
+    before = tip("HEAD") or ZERO
+    new = built(mine, spec(a), a.agent, before)  # the trunk does not move until the record names what moves it
+    while True:
+        if verifying(a):
+            v = verified(a.agent, new, a.card)
+            if v.failure:
+                refuse_failed(a, new, before, v, mine)
+        with trunk_still("%s on the card %s" % (a.agent, a.card), "commit") as waited:  # held only to move the trunk
+            now = tip("HEAD") or ZERO
+            moved, again = rebased(a, mine, before, new, now) if now != before else (new, False)
+            if not again:
+                landed(a, moved, now, mine, waited)
+                break
+        before, new = now, moved
+    open_join(a, mine)
 
-def commit_put(a: Args, card: Card, waited: float) -> None:
-    """Make the commit, verify it, record it and only then move the trunk onto it, with the trunk held still. A command
-    stopped at any point leaves no commit on the trunk, or one the record names."""
+def taken(a: Args, card: Card) -> list[str]:
+    """The files this commit takes, read off one look at the folder, after the cheapest checks they must pass."""
     groups = delta(a.agent)  # the one read of the folder this command makes: every changed file under its group
     refuse_unheld(a, groups)
     holes = {c.path for c in groups["hole"]}
@@ -105,15 +122,26 @@ def commit_put(a: Args, card: Card, waited: float) -> None:
     mine = put_only(a.card, a.agent, mine)
     if verifying(a):
         refuse_cheaply(mine)  # the cheapest point: a commit that cannot stand is never made [PHIL-22]
-    before = tip("HEAD") or ZERO
-    new = built(mine, spec(a), a.agent, before)  # the trunk does not move until the record names what moves it
+    return mine
+
+def rebased(a: Args, mine: list[str], before: str, new: str, now: str) -> tuple[str, bool]:
+    """The trunk moved while the commit was verified: the commit made again on the new tip, and whether it must be
+    verified again because what landed meets it. When it does not, the first verification stands, recorded for the
+    new commit before the trunk moves."""
+    moved = built(mine, spec(a), a.agent, now)
+    where = met(before, new, now, schematic_at(now) or {}) if verifying(a) else []
+    if where:
+        print("p8: the trunk moved while %s was verified, and what landed meets it (%s). Verifying it again on the new tip." % (new[:7], "; ".join(where)), flush=True)
+        return moved, True
     if verifying(a):
-        v = verified(a.agent, new, a.card)
-        if v.failure:
-            refuse_failed(a, new, before, v, mine)
+        event("verified", agent=a.agent, card=a.card, commit=moved[:8], tree=tree_of(moved), secs=0.0, mode=verify_mode(),
+              summary="verified as %s on %s; what landed meanwhile meets none of it" % (new[:8], before[:8]))
+    return moved, False
+
+def landed(a: Args, new: str, before: str, mine: list[str], waited: float) -> None:
+    """Record the commit and only then move the trunk onto it, with the trunk held still."""
     short = git("rev-parse", "--short", new).stdout.strip()
     event("commit", agent=a.agent, card=a.card, commit=short, files=len(mine), waited=waited)
     moved_onto(a, new, before, mine)
     closed(a.card, a.agent, mine)
     print("committed %s: %d files" % (short, len(mine)))
-    open_join(a, mine)
