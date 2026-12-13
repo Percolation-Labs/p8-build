@@ -4,29 +4,29 @@
    "agent": "Kit",
    "card": "follow-waits-for-the-commit",
    "claimed": 1797159188.927,
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 0.2,
+   "minutes_in_hand": 0.4,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
    "of": null,
    "reason": "the module tool-claim is held by Mona",
    "staffed": 721.7,
-   "state": "blocked",
+   "state": "working",
    "step": null,
    "surface": [
     "tool-delivery"
    ],
-   "worked": 0.2
+   "worked": 0.4
   },
   {
    "agent": "Joss",
    "card": "one-count-of-the-founding-cards",
    "claimed": 1797116085.121,
-   "last_sign_minutes_ago": 293.1,
+   "last_sign_minutes_ago": 293.3,
    "machine": 223.7,
-   "minutes_in_hand": 718.6,
+   "minutes_in_hand": 718.8,
    "minutes_left": null,
    "module": "ci",
    "note": "patches for all four tool cards are written and tested in a clone; waiting for tool-stories, held by Vera",
@@ -40,7 +40,7 @@
     "tool",
     "tool-stories"
    ],
-   "worked": 495.0
+   "worked": 495.1
   },
   {
    "agent": "Mona",
@@ -48,7 +48,7 @@
    "claimed": 1797159136.484,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 1.1,
+   "minutes_in_hand": 1.3,
    "minutes_left": null,
    "module": "tool-claim",
    "note": null,
@@ -61,7 +61,7 @@
     "tool-claim",
     "tool-cli"
    ],
-   "worked": 1.1
+   "worked": 1.3
   }
  ],
  "faults": [
@@ -87,13 +87,13 @@
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Kit on card follow-waits-for-the-commit, unclaimed for 861 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Kit on card follow-waits-for-the-commit, unclaimed for 738 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 713 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 866 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 943 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 867 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 944 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 952 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 34,
-  "oldest_minutes": 1147.2
+  "oldest_minutes": 1147.4
  },
  "open_unheld": [
   "a-clause-names-its-test",
@@ -120,7 +120,9 @@
   "commit": "9bdd1bd4a8a461e47e0d4d08dca7a2b53aec80fe",
   "subject": "tool-delivery: the cost of a verification is stated for the machine at rest, so another agent's work refuses nobody"
  },
- "working": [],
- "written": 1797159203.4,
- "written_at": "2026-12-13 10:53:23 UTC"
+ "working": [
+  "Kit"
+ ],
+ "written": 1797159213.9,
+ "written_at": "2026-12-13 10:53:33 UTC"
 }
