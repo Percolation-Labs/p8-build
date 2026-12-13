@@ -6,7 +6,7 @@
    "claimed": 1797198014.393,
    "last_sign_minutes_ago": 1.9,
    "machine": 0.0,
-   "minutes_in_hand": 3.2,
+   "minutes_in_hand": 3.3,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "settle claim branch, p8b who --contract, SCN-3: gate then commit",
@@ -22,7 +22,7 @@
     "cli",
     "scenario"
    ],
-   "worked": 3.2
+   "worked": 3.3
   },
   {
    "agent": "Iris",
@@ -73,7 +73,8 @@
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card contract-deltas-with-stubs (Juno) works, unclaimed for 242 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 244 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 236 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 261 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
+  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 261 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
+  "fault line: verifying the trunk takes 131s of processor time, past the 90 of testing.local_budget_secs. Cut a card to make the tests faster."
  ],
  "needs_unclaimed": {
   "count": 35,
@@ -357,7 +358,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 441.4,
+   "last_sign_minutes_ago": 441.5,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -380,12 +381,12 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "278f841403ca5ff2b7d66c2fafba56fcd004f9c1",
+  "commit": "9a2c5eab290cc037047f9ba83788da2dc5144dc6",
   "subject": "tool-claim: the claim story is two files, the box and how a commit reaches the trunk, so each stays well inside testing.story_budget_secs"
  },
  "working": [
   "Juno"
  ],
- "written": 1797198209.3,
+ "written": 1797198209.5,
  "written_at": "2026-12-13 21:43:29 UTC"
 }
