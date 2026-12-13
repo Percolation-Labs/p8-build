@@ -56,8 +56,8 @@
    "agent": "Vale",
    "card": "derived-files-are-never-held",
    "claimed": 1797189677.602,
-   "last_sign_minutes_ago": 2.1,
-   "machine": 0.0,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 1.0,
    "minutes_in_hand": 10.2,
    "minutes_left": null,
    "module": "tool-delivery",
@@ -75,7 +75,7 @@
     "scenario",
     "tool-jurisdiction"
    ],
-   "worked": 10.2
+   "worked": 9.2
   }
  ],
  "faults": [
@@ -101,7 +101,7 @@
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 136 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 82 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, where card commits-verify-side-by-side (Lux) works, unclaimed for 82 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/scratch.py, leased by Vale on card derived-files-are-never-held, unclaimed for 78 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/scratch.py, leased by Vale on card derived-files-are-never-held, unclaimed for 79 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card commits-verify-side-by-side (Lux) works, unclaimed for 106 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card commits-verify-side-by-side (Lux) works, unclaimed for 110 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 112 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
@@ -111,7 +111,7 @@
  ],
  "needs_unclaimed": {
   "count": 24,
-  "oldest_minutes": 136.9
+  "oldest_minutes": 137.0
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -219,7 +219,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 398.7,
+   "last_sign_minutes_ago": 398.8,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -232,7 +232,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 118.2,
+   "last_sign_minutes_ago": 118.3,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -245,7 +245,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 140.9,
+   "last_sign_minutes_ago": 141.0,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -284,7 +284,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 333.5,
+   "last_sign_minutes_ago": 333.6,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -295,7 +295,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 41.3,
+   "last_sign_minutes_ago": 41.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -332,7 +332,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 60.0,
+   "last_sign_minutes_ago": 60.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -345,7 +345,7 @@
    "cards": [
     "derived-files-are-never-held"
    ],
-   "last_sign_minutes_ago": 2.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -358,7 +358,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 298.7,
+   "last_sign_minutes_ago": 298.8,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -402,6 +402,6 @@
   "Quin",
   "Vale"
  ],
- "written": 1797190290.2,
- "written_at": "2026-12-13 19:31:30 UTC"
+ "written": 1797190291.9,
+ "written_at": "2026-12-13 19:31:31 UTC"
 }
