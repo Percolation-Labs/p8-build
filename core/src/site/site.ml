@@ -13,6 +13,7 @@ type inputs = {
   last_trunk : Jx.t option;
   flashed : string list;
   stated : bool;
+  topology : Played.edge list * Played.thing list;
 }
 
 (* What the page needs out of the event log, read once for the whole site. Building the facts is a pass over the
@@ -20,6 +21,7 @@ type inputs = {
    card costs cards times events. Both are read here once and every card looks its own up. *)
 type history = { fact : (string, Jx.t) Hashtbl.t; progress : (string, Git.event) Hashtbl.t; test_runs : Jx.t list }
 
+let ( let* ) = Result.bind
 let signal_branch = "p8-now"
 let str s = `String s
 let strs l = `List (List.map str l)
@@ -173,6 +175,15 @@ let trunk_json i =
       ("merges", `Int (List.fold_left (fun n e -> n + covered e) 0 i.trunk_builds));
       ("breaks", `Int (count (fun (e : Git.event) -> Jx.bool e.json "broke") i.trunk_builds)) ]
 
+(* [flow.lease_minutes] as the settings hold it, 25 when they do not. Asking.term reads it the same way for the tool;
+   the site may not use cli, so the reading belongs in Schematic, where a need asks for it. *)
+let term_minutes (config : Schematic.config) =
+  match Jx.int_opt (Jx.field config.raw_config "flow") "lease_minutes" with Some n when n > 0 -> n | Some _ | None -> 25
+
+let motifs_json i =
+  let term_minutes = term_minutes i.config in
+  Replay.json ~term_minutes (Motif.find ~term_minutes ~cards:(Motif.cards_of_board i.board) i.events)
+
 let data i =
   let s = i.schematic in
   let h = history_of i.events and known = s.cards @ Schematic.finished s i.board in
@@ -184,7 +195,7 @@ let data i =
       ("cards", `List (List.map (card_json i h) (s.cards @ board_only i))); ("agents", agents_json i); ("events", events_json i h);
       ("clauses", clauses_json s i.clauses); ("settings", i.config.raw_config);
       ("build", `Assoc [ ("stages", `List (List.map stage_json i.stages)) ]); ("faults", faults_json i.faults); ("trunk", trunk_json i); ("signal", signal_json i);
-      ("state", state_json i) ]
+      ("state", state_json i); ("motifs", motifs_json i); ("edges", Played.json i.topology) ]
 
 (* [s] with the first [sub] in it replaced by [by]. *)
 let replace_first ~sub ~by s =
@@ -217,24 +228,29 @@ let now_utc () =
   let t = Unix.gmtime (Unix.time ()) in
   Printf.sprintf "%04d-%02d-%02dT%02d:%02d:%02dZ" (t.tm_year + 1900) (t.tm_mon + 1) t.tm_mday t.tm_hour t.tm_min t.tm_sec
 
-(* The agents with a file in the project's folder on the signal branch. None when there is no signal. *)
-let flashed root ~project =
-  match Git.find_ref root signal_branch with
-  | None -> []
+(* The paths under one folder of a branch, or the error Git gave, so that a branch Git cannot read never looks like
+   an empty one. A branch that is not there holds nothing. *)
+let listed root ~branch path =
+  let* found = Git.lookup_ref root branch in
+  match found with
+  | None -> Ok []
   | Some r ->
-      let listing = Git.git root [ "ls-tree"; "--full-tree"; "--name-only"; r; project ^ "/" ] in
-      String.split_on_char '\n' listing.out
-      |> List.filter (fun p -> Filename.check_suffix p ".json")
-      |> List.map (fun p -> Filename.chop_suffix (Filename.basename p) ".json")
+      let listing = Git.git root [ "ls-tree"; "--full-tree"; "--name-only"; r; path ] in
+      if listing.code <> 0 then Error (Printf.sprintf "git ls-tree %s %s in %s: %s" r path root (String.trim listing.err))
+      else Ok (List.filter (fun l -> l <> "") (String.split_on_char '\n' listing.out))
 
+(* The agents with a file in the project's folder on the signal branch. *)
+let flashed root ~project =
+  let* paths = listed root ~branch:signal_branch (project ^ "/") in
+  Ok (List.filter_map (fun p -> if Filename.check_suffix p ".json" then Some (Filename.chop_suffix (Filename.basename p) ".json") else None) paths)
+
+(* Whether the board holds the live state the page reads. *)
 let stated root ~project =
-  match Git.board_ref root with
-  | None -> false
-  | Some r -> String.trim (Git.git root [ "ls-tree"; "--full-tree"; "--name-only"; r; project ^ "/state.json" ]).out <> ""
+  let* paths = listed root ~branch:"p8-board" (project ^ "/state.json") in
+  Ok (paths <> [])
 
 let kept file = if Sys.file_exists file then Result.to_option (Jx.parse (Proc.read_file file)) else None
 
-let ( let* ) = Result.bind
 
 (* What the site shows, every read of Git done once; the first read that fails is the stage's error. *)
 let inputs_of (p : Project.t) earlier =
@@ -244,11 +260,13 @@ let inputs_of (p : Project.t) earlier =
   let* trunk = Git.trunk p.root in
   let* clauses = Git.clauses p.root in
   let* trunk_builds = Git.read_events ~branch:"p8-builds" p.root ~project:name in
+  let* topology = Played.of_schematic p.schematic.raw in
+  let* flashed = flashed p.root ~project:name in
+  let* stated = stated p.root ~project:name in
   Ok
     { generated = now_utc (); commit = Git.head p.root; schematic = p.schematic; config = p.config; board; events; trunk;
       clauses; stages = earlier; faults = Option.map Faults.of_json (kept (Db.faults_path ~git_dir:p.git_dir ~project:name));
-      trunk_builds; last_trunk = kept (Db.trunk_path ~git_dir:p.git_dir ~project:name); flashed = flashed p.root ~project:name;
-      stated = stated p.root ~project:name }
+      trunk_builds; last_trunk = kept (Db.trunk_path ~git_dir:p.git_dir ~project:name); flashed; stated; topology }
 
 let stage (c : Registry.context) earlier =
   let p = c.project in
