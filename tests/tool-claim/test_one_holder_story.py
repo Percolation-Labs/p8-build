@@ -53,7 +53,8 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     """HOLD-7: a file has one holder at a time: a card claims a module another card works in, and p8 open refuses a file another card has open, saying who holds it.
     With HOLD-2, a nested project's files are never an outer card's, HOLD-3, a card with no commit does not close, and BACK-1,
     the one escape from the rule: a card whose holder gave no sign past the target is handed back and its modules are free,
-    which with BACK-2 holds too for one that said what blocks it and then stopped. With LEASE-2,
+    which with BACK-2 holds too for one that said what blocks it and then stopped. With HOLD-9, of two clones granted one
+    file at once one wins at origin. With LEASE-2,
     a lease runs out on silence alone, and work in the scratch space or a flash is not silence."""
     a = designed(tmp_path, "store,orders")
     shop = os.path.join(a, "examples", "shop")
@@ -108,6 +109,7 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     assert "root               open   -" in p8(a, "board")  # the card went back to the board
     assert "the file demo/store/_impl/__init__.py to store." in p8(a, "open", "store", "demo/store/_impl/__init__.py", "--agent", "Ada")  # and carries the file Ada wanted
     quiet_on_another_clone(tmp_path)
+    two_clones_one_file(tmp_path)
 
 
 def quiet_on_another_clone(tmp_path) -> None:
@@ -142,3 +144,24 @@ def quiet_on_another_clone(tmp_path) -> None:
         assert ("store              done   Ada" if core else "store              open   -") in p8(clone, "board", "--all")
     r = run(a, "try", "store", "--agent", "Ada", "--", "true")  # Ada comes back to the card it no longer holds
     assert r.returncode == 3 and "p8: your card store was" in r.stdout and "for Bram: " in r.stdout and "no copy to lose" in r.stdout
+
+
+def two_clones_one_file(tmp_path) -> None:
+    """HOLD-9, part of the one-holder story: of two clones that are granted one file at the same moment, each on its own
+    board, one wins at origin: each lease has one file on the board, so the second grant's sync is dropped whole and that
+    clone is told who holds the file."""
+    race = os.path.join(str(tmp_path), "race")
+    a, origin, b = designed(race, "store,orders", origin=True), os.path.join(race, "origin.git"), os.path.join(race, "b")
+    p8(a, "claim", "store", "--agent", "Ada")
+    git(race, "clone", "-q", origin, b)
+    p8(b, "claim", "orders", "--agent", "Bram"); p8(b, "extend", "orders", "store", "--agent", "Bram", "--why", "the shelf")
+    p8(a, "sync")
+    offline, shelf = dict(ENV, P8_OFFLINE="1"), "demo/store/_impl/__init__.py"
+    for where, card, who in ((a, "store", "Ada"), (b, "orders", "Bram")):  # both are granted the file before either has synced
+        r = subprocess.run([sys.executable, P8, "open", card, shelf, "--agent", who], cwd=where, env=offline, capture_output=True, text=True)
+        assert r.returncode == 0 and "the file %s to %s" % (shelf, card) in r.stdout, r.stdout + r.stderr
+    p8(a, "sync")
+    assert "dropped" in p8(b, "sync")  # the second grant to reach origin loses whole, its card with it
+    assert "leased by Ada on card store" in p8(b, "who", shelf)
+    r = run(b, "open", "orders", "demo/store/_impl/words.py", "--agent", "Bram")  # and Bram goes on with another file
+    assert r.returncode == 0, r.stdout + r.stderr

@@ -140,7 +140,8 @@ let free_at (p : Project.t) a ~wanted ~unread tip =
 let grant (p : Project.t) a (blob, c) ~wanted ~now =
   let unread = ref None in
   let guard = free_at p a ~wanted ~unread in
-  let* wrote = Board.write_card ~guard ~follow:(follow p a) p.repo ~project:p.schematic.name ~blob:(Some blob) (granted a c ~now) (message a (grant_event a)) in
+  let project = p.schematic.name in
+  let* wrote = Board.write_card ~guard ~follow:(follow p a) ~leases:(leases a c ~project) p.repo ~project ~blob:(Some blob) (granted a c ~now) (message a (grant_event a)) in
   match !unread with Some e -> Error ("could not read the board's tip to grant on it: " ^ e) | None -> Ok wrote
 
 let said (a : ask) =
@@ -156,11 +157,16 @@ let settle (p : Project.t) a =
   Ground.written_on ground;
   match (a.want, Board.read_card p.repo ~project:p.schematic.name a.card) with
   | _, Error e -> prerr_endline ("p8b: the ask was written, but the board could not be read back to confirm it: " ^ e); 1
+  | Lease ts, Ok (Some (_, c)) when not (kept a c) ->
+      let what = String.concat ", " (List.map thing_words ts) in
+      print_endline (sprintf "dropped: another clone was granted %s first, and origin's board keeps that grant. Nothing was taken; p8 who says who holds it." what);
+      3
   | (Extend _ | Lease _ | Release _), Ok _ -> print_endline (said a); 0
   | Claim, Ok card -> (
       match Option.bind card (fun (_, (c : Card_types.card)) -> c.owner) with
       | Some o when o = a.agent -> print_endline (said a); 0
-      | o -> occupied p a (Option.value o ~default:"nobody"))
+      | Some o -> occupied p a o
+      | None -> print_endline (sprintf "dropped: another clone claimed a contract of %s first, and origin's board keeps that claim. Nothing was taken." a.card); 3)
 
 let rec attempt (p : Project.t) a ~tries =
   if tries = 0 then (prerr_endline "p8b: could not ask, the board kept changing"; 1)

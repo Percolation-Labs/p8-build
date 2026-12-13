@@ -52,16 +52,23 @@ val read_card : string -> project:string -> string -> ((string * Card_types.card
     hash of the blob it was read from. None when the board has no such card; an error when Git could not read the board
     or the card is not a Card, naming what is wrong, so an unreadable card is never taken for one that is not there. *)
 
+type lease =
+  | Taken of file  (** a lease file written: the thing it names is held by the card it names *)
+  | Freed of string  (** a lease file removed, by its path: the thing is held by nobody *)
+(** One lease file a card write changes. Each leased file or contract has one file on the board, so when two clones grant
+    the same thing at once both change that one file, and the sync of the second drops its whole event: of two grants
+    only one wins, across clones as on one. *)
+
 val write_card :
-  ?guard:(string option -> bool) -> ?follow:follower list -> string -> project:string -> blob:string option ->
-  Card_types.card -> message ->
+  ?guard:(string option -> bool) -> ?follow:follower list -> ?leases:lease list -> string -> project:string ->
+  blob:string option -> Card_types.card -> message ->
   (bool, string) result
 (** [write_card dir ~project ~blob card m]: the card [card.id] becomes [card], in the commit of the event [m], only if
     the card is still the blob [blob] it was read from, none for a card the board does not have yet. That
     compare-and-swap is the claim: of two writers who read the same card, one wins. [guard] is asked as {!record} asks
     it, about the tip the card would land on, so a claim can refuse a tip where another card came to hold one of its
     modules meanwhile (see {!cards_at}): of two cards taking one module at once, one wins. [Ok false] when the card had
-    changed or [guard] refused. *)
+    changed or [guard] refused. [leases] go in the same commit as the card. *)
 
 val cards_at : string -> project:string -> string option -> (Card_types.card list, string) result
 (** [cards_at dir ~project tip]: the cards of the project as the board commit [tip] holds them, read into the global
