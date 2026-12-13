@@ -4,9 +4,9 @@
    "agent": "Mona",
    "card": "a-clause-names-its-test",
    "claimed": 1797159403.758,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 2.7,
+   "minutes_in_hand": 2.8,
    "minutes_left": null,
    "module": "tool-clauses",
    "note": null,
@@ -22,15 +22,15 @@
     "ci",
     "process"
    ],
-   "worked": 2.7
+   "worked": 2.8
   },
   {
    "agent": "Lars",
    "card": "a-dead-connection-is-given-up",
    "claimed": 1797159474.883,
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.3,
    "machine": 0.0,
-   "minutes_in_hand": 1.5,
+   "minutes_in_hand": 1.6,
    "minutes_left": null,
    "module": "tool-sync",
    "note": null,
@@ -43,15 +43,15 @@
     "tool-sync",
     "tool-gitio"
    ],
-   "worked": 1.5
+   "worked": 1.6
   },
   {
    "agent": "Kit",
    "card": "put-judges-the-caps",
    "claimed": 1797159550.269,
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.3,
    "machine": 0.0,
-   "minutes_in_hand": 0.3,
+   "minutes_in_hand": 0.4,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -64,15 +64,15 @@
     "tool-delivery",
     "tool-check"
    ],
-   "worked": 0.3
+   "worked": 0.4
   },
   {
    "agent": "Joss",
    "card": "the-launcher-refuses-an-old-python",
    "claimed": 1797159556.629,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "machine": 0.0,
-   "minutes_in_hand": 0.2,
+   "minutes_in_hand": 0.3,
    "minutes_left": null,
    "module": "tool",
    "note": null,
@@ -84,15 +84,15 @@
    "surface": [
     "tool"
    ],
-   "worked": 0.2
+   "worked": 0.3
   },
   {
    "agent": "coord",
    "card": "the-manifesto-owns-what-ends-and-what-proves",
    "claimed": 1797159280.325,
-   "last_sign_minutes_ago": 2.4,
+   "last_sign_minutes_ago": 2.5,
    "machine": 1.4,
-   "minutes_in_hand": 4.8,
+   "minutes_in_hand": 4.9,
    "minutes_left": null,
    "module": "contracts",
    "note": null,
@@ -104,7 +104,7 @@
    "surface": [
     "contracts"
    ],
-   "worked": 3.3
+   "worked": 3.4
   }
  ],
  "faults": [
@@ -127,13 +127,13 @@
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Kit on card put-judges-the-caps, unclaimed for 867 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Kit on card put-judges-the-caps, unclaimed for 744 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 719 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Lars on card a-dead-connection-is-given-up, unclaimed for 872 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Lars on card a-dead-connection-is-given-up, unclaimed for 873 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 949 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/sync/__init__.py, held by Lars on card a-dead-connection-is-given-up, unclaimed for 958 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 35,
-  "oldest_minutes": 1153.3
+  "oldest_minutes": 1153.4
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -164,6 +164,6 @@
   "Mona",
   "coord"
  ],
- "written": 1797159565.8,
- "written_at": "2026-12-13 10:59:25 UTC"
+ "written": 1797159572.5,
+ "written_at": "2026-12-13 10:59:32 UTC"
 }
