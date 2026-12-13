@@ -1,7 +1,8 @@
 {
  "accept": "A person who runs p8 init gets a project where the shared folder never holds a half-edited file, without changing a setting first",
  "extended": [
-  "tool-stories"
+  "tool-stories",
+  "tool-claim"
  ],
  "id": "refuse-is-the-default",
  "module": "tool-settings",
@@ -9,7 +10,8 @@
  "status": "doing",
  "surface": [
   "tool-settings",
-  "tool-stories"
+  "tool-stories",
+  "tool-claim"
  ],
  "title": "a new project starts with edit.in_place refuse, and the stories work the way the process asks"
 }

@@ -18,7 +18,7 @@
    "surface": [
     "board"
    ],
-   "worked": 14.1
+   "worked": 14.2
   },
   {
    "agent": "Cal",
@@ -90,9 +90,9 @@
    "agent": "Uri",
    "card": "put-asks-the-lease",
    "claimed": 1797164600.253,
-   "last_sign_minutes_ago": 6.0,
+   "last_sign_minutes_ago": 6.1,
    "machine": 0.0,
-   "minutes_in_hand": 13.5,
+   "minutes_in_hand": 13.6,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "stories pass with and without the core; acceptance by hand running, waiting out Ada's one-minute lease",
@@ -105,7 +105,7 @@
     "tool-delivery",
     "cli"
    ],
-   "worked": 13.5
+   "worked": 13.6
   },
   {
    "agent": "Milo",
@@ -124,7 +124,8 @@
    "step": 1,
    "surface": [
     "tool-settings",
-    "tool-stories"
+    "tool-stories",
+    "tool-claim"
    ],
    "worked": 0.7
   },
@@ -132,7 +133,7 @@
    "agent": "Toby",
    "card": "mac-acceptance",
    "machine": 2.4,
-   "minutes_ago": 5.3,
+   "minutes_ago": 5.4,
    "minutes_in_hand": 1.2,
    "staffed": 1137.7,
    "state": "finished",
@@ -176,8 +177,8 @@
   "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 852 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 1 need on tools/p8_init.py, in the module tool, which nobody holds, unclaimed for 820 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, held by Cal on card caps-judge-ocaml, unclaimed for 809 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 1059 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 803 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Milo on card refuse-is-the-default, unclaimed for 1059 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Milo on card refuse-is-the-default, unclaimed for 803 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 820 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/__init__.py, held by Uri on card put-asks-the-lease, unclaimed for 964 minutes, past the 10 of flow.card_minutes. Asked by Rook, trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Uri on card put-asks-the-lease, unclaimed for 92 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
@@ -189,7 +190,7 @@
  ],
  "needs_unclaimed": {
   "count": 58,
-  "oldest_minutes": 1250.7
+  "oldest_minutes": 1250.8
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -255,7 +256,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 4.9,
+   "last_sign_minutes_ago": 5.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -294,7 +295,7 @@
    "cards": [
     "put-asks-the-lease"
    ],
-   "last_sign_minutes_ago": 6.0,
+   "last_sign_minutes_ago": 6.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -317,6 +318,6 @@
   "Toby",
   "Uri"
  ],
- "written": 1797165412.8,
- "written_at": "2026-12-13 12:36:52 UTC"
+ "written": 1797165415.1,
+ "written_at": "2026-12-13 12:36:55 UTC"
 }
