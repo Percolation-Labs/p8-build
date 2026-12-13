@@ -38,7 +38,7 @@ type verdict =
           asked again once the soonest of those minutes has passed. *)
 
 val holds : Jx.t list -> hold list
-(** The holds on the board, from its cards as {!Git.board_cards} reads them: one for each module in the surface of a
+(** The holds on the board, from its cards as {!Git.read_board_cards} reads them: one for each module in the surface of a
     card whose status is [doing] and that has an owner, sorted by card then module. *)
 
 val last_heard : seen -> holder:string -> card:string -> float option

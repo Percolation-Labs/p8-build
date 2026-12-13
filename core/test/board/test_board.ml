@@ -26,13 +26,13 @@ let shape_tests a =
   ignore (ok (Board.record a ~project:"shop" m));
   let raw = (Proc.run "git" [ "-C"; a; "cat-file"; "commit"; "refs/heads/p8-board" ]).out in
   let body = List.nth (String.split_on_char '\n' (run a [ "log"; "-1"; "--format=%B"; "p8-board" ])) 2 in
-  let e = Option.get (Git.event_of_body body) in
+  let e = Result.get_ok (Git.parse_event body) in
   check "BRD-1 an event is one commit whose subject is <project>: <words> and whose body is one line of sorted JSON"
     (run a [ "log"; "-1"; "--format=%s|%an|%ae|%cn"; "p8-board" ] = "shop: Ida: café|Ida|Ida@p8.local|Ida"
     && has "\n\nshop: Ida: café\n\n" raw && has (body ^ "\n") raw
     && has {|{"agent": "Ida", "kind": "note", "n": 2.5, "project": "shop", "t": |} body
     && has {|"text": "caf\u00e9 \"x\"", "to": "all"}|} body
-    && e.kind = "note" && Jx.str e.json "project" = "shop")
+    && e.kind = Git.Note && Jx.str e.json "project" = "shop")
 
 (* Two cards with one module in their surface are claimed at the same moment, each guarded over the tip it lands on. *)
 let guard_tests a =

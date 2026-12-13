@@ -110,7 +110,7 @@ let opened w at ids =
   let change block =
     match String.split_on_char '\x1f' block with
     | [ at; body; files ] ->
-        let t = match Git.event_of_body body with Some e when e.t > 0. -> Some e.t | _ -> float_of_string_opt at in
+        let t = match Git.parse_event body with Ok e when e.t > 0. -> Some e.t | _ -> float_of_string_opt at in
         List.filter_map (fun file -> Option.map (fun t -> (file, t)) t) (lines files)
     | _ -> []
   in
