@@ -1,7 +1,7 @@
 # S5: one agent adds a function to a contract, another calls it at once. An additive delta with a stub (M2).
 # Today the caller's commit is verified before the function is on its trunk, so it is taken back and waits.
 scenario S5 one adds a function, another calls it
-core
+tier push
 modules store,orders
 arrow orders store
 card c-add store,contracts

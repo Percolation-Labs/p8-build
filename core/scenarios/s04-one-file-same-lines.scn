@@ -1,6 +1,6 @@
 # S4: two agents change the same lines of one file. A real conflict: one waits, and is told who and until when.
 scenario S4 one file, same lines
-core
+tier push
 modules store
 card c-x store
 card c-y store

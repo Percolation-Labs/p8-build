@@ -3,14 +3,14 @@ open P8core
 open Support
 
 let source =
-  "scenario S9 a test\ncore\nmodules store,orders\ncard c1 store,orders\ntext t1\ndef build() -> object:\n    return object()\nend\n"
+  "scenario S9 a test\ntier push\nmodules store,orders\ncard c1 store,orders\ntext t1\ndef build() -> object:\n    return object()\nend\n"
   ^ "at 0 Ada claim c1\nat 2m Ada write c1 demo/store/_impl/__init__.py t1\nat 3m Bo kill put c1 150\nexpect landed Ada 1\n"
 
 let () =
   match Scenario.parse source with
   | Error e -> check ("SCN-1: a scenario parses: " ^ e) false
   | Ok s ->
-      check "SCN-1: the header is read" (s.id = "S9" && s.core && s.modules = [ "store"; "orders" ]);
+      check "SCN-1: the header is read" (s.id = "S9" && s.tier = Scenario.Push && s.modules = [ "store"; "orders" ]);
       check "SCN-1: a card names its surface" (s.cards = [ { Scenario.id = "c1"; surface = [ "store"; "orders" ] } ]);
       check "SCN-1: agents in the order they act" (Scenario.agents s = [ "Ada"; "Bo" ]);
       check "SCN-1: a text is kept as written, with its indentation"
