@@ -42,9 +42,11 @@ type act = { t : float; kind : Git.kind; card : string; holder : string; actor :
 let own (e : Git.event) ~agent ~card = Some { t = e.t; kind = e.kind; card; holder = agent; actor = agent }
 let others (e : Git.event) ~actor ~card ~holder = Some { t = e.t; kind = e.kind; card; holder; actor }
 
-(* The parse at the edge: each event is read once, through the global type, into the holding it is about. *)
+(* The parse at the edge: each event is read once, through the global type, into the holding it is about. A card closed
+   for a silent holder by the next asker is that holder's holding, ended by another: a lease taken over. *)
 let act_of (e : Git.event) (body : Event_types.event_body) : act option =
   match body with
+  | Done { card; held_by = Some holder; by = Some by; _ } when by <> holder -> others e ~actor:by ~card ~holder
   | Claim { agent; card } | Done { agent; card; _ } -> own e ~agent ~card
   | Commit { agent; card; _ } | Put { agent; card; _ } -> own e ~agent ~card
   | Verified { agent; card = Some card; _ } -> own e ~agent ~card

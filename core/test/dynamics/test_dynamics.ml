@@ -44,6 +44,11 @@ let () =
   check "DYN-2 a take-over inside the term escapes: the lease still ran"
     (verdicts lease (silent @ [ taken 12. ])
     = [ Dynamics.Escaped { at = at 12.; actor = "Mona"; escape = Lease_still_ran { step = "taken over"; quiet = Some 10. } } ]);
+  let closed m =
+    event {|"agent": "Vale", "by": "Vale", "card": "one-count", "held_by": "Joss", "kind": "done", "silent_minutes": 30.0, "why": "w"|} (at m) in
+  let file m = event {|"agent": "Vale", "card": "one-count", "holder": "Joss", "kind": "occupied", "path": "ci/run.sh", "wanted": "a-lease"|} (at m) in
+  check "DYN-4 a refused open of a file and a card closed for its silent holder by the next asker fit the lease handover and the card lifecycle"
+    (verdicts lease (silent @ [ file 10.; closed 40. ]) = [ Dynamics.Fits "taken over" ] && verdicts life (silent @ [ closed 40. ]) = [ Dynamics.Fits "done" ]);
   let r = check_all [ claim; event {|"agent": "Joss", "kind": "free text"|} (at 1.) ] in
   check "DYN-2 an event the global type refuses is reported as unread, never taken for one that did not happen"
     (List.length r.unread = 1);
