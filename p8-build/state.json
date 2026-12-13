@@ -4,9 +4,9 @@
    "agent": "Zoe",
    "card": "contract-deltas-with-stubs",
    "claimed": 1797201840.617,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 4.9,
-   "minutes_in_hand": 13.5,
+   "minutes_in_hand": 13.6,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "acceptance: S5 S6 S21-S25 S27, three runs under heavy.lock",
@@ -25,13 +25,13 @@
     "types",
     "dynamics"
    ],
-   "worked": 8.7
+   "worked": 8.8
   },
   {
    "agent": "Rhea",
    "card": "the-dynamics-read-every-event",
    "machine": 1.4,
-   "minutes_ago": 7.9,
+   "minutes_ago": 8.0,
    "minutes_in_hand": 29.7,
    "staffed": 12.6,
    "state": "finished",
@@ -47,6 +47,7 @@
   "fault line: the card contract-stories-at-put is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card every-machine-check-is-seen-to-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card hot-files-shrink is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card p8-runs-from-the-trunk is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card settings-are-one-global-type is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card shared-files-merge-by-entry is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -55,7 +56,7 @@
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 1 need on .p8/config.json, in the module process, which nobody holds, unclaimed for 284 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
+  "fault line: 1 need on .p8/config.json, in the module process, which nobody holds, unclaimed for 285 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 260 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 76 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 322 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
@@ -72,7 +73,7 @@
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 322 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 135 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 133 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 342 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 343 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 288 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 288 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 285 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
@@ -86,7 +87,7 @@
  ],
  "needs_unclaimed": {
   "count": 37,
-  "oldest_minutes": 343.0
+  "oldest_minutes": 343.1
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -96,6 +97,7 @@
   "contract-stories-at-put",
   "every-machine-check-is-seen-to-fail",
   "hot-files-shrink",
+  "p8-runs-from-the-trunk",
   "reading-output-means-handling-failure",
   "settings-are-one-global-type",
   "shared-files-merge-by-entry",
@@ -115,7 +117,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 553.8,
+   "last_sign_minutes_ago": 553.9,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -126,7 +128,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 335.0,
+   "last_sign_minutes_ago": 335.1,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -139,7 +141,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 578.0,
+   "last_sign_minutes_ago": 578.1,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -152,7 +154,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 570.4,
+   "last_sign_minutes_ago": 570.5,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -165,7 +167,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 604.5,
+   "last_sign_minutes_ago": 604.6,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -178,7 +180,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 405.5,
+   "last_sign_minutes_ago": 405.6,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -191,7 +193,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 604.8,
+   "last_sign_minutes_ago": 604.9,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -204,7 +206,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 324.3,
+   "last_sign_minutes_ago": 324.4,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -217,7 +219,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 347.0,
+   "last_sign_minutes_ago": 347.1,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -230,7 +232,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 580.6,
+   "last_sign_minutes_ago": 580.7,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -243,7 +245,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 172.4,
+   "last_sign_minutes_ago": 172.5,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -256,7 +258,7 @@
    "cards": [
     "the-dynamics-read-every-event"
    ],
-   "last_sign_minutes_ago": 7.7,
+   "last_sign_minutes_ago": 7.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -269,7 +271,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 539.6,
+   "last_sign_minutes_ago": 539.7,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -280,7 +282,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 65.1,
+   "last_sign_minutes_ago": 65.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -293,7 +295,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 529.3,
+   "last_sign_minutes_ago": 529.4,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -304,7 +306,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 344.4,
+   "last_sign_minutes_ago": 344.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -317,7 +319,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 93.8,
+   "last_sign_minutes_ago": 93.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -328,7 +330,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 201.1,
+   "last_sign_minutes_ago": 201.2,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -341,7 +343,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 504.8,
+   "last_sign_minutes_ago": 504.9,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -354,7 +356,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 515.5,
+   "last_sign_minutes_ago": 515.6,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -367,7 +369,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 496.9,
+   "last_sign_minutes_ago": 497.0,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -380,7 +382,7 @@
    "cards": [
     "contract-deltas-with-stubs"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -390,12 +392,12 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "f1855ed7a681de88ab037396e5a0a09038097722",
-  "subject": "tool-claim, types, dynamics: p8 contract --add grants a name on a module's contract at once with a stub that fails 'pending: <card>', a second card adding the same name is refused naming the first, and --change is a need on the contract's holder"
+  "commit": "ea22c3b3da031c9ebe2a0de72fe09f50a047f6e2",
+  "subject": "card: every agent's p8 and p8b run from a copy of the committed trunk kept per trunk commit, refreshed by p8 follow and after each landing; only p8 try runs a card's in-progress tool, in its view"
  },
  "working": [
   "Zoe"
  ],
- "written": 1797202652.4,
- "written_at": "2026-12-13 22:57:32 UTC"
+ "written": 1797202658.3,
+ "written_at": "2026-12-13 22:57:38 UTC"
 }
