@@ -15,7 +15,7 @@ import hashlib, json, os
 from dataclasses import dataclass
 
 from p8lib.gitio import ENTRY, Json, OBJECTS, P8DIR, TOP, git, local, tip
-from p8lib.check.stories import covers
+from p8lib.check.stories import covers, programs
 from p8lib.jurisdiction import owners, schematic_at
 from p8lib.delivery.core import CORE
 from p8lib.delivery.interface import faces
@@ -97,6 +97,13 @@ def owes(test: str, module: str, reach: set[str], moved: set[str], files: dict[s
     loads with it."""
     return module in reach or bool(declared & reach) or bool(moved & {test, *support_of(test, files)})
 
+def driven(declared: set[str], s: Json) -> set[str]:
+    """What a story declares, with every module a program it runs whole is built from. A story that declares the
+    owner of a command started that program, which the trace sees only from outside, so a change to any module the
+    owner reaches by the arrows can break the story and owes it: a core commit owes the stories that run p8b."""
+    whole = declared & set(programs(s).values())
+    return declared | reach_of(s.get("arrows", []), whole)
+
 def plan_for(reach: set[str], moved: set[str], files: dict[str, str], s: Json, known: dict[str, str], declared: dict[str, set[str]]) -> Plan:
     """Pure: the tests of the modules reached, the stories that declare them and the tests of the files moved, split
     into those to run and those that passed already on the content they would run on now. declared is what each
@@ -104,7 +111,7 @@ def plan_for(reach: set[str], moved: set[str], files: dict[str, str], s: Json, k
     mods, arrows = s.get("modules", []), s.get("arrows", [])
     module_of = owner_of(list(files), mods)
     homes = {p: m for p in files if is_test(p) for m in [home_of(p, mods)] if m}
-    tests = sorted(p for p, m in homes.items() if owes(p, m, reach, moved, files, declared.get(p, set())))
+    tests = sorted(p for p, m in homes.items() if owes(p, m, reach, moved, files, driven(declared.get(p, set()), s)))
     entry = {e for e in [entry_module(module_of)] if e}
     keys = {t: key_of(t, files, module_of, reach_of(arrows, {homes[t], module_of.get(t, homes[t])} | entry | declared.get(t, set()))) for t in tests}
     return Plan([t for t in tests if keys[t] not in known], [t for t in tests if keys[t] in known], keys, sorted(reach))
