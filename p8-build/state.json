@@ -4,7 +4,7 @@
    "agent": "Iris",
    "card": "events-wake-waiters",
    "claimed": 1797195878.024,
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 1.1,
    "machine": 2.0,
    "minutes_in_hand": 35.2,
    "minutes_left": null,
@@ -22,7 +22,7 @@
     "scenario",
     "tool-delivery"
    ],
-   "worked": 33.1
+   "worked": 33.2
   },
   {
    "agent": "Juno",
@@ -65,7 +65,7 @@
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/config.json, in the module process, which nobody holds, unclaimed for 207 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 183 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card events-wake-waiters (Iris) works, unclaimed for 244 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
+  "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card events-wake-waiters (Iris) works, unclaimed for 245 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 210 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 87 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, where card events-wake-waiters (Iris) works, unclaimed for 123 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
@@ -84,13 +84,13 @@
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card events-wake-waiters (Iris) works, unclaimed for 207 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card events-wake-waiters (Iris) works, unclaimed for 234 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card events-wake-waiters (Iris) works, unclaimed for 238 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 240 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 241 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 232 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 257 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 34,
-  "oldest_minutes": 265.2
+  "oldest_minutes": 265.3
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -129,7 +129,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 257.3,
+   "last_sign_minutes_ago": 257.4,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -155,7 +155,7 @@
    "cards": [
     "events-wake-waiters"
    ],
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 1.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -220,7 +220,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 527.0,
+   "last_sign_minutes_ago": 527.1,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -246,7 +246,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 269.2,
+   "last_sign_minutes_ago": 269.3,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -393,13 +393,13 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "6f84d5d12f5ec5c1425a07d4d79c2b168dec73ea",
-  "subject": "cli: a lease lost on the board's compare-and-swap is asked for again on the board the sync brought, so the second asker is refused once, naming the first holder and when its lease runs out"
+  "commit": "278f841403ca5ff2b7d66c2fafba56fcd004f9c1",
+  "subject": "tool-claim: the claim story is two files, the box and how a commit reaches the trunk, so each stays well inside testing.story_budget_secs"
  },
  "working": [
   "Iris",
   "Juno"
  ],
- "written": 1797197988.9,
- "written_at": "2026-12-13 21:39:48 UTC"
+ "written": 1797197991.1,
+ "written_at": "2026-12-13 21:39:51 UTC"
 }
