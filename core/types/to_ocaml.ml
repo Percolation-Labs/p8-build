@@ -76,9 +76,10 @@ let body_ml tname tag cases =
   let body = tname ^ "_body" and ctor c = String.capitalize_ascii c.cname in
   let read c = sprintf "  | %S -> Result.map (fun x -> %s x) (%s_%s_read o)\n" c.cname (ctor c) tname c.cname in
   let write c = sprintf "  | %s x -> (%S, `String %S) :: %s_%s_fields x\n" (ctor c) tag c.cname tname c.cname in
-  sprintf "type %s = %s\n\nlet %s_read (o : Types_codec.obj) : (%s, string) result =\n  let* tag = Types_codec.required o %S Types_codec.string in\n  match tag with\n%s  | other -> Error (\"no case \" ^ other)\n\nlet %s_fields = function\n%s"
+  sprintf "type %s = %s\n\nlet %s_read (o : Types_codec.obj) : (%s, string) result =\n  let* tag = Types_codec.required o %S Types_codec.string in\n  match tag with\n%s  | other -> Error (\"no case \" ^ other)\n\nlet %s_fields = function\n%s\nlet %s_kinds = [ %s ]\n"
     body (String.concat " | " (List.map (fun c -> sprintf "%s of %s_%s" (ctor c) tname c.cname) cases))
     body body tag (String.concat "" (List.map read cases)) body (String.concat "" (List.map write cases))
+    tname (String.concat "; " (List.map (fun c -> sprintf "%S" c.cname) cases))
 
 let tagged_ml tname what tag common cases =
   let all = common @ [ { name = "body"; ty = { base = Named (tname ^ "_body"); listed = false }; presence = Required; doc = [ "the case its tag names" ] } ] in
@@ -115,5 +116,7 @@ let def_mli = function
           (sprintf "type %s_body = %s\n" n (String.concat " | " (List.map (fun c -> sprintf "%s of %s_%s" (String.capitalize_ascii c.cname) n c.cname) t.cases)))
       ^ documented t.tdoc (record_type n (t.common @ [ { name = "body"; ty = { base = Named (t.tname ^ "_body"); listed = false }; presence = Required; doc = [ "the case its " ^ t.tag ^ " names" ] } ]))
       ^ "\n" ^ values n t.tname
+      ^ sprintf "\nval %s_kinds : string list\n(** Pure. Every %s this %s has a case for, so a reader tells a %s it does not know from a %s it reads wrong. *)\n"
+          n t.tag t.tname t.tag t.tname
 
 let mli defs = header ^ String.concat "\n" (List.map def_mli defs)

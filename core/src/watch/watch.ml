@@ -7,6 +7,7 @@ type t = {
   told : string;
   state_by : string list;
   mutable unsaid : string * (string * float) list;
+  mutable unknown : string list;  (** the kinds of event this p8 has no case for that it has said it skips, this run *)
 }
 
 let ( let* ) = Result.bind
@@ -18,7 +19,7 @@ let start ?(state_by = []) (project : Project.t) ~names =
   match names with
   | me :: _ when List.for_all plain names ->
       let ref_ kind = Printf.sprintf "refs/p8/%s/%s/%s" kind project.schematic.name me in
-      Ok { project; names; me; mark = ref_ "watch"; told = ref_ "idle"; state_by; unsaid = ("", []) }
+      Ok { project; names; me; mark = ref_ "watch"; told = ref_ "idle"; state_by; unsaid = ("", []); unknown = [] }
   | _ -> Error "say who listens: --for <name>[,<name>...], in letters, digits, - and _"
 
 (* A message a person sends, as the global type Event has it: its kind, who wrote it, whom to and its words. *)
@@ -96,13 +97,21 @@ let rec receipt ?(tries = 5) w (s : said) =
   | Error _ when tries > 1 -> receipt ~tries:(tries - 1) w s
   | Error why -> Error why
 
+(* An event of a kind this p8 has no case for was written by a newer p8: skipped, and said once a run, never an alarm. *)
+let newer w kind =
+  if List.mem kind w.unknown then None
+  else (
+    w.unknown <- kind :: w.unknown;
+    Some (Printf.sprintf "the board has kinds this p8 doesn't know: %s; update p8. Events of that kind are skipped." kind, None))
+
 (* What is handed over of one message, in the order it came: an Event for one of these names, or one that is not an
    Event, told to the coordinator. *)
 let heard w (e : Git.event) =
-  match Event_types.event_of_json e.json with
-  | Ok typed when wanted w.names typed -> Some (line typed, said typed)
-  | Ok _ -> None
-  | Error why -> if List.mem "coordinator" w.names then Some (unread_line (e, why), None) else None
+  match (Event_types.event_of_json e.json, Git.kind_name e.kind) with
+  | Ok typed, _ when wanted w.names typed -> Some (line typed, said typed)
+  | Ok _, _ -> None
+  | Error _, kind when not (List.mem kind Event_types.event_kinds) -> newer w kind
+  | Error why, _ -> if List.mem "coordinator" w.names then Some (unread_line (e, why), None) else None
 
 let messages w now hand =
   match Git.resolve w.project.repo w.mark with
