@@ -1727,24 +1727,6 @@
    "accept": "the site stage of a project with 320 cards takes about a second and not 18 (38)"
   },
   {
-   "id": "the-acceptance-puts-its-files",
-   "module": "ci",
-   "title": "the acceptance edits through p8 open and p8 put, as a new project asks, and 0.0.12 is released",
-   "surface": [
-    "ci"
-   ]
-  },
-  {
-   "id": "working-renews-the-lease",
-   "module": "tool-claim",
-   "title": "working on a card renews its lease on every machine, an agent can declare how long its step will take, and a holder whose card was taken is told so and keeps its scratch work",
-   "surface": [
-    "tool-claim",
-    "lease"
-   ],
-   "accept": "two clones, flow.lease_minutes 1: agent A on clone a runs only p8 open, p8 try and p8 test on its card for two minutes with no flash; agent B on clone b asks for A's module and is refused, with the minutes left. Then A declares a step of 5 minutes and goes quiet; B is refused until the 5 minutes pass. Then A stops; B takes the module; A's next p8 command says its card was handed back to B, and A's scratch copies are still there"
-  },
-  {
    "id": "commit-in-seconds",
    "module": "tool-delivery",
    "title": "a commit is verified in seconds and a delivery in under two minutes, by running only what the change's surface can break and never running again what already passed on the same content",
@@ -1773,15 +1755,6 @@
     "cli"
    ],
    "accept": "with p8-now unreadable (a broken ref in a scratch clone) and a live holder on module m, p8 extend into m is refused with the read error named, and no lease is taken; with both readable, the stale-holder acceptance of ea4a965 still passes; write_card is given the module guard"
-  },
-  {
-   "id": "dynamics-are-claims",
-   "module": "dynamics",
-   "title": "the system's dynamics are declared as sequences over the schematic, and every build checks them against the board's recorded events, naming each run that does not fit",
-   "surface": [
-    "dynamics"
-   ],
-   "accept": "the lease handover and the card lifecycle (claim, put, commit, verified, done) are declared as sequences; p8b build reads the board's history of p8-build and reports each instance that fits and each that does not, with time, card and agent; a planted out-of-order history in a scratch project (a done with no verified before it) is named as an escape; the stage takes seconds"
   },
   {
    "id": "trunk-reads-results",
@@ -1813,6 +1786,15 @@
     "tool-heliograph"
    ],
    "accept": "p8 say with an unknown kind is refused with the known kinds listed, p8 say note --to X 'text' given positionally works, and every event, card and flash the Python tool writes round-trips through the generated types; quote the counts on p8-build's board"
+  },
+  {
+   "id": "one-holder-story-puts",
+   "module": "tool-claim",
+   "title": "the one-holder story edits through p8 open and p8 put, as a new project now requires",
+   "surface": [
+    "tool-claim"
+   ],
+   "accept": "tests/tool-claim/test_one_holder_story.py passes in a clean copy of HEAD, every edit in it goes through the put() helper of tests/story_kit.py, and the story still proves LEASE-4 and LEASE-7 as before"
   }
  ]
 }
