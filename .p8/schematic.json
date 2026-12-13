@@ -2210,13 +2210,13 @@
    "accept": "two commits by different agents made within a minute each wait less than 10 s for the trunk lock, quoted with the waited figure; today e29ce60 waited 364 s while 9af8c5f (Vale) and 467f5da (Ivo) verified under the lock and were both taken back"
   },
   {
-   "id": "a-replay-owes-both-sides",
+   "id": "a-push-runs-the-core-stages",
    "module": "tool-delivery",
-   "title": "a replay's verification owes what either side changed since the old merge-base, so two changes that pass alone and fail together are refused at the landing",
+   "title": "a push runs p8b's cheap gating stages (check and the core scenarios) on the content it delivers, remembered by the content of core, tools and the schematic, so a core stage that fails never reaches a pull request",
    "surface": [
     "tool-delivery"
    ],
-   "accept": "S14 in Quin's harness under verify.mode surface refuses the broken merge with 0 escapes, quoted"
+   "accept": "p8 pr of a one-module change stays under 60 s wall; a planted scenarios-stage failure is refused at push, quoted"
   }
  ]
 }
