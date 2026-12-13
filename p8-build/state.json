@@ -6,7 +6,7 @@
    "claimed": 1797161388.956,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.7,
-   "minutes_in_hand": 1.3,
+   "minutes_in_hand": 1.4,
    "minutes_left": null,
    "module": "ci",
    "note": null,
@@ -18,13 +18,13 @@
    "surface": [
     "ci"
    ],
-   "worked": 0.6
+   "worked": 0.7
   },
   {
    "agent": "coord2",
    "card": "the-supervisor-is-always-heard",
    "machine": 0.7,
-   "minutes_ago": 1.6,
+   "minutes_ago": 1.7,
    "minutes_in_hand": 4.5,
    "staffed": 0.1,
    "state": "finished",
@@ -49,7 +49,7 @@
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 743 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 4 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 993 minutes, past the 10 of flow.card_minutes. Asked by Fay, Kit, Nia, supervisor. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 737 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 754 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 755 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 898 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, in the module tool-delivery, which nobody holds, unclaimed for 27 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 776 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
@@ -83,6 +83,6 @@
  "working": [
   "Toby"
  ],
- "written": 1797161469.4,
- "written_at": "2026-12-13 11:31:09 UTC"
+ "written": 1797161472.1,
+ "written_at": "2026-12-13 11:31:12 UTC"
 }
