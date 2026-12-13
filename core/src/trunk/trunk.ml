@@ -201,6 +201,15 @@ let gate_command (c : Registry.context) dir =
 let gate_ready (c : Registry.context) () =
   match Stages.pack c with Ok _ -> None | Error e -> Some ("the gate cannot run here at all: " ^ e)
 
+(* The board's objects are written by the core with no start of Git, so every trunk build checks them, and a bad one
+   fails the stage by name. A board that is not here passes and says nothing was checked. [TRK-6] *)
+let objects_said said (v : Trunk_objects.verdict) =
+  let line = said ^ ". " ^ Trunk_objects.summary v in
+  match v with
+  | Sound _ | No_board -> Stage.pass line
+  | Corrupt bad -> Stage.fail ~detail:(List.map (fun (f : Trunk_objects.finding) -> f.object_ ^ ": " ^ f.said) bad) line
+  | Unchecked _ -> Stage.fail line
+
 let stage (c : Registry.context) earlier =
   let p = c.project in
   let gates = List.filter (fun (r : Stage.report) -> r.stage.gates) earlier in
@@ -209,7 +218,8 @@ let stage (c : Registry.context) earlier =
   Stages.keep
     (Db.trunk_path ~git_dir:p.git_dir ~project:p.schematic.name)
     (to_json ~project:p.schematic.name ~t:(Unix.gettimeofday ()) r);
-  Stage.pass (summary r)
+  objects_said (summary r) (Trunk_objects.check p.repo)
+
 
 let () =
   Registry.register

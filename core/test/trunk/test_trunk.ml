@@ -24,7 +24,8 @@ let trunk_tests () =
           and no agent"
     && Trunk.summary { found with trace = Trunk.Undecided [ "aaaaaaaa1" ] }
        = "5 merges since p8-good, broken. 1 commit between p8-good and the head could not be gated, so the break \
-          could be in any of them (aaaaaaaa), and this names no commit, no card and no agent");
+          could be in any of them (aaaaaaaa), and this names no commit, no card and no agent"
+    && Trunk.summary { found with good = None; covered = None; broke = false; trace = Trunk.No_good } = "clean. No p8-good branch yet");
   check "a build is one event with the merges it covered, whether it broke and what it could not gate"
     (let j = Trunk.to_json ~project:"shop" ~t:1.0 found in
      let undecided = Trunk.to_json ~project:"shop" ~t:1.0 { found with trace = Trunk.Undecided [ "aaaaaaaa1" ] } in
@@ -39,9 +40,7 @@ let trunk_tests () =
         = "5 merges since p8-good, broken by deadbeef, which Git here cannot read, so no subject, no card and no \
            agent"
      && (let j = Trunk.to_json ~project:"shop" ~t:1.0 unread in
-         Jx.str j "trace" = "unreadable" && Jx.str j "first_bad" = "deadbeefdeadbeef" && Jx.str_opt j "subject" = None));
-  check "a clean build with no p8-good says so"
-    (Trunk.summary { found with good = None; covered = None; broke = false; trace = Trunk.No_good } = "clean. No p8-good branch yet")
+         Jx.str j "trace" = "unreadable" && Jx.str j "first_bad" = "deadbeefdeadbeef" && Jx.str_opt j "subject" = None))
 
 let run dir args =
   let r = Proc.run "git" ([ "-C"; dir; "-c"; "user.name=t"; "-c"; "user.email=t@t" ] @ args) in
@@ -73,7 +72,42 @@ let bisect_tests () =
     && match traced "case $n in 1) exit 0;; 5) exit 1;; *) exit 125;; esac" with Trunk.Undecided l -> List.length l = 3 | _ -> false);
   ignore (Proc.run "rm" [ "-rf"; top ])
 
+(* TRK-6: the lines Git's check prints name the bad object, by the path of its loose file where its content hashes to
+   something else; then a real board, sound and then with one of its loose objects cut short by hand. *)
+let objects_tests () =
+  let said =
+    "error: 6c101f7095edcc307d6895935a8051d3f8097a68: hash-path mismatch, found at: .git/objects/75/9d6a5383c3fb2d6afb69eb9f870622e698bea9\n\
+     broken link from    tree 7e3af7ff543217a8234cd48aa9873bfce00519c1\n\
+     \              to    blob 759d6a5383c3fb2d6afb69eb9f870622e698bea9\n\
+     error: corrupt loose object 'ae4fccb73921e7647990e2f4fee4d3f7a55994f3'"
+  in
+  let top = Filename.temp_file "p8b-objects" "" in
+  Sys.remove top;
+  Proc.mkdir_p top;
+  run top [ "init"; "-q" ] |> ignore;
+  let none = Trunk_objects.check top in
+  let piped stdin args = String.trim (Proc.run ~stdin "git" ([ "-C"; top ] @ args)).out in
+  let blob = piped "{}" [ "hash-object"; "-w"; "--stdin" ] in
+  let tree = piped ("100644 blob " ^ blob ^ "\tc.json\n") [ "mktree" ] in
+  let tip = run top [ "commit-tree"; tree; "-m"; "a card" ] in
+  run top [ "update-ref"; "refs/heads/p8-board"; tip ] |> ignore;
+  let sound = Trunk_objects.check top in
+  let file = Printf.sprintf "%s/.git/objects/%s/%s" top (String.sub tree 0 2) (String.sub tree 2 38) in
+  let whole = Proc.read_file file in
+  Unix.chmod file 0o644;
+  Proc.write_file file (String.sub whole 0 (String.length whole / 2));
+  check "TRK-6 every object reachable from the board is checked, and a bad one is named"
+    (List.map (fun (f : Trunk_objects.finding) -> f.object_) (Trunk_objects.findings said)
+     = [ "759d6a5383c3fb2d6afb69eb9f870622e698bea9"; "ae4fccb73921e7647990e2f4fee4d3f7a55994f3" ]
+    && none = Trunk_objects.No_board
+    && sound = Trunk_objects.Sound [ "refs/heads/p8-board" ]
+    && match Trunk_objects.check top with
+       | Trunk_objects.Corrupt bad -> List.exists (fun (f : Trunk_objects.finding) -> f.object_ = tree) bad
+       | _ -> false);
+  ignore (Proc.run "rm" [ "-rf"; top ])
+
 let () =
   trunk_tests ();
+  objects_tests ();
   bisect_tests ();
   finish ()
