@@ -2,8 +2,8 @@
  "accept": "p8-build.yml's workflow_dispatch takes a boolean input batch (default false); p8-merge.yml and core/ci/release-accept.sh pass batch=true; the job quiet runs on a push or when batch is true; a build started by hand does not wait; shown on GitHub after delivery by two merges within five minutes giving one build, or until then by the workflow's own dry run with the dispatch payload",
  "id": "batching-starts-on-merges",
  "module": "ci",
- "owner": null,
- "status": "open",
+ "owner": "Toby",
+ "status": "doing",
  "surface": [
   "ci"
  ],
