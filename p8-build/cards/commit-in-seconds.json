@@ -1,8 +1,14 @@
 {
  "accept": "on a quiet machine: a commit touching one module verifies in under 10 seconds of processor time; a commit that changes nothing a test depends on runs no test; a delivery (p8 pr) runs only the stories whose surface the delivered commits touch, in under 2 minutes and the aim is 10 seconds; the full suite still runs on the trunk build; numbers quoted before and after",
+ "contract": [],
  "extended": [
   "tool-claim",
   "ci"
+ ],
+ "files": [
+  "tools/p8lib/delivery/tracing.py",
+  "tools/p8lib/gitio/__init__.py",
+  "tools/p8lib/jurisdiction/__init__.py"
  ],
  "handed_back": {
   "by": "Cleo",
