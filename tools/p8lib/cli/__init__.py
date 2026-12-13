@@ -20,6 +20,7 @@ from p8lib.delivery.following import cmd_follow
 from p8lib.delivery.scratch import cmd_drop, cmd_open, cmd_put
 from p8lib.delivery.view import cmd_try
 from p8lib.heliograph import cmd_hear, cmd_progress, cmd_say
+from p8lib.heliograph.roster import ROLES, cmd_roster
 from p8lib.export import cmd_events, cmd_export_board, cmd_retro
 from p8lib.export.state import cmd_status, state
 
@@ -74,6 +75,7 @@ def bus_commands() -> list[Command]:
         ("say", cmd_say, [("kind", {}), A, ("--text", {"default": ""}), ("--to", {"default": None}), ("--card", {"default": None}), ("fields", {"nargs": "*"})]),
         ("hear", cmd_hear, [("--kind", {"default": None}), ("--to", {"default": None}), ("--last", {"type": int, "default": 20})]),
         ("progress", cmd_progress, [("card", {}), A, ("--step", {"type": int, "required": True}), ("--of", {"type": int, "required": True}), ("--note", {"default": ""})]),
+        ("roster", cmd_roster, [("--agent", {"default": None}), ("--role", {"choices": ROLES, "default": None}), ("--at", {"default": None}), ("--was", {"default": None})]),
     ]
 
 def trunk_commands() -> list[Command]:
