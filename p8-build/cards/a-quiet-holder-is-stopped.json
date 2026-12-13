@@ -21,18 +21,18 @@
   "tools/p8lib/settings/__init__.py"
  ],
  "handed_back": {
-  "by": "Wren",
+  "by": "Lux",
   "held_by": "Lux",
-  "note": "at work: p8 open",
-  "of": 0,
-  "silent_minutes": 3.726891513665517,
-  "step": 0,
-  "why": "its lease ran out: Lux was silent on it for 3 minutes, past the 2 of flow.quiet_minutes, and Wren wanted the file tools/p8lib/claim/holding.py"
+  "note": "handing over: context low; M6 kept in scratchpad/m6-keep",
+  "of": 4,
+  "silent_minutes": 0.0,
+  "step": 3,
+  "why": "Lux's context is nearly spent. M6 is built and kept in /tmp/claude-0/s/096856933444/scratchpad/m6-keep (13 files, plus test_cli.ml). Left to do, as Rook asked: default flow.quiet_minutes 10, not 2, in asking.ml, holding.py, dynamics_stage.ml, site.ml, settings and test_cli.ml; every p8 and p8b command beats; commit, verify, pr, scenarios and follow beat every 45 s (heliograph.beating exists and commit uses it); add the step-declaring rule to skills/working-in-a-box.md; rename flow.lease_minutes to quiet_minutes in Wren's three stories; commit; rerun S11, S12, S15, S19, S21 under heavy.lock"
  },
  "id": "a-quiet-holder-is-stopped",
  "module": "lease",
- "owner": "Lux",
- "status": "doing",
+ "owner": null,
+ "status": "open",
  "surface": [
   "lease",
   "cli",
