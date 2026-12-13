@@ -22,6 +22,15 @@ One word for one thing, in the page, the code, the skills and the commits. The m
 - **layer**: the kind of a module in the schematic, such as aspect or utility.
 - **aspect**: a module every other module may be given without an arrow, such as the clock and the log.
 - **hole**: a file that belongs to no module. Nobody can commit it.
+- **topology**: what the schematic draws: the modules, the global types, the things and the edges between them.
+- **thing**: anything shared that crosses a module's boundary and is not code: a type, a ref, a file, a setting, an environment variable or a command. It is named by what it is and its name, as `ref p8-board`.
+- **owner**: the one module a thing belongs to. Only a module owns; an agent holds.
+- **edge**: a line in the schematic from a module to a thing it reads, writes or runs, or from a module to a module it hands a value of a global type. An arrow is the edge of an import.
+- **flow**: an edge that carries a value of a global type. Its direction is part of it.
+- **global type**: a type defined once in the types module, from which the code of every side is generated.
+- **crossing**: one place where code reaches a thing. A crossing with no edge is a hole in the topology.
+- **culture**: what the manifesto imposes on every module and the schematic does not draw: style, format, design language, words, toolchain and environment.
+- **dynamics**: claims of order and time over the topology, checked against the board's record.
 
 ### Cards and boxes
 
@@ -119,7 +128,7 @@ One word for one thing, in the page, the code, the skills and the commits. The m
 - **squash**. It is never offered.
 - **be more careful**, **the agent made a mistake** as a cause. Say what let the mistake through.
 - **ask permission**, **blocked**, **waiting on**. Say the decision that was made, or the need that was recorded.
-- **owner**. Say holder.
+- **owner**, for whoever has a card. Say holder. A module is the owner of a thing.
 - **ticket**, **task**, **issue**. Say card.
 - **developer**, for the person's role. Say supervisor.
 - **drawing**. Say schematic.
