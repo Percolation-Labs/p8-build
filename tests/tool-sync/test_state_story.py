@@ -86,7 +86,10 @@ def test_every_agent_is_in_exactly_one_state(tmp_path):
         assert len({r["agent"] for r in rows}) == len(rows)
         return {r["agent"]: r["state"] for r in rows}
 
-    schematic(a, lambda s: s["cards"].append({"id": "shelf", "module": "store", "title": "A shelf", "surface": ["store"]}))
+    def contracted(s: dict) -> None:  # shelf and store were cut with the store's contract, so one waits for the other
+        s["cards"].append({"id": "shelf", "module": "store", "title": "A shelf", "surface": ["store"], "contract": ["store"]})
+        next(c for c in s["cards"] if c["id"] == "store")["contract"] = ["store"]
+    schematic(a, contracted)
     p8(a, "set", "flow.card_minutes", "5")  # a card may run past its minutes while its holder is heard from, inside flow.quiet_minutes (10)
     git(a, "commit", "-q", "-am", "a second card on the store"); p8(a, "init-board")
     assert state(origin)["open_unheld"] == ["bills", "orders", "shelf", "store"]
@@ -103,7 +106,7 @@ def test_every_agent_is_in_exactly_one_state(tmp_path):
     p8(a, "sync")
     now = {"Ada": "working", "Bo": "blocked", "Dee": "finished", "Eve": "finished", "Toby": "working"}
     assert states(0) == now == {r["agent"]: r["state"] for r in state(origin)["roster"]}
-    assert state(origin)["open_unheld"] == ["bills"]  # STATE-6: Ada holds the module shelf needs, so shelf is queued
+    assert state(origin)["open_unheld"] == ["bills"]  # STATE-6: Ada holds the contract shelf was cut with, so shelf is queued
     assert states(7) == {"Ada": "working", "Bo": "blocked", "Dee": "finished", "Toby": "working"}  # past flow.card_minutes, inside the lease
     assert states(11) == {"Ada": "stopped", "Bo": "stopped", "Dee": "finished", "Toby": "stopped"}
     said = after(11, "status")

@@ -15,20 +15,27 @@ def surface_of(drawn: Card, cur: Card) -> list[str]:
     drawn_for: list[str] = drawn["surface"]
     return drawn_for + [m for m in cur.get("extended", []) if m not in drawn_for]
 
+def reboxed(c: Card, cur: Card) -> Card | None:
+    """A card on the board as the schematic draws it now: its surface, whether it commits, and the contracts it was
+    cut with. None when the board already says the same."""
+    stale = cur.get("no_commit") != c.get("no_commit") or cur.get("contract") != c.get("contract")
+    if not stale and ("surface" not in c or (cur.get("surface") == surface_of(c, cur) and "box" not in cur)):
+        return None
+    new = {k: v for k, v in cur.items() if k not in ("box", "no_commit", "contract")}  # the schematic is the source
+    if "surface" in c:
+        new["surface"] = surface_of(c, cur)
+    return {**new, **{k: c[k] for k in ("no_commit", "contract") if c.get(k)}}
+
 def cmd_init_board(a: Args) -> None:
-    """Open a card on the board for each card in the schematic, and give each card the surface the schematic gives it."""
+    """Open a card on the board for each card in the schematic, and give each card the surface and the contracts the
+    schematic gives it."""
     s = schematic()
     for c in s["cards"]:
         sha, cur = read_card(c["id"])
         if cur is None:
             write_card(c["id"], {**c, "status": "open", "owner": None}, None, "open")
-        elif cur.get("no_commit") != c.get("no_commit") or ("surface" in c and (cur.get("surface") != surface_of(c, cur) or "box" in cur)):
-            cur = {k: v for k, v in cur.items() if k not in ("box", "no_commit")}  # the schematic is the source
-            if "surface" in c:
-                cur["surface"] = surface_of(c, cur)
-            if c.get("no_commit"):
-                cur["no_commit"] = c["no_commit"]
-            write_card(c["id"], cur, sha, "rebox")
+        elif (drawn_now := reboxed(c, cur)) is not None:
+            write_card(c["id"], drawn_now, sha, "rebox")
     sync()
     print("board ready: %d cards" % len(s["cards"]))
 
