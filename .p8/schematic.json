@@ -1770,27 +1770,6 @@
    "accept": "pointed at a broken repository, p8b trunk fails with Git's error instead of reporting a clean trunk; on p8-build it reports as before; no caller of find_ref remains"
   },
   {
-   "id": "core-writes-the-global-types",
-   "module": "board",
-   "title": "the core writes cards, events and flashes only through the generated global types, so the cli's float/int lease field and watch's odd event encoding cannot happen",
-   "surface": [
-    "board",
-    "cli",
-    "watch"
-   ],
-   "accept": "every card, event and flash the core writes on p8-build round-trips byte for byte through the generated types (quote the counts as Kai did: N read, N byte for byte, 0 refused); handed_back.silent_minutes has one type on both sides; watch's seen event is byte-compatible; no hand-built Jx for a card, event or flash remains in board, cli or watch"
-  },
-  {
-   "id": "python-writes-the-global-types",
-   "module": "tool-record",
-   "title": "the Python tool writes cards, events and flashes only through the generated global types, and p8 say takes a known kind",
-   "surface": [
-    "tool-record",
-    "tool-heliograph"
-   ],
-   "accept": "p8 say with an unknown kind is refused with the known kinds listed, p8 say note --to X 'text' given positionally works, and every event, card and flash the Python tool writes round-trips through the generated types; quote the counts on p8-build's board"
-  },
-  {
    "id": "stories-cost-seconds",
    "module": "tool-delivery",
    "title": "the tool-delivery and tool-claim stories prove the same things in a fraction of the processor time, so a commit to either module verifies in seconds",
@@ -1811,6 +1790,15 @@
     "lease"
    ],
    "accept": "once the parked card trickle is repaired (or the type says how a card with no surface reads, which STATE-2's planted card also needs), Board.cards_at, Lease.holds and the watch's idle cards take Card_types.card; on p8-build every card reads (N read, N byte for byte, 0 refused); with p8b built, the stories pass; and p8b watch receipts carry state.json like every other board commit"
+  },
+  {
+   "id": "the-record-comes-first",
+   "module": "tool-claim",
+   "title": "a commit is recorded on the board before it moves the trunk, and a card closes only on a commit the record verified",
+   "surface": [
+    "tool-claim"
+   ],
+   "accept": "an agent stopped (killed) during verification leaves either no commit on the trunk or a commit with its event on the board, never a commit with no event, shown by killing a commit mid-verify in a scratch project; p8 done refuses a card whose commit has no verified event on the record; p8 status names a trunk commit with no event as a fault line; the dynamics stage still fits the card lifecycle"
   }
  ]
 }
