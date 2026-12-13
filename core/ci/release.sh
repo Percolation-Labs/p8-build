@@ -4,17 +4,25 @@
 #
 #   release.sh version                 the version being released: $P8_VERSION, else the file VERSION
 #   release.sh platform                this machine as the tarballs name it, for example linux-x86_64
-#   release.sh plan                    "version=<v>" and "go=true|false": false when origin already has the tag
+#   release.sh plan                    "version=<v>", "go=true|false": false when origin already has the tag,
+#                                      and "accepted=true|false": true when origin marks it accepted
 #   release.sh pack <out>              pack the built p8b, the Python tool, the pack, the skills and the philosophy into <out>
 #   release.sh sums <out>              write <out>/SHA256SUMS over the tarballs and install.sh
 #   release.sh place <tree> <prefix> [<home>]   put an unpacked tarball on a machine
-#   release.sh formula <out>           write the version and the sums of <out> into Formula/p8.rb
-#   release.sh publish <out>           tag the commit, make the release on the host, deliver the formula
-#   release.sh unaccepted <v> <plat> [<why>]   mark release v a pre-release, naming a platform it failed
+#   release.sh formula <out> [<file>]  write the version and the sums of <out> into Formula/p8.rb
+#   release.sh publish <out>           tag the commit and make the release on the host, not accepted yet
+#   release.sh accept <source> <dir>   carry out core/ci/acceptance.sh here, and write into <dir> how it went
+#   release.sh verdict <v> <dir>       accept release v if <dir> says so for every platform, else say what failed
+#   release.sh accepted <v>            mark release v accepted on origin, clear its notes, deliver the formula
+#   release.sh front-door <v>          install with no version named, as a stranger, with the install.sh of v
 #
-# The plain Git half: `pack`, `sums` and `place` need Git and a shell and nothing else, and the formula reaches
-# main as a branch rebased on its tip. Only `publish` talks to a host, through its `gh` command, and what it
-# publishes is the files `pack` and `sums` wrote.
+# The order is publish, accept on every platform, then accepted. The mark is the tag accepted/v<version> on
+# origin, plain Git that core/ci/install.sh reads, and brew follows it, so neither gives a release before its
+# acceptance passed. Take a mark back with: git push origin :refs/tags/accepted/v<version>
+#
+# The plain Git half: `pack`, `sums` and `place` need Git and a shell and nothing else, the mark is a tag, and
+# the formula reaches main as a branch rebased on its tip. Only what is on the release's own page goes through
+# the host's `gh` command. The commands from `accept` on are in release-accept.sh, which no package carries.
 #
 # A tarball mirrors the repository, because p8b finds its packs above its own folder and the pack finds the
 # tool beside the core:   p8-<version>/core/bin/p8b  core/packs/  core/ci/  tools/  skills/  VERSION
@@ -49,6 +57,7 @@ plan() {
   if git -C "$repo" ls-remote --exit-code --tags origin "refs/tags/v$v" >/dev/null 2>&1; then go=false; fi
   echo "version=$v"
   echo "go=$go"
+  if marked "$v"; then echo "accepted=true"; else echo "accepted=false"; fi
 }
 
 # The tool, the pack and the skills are taken from the commit, never from the folder, so nothing half built
@@ -111,7 +120,7 @@ place() {
 
 # The formula keeps its version on one line and each sum on a line that ends with the platform's name.
 formula() {
-  out="$1"; v="$(version)"; f="$repo/Formula/p8.rb"
+  out="$1"; v="$(version)"; f="${2:-$repo/Formula/p8.rb}"
   [ -f "$out/SHA256SUMS" ] || die "no $out/SHA256SUMS. Run: release.sh sums $out"
   cp "$f" "$f.new"
   for plat in $platforms; do
@@ -124,62 +133,6 @@ formula() {
   echo "formula: Formula/p8.rb installs $v"
 }
 
-# The version the formula on main names, which is the version brew installs today.
-brew_version() {
-  git -C "$repo" fetch -q origin main
-  git -C "$repo" show FETCH_HEAD:Formula/p8.rb | sed -n 's/^  version "\([0-9.]*\)"$/\1/p'
-}
-
-# A release whose formula is not on main must say so on itself, or its own notes promise a version that brew
-# will not install.
-says_brew_lags() {
-  v="$1"; why="$2"; tag="v$v"; brewv="$(brew_version)"
-  body="$(gh release view "$tag" --repo "$host_repo" --json body -q .body)"
-  gh release edit "$tag" --repo "$host_repo" \
-    --notes "brew install p8 installs $brewv, not $v, because $why. Install $v with the install.sh of this release. $body"
-  echo "publish: the notes of $tag say that brew installs $brewv, not $v"
-}
-
-# Main moves only through the branch pr/release-<version>, for the runner as for anyone. A pull request is that
-# branch and the decision in its last commit, so the branch is rebased on main and pushed there by the same
-# rule a host's page would apply: by rebase, with no test and no person. The host's own pull request feature is
-# not used, because a runner's token is not permitted to open one and the record needs no page.
-deliver_formula() {
-  v="$1"; branch="pr/release-$v"
-  if git -C "$repo" diff --quiet -- Formula/p8.rb; then echo "publish: the formula already installs $v"; return 0; fi
-  written="$(mktemp)"; cp "$repo/Formula/p8.rb" "$written"
-  git -C "$repo" fetch -q origin main
-  git -C "$repo" checkout -q -B "$branch" FETCH_HEAD        # the rebase: the one change sits on the tip of main
-  cp "$written" "$repo/Formula/p8.rb"; rm -f "$written"
-  git -C "$repo" add Formula/p8.rb
-  git -C "$repo" commit -q -m "ci: brew installs p8 $v
-
-The formula names release $v and the sha256 of the tarball for each platform, as the release run wrote them.
-
-Decision: brew installs p8 $v
-## Context
-Release $v was published and holds a package for every platform. Until the formula names it and the sha256 of
-each tarball, brew install p8 gives the version the formula still names.
-## Decision
-Formula/p8.rb installs $v, with the sums from SHA256SUMS of the release.
-## Consequences
-brew upgrade p8 moves to $v. Nothing is built or tested by this change.
-## Alternatives rejected
-A direct push of main: the formula reaches main only as this branch, rebased on the tip."
-  git -C "$repo" push --quiet --force origin "refs/heads/$branch:refs/heads/$branch"
-  # The release is out by now. A main this push may not move leaves the formula on the branch, and the run
-  # stays green and says which branch waits.
-  if ! git -C "$repo" push --quiet origin "refs/heads/$branch:refs/heads/main"; then
-    echo "::warning::publish: release $v is out, but main would not take the formula, so it waits on the branch $branch. Merge that branch into main by rebase, or allow this push: Settings, Branches, the rules on main."
-    says_brew_lags "$v" "the branch $branch waits to be merged into main"
-    return 0
-  fi
-  echo "publish: the formula for $v is on main"
-  # A push made with the runner's own token starts no workflow, so the trunk build is asked for, as p8-merge
-  # asks for it. One build runs and at most one waits, so a second ask here costs nothing.
-  gh workflow run p8-build.yml --repo "$host_repo" --ref main
-}
-
 publish() {
   out="$1"; v="$(version)"; tag="v$v"
   export GIT_AUTHOR_NAME=p8 GIT_AUTHOR_EMAIL=p8@p8.local GIT_COMMITTER_NAME=p8 GIT_COMMITTER_EMAIL=p8@p8.local
@@ -188,6 +141,8 @@ publish() {
   missing=""
   for plat in $platforms; do [ -f "$out/p8-$plat.tar.gz" ] || missing="$missing $plat"; done
   case "$v" in 0.0.*) ;; *) [ -z "$missing" ] || die "no tarball for$missing. Release $v is not published." ;; esac
+  # What was accepted is what people install, so its packages are never written over.
+  ! marked "$v" || die "release $v is accepted already. Its packages stay as they were accepted."
   # Nothing is ever published quietly: a platform with no package is named on the release itself, below.
   sums "$out"
   if ! git -C "$repo" ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
@@ -198,35 +153,31 @@ publish() {
   if gh release view "$tag" --repo "$host_repo" >/dev/null 2>&1; then
     gh release upload "$tag" "$@" --repo "$host_repo" --clobber
   else
-    # Versions 0.0.x are pre-releases: published so the acceptance can run against the real download.
-    pre=""; case "$v" in 0.0.*) pre="--prerelease" ;; esac
-    gh release create "$tag" "$@" --repo "$host_repo" --verify-tag --title "p8 $v" $pre \
+    # Every release starts as a pre-release, so the acceptance can run against the real download.
+    gh release create "$tag" "$@" --repo "$host_repo" --verify-tag --title "p8 $v" --prerelease \
       --notes "Install: brew tap percolation-labs/p8 https://github.com/$host_repo && brew install p8. Without Homebrew: see core/ci/install.sh."
   fi
   echo "publish: release $tag is out${missing:+, with no build for$missing}"
-  for plat in $missing; do unaccepted "$v" "$plat" "no package was built for it"; done
-  # The formula names a release only when every platform is in it, so brew never offers half a release. The
-  # release says on itself which version brew installs instead, so its notes and the formula agree.
-  [ -z "$missing" ] || { says_brew_lags "$v" "this release holds no package for$missing"; return 0; }
-  formula "$out"
-  deliver_formula "$v"
+  { echo "NOT ACCEPTED yet: its acceptance has not passed on every platform, so $tag is a pre-release."
+    for plat in $missing; do echo "NOT ACCEPTED on $plat: no package was built for it, so $tag is a pre-release."; done
+    brew_lags "$v" "$v is not accepted yet"; } | say_on_release "$v" --prerelease
 }
 
-# A release is accepted only when core/ci/acceptance.sh passed against its own published package on every
-# platform it holds. One that did not is a pre-release again, and its notes say which platform failed.
-unaccepted() {
-  v="$1"; plat="$2"; why="${3:-core/ci/acceptance.sh did not pass against its $plat package}"; tag="v$v"
-  body="$(gh release view "$tag" --repo "$host_repo" --json body -q .body)"
-  case "$body" in "NOT ACCEPTED on $plat"*) echo "unaccepted: $tag already says so about $plat"; return 0 ;; esac
-  gh release edit "$tag" --repo "$host_repo" --prerelease --notes "NOT ACCEPTED on $plat: $why, so $tag is a pre-release. $body"
-  echo "unaccepted: $tag is a pre-release, because $why ($plat)"
+# Is this version marked accepted on origin? An origin that does not answer is no answer, so it stops the run.
+marked() {
+  found="$(git -C "$repo" ls-remote --tags --refs origin "refs/tags/accepted/v$1")" || die "origin does not say which releases are accepted"
+  [ -n "$found" ]
 }
 
+[ ! -f "$here/release-accept.sh" ] || . "$here/release-accept.sh"
 cmd="${1:-}"; [ $# -gt 0 ] && shift
 case "$cmd" in
   version|platform|plan) "$cmd" ;;
-  pack|sums|formula|publish) [ $# -eq 1 ] || die "usage: release.sh $cmd <out>"; "$cmd" "$1" ;;
-  unaccepted) [ $# -ge 2 ] || die "usage: release.sh unaccepted <version> <platform> [<why>]"; unaccepted "$@" ;;
+  formula) [ $# -ge 1 ] || die "usage: release.sh formula <out> [<file>]"; formula "$@" ;;
+  accept|verdict) [ $# -eq 2 ] || die "usage: release.sh accept <source> <dir> | verdict <version> <dir>"; "$cmd" "$@" ;;
+  accepted) [ $# -eq 1 ] || die "usage: release.sh accepted <version>"; accepted "$1" ;;
+  front-door) [ $# -eq 1 ] || die "usage: release.sh front-door <version>"; front_door "$1" ;;
+  pack|sums|publish) [ $# -eq 1 ] || die "usage: release.sh $cmd <out>"; "$cmd" "$1" ;;
   place) [ $# -ge 2 ] || die "usage: release.sh place <tree> <prefix> [<home>]"; place "$@" ;;
-  *) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+  *) sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac

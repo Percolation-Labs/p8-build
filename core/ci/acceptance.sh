@@ -19,7 +19,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 src="$1"; keep="${2:-}"
 [ -d "$src" ] && src="file://$(cd "$src" && pwd)"
 T="$(mktemp -d)"; [ "$keep" = "--keep" ] || trap 'rm -rf "$T"' EXIT
-unset P8_OFFLINE P8_VERSION P8_PREFIX P8_RELEASE_URL P8_RELEASES P8_RELEASE_INDEX PYTHONPATH GITHUB_STEP_SUMMARY
+unset P8_OFFLINE P8_VERSION P8_PREFIX P8_RELEASE_URL P8_RELEASES P8_RELEASE_REPO PYTHONPATH GITHUB_STEP_SUMMARY
 command -v p8 >/dev/null 2>&1 || command -v p8b >/dev/null 2>&1 && { echo "acceptance: this machine already has p8 on its PATH. Run it where it has never been installed."; exit 2; }
 export HOME="$T/home" TMPDIR="$T/tmp" PATH="$T/prefix/bin:$PATH"
 mkdir -p "$HOME" "$TMPDIR" "$T/dl"; cd "$T"
@@ -64,16 +64,20 @@ r env P8_RELEASE_URL="file://$T/bad" sh "$T/dl/install.sh" --prefix "$T/prefix-b
 refused "a corrupted download was installed without a word"
 [ -z "$(find "$T/prefix-bad" -type f 2>/dev/null)" ] || no "a corrupted download left files in the prefix"
 
-# The front door, the command the instructions give: no version named. The host's own latest release leaves out
-# pre-releases, so with none named the script reads the newest from a list of releases and says which it found.
-# That list and the downloads are folders here, because nothing in the acceptance reaches a host.
+# The front door, the command the instructions give: no version named. The script reads from a Git repository
+# which releases were accepted, and installs the newest of those: never one that is only published, and nothing
+# when none is. The repository and the downloads are folders here, because nothing in the acceptance reaches a host.
 v="$(tar -tzf "$T/hub/$name" | sed -n '1s|^p8-\([0-9.]*\)/.*|\1|p')"
 mkdir -p "$T/hub/download/v$v" && mv "$T/hub/$name" "$T/hub/download/v$v/" \
   && cp "$T/dl/SHA256SUMS" "$T/dl/install.sh" "$T/hub/download/v$v/"
-printf '[{"tag_name": "v%s", "prerelease": true}]\n' "$v" > "$T/hub/releases.json"
-r env P8_RELEASES="file://$T/hub" P8_RELEASE_INDEX="file://$T/hub/releases.json" sh "$T/dl/install.sh" --prefix "$T/bare"
+marks="$T/marks"; git init -q "$marks"; git -C "$marks" commit -q --allow-empty -m "released"
+git -C "$marks" tag "v$v"; git -C "$marks" tag v999.0.0
+door() { r env P8_RELEASES="file://$T/hub" P8_RELEASE_REPO="file://$marks" sh "$T/dl/install.sh" --prefix "$T/bare"; }
+door; refused "an install with no version named took a release nobody accepted"
+has "marks no release as accepted" "with no release accepted the install did not say so: $(said)"
+git -C "$marks" tag accepted/v0.0.0; git -C "$marks" tag "accepted/v$v"; door
 want "install.sh with no version named, the way the instructions say to run it, stopped"
-has "the newest release is $v" "an install with no version named did not say which release it found: $(said)"
+has "the newest accepted release is $v" "an install with no version named did not say which release it found: $(said)"
 [ "$(cat "$T/bare/libexec/p8/VERSION" 2>/dev/null)" = "$v" ] \
   || no "an install with no version named put '$(cat "$T/bare/libexec/p8/VERSION" 2>/dev/null)' in the prefix, not $v"
 line 1 "one command installs p8 and p8b with no version named, the download is checked against its sha256, and a corrupted one installs nothing"
