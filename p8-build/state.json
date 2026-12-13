@@ -6,7 +6,7 @@
    "claimed": 1797182900.988,
    "last_sign_minutes_ago": 0.0,
    "machine": 5.3,
-   "minutes_in_hand": 124.8,
+   "minutes_in_hand": 124.9,
    "minutes_left": null,
    "module": "test",
    "note": "baseline runs: pre-file-lease tree and trunk 7ed7895, then the core set timing",
@@ -37,7 +37,7 @@
    "claimed": 1797189590.687,
    "last_sign_minutes_ago": 4.5,
    "machine": 1.5,
-   "minutes_in_hand": 13.3,
+   "minutes_in_hand": 13.4,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "M7 put (verify outside the lock, overlap rule at commit and at landing); refuse_what_is_held removed; running S13/S14/S3/S22",
@@ -50,13 +50,13 @@
     "tool-delivery",
     "tool-claim"
    ],
-   "worked": 11.8
+   "worked": 11.9
   },
   {
    "agent": "Vale",
    "card": "derived-files-are-never-held",
    "claimed": 1797189677.602,
-   "last_sign_minutes_ago": 1.6,
+   "last_sign_minutes_ago": 1.7,
    "machine": 1.0,
    "minutes_in_hand": 11.9,
    "minutes_left": null,
@@ -92,7 +92,7 @@
   "fault line: 1 need on .p8/schematic.json, in the module process, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 56 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card derived-files-are-never-held (Vale) works, unclaimed for 118 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 84 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
-  "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 130 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
+  "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 131 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 130 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 33 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 84 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
@@ -111,7 +111,7 @@
  ],
  "needs_unclaimed": {
   "count": 24,
-  "oldest_minutes": 138.6
+  "oldest_minutes": 138.7
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -130,7 +130,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 349.4,
+   "last_sign_minutes_ago": 349.5,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -154,7 +154,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 373.6,
+   "last_sign_minutes_ago": 373.7,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -193,7 +193,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 400.1,
+   "last_sign_minutes_ago": 400.2,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -219,7 +219,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 400.4,
+   "last_sign_minutes_ago": 400.5,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -232,7 +232,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 119.9,
+   "last_sign_minutes_ago": 120.0,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -245,7 +245,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 142.6,
+   "last_sign_minutes_ago": 142.7,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -258,7 +258,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 376.2,
+   "last_sign_minutes_ago": 376.3,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -284,7 +284,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 335.2,
+   "last_sign_minutes_ago": 335.3,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -295,7 +295,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 43.0,
+   "last_sign_minutes_ago": 43.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -332,7 +332,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 61.7,
+   "last_sign_minutes_ago": 61.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -345,7 +345,7 @@
    "cards": [
     "derived-files-are-never-held"
    ],
-   "last_sign_minutes_ago": 1.6,
+   "last_sign_minutes_ago": 1.7,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -358,7 +358,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 300.4,
+   "last_sign_minutes_ago": 300.5,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -371,7 +371,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 311.1,
+   "last_sign_minutes_ago": 311.2,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -402,6 +402,6 @@
   "Quin",
   "Vale"
  ],
- "written": 1797190389.7,
- "written_at": "2026-12-13 19:33:09 UTC"
+ "written": 1797190393.7,
+ "written_at": "2026-12-13 19:33:13 UTC"
 }

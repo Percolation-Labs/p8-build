@@ -17,6 +17,21 @@
   "tool-claim",
   "tool-cli"
  ],
+ "files": [
+  "core/scenarios/s01-disjoint-modules.scn",
+  "core/scenarios/s02-one-module-disjoint-files.scn",
+  "core/scenarios/s04-one-file-same-lines.scn",
+  "core/scenarios/s05-add-and-call.scn",
+  "core/scenarios/s11-killed-mid-put-and-commit.scn",
+  "core/scenarios/s13-eight-commit-at-once.scn",
+  "core/src/scenario/scenario.ml",
+  "core/src/scenario/scenario.mli",
+  "core/src/scenario/scenario_judge.ml",
+  "core/src/scenario/scenario_judge.mli",
+  "core/src/scenario/scenarios.ml",
+  "core/src/scenario/scenarios.mli",
+  "core/test/scenario/test_scenario.ml"
+ ],
  "id": "agents-are-measured-in-scenarios",
  "module": "test",
  "owner": "Quin",
