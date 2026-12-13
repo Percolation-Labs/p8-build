@@ -8,7 +8,7 @@ from p8lib.gitio import Args, P8DIR, PROJECT, ROOT, git, tip
 from p8lib.record import Card, event, held_card
 from p8lib.settings import setting
 from p8lib.check.caps import over_the_caps
-from p8lib.jurisdiction import changed_paths, in_box, module_of_path, owner_of
+from p8lib.jurisdiction import changed_paths, derived_of, in_box, module_of_path, owner_of
 from p8lib.delivery.landing import Arrival, hashes, land, landing
 from p8lib.delivery.contracts import contracts_changed
 
@@ -145,6 +145,14 @@ def refuse(a: Args, lines: list[str], what: str) -> None:
           'p8 need <path> --agent %s --why "..."' % (what, a.agent))
     sys.exit(4)
 
+def leased_for_open(a: Args, paths: list[str]) -> str:
+    """Ask the lease for each file an open takes, but a derived one, which nobody holds since a landing rebuilds it
+    from its sources. What the grant said, and a line for each derived file, for the open to print after its copies."""
+    from p8lib.claim.asking import lease  # asked here, not at the top: p8lib.claim imports this module for release
+    rebuilt = [p for p in paths if derived_of(p)]
+    granted = lease(a, [p for p in paths if p not in rebuilt], later=True)
+    return granted + "".join("%s: derived, so nobody holds it; a landing rebuilds it with: %s\n" % (p, derived_of(p)) for p in rebuilt)
+
 def cmd_open(a: Args) -> None:
     """Open files of a card's modules for editing in the card's scratch space. Each is copied there from the shared
     folder as it stands, at the same path, and a path that does not exist yet is marked as a new file. Nothing in
@@ -159,8 +167,7 @@ def cmd_open(a: Args) -> None:
         refuse(a, bad, "opened")
     say_wanted(card, paths)
     book = ledger(a.card)
-    from p8lib.claim.asking import lease  # asked here, not at the top: p8lib.claim imports this module for release
-    granted = lease(a, [p for p in paths if p not in book], later=True)  # the one decision; a refusal ends it with status 3, nothing copied
+    granted = leased_for_open(a, [p for p in paths if p not in book])  # the one decision; a refusal ends it with status 3, nothing copied
     found, loose = hashes(paths), set(changed_paths())
     for p in paths:
         there = os.path.join(space(a.card), p)
