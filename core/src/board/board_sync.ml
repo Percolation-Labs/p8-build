@@ -38,6 +38,12 @@ let replay (dir : string) ~(mine : string) ~(theirs : string) : (string * string
   let* r = List.fold_left step (Ok { last = theirs; dropped = [] }) commits in
   Ok (r.last, List.rev r.dropped)
 
+(* Whether [a] is [b] or before it: read through the reader where it is near, as it is after an event of either side,
+   and asked of Git for the whole history only otherwise. *)
+let before (dir : string) (a : string) (b : string) : (bool, string) result =
+  let* near = Board_git.reaches dir ~from:b ~back_to:a in
+  if near then Ok true else Board_git.is_ancestor dir a b
+
 (* Make the local board hold what origin has, with the subjects of the events dropped on the way. *)
 type taken = Taken of string list | Board_moved
 
@@ -49,43 +55,49 @@ let take_in (dir : string) (mine : string option) (theirs : string) : (taken, st
   match mine with
   | None -> moved theirs ~was:None []
   | Some m ->
-      let* behind = Board_git.is_ancestor dir m theirs in
-      if behind then moved theirs ~was:mine []
+      let* ahead = before dir theirs m in
+      if ahead then Ok (Taken [])
       else
-        let* ahead = Board_git.is_ancestor dir theirs m in
-        if ahead then Ok (Taken [])
+        let* behind = before dir m theirs in
+        if behind then moved theirs ~was:mine []
         else
           let* next, dropped = replay dir ~mine:m ~theirs in
           moved next ~was:mine dropped
 
-(* One round of fetch, take in, push. [Again] when origin or the board moved and the round must be run again. *)
-type round = Finished of string list | Again of string list
+(* One round of fetch, take in, push: done, refused by origin (so origin is fetched again), or beaten here by another
+   writer of this clone's board (so the round is run again on what origin was already seen to hold). *)
+type round = Finished of string list | Refused of string list | Moved_here
 
-let push_mine (dir : string) (dropped : string list) : (round, string) result =
+let push_mine ?(tool : string option) (dir : string) (dropped : string list) : (round, string) result =
   let* mine = Board_git.tip dir Board_git.board in
   let* pushed_last = Board_git.tip dir Board_git.remote in
   match mine with
   | None -> Ok (Finished dropped)
   | Some m when Some m = pushed_last -> Ok (Finished dropped)
   | Some mine -> (
-      let* pushed = Board_git.push_board dir mine in
-      match pushed with Board_git.Pushed -> Ok (Finished dropped) | Board_git.Moved -> Ok (Again dropped))
+      let* pushed = Board_reach.push_board ?tool dir mine in
+      match pushed with Board_reach.Pushed -> Ok (Finished dropped) | Board_reach.Moved -> Ok (Refused dropped))
 
-let round (dir : string) : (round, string) result =
-  let* theirs = Board_git.fetch_board dir in
-  let* mine = Board_git.tip dir Board_git.board in
-  let* taken = match theirs with Some t when Some t <> mine -> take_in dir mine t | _ -> Ok (Taken []) in
-  match taken with Board_moved -> Ok (Again []) | Taken dropped -> push_mine dir dropped
+let round ?(tool : string option) (dir : string) (how : Board_reach.freshness) : (round, string) result =
+  match Board_reach.fetch dir how with
+  | Board_reach.Unreached e -> Error ("could not reach origin: " ^ e)
+  | Board_reach.Locked_out e -> Error e
+  | Board_reach.Fetched -> (
+      let* theirs = Board_git.tip dir Board_git.remote in
+      let* mine = Board_git.tip dir Board_git.board in
+      let* taken = match theirs with Some t when Some t <> mine -> take_in dir mine t | Some _ | None -> Ok (Taken []) in
+      match taken with Board_moved -> Ok Moved_here | Taken dropped -> push_mine ?tool dir dropped)
 
-let sync (dir : string) : (string list, string) result =
-  if not (Board_git.has_origin dir) then Ok []
-  else begin
-    let* () = Board_git.fetch_signal dir in
-    let rec go n dropped =
+let sync ?(tool : string option) (dir : string) : (string list, string) result =
+  if not (Board_reach.has_origin dir) then Ok []
+  else
+    let rec go n how dropped =
       if n = 0 then Error "the board on origin kept moving: five rounds of fetch and push each found it moved"
       else
-        let* r = round dir in
-        match r with Finished more -> Ok (dropped @ more) | Again more -> go (n - 1) (dropped @ more)
+        let* r = round ?tool dir how in
+        match r with
+        | Finished more -> Ok (dropped @ more)
+        | Refused more -> go (n - 1) Board_reach.Again (dropped @ more)
+        | Moved_here -> go (n - 1) Board_reach.Once dropped
     in
-    go 5 []
-  end
+    go 5 Board_reach.Once []

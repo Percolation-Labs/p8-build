@@ -1,7 +1,9 @@
-(** The one place the board talks to Git, by plumbing alone: no working file, index or checkout takes part. Each value
-    runs Git and parses what came back, where it comes in, into {!Board_tree} values and the records below, and
-    decides nothing. An error says which Git command was run and what it answered. Every listing of a tree is made from
-    the top of the repository, whichever folder of it [dir] is. *)
+(** The one place the board talks to the repository on this machine, by plumbing alone: no working file, index or
+    checkout takes part. Objects and refs are read through the one reader of {!Board_store} and written by it with no
+    start of Git; only a move of a ref, and the history questions a replay asks, start Git. Each value parses what came
+    back, where it comes in, into {!Board_tree} values and the records below, and decides nothing. An error says what
+    was asked and what came back. Every path is from the top of the repository, whichever folder of it [dir] is.
+    Talking to origin is {!Board_reach}'s. *)
 
 val board : string
 (** [refs/heads/p8-board], the record. *)
@@ -14,6 +16,12 @@ val signal : string
 
 val signal_remote : string
 (** [refs/remotes/origin/p8-now], origin's signal branch as the last fetch saw it. *)
+
+val git : string -> string list -> Proc.result
+(** [git dir args]: one start of Git in [dir], as it answered. *)
+
+val says : string -> string -> bool
+(** Pure. [says text words]: whether [words] stand anywhere in [text], as Git's answers are read. *)
 
 val tip : string -> string -> (string option, string) result
 (** [tip dir ref]: the commit a ref points at, none when there is no such ref, an error when Git could not tell
@@ -35,8 +43,9 @@ val write_blob : string -> string -> (string, string) result
 val read_tree : string -> string option -> (Board_tree.entry list, string) result
 (** [read_tree dir tree]: the entries one tree holds directly, none for no tree. *)
 
-val files_at : string -> string -> (Board_tree.entry list, string) result
-(** [files_at dir commit]: every file a commit holds, each named by its whole path from the top. *)
+val folder_at : string -> string -> string -> (Board_tree.entry list, string) result
+(** [folder_at dir commit folder]: the entries one folder of a commit holds directly, each named within the folder;
+    none when the commit has no such folder. *)
 
 val write_tree : string -> Board_tree.entry list -> (string, string) result
 (** [write_tree dir entries]: the hash of a tree holding exactly these entries, in any order, written into the object
@@ -68,6 +77,11 @@ type diff = { path : string; before : string option; after : Board_tree.change }
 val diff : string -> string -> (diff list, string) result
 (** [diff dir commit]: every file the commit changes, against its parent or, for a commit with none, all it holds. *)
 
+val reaches : string -> from:string -> back_to:string -> (bool, string) result
+(** [reaches dir ~from ~back_to]: whether [back_to] is [from] or one of its twenty newest first parents, read through
+    the reader with no start of Git. False says only that it was not seen there: {!is_ancestor} answers for the
+    whole history. Where only this clone moved, as after its own event, this alone answers. *)
+
 val merge_base : string -> string -> string -> (string option, string) result
 (** [merge_base dir a b]: their newest common commit, none when they share no history. *)
 
@@ -76,17 +90,3 @@ val is_ancestor : string -> string -> string -> (bool, string) result
 
 val commits_since : string -> base:string option -> string -> (string list, string) result
 (** [commits_since dir ~base tip]: the commits [tip] has and [base] has not, oldest first; all of them for none. *)
-
-val has_origin : string -> bool
-(** Whether the clone has a remote named origin and [P8_OFFLINE] is not set to anything. *)
-
-val fetch_board : string -> (string option, string) result
-(** Fetch origin's board into {!remote}: its tip, none when origin has no board yet. *)
-
-val fetch_signal : string -> (unit, string) result
-(** Fetch origin's signal branch into {!signal_remote}. [Ok] too when origin has no signal branch yet. *)
-
-type pushed = Pushed | Moved  (** origin's board moved since the fetch *)
-
-val push_board : string -> string -> (pushed, string) result
-(** [push_board dir mine]: push the local board to origin; once pushed, {!remote} is [mine]. *)
