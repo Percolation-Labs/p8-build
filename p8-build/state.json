@@ -4,7 +4,7 @@
    "agent": "Milo",
    "card": "a-default-matches-its-skill",
    "claimed": 1797165241.699,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": -0.0,
    "machine": 2.0,
    "minutes_in_hand": 2.0,
    "minutes_left": null,
@@ -180,7 +180,7 @@
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 802 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 819 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/__init__.py, held by Uri on card put-asks-the-lease, unclaimed for 963 minutes, past the 10 of flow.card_minutes. Asked by Rook, trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Uri on card put-asks-the-lease, unclaimed for 91 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Uri on card put-asks-the-lease, unclaimed for 92 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Uri on card put-asks-the-lease, unclaimed for 840 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 815 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 969 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
@@ -232,7 +232,7 @@
    "cards": [
     "a-default-matches-its-skill"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": -0.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -318,6 +318,6 @@
   "Toby",
   "Uri"
  ],
- "written": 1797165362.4,
+ "written": 1797165362.6,
  "written_at": "2026-12-13 12:36:02 UTC"
 }
