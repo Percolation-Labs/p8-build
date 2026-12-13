@@ -6,7 +6,7 @@ from story_kit import adr, designed, ENV, git, P8, p8, put, run, schematic, stat
 
 def test_settings_are_enforced(tmp_path):
     """STORY-4: a setting is a choice the team makes and the tool enforces, starting with pull requests.
-    With VFY-3: under verify.mode surface a change runs only the tests it owes, a commit those of the modules that use what it touched too, and none twice on the same content."""
+    With VFY-4: under verify.mode surface a commit runs only the tests of the modules it touched, a delivery those of their users one arrow away too, and none twice on the same content."""
     a = designed(tmp_path, origin=True)  # the first push creates main and is allowed
     assert "delivery.pull_requests = true" in p8(a, "settings")
     before = subprocess.run(["git", "ls-remote", "origin"], cwd=a, capture_output=True, text=True).stdout
@@ -23,7 +23,7 @@ def test_settings_are_enforced(tmp_path):
     pr = ("pr", "more", "--title", "ADR: more", "--body")
     assert "Consequences" in run(a, *pr, adr(tmp_path, "")).stderr  # a section left empty
     assert "not been verified" in run(a, *pr, adr(tmp_path)).stderr
-    assert "1 test files run: 1 passed" in p8(a, "verify")  # VFY-3: the README is the project module's, so its test is owed
+    assert "1 test files run: 1 passed" in p8(a, "verify")  # VFY-4: the README is the project module's, so its test is owed
     impl = os.path.join(a, "demo", "store", "_impl", "__init__.py")
     os.makedirs(os.path.dirname(impl))
     with open(impl, "w") as f:
@@ -33,12 +33,12 @@ def test_settings_are_enforced(tmp_path):
     assert "0 test files run, 2 passed before on the same content, owed by project, store" in p8(a, "verify")
     out = p8(a, *pr, adr(tmp_path))
     assert "delivery verified" in out and "0 test files run, 2 passed before on the same content" in out
-    ask = ("import sys; sys.path.insert(0, %r); from p8lib.delivery.surface import decide; "  # VFY-3: one test's pass never stands for another's, and a commit owes the users of what it touched
+    ask = ("import sys; sys.path.insert(0, %r); from p8lib.delivery.surface import decide; "  # VFY-4: a commit owes its own modules, a delivery their users too; one test's pass never stands for another's
            "s = {'modules': [{'id': 'a', 'homes': ['a', 'tests/a']}, {'id': 'b', 'homes': ['b', 'tests/b']}], 'arrows': [['a', 'b'], ['b', 'a']]}; "
-           "f = {'a/x.py': '1', 'b/y.py': '2', 'tests/a/test_a.py': '3', 'tests/b/test_b.py': '4'}; p = decide('surface', 'commit', ['a/x.py'], f, s, {}); "
-           "q = decide('surface', 'commit', ['b/y.py'], f, s, {p.keys['tests/a/test_a.py']: 'ok'}); print(p.tests, q.tests, q.known)" % os.path.dirname(P8))
+           "f = {'a/x.py': '1', 'b/y.py': '2', 'tests/a/test_a.py': '3', 'tests/b/test_b.py': '4'}; p = decide('surface', 'commit', ['a/x.py'], f, s, {}); d = decide('surface', 'delivery', ['a/x.py'], f, s, {}); "
+           "q = decide('surface', 'commit', ['b/y.py'], f, s, {p.keys['tests/a/test_a.py']: 'ok'}); print(p.tests, d.tests, q.tests, q.known)" % os.path.dirname(P8))
     said = subprocess.run([sys.executable, "-c", ask], cwd=a, capture_output=True, text=True, env=ENV)
-    assert said.stdout.strip() == "['tests/a/test_a.py', 'tests/b/test_b.py'] ['tests/b/test_b.py'] ['tests/a/test_a.py']", said.stdout + said.stderr
+    assert said.stdout.strip() == "['tests/a/test_a.py'] ['tests/a/test_a.py', 'tests/b/test_b.py'] ['tests/b/test_b.py'] []", said.stdout + said.stderr
     assert "pushed pr/more" in out and "/compare/" not in out and "git checkout -B landing origin/pr/more" in out  # BLD-14: a bare origin has no page
     # BLD-12: a commit over the budget answers for what it adds. Inside it, over it like the trunk, much slower than the trunk, and nothing to compare with
     ask = ("import sys; sys.path.insert(0, %r); from p8lib.delivery.budget import weighed as w; "

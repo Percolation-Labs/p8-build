@@ -2,9 +2,9 @@
 already stand on the same content, so nothing is run twice on what it already passed on.
 
 A test sits in a module's home. A change can break the tests of the modules it touches, and the tests of the modules
-one arrow away that use them, a story among them when its module is drawn with an arrow to what it runs. A commit and
-a delivery owe both under verify.mode surface; lucky owes less and strict owes every command of verify.commands. What a test ran on is itself, the files beside and above it that
-are not tests, and every file of the modules reachable by the arrows from its own module and from the module of the
+one arrow away that use them, a story among them when its module is drawn with an arrow to what it runs. Under
+verify.mode surface a commit owes the first, so it takes seconds, and a delivery owes both; lucky owes less and strict
+owes every command of verify.commands. What a test ran on is itself, the files beside and above it that are not tests, and every file of the modules reachable by the arrows from its own module and from the module of the
 tool's entry. Same content, same result: it is not run again. The trunk build runs everything and is the net.
 """
 from __future__ import annotations
@@ -52,13 +52,13 @@ def reach_of(arrows: list[list[str]], start: set[str]) -> set[str]:
     return seen
 
 def owed(mode: str, tier: str, touched: set[str], arrows: list[list[str]]) -> set[str]:
-    """The modules whose tests a change owes. surface: a commit and a delivery owe their own modules' tests and the
-    tests of every module one arrow away that uses them, so a commit owes the stories that run what it changed.
+    """The modules whose tests a change owes. surface: a commit owes its own modules' tests, a delivery those and the
+    tests of every module one arrow away that uses them, so the stories that run what it changed are owed at the push.
     lucky: a commit owes none, a delivery its own modules'. A test whose own file or support the change touched is
     owed whatever its module, except at a lucky commit."""
     if mode == "lucky":
         return set() if tier == "commit" else set(touched)
-    return touched | users_of(arrows, touched)
+    return set(touched) if tier == "commit" else touched | users_of(arrows, touched)
 
 def support_of(test: str, files: dict[str, str]) -> list[str]:
     """The files beside and above a test, below the project root, that are not tests: what pytest loads with it."""
