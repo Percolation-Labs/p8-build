@@ -4,9 +4,9 @@
    "agent": "Wren",
    "card": "an-open-starts-from-the-trunk",
    "claimed": 1797190872.945,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "machine": 0.0,
-   "minutes_in_hand": 6.4,
+   "minutes_in_hand": 6.6,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "TXN-18 story red without/green with; running S21 x3 under heavy.lock",
@@ -20,15 +20,15 @@
     "tool-sync",
     "cli"
    ],
-   "worked": 6.4
+   "worked": 6.6
   },
   {
    "agent": "Wren",
    "card": "derived-files-are-never-held",
    "claimed": 1797190642.027,
-   "last_sign_minutes_ago": 6.5,
+   "last_sign_minutes_ago": 6.6,
    "machine": 3.1,
-   "minutes_in_hand": 10.3,
+   "minutes_in_hand": 10.4,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -45,13 +45,13 @@
     "scenario",
     "tool-jurisdiction"
    ],
-   "worked": 7.2
+   "worked": 7.3
   },
   {
    "agent": "Lux",
    "card": "commits-verify-side-by-side",
    "machine": 2.7,
-   "minutes_ago": 0.5,
+   "minutes_ago": 0.6,
    "minutes_in_hand": 27.3,
    "staffed": 0.1,
    "state": "finished",
@@ -61,7 +61,7 @@
    "agent": "Quin",
    "card": "agents-are-measured-in-scenarios",
    "machine": 5.7,
-   "minutes_ago": 0.0,
+   "minutes_ago": 0.1,
    "minutes_in_hand": 139.3,
    "staffed": 0.1,
    "state": "finished",
@@ -86,7 +86,7 @@
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 145 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card derived-files-are-never-held (Wren) works, unclaimed for 48 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 98 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, where card derived-files-are-never-held (Wren) works, unclaimed for 77 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, where card derived-files-are-never-held (Wren) works, unclaimed for 78 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card derived-files-are-never-held (Wren) works, unclaimed for 132 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card derived-files-are-never-held (Wren) works, unclaimed for 153 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card derived-files-are-never-held (Wren) works, unclaimed for 98 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
@@ -100,7 +100,7 @@
  ],
  "needs_unclaimed": {
   "count": 26,
-  "oldest_minutes": 153.1
+  "oldest_minutes": 153.2
  },
  "open_unheld": [
   "every-machine-check-is-seen-to-fail",
@@ -120,7 +120,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 363.9,
+   "last_sign_minutes_ago": 364.1,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -131,7 +131,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 145.2,
+   "last_sign_minutes_ago": 145.3,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -144,7 +144,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 388.2,
+   "last_sign_minutes_ago": 388.3,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -157,7 +157,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 380.6,
+   "last_sign_minutes_ago": 380.7,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -170,7 +170,7 @@
    "cards": [
     "commits-verify-side-by-side"
    ],
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -183,7 +183,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 414.6,
+   "last_sign_minutes_ago": 414.8,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -196,7 +196,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 215.7,
+   "last_sign_minutes_ago": 215.8,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -209,7 +209,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 414.9,
+   "last_sign_minutes_ago": 415.0,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -222,7 +222,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 134.4,
+   "last_sign_minutes_ago": 134.5,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -235,7 +235,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 157.1,
+   "last_sign_minutes_ago": 157.2,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -248,7 +248,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 390.7,
+   "last_sign_minutes_ago": 390.9,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -274,7 +274,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 349.7,
+   "last_sign_minutes_ago": 349.8,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -285,7 +285,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 57.5,
+   "last_sign_minutes_ago": 57.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -298,7 +298,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 339.5,
+   "last_sign_minutes_ago": 339.6,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -309,7 +309,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 154.6,
+   "last_sign_minutes_ago": 154.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -322,7 +322,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 76.2,
+   "last_sign_minutes_ago": 76.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -333,7 +333,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 11.3,
+   "last_sign_minutes_ago": 11.4,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -346,7 +346,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 314.9,
+   "last_sign_minutes_ago": 315.0,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -359,7 +359,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 325.6,
+   "last_sign_minutes_ago": 325.8,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -373,7 +373,7 @@
     "an-open-starts-from-the-trunk",
     "derived-files-are-never-held"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "reason": null,
    "role": null,
    "started": null,
@@ -386,7 +386,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 307.1,
+   "last_sign_minutes_ago": 307.2,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -403,6 +403,6 @@
   "Vale",
   "Wren"
  ],
- "written": 1797191259.8,
- "written_at": "2026-12-13 19:47:39 UTC"
+ "written": 1797191267.8,
+ "written_at": "2026-12-13 19:47:47 UTC"
 }
