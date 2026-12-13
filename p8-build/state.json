@@ -22,26 +22,6 @@
    "worked": 52.3
   },
   {
-   "agent": "Moe",
-   "card": "a-commit-is-matched-by-hash",
-   "claimed": 1797174567.365,
-   "last_sign_minutes_ago": 2.6,
-   "machine": 0.7,
-   "minutes_in_hand": 17.5,
-   "minutes_left": null,
-   "module": "tool-claim",
-   "note": "flags story 10/10 on ce2de0d; whole story suite running in clean worktree with p8b on PATH",
-   "of": 5,
-   "reason": null,
-   "staffed": 0.1,
-   "state": "working",
-   "step": 5,
-   "surface": [
-    "tool-claim"
-   ],
-   "worked": 16.8
-  },
-  {
    "agent": "Kip",
    "card": "p8b-claims-cheaply",
    "claimed": 1797174934.608,
@@ -87,12 +67,21 @@
     "skills"
    ],
    "worked": 11.5
+  },
+  {
+   "agent": "Moe",
+   "card": "a-commit-is-matched-by-hash",
+   "machine": 0.7,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 17.5,
+   "staffed": 0.1,
+   "state": "finished",
+   "worked": 16.8
   }
  ],
  "faults": [
   "fault line: the trunk commit 5fb665f carries Card: commit-in-seconds and the record holds no event of it, so it was made outside p8 commit or by one stopped before it was recorded. Claim the card and verify it so the record holds it: p8 verify --agent <you>",
   "fault line: the card a-command-starts-few-gits has been in the hands of Bex for 52 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card a-commit-is-matched-by-hash has been in the hands of Moe for 17 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card p8b-claims-cheaply has been in the hands of Kip for 11 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card stories-owe-what-they-read has been in the hands of Rue for 11 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -136,13 +125,13 @@
   "fault line: 1 need on tests/story_kit.py, in the module tool-stories, which nobody holds, unclaimed for 125 minutes, past the 10 of flow.card_minutes. Asked by Ash. Take it: p8 take tests/story_kit.py --agent <you>",
   "fault line: 3 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 986 minutes, past the 10 of flow.card_minutes. Asked by Joss, Kai, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tests/tool-check/test_ocaml_caps.py, in the module tool-stories, which nobody holds, unclaimed for 162 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take tests/tool-check/test_ocaml_caps.py --agent <you>",
-  "fault line: 1 need on tests/tool-claim/test_needs_story.py, held by Moe on card a-commit-is-matched-by-hash, unclaimed for 102 minutes, past the 10 of flow.card_minutes. Asked by Sky. Take it: p8 take tests/tool-claim/test_needs_story.py --agent <you>",
+  "fault line: 1 need on tests/tool-claim/test_needs_story.py, in the module tool-claim, which nobody holds, unclaimed for 102 minutes, past the 10 of flow.card_minutes. Asked by Sky. Take it: p8 take tests/tool-claim/test_needs_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 1022 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 1 need on tools/p8_init.py, in the module tool, which nobody holds, unclaimed for 990 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 979 minutes, past the 10 of flow.card_minutes. Asked by Noa, Rook, Vik. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Moe on card a-commit-is-matched-by-hash, unclaimed for 973 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/parking.py, held by Moe on card a-commit-is-matched-by-hash, unclaimed for 102 minutes, past the 10 of flow.card_minutes. Asked by Sky. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/recording.py, held by Moe on card a-commit-is-matched-by-hash, unclaimed for 40 minutes, past the 10 of flow.card_minutes. Asked by Bex. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 973 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, which nobody holds, unclaimed for 102 minutes, past the 10 of flow.card_minutes. Asked by Sky. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, which nobody holds, unclaimed for 40 minutes, past the 10 of flow.card_minutes. Asked by Bex. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 990 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 4 needs on tools/p8lib/delivery/__init__.py, held by Rue on card stories-owe-what-they-read, unclaimed for 197 minutes, past the 10 of flow.card_minutes. Asked by Bex, Kai, Rook, Sky. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Rue on card stories-owe-what-they-read, unclaimed for 262 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
@@ -152,7 +141,7 @@
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 132 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, held by Rue on card stories-owe-what-they-read, unclaimed for 149 minutes, past the 10 of flow.card_minutes. Asked by Kai, Lin. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/sync/__init__.py, held by Bex on card a-command-starts-few-gits, unclaimed for 976 minutes, past the 10 of flow.card_minutes. Asked by Vera, Vik. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 70,
@@ -250,11 +239,11 @@
    "cards": [
     "a-commit-is-matched-by-hash"
    ],
-   "last_sign_minutes_ago": 2.6,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Nell",
@@ -365,7 +354,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 64.9,
+   "last_sign_minutes_ago": 65.0,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -393,11 +382,10 @@
  },
  "working": [
   "Kip",
-  "Moe",
   "Rook",
   "Rue",
   "Toby"
  ],
- "written": 1797175619.4,
+ "written": 1797175619.7,
  "written_at": "2026-12-13 15:26:59 UTC"
 }
