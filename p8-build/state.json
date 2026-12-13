@@ -4,9 +4,9 @@
    "agent": "Tess",
    "card": "board-reads-as-types",
    "claimed": 1797164340.436,
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.9,
    "machine": 0.0,
-   "minutes_in_hand": 5.3,
+   "minutes_in_hand": 5.4,
    "minutes_left": null,
    "module": "board",
    "note": "took Sol's two board bugs; fixing first",
@@ -18,35 +18,35 @@
    "surface": [
     "board"
    ],
-   "worked": 5.3
+   "worked": 5.4
   },
   {
    "agent": "Vee",
    "card": "ocaml-standards",
    "claimed": 1797164416.735,
-   "last_sign_minutes_ago": -0.0,
+   "last_sign_minutes_ago": 0.0,
    "machine": 1.0,
    "minutes_in_hand": 4.1,
    "minutes_left": null,
    "module": "skills",
    "note": "pack committed 0058744; recording audit needs on core/src modules",
    "of": 3,
-   "reason": "its need on core/src/jx/jx.ml is unanswered",
+   "reason": "its need on core/src/lease/lease.ml is unanswered",
    "staffed": 2.0,
    "state": "blocked",
    "step": 2,
    "surface": [
     "skills"
    ],
-   "worked": 3.0
+   "worked": 3.1
   },
   {
    "agent": "Uri",
    "card": "put-asks-the-lease",
    "claimed": 1797164600.253,
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 1.1,
    "machine": 0.0,
-   "minutes_in_hand": 1.0,
+   "minutes_in_hand": 1.1,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -59,7 +59,7 @@
     "tool-delivery",
     "cli"
    ],
-   "worked": 1.0
+   "worked": 1.1
   },
   {
    "agent": "Ines",
@@ -128,8 +128,8 @@
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 793 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 21,
-  "oldest_minutes": 840.3
+  "count": 22,
+  "oldest_minutes": 840.4
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -153,6 +153,6 @@
   "Tess",
   "Uri"
  ],
- "written": 1797164660.8,
- "written_at": "2026-12-13 12:24:20 UTC"
+ "written": 1797164663.4,
+ "written_at": "2026-12-13 12:24:23 UTC"
 }
