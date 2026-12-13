@@ -1,7 +1,12 @@
 open Idl
 
 let sprintf = Printf.sprintf
-let keywords = [ "module"; "of"; "to"; "type"; "open"; "done"; "method"; "object"; "class"; "end"; "val"; "in" ]
+(* Every keyword of OCaml 4.14, so a field of any name is a valid label. *)
+let keywords =
+  [ "and"; "as"; "assert"; "begin"; "class"; "constraint"; "do"; "done"; "downto"; "else"; "end"; "exception"; "external";
+    "false"; "for"; "fun"; "function"; "functor"; "if"; "in"; "include"; "inherit"; "initializer"; "lazy"; "let"; "match";
+    "method"; "module"; "mutable"; "new"; "nonrec"; "object"; "of"; "open"; "or"; "private"; "rec"; "sig"; "struct"; "then";
+    "to"; "true"; "try"; "type"; "val"; "virtual"; "when"; "while"; "with"; "land"; "lor"; "lxor"; "lsl"; "lsr"; "asr"; "mod" ]
 let label n = if List.mem n keywords then n ^ "_" else n
 
 (* Card -> card, PutRefused -> put_refused. *)

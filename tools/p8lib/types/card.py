@@ -52,3 +52,9 @@ class Card:
     waits_why: str | None = optional("waits_why", STR)
     # A box written by hand on one early card. p8 check refuses one in the schematic.
     box: list[str] | None = optional("box", listof(STR))
+    # What a founding card tells the agent that claims it: the steps to do, in order.
+    do: list[str] | None = optional("do", listof(STR))
+    # The rule a founding card is done under.
+    rule: str | None = optional("rule", STR)
+    # Why a card closes with no commit carrying its Card line, as the schematic says.
+    no_commit: str | None = optional("no_commit", STR)
