@@ -2051,6 +2051,17 @@
     "contracts"
    ],
    "accept": "skills/packs/ocaml.md says the machine holds the function caps; skills/testing.md states the '# covers:' first line and VFY-5; the philosophy carries the line on scratch copies Tam asked for"
+  },
+  {
+   "id": "a-module-draws-its-own-edges",
+   "module": "process",
+   "title": "a card draws an edge from its own module without holding the whole schematic, so no card waits on whoever holds process for one or two edges",
+   "surface": [
+    "process",
+    "tool-check",
+    "tool-claim"
+   ],
+   "accept": "two agents on two cards each add an edge from their own module at the same time, and neither waits for process; p8 check reads one schematic"
   }
  ]
 }
