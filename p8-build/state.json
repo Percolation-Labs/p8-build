@@ -4,7 +4,7 @@
    "agent": "Zoe",
    "card": "contract-deltas-with-stubs",
    "claimed": 1797201840.617,
-   "last_sign_minutes_ago": 4.0,
+   "last_sign_minutes_ago": 4.1,
    "machine": 3.1,
    "minutes_in_hand": 5.2,
    "minutes_left": null,
@@ -32,7 +32,7 @@
    "claimed": 1797200398.382,
    "last_sign_minutes_ago": 0.0,
    "machine": 1.4,
-   "minutes_in_hand": 29.2,
+   "minutes_in_hand": 29.3,
    "minutes_left": null,
    "module": "dynamics",
    "note": "clean-clone p8b gate for slice 3 (dynamics gates) under heavy.lock",
@@ -47,7 +47,7 @@
     "tool-delivery",
     "process"
    ],
-   "worked": 27.8
+   "worked": 27.9
   }
  ],
  "faults": [
@@ -76,7 +76,7 @@
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 193 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 158 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 327 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
-  "fault line: 1 need on core/types/event.types, leased by Rhea on card the-dynamics-read-every-event, unclaimed for 326 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
+  "fault line: 1 need on core/types/event.types, in the module types, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 327 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 229 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 280 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 40 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
@@ -96,7 +96,7 @@
  ],
  "needs_unclaimed": {
   "count": 37,
-  "oldest_minutes": 334.6
+  "oldest_minutes": 334.7
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -136,7 +136,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 326.7,
+   "last_sign_minutes_ago": 326.8,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -201,7 +201,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 596.4,
+   "last_sign_minutes_ago": 596.5,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -227,7 +227,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 338.6,
+   "last_sign_minutes_ago": 338.7,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -253,7 +253,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 164.0,
+   "last_sign_minutes_ago": 164.1,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -390,7 +390,7 @@
    "cards": [
     "contract-deltas-with-stubs"
    ],
-   "last_sign_minutes_ago": 4.0,
+   "last_sign_minutes_ago": 4.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -400,13 +400,13 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "3160430c578c32fc15f542259424ae2d8a6882c5",
-  "subject": "types: p8types writes a tagged type whose cases sit in groups as one Python part a group plus an index that re-exports every name, so the event types grow by kind without any file nearing the 300-line cap"
+  "commit": "cfd5ed7bec1dbc2a25c5dd06202eede98141c39c",
+  "subject": "dynamics, types: an escape a postmortem names reads as explained, and the dynamics stage gates on any escape no postmortem answers"
  },
  "working": [
   "Rhea",
   "Zoe"
  ],
- "written": 1797202152.6,
- "written_at": "2026-12-13 22:49:12 UTC"
+ "written": 1797202155.0,
+ "written_at": "2026-12-13 22:49:15 UTC"
 }
