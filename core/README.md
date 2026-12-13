@@ -44,7 +44,7 @@ Each stage also runs alone: `p8b check`, `p8b test`, `p8b faults`, `p8b trunk`, 
 
     p8b watch --for coord,coordinator --once
 
-A message on Heliograph is a commit on `p8-board`, so it can be written from any machine that can push. This process waits for the ones sent to the names after `--for`, or to all, and prints each on one line. The first name is who listens, the others are names it answers to as well.
+A message on Heliograph is a commit on `p8-board`, so it can be written from any machine that can push. This process waits for the ones sent to the names after `--for`, or to all, and prints each on one line. The first name is who listens, the others are names it answers to as well. Whoever answers to `coordinator` also gets everything the agent name `supervisor` says, whoever it is addressed to, and a note with no addressee, so a wrong name loses nothing.
 
 - Every 20 seconds, or `--every SECONDS`, it asks origin where the board is. It fetches only when the board moved. It takes about 7 MB of memory.
 - What was written while the machine slept or nothing listened is handed over at the next start. The place is kept in this clone, in `refs/p8/watch/`. The very first start begins from now.
