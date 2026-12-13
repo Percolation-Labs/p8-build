@@ -21,26 +21,6 @@
    "worked": 27.0
   },
   {
-   "agent": "Cal",
-   "card": "caps-judge-ocaml",
-   "claimed": 1797164783.772,
-   "last_sign_minutes_ago": 1.9,
-   "machine": 4.1,
-   "minutes_in_hand": 23.3,
-   "minutes_left": null,
-   "module": "tool-check",
-   "note": "committed 528b74b; closing",
-   "of": 5,
-   "reason": "its need on skills/packs/ocaml.md is unanswered",
-   "staffed": 0.5,
-   "state": "working",
-   "step": 5,
-   "surface": [
-    "tool-check"
-   ],
-   "worked": 19.2
-  },
-  {
    "agent": "Gil",
    "card": "git-speaks-types",
    "claimed": 1797164797.342,
@@ -112,6 +92,16 @@
    "worked": 4.8
   },
   {
+   "agent": "Cal",
+   "card": "caps-judge-ocaml",
+   "machine": 4.1,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 23.3,
+   "staffed": 0.5,
+   "state": "finished",
+   "worked": 19.2
+  },
+  {
    "agent": "Uri",
    "card": "put-asks-the-lease",
    "machine": 0.9,
@@ -124,7 +114,6 @@
  ],
  "faults": [
   "fault line: the card board-reads-as-types has been in the hands of Tess for 30 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card caps-judge-ocaml has been in the hands of Cal for 23 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card git-speaks-types has been in the hands of Gil for 23 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card refuse-is-the-default has been in the hands of Milo for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -161,7 +150,7 @@
   "fault line: 1 need on tests/tool-delivery/test_delivery_story.py, in the module tool-delivery, which nobody holds, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Milo. Take it: p8 take tests/tool-delivery/test_delivery_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, held by Milo on card refuse-is-the-default, unclaimed for 865 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 1 need on tools/p8_init.py, held by Milo on card refuse-is-the-default, unclaimed for 833 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/check/__init__.py, held by Cal on card caps-judge-ocaml, unclaimed for 821 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 821 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Milo on card refuse-is-the-default, unclaimed for 815 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 833 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 39 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
@@ -169,7 +158,7 @@
   "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 854 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 829 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 818 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: 8 agents are working and this machine can serve 2. Every wall-clock figure is 8/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 7 agents are working and this machine can serve 2. Every wall-clock figure is 7/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 49,
@@ -200,11 +189,11 @@
    "cards": [
     "caps-judge-ocaml"
    ],
-   "last_sign_minutes_ago": 1.9,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Gil",
@@ -315,7 +304,6 @@
  },
  "working": [
   "Ash",
-  "Cal",
   "Gil",
   "Lin",
   "Nell",
@@ -323,6 +311,6 @@
   "Tess",
   "Toby"
  ],
- "written": 1797166184.6,
+ "written": 1797166184.7,
  "written_at": "2026-12-13 12:49:44 UTC"
 }
