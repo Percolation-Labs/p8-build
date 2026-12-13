@@ -1792,18 +1792,6 @@
    "accept": "once the parked card trickle is repaired (or the type says how a card with no surface reads, which STATE-2's planted card also needs), Board.cards_at, Lease.holds and the watch's idle cards take Card_types.card; on p8-build every card reads (N read, N byte for byte, 0 refused); with p8b built, the stories pass; and p8b watch receipts carry state.json like every other board commit"
   },
   {
-   "id": "installed-p8-claims",
-   "module": "tool-claim",
-   "title": "an installed p8 claims, extends and says as the repository does, on the Python versions the runners use, and a delivery is refused until the packed release's acceptance passes",
-   "surface": [
-    "tool-claim",
-    "cli",
-    "tool-heliograph",
-    "ci"
-   ],
-   "accept": "core/ci/release.sh pack dist, release.sh sums dist, then core/ci/acceptance.sh dist gives 14 of 14 at the delivered head; p8 say note --agent Ada --to Bob 'words' works on Python 3.12 (Ubuntu 24.04's) and 3.13; p8b finds the tool's state writer through the interpreter and p8.py that called it, never a path built from the repository root; p8 pr runs the packed acceptance (or refuses to deliver without it) so this cannot be missed again"
-  },
-  {
    "id": "a-card-can-release-a-module",
    "module": "tool-claim",
    "title": "a card can give up one module of its surface once nothing of it is open, so a card's surface shrinks as well as grows",
@@ -1822,6 +1810,15 @@
     "tool-gitio"
    ],
    "accept": "strace-counted process starts per command (claim, put, commit with --no-verify, say, board) before and after, quoted; each command fetches origin at most once; board pushes start no pre-push hook Python and no git maintenance; the transaction story's 949 starts fall by at least half; every story still passes with p8b on the PATH"
+  },
+  {
+   "id": "a-commit-is-matched-by-hash",
+   "module": "tool-claim",
+   "title": "the record is matched to trunk commits by hash first, so a commit made in the same second as a verification is never taken as recorded",
+   "surface": [
+    "tool-claim"
+   ],
+   "accept": "tests/tool-claim/test_flags_story.py passes 10 runs in 10 in a row on this machine (it failed 6 of 8 on Toby's); a commit made by hand in the same second as a p8 commit is named as unrecorded by p8 status and refused by p8 done; a commit replayed by p8 follow under a new hash is still matched to its event"
   }
  ]
 }
