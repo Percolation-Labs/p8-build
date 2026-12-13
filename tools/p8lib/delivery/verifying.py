@@ -175,6 +175,14 @@ def in_budget(v: Verdict, head: str, before: float | None) -> Verdict:
         refused += " Both figures are for this machine at rest. The run itself took %.0fs, because the machine was busy." % v.secs
     return replace(v, failure=refused, secs=secs)
 
+def weighed_for(tier: str, v: Verdict, head: str, before: float | None) -> Verdict:
+    """The run's seconds weighed against testing.local_budget_secs, for a commit only. A commit owes the tests of
+    what it touched, so its run is its own cost, and it is weighed against the cost before it. A delivery owes the
+    tests of every verified commit since main, so its sum grows with the backlog and says nothing about any one change:
+    each of those commits was weighed when it was made, and every run still has each story file weighed against
+    testing.story_budget_secs, which names the slow one."""
+    return in_budget(v, head, before) if tier == "commit" else v
+
 def verified(agent: str, head: str, card: str | None = None, tier: str = "commit", since: str | None = None) -> Verdict:
     """The verdict on one commit: what a clean copy of exactly that commit said. The judgements that need no build
     are made before this, by each command at its own cheapest point, so nothing here is spent on work a cap or a
@@ -184,8 +192,8 @@ def verified(agent: str, head: str, card: str | None = None, tier: str = "commit
     it is a commit of, or the one its agent holds when no card is named, so the processor seconds this run spent are read off that card and not matched by a name and a window."""
     mode = verify_mode()  # the setting, or the stricter mode the watchdog stepped to
     plan = None if mode == "strict" else planned(mode, tier, head, since)
-    before = before_run(setting("testing.local_budget_secs"))  # taken first, so it is measured on either side of the run
-    v = in_budget(clean_copy_verdict(head, None if plan is None else plan.tests), head, before)
+    before = before_run(setting("testing.local_budget_secs")) if tier == "commit" else None  # taken first, on either side of the run
+    v = weighed_for(tier, clean_copy_verdict(head, None if plan is None else plan.tests), head, before)
     if v.calls:
         keep(v.calls, head)
     if plan is not None:
