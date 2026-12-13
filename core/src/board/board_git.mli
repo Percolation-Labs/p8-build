@@ -15,18 +15,18 @@ val signal : string
 val signal_remote : string
 (** [refs/remotes/origin/p8-now], origin's signal branch as the last fetch saw it. *)
 
-val tip : string -> string -> string option
-(** [tip dir ref]: the commit a ref points at, none when there is no such ref. *)
+val tip : string -> string -> (string option, string) result
+(** [tip dir ref]: the commit a ref points at, none when there is no such ref, an error when Git could not tell. *)
 
 val tree_of : string -> string -> (string, string) result
 (** [tree_of dir commit]: the tree a commit holds. *)
 
-val blob_at : string -> string option -> string -> string option
+val blob_at : string -> string option -> string -> (string option, string) result
 (** [blob_at dir commit path]: the blob a path, from the top of the repository, holds at a commit; none for no commit
-    or no such path. *)
+    or no such path, an error when Git could not tell. *)
 
-val cat : string -> string -> string option
-(** [cat dir hash]: the contents of one object, none when it cannot be read. *)
+val cat : string -> string -> (string, string) result
+(** [cat dir hash]: the contents of one object. *)
 
 val write_blob : string -> string -> (string, string) result
 (** [write_blob dir contents]: the hash of a blob holding [contents], written into the object store. *)
@@ -50,13 +50,16 @@ val write_commit : string -> commit -> (string, string) result
 
 type swap = Swapped | Lost  (** another writer moved the ref first *)
 
-val swap : string -> string -> next:string -> was:string option -> swap
-(** [swap dir ref ~next ~was]: [ref] moves to [next] only if it still is [was], none meaning it must not exist yet. *)
+val swap : string -> string -> next:string -> was:string option -> (swap, string) result
+(** [swap dir ref ~next ~was]: [ref] moves to [next] only if it still is [was], none meaning it must not exist yet.
+    [Lost] when it is no longer [was] or another writer holds it locked; an error when Git refused for any other
+    reason. *)
 
 type stored = { author : string; message : string }
 (** A commit object as Git keeps it: its author line after the word, and its message, both byte for byte. *)
 
 val read_commit : string -> string -> (stored, string) result
+(** [read_commit dir hash]: the commit object [hash] as Git keeps it. *)
 
 type diff = { path : string; before : string option; after : Board_tree.change }
 (** One file a commit changes against its parent: the blob it was, none when it is new, and what the commit did. *)
@@ -64,13 +67,13 @@ type diff = { path : string; before : string option; after : Board_tree.change }
 val diff : string -> string -> (diff list, string) result
 (** [diff dir commit]: every file the commit changes, against its parent or, for a commit with none, all it holds. *)
 
-val merge_base : string -> string -> string -> string option
+val merge_base : string -> string -> string -> (string option, string) result
 (** [merge_base dir a b]: their newest common commit, none when they share no history. *)
 
-val is_ancestor : string -> string -> string -> bool
+val is_ancestor : string -> string -> string -> (bool, string) result
 (** [is_ancestor dir a b]: whether [a] is [b] or comes before it. *)
 
-val commits_since : string -> base:string option -> string -> string list
+val commits_since : string -> base:string option -> string -> (string list, string) result
 (** [commits_since dir ~base tip]: the commits [tip] has and [base] has not, oldest first; all of them for none. *)
 
 val has_origin : string -> bool
@@ -79,9 +82,8 @@ val has_origin : string -> bool
 val fetch_board : string -> (string option, string) result
 (** Fetch origin's board into {!remote}: its tip, none when origin has no board yet. *)
 
-val fetch_signal : string -> unit
-(** Fetch origin's signal branch into {!signal_remote}. A failure leaves the last one fetched, as a flash is worth
-    nothing once stale and a sync goes on without it. *)
+val fetch_signal : string -> (unit, string) result
+(** Fetch origin's signal branch into {!signal_remote}. [Ok] too when origin has no signal branch yet. *)
 
 type pushed = Pushed | Moved  (** origin's board moved since the fetch *)
 

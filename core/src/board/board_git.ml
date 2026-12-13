@@ -9,9 +9,12 @@ let zero = String.make 40 '0'
 let nothing (hash : string) : string option = if hash = zero then None else Some hash
 let git (dir : string) ?(stdin : string option) (args : string list) : Proc.result = Proc.run ?stdin "git" ("-C" :: dir :: args)
 
+let failed (args : string list) (r : Proc.result) : string =
+  Printf.sprintf "git %s: exit %d: %s" (String.concat " " args) r.code (String.trim r.err)
+
 let answer (dir : string) ?(stdin : string option) (args : string list) : (string, string) result =
   let r = git dir ?stdin args in
-  if r.code = 0 then Ok r.out else Error (Printf.sprintf "git %s: %s" (String.concat " " args) (String.trim r.err))
+  if r.code = 0 then Ok r.out else Error (failed args r)
 
 let trimmed (dir : string) ?(stdin : string option) (args : string list) : (string, string) result =
   Result.map String.trim (answer dir ?stdin args)
@@ -21,13 +24,20 @@ let says (text : string) (sub : string) : bool =
   let rec go i = i + n <= String.length text && (String.sub text i n = sub || go (i + 1)) in
   go 0
 
-let tip (dir : string) (ref : string) : string option = Result.to_option (trimmed dir [ "rev-parse"; "-q"; "--verify"; ref ^ "^{commit}" ])
+(* A question Git answers with exit 0 for yes and a silent exit 1 for no; anything else is a Git that failed. *)
+let asked (dir : string) (args : string list) : (string option, string) result =
+  let r = git dir args in
+  if r.code = 0 then Ok (Some (String.trim r.out))
+  else if r.code = 1 && String.trim r.err = "" then Ok None
+  else Error (failed args r)
+
+let tip (dir : string) (ref : string) : (string option, string) result = asked dir [ "rev-parse"; "-q"; "--verify"; ref ^ "^{commit}" ]
 let tree_of (dir : string) (commit : string) : (string, string) result = trimmed dir [ "rev-parse"; commit ^ "^{tree}" ]
 
-let blob_at (dir : string) (commit : string option) (path : string) : string option =
-  Option.bind commit (fun c -> Result.to_option (trimmed dir [ "rev-parse"; "-q"; "--verify"; c ^ ":" ^ path ]))
+let blob_at (dir : string) (commit : string option) (path : string) : (string option, string) result =
+  match commit with None -> Ok None | Some c -> asked dir [ "rev-parse"; "-q"; "--verify"; c ^ ":" ^ path ]
 
-let cat (dir : string) (hash : string) : string option = Result.to_option (answer dir [ "cat-file"; "-p"; hash ])
+let cat (dir : string) (hash : string) : (string, string) result = answer dir [ "cat-file"; "-p"; hash ]
 let write_blob (dir : string) (contents : string) : (string, string) result = trimmed dir ~stdin:contents [ "hash-object"; "-w"; "--stdin" ]
 
 (* One record of [ls-tree -z]: "<mode> <type> <hash>\t<name>". The type is the mode's, so only the mode is read. *)
@@ -71,8 +81,14 @@ let write_commit (dir : string) (c : commit) : (string, string) result =
 
 type swap = Swapped | Lost
 
-let swap (dir : string) (ref : string) ~(next : string) ~(was : string option) : swap =
-  if (git dir [ "update-ref"; ref; next; Option.value was ~default:zero ]).code = 0 then Swapped else Lost
+(* update-ref refuses a ref that is no longer [was], or one another writer holds locked this instant: both are a race
+   lost. Any other refusal is a Git that failed. *)
+let swap (dir : string) (ref : string) ~(next : string) ~(was : string option) : (swap, string) result =
+  let args = [ "update-ref"; ref; next; Option.value was ~default:zero ] in
+  let r = git dir args in
+  if r.code = 0 then Ok Swapped
+  else if List.exists (says r.err) [ "but expected"; "already exists"; ".lock': File exists" ] then Ok Lost
+  else Error (failed args r)
 
 type stored = { author : string; message : string }
 
@@ -107,12 +123,14 @@ let rec diffs (fields : string list) : (diff list, string) result =
 let diff (dir : string) (commit : string) : (diff list, string) result =
   Result.bind (answer dir [ "diff-tree"; "-r"; "-z"; "--no-commit-id"; "--root"; commit ]) (fun out -> diffs (String.split_on_char '\000' out))
 
-let merge_base (dir : string) (a : string) (b : string) : string option = Result.to_option (trimmed dir [ "merge-base"; a; b ])
-let is_ancestor (dir : string) (a : string) (b : string) : bool = (git dir [ "merge-base"; "--is-ancestor"; a; b ]).code = 0
+let merge_base (dir : string) (a : string) (b : string) : (string option, string) result = asked dir [ "merge-base"; a; b ]
 
-let commits_since (dir : string) ~(base : string option) (tip : string) : string list =
+let is_ancestor (dir : string) (a : string) (b : string) : (bool, string) result =
+  Result.map Option.is_some (asked dir [ "merge-base"; "--is-ancestor"; a; b ])
+
+let commits_since (dir : string) ~(base : string option) (tip : string) : (string list, string) result =
   let range = Option.fold base ~none:tip ~some:(fun b -> b ^ ".." ^ tip) in
-  List.filter (( <> ) "") (String.split_on_char '\n' (git dir [ "rev-list"; "--reverse"; range ]).out)
+  Result.map (fun out -> List.filter (( <> ) "") (String.split_on_char '\n' out)) (answer dir [ "rev-list"; "--reverse"; range ])
 
 let has_origin (dir : string) : bool =
   let offline = match Sys.getenv_opt "P8_OFFLINE" with Some s -> s <> "" | None -> false in
@@ -120,16 +138,18 @@ let has_origin (dir : string) : bool =
 
 let fetch_board (dir : string) : (string option, string) result =
   let r = git dir [ "fetch"; "-q"; "origin"; "+refs/heads/p8-board:" ^ remote ] in
-  if r.code = 0 then Ok (tip dir remote)
+  if r.code = 0 then tip dir remote
   else if says r.err "couldn't find remote ref" then Ok None
   else Error ("could not reach origin: " ^ String.trim r.err)
 
-let fetch_signal (dir : string) : unit = ignore (git dir [ "fetch"; "-q"; "origin"; "+refs/heads/p8-now:" ^ signal_remote ])
+let fetch_signal (dir : string) : (unit, string) result =
+  let r = git dir [ "fetch"; "-q"; "origin"; "+refs/heads/p8-now:" ^ signal_remote ] in
+  if r.code = 0 || says r.err "couldn't find remote ref" then Ok () else Error ("could not reach origin: " ^ String.trim r.err)
 
 type pushed = Pushed | Moved
 
 let push_board (dir : string) (mine : string) : (pushed, string) result =
   let r = git dir [ "push"; "-q"; "origin"; board ^ ":" ^ board ] in
-  if r.code = 0 then (ignore (git dir [ "update-ref"; remote; mine ]); Ok Pushed)
+  if r.code = 0 then Result.map (fun _ -> Pushed) (answer dir [ "update-ref"; remote; mine ])
   else if says r.err "rejected" || says r.err "fetch first" then Ok Moved
   else Error ("could not push the board: " ^ String.trim r.err)
