@@ -1891,15 +1891,6 @@
    "accept": "on this machine, p8 pr of a change to one tool module and of a change to the core each takes under 60 s wall clock, quoted with what ran; the full packed acceptance runs on the trunk build and before a release, not on a push; a push runs a quick install smoke (pack, install to a temporary prefix, one claim) that fails on the two faults Toby found today (state writer by repository path; p8 say on 3.12 argument order, or whichever of them the smoke can reach), shown by planting each; what moved from push to trunk is stated in the clause, in the supervisor's words"
   },
   {
-   "id": "batching-starts-on-merges",
-   "module": "ci",
-   "title": "the quiet wait runs for the builds merges start, which arrive as workflow_dispatch, so batching actually happens",
-   "surface": [
-    "ci"
-   ],
-   "accept": "p8-build.yml's workflow_dispatch takes a boolean input batch (default false); p8-merge.yml and core/ci/release-accept.sh pass batch=true; the job quiet runs on a push or when batch is true; a build started by hand does not wait; shown on GitHub after delivery by two merges within five minutes giving one build, or until then by the workflow's own dry run with the dispatch payload"
-  },
-  {
    "id": "a-lease-holds-files",
    "module": "tool-claim",
    "title": "an agent holds the files it has open, not the whole module: p8 open takes a file lease, put or commit gives it back, and only a module's contract files are held for the module",
@@ -1985,15 +1976,6 @@
     "tool-cli"
    ],
    "accept": "p8 needs lists none of the 23 needs taken onto this card; each shows answered in the commit named in Tia's take (p8 needs --all), and the refused ones show their reason"
-  },
-  {
-   "id": "founding-in-one-step-never-crashes",
-   "module": "tool",
-   "title": "p8 init . --accept <name> in a fresh folder founds the project, or says in a sentence what must come first, and never ends in a Python traceback",
-   "surface": [
-    "tool"
-   ],
-   "accept": "in a fresh git repository, p8 init . --accept Tester ends without a traceback (reproduced by Tia at 17:10 on 13 Dec: JSONDecodeError from screen() reading .p8/schematic.json before init wrote it)"
   },
   {
    "id": "p8-check-fails-what-it-did-not-judge",
@@ -2084,6 +2066,16 @@
     "dynamics"
    ],
    "accept": "The board's refused claims give a ranked list of hot files by total waiting time, shown by p8 status. A file past flow.hot_file_lines lines, or one that more than flow.hot_file_cards cards touched in seven days, gets a warning on commit naming the split to make. Derived files (state.json, generated types) are never leased; they are rebuilt from source. Carried out on today's board history: the list names the schematic, settings and the build workflow, with their real waiting times."
+  },
+  {
+   "id": "agents-are-measured-in-scenarios",
+   "module": "test",
+   "title": "agents are measured in scenarios: a harness runs scripted agents on their own clones against the real tool, and a catalogue of 27 scenarios sets the baseline every mechanism must move",
+   "surface": [
+    "test",
+    "process"
+   ],
+   "accept": "p8b scenarios runs any scenario of the catalogue on today's tool and writes its metrics; the baseline table of all 27 is in the ADR from a real run; the core set S1 S2 S4 S5 S11 S13 runs on every trunk build in under two minutes; each invariant is seen to fail on a deliberately broken run"
   }
  ]
 }
