@@ -4,9 +4,9 @@
    "agent": "Tess",
    "card": "board-reads-as-types",
    "claimed": 1797164340.436,
-   "last_sign_minutes_ago": 1.9,
+   "last_sign_minutes_ago": 2.0,
    "machine": 5.2,
-   "minutes_in_hand": 33.9,
+   "minutes_in_hand": 34.0,
    "minutes_left": null,
    "module": "board",
    "note": "acceptance carried out: 10 racing rounds one winner each, 12 of 12 cards byte-equal to Python's, tips equal on a, b and origin; closing",
@@ -18,7 +18,7 @@
    "surface": [
     "board"
    ],
-   "worked": 28.7
+   "worked": 28.8
   },
   {
    "agent": "Kai",
@@ -46,9 +46,9 @@
    "agent": "Gil",
    "card": "git-speaks-types",
    "claimed": 1797164797.342,
-   "last_sign_minutes_ago": 2.4,
+   "last_sign_minutes_ago": 2.5,
    "machine": 1.1,
-   "minutes_in_hand": 26.3,
+   "minutes_in_hand": 26.4,
    "minutes_left": null,
    "module": "git",
    "note": "reads return results; db, book and site fail with Git's error; GIT-6 and DB-2 pass; putting",
@@ -82,7 +82,7 @@
    "agent": "Milo",
    "card": "refuse-is-the-default",
    "machine": 2.0,
-   "minutes_ago": 0.0,
+   "minutes_ago": 0.1,
    "minutes_in_hand": 16.7,
    "staffed": 1025.9,
    "state": "finished",
@@ -102,7 +102,7 @@
    "agent": "Uri",
    "card": "put-asks-the-lease",
    "machine": 0.9,
-   "minutes_ago": 6.5,
+   "minutes_ago": 6.6,
    "minutes_in_hand": 23.1,
    "staffed": 0.3,
    "state": "finished",
@@ -141,7 +141,7 @@
   "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stage/stage.ml --agent <you>",
   "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
   "fault line: 1 need on core/src/test/test.ml, in the module test, which nobody holds, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/test/test.ml --agent <you>",
-  "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 27 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
+  "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, held by Gil on card git-speaks-types, unclaimed for 27 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/watch/watch.ml --agent <you>",
   "fault line: 1 need on skills/coordinator.md, in the module skills, which nobody holds, unclaimed for 38 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take skills/coordinator.md --agent <you>",
   "fault line: 3 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 1004 minutes, past the 10 of flow.card_minutes. Asked by Joss, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
@@ -201,7 +201,7 @@
    "cards": [
     "git-speaks-types"
    ],
-   "last_sign_minutes_ago": 2.4,
+   "last_sign_minutes_ago": 2.5,
    "reason": "its need on core/src/cli/asking.ml is unanswered",
    "role": null,
    "started": null,
@@ -225,7 +225,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1.3,
+   "last_sign_minutes_ago": 1.4,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -262,7 +262,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2.7,
+   "last_sign_minutes_ago": 2.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -275,7 +275,7 @@
    "cards": [
     "board-reads-as-types"
    ],
-   "last_sign_minutes_ago": 1.9,
+   "last_sign_minutes_ago": 2.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -288,7 +288,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 20.8,
+   "last_sign_minutes_ago": 20.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -322,6 +322,6 @@
   "Tess",
   "Toby"
  ],
- "written": 1797166376.5,
- "written_at": "2026-12-13 12:52:56 UTC"
+ "written": 1797166378.8,
+ "written_at": "2026-12-13 12:52:58 UTC"
 }
