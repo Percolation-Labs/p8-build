@@ -4,10 +4,12 @@ type verb =
   | Claim of string
   | Extend of { card : string; module_ : string }
   | Write of { card : string; path : string; text : string }
+  | Insert of { card : string; path : string; after : string; text : string }
   | Put of string
   | Commit of string
   | Done of string
   | Land
+  | Follow
   | Sync
   | Step of { card : string; minutes : int }
   | Flash of string
@@ -90,7 +92,7 @@ let killed n = function
   | w -> Error (Printf.sprintf "line %d: a kill stops a put or a commit, not %s" n w)
 
 (* Verbs of one word, and verbs that take one card or path. *)
-let bare = [ ("land", Land); ("sync", Sync); ("stop", Stop); ("offline", Offline); ("online", Online); ("rebase-trunk", Rebase_trunk) ]
+let bare = [ ("land", Land); ("follow", Follow); ("sync", Sync); ("stop", Stop); ("offline", Offline); ("online", Online); ("rebase-trunk", Rebase_trunk) ]
 
 let one_word =
   [ ("claim", fun c -> Claim c); ("put", fun c -> Put c); ("commit", fun c -> Commit c); ("done", fun c -> Done c);
@@ -101,6 +103,9 @@ let verb texts n = function
   | [ w; x ] when List.mem_assoc w one_word -> Ok ((List.assoc w one_word) x)
   | [ "extend"; card; module_ ] -> Ok (Extend { card; module_ })
   | [ "write"; card; path; name ] -> Result.map (fun text -> Write { card; path; text }) (text texts n name)
+  | [ "insert"; card; path; anchor; name ] ->
+      let* after = text texts n anchor in
+      Result.map (fun text -> Insert { card; path; after = String.trim after; text }) (text texts n name)
   | [ "step"; card; m ] -> Result.map (fun minutes -> Step { card; minutes }) (number n m)
   | [ "kill"; during; card; ms ] ->
       let* during = killed n during in
@@ -161,7 +166,7 @@ let agents s = List.fold_left (fun acc st -> if List.mem st.agent acc then acc e
 
 let claimed = function
   | Claim c -> Some c
-  | Extend _ | Write _ | Put _ | Commit _ | Done _ | Land | Sync | Step _ | Flash _ | Hand_back _ | Need _ | Stop | Kill _ | Offline | Online
+  | Extend _ | Write _ | Insert _ | Put _ | Commit _ | Done _ | Land | Follow | Sync | Step _ | Flash _ | Hand_back _ | Need _ | Stop | Kill _ | Offline | Online
   | Rebase_trunk -> None
 
 let expectation_text = function

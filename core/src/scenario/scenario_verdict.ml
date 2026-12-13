@@ -26,16 +26,16 @@ let first_line text =
   let lines = List.filter (fun l -> String.trim l <> "") (String.split_on_char '\n' text) in
   match List.find_opt (fun l -> String.starts_with ~prefix:"p8" l) lines with Some l -> l | None -> ( match lines with l :: _ -> l | [] -> "")
 
-let moved text = List.exists (fun w -> find w text <> None) [ "[rejected]"; "fetch first"; "non-fast-forward"; "stale info" ]
+let moved text = List.exists (fun w -> find w text <> None) [ "[rejected]"; "fetch first"; "non-fast-forward"; "stale info"; "failed to push some refs"; "cannot lock ref" ]
 
 (* What a verb asks of the board, for judging how its command ended. *)
 type role = Asks | Lands | Plain
 
 let role (v : Scenario.verb) =
   match v with
-  | Claim _ | Extend _ -> Asks
+  | Claim _ | Extend _ | Write _ | Insert _ | Put _ -> Asks
   | Land -> Lands
-  | Write _ | Put _ | Commit _ | Done _ | Sync | Step _ | Flash _ | Hand_back _ | Need _ | Stop | Kill _ | Offline | Online
+  | Commit _ | Done _ | Follow | Sync | Step _ | Flash _ | Hand_back _ | Need _ | Stop | Kill _ | Offline | Online
   | Rebase_trunk -> Plain
 
 let judge (verb : Scenario.verb) (e : Scenario_spawn.ended) =

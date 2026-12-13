@@ -27,10 +27,14 @@ type verb =
   | Extend of { card : string; module_ : string }  (** p8 extend; asked again while it is refused *)
   | Write of { card : string; path : string; text : string }
       (** open the file on the card if it is not open, and write the whole text into the scratch copy *)
+  | Insert of { card : string; path : string; after : string; text : string }
+      (** open the file if it is not open, and add the text after the first line of the scratch copy equal to [after],
+          as an agent adds one entry to what its copy holds *)
   | Put of string
   | Commit of string
   | Done of string
   | Land  (** p8 follow, then a push of main to origin; done again while origin moved meanwhile *)
+  | Follow  (** p8 follow: the clone takes in origin's main before it works *)
   | Sync
   | Step of { card : string; minutes : int }  (** p8 progress with a declared step of so many minutes *)
   | Flash of string  (** p8 progress on the card: a sign of life and nothing more *)

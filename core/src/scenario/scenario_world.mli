@@ -26,7 +26,7 @@ val env : t -> Scenario.clock -> offline:bool -> string array
     when the agent is offline. *)
 
 val make : tool -> Scenario.t -> now:float -> (t, string) result
-(** Found the project of a scenario: init with its modules, its arrows, cards, settings and files, the design
+(** Found the project of a scenario: init with its modules, each built with a plain [build()] unless the scenario writes it, its arrows, cards, settings and files, the design
     committed, the board opened, pushed to a new bare origin, and cloned once for each agent. [delivery.pull_requests]
     is false, so landing is a push of main. The clock file is written with [now]. *)
 

@@ -51,15 +51,32 @@ let write st (a : Agent.t) ~card ~path ~text =
   let w = { Agent.by = a.name; card; path; text; at = now st } in
   ({ a with opened = if List.mem (card, path) a.opened then a.opened else (card, path) :: a.opened }, { st with writes = w :: st.writes })
 
+(* The text after one line equal to [after], or at the end when no line is. *)
+let inserted ~existing ~after ~text =
+  let lines = String.split_on_char '\n' existing in
+  let rec go = function
+    | [] -> [ String.trim text ]
+    | l :: rest when String.trim l = after -> l :: String.trim text :: rest
+    | l :: rest -> l :: go rest
+  in
+  String.concat "\n" (go lines)
+
+(* An insert adds its text to what the agent's own copy holds now. *)
+let insert st (a : Agent.t) ~card ~path ~after ~text =
+  let file = Agent.scratch a ~card ~path in
+  let existing = if Sys.file_exists file then Proc.read_file file else "" in
+  write st a ~card ~path ~text:(inserted ~existing ~after ~text)
+
 (* A step that needs no process takes effect at once. *)
 let at_once st (a : Agent.t) (step : Scenario.step) =
   let a, st =
     match step.verb with
     | Write { card; path; text } -> write st a ~card ~path ~text
+    | Insert { card; path; after; text } -> insert st a ~card ~path ~after ~text
     | Stop -> ({ a with gone = true }, st)
     | Offline -> ({ a with offline = true }, st)
     | Online -> ({ a with offline = false }, st)
-    | Claim _ | Extend _ | Put _ | Commit _ | Done _ | Land | Sync | Step _ | Flash _ | Hand_back _ | Need _ | Kill _ | Rebase_trunk -> (a, st)
+    | Claim _ | Extend _ | Put _ | Commit _ | Done _ | Land | Follow | Sync | Step _ | Flash _ | Hand_back _ | Need _ | Kill _ | Rebase_trunk -> (a, st)
   in
   let st = note st a step ~since:(now st) Verdict.Ok_ "" in
   put_agent st (next st a)
@@ -67,8 +84,8 @@ let at_once st (a : Agent.t) (step : Scenario.step) =
 let kill_at st (step : Scenario.step) =
   match step.verb with
   | Kill { after_ms; _ } -> Some (Unix.gettimeofday () +. (float after_ms /. 1000.))
-  | Claim _ | Extend _ | Write _ | Put _ | Commit _ | Done _ | Land | Sync | Step _ | Flash _ | Hand_back _ | Need _ | Stop | Offline
-  | Online | Rebase_trunk -> ignore st; None
+  | Claim _ | Extend _ | Write _ | Insert _ | Put _ | Commit _ | Done _ | Land | Follow | Sync | Step _ | Flash _ | Hand_back _ | Need _
+  | Stop | Offline | Online | Rebase_trunk -> ignore st; None
 
 let launch st (a : Agent.t) step dir argv =
   let env = Scenario_world.env st.w st.s.clock ~offline:a.offline in
@@ -98,6 +115,7 @@ let settle st (a : Agent.t) (r : running) (ended : Spawn.ended) =
   let t = now st in
   match (outcome, r.step.verb) with
   | Ok_, Write { card; path; text } -> let a, st = write st a ~card ~path ~text in put_agent st (next st a)
+  | Ok_, Insert { card; path; after; text } -> let a, st = insert st a ~card ~path ~after ~text in put_agent st (next st a)
   | Ok_, Land -> put_agent st (next st { a with landed = t :: a.landed })
   | Ok_, _ | Failed _, _ -> put_agent st (next st a)
   | Refused { holder; retry_in }, _ ->
@@ -148,5 +166,6 @@ let run w (s : Scenario.t) ~limit =
   let st0 = { w; s; start; offset; agents; running = M.empty; log = []; writes = [] } in
   let st, timed_out = loop st0 ~until:(start +. last +. 7200.) ~real_end:(real0 +. limit) in
   stop_all st;
-  { agents = List.map (fun n -> M.find n st.agents) names; entries = List.rev st.log; writes = List.rev st.writes; start; finish = now st;
+  let closed n = Agent.end_wait (M.find n st.agents) ~now:(now st) in
+  { agents = List.map closed names; entries = List.rev st.log; writes = List.rev st.writes; start; finish = now st;
     real_seconds = Unix.gettimeofday () -. real0; timed_out }

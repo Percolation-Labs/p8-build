@@ -3,9 +3,11 @@ module J = Scenario_judge
 let ( let* ) = Result.bind
 let real_limit = 300.
 
-(* The catalogue: every .scn file under core/scenarios, by name. *)
+let catalogue_dir (p : Project.t) = Filename.concat (Filename.concat p.root "core") "scenarios"
+
+(* The catalogue: every .scn file under core/scenarios of the project, by name. *)
 let catalogue (p : Project.t) =
-  let dir = Filename.concat (Filename.concat p.repo "core") "scenarios" in
+  let dir = catalogue_dir p in
   if not (Sys.file_exists dir) then Error ("no catalogue at " ^ dir)
   else
     let files = List.sort compare (List.filter (fun f -> Filename.check_suffix f ".scn") (Array.to_list (Sys.readdir dir))) in
@@ -18,8 +20,8 @@ let chosen (c : Registry.context) (all : Scenario.t list) =
       let ids = String.split_on_char ',' ids in
       let missing = List.filter (fun i -> not (List.exists (fun (s : Scenario.t) -> s.id = i) all)) ids in
       if missing = [] then Ok (List.filter (fun (s : Scenario.t) -> List.mem s.id ids) all) else Error ("no scenario " ^ String.concat ", " missing)
-  | None, Some "core" -> Ok (List.filter (fun (s : Scenario.t) -> s.core) all)
-  | None, (Some "all" | None) -> Ok all
+  | None, (Some "core" | None) -> Ok (List.filter (fun (s : Scenario.t) -> s.core) all)
+  | None, Some "all" -> Ok all
   | None, Some other -> Error ("--set takes core or all, not " ^ other)
 
 let blobs w (run : Scenario_run.t) =
@@ -57,7 +59,7 @@ let one c breaking out (s : Scenario.t) =
   flush stdout;
   r
 
-let run (c : Registry.context) _ =
+let measure (c : Registry.context) =
   let out = Option.value (c.option "out") ~default:(Filename.concat (Filename.concat c.project.git_dir "p8") "scenarios") in
   let breaking = Option.map Scenario_break.of_name (c.option "break") in
   match (catalogue c.project, breaking) with
@@ -75,13 +77,18 @@ let run (c : Registry.context) _ =
           let summary = Printf.sprintf "%d scenarios run, metrics in %s" (List.length js) out in
           if bad = [] then Stage.pass summary else Stage.fail ~detail:bad (summary ^ "; " ^ string_of_int (List.length bad) ^ " failed"))
 
+(* A project with no catalogue, such as the shop, has nothing to measure, and says so. *)
+let run (c : Registry.context) _ =
+  if Sys.file_exists (catalogue_dir c.project) then measure c
+  else Stage.skip ("no scenarios in this project: " ^ catalogue_dir c.project ^ " is not there")
+
 let () =
   Registry.register
     { name = "scenarios"; after = [];
       summary = "scripted agents on their own clones against the real tool: the catalogue's metrics and invariants";
-      options = [ ("set", "WHICH", "scenarios: core, the set every trunk build runs, or all (default)");
+      options = [ ("set", "WHICH", "scenarios: core (default), the set every build runs, or all, the nightly and release catalogue");
                   ("only", "IDS", "scenarios: run these, after commas, as S1,S4");
                   ("out", "DIR", "scenarios: write each scenario's metrics as JSON here");
                   ("break", "NAME", "scenarios: break one invariant on purpose; passes only if it is reported") ];
-      flags = [ ("keep", "scenarios: keep each scenario's clones and origin") ]; opt_in = true; raw = None;
+      flags = [ ("keep", "scenarios: keep each scenario's clones and origin") ]; opt_in = false; raw = None;
       make = (fun c -> { Stage.name = "scenarios"; gates = true; run = run c }) }

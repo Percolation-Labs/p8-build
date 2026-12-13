@@ -1,4 +1,6 @@
-; The tests of scenario, in the module's own test folder.
+; The tests of scenario, in the module's own test folder. The catalogue is a dependency, so every file of it is
+; read by the parser on every test run.
 (test
  (name test_scenario)
+ (deps (glob_files ../../scenarios/*.scn))
  (libraries p8core support))

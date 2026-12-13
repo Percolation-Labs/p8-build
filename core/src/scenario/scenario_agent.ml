@@ -42,10 +42,11 @@ let message scenario (s : Scenario.step) = Printf.sprintf "scenario: %s, the ste
 let on_files ~p8 ~scenario ~founding a (s : Scenario.step) me =
   let tool words = Run (p8 @ words) in
   match s.verb with
-  | Write { card; path; _ } -> if List.mem (card, path) a.opened then Nothing else tool ([ "open"; card; path ] @ me)
+  | Write { card; path; _ } | Insert { card; path; _ } -> if List.mem (card, path) a.opened then Nothing else tool ([ "open"; card; path ] @ me)
   | Put c | Kill { during = During_put; card = c; _ } -> tool ([ "put"; c ] @ me)
   | Commit c | Kill { during = During_commit; card = c; _ } -> tool ([ "commit"; c ] @ me @ [ "-m"; message scenario s ])
   | Land -> Run (landing p8)
+  | Follow -> tool [ "follow" ]
   | Rebase_trunk -> Run_in_trunk (rewrite founding)
   | Claim _ | Extend _ | Done _ | Sync | Step _ | Flash _ | Hand_back _ | Need _ | Stop | Offline | Online -> Nothing
 
@@ -62,7 +63,7 @@ let command ~p8 ~scenario ~founding a (s : Scenario.step) =
   | Hand_back c -> tool ([ "hand-back"; c ] @ me @ why)
   | Need p -> tool ([ "need"; p ] @ me @ why)
   | Stop | Offline | Online -> Nothing
-  | Write _ | Put _ | Commit _ | Kill _ | Land | Rebase_trunk -> on_files ~p8 ~scenario ~founding a s me
+  | Write _ | Insert _ | Put _ | Commit _ | Kill _ | Land | Follow | Rebase_trunk -> on_files ~p8 ~scenario ~founding a s me
 
 let begin_wait a kind ~on ~now = match a.waiting with Some _ -> a | None -> { a with waiting = Some (kind, on, now) }
 
