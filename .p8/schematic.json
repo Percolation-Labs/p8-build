@@ -1080,6 +1080,10 @@
   [
    "scenario",
    "project"
+  ],
+  [
+   "scenario",
+   "git"
   ]
  ],
  "things": [
@@ -1262,6 +1266,11 @@
    "id": "file scenario",
    "owner": "scenario",
    "about": "core/scenarios/<id>.scn: the agents of one scenario, what each does and when, and what must hold at the end"
+  },
+  {
+   "id": "env PATH",
+   "owner": "tool-gitio",
+   "about": "where commands are found; the tool puts the real git before a stand-in, the harness puts the builder first"
   }
  ],
  "edges": [
@@ -1879,6 +1888,21 @@
    "from": "tool-gitio",
    "to": "env P8_CLOCK",
    "does": "read"
+  },
+  {
+   "from": "scenario",
+   "to": "type Card",
+   "does": "read"
+  },
+  {
+   "from": "scenario",
+   "to": "env PATH",
+   "does": "write"
+  },
+  {
+   "from": "scenario",
+   "to": "setting delivery.pull_requests",
+   "does": "write"
   }
  ],
  "cards": [

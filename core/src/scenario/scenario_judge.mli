@@ -1,0 +1,57 @@
+(** The numbers of one run and the invariants it must keep. Pure: everything is read before, by {!Scenario_run} and
+    {!Scenario_facts}.
+
+    The invariants are failures, never numbers:
+    - one holder: no module in the surface of two cards in hand at once, after any board commit;
+    - recorded: every commit on origin's main since the founding matches a [commit] event on the board, by its patch
+      id, so a commit replayed by a landing is matched by what it changes and never by its hash;
+    - no lost work: the last text each agent wrote to each path is in some ref of origin or a clone, in a scratch
+      copy, or in a clone's working folder;
+    - no stolen live lease: no lease was taken from an agent that was still acting;
+    - no stale decision: every claim, extension, close, hand-back, need and declared step an agent was told had
+      succeeded is on origin's board at the end. *)
+
+type invariant = { name : string; held : bool; detail : string list }
+
+type agent = {
+  name : string;
+  to_land : float option;  (** seconds from its first step to its last landing; none when it never landed *)
+  blocked : float;
+  blocked_on : (string * float) list;
+  idle : float;
+  refusals : int;
+  failures : int;  (** commands that failed with no refusal *)
+  landed : int;  (** its commits on origin's main *)
+  commands : int;
+}
+
+type t = {
+  id : string;
+  title : string;
+  clock : Scenario.clock;
+  real_seconds : float;
+  scenario_seconds : float;
+  timed_out : bool;
+  agents : agent list;
+  escapes : int;  (** failing lines of the trunk build after every landed commit was verified *)
+  first_named : float option;  (** seconds from the last landing until the first failure was named *)
+  orphaned : int;  (** scratch files whose work is on no trunk and whose card no acting agent holds *)
+  lost : int;
+  stolen : int;
+  invariants : invariant list;
+  expectations : (string * bool) list;  (** each expectation of the scenario, and whether it was met *)
+}
+
+val judge : Scenario.t -> Scenario_run.t -> Scenario_facts.t -> blobs:(Scenario_agent.write * string) list -> t
+(** [blobs] gives each write the blob name of its text. *)
+
+val failed : t -> string list
+(** The invariants that did not hold, each with its first detail. *)
+
+val to_json : t -> Jx.t
+
+val row : t -> string
+(** One row of the baseline table, in Markdown. *)
+
+val header : string
+(** The header of that table. *)

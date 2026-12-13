@@ -1,0 +1,37 @@
+# S1: two agents on disjoint modules. The base case: nobody waits.
+scenario S1 two agents, disjoint modules
+core
+modules store,orders
+card c-store store
+card c-orders orders
+
+text store-v1
+def build() -> object:
+    return object()
+end
+
+text orders-v1
+def build() -> object:
+    return object()
+end
+
+at 0 Ada claim c-store
+at 0 Bo claim c-orders
+at 60 Ada write c-store demo/store/_impl/__init__.py store-v1
+at 60 Bo write c-orders demo/orders/_impl/__init__.py orders-v1
+at 120 Ada put c-store
+at 120 Bo put c-orders
+at 121 Ada commit c-store
+at 121 Bo commit c-orders
+at 122 Ada land
+at 122 Bo land
+at 123 Ada done c-store
+at 123 Bo done c-orders
+
+expect landed Ada 1
+expect landed Bo 1
+expect never-refused Ada
+expect never-refused Bo
+expect blocked-at-most Bo 0
+expect trunk-holds demo/store/_impl/__init__.py store-v1
+expect trunk-green
