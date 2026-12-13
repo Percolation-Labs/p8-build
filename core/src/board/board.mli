@@ -49,9 +49,24 @@ val cards_at : string -> project:string -> string option -> Jx.t list
 (** [cards_at dir ~project tip]: the cards of the project as the board commit [tip] holds them, sorted by path; none
     for no tip. What a [guard] reads to ask who holds what at the tip it is asked about. *)
 
+type flash = {
+  agent : string;  (** the agent, as its file [<project>/<agent>.json] names it *)
+  card : string;
+  t : float;  (** when it was flashed, in seconds *)
+  step : int;
+  of_ : int;  (** the [of] of [p8 progress]: how many steps there are *)
+  note : string;
+}
+(** One flash, as [p8 progress] writes it on the signal branch [p8-now]. *)
+
+val latest_flashes : string -> project:string -> flash list
+(** The latest flash of each agent of the project, newer of this clone's and origin's as the last {!sync} brought it
+    in, sorted by agent; of two with the same time, origin's. A flash that lacks one of the fields above is not read.
+    Read only: the flashes a lease is measured by. *)
+
 val flashes : string -> project:string -> Jx.t list
-(** The latest flash of each agent of the project from the signal branch [p8-now], newer of this clone's and
-    origin's as the last {!sync} brought it in, sorted by agent. Read only: the flashes a lease is measured by. *)
+(** {!latest_flashes}, each as the JSON object Python wrote, with [agent], [card], [note], [of], [step] and [t]: the
+    shape {!Lease.seen} takes until it takes {!flash}. *)
 
 val sync : string -> (string list, string) result
 (** Bring the board in step with origin: fetch origin's board and its signal branch, take origin's board when this
