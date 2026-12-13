@@ -42,7 +42,7 @@
     "contracts",
     "types"
    ],
-   "worked": 22.8
+   "worked": 22.9
   },
   {
    "agent": "Ash",
@@ -72,7 +72,7 @@
    "agent": "Pax",
    "card": "surfaces-can-be-played",
    "claimed": 1797167181.951,
-   "last_sign_minutes_ago": 5.3,
+   "last_sign_minutes_ago": 5.4,
    "machine": 0.0,
    "minutes_in_hand": 9.8,
    "minutes_left": null,
@@ -92,7 +92,7 @@
    "agent": "Lin",
    "card": "working-renews-the-lease",
    "claimed": 1797167153.098,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 1.0,
    "minutes_in_hand": 10.3,
    "minutes_left": null,
@@ -110,7 +110,7 @@
     "tool-heliograph",
     "cli"
    ],
-   "worked": 9.3
+   "worked": 9.4
   }
  ],
  "faults": [
@@ -157,7 +157,7 @@
   "fault line: 1 need on tools/p8lib/check/__init__.py, held by Kai on card edges-have-kinds, unclaimed for 848 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Lin on card working-renews-the-lease, unclaimed for 29 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Lin on card working-renews-the-lease, unclaimed for 842 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/cli/__init__.py, held by Lin on card working-renews-the-lease, unclaimed for 859 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/cli/__init__.py, held by Lin on card working-renews-the-lease, unclaimed for 860 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Ash on card luck-with-a-watchdog, unclaimed for 66 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Ash on card luck-with-a-watchdog, unclaimed for 132 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Ash on card luck-with-a-watchdog, unclaimed for 881 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
@@ -168,7 +168,7 @@
  ],
  "needs_unclaimed": {
   "count": 69,
-  "oldest_minutes": 892.1
+  "oldest_minutes": 892.2
  },
  "open_unheld": [
   "reading-output-means-handling-failure"
@@ -222,7 +222,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -235,7 +235,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 23.1,
+   "last_sign_minutes_ago": 23.2,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -261,7 +261,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 5.3,
+   "last_sign_minutes_ago": 5.4,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -306,6 +306,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797167769.3,
- "written_at": "2026-12-13 13:16:09 UTC"
+ "written": 1797167772.1,
+ "written_at": "2026-12-13 13:16:12 UTC"
 }
