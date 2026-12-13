@@ -26,7 +26,7 @@
    "claimed": 1797203191.698,
    "last_sign_minutes_ago": 0.0,
    "machine": 5.3,
-   "minutes_in_hand": 16.2,
+   "minutes_in_hand": 16.3,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "gate of the wake fix in a clean clone, under heavy lock",
@@ -91,8 +91,7 @@
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 343 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 335 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 42 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 360 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: verifying the trunk takes 102s of processor time, past the 90 of testing.local_budget_secs. Cut a card to make the tests faster."
+  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 360 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 37,
@@ -125,7 +124,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 579.0,
+   "last_sign_minutes_ago": 579.1,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -407,6 +406,6 @@
   "Sage",
   "Tove"
  ],
- "written": 1797204166.4,
+ "written": 1797204166.8,
  "written_at": "2026-12-13 23:22:46 UTC"
 }
