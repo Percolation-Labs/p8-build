@@ -1018,6 +1018,15 @@
     "tool-export"
    ],
    "accept": "p8 status and p8 status --json give each agent on the roster exactly one of working, blocked, finished, stopped; one silent past flow.lease_minutes with work in hand is stopped; one whose last card closed is finished; a renamed agent is shown once"
+  },
+  {
+   "id": "an-idle-card-wakes-the-coordinator",
+   "module": "watch",
+   "title": "an open card nobody took past flow.card_minutes wakes the listening coordinator, once",
+   "surface": [
+    "watch"
+   ],
+   "accept": "p8b watch for a coordinator prints one line for an open card with no holder past flow.card_minutes, with no message sent, prints it once and not again after a restart, says nothing to a listener who is not the coordinator, and stays quiet for a card queued behind another"
   }
  ]
 }
