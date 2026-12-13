@@ -14,7 +14,7 @@ import hashlib, os, subprocess, sys, tempfile, time
 from p8lib.gitio import P8DIR, git
 from p8lib.delivery.core import BUILT, CORE, built
 
-STAGES = (["check"], ["scenarios", "--set", "core"])  # p8b's gating stages a push can afford; test is the stories
+STAGES = (["check"], ["scenarios", "--set", "push"])  # p8b's gating stages a push can afford; test is the stories
 STAGED = ("core", "tools", ".p8")  # what the stages read
 KEPT = os.path.join(P8DIR, "staged")  # one file for each content whose stages passed here
 
