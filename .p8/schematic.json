@@ -1804,15 +1804,6 @@
    "accept": "core/ci/release.sh pack dist, release.sh sums dist, then core/ci/acceptance.sh dist gives 14 of 14 at the delivered head; p8 say note --agent Ada --to Bob 'words' works on Python 3.12 (Ubuntu 24.04's) and 3.13; p8b finds the tool's state writer through the interpreter and p8.py that called it, never a path built from the repository root; p8 pr runs the packed acceptance (or refuses to deliver without it) so this cannot be missed again"
   },
   {
-   "id": "delivery-stories-cost-less",
-   "module": "tool-delivery",
-   "title": "the tool-delivery stories prove the same things with fewer nested verifications and Python starts, so a commit to tool-delivery costs less processor time",
-   "surface": [
-    "tool-delivery"
-   ],
-   "accept": "every assertion of every tool-delivery story kept; processor seconds and process starts per story measured before and after on the same machine and quoted; the per-step pytest probe of find-break and the clean copy's second Python for the check are gone"
-  },
-  {
    "id": "a-card-can-release-a-module",
    "module": "tool-claim",
    "title": "a card can give up one module of its surface once nothing of it is open, so a card's surface shrinks as well as grows",
@@ -1823,13 +1814,14 @@
    "accept": "p8 release <card> <module> --agent A frees one module of a held card and another agent claims it at once; it is refused while a file of that module is open in the card's scratch space; carried out on two clones"
   },
   {
-   "id": "a-closed-pipe-ends-quietly",
-   "module": "tool-cli",
-   "title": "every p8 command ends quietly when its reader closes the pipe",
+   "id": "a-command-starts-few-gits",
+   "module": "tool-sync",
+   "title": "a p8 command fetches at most once, starts Git a handful of times, and a board push starts no hook and no maintenance",
    "surface": [
-    "tool-cli"
+    "tool-sync",
+    "tool-gitio"
    ],
-   "accept": "p8 board | head -1, p8 claim ... | head -1 and p8 needs | head -1 each print one line and exit with no traceback"
+   "accept": "strace-counted process starts per command (claim, put, commit with --no-verify, say, board) before and after, quoted; each command fetches origin at most once; board pushes start no pre-push hook Python and no git maintenance; the transaction story's 949 starts fall by at least half; every story still passes with p8b on the PATH"
   }
  ]
 }
