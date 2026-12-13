@@ -1,0 +1,12 @@
+{
+ "accept": "p8 release <card> <module> --agent A frees one module of a held card and another agent claims it at once; it is refused while a file of that module is open in the card's scratch space; carried out on two clones",
+ "id": "a-card-can-release-a-module",
+ "module": "tool-claim",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "tool-claim",
+  "cli"
+ ],
+ "title": "a card can give up one module of its surface once nothing of it is open, so a card's surface shrinks as well as grows"
+}
