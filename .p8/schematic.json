@@ -2210,13 +2210,14 @@
    "accept": "two commits by different agents made within a minute each wait less than 10 s for the trunk lock, quoted with the waited figure; today e29ce60 waited 364 s while 9af8c5f (Vale) and 467f5da (Ivo) verified under the lock and were both taken back"
   },
   {
-   "id": "a-push-runs-the-core-stages",
-   "module": "tool-delivery",
-   "title": "a push runs p8b's cheap gating stages (check and the core scenarios) on the content it delivers, remembered by the content of core, tools and the schematic, so a core stage that fails never reaches a pull request",
+   "id": "local-escapes-count",
+   "module": "tool-settings",
+   "title": "the watchdog counts every escape found locally: a break p8 find-break or a taken-back commit traces to a commit verified under surface or lucky counts against that commit's card, so verify.mode steps stricter without a trunk build on GitHub",
    "surface": [
+    "tool-settings",
     "tool-delivery"
    ],
-   "accept": "p8 pr of a one-module change stays under 60 s wall; a planted scenarios-stage failure is refused at push, quoted"
+   "accept": "today's local breaks (7ed7895 broke test_flags_story) traced on this machine are counted as escapes by p8 status, and enough of them step verify.mode, quoted"
   }
  ]
 }
