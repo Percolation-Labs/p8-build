@@ -11,9 +11,9 @@
    "module": "tool-clauses",
    "note": null,
    "of": null,
-   "reason": "the module tool-stories is held by Joss",
+   "reason": null,
    "staffed": 725.0,
-   "state": "blocked",
+   "state": "working",
    "step": null,
    "surface": [
     "tool-clauses",
@@ -41,28 +41,6 @@
     "tool-gitio"
    ],
    "worked": 1.3
-  },
-  {
-   "agent": "Joss",
-   "card": "one-count-of-the-founding-cards",
-   "claimed": 1797116085.121,
-   "last_sign_minutes_ago": 298.9,
-   "machine": 224.6,
-   "minutes_in_hand": 724.4,
-   "minutes_left": null,
-   "module": "ci",
-   "note": "patches for all four tool cards are written and tested in a clone; waiting for tool-stories, held by Vera",
-   "of": 4,
-   "reason": "its need on tests/test_tool_story.py is unanswered",
-   "staffed": 175.6,
-   "state": "blocked",
-   "step": 2,
-   "surface": [
-    "ci",
-    "tool",
-    "tool-stories"
-   ],
-   "worked": 499.8
   },
   {
    "agent": "Kit",
@@ -104,23 +82,38 @@
     "contracts"
    ],
    "worked": 3.1
+  },
+  {
+   "agent": "Joss",
+   "card": "one-count-of-the-founding-cards",
+   "machine": 224.6,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 724.4,
+   "staffed": 175.6,
+   "state": "finished",
+   "worked": 499.8
   }
  ],
  "faults": [
-  "fault line: the card one-count-of-the-founding-cards has been in the hands of Joss for 724 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card card-seven-says-after is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card init-in-a-folder-with-work-in-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card install-without-a-version is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card mac-acceptance is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card the-launcher-refuses-an-old-python is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card where-the-macos-minutes-go is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 1153 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/contracts/philosophy.md, held by coord on card the-manifesto-owns-what-ends-and-what-proves, unclaimed for 750 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/rules.json, in the module process, which nobody holds, unclaimed for 1048 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 4 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 954 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Mona, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 700 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
-  "fault line: 1 need on core/ci/acceptance-work.sh, held by Joss on card one-count-of-the-founding-cards, unclaimed for 717 minutes, past the 10 of flow.card_minutes. Asked by Mona. Take it: p8 take core/ci/acceptance-work.sh --agent <you>",
-  "fault line: 4 needs on tests/test_tool_story.py, held by Joss on card one-count-of-the-founding-cards, unclaimed for 890 minutes, past the 10 of flow.card_minutes. Asked by Joss, Mona, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
-  "fault line: 1 need on tools/p8_founding.py, held by Joss on card one-count-of-the-founding-cards, unclaimed for 755 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
-  "fault line: 1 need on tools/p8_init.py, held by Joss on card one-count-of-the-founding-cards, unclaimed for 722 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
+  "fault line: 1 need on core/ci/acceptance-work.sh, in the module ci, which nobody holds, unclaimed for 717 minutes, past the 10 of flow.card_minutes. Asked by Mona. Take it: p8 take core/ci/acceptance-work.sh --agent <you>",
+  "fault line: 4 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 890 minutes, past the 10 of flow.card_minutes. Asked by Joss, Mona, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
+  "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 755 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
+  "fault line: 1 need on tools/p8_init.py, in the module tool, which nobody holds, unclaimed for 722 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, held by Kit on card put-judges-the-caps, unclaimed for 711 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Mona on card a-clause-names-its-test, unclaimed for 961 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Mona on card a-clause-names-its-test, unclaimed for 705 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
@@ -162,8 +155,9 @@
  "working": [
   "Kit",
   "Lars",
+  "Mona",
   "coord"
  ],
- "written": 1797159550.4,
+ "written": 1797159550.6,
  "written_at": "2026-12-13 10:59:10 UTC"
 }
