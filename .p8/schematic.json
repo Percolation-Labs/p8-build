@@ -2198,6 +2198,15 @@
     "tool-delivery"
    ],
    "accept": "S3 and S22 in p8b scenarios (Quin's harness) hold the invariant that every trunk commit is recorded, where today a landing replays a commit as a three-way merge whose content was never verified or recorded; a planted unverified merge is refused or re-verified and recorded, quoted"
+  },
+  {
+   "id": "commits-verify-in-parallel",
+   "module": "tool-delivery",
+   "title": "commits verify in parallel (ADR M7): the trunk lock is held only to move the trunk, not for a whole clean-copy verification, so a commit waits on no other commit's tests",
+   "surface": [
+    "tool-delivery"
+   ],
+   "accept": "two commits by different agents made within a minute each wait less than 10 s for the trunk lock, quoted with the waited figure; today e29ce60 waited 364 s while 9af8c5f (Vale) and 467f5da (Ivo) verified under the lock and were both taken back"
   }
  ]
 }
