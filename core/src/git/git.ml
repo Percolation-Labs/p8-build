@@ -5,7 +5,6 @@ type kind =
   | Put | Put_refused | In_place | Accepted | Seen
   | Other of string
 
-type loose_event = { t : float; kind : string; agent : string option; card : string option; json : Jx.t }
 type event = { t : float; kind : kind; agent : string option; card : string option; json : Jx.t }
 
 (* The one table a recorded word becomes a kind by, and a kind its word again. A match of thirty cases would be
@@ -148,8 +147,6 @@ let read_board_cards dir ~project =
       if List.length blobs <> List.length paths then Error ("git cat-file --batch was cut short reading the board's cards in " ^ dir)
       else List.fold_right2 (fun path blob acc -> let* card = card_of path blob in let* rest = acc in Ok (card :: rest)) paths blobs (Ok [])
 
-let board_cards dir ~project = Result.value (read_board_cards dir ~project) ~default:[]
-
 let parse_event body : (event, string) result =
   match String.split_on_char '\n' (String.trim body) with
   | first :: _ when first <> "" && first.[0] = '{' -> (
@@ -162,10 +159,6 @@ let parse_event body : (event, string) result =
           | Some word, Some t ->
               Ok { t; kind = kind_of_string word; agent = Jx.str_opt json "agent"; card = Jx.str_opt json "card"; json }))
   | _ -> Error "the body does not start with a JSON object"
-
-let event_of_body body : loose_event option =
-  let loose (e : event) : loose_event = { t = e.t; kind = kind_name e.kind; agent = e.agent; card = e.card; json = e.json } in
-  Result.to_option (Result.map loose (parse_event body))
 
 (* The body is the message after the subject line and the blank line under it. *)
 let body_of message =
@@ -180,7 +173,5 @@ let events_of ~project commits =
 let read_events ?(branch = "p8-board") dir ~project =
   let* found = lookup_ref dir branch in
   match found with None -> Ok [] | Some r -> Result.map (events_of ~project) (log dir r)
-
-let events ?branch dir ~project = Result.value (read_events ?branch dir ~project) ~default:[]
 
 let events_since dir ~project ~since rev = Result.map (events_of ~project) (log dir (since ^ ".." ^ rev))

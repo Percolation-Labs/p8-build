@@ -32,14 +32,6 @@ val parse_event : string -> (event, string) result
 (** Pure. A board commit carries its event as one line of JSON at the start of the body. An error says why the body is
     not an event: it does not start with a JSON object, or the object has no [kind] or no [t]. *)
 
-type loose_event = { t : float; kind : string; agent : string option; card : string option; json : Jx.t }
-(** The event as {!event_of_body} reads it, its kind a bare word. Kept only for [core/test/board] while the board's
-    holder moves to {!parse_event}; nothing else may use it. *)
-
-val event_of_body : string -> loose_event option
-(** Pure. {!parse_event} with the kind left as a word and the reason dropped. Kept only for [core/test/board], as
-    {!loose_event} says. *)
-
 (** Every read below that can fail returns a result: an error says which git command failed in which folder and what
     Git said, so a history Git could not read never looks like an empty one. *)
 
@@ -113,17 +105,10 @@ val read_board_cards : string -> project:string -> (Jx.t list, string) result
     board. Every card is read in one Git process, so a board of four hundred cards costs what one card costs. An
     error when Git cannot read the board, or names the card file that is not JSON. *)
 
-val board_cards : string -> project:string -> Jx.t list
-(** {!read_board_cards} with an error read as no cards. Kept only for [Cli.Asking], held on another card, until it
-    moves to {!read_board_cards}; nothing else may use it. *)
-
 val read_events : ?branch:string -> string -> project:string -> (event list, string) result
 (** Events for one project on a branch that holds one event per commit, oldest first. The branch is the
     board, [p8-board], unless another is named. Empty when the branch does not exist; an error when Git cannot say
     whether it does, or cannot read its history. A commit whose body is not an event is not one of them. *)
-
-val events : ?branch:string -> string -> project:string -> event list
-(** {!read_events} with an error read as no events. Kept only for [Cli.Asking], as {!board_cards} is. *)
 
 val events_since : string -> project:string -> since:string -> string -> (event list, string) result
 (** [events_since dir ~project ~since rev]: the events [rev] has and [since] has not, oldest first. An error when Git
