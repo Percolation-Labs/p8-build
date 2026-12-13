@@ -4,22 +4,22 @@
    "agent": "Kit",
    "card": "a-refusal-says-whose-fault",
    "claimed": 1797160088.871,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": -0.0,
    "machine": 0.0,
-   "minutes_in_hand": 0.0,
+   "minutes_in_hand": 0.1,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
    "of": null,
-   "reason": null,
+   "reason": "the module tool is held by Joss",
    "staffed": 736.7,
-   "state": "working",
+   "state": "blocked",
    "step": null,
    "surface": [
     "tool-delivery",
     "tool-claim"
    ],
-   "worked": 0.0
+   "worked": 0.1
   },
   {
    "agent": "Joss",
@@ -48,7 +48,7 @@
    "claimed": 1797159280.325,
    "last_sign_minutes_ago": 11.2,
    "machine": 1.4,
-   "minutes_in_hand": 13.5,
+   "minutes_in_hand": 13.6,
    "minutes_left": null,
    "module": "contracts",
    "note": null,
@@ -66,7 +66,7 @@
    "agent": "Lars",
    "card": "the-schematic-holds-open-cards",
    "machine": 1.7,
-   "minutes_ago": 0.3,
+   "minutes_ago": 0.4,
    "minutes_in_hand": 4.1,
    "staffed": 731.9,
    "state": "finished",
@@ -76,7 +76,7 @@
    "agent": "Mona",
    "card": "a-clause-names-its-test",
    "machine": 2.3,
-   "minutes_ago": 5.2,
+   "minutes_ago": 5.3,
    "minutes_in_hand": 6.2,
    "staffed": 725.0,
    "state": "finished",
@@ -115,7 +115,7 @@
  ],
  "needs_unclaimed": {
   "count": 35,
-  "oldest_minutes": 1162.0
+  "oldest_minutes": 1162.1
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -136,9 +136,8 @@
   "subject": "tool: the card 7-first-cards says how to cut a card that waits for another"
  },
  "working": [
-  "Joss",
-  "Kit"
+  "Joss"
  ],
- "written": 1797160091.4,
- "written_at": "2026-12-13 11:08:11 UTC"
+ "written": 1797160093.9,
+ "written_at": "2026-12-13 11:08:13 UTC"
 }
