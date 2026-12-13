@@ -1,5 +1,10 @@
 {
  "accept": "a delivery of several commits, each inside its budget, passes; a commit that adds a slow story is refused, naming the story",
+ "contract": [],
+ "files": [
+  "tests/tool-delivery/test_delivery_story.py",
+  "tools/p8lib/delivery/verifying.py"
+ ],
  "id": "a-backlog-is-not-a-slow-change",
  "module": "tool-delivery",
  "owner": "Quin",
