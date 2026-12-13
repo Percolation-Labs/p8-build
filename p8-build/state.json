@@ -48,22 +48,11 @@
   {
    "agent": "Oak",
    "card": "the-trunk-checks-every-object",
-   "claimed": 1797179706.392,
-   "last_sign_minutes_ago": 0.1,
    "machine": 0.1,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 9.9,
-   "minutes_left": null,
-   "module": "trunk",
-   "note": "waiting for the two schematic edges from Lux; card 3 drafted outside the workspace",
-   "of": 5,
-   "reason": "its need on .p8/schematic.json is unanswered",
    "staffed": 0.5,
-   "state": "working",
-   "step": 4,
-   "surface": [
-    "trunk",
-    "ci"
-   ],
+   "state": "finished",
    "worked": 9.9
   }
  ],
@@ -74,6 +63,8 @@
   "fault line: the card a-card-can-release-a-module is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card the-trunk-builds-in-batches is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on no named file, in no module, unclaimed for 159 minutes, past the 10 of flow.card_minutes. Asked by Vik.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 1096 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 1 need on .p8/rules.json, held by Lux on card stories-declare-what-they-cover, unclaimed for 1065 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take .p8/rules.json --agent <you>",
@@ -102,7 +93,7 @@
   "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 260 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stage/stage.ml --agent <you>",
   "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 260 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
   "fault line: 1 need on core/src/test/test.ml, in the module test, which nobody holds, unclaimed for 260 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/test/test.ml --agent <you>",
-  "fault line: 1 need on core/src/trunk/trunk.ml, held by Oak on card the-trunk-checks-every-object, unclaimed for 207 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
+  "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 207 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on core/src/types, in the module core, which nobody holds, unclaimed for 208 minutes, past the 10 of flow.card_minutes. Asked by Pax. Take it: p8 take core/src/types --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 194 minutes, past the 10 of flow.card_minutes. Asked by Rho. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on skills/coordinator.md, in the module skills, which nobody holds, unclaimed for 270 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take skills/coordinator.md --agent <you>",
@@ -129,7 +120,7 @@
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 227 minutes, past the 10 of flow.card_minutes. Asked by Kai, Lin. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/sync/__init__.py, held by Ari on card a-command-starts-few-gits, unclaimed for 1054 minutes, past the 10 of flow.card_minutes. Asked by Vera, Vik. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
   "fault line: the card a-command-starts-few-gits is in the hands of Ari, with no sign from Ari for 28 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on.",
-  "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 3 agents are working and this machine can serve 2. Every wall-clock figure is 3/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 70,
@@ -138,7 +129,9 @@
  "open_unheld": [
   "a-card-can-release-a-module",
   "reading-output-means-handling-failure",
-  "the-tool-judges-its-own-modules"
+  "the-tool-judges-its-own-modules",
+  "the-trunk-builds-in-batches",
+  "trunk-reads-results"
  ],
  "processors": 2,
  "project": "p8-build",
@@ -254,11 +247,11 @@
    "cards": [
     "the-trunk-checks-every-object"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Pax",
@@ -371,10 +364,9 @@
  },
  "working": [
   "Lux",
-  "Oak",
   "Rook",
   "Toby"
  ],
- "written": 1797180302.2,
+ "written": 1797180302.4,
  "written_at": "2026-12-13 16:45:02 UTC"
 }
