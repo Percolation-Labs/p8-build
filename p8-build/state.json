@@ -3,21 +3,11 @@
   {
    "agent": "Toby",
    "card": "release-0-0-9",
-   "claimed": 1797161388.956,
-   "last_sign_minutes_ago": 0.0,
    "machine": 0.7,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 1.4,
-   "minutes_left": null,
-   "module": "ci",
-   "note": null,
-   "of": null,
-   "reason": null,
    "staffed": 0.1,
-   "state": "working",
-   "step": null,
-   "surface": [
-    "ci"
-   ],
+   "state": "finished",
    "worked": 0.7
   },
   {
@@ -33,10 +23,13 @@
  ],
  "faults": [
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card install-without-a-version is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card mac-acceptance is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-board-has-a-cap is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card where-the-macos-minutes-go is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 1185 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 782 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/rules.json, in the module process, which nobody holds, unclaimed for 1080 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
@@ -60,7 +53,7 @@
  ],
  "needs_unclaimed": {
   "count": 35,
-  "oldest_minutes": 1185.0
+  "oldest_minutes": 1185.1
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -80,9 +73,7 @@
   "commit": "79f95639b1f3d2b0ec86707f398b450058b5ee70",
   "subject": "ci: the release of 0.0.9 carries p8b watch, so a message wakes a coordinator on a machine with no OCaml"
  },
- "working": [
-  "Toby"
- ],
- "written": 1797161472.1,
+ "working": [],
+ "written": 1797161472.2,
  "written_at": "2026-12-13 11:31:12 UTC"
 }
