@@ -4,30 +4,30 @@
    "agent": "Juno",
    "card": "cut-queues-on-contract-overlap",
    "claimed": 1797196119.334,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 0.1,
+   "minutes_in_hand": 0.3,
    "minutes_left": null,
    "module": "tool-claim",
-   "note": null,
-   "of": null,
+   "note": "claimed from Wren; 7 files put; waiting on Iris's budget-baseline commit, then commit",
+   "of": 4,
    "reason": null,
    "staffed": 74.2,
    "state": "working",
-   "step": null,
+   "step": 4,
    "surface": [
     "tool-claim",
     "tool-sync"
    ],
-   "worked": 0.1
+   "worked": 0.3
   },
   {
    "agent": "Iris",
    "card": "events-wake-waiters",
    "claimed": 1797195878.024,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.3,
    "machine": 0.0,
-   "minutes_in_hand": 4.1,
+   "minutes_in_hand": 4.4,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "Iris took over from Moss; fixing the budget baseline at its root in tool-delivery before committing M9",
@@ -43,13 +43,13 @@
     "scenario",
     "tool-delivery"
    ],
-   "worked": 4.1
+   "worked": 4.4
   },
   {
    "agent": "Toby",
    "card": "a-put-asks-for-the-lease-it-lacks",
    "machine": 0.6,
-   "minutes_ago": 3.0,
+   "minutes_ago": 3.3,
    "minutes_in_hand": 1.9,
    "staffed": 0.0,
    "state": "finished",
@@ -74,8 +74,8 @@
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/config.json, in the module process, which nobody holds, unclaimed for 176 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 152 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on core/src/cli/asking.ml, leased by Iris on card events-wake-waiters, unclaimed for 213 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
-  "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 179 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
+  "fault line: 1 need on core/src/cli/asking.ml, leased by Iris on card events-wake-waiters, unclaimed for 214 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
+  "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 180 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 56 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, where card events-wake-waiters (Iris) works, unclaimed for 92 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, where card events-wake-waiters (Iris) works, unclaimed for 58 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
@@ -83,24 +83,24 @@
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 226 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, leased by Juno on card cut-queues-on-contract-overlap, unclaimed for 129 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 179 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Juno) works, unclaimed for 158 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Juno) works, unclaimed for 213 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Juno) works, unclaimed for 159 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Juno) works, unclaimed for 214 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Juno) works, unclaimed for 27 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/holding.py, leased by Juno on card cut-queues-on-contract-overlap, unclaimed for 24 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/holding.py, leased by Juno on card cut-queues-on-contract-overlap, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Juno) works, unclaimed for 234 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Juno) works, unclaimed for 179 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card events-wake-waiters (Iris) works, unclaimed for 179 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card events-wake-waiters (Iris) works, unclaimed for 180 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card events-wake-waiters (Iris) works, unclaimed for 176 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card events-wake-waiters (Iris) works, unclaimed for 203 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card events-wake-waiters (Iris) works, unclaimed for 207 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 209 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 210 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 201 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 226 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
   "fault line: 3 agents are working and this machine can serve 2. Every wall-clock figure is 3/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 34,
-  "oldest_minutes": 234.2
+  "oldest_minutes": 234.4
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -129,7 +129,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 445.0,
+   "last_sign_minutes_ago": 445.3,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -140,7 +140,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 226.3,
+   "last_sign_minutes_ago": 226.5,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -153,7 +153,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 469.2,
+   "last_sign_minutes_ago": 469.5,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -166,7 +166,7 @@
    "cards": [
     "events-wake-waiters"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.3,
    "reason": null,
    "role": null,
    "started": null,
@@ -179,7 +179,7 @@
    "cards": [
     "cut-queues-on-contract-overlap"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -192,7 +192,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 461.6,
+   "last_sign_minutes_ago": 461.9,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -205,7 +205,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 495.7,
+   "last_sign_minutes_ago": 496.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -218,7 +218,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 296.7,
+   "last_sign_minutes_ago": 297.0,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -231,7 +231,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 496.0,
+   "last_sign_minutes_ago": 496.2,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -244,7 +244,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 215.5,
+   "last_sign_minutes_ago": 215.7,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -257,7 +257,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 238.2,
+   "last_sign_minutes_ago": 238.4,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -270,7 +270,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 471.8,
+   "last_sign_minutes_ago": 472.1,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -283,7 +283,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 63.6,
+   "last_sign_minutes_ago": 63.8,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -296,7 +296,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 430.8,
+   "last_sign_minutes_ago": 431.0,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -307,7 +307,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 56.4,
+   "last_sign_minutes_ago": 56.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -320,7 +320,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 420.5,
+   "last_sign_minutes_ago": 420.8,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -331,7 +331,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 235.6,
+   "last_sign_minutes_ago": 235.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -344,7 +344,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 3.0,
+   "last_sign_minutes_ago": 3.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -355,7 +355,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 92.3,
+   "last_sign_minutes_ago": 92.6,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -368,7 +368,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 396.0,
+   "last_sign_minutes_ago": 396.3,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -381,7 +381,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 406.7,
+   "last_sign_minutes_ago": 407.0,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -394,7 +394,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 388.1,
+   "last_sign_minutes_ago": 388.4,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -412,6 +412,6 @@
   "Juno",
   "Toby"
  ],
- "written": 1797196125.0,
- "written_at": "2026-12-13 21:08:44 UTC"
+ "written": 1797196140.2,
+ "written_at": "2026-12-13 21:09:00 UTC"
 }
