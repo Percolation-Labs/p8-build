@@ -4,9 +4,9 @@
    "agent": "Lux",
    "card": "a-landing-moves-the-trunk-only-to-verified-content",
    "claimed": 1797185333.116,
-   "last_sign_minutes_ago": 2.0,
+   "last_sign_minutes_ago": 2.1,
    "machine": 0.0,
-   "minutes_in_hand": 2.0,
+   "minutes_in_hand": 2.1,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -18,7 +18,7 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 2.0
+   "worked": 2.1
   },
   {
    "agent": "Vale",
@@ -26,7 +26,7 @@
    "claimed": 1797182571.409,
    "last_sign_minutes_ago": 0.0,
    "machine": 8.0,
-   "minutes_in_hand": 48.0,
+   "minutes_in_hand": 48.1,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "Python side: open leases via p8b, commit/drop release, put asks contract lease on a broken signature, jurisdiction holds files; updating stories",
@@ -47,15 +47,15 @@
     "tool-export",
     "tool-sync"
    ],
-   "worked": 40.0
+   "worked": 40.1
   },
   {
    "agent": "Quin",
    "card": "agents-are-measured-in-scenarios",
    "claimed": 1797182900.988,
-   "last_sign_minutes_ago": 0.3,
-   "machine": 1.5,
-   "minutes_in_hand": 42.5,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 1.8,
+   "minutes_in_hand": 42.6,
    "minutes_left": null,
    "module": "test",
    "note": "harness committed; writing S2-S27",
@@ -75,13 +75,13 @@
     "tool-export",
     "tool-settings"
    ],
-   "worked": 41.0
+   "worked": 40.8
   },
   {
    "agent": "Ivo",
    "card": "commit-in-seconds",
    "claimed": 1797184304.443,
-   "last_sign_minutes_ago": 0.6,
+   "last_sign_minutes_ago": 0.7,
    "machine": 3.3,
    "minutes_in_hand": 19.2,
    "minutes_left": null,
@@ -117,7 +117,7 @@
   "fault line: 1 need on core/src/cli/asking.ml, held by Vale on card a-lease-holds-files, unclaimed for 36 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, held by Vale on card a-lease-holds-files, unclaimed for 48 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, held by Vale on card a-lease-holds-files, unclaimed for 48 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/asking.py, held by Vale on card a-lease-holds-files, unclaimed for 35 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/asking.py, held by Vale on card a-lease-holds-files, unclaimed for 36 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, held by Vale on card a-lease-holds-files, unclaimed for 56 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/surface.py, held by Ivo on card commit-in-seconds, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, held by Ivo on card commit-in-seconds, unclaimed for 29 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
@@ -128,7 +128,7 @@
  ],
  "needs_unclaimed": {
   "count": 15,
-  "oldest_minutes": 56.3
+  "oldest_minutes": 56.4
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -184,7 +184,7 @@
    "cards": [
     "commit-in-seconds"
    ],
-   "last_sign_minutes_ago": 0.6,
+   "last_sign_minutes_ago": 0.7,
    "reason": null,
    "role": null,
    "started": null,
@@ -210,7 +210,7 @@
    "cards": [
     "a-landing-moves-the-trunk-only-to-verified-content"
    ],
-   "last_sign_minutes_ago": 2.0,
+   "last_sign_minutes_ago": 2.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -249,7 +249,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 318.1,
+   "last_sign_minutes_ago": 318.2,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -262,7 +262,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 37.6,
+   "last_sign_minutes_ago": 37.7,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -275,7 +275,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 60.3,
+   "last_sign_minutes_ago": 60.4,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -301,7 +301,7 @@
    "cards": [
     "agents-are-measured-in-scenarios"
    ],
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -314,7 +314,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 252.9,
+   "last_sign_minutes_ago": 253.0,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -325,7 +325,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 19.6,
+   "last_sign_minutes_ago": 19.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -362,7 +362,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 19.5,
+   "last_sign_minutes_ago": 19.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -388,7 +388,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 218.1,
+   "last_sign_minutes_ago": 218.2,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -435,6 +435,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797185453.5,
- "written_at": "2026-12-13 18:10:53 UTC"
+ "written": 1797185456.6,
+ "written_at": "2026-12-13 18:10:56 UTC"
 }
