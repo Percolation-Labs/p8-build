@@ -34,12 +34,30 @@ let shape_tests a =
     && has {|"text": "caf\u00e9 \"x\"", "to": "all"}|} body
     && e.kind = "note" && Jx.str e.json "project" = "shop")
 
+(* Two cards with one module in their surface are claimed at the same moment, each guarded over the tip it lands on. *)
 let guard_tests a =
+  let surface = `List [ `String "m" ] in
+  let opened id = `Assoc [ ("id", `String id); ("status", `String "open"); ("surface", surface) ] in
+  List.iter (fun id -> ignore (ok (Board.write_card a ~project:"shop" ~card:id ~blob:None (opened id) (note "p8" (id ^ " opened"))))) [ "x"; "y" ];
   let before = run a [ "rev-parse"; "p8-board" ] in
-  let seen = ref None in
-  let refused = ok (Board.record ~guard:(fun t -> seen := t; false) a ~project:"shop" (note "Ida" "refused")) in
-  check "BRD-2 a guard is asked about the tip the event would go on, and a refusal writes nothing"
-    ((not refused) && !seen = Some before && run a [ "rev-parse"; "p8-board" ] = before)
+  let held_elsewhere id tip =
+    List.exists (fun c -> Jx.str c "id" <> id && Jx.str_opt c "status" = Some "doing") (Board.cards_at a ~project:"shop" tip)
+  in
+  let claim id =
+    let blob = fst (Option.get (Board.read_card a ~project:"shop" id)) in
+    let mine = `Assoc [ ("id", `String id); ("owner", `String id); ("status", `String "doing"); ("surface", surface) ] in
+    match Unix.fork () with
+    | 0 ->
+        let guard tip = not (held_elsewhere id tip) in
+        let won = Board.write_card ~guard a ~project:"shop" ~card:id ~blob:(Some blob) mine (note id (id ^ " claimed")) in
+        Unix._exit (match won with Ok true -> 0 | Ok false -> 1 | Error _ -> 2)
+    | pid -> pid
+  in
+  let codes = List.map (fun pid -> snd (Unix.waitpid [] pid)) (List.map claim [ "x"; "y" ]) in
+  let doing = List.filter (fun c -> Jx.str_opt c "status" = Some "doing") (Board.cards_at a ~project:"shop" (Some (run a [ "rev-parse"; "p8-board" ]))) in
+  check "BRD-7 a write is guarded over the tip it lands on: of two cards taking one module at once one wins, and the refused one writes nothing"
+    (List.sort compare codes = [ Unix.WEXITED 0; Unix.WEXITED 1 ] && List.length doing = 1
+    && run a [ "rev-list"; "--count"; before ^ "..p8-board" ] = "1")
 
 (* Two processes read the same card and race to write it: the compare-and-swap lets exactly one through. *)
 let race_tests a =
