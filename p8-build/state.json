@@ -4,9 +4,9 @@
    "agent": "Dee",
    "card": "dynamics-are-claims",
    "claimed": 1797167033.714,
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 1.1,
    "machine": 0.0,
-   "minutes_in_hand": 12.7,
+   "minutes_in_hand": 12.8,
    "minutes_left": null,
    "module": "dynamics",
    "note": "dynamics stage reads the history once: 0.03s cpu, 12 escapes on the real board; committing",
@@ -18,7 +18,7 @@
    "surface": [
     "dynamics"
    ],
-   "worked": 12.7
+   "worked": 12.8
   },
   {
    "agent": "Ash",
@@ -26,7 +26,7 @@
    "claimed": 1797167129.084,
    "last_sign_minutes_ago": 0.2,
    "machine": 0.0,
-   "minutes_in_hand": 11.1,
+   "minutes_in_hand": 11.2,
    "minutes_left": null,
    "module": "tool-settings",
    "note": "watchdog, per-project good ref, tool build on the trunk and a fix to the memory key written; running core tests and the suite",
@@ -42,7 +42,7 @@
     "tool-delivery",
     "tool-export"
    ],
-   "worked": 11.1
+   "worked": 11.2
   },
   {
    "agent": "Pax",
@@ -55,7 +55,7 @@
    "module": "site",
    "note": "committed e2108fb, 51bb64d; running the acceptance: p8b build, Chromium replay of 13 Dec",
    "of": 8,
-   "reason": "its need on core/src/schematic/schematic.mli is unanswered",
+   "reason": "its need on core/src/dynamics is unanswered",
    "staffed": 7.9,
    "state": "blocked",
    "step": 6,
@@ -68,9 +68,9 @@
    "agent": "Lin",
    "card": "working-renews-the-lease",
    "claimed": 1797167153.098,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "machine": 1.0,
-   "minutes_in_hand": 10.7,
+   "minutes_in_hand": 10.8,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "stories pass in the view; full suite, then put and commit",
@@ -122,7 +122,7 @@
   "fault line: 1 need on core/src/contract/contract.ml, in the module contract, which nobody holds, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/contract/contract.ml --agent <you>",
   "fault line: 1 need on core/src/db/db.ml, in the module db, which nobody holds, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/db/db.ml --agent <you>",
   "fault line: 1 need on core/src/decisions/decisions.ml, in the module decisions, which nobody holds, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/decisions/decisions.ml --agent <you>",
-  "fault line: 1 need on core/src/faults/faults.ml, in the module faults, which nobody holds, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/faults/faults.ml --agent <you>",
+  "fault line: 1 need on core/src/faults/faults.ml, in the module faults, which nobody holds, unclaimed for 52 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/faults/faults.ml --agent <you>",
   "fault line: 1 need on core/src/jx/jx.ml, in the module jx, which nobody holds, unclaimed for 52 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/jx/jx.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, held by Lin on card working-renews-the-lease, unclaimed for 52 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/pack/pack.ml, in the module pack, which nobody holds, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/pack/pack.ml --agent <you>",
@@ -149,12 +149,12 @@
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Ash on card luck-with-a-watchdog, unclaimed for 132 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Ash on card luck-with-a-watchdog, unclaimed for 881 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, held by Ash on card luck-with-a-watchdog, unclaimed for 856 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/settings/__init__.py, held by Ash on card luck-with-a-watchdog, unclaimed for 18 minutes, past the 10 of flow.card_minutes. Asked by Lin. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/settings/__init__.py, held by Ash on card luck-with-a-watchdog, unclaimed for 19 minutes, past the 10 of flow.card_minutes. Asked by Lin. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 845 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
   "fault line: 3 agents are working and this machine can serve 2. Every wall-clock figure is 3/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 72,
+  "count": 73,
   "oldest_minutes": 892.6
  },
  "open_unheld": [
@@ -184,7 +184,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 1.1,
    "reason": "its need on .p8/schematic.json is unanswered",
    "role": "builder",
    "started": 1797167042.154,
@@ -210,7 +210,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -223,7 +223,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 23.6,
+   "last_sign_minutes_ago": 23.7,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -236,7 +236,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 23.8,
+   "last_sign_minutes_ago": 23.9,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -250,7 +250,7 @@
     "surfaces-can-be-played"
    ],
    "last_sign_minutes_ago": 0.0,
-   "reason": "its need on core/src/schematic/schematic.mli is unanswered",
+   "reason": "its need on core/src/dynamics is unanswered",
    "role": "builder",
    "started": 1797166749.042,
    "state": "blocked"
@@ -260,7 +260,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 10.0,
+   "last_sign_minutes_ago": 10.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -291,6 +291,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797167797.4,
- "written_at": "2026-12-13 13:16:37 UTC"
+ "written": 1797167800.2,
+ "written_at": "2026-12-13 13:16:40 UTC"
 }
