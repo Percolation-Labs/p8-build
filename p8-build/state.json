@@ -4,9 +4,9 @@
    "agent": "Tess",
    "card": "board-reads-as-types",
    "claimed": 1797164340.436,
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.2,
    "machine": 2.0,
-   "minutes_in_hand": 9.8,
+   "minutes_in_hand": 10.8,
    "minutes_left": null,
    "module": "board",
    "note": "both bugs committed (8158293, d7d370d); now the pure tree edit and the Git shell",
@@ -18,35 +18,35 @@
    "surface": [
     "board"
    ],
-   "worked": 7.8
+   "worked": 8.8
   },
   {
    "agent": "Cal",
    "card": "caps-judge-ocaml",
    "claimed": 1797164783.772,
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 2.5,
+   "minutes_in_hand": 3.5,
    "minutes_left": null,
    "module": "tool-check",
-   "note": "read brief, skills, check and contract; writing the lexical OCaml measure",
+   "note": "measure wired into p8 check and put; running the acceptance",
    "of": 5,
    "reason": null,
    "staffed": 0.5,
    "state": "working",
-   "step": 1,
+   "step": 3,
    "surface": [
     "tool-check"
    ],
-   "worked": 2.5
+   "worked": 3.5
   },
   {
    "agent": "Gil",
    "card": "git-speaks-types",
    "claimed": 1797164797.342,
-   "last_sign_minutes_ago": 2.1,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 2.2,
+   "minutes_in_hand": 3.2,
    "minutes_left": null,
    "module": "git",
    "note": "claimed; reading git and its callers",
@@ -56,17 +56,22 @@
    "state": "working",
    "step": 1,
    "surface": [
-    "git"
+    "git",
+    "lease",
+    "watch",
+    "book",
+    "db",
+    "site"
    ],
-   "worked": 2.2
+   "worked": 3.2
   },
   {
    "agent": "Uri",
    "card": "put-asks-the-lease",
    "claimed": 1797164600.253,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.9,
    "machine": 0.0,
-   "minutes_in_hand": 5.5,
+   "minutes_in_hand": 6.5,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "put asks p8 extend per missing module; open copies; story written, running it",
@@ -79,13 +84,13 @@
     "tool-delivery",
     "cli"
    ],
-   "worked": 5.5
+   "worked": 6.5
   },
   {
    "agent": "Sol",
    "card": "claim-and-extend-through-the-core",
    "machine": 2.5,
-   "minutes_ago": 7.6,
+   "minutes_ago": 8.6,
    "minutes_in_hand": 18.4,
    "staffed": 0.7,
    "state": "finished",
@@ -95,7 +100,7 @@
    "agent": "Toby",
    "card": "the-guides-say-announce-yourself",
    "machine": 0.7,
-   "minutes_ago": 8.8,
+   "minutes_ago": 9.8,
    "minutes_in_hand": 1.5,
    "staffed": 0.0,
    "state": "finished",
@@ -105,7 +110,7 @@
    "agent": "Vee",
    "card": "ocaml-standards",
    "machine": 1.0,
-   "minutes_ago": 3.5,
+   "minutes_ago": 4.5,
    "minutes_in_hand": 5.0,
    "staffed": 2.0,
    "state": "finished",
@@ -113,6 +118,7 @@
   }
  ],
  "faults": [
+  "fault line: the card board-reads-as-types has been in the hands of Tess for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card install-without-a-version is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card mac-acceptance is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -121,29 +127,28 @@
   "fault line: the card the-board-has-a-cap is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card where-the-macos-minutes-go is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card working-renews-the-lease is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 839 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 808 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 87 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 790 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
-  "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 14 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take core/README.md --agent <you>",
-  "fault line: 1 need on skills/coordinator.md, in the module skills, which nobody holds, unclaimed for 14 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take skills/coordinator.md --agent <you>",
-  "fault line: 2 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 808 minutes, past the 10 of flow.card_minutes. Asked by Joss, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
-  "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 844 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
-  "fault line: 1 need on tools/p8_init.py, in the module tool, which nobody holds, unclaimed for 812 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/check/__init__.py, held by Cal on card caps-judge-ocaml, unclaimed for 800 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 794 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 812 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Uri on card put-asks-the-lease, unclaimed for 18 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Uri on card put-asks-the-lease, unclaimed for 84 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/following.py, held by Uri on card put-asks-the-lease, unclaimed for 833 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 808 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 797 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
+  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 840 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 809 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 88 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 791 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
+  "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take core/README.md --agent <you>",
+  "fault line: 1 need on skills/coordinator.md, in the module skills, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take skills/coordinator.md --agent <you>",
+  "fault line: 2 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 809 minutes, past the 10 of flow.card_minutes. Asked by Joss, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
+  "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 845 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
+  "fault line: 1 need on tools/p8_init.py, in the module tool, which nobody holds, unclaimed for 813 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/check/__init__.py, held by Cal on card caps-judge-ocaml, unclaimed for 801 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 795 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 813 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Uri on card put-asks-the-lease, unclaimed for 19 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Uri on card put-asks-the-lease, unclaimed for 85 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/following.py, held by Uri on card put-asks-the-lease, unclaimed for 834 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 809 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 798 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
   "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 38,
-  "oldest_minutes": 844.8
+  "oldest_minutes": 845.8
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -161,7 +166,7 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "c3e855610737d25f63bda86e3190cdb2fe762e3a",
+  "commit": "f5573015aeb9cb75d7a9f7d417639b970c165b75",
   "subject": "card: working on a card renews its lease on every machine, an agent can declare how long its step will take, and a holder whose card was taken is told so and keeps its scratch work"
  },
  "working": [
@@ -170,6 +175,6 @@
   "Tess",
   "Uri"
  ],
- "written": 1797164931.1,
- "written_at": "2026-12-13 12:28:51 UTC"
+ "written": 1797164991.1,
+ "written_at": "2026-12-13 12:29:51 UTC"
 }
