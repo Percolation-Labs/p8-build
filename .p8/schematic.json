@@ -1128,6 +1128,15 @@
     "site"
    ],
    "accept": "after p8b build on p8-build, the Pages site opens on the schematic; choosing the motif 'a quiet holder gives up what it held' replays the real 13 Dec events (claim, silence, the ask, the take-over or close) step by step on the nodes and edges, with each step's time and agent; the data file the page reads is written by the build stage and nothing is hand-made; an edge that names a global type shows that type and plays generated sample values once the types exist"
+  },
+  {
+   "id": "dynamics-are-claims",
+   "module": "dynamics",
+   "title": "the system's dynamics are declared as sequences over the schematic, and every build checks them against the board's recorded events, naming each run that does not fit",
+   "surface": [
+    "dynamics"
+   ],
+   "accept": "the lease handover and the card lifecycle (claim, put, commit, verified, done) are declared as sequences; p8b build reads the board's history of p8-build and reports each instance that fits and each that does not, with time, card and agent; a planted out-of-order history in a scratch project (a done with no verified before it) is named as an escape; the stage takes seconds"
   }
  ]
 }
