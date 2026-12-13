@@ -1932,6 +1932,18 @@
     "ci"
    ],
    "accept": "the core builds and its tests pass on Yojson 2.1.2 and 3.0.0, and 0.0.14 is accepted on both platforms"
+  },
+  {
+   "id": "stories-declare-what-they-cover",
+   "module": "tool-delivery",
+   "title": "each story declares the modules it exercises, the check compares that with what the story really calls, and the surface reads coverage from the stories instead of the drawing",
+   "surface": [
+    "tool-delivery",
+    "tool-stories",
+    "tool-check",
+    "process"
+   ],
+   "accept": "every story file states the modules it covers in one line at its top; p8 check names a story that calls into a module it did not declare (shown by planting one); a commit's and a delivery's owed stories are read from those declarations, so the tool-stories arrows that loosened imports can go; the GIT-10 story is still owed by a delivery touching tool-claim; the whole suite passes with p8b on PATH"
   }
  ]
 }
