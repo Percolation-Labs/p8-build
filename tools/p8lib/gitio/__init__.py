@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse, json, os, re, shutil, subprocess, sys, time
 from typing import Any
 
+from p8lib.gitio.answers import made, told
 from p8lib.gitio.objects import Objects
 from p8lib.gitio.reach import DEAD, NETWORK, OWN, channels_only, limit_http, over_ssh, ssh_with_limit
 
@@ -158,7 +159,7 @@ def answered(a: tuple[str, ...], inp: str) -> Done:
         return Done(a, 0, OBJECTS.write("blob", inp.encode()) + "\n", "")
     if a[0] in NETWORK:
         return reached(a)
-    known = OBJECTS.told(a)
+    known = told(OBJECTS, a)
     r = Done(a, *known, "") if known else asked(a, inp, None)
     if lasting(a) and (r.returncode == 0 or a[0] == "remote"):
         FIXED[(*a, inp)] = r
@@ -166,8 +167,9 @@ def answered(a: tuple[str, ...], inp: str) -> Done:
 
 def git(*a: str, inp: str | None = None, check: bool = True, env: dict[str, str] | None = None) -> Done:
     """One git command run in the project root. The tool stops if it fails, unless check is False. A command given an
-    environment, so an index or an author of its own, is always a start of Git."""
-    r = answered(a, inp or "") if env is None else asked(a, inp, env)
+    environment, so an index or an author of its own, is a start of Git, except a commit written as an author."""
+    written = made(OBJECTS, a, env) if env is not None and not inp else None
+    r = answered(a, inp or "") if env is None else Done(a, *written, "") if written else asked(a, inp, env)
     if check and r.returncode:
         sys.exit("p8: git %s failed: %s" % (" ".join(a), r.stderr.strip()))
     return r
