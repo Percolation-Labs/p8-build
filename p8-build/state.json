@@ -1,10 +1,30 @@
 {
  "agents": [
   {
+   "agent": "Odo",
+   "card": "lease-is-one-rule",
+   "claimed": 1797163368.521,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "lease",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.7,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "lease"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "Toby",
    "card": "release-0-0-10",
    "machine": 0.8,
-   "minutes_ago": 8.6,
+   "minutes_ago": 9.2,
    "minutes_in_hand": 1.0,
    "staffed": 0.0,
    "state": "finished",
@@ -14,7 +34,7 @@
    "agent": "Wren",
    "card": "lease-and-board-are-drawn",
    "machine": 1.0,
-   "minutes_ago": 1.0,
+   "minutes_ago": 1.6,
    "minutes_in_hand": 4.3,
    "staffed": 0.6,
    "state": "finished",
@@ -26,7 +46,6 @@
   "fault line: the card board-written-from-ocaml is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card claim-and-extend-through-the-core is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card install-without-a-version is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card lease-is-one-rule is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card mac-acceptance is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -36,7 +55,7 @@
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 813 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 782 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 61 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 763 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
+  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 764 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
   "fault line: 2 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 782 minutes, past the 10 of flow.card_minutes. Asked by Joss, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tests/tool-claim/test_claim_story.py, in the module tool-claim, which nobody holds, unclaimed for 61 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tests/tool-claim/test_claim_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 818 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
@@ -47,19 +66,18 @@
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, in the module tool-delivery, which nobody holds, unclaimed for 58 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 807 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 782 minutes, past the 10 of flow.card_minutes. Asked by Pim, supervisor. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by supervisor. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by supervisor. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 771 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 18,
-  "oldest_minutes": 818.2
+  "oldest_minutes": 818.8
  },
  "open_unheld": [
   "a-default-matches-its-skill",
   "board-written-from-ocaml",
   "claim-and-extend-through-the-core",
   "install-without-a-version",
-  "lease-is-one-rule",
   "mac-acceptance",
   "reading-output-means-handling-failure",
   "refuse-is-the-default",
@@ -75,7 +93,9 @@
   "commit": "c9fb053fd8ae2ff394e3ff6c13402ffebf9830a1",
   "subject": "card: p8 claim and p8 extend ask the core for the lease decision and the board write, so a quiet holder gives up what it held on either path"
  },
- "working": [],
- "written": 1797163335.1,
- "written_at": "2026-12-13 12:02:15 UTC"
+ "working": [
+  "Odo"
+ ],
+ "written": 1797163368.5,
+ "written_at": "2026-12-13 12:02:48 UTC"
 }
