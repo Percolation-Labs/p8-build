@@ -1,11 +1,15 @@
 {
  "accept": "An agent reading the board in a mature project spends a dozen lines on it, not three hundred and thirty",
+ "extended": [
+  "tool-cli"
+ ],
  "id": "the-board-folds-what-is-finished",
  "module": "tool-claim",
  "owner": "Mona",
  "status": "doing",
  "surface": [
-  "tool-claim"
+  "tool-claim",
+  "tool-cli"
  ],
  "title": "p8 board folds done cards to a count, with --all to list them"
 }
