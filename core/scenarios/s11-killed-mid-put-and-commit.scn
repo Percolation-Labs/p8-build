@@ -47,5 +47,6 @@ at 68 Di land
 at 69 Di done c-d
 expect landed Cy 1
 expect landed Di 1
-expect blocked-at-most Cy 180
-expect blocked-at-most Di 180
+# Cy and Di wait for Ada's and Bo's leases to free: flow.quiet_minutes (10) of silence, plus a minute for the retry.
+expect blocked-at-most Cy 660
+expect blocked-at-most Di 660
