@@ -6,7 +6,7 @@
    "claimed": 1797181533.785,
    "last_sign_minutes_ago": 3.1,
    "machine": 0.9,
-   "minutes_in_hand": 3.6,
+   "minutes_in_hand": 3.7,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "b594226: replay of 9673a1c, same +/- lines, one context line moved by fb40d6c; running p8 verify on trunk",
@@ -21,7 +21,7 @@
     "tool-claim",
     "ci"
    ],
-   "worked": 2.7
+   "worked": 2.8
   },
   {
    "agent": "Oak",
@@ -29,7 +29,7 @@
    "claimed": 1797180430.191,
    "last_sign_minutes_ago": 4.3,
    "machine": 0.6,
-   "minutes_in_hand": 22.0,
+   "minutes_in_hand": 22.1,
    "minutes_left": null,
    "module": "board",
    "note": "project's tests on 7c90db2 in a clean worktree",
@@ -47,7 +47,7 @@
     "process",
     "tool-sync"
    ],
-   "worked": 21.4
+   "worked": 21.5
   }
  ],
  "faults": [
@@ -79,7 +79,7 @@
   "fault line: 3 needs on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 1081 minutes, past the 10 of flow.card_minutes. Asked by Noa, Rook, Vik. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Cleo on card commit-in-seconds, unclaimed for 1075 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, held by Cleo on card commit-in-seconds, unclaimed for 142 minutes, past the 10 of flow.card_minutes. Asked by Bex. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 4 needs on tools/p8lib/delivery/__init__.py, held by Cleo on card commit-in-seconds, unclaimed for 299 minutes, past the 10 of flow.card_minutes. Asked by Bex, Kai, Rook, Sky. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/__init__.py, held by Cleo on card commit-in-seconds, unclaimed for 299 minutes, past the 10 of flow.card_minutes. Asked by Bex, Kai, Rook. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Cleo on card commit-in-seconds, unclaimed for 365 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Cleo on card commit-in-seconds, unclaimed for 1114 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/surface.py, held by Cleo on card commit-in-seconds, unclaimed for 85 minutes, past the 10 of flow.card_minutes. Asked by Rue. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
@@ -90,7 +90,7 @@
   "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 42,
+  "count": 41,
   "oldest_minutes": 1125.2
  },
  "open_unheld": [
@@ -186,7 +186,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 256.4,
+   "last_sign_minutes_ago": 256.5,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -332,6 +332,6 @@
   "Tia",
   "Toby"
  ],
- "written": 1797181752.7,
- "written_at": "2026-12-13 17:09:12 UTC"
+ "written": 1797181754.9,
+ "written_at": "2026-12-13 17:09:14 UTC"
 }
