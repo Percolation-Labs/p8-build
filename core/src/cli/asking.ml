@@ -172,11 +172,11 @@ let rec attempt (p : Project.t) a ~tries =
 
 (* The one decision, and what it says to write: the cards whose lease ran out first, each once, then the ask itself. *)
 and decide p a (blob, c) ~tries =
-  let now = Unix.gettimeofday () and term = term p.config.raw_config in
+  let term = term p.config.raw_config in
   let wanted = things a c in
-  match Ground.read_board p a.worked with
-  | Error e -> prerr_endline ("p8b: could not read the board, so no lease was decided and nothing was taken: " ^ e); 1
-  | Ok (seen, holds) -> (
+  match Result.bind (Clock.now ()) (fun now -> Result.map (fun read -> (now, read)) (Ground.read_board p a.worked)) with
+  | Error e -> prerr_endline ("p8b: could not read the clock or the board, so no lease was decided and nothing was taken: " ^ e); 1
+  | Ok (now, (seen, holds)) -> (
       match Lease.ask ~step_cap_minutes:(step_cap p.config.raw_config ~term) ~now ~term_minutes:term seen ~holds ~card:a.card ~things:wanted with
       | Lease.Refused held -> refuse p a seen ~now held
       | Lease.Granted -> written p a ~tries (grant p a (blob, c) ~wanted ~now)
