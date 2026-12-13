@@ -917,24 +917,6 @@
    ]
   },
   {
-   "id": "mac-acceptance",
-   "module": "ci",
-   "title": "The release runs the acceptance on macOS against its own published package, so no platform ships uninstalled",
-   "surface": [
-    "ci"
-   ],
-   "accept": "Done when a release run installs the published macOS package on a macOS runner and core/ci/acceptance.sh prints fourteen passes there, and a release that cannot do it on a platform it holds says so"
-  },
-  {
-   "id": "install-without-a-version",
-   "module": "ci",
-   "title": "install.sh with no version installs the newest release, and the formula says which version it installs",
-   "surface": [
-    "ci"
-   ],
-   "accept": "A stranger runs sh install.sh with no arguments, or brew install p8, and gets the newest published release rather than a 404 or 0.0.2"
-  },
-  {
    "id": "the-tool-judges-its-own-modules",
    "module": "pack",
    "title": "an import inside the tool is judged against the schematic like any other",
@@ -942,33 +924,6 @@
     "pack"
    ],
    "accept": "A person reaching past a module's interface inside tools/ is told so by p8 check, with the file and the missing arrow named, exactly as in their own project"
-  },
-  {
-   "id": "a-default-matches-its-skill",
-   "module": "process",
-   "title": "a setting's default in the tool and the default its skill states are checked against each other",
-   "surface": [
-    "process"
-   ],
-   "accept": "A person reading skills/settings.md can trust that a new project starts the way it says, because a disagreement reds the trunk"
-  },
-  {
-   "id": "refuse-is-the-default",
-   "module": "tool-settings",
-   "title": "a new project starts with edit.in_place refuse, and the stories work the way the process asks",
-   "surface": [
-    "tool-settings"
-   ],
-   "accept": "A person who runs p8 init gets a project where the shared folder never holds a half-edited file, without changing a setting first"
-  },
-  {
-   "id": "where-the-macos-minutes-go",
-   "module": "ci",
-   "title": "the acceptance says what each item cost, so the four minutes on macOS are read and not guessed",
-   "surface": [
-    "ci"
-   ],
-   "accept": "A person looking at a slow release run can see which acceptance item spent the time and on what, instead of being told a theory about process costs"
   },
   {
    "id": "reading-output-means-handling-failure",
@@ -1001,12 +956,10 @@
    "accept": "the site stage of a project with 320 cards takes about a second and not 18 (38)"
   },
   {
-   "id": "the-guides-say-announce-yourself",
-   "module": "skills",
-   "title": "the guides tell an agent to announce itself and a coordinator that idle cards wake it",
+   "id": "the-acceptance-puts-its-files",
+   "module": "ci",
+   "title": "the acceptance edits through p8 open and p8 put, as a new project asks, and 0.0.12 is released",
    "surface": [
-    "skills",
-    "core",
     "ci"
    ]
   }
