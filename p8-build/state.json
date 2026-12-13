@@ -4,9 +4,9 @@
    "agent": "Tess",
    "card": "board-reads-as-types",
    "claimed": 1797164340.436,
-   "last_sign_minutes_ago": 6.3,
+   "last_sign_minutes_ago": 6.9,
    "machine": 3.7,
-   "minutes_in_hand": 21.2,
+   "minutes_in_hand": 21.8,
    "minutes_left": null,
    "module": "board",
    "note": "types built: pure tree edit, Git shell, typed sync and flashes; committing",
@@ -18,15 +18,15 @@
    "surface": [
     "board"
    ],
-   "worked": 17.4
+   "worked": 18.1
   },
   {
    "agent": "Cal",
    "card": "caps-judge-ocaml",
    "claimed": 1797164783.772,
-   "last_sign_minutes_ago": 7.0,
+   "last_sign_minutes_ago": 7.7,
    "machine": 0.0,
-   "minutes_in_hand": 13.8,
+   "minutes_in_hand": 14.4,
    "minutes_left": null,
    "module": "tool-check",
    "note": "acceptance carried out; committing",
@@ -38,15 +38,15 @@
    "surface": [
     "tool-check"
    ],
-   "worked": 13.8
+   "worked": 14.4
   },
   {
    "agent": "Gil",
    "card": "git-speaks-types",
    "claimed": 1797164797.342,
-   "last_sign_minutes_ago": 6.8,
+   "last_sign_minutes_ago": 7.4,
    "machine": 0.0,
-   "minutes_in_hand": 13.5,
+   "minutes_in_hand": 14.2,
    "minutes_left": null,
    "module": "git",
    "note": "kind variant: git + callers lease, watch, book, db, site",
@@ -64,15 +64,15 @@
     "site",
     "decisions"
    ],
-   "worked": 13.5
+   "worked": 14.2
   },
   {
    "agent": "Nell",
    "card": "install-without-a-version",
    "claimed": 1797165265.186,
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 1.0,
    "machine": 0.0,
-   "minutes_in_hand": 5.7,
+   "minutes_in_hand": 6.4,
    "minutes_left": null,
    "module": "ci",
    "note": "release flow passes on a bare origin with a stub host; acceptance next",
@@ -84,15 +84,15 @@
    "surface": [
     "ci"
    ],
-   "worked": 5.7
+   "worked": 6.4
   },
   {
    "agent": "Uri",
    "card": "put-asks-the-lease",
    "claimed": 1797164600.253,
-   "last_sign_minutes_ago": 9.3,
+   "last_sign_minutes_ago": 9.9,
    "machine": 0.0,
-   "minutes_in_hand": 16.8,
+   "minutes_in_hand": 17.5,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "stories pass with and without the core; acceptance by hand running, waiting out Ada's one-minute lease",
@@ -105,15 +105,15 @@
     "tool-delivery",
     "cli"
    ],
-   "worked": 16.8
+   "worked": 17.5
   },
   {
    "agent": "Milo",
    "card": "refuse-is-the-default",
    "claimed": 1797165373.585,
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.9,
    "machine": 0.0,
-   "minutes_in_hand": 3.9,
+   "minutes_in_hand": 4.6,
    "minutes_left": null,
    "module": "tool-settings",
    "note": "default and seven stories changed in scratch; running them",
@@ -130,13 +130,13 @@
     "skills",
     "tool"
    ],
-   "worked": 3.9
+   "worked": 4.6
   },
   {
    "agent": "Toby",
    "card": "mac-acceptance",
    "machine": 1.1,
-   "minutes_ago": 8.6,
+   "minutes_ago": 9.2,
    "minutes_in_hand": 1.2,
    "staffed": null,
    "state": "finished",
@@ -145,43 +145,44 @@
  ],
  "faults": [
   "fault line: the card board-reads-as-types has been in the hands of Tess for 21 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card caps-judge-ocaml has been in the hands of Cal for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card git-speaks-types has been in the hands of Gil for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card put-asks-the-lease has been in the hands of Uri for 16 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card caps-judge-ocaml has been in the hands of Cal for 14 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card git-speaks-types has been in the hands of Gil for 14 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card put-asks-the-lease has been in the hands of Uri for 17 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 851 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 820 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 99 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 801 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
-  "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take core/README.md --agent <you>",
+  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 802 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
+  "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 26 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take core/README.md --agent <you>",
+  "fault line: 1 need on core/packs/python/pack.py, in the module pack, which nobody holds, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take core/packs/python/pack.py --agent <you>",
   "fault line: 1 need on core/src/book/book.ml, held by Gil on card git-speaks-types, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/book/book.ml --agent <you>",
-  "fault line: 1 need on core/src/clause/clause.ml, in the module clause, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/clause/clause.ml --agent <you>",
+  "fault line: 1 need on core/src/clause/clause.ml, in the module clause, which nobody holds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/clause/clause.ml --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, held by Uri on card put-asks-the-lease, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Tess. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/cli/cli.ml, held by Uri on card put-asks-the-lease, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/cli/cli.ml --agent <you>",
   "fault line: 1 need on core/src/contract/contract.ml, in the module contract, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/contract/contract.ml --agent <you>",
-  "fault line: 1 need on core/src/db/db.ml, held by Gil on card git-speaks-types, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/db/db.ml --agent <you>",
+  "fault line: 1 need on core/src/db/db.ml, held by Gil on card git-speaks-types, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/db/db.ml --agent <you>",
   "fault line: 1 need on core/src/decisions/decisions.ml, held by Gil on card git-speaks-types, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/decisions/decisions.ml --agent <you>",
-  "fault line: 1 need on core/src/faults/faults.ml, in the module faults, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/faults/faults.ml --agent <you>",
-  "fault line: 1 need on core/src/jx/jx.ml, in the module jx, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/jx/jx.ml --agent <you>",
-  "fault line: 1 need on core/src/lease/lease.ml, held by Gil on card git-speaks-types, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/lease/lease.ml --agent <you>",
-  "fault line: 1 need on core/src/pack/pack.ml, in the module pack, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/pack/pack.ml --agent <you>",
-  "fault line: 1 need on core/src/proc/proc.ml, in the module proc, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/proc/proc.ml --agent <you>",
-  "fault line: 1 need on core/src/registry/registry.ml, in the module registry, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/registry/registry.ml --agent <you>",
-  "fault line: 1 need on core/src/schematic/schematic.ml, in the module schematic, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/schematic/schematic.ml --agent <you>",
+  "fault line: 1 need on core/src/faults/faults.ml, in the module faults, which nobody holds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/faults/faults.ml --agent <you>",
+  "fault line: 1 need on core/src/jx/jx.ml, in the module jx, which nobody holds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/jx/jx.ml --agent <you>",
+  "fault line: 1 need on core/src/lease/lease.ml, held by Gil on card git-speaks-types, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/lease/lease.ml --agent <you>",
+  "fault line: 1 need on core/src/pack/pack.ml, in the module pack, which nobody holds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/pack/pack.ml --agent <you>",
+  "fault line: 1 need on core/src/proc/proc.ml, in the module proc, which nobody holds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/proc/proc.ml --agent <you>",
+  "fault line: 1 need on core/src/registry/registry.ml, in the module registry, which nobody holds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/registry/registry.ml --agent <you>",
+  "fault line: 1 need on core/src/schematic/schematic.ml, in the module schematic, which nobody holds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/schematic/schematic.ml --agent <you>",
   "fault line: 1 need on core/src/site/site.ml, held by Gil on card git-speaks-types, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/site/site.ml --agent <you>",
-  "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stage/stage.ml --agent <you>",
-  "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
-  "fault line: 1 need on core/src/test/test.ml, in the module test, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/test/test.ml --agent <you>",
+  "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stage/stage.ml --agent <you>",
+  "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
+  "fault line: 1 need on core/src/test/test.ml, in the module test, which nobody holds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/test/test.ml --agent <you>",
   "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, held by Gil on card git-speaks-types, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/watch/watch.ml --agent <you>",
   "fault line: 1 need on skills/coordinator.md, held by Milo on card refuse-is-the-default, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take skills/coordinator.md --agent <you>",
   "fault line: 2 needs on tests/test_tool_story.py, held by Milo on card refuse-is-the-default, unclaimed for 820 minutes, past the 10 of flow.card_minutes. Asked by Joss, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, held by Milo on card refuse-is-the-default, unclaimed for 856 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
-  "fault line: 1 need on tools/p8_init.py, held by Milo on card refuse-is-the-default, unclaimed for 823 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
+  "fault line: 1 need on tools/p8_init.py, held by Milo on card refuse-is-the-default, unclaimed for 824 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, held by Cal on card caps-judge-ocaml, unclaimed for 812 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Milo on card refuse-is-the-default, unclaimed for 806 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 823 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 824 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Uri on card put-asks-the-lease, unclaimed for 30 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Uri on card put-asks-the-lease, unclaimed for 96 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Uri on card put-asks-the-lease, unclaimed for 845 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
@@ -191,7 +192,7 @@
  ],
  "needs_unclaimed": {
   "count": 42,
-  "oldest_minutes": 856.1
+  "oldest_minutes": 856.8
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -207,7 +208,7 @@
    "cards": [
     "caps-judge-ocaml"
    ],
-   "last_sign_minutes_ago": 7.0,
+   "last_sign_minutes_ago": 7.7,
    "reason": null,
    "role": null,
    "started": null,
@@ -220,7 +221,7 @@
    "cards": [
     "git-speaks-types"
    ],
-   "last_sign_minutes_ago": 6.8,
+   "last_sign_minutes_ago": 7.4,
    "reason": null,
    "role": null,
    "started": null,
@@ -233,7 +234,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.9,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -246,7 +247,7 @@
    "cards": [
     "install-without-a-version"
    ],
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 1.0,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -257,7 +258,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": -0.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -270,7 +271,7 @@
    "cards": [
     "board-reads-as-types"
    ],
-   "last_sign_minutes_ago": 6.3,
+   "last_sign_minutes_ago": 6.9,
    "reason": null,
    "role": null,
    "started": null,
@@ -283,7 +284,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 8.0,
+   "last_sign_minutes_ago": 8.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -296,7 +297,7 @@
    "cards": [
     "put-asks-the-lease"
    ],
-   "last_sign_minutes_ago": 9.3,
+   "last_sign_minutes_ago": 9.9,
    "reason": null,
    "role": null,
    "started": null,
@@ -319,6 +320,6 @@
   "Toby",
   "Uri"
  ],
- "written": 1797165609.8,
- "written_at": "2026-12-13 12:40:09 UTC"
+ "written": 1797165647.6,
+ "written_at": "2026-12-13 12:40:47 UTC"
 }
