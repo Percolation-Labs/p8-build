@@ -4,9 +4,9 @@
    "agent": "Ari",
    "card": "a-command-starts-few-gits",
    "claimed": 1797178024.239,
-   "last_sign_minutes_ago": 32.1,
+   "last_sign_minutes_ago": 32.2,
    "machine": 0.4,
-   "minutes_in_hand": 41.7,
+   "minutes_in_hand": 41.8,
    "minutes_left": null,
    "module": "tool-sync",
    "note": "gitio: blob names without hash-object, info/exclude in the one rev-parse; measuring what landing would save",
@@ -19,15 +19,15 @@
     "tool-sync",
     "tool-gitio"
    ],
-   "worked": 41.3
+   "worked": 41.4
   },
   {
    "agent": "Oak",
    "card": "core-reads-every-card-as-a-card",
    "claimed": 1797180430.191,
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.3,
    "machine": 0.0,
-   "minutes_in_hand": 1.6,
+   "minutes_in_hand": 1.7,
    "minutes_left": null,
    "module": "board",
    "note": "typing cards_at, holds and idle",
@@ -42,15 +42,15 @@
     "watch",
     "lease"
    ],
-   "worked": 1.6
+   "worked": 1.7
   },
   {
    "agent": "Lux",
    "card": "stories-declare-what-they-cover",
    "claimed": 1797179539.33,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 2.1,
-   "minutes_in_hand": 16.5,
+   "minutes_in_hand": 16.6,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "committing the tracer, the check and the surface",
@@ -69,7 +69,7 @@
     "tool-heliograph",
     "tool-jurisdiction"
    ],
-   "worked": 14.4
+   "worked": 14.5
   }
  ],
  "faults": [
@@ -89,11 +89,11 @@
   "fault line: 1 need on core/src/book/book.ml, in the module book, which nobody holds, unclaimed for 263 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/book/book.ml --agent <you>",
   "fault line: 1 need on core/src/clause/clause.ml, in the module clause, which nobody holds, unclaimed for 264 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/clause/clause.ml --agent <you>",
   "fault line: 1 need on core/src/cli/cli.ml, held by Oak on card core-reads-every-card-as-a-card, unclaimed for 263 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/cli/cli.ml --agent <you>",
-  "fault line: 2 needs on core/src/contract/contract.ml, in the module contract, which nobody holds, unclaimed for 263 minutes, past the 10 of flow.card_minutes. Asked by Kai, Vee. Take it: p8 take core/src/contract/contract.ml --agent <you>",
+  "fault line: 2 needs on core/src/contract/contract.ml, in the module contract, which nobody holds, unclaimed for 264 minutes, past the 10 of flow.card_minutes. Asked by Kai, Vee. Take it: p8 take core/src/contract/contract.ml --agent <you>",
   "fault line: 1 need on core/src/db/db.ml, in the module db, which nobody holds, unclaimed for 264 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/db/db.ml --agent <you>",
-  "fault line: 1 need on core/src/decisions/decisions.ml, in the module decisions, which nobody holds, unclaimed for 263 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/decisions/decisions.ml --agent <you>",
+  "fault line: 1 need on core/src/decisions/decisions.ml, in the module decisions, which nobody holds, unclaimed for 264 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/decisions/decisions.ml --agent <you>",
   "fault line: 1 need on core/src/dynamics, in the module core, which nobody holds, unclaimed for 212 minutes, past the 10 of flow.card_minutes. Asked by Pax. Take it: p8 take core/src/dynamics --agent <you>",
-  "fault line: 1 need on core/src/dynamics/dynamics_stage.ml, in the module dynamics, which nobody holds, unclaimed for 213 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take core/src/dynamics/dynamics_stage.ml --agent <you>",
+  "fault line: 1 need on core/src/dynamics/dynamics_stage.ml, in the module dynamics, which nobody holds, unclaimed for 214 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take core/src/dynamics/dynamics_stage.ml --agent <you>",
   "fault line: 1 need on core/src/faults/faults.ml, in the module faults, which nobody holds, unclaimed for 264 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/faults/faults.ml --agent <you>",
   "fault line: 1 need on core/src/git/git.ml, in the module git, which nobody holds, unclaimed for 214 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take core/src/git/git.ml --agent <you>",
   "fault line: 1 need on core/src/jx/jx.ml, in the module jx, which nobody holds, unclaimed for 264 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/jx/jx.ml --agent <you>",
@@ -109,8 +109,8 @@
   "fault line: 1 need on core/src/test/test.ml, in the module test, which nobody holds, unclaimed for 264 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/test/test.ml --agent <you>",
   "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 211 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on core/src/types, in the module core, which nobody holds, unclaimed for 212 minutes, past the 10 of flow.card_minutes. Asked by Pax. Take it: p8 take core/src/types --agent <you>",
-  "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 197 minutes, past the 10 of flow.card_minutes. Asked by Rho. Take it: p8 take core/types/card.types --agent <you>",
-  "fault line: 1 need on skills/coordinator.md, in the module skills, which nobody holds, unclaimed for 273 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take skills/coordinator.md --agent <you>",
+  "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 198 minutes, past the 10 of flow.card_minutes. Asked by Rho. Take it: p8 take core/types/card.types --agent <you>",
+  "fault line: 1 need on skills/coordinator.md, in the module skills, which nobody holds, unclaimed for 274 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take skills/coordinator.md --agent <you>",
   "fault line: 1 need on skills/packs/ocaml.md, in the module skills, which nobody holds, unclaimed for 244 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take skills/packs/ocaml.md --agent <you>",
   "fault line: 1 need on tests/story_kit.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 207 minutes, past the 10 of flow.card_minutes. Asked by Ash. Take it: p8 take tests/story_kit.py --agent <you>",
   "fault line: 3 needs on tests/test_tool_story.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 1068 minutes, past the 10 of flow.card_minutes. Asked by Joss, Kai, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
@@ -118,8 +118,8 @@
   "fault line: 1 need on tests/tool-claim/test_needs_story.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 184 minutes, past the 10 of flow.card_minutes. Asked by Sky. Take it: p8 take tests/tool-claim/test_needs_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 1104 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 1 need on tools/p8_init.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 1072 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/check/__init__.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 1060 minutes, past the 10 of flow.card_minutes. Asked by Noa, Rook, Vik. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 1054 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/check/__init__.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 1061 minutes, past the 10 of flow.card_minutes. Asked by Noa, Rook, Vik. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 1055 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 184 minutes, past the 10 of flow.card_minutes. Asked by Sky. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 122 minutes, past the 10 of flow.card_minutes. Asked by Bex. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 1072 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
@@ -138,7 +138,7 @@
  ],
  "needs_unclaimed": {
   "count": 72,
-  "oldest_minutes": 1104.8
+  "oldest_minutes": 1104.9
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -155,7 +155,7 @@
    "cards": [
     "a-command-starts-few-gits"
    ],
-   "last_sign_minutes_ago": 32.1,
+   "last_sign_minutes_ago": 32.2,
    "reason": null,
    "role": null,
    "started": null,
@@ -168,7 +168,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 185.1,
+   "last_sign_minutes_ago": 185.2,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -181,7 +181,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 209.3,
+   "last_sign_minutes_ago": 209.4,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -194,7 +194,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 201.7,
+   "last_sign_minutes_ago": 201.8,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -207,7 +207,7 @@
    "cards": [
     "stories-declare-what-they-cover"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -220,7 +220,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 235.8,
+   "last_sign_minutes_ago": 235.9,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -233,7 +233,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 36.8,
+   "last_sign_minutes_ago": 36.9,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -246,7 +246,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 236.0,
+   "last_sign_minutes_ago": 236.1,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -259,7 +259,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.3,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -272,7 +272,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 211.9,
+   "last_sign_minutes_ago": 212.0,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -285,7 +285,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 170.8,
+   "last_sign_minutes_ago": 170.9,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -309,7 +309,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 160.6,
+   "last_sign_minutes_ago": 160.7,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -322,7 +322,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 9.5,
+   "last_sign_minutes_ago": 9.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -335,7 +335,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 136.0,
+   "last_sign_minutes_ago": 136.1,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -361,7 +361,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 128.2,
+   "last_sign_minutes_ago": 128.3,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -371,8 +371,8 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "6e27aa277835599a3449e03ad7376956d3d36f77",
-  "subject": "trunk: the check of the board's objects is clause TRK-7, and TRK-6 is again the clause that the trace's gate runs with Git's repository environment cleared"
+  "commit": "c24714db0de4af68ede71c33389df4ac14ed8520",
+  "subject": "process: every story says on its first line the modules it proves, and the story of the whole tool loses the arrows that only said what it covered"
  },
  "working": [
   "Lux",
@@ -380,6 +380,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797180528.1,
- "written_at": "2026-12-13 16:48:48 UTC"
+ "written": 1797180532.9,
+ "written_at": "2026-12-13 16:48:52 UTC"
 }
