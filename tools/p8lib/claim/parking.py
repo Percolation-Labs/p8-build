@@ -53,7 +53,7 @@ def left_open(card: str) -> list[str]:
             % (len(book), space(card))] if book else []
 
 def taken_over(by: str, h: Hold, now: float) -> bool:
-    """Hand back a card whose holder has been silent past flow.lease_minutes, because the next agent wants one of its
+    """Hand back a card whose holder has been quiet past flow.quiet_minutes, because the next agent wants one of its
     modules. A lease is taken when somebody needs it, never on a timer: an agent that is still working keeps its card
     however long it has had it, and one that has stopped does not hold a module for good."""
     if not expired(h, now):
@@ -62,7 +62,7 @@ def taken_over(by: str, h: Hold, now: float) -> bool:
     if c is None or c.get("status") != "doing":
         return False
     quiet = silent_minutes(h.holder, h.card, now)
-    why = ("its lease ran out: %s was silent on it for %d minutes, past the %d of flow.lease_minutes, as far as this machine can "
+    why = ("its lease ran out: %s was silent on it for %d minutes, past the %d of flow.quiet_minutes, as far as this machine can "
            "see, and %s wanted the module %s" % (h.holder, quiet or 0, lease_term(), by, h.module))
     back = {"held_by": h.holder, "by": by, "why": why, "silent_minutes": quiet, "step": None, "of": None, "note": None}
     c[BACK], c["status"], c["owner"] = back, "open", None

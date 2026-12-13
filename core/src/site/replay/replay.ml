@@ -49,7 +49,7 @@ let says ~term (i : instance) (st : step) =
       Printf.sprintf "The last sign of %s on %s: %s. From here it says nothing on that card, holding %s." (agent st) i.card
         (Git.kind_name k) (listed st.nodes)
   | Lease_ran_out ->
-      Printf.sprintf "%s has been silent on %s for %d minutes, flow.lease_minutes: its lease on %s runs out. Nothing is recorded at this moment."
+      Printf.sprintf "%s has been silent on %s for %d minutes, flow.quiet_minutes: its lease on %s runs out. Nothing is recorded at this moment."
         i.holder i.card term (listed st.nodes)
   | Refused r -> refused_says ~term i r
   | Released r -> released_says i st r

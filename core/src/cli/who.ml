@@ -26,6 +26,6 @@ let run (p : Project.t) paths =
   match (Clock.now (), Ground.read_board p []) with
   | Error e, _ | _, Error e -> prerr_endline ("p8b: could not read the clock or the board, so nobody's hold is known: " ^ e); 1
   | Ok now, Ok (seen, holds) ->
-      let step_cap_minutes = Asking.step_cap p.config.raw_config ~term in
+      let step_cap_minutes = Asking.step_cap p.config.raw_config in
       List.iter (fun path -> print_endline (Jx.to_line (line ~now path (answer ~step_cap_minutes seen ~now ~term_minutes:term ~holds path)))) paths;
       0

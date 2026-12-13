@@ -15,6 +15,7 @@ from p8lib.settings import verify_mode
 from p8lib.claim.cheaply import refuse_cheaply, verifying
 from p8lib.claim.holding import solely_held
 from p8lib.claim.joining import open_join
+from p8lib.heliograph import beating
 
 def changed_in(groups: dict[str, list[Change]]) -> list[str]:
     """Every changed file of the project, read off the one look at the folder a command takes. A command asks the
@@ -97,6 +98,13 @@ def cmd_commit(a: Args) -> None:
     mine = taken(a, card)
     before = tip("HEAD") or ZERO
     new = built(mine, spec(a), a.agent, before)  # the trunk does not move until the record names what moves it
+    with beating(a.agent, a.card, "verifying a commit"):  # a verification takes minutes, and the holder is not quiet
+        landed_on(a, card, mine, before, new)
+    open_join(a, mine)
+
+def landed_on(a: Args, card: Card, mine: list[str], before: str, new: str) -> None:
+    """Verify the commit with no lock held, then hold the trunk still only to move it, verifying again when what
+    landed meanwhile meets it."""
     while True:
         if verifying(a):
             v = verified(a.agent, new, a.card)
@@ -109,7 +117,6 @@ def cmd_commit(a: Args) -> None:
                 landed(a, moved, now, mine, waited)
                 break
         before, new = now, moved
-    open_join(a, mine)
 
 def taken(a: Args, card: Card) -> list[str]:
     """The files this commit takes, read off one look at the folder, after the cheapest checks they must pass."""

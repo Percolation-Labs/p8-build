@@ -50,9 +50,10 @@ let parse args =
   if get "agent" = "" then Error "say who asks: --agent <name>"
   else Ok ((if get "project" = "" then "." else get "project"), { card; agent = get "agent"; want; worked; state_by = every "state-by" opts })
 
-let term config = match Jx.int_opt (Jx.field config "flow") "lease_minutes" with Some n when n > 0 -> n | _ -> 25
+(* [flow.quiet_minutes]: how long a holder may be quiet before it counts as stopped and its leases free, 10 when unset. *)
+let term config = match Jx.int_opt (Jx.field config "flow") "quiet_minutes" with Some n when n > 0 -> n | _ -> 10
 
-let step_cap config ~term = match Jx.int_opt (Jx.field config "flow") "step_cap_minutes" with Some n when n > 0 -> n | _ -> 4 * term
+let step_cap config = match Jx.int_opt (Jx.field config "flow") "step_cap_minutes" with Some n when n > 0 -> n | _ -> 100
 
 let refusal = Asking_words.refusal
 
@@ -183,7 +184,7 @@ and decide p a (blob, c) ~tries =
   match Result.bind (Clock.now ()) (fun now -> Result.map (fun read -> (now, read)) (Ground.read_board p a.worked)) with
   | Error e -> prerr_endline ("p8b: could not read the clock or the board, so no lease was decided and nothing was taken: " ^ e); 1
   | Ok (now, (seen, holds)) -> (
-      match Lease.ask ~step_cap_minutes:(step_cap p.config.raw_config ~term) ~now ~term_minutes:term seen ~holds ~card:a.card ~things:wanted with
+      match Lease.ask ~step_cap_minutes:(step_cap p.config.raw_config) ~now ~term_minutes:term seen ~holds ~card:a.card ~things:wanted with
       | Lease.Refused held -> refuse p a seen ~now held
       | Lease.Granted -> written p a ~tries (grant p a (blob, c) ~wanted ~now)
       | Lease.Taken_over taken ->

@@ -114,12 +114,12 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
 
 def quiet_on_another_clone(tmp_path) -> None:
     """LEASE-4, part of the one-holder story: an open asks for a file through the same decision as a claim, so a
-    holder silent past flow.lease_minutes gives it up to an extend on another clone at once, and a holder still heard
+    holder quiet past flow.quiet_minutes gives it up to an extend on another clone at once, and a holder still heard
     from keeps it. Where the core came with the tool it also closes the silent card whose work is in (CLI-2) and says
     when a running lease runs out (CLI-3). With LEASE-7, the holder whose card was taken is told so on its next command
     on that card, and to whom."""
     a = designed(os.path.join(str(tmp_path), "two"), "store,orders,api", origin=True)
-    p8(a, "set", "flow.lease_minutes", "1")
+    p8(a, "set", "flow.quiet_minutes", "1")
     git(a, "commit", "-q", "-am", "a lease of one minute"); git(a, "push", "-q", "--no-verify", "origin", "main")
     p8(a, "init-board")
     core = subprocess.run([sys.executable, "-c", CORE], cwd=a, capture_output=True, text=True, env=ENV).stdout.strip() == "True"

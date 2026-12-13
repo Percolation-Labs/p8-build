@@ -57,8 +57,8 @@ let refusal_tests () =
   check "HOLD-8 who holds a file is what the lease decides for an open of it: held with its minutes, lapsed once its lease ran out, free when nobody has it"
     (held "src/store/store.ml" = Who.Held { hold; left = Some 15. } && held "src/store/other.ml" = Who.Free
      && Who.answer seen ~now:6000. ~term_minutes:25 ~holds:[ hold ] "src/store/store.ml" = Who.Lapsed hold);
-  check "flow.lease_minutes is read, 25 when it is not a positive whole number"
-    (Asking.term (`Assoc [ ("flow", `Assoc [ ("lease_minutes", `Int 1) ]) ]) = 1 && Asking.term (`Assoc []) = 25)
+  check "flow.quiet_minutes is read, 10 when it is not a positive whole number"
+    (Asking.term (`Assoc [ ("flow", `Assoc [ ("quiet_minutes", `Int 1) ]) ]) = 1 && Asking.term (`Assoc []) = 10)
 
 (* A project in a scratch repository with one open card, its origin at [url]: the folder. *)
 let project_at url =

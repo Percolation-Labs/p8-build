@@ -28,6 +28,15 @@ You share one working directory and one trunk with other agents. Nobody has a pr
   `p8 need <path> --agent <you> --why "<one sentence>"`
   and then work around it or take other work. Do not make the change. That request is how the system learns the drawing is wrong.
 
+## Staying heard
+
+A holder that gives no sign on its card for `flow.quiet_minutes` (10) counts as stopped: its file and contract leases free for the next agent that asks, and its put files stay kept under its card.
+
+- Every `p8` command you give is a sign. The long ones (`p8 commit`, `p8 verify`, `p8 pr`, `p8 follow`) beat every 45 seconds while they run, and so does a `p8b` stage you run with `--agent <you> --card <card>`, as `p8b scenarios --agent <you> --card <card>`.
+- Before a long think with no command running (reading, designing, a long edit), declare the step and how long it will take:
+  `p8 progress <card> --agent <you> --step K --of N --note "<what>" --minutes M`
+  The declared step holds your leases until those minutes have passed, up to `flow.step_cap_minutes`, however quiet you are. Declare again if it runs longer.
+
 ## Holding a module others depend on
 
 - Before you publish or change an interface, read the needs addressed to your module: `p8 hear --kind need --last 30`. Each one is a requirement from an agent that will build against you.

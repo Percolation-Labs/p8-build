@@ -88,7 +88,7 @@ def extend_through(p8b: str, a: Args) -> None:
 def cmd_extend(a: Args) -> None:
     """Grow the surface of a card you hold by one module. It takes a module, never a path. It is granted at once
     when no other card in someone's hands has that module, and refused while one holds it on a lease that still runs,
-    with who holds it. It asks through the same decision as a claim, so a holder silent past flow.lease_minutes gives
+    with who holds it. It asks through the same decision as a claim, so a holder quiet past flow.quiet_minutes gives
     the module up at once; where the core came with the tool, the core decides and writes. Either way it is recorded:
     an extension is a boundary that was drawn too small."""
     sha, card = held_card(a.card, a.agent)
