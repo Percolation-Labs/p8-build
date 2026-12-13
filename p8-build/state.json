@@ -57,22 +57,11 @@
   {
    "agent": "Ivo",
    "card": "stories-run-the-tool-cheaply",
-   "claimed": 1797183655.742,
-   "last_sign_minutes_ago": 0.0,
    "machine": 1.4,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 7.7,
-   "minutes_left": null,
-   "module": "tool-stories",
-   "note": "db976fc verified; closing",
-   "of": 4,
-   "reason": "its need on tools/p8lib/gitio/__init__.py is unanswered",
    "staffed": 0.0,
-   "state": "working",
-   "step": 4,
-   "surface": [
-    "tool-stories",
-    "tool"
-   ],
+   "state": "finished",
    "worked": 6.3
   }
  ],
@@ -90,7 +79,7 @@
   "fault line: 1 need on tools/p8lib/claim/asking.py, held by Vale on card a-lease-holds-files, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, held by Vale on card a-lease-holds-files, unclaimed for 34 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, held by Vale on card a-lease-holds-files, unclaimed for 26 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 10,
@@ -154,7 +143,7 @@
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Lin",
@@ -291,7 +280,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 220.4,
+   "last_sign_minutes_ago": 220.5,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -367,7 +356,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 188.0,
+   "last_sign_minutes_ago": 188.1,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -381,12 +370,11 @@
   "subject": "scenario: p8b scenarios runs scripted agents, each on its own clone of a shared bare origin, against the real p8 and p8b, and writes each scenario's metrics and invariants"
  },
  "working": [
-  "Ivo",
   "Quin",
   "Rook",
   "Toby",
   "Vale"
  ],
- "written": 1797184119.4,
+ "written": 1797184119.6,
  "written_at": "2026-12-13 17:48:39 UTC"
 }
