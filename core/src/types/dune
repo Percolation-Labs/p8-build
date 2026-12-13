@@ -15,3 +15,11 @@
   (progn
    (with-stdout-to event_types.ml (run %{exe:../../types/p8types.exe} ocaml-ml %{deps}))
    (with-stdout-to event_types.mli (run %{exe:../../types/p8types.exe} ocaml-mli %{deps})))))
+
+(rule
+ (targets flash_types.ml flash_types.mli)
+ (deps ../../types/flash.types)
+ (action
+  (progn
+   (with-stdout-to flash_types.ml (run %{exe:../../types/p8types.exe} ocaml-ml %{deps}))
+   (with-stdout-to flash_types.mli (run %{exe:../../types/p8types.exe} ocaml-mli %{deps})))))
