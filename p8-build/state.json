@@ -4,9 +4,9 @@
    "agent": "Dee",
    "card": "dynamics-are-claims",
    "claimed": 1797167033.714,
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.9,
    "machine": 0.0,
-   "minutes_in_hand": 14.5,
+   "minutes_in_hand": 14.6,
    "minutes_left": null,
    "module": "dynamics",
    "note": "acceptance carried out on the real board and a planted history; closing",
@@ -18,7 +18,7 @@
    "surface": [
     "dynamics"
    ],
-   "worked": 14.5
+   "worked": 14.6
   },
   {
    "agent": "Ash",
@@ -82,7 +82,7 @@
    "agent": "Pax",
    "card": "surfaces-can-be-played",
    "machine": 0.0,
-   "minutes_ago": 1.6,
+   "minutes_ago": 1.7,
    "minutes_in_hand": 10.4,
    "staffed": 7.9,
    "state": "finished",
@@ -91,7 +91,7 @@
  ],
  "faults": [
   "fault line: the card dynamics-are-claims has been in the hands of Dee for 14 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card luck-with-a-watchdog has been in the hands of Ash for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card luck-with-a-watchdog has been in the hands of Ash for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card working-renews-the-lease has been in the hands of Lin for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -120,7 +120,7 @@
   "fault line: 1 need on core/src/schematic/schematic.ml, in the module schematic, which nobody holds, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/schematic/schematic.ml --agent <you>",
   "fault line: 1 need on core/src/site/site.ml, in the module site, which nobody holds, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/site/site.ml --agent <you>",
   "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stage/stage.ml --agent <you>",
-  "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
+  "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
   "fault line: 1 need on core/src/test/test.ml, in the module test, which nobody holds, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/test/test.ml --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, which nobody holds, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/watch/watch.ml --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 33 minutes, past the 10 of flow.card_minutes. Asked by Nell. Take it: p8 take docs/hosts/github.md --agent <you>",
@@ -143,8 +143,8 @@
   "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 75,
-  "oldest_minutes": 894.4
+  "count": 74,
+  "oldest_minutes": 894.5
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -173,7 +173,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.9,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -186,7 +186,7 @@
    "cards": [
     "edges-have-kinds"
    ],
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -212,7 +212,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 25.4,
+   "last_sign_minutes_ago": 25.5,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -238,7 +238,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1.5,
+   "last_sign_minutes_ago": 1.6,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -281,6 +281,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797167906.2,
- "written_at": "2026-12-13 13:18:26 UTC"
+ "written": 1797167909.8,
+ "written_at": "2026-12-13 13:18:29 UTC"
 }
