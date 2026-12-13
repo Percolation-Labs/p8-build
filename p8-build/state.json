@@ -1,41 +1,52 @@
 {
  "agents": [
   {
+   "agent": "coord2",
+   "card": "a-message-wakes-its-coordinator",
+   "claimed": 1797160903.416,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "process",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.1,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "process",
+    "core",
+    "cli",
+    "git",
+    "skills"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "Kit",
    "card": "a-refusal-says-whose-fault",
    "machine": 1.2,
-   "minutes_ago": 8.0,
+   "minutes_ago": 8.1,
    "minutes_in_hand": 5.5,
    "staffed": 736.7,
    "state": "finished",
    "worked": 4.3
-  },
-  {
-   "agent": "coord2",
-   "card": "the-readme-names-what-the-schematic-holds",
-   "machine": 0.7,
-   "minutes_ago": 6.1,
-   "minutes_in_hand": 1.2,
-   "staffed": 0.1,
-   "state": "finished",
-   "worked": 0.5
   }
  ],
  "faults": [
-  "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card a-message-wakes-its-coordinator is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card install-without-a-version is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card mac-acceptance is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card the-board-has-a-cap is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card where-the-macos-minutes-go is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 1175 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 772 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/rules.json, in the module process, which nobody holds, unclaimed for 1070 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 4 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 976 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Kit, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 722 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
+  "fault line: 2 needs on .p8/rules.json, held by coord2 on card a-message-wakes-its-coordinator, unclaimed for 1071 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 4 needs on .p8/schematic.json, held by coord2 on card a-message-wakes-its-coordinator, unclaimed for 976 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Kit, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on README.md, held by coord2 on card a-message-wakes-its-coordinator, unclaimed for 723 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
   "fault line: 3 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 912 minutes, past the 10 of flow.card_minutes. Asked by Joss, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tests/tool-claim/test_claim_story.py, in the module tool-claim, which nobody holds, unclaimed for 20 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tests/tool-claim/test_claim_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 777 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
@@ -54,11 +65,10 @@
  ],
  "needs_unclaimed": {
   "count": 35,
-  "oldest_minutes": 1175.5
+  "oldest_minutes": 1175.6
  },
  "open_unheld": [
   "a-default-matches-its-skill",
-  "a-message-wakes-its-coordinator",
   "install-without-a-version",
   "mac-acceptance",
   "reading-output-means-handling-failure",
@@ -75,7 +85,9 @@
   "commit": "f485b22764f36e1a3f9175e5d406103f4a79d17a",
   "subject": "card: a message written to the board from any machine wakes the coordinator it is for"
  },
- "working": [],
- "written": 1797160900.0,
- "written_at": "2026-12-13 11:21:39 UTC"
+ "working": [
+  "coord2"
+ ],
+ "written": 1797160903.4,
+ "written_at": "2026-12-13 11:21:43 UTC"
 }
