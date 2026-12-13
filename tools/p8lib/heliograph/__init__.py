@@ -1,10 +1,12 @@
 """Heliograph: say and hear on the record channel, and flashes on the signal channel that are not kept."""
 from __future__ import annotations
 
-import json, os, sys, time
+import json, os, subprocess, sys, threading, time
+from contextlib import contextmanager
+from typing import Iterator
 from dataclasses import fields
 
-from p8lib.gitio import Args, Json, PROJECT, ZERO, git, identity, new_tree, now, tip
+from p8lib.gitio import ENTRY, Args, Json, PROJECT, ZERO, git, identity, new_tree, now, tip
 from p8lib.record import events, held_card, publish, typed
 from p8lib.types import codec
 from p8lib.types.event import Event as BoardEvent, EventProgress
@@ -68,6 +70,23 @@ def signal(agent: str, card: str, step: int, of: int, note: str) -> None:
                 git("push", "-q", "--force", "origin", NOW + ":" + NOW, check=False)
             return
         time.sleep(0.02)
+
+BEAT_SECS = 45.0  # how often a long command flashes again, well inside the 10 minutes of flow.quiet_minutes
+
+@contextmanager
+def beating(agent: str, card: str, note: str) -> Iterator[None]:
+    """Flash this agent's card again every BEAT_SECS while a long command runs, so a holder that is working never
+    counts as quiet. The flash keeps the step the agent last gave; each beat is a p8 progress of its own process."""
+    said = flashes_at(tip(NOW)).get("%s/%s.json" % (PROJECT, agent), ("", {}))[1]
+    step, of = (said["step"], said["of"]) if said.get("card") == card else (1, 1)
+    line = [sys.executable, ENTRY, "progress", card, "--agent", agent, "--step", str(step), "--of", str(of), "--note", note]
+    done = threading.Event()
+    beats = threading.Thread(target=lambda: [subprocess.run(line, capture_output=True) for _ in iter(lambda: done.wait(BEAT_SECS), True)], daemon=True)
+    beats.start()
+    try:
+        yield
+    finally:
+        done.set()
 
 def sayable() -> dict[str, set[str]]:
     """The kinds p8 say can put on the record, with the fields of each: every case of the type Event that is words

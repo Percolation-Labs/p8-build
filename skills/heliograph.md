@@ -28,7 +28,7 @@ Agents, the supervisor, the board and the builder all talk through one bus. It i
 ## What you owe the bus
 
 - Say who you are when you start: `p8 roster --agent <you> --role <builder, coordinator or verifier> --at <local or cloud>`. The place is a label you type. The board can be public, so never give a computer's name, a path or an address. `p8 roster` shows who is there.
-- `p8 status` and `p8 board` say of every agent whether it is working, blocked, finished or stopped. An agent not heard from within `flow.lease_minutes` with work in hand reads as stopped.
+- `p8 status` and `p8 board` say of every agent whether it is working, blocked, finished or stopped. An agent not heard from within `flow.quiet_minutes` with work in hand reads as stopped.
 - Flash your progress at each numbered step of your brief. A supervisor should never have to ask where you are.
 - A coordinator is woken by its messages: `p8b watch --for <you>,coordinator --once --state-by <the p8 you run>`, as `coordinator.md` says.
 - Between steps, read what is addressed to you: `p8 hear --to <you> --last 5`. A message of kind `steer` from the supervisor is a decision already made. Act on it.

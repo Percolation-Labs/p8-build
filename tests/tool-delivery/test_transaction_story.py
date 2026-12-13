@@ -104,10 +104,10 @@ def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
 
 def quiet_on_another_clone(tmp_path) -> None:
     """LEASE-5, part of the transaction story: p8 open asks for a file through the same decision as a claim, so a
-    holder silent past flow.lease_minutes on another clone gives it up on that one open.
+    holder quiet past flow.quiet_minutes on another clone gives it up on that one open.
     With TXN-18: p8 open follows the trunk on origin first wherever it changed a file being opened, so the copy is never a stale base."""
     a = designed(os.path.join(str(tmp_path), "two"), "store,orders", origin=True)
-    p8(a, "set", "flow.lease_minutes", "1")
+    p8(a, "set", "flow.quiet_minutes", "1")
     git(a, "commit", "-q", "-am", "a lease of one minute"); git(a, "push", "-q", "--no-verify", "origin", "main")
     p8(a, "init-board")
     subprocess.run([sys.executable, "-c", SILENT], cwd=a, capture_output=True, text=True, env=ENV, check=True)

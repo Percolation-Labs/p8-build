@@ -1183,7 +1183,7 @@
    "about": "read from .p8/config.json, its default and choices kept by tool-settings"
   },
   {
-   "id": "setting flow.lease_minutes",
+   "id": "setting flow.quiet_minutes",
    "owner": "tool-settings",
    "about": "read from .p8/config.json, its default and choices kept by tool-settings"
   },
@@ -1706,12 +1706,12 @@
   },
   {
    "from": "cli",
-   "to": "setting flow.lease_minutes",
+   "to": "setting flow.quiet_minutes",
    "does": "read"
   },
   {
    "from": "tool-claim",
-   "to": "setting flow.lease_minutes",
+   "to": "setting flow.quiet_minutes",
    "does": "read"
   },
   {
@@ -1806,12 +1806,12 @@
   },
   {
    "from": "site",
-   "to": "setting flow.lease_minutes",
+   "to": "setting flow.quiet_minutes",
    "does": "read"
   },
   {
    "from": "dynamics",
-   "to": "setting flow.lease_minutes",
+   "to": "setting flow.quiet_minutes",
    "does": "read"
   },
   {

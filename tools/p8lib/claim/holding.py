@@ -16,15 +16,16 @@ def held_elsewhere(cid: str, modules: list[str], cards: dict[str, Card]) -> list
             if k != cid and c.get("status") == "doing" and m in c.get("surface", [])]
 
 def lease_term() -> int:
-    """The minutes an agent may be silent before the lease its card holds may be taken: flow.lease_minutes."""
-    found: object = raw_config().get("flow", {}).get("lease_minutes", 25)
-    return found if isinstance(found, int) and found > 0 else 25
+    """The minutes an agent may be quiet before it counts as stopped and the leases its card holds free:
+    flow.quiet_minutes."""
+    found: object = raw_config().get("flow", {}).get("quiet_minutes", 10)
+    return found if isinstance(found, int) and found > 0 else 10
 
 def step_cap() -> int:
-    """The longest a declared step holds a lease, in minutes from when it was declared: flow.step_cap_minutes, four
-    times flow.lease_minutes when the project does not set it."""
+    """The longest a declared step holds a lease, in minutes from when it was declared: flow.step_cap_minutes,
+    100 when the project does not set it, so a declared step outlasts many quiet periods."""
     found: object = raw_config().get("flow", {}).get("step_cap_minutes")
-    return found if isinstance(found, int) and found > 0 else 4 * lease_term()
+    return found if isinstance(found, int) and found > 0 else 100
 
 def stepping(h: Hold, now: float) -> bool:
     """Whether the holder is inside a step it declared on that card, which holds the lease up to step_cap."""
@@ -32,7 +33,7 @@ def stepping(h: Hold, now: float) -> bool:
     return step is not None and now < step[0] + 60 * min(step[1], step_cap())
 
 def expired(h: Hold, now: float) -> bool:
-    """Whether a lease may be taken: its holder has been silent on that card past flow.lease_minutes, and the last
+    """Whether a lease may be taken: its holder has been silent on that card past flow.quiet_minutes, and the last
     step it declared there has passed. A card being worked on, by any command on it or a flash, is never expired
     however long it has been in hand."""
     quiet = silent_minutes(h.holder, h.card, now)

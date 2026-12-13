@@ -1,5 +1,5 @@
 let term_minutes config =
-  match Jx.int_opt (Jx.field config "flow") "lease_minutes" with Some n when n > 0 -> n | Some _ | None -> 25
+  match Jx.int_opt (Jx.field config "flow") "quiet_minutes" with Some n when n > 0 -> n | Some _ | None -> 10
 
 let when_ t =
   let g = Unix.gmtime t in

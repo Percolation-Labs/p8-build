@@ -175,10 +175,10 @@ let trunk_json i =
       ("merges", `Int (List.fold_left (fun n e -> n + covered e) 0 i.trunk_builds));
       ("breaks", `Int (count (fun (e : Git.event) -> Jx.bool e.json "broke") i.trunk_builds)) ]
 
-(* [flow.lease_minutes] as the settings hold it, 25 when they do not. Asking.term reads it the same way for the tool;
+(* [flow.quiet_minutes] as the settings hold it, 10 when they do not. Asking.term reads it the same way for the tool;
    the site may not use cli, so the reading belongs in Schematic, where a need asks for it. *)
 let term_minutes (config : Schematic.config) =
-  match Jx.int_opt (Jx.field config.raw_config "flow") "lease_minutes" with Some n when n > 0 -> n | Some _ | None -> 25
+  match Jx.int_opt (Jx.field config.raw_config "flow") "quiet_minutes" with Some n when n > 0 -> n | Some _ | None -> 10
 
 let motifs_json i =
   let term_minutes = term_minutes i.config in

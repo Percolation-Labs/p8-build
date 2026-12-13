@@ -14,7 +14,7 @@ def current(named: dict[str, Identity], name: str) -> str:
     return named[name].name if name in named else name
 
 def silent(minutes: float | None) -> bool:
-    """Whether an agent has stopped: no sign of it at all, or none within flow.lease_minutes, when its lease ends too."""
+    """Whether an agent has stopped: no sign of it at all, or none within flow.quiet_minutes, when its lease ends too."""
     return minutes is None or minutes > lease_term()
 
 def with_cards(held: list[Row]) -> Row:

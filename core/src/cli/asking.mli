@@ -19,11 +19,12 @@ val usage : (string * string) list
 (** Pure. Each of the four commands with one line of help. *)
 
 val term : Jx.t -> int
-(** Pure. [flow.lease_minutes] from the settings as read, 25 when it is missing or not a positive whole number. *)
+(** Pure. [flow.quiet_minutes] from the settings as read: how long a holder may be quiet before it counts as stopped
+    and its leases free; 10 when it is missing or not a positive whole number. *)
 
-val step_cap : Jx.t -> term:int -> int
+val step_cap : Jx.t -> int
 (** Pure. [flow.step_cap_minutes] from the settings as read: the longest a declared step holds a lease, in minutes from
-    when it was declared; four times the term when it is missing or not a positive whole number. *)
+    when it was declared; 100 when it is missing or not a positive whole number. *)
 
 val refusal : Lease.seen -> now:float -> Lease.hold * float option -> string
 (** Pure. {!Asking_words.refusal}. *)

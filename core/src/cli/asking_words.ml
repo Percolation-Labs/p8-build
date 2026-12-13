@@ -44,7 +44,7 @@ let refusal seen ~now ((h : Lease.hold), left) =
 let back (a : ask) (seen : Lease.seen) ~now ~term (h : Lease.hold) outcome : Card_types.handback =
   let quiet = Option.map (fun t -> (now -. t) /. 60.) (Lease.last_heard seen ~holder:h.holder ~card:h.card) in
   let flash = List.find_opt (fun (f : Flash_types.flash) -> f.agent = h.holder && f.card = h.card) seen.flashes in
-  let silent = sprintf "%s was silent on it for %s, past the %d of flow.lease_minutes" h.holder (minutes (truncate (Option.value quiet ~default:0.))) term in
+  let silent = sprintf "%s was silent on it for %s, past the %d of flow.quiet_minutes" h.holder (minutes (truncate (Option.value quiet ~default:0.))) term in
   let wanted = sprintf "%s wanted %s" a.agent (thing_words h.thing) in
   let why =
     match outcome with

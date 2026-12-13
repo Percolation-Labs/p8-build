@@ -3,16 +3,21 @@ its next command, with its scratch copies intact."""
 from __future__ import annotations
 
 import sys, time
+from contextlib import contextmanager, nullcontext
+from typing import ContextManager, Iterator
 
 from p8lib.gitio import Args, Json
 from p8lib.record import Card, all_cards
 from p8lib.sync import sync
-from p8lib.heliograph import signal, signals
+from p8lib.heliograph import beating, signal, signals
 from p8lib.delivery.scratch import ledger, space
 from p8lib.claim.holding import lease_term
 
 WORK = ("open", "try", "drop", "put", "commit", "test")  # the commands that work on a card, and so renew its lease
 ON_A_CARD = WORK + ("progress", "extend", "done")         # the commands an agent gives on a card it believes it holds
+FLASHES = ("progress", "extend", "done", "hand-back")      # the commands that give their own sign, or end the holding
+LONG = {"verify": "verifying a commit", "pr": "delivering a pull request", "follow": "following the trunk"}
+# the long commands that beat every heliograph.BEAT_SECS while they run; p8 commit beats inside, around its verify
 
 def card_of(a: Args, cards: dict[str, Card]) -> str | None:
     """The card a command works on: the one it names, or for p8 test the card that holds the module, the agent's own
@@ -67,6 +72,13 @@ def told_it_was_taken(a: Args, cid: str, c: Card, cards: dict[str, Card]) -> Non
     print(how_to_go_on(a.agent, cid, c, cards))
     sys.exit(3)
 
+def own_card(agent: str, cards: dict[str, Card]) -> str | None:
+    """The card a command that names none is a sign on: the card the agent flashed last if it still holds it, else
+    the first card it holds, else none."""
+    held = [cid for cid, c in sorted(cards.items()) if c.get("owner") == agent and c.get("status") == "doing"]
+    last = signals().get(agent, {}).get("card")
+    return last if last in held else (held[0] if held else None)
+
 def due(agent: str, cid: str, now: float) -> bool:
     """Whether the agent's last flash on this card is older than a quarter of the lease, so a run of quick commands
     pushes the signal, and reads the board from origin, once in that time and never more."""
@@ -81,21 +93,39 @@ def renew(a: Args, cid: str) -> None:
     step, of, note = (last["step"], last["of"], last.get("note") or "") if same else (0, 0, "at work: p8 %s" % a.cmd)
     signal(str(a.agent), card=cid, step=step, of=of, note=note)
 
-def at_work(a: Args) -> None:
-    """What every command on a card does first. An agent whose card was taken is told so and stopped, and an agent
-    working on its card renews the card's lease, whichever machine it works on. The board is read from origin no
-    more than once a quarter of the lease, together with that flash."""
-    if a.cmd not in ON_A_CARD or not a.agent:
-        return
+@contextmanager
+def at_work(a: Args) -> Iterator[None]:
+    """What every command given by an agent does around its work. An agent whose card was taken is told so and
+    stopped, and any command of an agent that holds a card renews that card's lease on every machine, as a beat; the
+    board is read from origin no more than once a quarter of the lease, together with that flash. A long command
+    beats again every heliograph.BEAT_SECS while it runs, so a holder at work never counts as quiet."""
+    with beat_for(a):
+        yield
+
+def signed(a: Args, agent: str) -> tuple[str, Card] | None:
+    """The card this command is a sign on and that card as the board holds it, read from origin first when the
+    agent's last flash on it is due, or none. An agent whose card was taken is told so and stopped here."""
     cards = all_cards()
-    cid = card_of(a, cards)
+    on_card = a.cmd in ON_A_CARD
+    cid = card_of(a, cards) if on_card else own_card(agent, cards)
     if cid is None or cid not in cards:
-        return
-    fresh = due(a.agent, cid, time.time())
-    if fresh:
+        return None
+    if on_card and due(agent, cid, time.time()):
         sync()  # a card taken on another machine is known here only after the board is read from origin
         cards = all_cards()
-    told_it_was_taken(a, cid, cards[cid], cards)
-    mine = cards[cid].get("owner") == a.agent and cards[cid].get("status") == "doing"
-    if fresh and mine and a.cmd in WORK:
+    if on_card:
+        told_it_was_taken(a, cid, cards[cid], cards)
+    return cid, cards[cid]
+
+def beat_for(a: Args) -> ContextManager[None]:
+    """The sign this command gives before it runs, and the beat it keeps while it runs: none for a command of an
+    agent that holds no card."""
+    agent = str(getattr(a, "agent", None) or "")
+    found = signed(a, agent) if agent else None
+    if found is None:
+        return nullcontext()
+    cid, card = found
+    mine = card.get("owner") == agent and card.get("status") == "doing"
+    if mine and a.cmd not in FLASHES and due(agent, cid, time.time()):
         renew(a, cid)
+    return beating(agent, cid, LONG[a.cmd]) if mine and a.cmd in LONG else nullcontext()

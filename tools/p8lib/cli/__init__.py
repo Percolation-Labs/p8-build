@@ -172,8 +172,8 @@ def run(argv: list[str]) -> None:
     a.command = argv[cut + 1:]
     before = tip()
     try:
-        at_work(a)  # every command on a card is a sign of its holder, and tells one whose card was taken
-        a.fn(a)
+        with at_work(a):  # every command is a sign of its holder, and a long one beats while it runs
+            a.fn(a)
     except SystemExit:
         if tip() not in (before, tip(REMOTE)):  # a command that stopped still delivers what it wrote, and says if it could not
             sync()

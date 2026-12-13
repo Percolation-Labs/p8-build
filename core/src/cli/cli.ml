@@ -7,6 +7,11 @@ let watch_options =
   [ ("for", ("NAMES", "watch: who listens, then the other names it answers to, after commas"));
     ("every", ("SECONDS", "watch: the time between two looks (default: 20)"));
     ("state-by", ("WORD", "watch: one word of the tool's command whose state-file writes the state.json a receipt carries, given once for each word")) ]
+(* What a long command reads to beat while it runs (ADR M6), so the agent that started it stays heard on its card. *)
+let beat_options =
+  [ ("agent", ("NAME", "build, gate and the stages: the agent that runs it, which beats on --card every 45 s while it runs"));
+    ("card", ("ID", "build, gate and the stages: the card the agent's beat renews")) ]
+
 let watch_flags = [ ("once", "watch: end after the first messages, which wakes an agent that waits for a command") ]
 
 (* What every stage declares, each name once, in build order. *)
@@ -38,12 +43,12 @@ let usage entries =
     @ [ command ("who", "who <path>...: who holds each file, as the lease decides an open of it, one line of JSON each");
         "";
         "options:"; "  --project DIR     " ^ snd project_option ]
-    @ List.map (fun (n, (value, help)) -> option (n, value, help)) (watch_options @ options entries)
+    @ List.map (fun (n, (value, help)) -> option (n, value, help)) (watch_options @ beat_options @ options entries)
     @ List.map (fun (n, help) -> option (n, "", help)) (watch_flags @ flags entries)
     @ [ "" ])
 
 let parse entries args =
-  let option = watch_options @ options entries and flag = watch_flags @ flags entries in
+  let option = watch_options @ beat_options @ options entries and flag = watch_flags @ flags entries in
   let named arg = if String.length arg > 2 && String.sub arg 0 2 = "--" then Some (String.sub arg 2 (String.length arg - 2)) else None in
   let rec go c = function
     | [] -> Ok c
@@ -128,17 +133,26 @@ let single (c : command) project =
       if raw e c then List.iter print_string r.outcome.detail else show ~all:true r;
       if r.outcome.status = Stage.Fail then 1 else 0
 
+(* A build, a gate and a stage are long: run with --agent and --card, they beat while they run. *)
+let long entries (c : command) project =
+  match c.name with "build" -> build entries c project | "gate" -> gate c project | _ -> single c project
+
+let beating (c : command) project go =
+  let asked = Beat.who ~agent:(List.assoc_opt "agent" c.options) ~card:(List.assoc_opt "card" c.options) in
+  match Result.bind asked (function None -> Ok () | Some w -> Beat.start project w ~note:("p8b " ^ c.name ^ " running")) with
+  | Ok () -> go ()
+  | Error e -> prerr_endline ("p8b: " ^ e); 2
+
 let run entries args =
   match parse entries args with
   | Error e -> prerr_endline ("p8b: " ^ e); prerr_string (usage entries); 2
   | Ok c -> (
       match (Project.load c.project, c.name) with
       | Error e, name -> prerr_endline ("p8b: " ^ e); if name = "gate" then 125 else 2
-      | Ok project, "build" -> build entries c project
-      | Ok project, "gate" -> gate c project
       | Ok project, "mark" -> mark project
       | Ok project, "watch" -> watch c project
-      | Ok project, _ -> single c project)
+      | Ok project, _ -> beating c project (fun () -> long entries c project))
+
 
 (* Help is asked for by its word as the command, or by its option anywhere, as in p8b build --help. *)
 let help_asked = function
