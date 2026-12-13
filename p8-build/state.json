@@ -44,26 +44,6 @@
    "worked": 3.4
   },
   {
-   "agent": "Toby",
-   "card": "stories-bring-their-own-git",
-   "claimed": 1797176635.808,
-   "last_sign_minutes_ago": 0.1,
-   "machine": 0.6,
-   "minutes_in_hand": 4.6,
-   "minutes_left": null,
-   "module": "tool-stories",
-   "note": "at work: p8 open",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "tool-stories"
-   ],
-   "worked": 4.0
-  },
-  {
    "agent": "Rue",
    "card": "stories-owe-what-they-read",
    "machine": 2.8,
@@ -72,6 +52,16 @@
    "staffed": 0.5,
    "state": "finished",
    "worked": 25.2
+  },
+  {
+   "agent": "Toby",
+   "card": "stories-bring-their-own-git",
+   "machine": 0.6,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 4.6,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 4.0
   }
  ],
  "faults": [
@@ -118,9 +108,9 @@
   "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 183 minutes, past the 10 of flow.card_minutes. Asked by Nell. Take it: p8 take docs/hosts/github.md --agent <you>",
   "fault line: 1 need on skills/coordinator.md, held by Tor on card commits-owe-their-own, unclaimed for 213 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take skills/coordinator.md --agent <you>",
   "fault line: 1 need on skills/packs/ocaml.md, held by Tor on card commits-owe-their-own, unclaimed for 183 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take skills/packs/ocaml.md --agent <you>",
-  "fault line: 1 need on tests/story_kit.py, held by Toby on card stories-bring-their-own-git, unclaimed for 147 minutes, past the 10 of flow.card_minutes. Asked by Ash. Take it: p8 take tests/story_kit.py --agent <you>",
-  "fault line: 4 needs on tests/test_tool_story.py, held by Toby on card stories-bring-their-own-git, unclaimed for 1179 minutes, past the 10 of flow.card_minutes. Asked by Joss, Kai, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
-  "fault line: 1 need on tests/tool-check/test_ocaml_caps.py, held by Toby on card stories-bring-their-own-git, unclaimed for 183 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take tests/tool-check/test_ocaml_caps.py --agent <you>",
+  "fault line: 1 need on tests/story_kit.py, in the module tool-stories, which nobody holds, unclaimed for 147 minutes, past the 10 of flow.card_minutes. Asked by Ash. Take it: p8 take tests/story_kit.py --agent <you>",
+  "fault line: 4 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 1179 minutes, past the 10 of flow.card_minutes. Asked by Joss, Kai, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
+  "fault line: 1 need on tests/tool-check/test_ocaml_caps.py, in the module tool-stories, which nobody holds, unclaimed for 183 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take tests/tool-check/test_ocaml_caps.py --agent <you>",
   "fault line: 1 need on tests/tool-claim/test_needs_story.py, in the module tool-claim, which nobody holds, unclaimed for 124 minutes, past the 10 of flow.card_minutes. Asked by Sky. Take it: p8 take tests/tool-claim/test_needs_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 1044 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 1 need on tools/p8_init.py, in the module tool, which nobody holds, unclaimed for 1012 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
@@ -301,10 +291,8 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [
-    "stories-bring-their-own-git"
-   ],
-   "last_sign_minutes_ago": 0.1,
+   "cards": [],
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -374,6 +362,6 @@
   "Toby",
   "Tor"
  ],
- "written": 1797176912.5,
+ "written": 1797176912.7,
  "written_at": "2026-12-13 15:48:32 UTC"
 }
