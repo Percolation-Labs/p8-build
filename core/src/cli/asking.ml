@@ -59,16 +59,21 @@ let refusal seen ~now ((h : Lease.hold), left) =
 
 (* The board as one ask sees it. The trunk's Card lines are read under the project's own folder, as p8 done reads them. *)
 let carried (p : Project.t) =
-  let r = Git.git p.root [ "log"; "--format=%(trailers:key=Card,valueonly)"; "--"; "." ] in
-  List.sort_uniq compare (List.filter (( <> ) "") (List.map String.trim (String.split_on_char '\n' r.out)))
+  let args = [ "log"; "--format=%(trailers:key=Card,valueonly)"; "--"; "." ] in
+  let r = Git.git p.root args in
+  if r.code <> 0 then Error (sprintf "git %s in %s failed: %s" (String.concat " " args) p.root (String.trim r.err))
+  else Ok (List.sort_uniq compare (List.filter (( <> ) "") (List.map String.trim (String.split_on_char '\n' r.out))))
 
-(* Board and Git are given the top of the repository, because the board is one branch of the whole repository. A board
-   Git cannot read is an error, so it is never taken for a board on which nobody holds anything. *)
+(* Board and Git are given the top of the repository, because the board is one branch of the whole repository. A board,
+   a signal branch or a trunk Git cannot read is an error, so it is never taken for one on which nobody holds anything
+   or every holder is silent. *)
 let read_board (p : Project.t) worked =
   let project = p.schematic.name in
   let* events = Git.read_events p.repo ~project in
   let* cards = Git.read_board_cards p.repo ~project in
-  Ok ({ Lease.events; flashes = Board.flashes p.repo ~project; worked; carried = carried p }, Lease.holds cards)
+  let* flashes = Board.flashes p.repo ~project in
+  let* carried = carried p in
+  Ok ({ Lease.events; flashes; worked; carried }, Lease.holds cards)
 
 let set k v = function `Assoc kv -> `Assoc (List.remove_assoc k kv @ [ (k, v) ]) | j -> j
 let drop k = function `Assoc kv -> `Assoc (List.remove_assoc k kv) | j -> j
@@ -100,7 +105,8 @@ let back (a : ask) (seen : Lease.seen) ~now ~term (h : Lease.hold) outcome =
 let hand_over (p : Project.t) a seen ~now ~term ((h : Lease.hold), outcome) =
   let project = p.schematic.name in
   match Board.read_card p.repo ~project h.card with
-  | Some (blob, c) when Jx.str_opt c "status" = Some "doing" ->
+  | Error e -> Error e
+  | Ok (Some (blob, c)) when Jx.str_opt c "status" = Some "doing" ->
       let record = back a seen ~now ~term h outcome in
       let why = Jx.str (`Assoc record) "why" in
       let data, kind, say, line =
@@ -115,7 +121,7 @@ let hand_over (p : Project.t) a seen ~now ~term ((h : Lease.hold), outcome) =
       let* wrote = Board.write_card p.repo ~project ~card:h.card ~blob:(Some blob) data (message a ~card:h.card kind record say) in
       if wrote then print_endline line;
       Ok wrote
-  | _ -> Ok true
+  | Ok _ -> Ok true
 
 (* Each card once: every hold of one card has the same outcome. *)
 let hand_all p a seen ~now ~term taken =
@@ -148,13 +154,14 @@ let doing c = Jx.str_opt c "status" = Some "doing"
 let checked (p : Project.t) a =
   let drawn m = List.exists (fun (x : Schematic.module_) -> x.id = m) p.schematic.modules in
   match (Board.read_card p.repo ~project:p.schematic.name a.card, a.module_) with
-  | None, _ -> Error (1, "p8b: no such card " ^ a.card)
-  | Some (_, c), _ when Jx.str_opt c "status" = Some "done" ->
+  | Error e, _ -> Error (1, "p8b: could not read the board, so nothing was asked: " ^ e)
+  | Ok None, _ -> Error (1, "p8b: no such card " ^ a.card)
+  | Ok (Some (_, c)), _ when Jx.str_opt c "status" = Some "done" ->
       Error (1, sprintf "p8b: the card %s is done, closed by %s, and a done card stays done. Cut a follow-up and claim that." a.card (Jx.str c "owner"))
-  | Some (_, c), None when doing c && Jx.str_opt c "owner" <> None && Jx.str_opt c "owner" <> Some a.agent -> Error (3, Jx.str c "owner")
-  | Some (_, c), Some _ when not (doing c && Jx.str_opt c "owner" = Some a.agent) -> Error (1, sprintf "p8b: %s does not hold the card %s, so it cannot grow it" a.agent a.card)
-  | Some _, Some m when not (drawn m) -> Error (1, sprintf "p8b: no module %s in the schematic. p8 extend takes a module, never a path." m)
-  | Some (blob, c), _ -> Ok (blob, c)
+  | Ok (Some (_, c)), None when doing c && Jx.str_opt c "owner" <> None && Jx.str_opt c "owner" <> Some a.agent -> Error (3, Jx.str c "owner")
+  | Ok (Some (_, c)), Some _ when not (doing c && Jx.str_opt c "owner" = Some a.agent) -> Error (1, sprintf "p8b: %s does not hold the card %s, so it cannot grow it" a.agent a.card)
+  | Ok (Some _), Some m when not (drawn m) -> Error (1, sprintf "p8b: no module %s in the schematic. p8 extend takes a module, never a path." m)
+  | Ok (Some (blob, c)), _ -> Ok (blob, c)
 
 let granted (a : ask) c ~now =
   match a.module_ with
@@ -164,22 +171,34 @@ let granted (a : ask) c ~now =
   | Some m when List.mem m (Jx.strings c "surface") -> c
   | Some m -> set "surface" (strings (Jx.strings c "surface" @ [ m ])) (set "extended" (strings (Jx.strings c "extended" @ [ m ])) c)
 
-let grant (p : Project.t) a (blob, c) ~now =
+(* The guard of a grant, asked about the tip it would land on: no other card in hand there holds a module asked for, so of
+   two cards taking one module at once only one wins. A tip it cannot read refuses, and says why in [unread]. *)
+let free_at (p : Project.t) a ~wanted ~unread tip =
+  match Board.cards_at p.repo ~project:p.schematic.name tip with
+  | Error e -> unread := Some e; false
+  | Ok cards -> not (List.exists (fun (h : Lease.hold) -> h.card <> a.card && List.mem h.module_ wanted) (Lease.holds cards))
+
+let grant (p : Project.t) a (blob, c) ~wanted ~now =
   let kind, fields, say =
     match a.module_ with
     | None -> ("claim", [], sprintf "%s claimed %s" a.agent a.card)
     | Some m -> ("extend", [ ("module", `String m); ("why", `String a.why); ("granted", `Bool true) ], sprintf "%s asked to extend %s into the module %s, granted: True" a.agent a.card m)
   in
-  Board.write_card p.repo ~project:p.schematic.name ~card:a.card ~blob:(Some blob) (granted a c ~now) (message a kind fields say)
+  let unread = ref None in
+  let guard = free_at p a ~wanted ~unread in
+  let* wrote = Board.write_card ~guard p.repo ~project:p.schematic.name ~card:a.card ~blob:(Some blob) (granted a c ~now) (message a kind fields say) in
+  match !unread with Some e -> Error ("could not read the board's tip to grant on it: " ^ e) | None -> Ok wrote
 
 (* After the write and a sync, another device may have claimed the card first: then this claim was dropped. *)
 let settle (p : Project.t) a =
   sync p;
-  let owner = Option.bind (Board.read_card p.repo ~project:p.schematic.name a.card) (fun (_, c) -> Jx.str_opt c "owner") in
-  match (a.module_, owner) with
-  | None, Some o when o = a.agent -> print_endline (sprintf "claimed %s." a.card); 0
-  | None, o -> occupied p a (Option.value o ~default:"nobody")
-  | Some m, _ -> print_endline (sprintf "extended %s into the module %s." a.card m); 0
+  match (a.module_, Board.read_card p.repo ~project:p.schematic.name a.card) with
+  | _, Error e -> prerr_endline ("p8b: the ask was written, but the board could not be read back to confirm it: " ^ e); 1
+  | Some m, Ok _ -> print_endline (sprintf "extended %s into the module %s." a.card m); 0
+  | None, Ok card -> (
+      match Option.bind card (fun (_, c) -> Jx.str_opt c "owner") with
+      | Some o when o = a.agent -> print_endline (sprintf "claimed %s." a.card); 0
+      | o -> occupied p a (Option.value o ~default:"nobody"))
 
 let asked (a : ask) c = match a.module_ with Some m -> [ m ] | None -> Jx.strings c "surface"
 
@@ -194,14 +213,16 @@ let rec attempt (p : Project.t) a ~tries =
 (* The one decision, and what it says to write: the cards whose lease ran out first, each once, then the ask itself. *)
 and decide p a (blob, c) ~tries =
   let now = Unix.gettimeofday () and term = term p.config.raw_config in
+  let wanted = asked a c in
   match read_board p a.worked with
-  | Error e -> prerr_endline ("p8b: could not read the board: " ^ e); 1
+  | Error e -> prerr_endline ("p8b: could not read the board, so no lease was decided and nothing was taken: " ^ e); 1
   | Ok (seen, holds) -> (
-  match Lease.ask ~now ~term_minutes:term seen ~holds ~card:a.card ~modules:(asked a c) with
-  | Lease.Refused held -> refuse p a seen ~now held
-  | Lease.Granted -> written p a ~tries (grant p a (blob, c) ~now)
-  | Lease.Taken_over taken ->
-      written p a ~tries (Result.bind (hand_all p a seen ~now ~term taken) (fun all -> if all then grant p a (blob, c) ~now else Ok false)))
+      match Lease.ask ~now ~term_minutes:term seen ~holds ~card:a.card ~modules:wanted with
+      | Lease.Refused held -> refuse p a seen ~now held
+      | Lease.Granted -> written p a ~tries (grant p a (blob, c) ~wanted ~now)
+      | Lease.Taken_over taken ->
+          let then_grant all = if all then grant p a (blob, c) ~wanted ~now else Ok false in
+          written p a ~tries (Result.bind (hand_all p a seen ~now ~term taken) then_grant))
 
 and written p a ~tries = function
   | Ok true -> settle p a

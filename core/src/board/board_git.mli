@@ -16,7 +16,8 @@ val signal_remote : string
 (** [refs/remotes/origin/p8-now], origin's signal branch as the last fetch saw it. *)
 
 val tip : string -> string -> (string option, string) result
-(** [tip dir ref]: the commit a ref points at, none when there is no such ref, an error when Git could not tell. *)
+(** [tip dir ref]: the commit a ref points at, none when there is no such ref, an error when Git could not tell
+    or the ref names a commit Git cannot read. *)
 
 val tree_of : string -> string -> (string, string) result
 (** [tree_of dir commit]: the tree a commit holds. *)

@@ -31,7 +31,15 @@ let asked (dir : string) (args : string list) : (string option, string) result =
   else if r.code = 1 && String.trim r.err = "" then Ok None
   else Error (failed args r)
 
-let tip (dir : string) (ref : string) : (string option, string) result = asked dir [ "rev-parse"; "-q"; "--verify"; ref ^ "^{commit}" ]
+(* A ref that exists but names a commit Git cannot read is an error, never no ref: [rev-parse --verify] of the ref alone
+   reads only its name, so a quiet no on the commit after a yes on the name is a history that is not there. *)
+let tip (dir : string) (ref : string) : (string option, string) result =
+  match asked dir [ "rev-parse"; "-q"; "--verify"; ref ^ "^{commit}" ] with
+  | Ok None -> (
+      match asked dir [ "rev-parse"; "-q"; "--verify"; ref ] with
+      | Ok (Some named) -> Error (Printf.sprintf "%s in %s names %s, which is not a commit Git can read" ref dir named)
+      | other -> other)
+  | found -> found
 let tree_of (dir : string) (commit : string) : (string, string) result = trimmed dir [ "rev-parse"; commit ^ "^{tree}" ]
 
 let blob_at (dir : string) (commit : string option) (path : string) : (string option, string) result =

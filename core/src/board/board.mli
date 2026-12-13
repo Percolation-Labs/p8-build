@@ -34,10 +34,10 @@ val record :
     the new tip and asks [guard] again, so a guard always holds over the tip the event lands on. [Ok true] when the
     event was written, [Ok false] when [guard] refused, and an error when Git failed or the board kept moving. *)
 
-val read_card : string -> project:string -> string -> (string * Jx.t) option
+val read_card : string -> project:string -> string -> ((string * Jx.t) option, string) result
 (** [read_card dir ~project card]: the card as the tip of the board holds it, with the hash of the blob it was read
-    from. None when the board has no such card, and also, until core/src/cli takes a result, when Git could not read
-    the board or the card is not JSON. *)
+    from. None when the board has no such card; an error when Git could not read the board or the card is not JSON,
+    so an unreadable card is never taken for one that is not there. *)
 
 val write_card :
   ?guard:(string option -> bool) -> string -> project:string -> card:string -> blob:string option -> Jx.t -> message ->
@@ -69,10 +69,10 @@ val latest_flashes : string -> project:string -> (flash list, string) result
     in, sorted by agent; of two with the same time, origin's. A flash that lacks one of the fields above is not read.
     An error when Git could not read a signal branch. Read only: the flashes a lease is measured by. *)
 
-val flashes : string -> project:string -> Jx.t list
+val flashes : string -> project:string -> (Jx.t list, string) result
 (** {!latest_flashes}, each as the JSON object Python wrote, with [agent], [card], [note], [of], [step] and [t]: the
-    shape {!Lease.seen} takes until it takes {!flash}. Until core/src/cli takes a result, a signal branch Git could
-    not read gives none. *)
+    shape {!Lease.seen} takes until it takes {!flash}. An error when Git could not read a signal branch, so an
+    unreadable [p8-now] never makes a live holder look silent. *)
 
 val sync : string -> (string list, string) result
 (** Bring the board in step with origin: fetch origin's board and its signal branch, take origin's board when this
