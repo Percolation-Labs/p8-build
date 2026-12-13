@@ -249,7 +249,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -272,8 +272,8 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "e4b8ba84af8b0caf2b3cca4dbb89bc55e7409091",
-  "subject": "tool-claim: working on a card renews its lease on every machine, a step can be declared, and a holder whose card was taken is told so with its copies intact"
+  "commit": "715cdc3124aaab3b7bf0087ba78efef982d5f625",
+  "subject": "card: the core writes cards, events and flashes only through the generated global types, so the cli's float/int lease field and watch's odd event encoding cannot happen"
  },
  "working": [
   "Dee",
@@ -281,6 +281,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797167902.6,
+ "written": 1797167902.9,
  "written_at": "2026-12-13 13:18:22 UTC"
 }
