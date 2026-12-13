@@ -10,6 +10,18 @@ Entries = dict[str, tuple[str, str]]  # a tree: the mode and the hash of each en
 
 FOLDER = "40000"                  # the mode of an entry that is itself a tree
 
+HEAD_LINE = ("log", "-1", "--format=%H%x00%s")  # the trunk's newest commit and its subject, which every event's state asks
+
+SPACE = b" \t\n\v\f\r"              # what Git counts as blank at the end of a line
+
+def subject(message: bytes) -> bytes:
+    """A commit's subject as Git's %s gives it: its first paragraph after any blank lines, each line cut of the space at
+    its end, joined by single spaces."""
+    lines = [line.rstrip(SPACE) for line in message.split(b"\n")]
+    while lines and not lines[0]:
+        lines.pop(0)
+    return b" ".join(lines[:lines.index(b"")] if b"" in lines else lines)
+
 def in_order(held: Entries) -> bytes:
     """A tree as Git writes it: its entries sorted by name, where a folder sorts as if its name ended in a slash."""
     rows = sorted(held.items(), key=lambda e: os.fsencode(e[0]) + (b"/" if e[1][0] == FOLDER else b""))
@@ -95,9 +107,25 @@ class Objects:
             held[top] = (FOLDER, self.changed(had[1] if had and had[0] == FOLDER else None, under))
         return self.write("tree", in_order(held))
 
+    def head_line(self) -> tuple[int, str] | None:
+        """HEAD's hash and subject as HEAD_LINE prints them, or None where Git must say it: no commit yet, a message in
+        an encoding of its own, or one that is not UTF-8."""
+        found = self.read("HEAD")
+        head, _, message = (found[2] if found and found[1] == "commit" else b"").partition(b"\n\n")
+        if not found or any(line.startswith(b"encoding ") for line in head.split(b"\n")):
+            return None
+        try:
+            return 0, "%s\0%s\n" % (found[0], subject(message).decode())
+        except UnicodeDecodeError:
+            return None
+
     def told(self, a: tuple[str, ...]) -> tuple[int, str] | None:
         """The status and the answer of one git command that needs no start of Git, or None when it does: where a name
-        points, what a blob or a commit says, and the log of a ref that is not there."""
+        points, what a blob or a commit says, the log of a ref that is not there, and HEAD's hash and subject."""
+        return self.head_line() if a == HEAD_LINE else self.named(a)
+
+    def named(self, a: tuple[str, ...]) -> tuple[int, str] | None:
+        """The answer of one git command about one name that needs no start of Git, or None when it does."""
         how, name = a[:-1], a[-1]
         asks = how in (("rev-parse", "-q", "--verify"), ("cat-file", "-p")) or (a[0] == "log" and name.startswith("refs/"))
         if not asks or "\n" in name:  # the reader takes one name on a line
