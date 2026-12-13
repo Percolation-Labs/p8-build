@@ -1,0 +1,13 @@
+{
+ "accept": "S26 passes three runs under the heavy lock: Ada's put of count() returning -1 is stopped at put naming ORD-4's story, recorded as a breaking delta on the store contract's holder, the trunk stays green, Ada refused 0 times",
+ "id": "contract-stories-at-put",
+ "module": "tool-delivery",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "tool-delivery",
+  "tool-claim",
+  "scenario"
+ ],
+ "title": "a contract carries the stories its consumers rely on, owed by the provider, and a put that breaks one is a breaking delta caught at put, not an escape on the trunk (ADR section 6.2)"
+}

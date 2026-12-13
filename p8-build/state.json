@@ -32,7 +32,7 @@
    "claimed": 1797199646.56,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 2.7,
+   "minutes_in_hand": 2.8,
    "minutes_left": null,
    "module": "dynamics",
    "note": "slice 1: every event kind read, replays are landings (24 -> 14 escapes); clean-clone build then commit",
@@ -46,7 +46,7 @@
     "types",
     "tool-delivery"
    ],
-   "worked": 2.7
+   "worked": 2.8
   }
  ],
  "faults": [
@@ -55,6 +55,7 @@
   "fault line: the card a-command-starts-few-gits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-need-closes-on-the-commit-that-answered-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card commit-in-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card contract-stories-at-put is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card every-machine-check-is-seen-to-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card generated-types-split-by-group is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card hot-files-shrink is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -102,6 +103,7 @@
   "a-command-starts-few-gits",
   "a-need-closes-on-the-commit-that-answered-it",
   "commit-in-seconds",
+  "contract-stories-at-put",
   "every-machine-check-is-seen-to-fail",
   "generated-types-split-by-group",
   "hot-files-shrink",
@@ -302,7 +304,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 17.7,
+   "last_sign_minutes_ago": 17.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -376,7 +378,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 468.1,
+   "last_sign_minutes_ago": 468.2,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -399,13 +401,13 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "bdb8e899c818a2f5122c553ff6c1685553c9bd35",
-  "subject": "card: p8types writes the event types as several files by group (card lifecycle, leases and contracts, messages, builds) with a small index that re-exports them, so every board kind the ADR adds fits the 300-line cap and readers import from one place; TYP-4 proves each file generated"
+  "commit": "fb4142692556f04b237e3ab58d8c8ff4ddec6364",
+  "subject": "card: a contract carries the stories its consumers rely on, owed by the provider, and a put that breaks one is a breaking delta caught at put, not an escape on the trunk (ADR section 6.2)"
  },
  "working": [
   "Iris",
   "Pell"
  ],
- "written": 1797199811.0,
+ "written": 1797199811.7,
  "written_at": "2026-12-13 22:10:11 UTC"
 }
