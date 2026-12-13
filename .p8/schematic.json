@@ -1811,6 +1811,15 @@
     "ci"
    ],
    "accept": "core/ci/release.sh pack dist, release.sh sums dist, then core/ci/acceptance.sh dist gives 14 of 14 at the delivered head; p8 say note --agent Ada --to Bob 'words' works on Python 3.12 (Ubuntu 24.04's) and 3.13; p8b finds the tool's state writer through the interpreter and p8.py that called it, never a path built from the repository root; p8 pr runs the packed acceptance (or refuses to deliver without it) so this cannot be missed again"
+  },
+  {
+   "id": "delivery-stories-cost-less",
+   "module": "tool-delivery",
+   "title": "the tool-delivery stories prove the same things with fewer nested verifications and Python starts, so a commit to tool-delivery costs less processor time",
+   "surface": [
+    "tool-delivery"
+   ],
+   "accept": "every assertion of every tool-delivery story kept; processor seconds and process starts per story measured before and after on the same machine and quoted; the per-step pytest probe of find-break and the clean copy's second Python for the check are gone"
   }
  ]
 }
