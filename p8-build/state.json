@@ -4,16 +4,16 @@
    "agent": "Kit",
    "card": "follow-waits-for-the-commit",
    "claimed": 1797159188.927,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": -0.0,
    "machine": 0.0,
    "minutes_in_hand": 0.0,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
    "of": null,
-   "reason": null,
+   "reason": "the module tool-claim is held by Mona",
    "staffed": 721.7,
-   "state": "working",
+   "state": "blocked",
    "step": null,
    "surface": [
     "tool-delivery"
@@ -40,13 +40,13 @@
     "tool",
     "tool-stories"
    ],
-   "worked": 494.7
+   "worked": 494.8
   },
   {
    "agent": "Mona",
    "card": "the-board-folds-what-is-finished",
    "claimed": 1797159136.484,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "machine": 0.0,
    "minutes_in_hand": 0.9,
    "minutes_left": null,
@@ -71,7 +71,7 @@
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-site-reads-the-facts-once is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 5 needs on no named file, in no module, unclaimed for 1146 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
+  "fault line: 5 needs on no named file, in no module, unclaimed for 1147 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 744 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/rules.json, in the module process, which nobody holds, unclaimed for 1042 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 4 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 948 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Mona, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
@@ -120,9 +120,7 @@
   "commit": "9bdd1bd4a8a461e47e0d4d08dca7a2b53aec80fe",
   "subject": "tool-delivery: the cost of a verification is stated for the machine at rest, so another agent's work refuses nobody"
  },
- "working": [
-  "Kit"
- ],
- "written": 1797159188.9,
- "written_at": "2026-12-13 10:53:08 UTC"
+ "working": [],
+ "written": 1797159191.3,
+ "written_at": "2026-12-13 10:53:11 UTC"
 }
