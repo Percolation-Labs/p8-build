@@ -52,7 +52,7 @@
     "tool-export",
     "tool-settings"
    ],
-   "worked": 11.4
+   "worked": 11.5
   },
   {
    "agent": "Nix",
@@ -66,9 +66,10 @@
   }
  ],
  "faults": [
-  "fault line: the card a-lease-holds-files has been in the hands of Vale for 17 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card a-lease-holds-files has been in the hands of Vale for 18 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card agents-are-measured-in-scenarios has been in the hands of Quin for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card stories-run-the-tool-cheaply is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -85,6 +86,7 @@
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
+  "stories-run-the-tool-cheaply",
   "the-replay-fits-a-phone",
   "the-tool-judges-its-own-modules",
   "the-trunk-stage-takes-seconds",
@@ -100,7 +102,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 237.1,
+   "last_sign_minutes_ago": 237.2,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -111,7 +113,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 18.3,
+   "last_sign_minutes_ago": 18.4,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -124,7 +126,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 261.3,
+   "last_sign_minutes_ago": 261.4,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -137,7 +139,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 253.7,
+   "last_sign_minutes_ago": 253.8,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -150,7 +152,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 287.8,
+   "last_sign_minutes_ago": 287.9,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -163,7 +165,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 88.8,
+   "last_sign_minutes_ago": 88.9,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -215,7 +217,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 263.9,
+   "last_sign_minutes_ago": 264.0,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -265,7 +267,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 212.6,
+   "last_sign_minutes_ago": 212.7,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -276,7 +278,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 27.7,
+   "last_sign_minutes_ago": 27.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -341,7 +343,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 180.2,
+   "last_sign_minutes_ago": 180.3,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -351,8 +353,8 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "405c2d74943b7d03f5bae92f95b5f1cbf5a759b6",
-  "subject": "tool-check: p8 check never passes what it did not judge: a check over no file of the project fails, -C ignores an ambient GIT_DIR, and an edge is judged by its verb"
+  "commit": "c14366b2ee1566d9cd46efe61771aa4baad540f5",
+  "subject": "card: the stories run the tool in-process without creating its generated types again on every run, and the founding asks whether pytest is there without importing it, so a tool-delivery commit's owed stories cost seconds less"
  },
  "working": [
   "Cleo",
@@ -361,6 +363,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797183650.5,
- "written_at": "2026-12-13 17:40:50 UTC"
+ "written": 1797183653.3,
+ "written_at": "2026-12-13 17:40:53 UTC"
 }
