@@ -4,7 +4,7 @@
    "agent": "Tess",
    "card": "board-reads-as-types",
    "claimed": 1797164340.436,
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "machine": 2.0,
    "minutes_in_hand": 11.4,
    "minutes_left": null,
@@ -18,22 +18,22 @@
    "surface": [
     "board"
    ],
-   "worked": 9.3
+   "worked": 9.4
   },
   {
    "agent": "Cal",
    "card": "caps-judge-ocaml",
    "claimed": 1797164783.772,
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
    "minutes_in_hand": 4.0,
    "minutes_left": null,
    "module": "tool-check",
    "note": "measure wired into p8 check and put; running the acceptance",
    "of": 5,
-   "reason": null,
+   "reason": "its need on core/packs/python/pack.py is unanswered",
    "staffed": 0.5,
-   "state": "working",
+   "state": "blocked",
    "step": 3,
    "surface": [
     "tool-check"
@@ -46,7 +46,7 @@
    "claimed": 1797164797.342,
    "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 3.7,
+   "minutes_in_hand": 3.8,
    "minutes_left": null,
    "module": "git",
    "note": "kind variant: git + callers lease, watch, book, db, site",
@@ -64,15 +64,15 @@
     "site",
     "decisions"
    ],
-   "worked": 3.7
+   "worked": 3.8
   },
   {
    "agent": "Uri",
    "card": "put-asks-the-lease",
    "claimed": 1797164600.253,
-   "last_sign_minutes_ago": 1.4,
+   "last_sign_minutes_ago": 1.5,
    "machine": 0.0,
-   "minutes_in_hand": 7.0,
+   "minutes_in_hand": 7.1,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "put asks p8 extend per missing module; open copies; story written, running it",
@@ -85,7 +85,7 @@
     "tool-delivery",
     "cli"
    ],
-   "worked": 7.0
+   "worked": 7.1
   },
   {
    "agent": "Sol",
@@ -101,7 +101,7 @@
    "agent": "Vee",
    "card": "ocaml-standards",
    "machine": 1.0,
-   "minutes_ago": 5.0,
+   "minutes_ago": 5.1,
    "minutes_in_hand": 5.0,
    "staffed": 2.0,
    "state": "finished",
@@ -135,11 +135,11 @@
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Uri on card put-asks-the-lease, unclaimed for 835 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 810 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 799 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: 6 agents are working and this machine can serve 2. Every wall-clock figure is 6/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 38,
-  "oldest_minutes": 846.3
+  "count": 39,
+  "oldest_minutes": 846.4
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -161,11 +161,11 @@
    "cards": [
     "caps-judge-ocaml"
    ],
-   "last_sign_minutes_ago": 0.3,
-   "reason": null,
+   "last_sign_minutes_ago": 0.0,
+   "reason": "its need on core/packs/python/pack.py is unanswered",
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "blocked"
   },
   {
    "agent": "Gil",
@@ -185,7 +185,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -198,7 +198,7 @@
    "cards": [
     "claim-and-extend-through-the-core"
    ],
-   "last_sign_minutes_ago": 8.9,
+   "last_sign_minutes_ago": 9.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -211,7 +211,7 @@
    "cards": [
     "board-reads-as-types"
    ],
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -237,7 +237,7 @@
    "cards": [
     "put-asks-the-lease"
    ],
-   "last_sign_minutes_ago": 1.4,
+   "last_sign_minutes_ago": 1.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -250,7 +250,7 @@
    "cards": [
     "ocaml-standards"
    ],
-   "last_sign_minutes_ago": 5.0,
+   "last_sign_minutes_ago": 5.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -264,13 +264,12 @@
   "subject": "card: working on a card renews its lease on every machine, an agent can declare how long its step will take, and a holder whose card was taken is told so and keeps its scratch work"
  },
  "working": [
-  "Cal",
   "Gil",
   "Rook",
   "Tess",
   "Toby",
   "Uri"
  ],
- "written": 1797165021.6,
- "written_at": "2026-12-13 12:30:21 UTC"
+ "written": 1797165024.2,
+ "written_at": "2026-12-13 12:30:24 UTC"
 }
