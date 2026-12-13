@@ -2087,15 +2087,6 @@
    "accept": "p8 needs lists none of the 23 needs taken onto this card; each shows answered in the commit named in Tia's take (p8 needs --all), and the refused ones show their reason"
   },
   {
-   "id": "p8-check-fails-what-it-did-not-judge",
-   "module": "tool-check",
-   "title": "p8 check never passes what it did not judge: a check that judged no file fails and says so, it ignores an ambient GIT_DIR when given -C, and an edge is judged by its verb, so a module that writes a thing needs a write edge",
-   "surface": [
-    "tool-check"
-   ],
-   "accept": "with GIT_DIR pointing elsewhere, p8 check -C <project> judges the project's files; a check over no file fails naming that; drawing tool-settings -> file schematic.json as read while it writes fails the check"
-  },
-  {
    "id": "a-clause-id-is-never-reused",
    "module": "tool-clauses",
    "title": "p8 commit refuses a Clause line whose id an earlier commit already introduced, unless the same commit names it in Supersedes, so a clause's text is never silently replaced",
@@ -2185,6 +2176,15 @@
     "process"
    ],
    "accept": "p8b scenarios runs any scenario of the catalogue on today's tool and writes its metrics; the baseline table of all 27 is in the ADR from a real run; the core set S1 S2 S4 S5 S11 S13 runs on every trunk build in under two minutes; each invariant is seen to fail on a deliberately broken run"
+  },
+  {
+   "id": "stories-run-the-tool-cheaply",
+   "module": "tool-stories",
+   "title": "the stories run the tool in-process without creating its generated types again on every run, and the founding asks whether pytest is there without importing it, so a tool-delivery commit's owed stories cost seconds less",
+   "surface": [
+    "tool-stories",
+    "tool"
+   ]
   }
  ]
 }
