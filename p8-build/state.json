@@ -3,22 +3,11 @@
   {
    "agent": "Toby",
    "card": "a-trace-asks-git-for-its-verdict",
-   "claimed": 1797162591.838,
-   "last_sign_minutes_ago": 0.0,
    "machine": 0.8,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 2.6,
-   "minutes_left": null,
-   "module": "trunk",
-   "note": null,
-   "of": null,
-   "reason": null,
    "staffed": 0.0,
-   "state": "working",
-   "step": null,
-   "surface": [
-    "trunk",
-    "tool-delivery"
-   ],
+   "state": "finished",
    "worked": 1.8
   }
  ],
@@ -44,9 +33,9 @@
   "fault line: 4 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 1014 minutes, past the 10 of flow.card_minutes. Asked by Fay, Kit, Nia, supervisor. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 758 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 776 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Toby on card a-trace-asks-git-for-its-verdict, unclaimed for 920 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Toby on card a-trace-asks-git-for-its-verdict, unclaimed for 48 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/following.py, held by Toby on card a-trace-asks-git-for-its-verdict, unclaimed for 797 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 920 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/drawing.py, in the module tool-delivery, which nobody holds, unclaimed for 48 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 797 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 772 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 926 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 1002 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
@@ -54,7 +43,7 @@
  ],
  "needs_unclaimed": {
   "count": 37,
-  "oldest_minutes": 1206.3
+  "oldest_minutes": 1206.4
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -74,9 +63,7 @@
   "commit": "82aad0ab65552424967229aef299f692e0e0c4df",
   "subject": "trunk: a traced break is named whatever words Git reports it in"
  },
- "working": [
-  "Toby"
- ],
- "written": 1797162750.0,
+ "working": [],
+ "written": 1797162750.1,
  "written_at": "2026-12-13 11:52:30 UTC"
 }
