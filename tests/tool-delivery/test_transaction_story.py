@@ -87,7 +87,8 @@ def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
 
 def quiet_on_another_clone(tmp_path) -> None:
     """LEASE-5, part of the transaction story: p8 open asks for a file through the same decision as a claim, so a
-    holder silent past flow.lease_minutes on another clone gives it up on that one open."""
+    holder silent past flow.lease_minutes on another clone gives it up on that one open.
+    With TXN-18: p8 open follows the trunk on origin first wherever it changed a file being opened, so the copy is never a stale base."""
     a = designed(os.path.join(str(tmp_path), "two"), "store,orders", origin=True)
     p8(a, "set", "flow.lease_minutes", "1")
     git(a, "commit", "-q", "-am", "a lease of one minute"); git(a, "push", "-q", "--no-verify", "origin", "main")
@@ -97,8 +98,13 @@ def quiet_on_another_clone(tmp_path) -> None:
     git(os.path.dirname(b), "clone", "-q", "origin.git", b)
     p8(b, "claim", "orders", "--agent", "Bob")
     ours, theirs = "demo/orders/_impl/words.py", "demo/store/_impl/words.py"
+    os.makedirs(os.path.join(a, os.path.dirname(ours)), exist_ok=True)
+    with open(os.path.join(a, ours), "w") as f:
+        f.write("WORDS = 0\n")
+    git(a, "add", ours); git(a, "commit", "-q", "-m", "landed after b cloned"); git(a, "push", "-q", "--no-verify", "origin", "main")
     opened = p8(b, "open", "orders", ours, theirs, "--agent", "Bob")  # one ask, granted at once: Ada's lease on the file ran out
     assert "took over an expired lease" in opened and "the file %s to orders." % theirs in opened
+    assert open(scratch(b, "orders", ours)).read() == "WORDS = 0\n"  # TXN-18: copied from what a landed, not from b's stale clone
     scratch(b, "orders", ours, "WORDS = 1\n")
     assert "put 1 files" in p8(b, "put", "orders", "--agent", "Bob")  # the card holds a file it put under the neighbour
     scratch(b, "orders", theirs, "WORDS = 2\n")

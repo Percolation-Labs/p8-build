@@ -11,6 +11,7 @@ from p8lib.check.caps import over_the_caps
 from p8lib.jurisdiction import changed_paths, derived_of, in_box, module_of_path, owner_of
 from p8lib.delivery.landing import Arrival, hashes, land, landing
 from p8lib.delivery.contracts import contracts_changed
+from p8lib.delivery.stale import from_the_trunk
 
 SCRATCH = os.path.join(P8DIR, "scratch")
 
@@ -155,7 +156,7 @@ def leased_for_open(a: Args, paths: list[str]) -> str:
 
 def cmd_open(a: Args) -> None:
     """Open files of a card's modules for editing in the card's scratch space. Each is copied there from the shared
-    folder as it stands, at the same path, and a path that does not exist yet is marked as a new file. Nothing in
+    folder as it stands, at the same path, once the clone has followed the trunk on origin wherever it changed one, and a path that does not exist yet is marked as a new file. Nothing in
     the shared folder changes. It is refused whole if one path is in no module or in a module of the card's surface
     that another card took first. A file in a module the card does not hold yet is opened too, and it is said that
     p8 put asks the lease for that module: opening only copies, and the one decision about a module is the lease's.
@@ -167,7 +168,9 @@ def cmd_open(a: Args) -> None:
         refuse(a, bad, "opened")
     say_wanted(card, paths)
     book = ledger(a.card)
-    granted = leased_for_open(a, [p for p in paths if p not in book])  # the one decision; a refusal ends it with status 3, nothing copied
+    asked = [p for p in paths if p not in book]
+    granted = leased_for_open(a, asked)  # the one decision; a refusal ends it with status 3, nothing copied
+    from_the_trunk(a, asked, [p for p in asked if not derived_of(p)])  # copied from what the trunk on origin holds now
     found, loose = hashes(paths), set(changed_paths())
     for p in paths:
         there = os.path.join(space(a.card), p)
