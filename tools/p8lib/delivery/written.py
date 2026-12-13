@@ -48,7 +48,7 @@ def put_files(files: dict[str, bytes]) -> None:
     """Put the files a command wrote into the shared folder: all in one step, each whole, and known from then on as
     finished, whoever commits them and whenever. A card that has one open gets the same bytes in its scratch space,
     so its own put is not refused for a file that moved under it."""
-    new = {os.path.relpath(p, ROOT): data for p, data in files.items()}
+    new = {os.path.relpath(os.path.join(os.path.realpath(os.path.dirname(p)), os.path.basename(p)), ROOT): data for p, data in files.items()}
     paths = list(new)
     with landing():
         books = open_books(paths)

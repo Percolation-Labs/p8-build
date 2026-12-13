@@ -159,8 +159,8 @@ def accept(root: str, name: str, tool: str) -> None:
     if len(s["modules"]) <= 3:
         sys.exit("p8 init: there are no modules yet, so there is nothing to accept. The cards 4-schematic and 5-interfaces come first.")
     s["status"] = "Signed off by %s on %s" % (name, time.strftime("%Y-%m-%d"))
-    with open(path, "w") as f:
-        f.write(json.dumps(s, indent=2) + "\n")
+    from p8lib.delivery.written import put_file  # read here, since the tool finds its project from the current folder
+    put_file(path, (json.dumps(s, indent=2) + "\n").encode())
     subprocess.run([sys.executable, tool, "say", "accepted", "--agent", name, "--card", "6-acceptance",
                     "--text", "%s accepts the founding of %s" % (name, s["name"])], cwd=root, check=True, capture_output=True)
     print("\n%s. It is on the record. Commit it: p8 commit 6-acceptance --agent <you> -m \"project: %s accepts the founding\"" % (s["status"], name))

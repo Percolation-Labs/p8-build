@@ -1,0 +1,112 @@
+"""Verifying: one commit checked and tested in a clean copy of exactly itself, and what that run cost."""
+from __future__ import annotations
+
+import json, os, subprocess, sys, tempfile
+from dataclasses import asdict, dataclass, replace
+
+from p8lib.gitio import ENTRY, PREFIX, ROOT, TOP, git, tree_of
+from p8lib.record import event, held_now
+from p8lib.settings import setting
+from p8lib.delivery.budget import Cost, after_run, before_run, cost_here, keep_cost, weighed
+
+@dataclass(frozen=True)
+class Verdict:
+    """What a clean copy of a commit said. failure is why the work is not verified, or None when it is."""
+    failure: str | None
+    detail: str
+    secs: float
+    summary: str
+    budget: float = 0.0  # the setting in that clean copy, for whoever weighs the seconds. A copy that names none is not weighed
+
+def run_commands(where: str, env: dict[str, str]) -> Verdict:
+    """Run every command of verify.commands in a clean copy. The first that fails ends it. What they cost in total is
+    reported with the budget and weighed by the caller, who knows what the trunk cost before. The time is the processor time the commands used, so a machine busy with other agents' work fails nobody."""
+    budget = setting("testing.local_budget_secs", where)  # the settings are read from the clean copy too
+    secs, summary = 0.0, ""
+    for cmd in setting("verify.commands", where):
+        t0 = os.times()
+        r = subprocess.run(cmd, shell=True, cwd=where, capture_output=True, text=True, env=env)
+        t1 = os.times()
+        secs = round(secs + t1.children_user + t1.children_system - t0.children_user - t0.children_system, 2)
+        if r.returncode:
+            tail = "\n".join((r.stdout.strip() or r.stderr.strip()).splitlines()[-15:])
+            return Verdict("p8: `%s` fails on the committed work, so this is not verified" % cmd, tail, secs, "")
+        summary = (r.stdout.strip().splitlines() or [""])[-1]
+    return Verdict(None, "", secs, summary, budget)
+
+def judge() -> None:
+    """Run inside a clean copy, by the tool that judges it: the schematic check, then every command of
+    verify.commands. The verdict is the last line printed, as JSON. Settings and rules are this copy's own."""
+    chk = subprocess.run([sys.executable, ENTRY, "check"], cwd=ROOT, capture_output=True, text=True)
+    if chk.returncode:
+        v = Verdict("p8: the schematic check fails on the committed work, so this is not verified", chk.stdout.strip() or chk.stderr.strip(), 0.0, "")
+    else:
+        v = run_commands(ROOT, dict(os.environ))
+    print(json.dumps(asdict(v)))
+
+JUDGE = "import sys; sys.path.insert(0, sys.argv[1]); from p8lib.delivery import judge; judge()"
+
+def tool_for(work: str) -> str:
+    """The folder of the tool that judges a clean copy. A tool kept in the repository is judged as committed: the
+    clean copy's own tool runs, never the shared folder's, whose files may be another agent's unfinished work.
+    A tool installed outside the repository is nobody's work in progress and judges as it is."""
+    tools = os.path.dirname(os.path.realpath(ENTRY))
+    if not tools.startswith(TOP + os.sep):
+        return tools
+    own = os.path.join(work, os.path.relpath(tools, TOP))
+    return own if os.path.isdir(os.path.join(own, "p8lib")) else tools  # a commit that holds no tool has none to offer
+
+def clean_copy_verdict(head: str) -> Verdict:
+    """Check and test one commit in a spare checkout of exactly that commit, judged by that checkout's own tool.
+    No working file takes part, and neither does the working folder's tool when the tool is in the repository."""
+    work = tempfile.mkdtemp(prefix="p8-verify-")
+    os.rmdir(work)
+    git("worktree", "add", "-q", "--detach", work, head)
+    where = os.path.join(work, PREFIX) if PREFIX else work
+    env = dict(os.environ, P8_NO_RECORD="1", P8_OFFLINE="1")
+    try:
+        r = subprocess.run([sys.executable, "-B", "-c", JUDGE, tool_for(os.path.realpath(work))], cwd=where, capture_output=True, text=True, env=env)
+        try:
+            return Verdict(**json.loads((r.stdout.strip().splitlines() or [""])[-1]))
+        except (ValueError, TypeError):
+            return Verdict("p8: the committed tool could not judge the committed work, so this is not verified", r.stderr.strip() or r.stdout.strip(), 0.0, "")
+    finally:
+        git("worktree", "remove", "--force", work, check=False)
+
+def cost_before(head: str, now: Cost) -> float | None:
+    """What verification cost before a commit, on this machine: what the last commit that stood cost here, or a run
+    of the commit's parent when this machine has verified nothing yet or did not measure its own speed then. The
+    parent runs under the load this commit ran under, so now tells its speed too. None when the parent does not pass."""
+    known = cost_here()
+    if known.reference:
+        return replace(known, rest=now.rest).at_rest()
+    parent = git("rev-parse", "-q", "--verify", head + "^", check=False).stdout.strip()
+    v = clean_copy_verdict(parent) if parent else None
+    return replace(now, secs=v.secs).at_rest() if v and v.failure is None else None
+
+def in_budget(v: Verdict, head: str, before: float | None) -> Verdict:
+    """The verdict with its seconds weighed, and stated as they would be with this machine at rest. before is what the
+    fixed job took before the run. One that stands is what the next commit on this machine is weighed against."""
+    if v.failure or not v.budget:
+        return v
+    now = after_run(v.secs, v.budget, before)
+    secs = now.at_rest() or v.secs
+    refused, note = weighed(secs, v.budget, lambda: cost_before(head, now))
+    if note:
+        print(note)
+    if refused is None:
+        keep_cost(now)
+    elif secs != v.secs:
+        refused += " Both figures are for this machine at rest. The run itself took %.0fs, because the machine was busy." % v.secs
+    return replace(v, failure=refused, secs=secs)
+
+def verified(agent: str, head: str, card: str | None = None) -> Verdict:
+    """The verdict on one commit: what a clean copy of exactly that commit said. The judgements that need no build
+    are made before this, by each command at its own cheapest point, so nothing here is spent on work a cap or a
+    boundary has already answered. [PHIL-22] A commit that passes is recorded as verified, with the card
+    it is a commit of, or the one its agent holds when no card is named, so the processor seconds this run spent are read off that card and not matched by a name and a window."""
+    before = before_run(setting("testing.local_budget_secs"))  # taken first, so it is measured on either side of the run
+    v = in_budget(clean_copy_verdict(head), head, before)
+    if v.failure is None:
+        event("verified", agent=agent, card=card or held_now(agent), tree=tree_of(head), commit=head[:8], secs=v.secs, summary=v.summary)
+    return v

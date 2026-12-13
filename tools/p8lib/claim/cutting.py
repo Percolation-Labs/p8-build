@@ -1,13 +1,13 @@
 """Cutting a card: one step draws it in the schematic, commits that one change and opens it on the board."""
 from __future__ import annotations
 
-import fcntl, json, os, sys
+import json, sys
 
-from p8lib.gitio import Args, Json, P8DIR, PREFIX, blob_at, commit_at, git, new_commit, schematic
+from p8lib.gitio import Args, Json, PREFIX, blob_at, commit_at, git, new_commit, schematic
 from p8lib.record import Card, all_cards, write_card
 from p8lib.sync import sync
 from p8lib.delivery.drawing import PATH, with_card
-from p8lib.delivery.landing import landing
+from p8lib.delivery.landing import landing, trunk_still
 from p8lib.delivery.written import put_change
 from p8lib.claim.founding import founding
 from p8lib.claim.holding import held_elsewhere
@@ -24,8 +24,7 @@ def draw(card: Card, after: str | None, agent: str) -> str:
     cut and nothing more, and its message names the cards it takes out. The shared
     file gets the same card through the landing every put uses, whole or not at all, and keeps what others changed
     in it, and so does the copy of any card that has the schematic open. It waits for a commit that is being verified, so it never lands on one that may be taken back."""
-    with open(os.path.join(P8DIR, "commit.lock"), "w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    with trunk_still(agent, "cut"):
         head = commit_at("HEAD")
         was = blob_at(head, PREFIX + PATH)
         if was is None:
