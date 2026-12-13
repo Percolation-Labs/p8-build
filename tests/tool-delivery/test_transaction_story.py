@@ -1,3 +1,4 @@
+# covers: tool-delivery, tool-claim, tool-check
 """Stories of the transaction: files are edited in a scratch space and arrive in the shared folder whole, by a put or a follow."""
 import json, os, subprocess, sys
 

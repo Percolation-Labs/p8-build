@@ -1,3 +1,4 @@
+# covers: tool-claim, tool-export
 """The story of flags: the board itself says what waits on someone, so no flag depends on a person remembering it."""
 import json, os, runpy, subprocess, sys
 
