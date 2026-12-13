@@ -37,7 +37,7 @@ def ask(p8b: str, a: Args, words: list[str]) -> None:
     seen = worked(time.time())
     # Every board commit p8b makes carries state.json from this tool's one writer: this interpreter running this
     # p8.py, never a launcher found by a path from the repository root, which an installed p8 does not have.
-    tool = ["--state-by", os.path.join(TOP, "p8")]
+    tool = ["--state-by", sys.executable, "--state-by", os.path.join(TOOLS, "p8.py")]
     r = subprocess.run([p8b, *words, "--agent", a.agent, "--project", ROOT] + tool + (["--worked", seen] if seen else []),
                        capture_output=True, text=True)
     sys.stdout.write(r.stdout)
