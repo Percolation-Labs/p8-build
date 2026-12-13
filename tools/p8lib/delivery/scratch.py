@@ -91,6 +91,46 @@ def not_held(cid: str, card: Card, paths: list[str]) -> list[str]:
             out.append("%s: in the module %s, %s" % (p, module, held))
     return out
 
+def wanted(card: Card, paths: list[str]) -> list[str]:
+    """The modules these files are in that the card does not hold, in the order of the files. A file in no module is
+    not one of them: no card can hold it. A card with pattern boxes grows by no module, so it wants none."""
+    if "surface" not in card:
+        return []
+    found = (module_of_path(p) for p in paths)
+    return list(dict.fromkeys(m for m in found if m is not None and m not in card["surface"]))
+
+def widened(card: Card, modules: list[str]) -> Card:
+    """The card as it would stand with these modules in its surface."""
+    return {**card, "surface": card["surface"] + modules} if modules else card
+
+def say_wanted(card: Card, paths: list[str]) -> None:
+    """For each opened file in a module the card does not hold, that the put will ask for that module, and who holds
+    it now. Opening only copies; the one decision about a module is the lease's, asked by p8 put."""
+    doing = {k: c for k, c in cards().items() if c.get("status") == "doing"}
+    for p in paths:
+        if module_of_path(p) in wanted(card, [p]):
+            other, holder = owner_of(p, doing)
+            now = "held now by %s on card %s" % (holder, other) if other else "held by no card now"
+            print("%s: in the module %s, which your card does not hold yet (%s). p8 put asks the lease for it." % (p, module_of_path(p), now))
+
+def ask_lease(a: Args, card: Card, book: dict[str, Open]) -> Card:
+    """Before a put, ask for every module the card lacks that a changed file is in, one p8 extend each, through the
+    one decision claim and extend go through: granted when no card in hand holds it, taken over at once when its
+    holder's lease ran out, refused with when it runs out otherwise. A refusal ends the put with status 3, nothing put.
+    The card as it stands after the asks is answered."""
+    outside = [p for p in book if module_of_path(p) in wanted(card, [p])]
+    mine = hashes(outside, space(a.card)) if outside else {}
+    changed = [p for p in outside if mine[p] != book[p].base]
+    from p8lib.claim import cmd_extend  # asked here, not at the top: p8lib.claim imports this module for release
+    for m in wanted(card, changed):
+        files = ", ".join(p for p in changed if module_of_path(p) == m)
+        try:
+            cmd_extend(Args(card=a.card, agent=a.agent, module=m, why="p8 put writes %s" % files))
+        except SystemExit:
+            print("p8: nothing was put. The put needed the module %s for %s." % (m, files))
+            raise
+    return held_card(a.card, a.agent)[1] if changed else card
+
 def refuse(a: Args, lines: list[str], what: str) -> None:
     """Say why nothing was done, record it and end with status 4."""
     for line in lines:
@@ -103,13 +143,16 @@ def refuse(a: Args, lines: list[str], what: str) -> None:
 def cmd_open(a: Args) -> None:
     """Open files of a card's modules for editing in the card's scratch space. Each is copied there from the shared
     folder as it stands, at the same path, and a path that does not exist yet is marked as a new file. Nothing in
-    the shared folder changes. It is refused whole if one path is in a module the card does not solely hold. To
-    remove a file, open it and delete the copy."""
+    the shared folder changes. It is refused whole if one path is in no module or in a module of the card's surface
+    that another card took first. A file in a module the card does not hold yet is opened too, and it is said that
+    p8 put asks the lease for that module: opening only copies, and the one decision about a module is the lease's.
+    To remove a file, open it and delete the copy."""
     _, card = held_card(a.card, a.agent)
     paths = list(dict.fromkeys(os.path.normpath(p) for p in a.paths))
-    bad = not_held(a.card, card, paths)
+    bad = not_held(a.card, widened(card, wanted(card, paths)), paths)
     if bad:
         refuse(a, bad, "opened")
+    say_wanted(card, paths)
     book, found, loose = ledger(a.card), hashes(paths), set(changed_paths())
     for p in paths:
         there = os.path.join(space(a.card), p)
@@ -164,11 +207,15 @@ def refuse_over(a: Args, over: list[str]) -> None:
 def cmd_put(a: Args) -> None:
     """The transaction: every open file of the card that differs from the shared one goes into the shared folder in
     one step, all or nothing. Each is written whole beside its place and renamed into it, so nobody reads half a
-    file. It is refused whole if one file is in a module the card does not solely hold, or if the shared version of
-    one changed since it was opened, or if a file is over a cap of the quality settings. With one holder that cannot happen, so it is a fault and never a merge."""
+    file. First it asks, through the one lease decision of claim and extend, for each module a changed file is in
+    that the card does not hold yet; a refusal ends it with status 3 and says when the holder's lease runs out. It is
+    refused whole if one file is in a module the card does not solely hold, or if the shared version of one changed
+    since it was opened, or if a file is over a cap of the quality settings. With one holder that cannot happen, so it
+    is a fault and never a merge."""
     t0 = time.time()
     _, card = held_card(a.card, a.agent)
     book = ledger(a.card)
+    card = ask_lease(a, card, book)
     with landing():
         mine, shared = hashes(list(book), space(a.card)), hashes(list(book))
         moving = [p for p in book if mine[p] != book[p].base]
