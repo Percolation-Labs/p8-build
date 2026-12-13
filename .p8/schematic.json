@@ -1924,14 +1924,14 @@
    "accept": "strace-counted process starts per command (claim, put, commit with --no-verify, say, board) before and after, quoted; each command fetches origin at most once; board pushes start no pre-push hook Python and no git maintenance; the transaction story's 949 starts fall by at least half; every story still passes with p8b on the PATH"
   },
   {
-   "id": "release-0-0-13",
-   "module": "ci",
-   "title": "Release 0.0.13, and the guides say a release is offered only once it is accepted",
+   "id": "core-builds-on-yojson-3",
+   "module": "board",
+   "title": "The core builds with Yojson 2 and 3, and the version is 0.0.14",
    "surface": [
-    "ci",
-    "process"
+    "board",
+    "ci"
    ],
-   "accept": "the README's install lines give the newest accepted release, and 0.0.13 is accepted on both platforms"
+   "accept": "the core builds and its tests pass on Yojson 2.1.2 and 3.0.0, and 0.0.14 is accepted on both platforms"
   }
  ]
 }
