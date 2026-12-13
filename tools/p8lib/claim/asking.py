@@ -7,7 +7,8 @@ from p8lib.gitio import Args, ROOT
 from p8lib.record import all_cards
 from p8lib.claim.signs import worked_here
 
-TOP = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+TOOLS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # the folder of the running p8.py
+TOP = os.path.dirname(TOOLS)
 PLACES = (os.path.join("core", "bin", "p8b"), os.path.join("core", "_build", "install", "default", "bin", "p8b"))
 
 def core() -> str | None:
@@ -34,7 +35,9 @@ def ask(p8b: str, a: Args, words: list[str]) -> None:
     ask, and says the verdict. What it says is passed on as it is. A refusal ends here with its status, 3 when a
     module is held on a lease that still runs."""
     seen = worked(time.time())
-    tool = ["--state-by", os.path.join(TOP, "p8")]  # every board commit p8b makes carries state.json from this tool's one writer
+    # Every board commit p8b makes carries state.json from this tool's one writer: this interpreter running this
+    # p8.py, never a launcher found by a path from the repository root, which an installed p8 does not have.
+    tool = ["--state-by", os.path.join(TOP, "p8")]
     r = subprocess.run([p8b, *words, "--agent", a.agent, "--project", ROOT] + tool + (["--worked", seen] if seen else []),
                        capture_output=True, text=True)
     sys.stdout.write(r.stdout)
