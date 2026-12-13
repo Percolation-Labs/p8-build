@@ -23,6 +23,7 @@ Run `p8 settings` before you start. It prints every setting, its value, what it 
 - `flow.agents`, default the number of processors. How many agents may work at once, read from the machine when the project is made.
 - `flow.card_minutes`, default `10`. How long a card may stay in hand and a need may wait. `p8 board` prints a fault line past it.
 - `flow.lease_minutes`, default `25`. How long an agent may be silent before the next one may take the modules its card holds.
+- `flow.max_open_cards`, default `20`; `flow.max_open_needs`, default `30`. How many cards may be open with no agent, and how many needs may wait untaken. At either cap `p8 cut` refuses a new card and names the batch to deal with first. `p8 take` is never refused for it.
 - `process.max_rules`, default `25`; `process.max_skills`, default `12`; `process.max_skill_lines`, default `60`; `process.max_philosophy_lines`, default `100`. The caps on the process itself.
 
 ## Rules
@@ -40,8 +41,8 @@ Run `p8 settings` before you start. It prints every setting, its value, what it 
 A cap is a limit with a number. When something reaches its cap, nothing more is added until something is judged and pruned. That is the purpose of a cap. It forces the question of what is worth keeping.
 
 - Every cap is a setting, so a team can move it. Moving a cap is a decision and is recorded as one.
-- Every cap names its measure, the thing that decides what is pruned. Tests per surface are pruned by which planted faults each test catches. A file over its lines is split along its modules. A card over its minutes gets a postmortem.
-- The caps today are tests per surface, seconds for the local tests, lines per function, branches per function, lines per file and minutes per card.
+- Every cap names its measure, the thing that decides what is pruned. Tests per surface are pruned by which planted faults each test catches. A file over its lines is split along its modules. A card over its minutes gets a postmortem. A board at its cap is pruned by the module with the most open.
+- The caps today are tests per surface, seconds for the local tests, lines per function, branches per function, lines per file, minutes per card, and the open cards and open needs of the board.
 - The process is capped the same way: `process.max_rules`, `process.max_skills`, `process.max_skill_lines` and `process.max_philosophy_lines`. A new rule at the cap replaces a weaker one or merges with one. The measure is whether the rule has ever caught anything.
 - Keep a few strong ideas. A rule written for one case is brittle. Fix the idea it should have followed from.
 - A cap can be wrong. When a cap forces worse work, say so with `p8 need`. Do not work around it.

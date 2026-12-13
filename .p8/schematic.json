@@ -1203,6 +1203,16 @@
    "about": "read from .p8/config.json, its default and choices kept by tool-settings"
   },
   {
+   "id": "setting flow.max_open_cards",
+   "owner": "tool-settings",
+   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
+  },
+  {
+   "id": "setting flow.max_open_needs",
+   "owner": "tool-settings",
+   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
+  },
+  {
    "id": "setting quality.max_branches",
    "owner": "tool-settings",
    "about": "read from .p8/config.json, its default and choices kept by tool-settings"
@@ -1682,6 +1692,16 @@
   {
    "from": "tool-claim",
    "to": "setting flow.lease_minutes",
+   "does": "read"
+  },
+  {
+   "from": "tool-claim",
+   "to": "setting flow.max_open_cards",
+   "does": "read"
+  },
+  {
+   "from": "tool-claim",
+   "to": "setting flow.max_open_needs",
    "does": "read"
   },
   {
