@@ -4,9 +4,9 @@
    "agent": "Moss",
    "card": "a-quiet-holder-is-stopped",
    "claimed": 1797192315.724,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 6.9,
+   "minutes_in_hand": 7.0,
    "minutes_left": null,
    "module": "lease",
    "note": "testing the M6 change in the try view before put",
@@ -23,9 +23,10 @@
     "tool-heliograph",
     "dynamics",
     "site",
-    "tool-export"
+    "tool-export",
+    "skills"
    ],
-   "worked": 6.9
+   "worked": 7.0
   },
   {
    "agent": "Wren",
@@ -82,7 +83,7 @@
   "fault line: 1 need on core/src/cli/asking.ml, leased by Moss on card a-quiet-holder-is-stopped, unclaimed for 157 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card a-quiet-holder-is-stopped (Moss) works, unclaimed for 123 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, which nobody holds, unclaimed for 36 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
-  "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 169 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
+  "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 170 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 169 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tests/tool-claim/test_one_holder_story.py, leased by Moss on card a-quiet-holder-is-stopped, unclaimed for 72 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 123 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
@@ -100,7 +101,7 @@
  ],
  "needs_unclaimed": {
   "count": 27,
-  "oldest_minutes": 177.6
+  "oldest_minutes": 177.7
  },
  "open_unheld": [
   "every-machine-check-is-seen-to-fail",
@@ -183,7 +184,7 @@
    "cards": [
     "a-quiet-holder-is-stopped"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -209,7 +210,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 439.4,
+   "last_sign_minutes_ago": 439.5,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -222,7 +223,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 158.9,
+   "last_sign_minutes_ago": 159.0,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -235,7 +236,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 181.6,
+   "last_sign_minutes_ago": 181.7,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -261,7 +262,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 7.0,
+   "last_sign_minutes_ago": 7.1,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -274,7 +275,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 374.2,
+   "last_sign_minutes_ago": 374.3,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -322,7 +323,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 100.7,
+   "last_sign_minutes_ago": 100.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -346,7 +347,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 339.4,
+   "last_sign_minutes_ago": 339.5,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -402,6 +403,6 @@
   "Moss",
   "Rook"
  ],
- "written": 1797192732.0,
- "written_at": "2026-12-13 20:12:12 UTC"
+ "written": 1797192734.5,
+ "written_at": "2026-12-13 20:12:14 UTC"
 }
