@@ -8,10 +8,10 @@ trunk build that showed it, never at the end.
 """
 from __future__ import annotations
 
-import json, time
+import json
 from dataclasses import dataclass
 
-from p8lib.gitio import PROJECT, git
+from p8lib.gitio import PROJECT, git, now
 from p8lib.record import Event, event, events
 
 LADDER = ["lucky", "surface", "strict"]  # from least spent to most, so one step stricter is one place to the right
@@ -107,7 +107,7 @@ def seen(configured: str, escapes_max: int, window_hours: int, red_minutes: int,
 def looked(configured: str, escapes_max: int, window_hours: int, red_minutes: int) -> Watch:
     """Look at the trunk, record each new escape, step the mode one level stricter if luck stopped paying, and say
     what is in force. Every run that chooses what to verify asks this first."""
-    s = seen(configured, escapes_max, window_hours, red_minutes, time.time())
+    s = seen(configured, escapes_max, window_hours, red_minutes, now())
     for b in s.new:
         record_escape(b)
     if s.step is None:

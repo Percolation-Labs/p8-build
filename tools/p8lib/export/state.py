@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json, sys, time
 
-from p8lib.gitio import Args, Json, PROJECT, git, schematic, tip
+from p8lib.gitio import Args, Json, PROJECT, git, now as clock, schematic, tip
 from p8lib.record import Card, Event, FOLLOW, all_cards, events, state_path
 from p8lib.record.needs import Need, needs
 from p8lib.settings import cores, setting, watch_line
@@ -140,7 +140,7 @@ def state(at: str | None = None, changed: dict[str, str] | None = None, added: E
     """The whole state, from the board as it stands now or stood at a commit, with the files and the event of a board
     commit that is not made yet read on top of it, the signal channel and the trunk. The shared folder is read again
     for p8 status and for an event that may have moved it, and otherwise taken as it was last read here."""
-    now, at = time.time(), at or tip()
+    now, at = clock(), at or tip()
     cards = {k: c for k, c in all_cards(at, changed).items() if c.get("status") != "parked"}
     ev, found, flashes = events(at, added), needs(at, changed, added), signals()
     doing = {k: c for k, c in cards.items() if c.get("status") == "doing" and c.get("owner")}
@@ -194,7 +194,7 @@ def cmd_status(a: Args) -> None:
     working, blocked, finished or stopped, the open cards nobody has, the unclaimed needs, every fault line, the trunk
     and its last build. The same JSON is kept on the board as one file, written in the commit of every event."""
     s = state()
-    print(json.dumps(s, sort_keys=True, indent=1) if a.json else "\n".join(lines(s) + [watch_line(time.time())]))
+    print(json.dumps(s, sort_keys=True, indent=1) if a.json else "\n".join(lines(s) + [watch_line(clock())]))
 
 def cmd_state_file(a: Args) -> None:
     """The state file a board commit not made yet must carry, printed: worked out from the commit it is made on

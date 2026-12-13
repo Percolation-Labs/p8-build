@@ -5,7 +5,7 @@ import json, time
 from dataclasses import dataclass
 from typing import Callable
 
-from p8lib.gitio import Args, Json, PROJECT, schematic
+from p8lib.gitio import Args, Json, PROJECT, now as clock, schematic
 from p8lib.record import Card, Event, all_cards, event, events
 from p8lib.record.needs import needs, tally
 from p8lib.sync import sync
@@ -105,7 +105,7 @@ def card_progress(cid: str, mine: list[Event], d: BoardData) -> dict[str, Json] 
 def card_minutes(status: str, mine: list[Event]) -> dict[str, Json]:
     """How long the card has been in hand, how long it took, and how long ago anything happened on it."""
     when: Callable[[str], float | None] = lambda kind: next((e["t"] for e in reversed(mine) if e["kind"] == kind), None)
-    claim, done, now = when("claim"), when("done"), time.time()
+    claim, done, now = when("claim"), when("done"), clock()
     return {"minutes_in_hand": round((now - claim) / 60, 1) if status == "doing" and claim else None,
             "minutes_taken": round((done - claim) / 60, 1) if done and claim else None,
             "last_activity_minutes_ago": round((now - mine[-1]["t"]) / 60, 1) if mine else None}
@@ -161,7 +161,7 @@ def cmd_export_board(a: Args) -> None:
     claims = [e["t"] for e in ev if e["kind"] == "claim"]
     d = BoardData(schematic(), ev, clauses()[0], where_landed(ev), box_overlaps(cards), signals(), min(claims) if claims else None, tally(needs()))
     print(json.dumps({
-        "project": PROJECT, "generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
+        "project": PROJECT, "generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(clock())),
         "columns": [{"status": "open", "name": "Open"}, {"status": "doing", "name": "In progress"}, {"status": "done", "name": "Done"}],
         "cards": [card_view(cid, c, d) for cid, c in sorted(cards.items())],
         "agents": agents_view(cards),

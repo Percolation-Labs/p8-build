@@ -15,6 +15,19 @@ Args = argparse.Namespace
 
 Done = subprocess.CompletedProcess[str]
 
+def now() -> float:
+    """The time for every lease, event and flash: the virtual now held in the file P8_CLOCK names, when it is set, so
+    a scenario run jumps over idle time and a lease keeps its real term; the clock of the machine otherwise. A set
+    P8_CLOCK whose file holds no number stops the command, since a time made up would decide a lease wrongly."""
+    path = os.environ.get("P8_CLOCK")
+    if not path:
+        return time.time()
+    try:
+        with open(path) as f:
+            return float(f.read().strip())
+    except (OSError, ValueError) as e:
+        sys.exit("p8: P8_CLOCK names %s, which holds no time: %s" % (path, e))
+
 STAND_IN = "/usr/bin"             # where macOS keeps a git that finds the real one again at every start
 
 def past_the_stand_in(path: str, developer: list[str]) -> str:
