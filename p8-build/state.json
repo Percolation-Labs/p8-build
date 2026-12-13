@@ -4,7 +4,7 @@
    "agent": "Dee",
    "card": "dynamics-are-claims",
    "claimed": 1797167033.714,
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.9,
    "machine": 0.0,
    "minutes_in_hand": 12.5,
    "minutes_left": null,
@@ -26,7 +26,7 @@
    "claimed": 1797166247.053,
    "last_sign_minutes_ago": 0.0,
    "machine": 2.5,
-   "minutes_in_hand": 25.6,
+   "minutes_in_hand": 25.7,
    "minutes_left": null,
    "module": "process",
    "note": "p8 check names undrawn crossings (ref, file, setting, env, command, bad edges); p8-build redrawn: 31 things, 99 edges; committing",
@@ -50,7 +50,7 @@
    "claimed": 1797167129.084,
    "last_sign_minutes_ago": 0.3,
    "machine": 0.0,
-   "minutes_in_hand": 10.9,
+   "minutes_in_hand": 11.0,
    "minutes_left": null,
    "module": "tool-settings",
    "note": "watchdog, per-project good ref, tool build on the trunk and a fix to the memory key written; running core tests and the suite",
@@ -66,7 +66,7 @@
     "tool-delivery",
     "tool-export"
    ],
-   "worked": 10.9
+   "worked": 11.0
   },
   {
    "agent": "Pax",
@@ -94,7 +94,7 @@
    "claimed": 1797167153.098,
    "last_sign_minutes_ago": 0.0,
    "machine": 1.0,
-   "minutes_in_hand": 10.5,
+   "minutes_in_hand": 10.6,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "stories pass in the view; full suite, then put and commit",
@@ -144,7 +144,7 @@
   "fault line: 1 need on core/src/registry/registry.ml, in the module registry, which nobody holds, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/registry/registry.ml --agent <you>",
   "fault line: 1 need on core/src/schematic/schematic.ml, in the module schematic, which nobody holds, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/schematic/schematic.ml --agent <you>",
   "fault line: 1 need on core/src/site/site.ml, held by Pax on card surfaces-can-be-played, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/site/site.ml --agent <you>",
-  "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stage/stage.ml --agent <you>",
+  "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 52 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stage/stage.ml --agent <you>",
   "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
   "fault line: 1 need on core/src/test/test.ml, in the module test, which nobody holds, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/test/test.ml --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, which nobody holds, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/watch/watch.ml --agent <you>",
@@ -197,7 +197,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.9,
    "reason": "its need on .p8/schematic.json is unanswered",
    "role": "builder",
    "started": 1797167042.154,
@@ -249,7 +249,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 23.6,
+   "last_sign_minutes_ago": 23.7,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -307,6 +307,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797167785.4,
- "written_at": "2026-12-13 13:16:25 UTC"
+ "written": 1797167786.5,
+ "written_at": "2026-12-13 13:16:26 UTC"
 }
