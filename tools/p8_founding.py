@@ -85,7 +85,7 @@ STEPS: list[tuple[str, str, list[str], str]] = [
         "p8 park <card> --on <other> --why \"<what it needs from it>\". The board shows it waiting, not as a fault, and says when to "
         "take it up. Cards on the same module need neither: the board queues them.",
         "p8 board shows the cards you cut, open. Once this card is done agents take them: p8 claim <card> --agent <name>, "
-        "build in <package>/<module>/_impl/__init__.py with a typed build(), p8 commit, p8 done. p8b build builds the trunk."],
+        "build in <package>/<module>/_impl/__init__.py with a typed build(), through p8 open and p8 put, then p8 commit, p8 done. p8b build builds the trunk."],
      "p8 board shows building cards that are open, and an agent can claim one"),
 ]
 

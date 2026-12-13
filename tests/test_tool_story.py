@@ -21,7 +21,8 @@ def settings_stated(root: str) -> dict[str, str]:
 
 def test_a_new_project_is_ready_for_an_agent(tmp_path):
     """STORY-1, STORY-2: after init, which never overwrites a project, an agent can claim a card, build inside its box, commit and close the card.
-    SET-10: it starts with every setting at the default its settings skill states."""
+    SET-10: it starts with every setting at the default its settings skill states.
+    SET-11: so a commit refuses a file edited in place, and takes the same file once it is put."""
     root = designed(tmp_path, "store,orders")
     assert settings_written(root) == settings_stated(root)  # SET-10: a setting the skill leaves out is a difference too
     again = run(str(tmp_path), "init", root, "--package", "demo", "--modules", "store,orders")
@@ -31,8 +32,15 @@ def test_a_new_project_is_ready_for_an_agent(tmp_path):
     p8(root, "claim", "store", "--agent", "Ada")
     assert "occupied by Ada" in p8(root, "claim", "store", "--agent", "Bram", ok=False)
     p8(root, "done", "store", "--agent", "Ada", ok=False)  # nothing built yet, so the card stays open
+    impl = os.path.join(root, "demo", "store", "_impl", "__init__.py")
+    os.makedirs(os.path.dirname(impl))
+    with open(impl, "w") as f:
+        f.write("def build() -> object:\n    return (")  # half an edit, made in the folder everyone shares
     with open(os.path.join(root, "demo", "orders", "interface.py"), "a") as f:
         f.write("# an edit outside the box\n")
+    half = run(root, "commit", "store", "--agent", "Ada", "-m", "store: build", "--leave-unowned")  # SET-11: no setting was changed first
+    assert half.returncode == 4 and "demo/store/_impl/__init__.py: edited in place in the shared folder, never put, not committed" in half.stdout
+    os.remove(impl)
     put(root, "store", "Ada", {"demo/store/_impl/__init__.py": "def build() -> object:\n    return object()\n"})
     p8(root, "commit", "store", "--agent", "Ada", "-m", "store: build", "--leave-unowned")
     p8(root, "done", "store", "--agent", "Ada")
