@@ -8,6 +8,7 @@ from p8lib.record import event
 from p8lib.sync import has_origin
 from p8lib.delivery.drawing import PATH, cards_kept
 from p8lib.delivery.landing import Arrival, hashes, land, landing, trunk_still
+from p8lib.delivery.replays import recorded, vouched
 from p8lib.delivery.scratch import SCRATCH, cards, ledger
 from p8lib.delivery.tidying import tidied
 
@@ -16,11 +17,11 @@ def waiting(mine: str, theirs: str) -> list[str]:
     new one, so a change is matched by what it does to the files, never by its hash."""
     return [l[2:] for l in git("cherry", theirs, mine).stdout.splitlines() if l.startswith("+")]
 
-def replayed_on(onto: str, later: list[str]) -> str:
-    """Each waiting commit made again on top of the trunk, in Git alone, with no working file touched. Where one
-    and the trunk changed the same lines, two finished files disagree: nothing moves and the files are named. Cards
-    that both drew in the schematic are no disagreement, and all of them are kept."""
-    new = onto
+def replayed_on(onto: str, later: list[str]) -> list[str]:
+    """Each waiting commit made again on top of the trunk, in Git alone, with no working file touched, in order. Where
+    one and the trunk changed the same lines, two finished files disagree: nothing moves and the files are named.
+    Cards that both drew in the schematic are no disagreement, and all of them are kept."""
+    new, made = onto, []
     for c in later:
         r = git("merge-tree", "--write-tree", "--name-only", "--merge-base", c + "^", new, c, check=False)
         out = r.stdout.split("\n\n")[0].splitlines()
@@ -32,7 +33,8 @@ def replayed_on(onto: str, later: list[str]) -> str:
                      "disagree, so a contract is missing a line. Fix it there, then follow." % (c[:8], ", ".join(out[1:]) or "the same file"))
         msg = git("log", "-1", "--format=%B", c).stdout
         new = git("commit-tree", out[0], "-p", new, "-m", msg, env=identity_of(c)).stdout.strip()
-    return new
+        made.append(new)
+    return made
 
 Change = tuple[str, int, str | None, str | None]  # a path from the top of the repository, its new mode, and the blobs before and after
 
@@ -75,7 +77,10 @@ def follow_main(mine: str, theirs: str) -> None:
     """Put the local commits origin does not have on top of main on origin, and put every file that changes into
     the shared folder in one step, all or nothing. The index follows, so nothing is left staged."""
     later = waiting(mine, theirs)
-    new = replayed_on(theirs, later)
+    made = replayed_on(theirs, later)
+    new = made[-1] if made else theirs
+    if made:
+        vouched(later, made)  # the trunk moves only to content that was verified, never to a merge nobody tested
     found = arriving(mine, new)
     with landing():
         bad = in_the_way(found)
@@ -87,6 +92,7 @@ def follow_main(mine: str, theirs: str) -> None:
         git("update-ref", "-m", "p8 follow", "HEAD", new, mine)
         if found:
             git("reset", "-q", "--pathspec-from-file=-", "--pathspec-file-nul", inp="\0".join(":(top,literal)" + c[0] for c in found))
+    recorded(later, made)
     event("follow", onto=theirs[:8], replayed=len(later), files=len(found))
     print("main now sits on origin (%s) with %d local commits replayed on top. %d files arrived in the shared folder in one step."
           % (theirs[:8], len(later), len(found)))

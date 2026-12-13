@@ -1,0 +1,49 @@
+"""A replay is new content: what a follow makes by replaying local commits on the trunk is verified and recorded
+before the trunk moves to it.
+
+A replayed commit is a three-way merge of a commit's change onto a trunk it was never verified on, so its tree is
+content nobody tested, and its hash is a commit no event names. The trunk moves only to content that was verified:
+a tree some verification already passed on stands, and any other is verified here, as a delivery of the replayed
+commits, before anything moves. Once the trunk holds the replays, each is recorded as a commit of its card.
+"""
+from __future__ import annotations
+
+import sys
+
+from p8lib.gitio import git, tree_of
+from p8lib.record import event, events
+from p8lib.settings import verify_mode
+from p8lib.delivery.verifying import verified
+
+def said(commit: str, key: str) -> str | None:
+    """A trailer of a commit's message, such as Card or Agent. None when the commit has none."""
+    out = git("log", "-1", "--format=%(trailers:key=" + key + ",valueonly,separator=%x2C)", commit).stdout.strip()
+    return out.split(",")[0].strip() or None
+
+def vouched(later: list[str], made: list[str]) -> None:
+    """Refuse to move the trunk to replayed content that fails verification, and record the verification of the
+    replayed head for every card a replayed commit belongs to, so each closes on what the trunk holds. A tree that
+    passed before stands without a run."""
+    head, cards = made[-1], sorted({c for c in (said(o, "Card") for o in later) if c})
+    passed = [e for e in events() if e["kind"] == "verified" and e.get("tree") == tree_of(head)]
+    if passed:
+        summary, secs = "the replayed content passed before, as %s" % passed[-1]["commit"], 0.0
+    else:
+        print("the follow replayed %d local commits on the trunk as new content; verifying it before the trunk moves" % len(made), flush=True)
+        v = verified("p8", head, cards[-1] if cards else None, tier="delivery")
+        if v.failure:
+            print(v.detail)
+            sys.exit(v.failure + ". The replayed commits are not what was verified, so nothing was moved. Fix the work "
+                     "on the trunk as it is now and commit again.")
+        summary, secs = v.summary, v.secs
+    print("the replayed content is verified: %s" % summary)
+    for card in cards:
+        event("verified", agent="p8", card=card, commit=head[:8], tree=tree_of(head), secs=secs, summary=summary, mode=verify_mode())
+
+def recorded(later: list[str], made: list[str]) -> None:
+    """Record each replayed commit as a commit of its card, as p8 commit records one, now that the trunk holds it."""
+    for old, new in zip(later, made):
+        card = said(old, "Card")
+        if card:
+            files = len(git("diff-tree", "-r", "--no-commit-id", "--name-only", new).stdout.split())
+            event("commit", agent=said(old, "Agent") or "p8", card=card, commit=new[:7], files=files, waited=0.0)
