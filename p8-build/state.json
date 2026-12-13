@@ -46,28 +46,20 @@
   {
    "agent": "Kit",
    "card": "the-budget-is-really-load-proof",
-   "claimed": 1797117153.384,
-   "last_sign_minutes_ago": 0.5,
    "machine": 305.4,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 700.5,
-   "minutes_left": null,
-   "module": "tool-delivery",
-   "note": "commit waits in the queue; the first try failed only because the machine slept during a test",
-   "of": 5,
-   "reason": null,
    "staffed": 153.5,
-   "state": "working",
-   "step": 5,
-   "surface": [
-    "tool-delivery"
-   ],
+   "state": "finished",
    "worked": 395.2
   }
  ],
  "faults": [
   "fault line: the card one-count-of-the-founding-cards has been in the hands of Joss for 718 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card the-budget-is-really-load-proof has been in the hands of Kit for 700 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card a-refusal-says-whose-fault is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card follow-waits-for-the-commit is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card put-judges-the-caps is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-site-reads-the-facts-once is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -85,8 +77,8 @@
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Mona on card the-board-folds-what-is-finished, unclaimed for 955 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Mona on card the-board-folds-what-is-finished, unclaimed for 699 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/cli/__init__.py, held by Mona on card the-board-folds-what-is-finished, unclaimed for 716 minutes, past the 10 of flow.card_minutes. Asked by Kit, Mona. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Kit on card the-budget-is-really-load-proof, unclaimed for 860 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/following.py, held by Kit on card the-budget-is-really-load-proof, unclaimed for 738 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 860 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 738 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 712 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 866 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 943 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
@@ -122,9 +114,7 @@
   "commit": "9bdd1bd4a8a461e47e0d4d08dca7a2b53aec80fe",
   "subject": "tool-delivery: the cost of a verification is stated for the machine at rest, so another agent's work refuses nobody"
  },
- "working": [
-  "Kit"
- ],
- "written": 1797159185.8,
+ "working": [],
+ "written": 1797159185.9,
  "written_at": "2026-12-13 10:53:05 UTC"
 }
