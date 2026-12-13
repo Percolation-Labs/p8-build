@@ -63,14 +63,14 @@ val write_card :
     modules meanwhile (see {!cards_at}): of two cards taking one module at once, one wins. [Ok false] when the card had
     changed or [guard] refused. *)
 
-val cards_at : string -> project:string -> string option -> (Jx.t list, string) result
-(** [cards_at dir ~project tip]: the cards of the project as the board commit [tip] holds them, sorted by path; none
-    for no tip. What a [guard] reads to ask who holds what at the tip it is asked about. An error when Git could not
-    list the tip or a card is not JSON, so a guard never reads an unreadable board as one nobody holds. Not yet read
-    into the global type Card: one parked card on p8-build has no surface, and the stories plant a card with fields
-    missing (STATE-2), so a typed read of every card waits on how such a card is read. *)
+val cards_at : string -> project:string -> string option -> (Card_types.card list, string) result
+(** [cards_at dir ~project tip]: the cards of the project as the board commit [tip] holds them, read into the global
+    type Card, sorted by path; none for no tip. What a [guard] reads to ask who holds what at the tip it is asked
+    about. An error when Git could not list the tip or a card is not a Card, naming the card by its id and saying what
+    is wrong, so a guard never reads an unreadable board as one nobody holds, nor a malformed card as one holding
+    nothing. *)
 
-val cards : string -> project:string -> (Jx.t list, string) result
+val cards : string -> project:string -> (Card_types.card list, string) result
 (** [cards dir ~project]: the cards of the project at the tip of the board, as {!cards_at} reads them; none when there
     is no board yet. Read through the one reader, so a board of four hundred cards starts no Git of its own. *)
 

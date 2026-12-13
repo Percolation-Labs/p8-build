@@ -60,13 +60,22 @@ let wake_tests origin here phone =
     && has {|"kind": "seen", "project": "shop", "t": |} body);
   say phone "three";
   (try ignore (Watch.look (listener ()) (fun _ -> raise Exit)) with Exit -> ());
-  check "WCH-5 a message that was cut off while it was handed over comes again" (look () = (Ok 1, [ "00:00:01 note from sup to ida: three" ]))
+  check "WCH-5 a message that was cut off while it was handed over comes again" (look () = (Ok 1, [ "00:00:01 note from sup to ida: three" ]));
+  (* A stand-in for the tool's state-file: it writes the parent it was given and the event it read. *)
+  let tool = [ "sh"; "-c"; {|printf '{"parent": "%s", "event": %s}' "$3" "$(cat)"|}; "p8" ] in
+  say phone "four";
+  let before = run origin [ "rev-parse"; "p8-board" ] in
+  let n = Watch.look (Result.get_ok (Watch.start ~state_by:tool (Result.get_ok (Project.load here)) ~names:"ida")) ignore in
+  let state = run origin [ "show"; "p8-board:shop/state.json" ] in
+  check "WCH-12 a receipt carries the state file the tool's state-file writes for it, as every other board commit does"
+    (n = Ok 1 && has (Printf.sprintf {|"parent": "%s"|} before) state && has {|"kind":"seen"|} (String.concat "" (String.split_on_char ' ' state))
+    && run origin [ "rev-parse"; "p8-board^" ] = before)
 
 let card ?(surface = "x") id status =
   Printf.sprintf {|{"id": "%s", "module": "m", "owner": null, "status": "%s", "surface": ["%s"], "title": "t"}|} id status surface
 
 let idle_tests () =
-  let idle drawn cards = Watch.idle ~drawn (List.map (fun c -> Result.get_ok (Jx.parse c)) cards) in
+  let idle drawn cards = Watch.idle ~drawn (List.map (fun c -> Result.get_ok (Result.bind (Jx.parse c) Card_types.card_of_json)) cards) in
   let founding = [ "1-brief"; "2-till"; "6-acceptance"; "7-first-cards"; "till" ] in
   check "WCH-9 a card queued behind another, parked, waiting, done or in hand is not idle, and of the founding cards only the next one is"
     (idle [] [ card "a" "open"; card "b" "open" ~surface:"y"; card "c" "doing" ~surface:"y"; card "d" "parked"; card "e" "waiting"; card "f" "done" ] = [ "a" ]
@@ -111,7 +120,12 @@ let idle_wake_tests origin here phone =
   check "WCH-9 a card that was queued is told of once nothing stands before it, with all the minutes it was open" (look 44 = [ told "queued" 43 ]);
   put phone 2700 "note" ~fields:{|"agent":"sup","text":"t","colour":"red"|} [];
   check "WCH-10 a message that is not an Event is told to the coordinator with why, and to no other listener"
-    (look ~who:(start "joe") 46 = [] && match look 46 with [ l ] -> has "unread: a message on the board is not an Event" l && has "colour" l | _ -> false)
+    (look ~who:(start "joe") 46 = [] && match look 46 with [ l ] -> has "unread: a message on the board is not an Event" l && has "colour" l | _ -> false);
+  put phone 2800 "rebox" ~fields:{|"card":"bad"|} [ ("bad", {|{"id": "bad", "module": "m", "owner": "sup", "status": "doing", "title": "t"}|}) ];
+  check "WCH-11 a card that is not a Card stops the read of the idle cards by its id, and is never taken for one that holds nothing"
+    (match Watch.look ~now:2900. (start "ida,coordinator") (fun _ -> ()) with
+     | Error why -> has "the card bad is not a Card" why && has "surface" why
+     | Ok _ -> false)
 
 let () =
   Unix.putenv "P8_OFFLINE" ""; (* the release sets it, and the origin of these tests is a folder *)

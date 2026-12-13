@@ -3,7 +3,10 @@ type command = { name : string; project : string; options : (string * string) li
 let project_option = ("project", "run against the project at or above DIR (default: the current folder)")
 
 (* What p8b watch reads. It is not a stage: it never ends by itself, so no build could run it. *)
-let watch_options = [ ("for", ("NAMES", "watch: who listens, then the other names it answers to, after commas")); ("every", ("SECONDS", "watch: the time between two looks (default: 20)")) ]
+let watch_options =
+  [ ("for", ("NAMES", "watch: who listens, then the other names it answers to, after commas"));
+    ("every", ("SECONDS", "watch: the time between two looks (default: 20)"));
+    ("state-by", ("WORD", "watch: one word of the tool's command whose state-file writes the state.json a receipt carries, given once for each word")) ]
 let watch_flags = [ ("once", "watch: end after the first messages, which wakes an agent that waits for a command") ]
 
 (* What every stage declares, each name once, in build order. *)
@@ -109,7 +112,8 @@ let mark project =
 
 let watch (c : command) project =
   let every = match List.assoc_opt "every" c.options with None -> Some 20. | Some s -> float_of_string_opt s in
-  match (Watch.start project ~names:(Option.value (List.assoc_opt "for" c.options) ~default:""), every) with
+  let state_by = List.rev (List.filter_map (fun (k, v) -> if k = "state-by" then Some v else None) c.options) in
+  match (Watch.start ~state_by project ~names:(Option.value (List.assoc_opt "for" c.options) ~default:""), every) with
   | Ok w, Some every when every >= 1. -> Watch.run w ~every ~once:(List.mem "once" c.flags)
   | Error e, _ -> prerr_endline ("p8b: " ^ e); 2
   | Ok _, _ -> prerr_endline "p8b: --every takes a number of seconds, 1 or more"; 2

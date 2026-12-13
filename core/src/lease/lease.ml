@@ -6,14 +6,12 @@ type outcome = Handed_back | Closed
 
 type verdict = Granted | Taken_over of (hold * outcome) list | Refused of (hold * float option) list
 
-let holds_of (c : Jx.t) : hold list =
-  match (Jx.str_opt c "status", Jx.str_opt c "owner") with
-  | Some "doing", Some holder when holder <> "" ->
-      let card = Jx.str c "id" in
-      List.map (fun m -> { module_ = m; card; holder }) (Jx.strings c "surface")
-  | _ -> []
+let holds_of (c : Card_types.card) : hold list =
+  match (c.status, c.owner) with
+  | Card_types.Doing, Some holder when holder <> "" -> List.map (fun m -> { module_ = m; card = c.id; holder }) c.surface
+  | (Card_types.Doing | Open | Waiting | Done | Parked), _ -> []
 
-let holds (cards : Jx.t list) : hold list =
+let holds (cards : Card_types.card list) : hold list =
   List.concat_map holds_of cards |> List.sort (fun a b -> compare (a.card, a.module_) (b.card, b.module_))
 
 let flash_time (holder : string) (card : string) (f : Flash_types.flash) : float option =

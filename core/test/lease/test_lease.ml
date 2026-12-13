@@ -9,7 +9,7 @@ let mona_card = "a-clause-names-its-test"
 let card ~id ~owner ~surface =
   Printf.sprintf {|{"accept": "a person is told", "id": %S, "module": %S, "owner": %S, "status": "doing", "surface": [%s], "title": "t"}|}
     id (List.hd surface) owner (String.concat ", " (List.map (Printf.sprintf "%S") surface))
-  |> Jx.parse |> Result.get_ok
+  |> Jx.parse |> Result.get_ok |> Card_types.card_of_json |> Result.get_ok
 
 let board = [ card ~id:joss_card ~owner:"Joss" ~surface:[ "ci"; "tool"; "tool-stories" ];
               card ~id:mona_card ~owner:"Mona" ~surface:[ "tool-stories-lister" ] ]
