@@ -4,7 +4,7 @@
    "agent": "Ari",
    "card": "a-command-starts-few-gits",
    "claimed": 1797178024.239,
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "machine": 0.4,
    "minutes_in_hand": 1.5,
    "minutes_left": null,
@@ -39,7 +39,8 @@
    "surface": [
     "tool-claim",
     "tool-settings",
-    "process"
+    "process",
+    "skills"
    ],
    "worked": 0.0
   }
@@ -84,8 +85,8 @@
   "fault line: 1 need on core/src/types, in the module core, which nobody holds, unclaimed for 172 minutes, past the 10 of flow.card_minutes. Asked by Pax. Take it: p8 take core/src/types --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 157 minutes, past the 10 of flow.card_minutes. Asked by Rho. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, held by Ned on card the-board-has-a-cap, unclaimed for 203 minutes, past the 10 of flow.card_minutes. Asked by Nell. Take it: p8 take docs/hosts/github.md --agent <you>",
-  "fault line: 1 need on skills/coordinator.md, in the module skills, which nobody holds, unclaimed for 233 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take skills/coordinator.md --agent <you>",
-  "fault line: 1 need on skills/packs/ocaml.md, in the module skills, which nobody holds, unclaimed for 203 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take skills/packs/ocaml.md --agent <you>",
+  "fault line: 1 need on skills/coordinator.md, held by Ned on card the-board-has-a-cap, unclaimed for 233 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take skills/coordinator.md --agent <you>",
+  "fault line: 1 need on skills/packs/ocaml.md, held by Ned on card the-board-has-a-cap, unclaimed for 203 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take skills/packs/ocaml.md --agent <you>",
   "fault line: 1 need on tests/story_kit.py, in the module tool-stories, which nobody holds, unclaimed for 167 minutes, past the 10 of flow.card_minutes. Asked by Ash. Take it: p8 take tests/story_kit.py --agent <you>",
   "fault line: 4 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 1199 minutes, past the 10 of flow.card_minutes. Asked by Joss, Kai, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tests/tool-check/test_ocaml_caps.py, in the module tool-stories, which nobody holds, unclaimed for 204 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take tests/tool-check/test_ocaml_caps.py --agent <you>",
@@ -112,7 +113,7 @@
  ],
  "needs_unclaimed": {
   "count": 87,
-  "oldest_minutes": 1462.4
+  "oldest_minutes": 1462.5
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -129,7 +130,7 @@
    "cards": [
     "a-command-starts-few-gits"
    ],
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -142,7 +143,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 144.8,
+   "last_sign_minutes_ago": 144.9,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -244,7 +245,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1.7,
+   "last_sign_minutes_ago": 1.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -270,7 +271,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1.7,
+   "last_sign_minutes_ago": 1.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -283,7 +284,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 95.8,
+   "last_sign_minutes_ago": 95.9,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -296,7 +297,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 106.5,
+   "last_sign_minutes_ago": 106.6,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -332,6 +333,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797178114.5,
- "written_at": "2026-12-13 16:08:34 UTC"
+ "written": 1797178116.4,
+ "written_at": "2026-12-13 16:08:36 UTC"
 }

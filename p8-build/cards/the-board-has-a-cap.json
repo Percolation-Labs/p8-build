@@ -1,5 +1,8 @@
 {
  "accept": "A person watching the board sees the count of open cards and needs fall rather than grow, because nothing new is cut until a batch of what is open has been answered, refused with its reason, or merged into one card at the level of its class",
+ "extended": [
+  "skills"
+ ],
  "id": "the-board-has-a-cap",
  "module": "tool-claim",
  "owner": "Ned",
@@ -7,7 +10,8 @@
  "surface": [
   "tool-claim",
   "tool-settings",
-  "process"
+  "process",
+  "skills"
  ],
  "title": "p8 cut refuses a new card while the board is at its cap on open cards or open needs, and names the batch to answer first"
 }
