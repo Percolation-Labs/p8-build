@@ -61,46 +61,65 @@ def in_box(path: str, card: Card) -> bool:
 
 @dataclass(frozen=True)
 class Hold:
-    """One card in play that has a module in its surface, and when it took it."""
+    """One card in play that has a module in its surface, and when it took it: a lease as the tool measures it."""
     module: str
     card: str
     holder: str | None
     since: float
 
+@dataclass(frozen=True)
+class FileHold:
+    """One card that holds a file on a lease, and when it leased it. module is the file's module, for the words."""
+    path: str
+    module: str | None
+    card: str
+    holder: str | None
+    since: float
+
+def leased(c: Card) -> list[str]:
+    """The files a card holds a file lease on: in hand, the files it has open; handed back open, the files it kept,
+    so what was put is never left with no owner. Any other card holds nothing, whatever it lists."""
+    if c.get("status") == "doing" or (c.get("status") == "open" and c.get("handed_back")):
+        return list(c.get("files") or [])
+    return []
+
 @lru_cache(maxsize=1)
 def taken_at() -> dict[tuple[str, str], float]:
-    """When each card was claimed by the agent who has it, under (card, ""), and when it was extended into each module."""
+    """When each card was claimed by the agent who has it, under (card, ""), and when it leased each file."""
     out: dict[tuple[str, str], float] = {}
     by: dict[str, str | None] = {}
     for e in events():
         if e["kind"] == "claim" and by.get(e["card"]) != e.get("agent"):
             by[e["card"]], out[(e["card"], "")] = e.get("agent"), e["t"]
-        elif e["kind"] == "extend" and e.get("granted"):
-            out[(e["card"], e["module"])] = e["t"]
+        elif e["kind"] == "lease":
+            out.update({(e["card"], p): e["t"] for p in e.get("files") or []})
     return out
 
-def overlaps(cards: dict[str, Card]) -> dict[str, list[Hold]]:
-    """Every module that more than one card in play holds, a fault, with its holds in the order they were taken. The
-    first is the module's one holder: its card commits the module and the others ask with p8 need."""
+def overlaps(cards: dict[str, Card]) -> dict[str, list[FileHold]]:
+    """Every file that more than one card leases, a fault, with its holds in the order they were taken. The lease
+    decides once, so only a board written apart on two devices, or by hand, can hold one. Two cards in one module on
+    files apart are no fault: a module is where a card may work, and only its files and its contract are held."""
     by: dict[str, list[tuple[str, Card]]] = {}
     for cid, c in sorted(cards.items()):
-        for m in dict.fromkeys(c.get("surface", []) if c.get("status") == "doing" else []):
-            by.setdefault(m, []).append((cid, c))
-    shared = {m: cs for m, cs in by.items() if len(cs) > 1}
+        for p in dict.fromkeys(leased(c)):
+            by.setdefault(p, []).append((cid, c))
+    shared = {p: cs for p, cs in by.items() if len(cs) > 1}
     took = taken_at() if shared else {}
-    return {m: sorted((Hold(m, cid, c.get("owner"), took.get((cid, m), took.get((cid, ""), 0.0))) for cid, c in cs),
-                      key=lambda h: (h.since, h.card)) for m, cs in shared.items()}
+    return {p: sorted((FileHold(p, module_of_path(p), cid, c.get("owner") or (c.get("handed_back") or {}).get("held_by"),
+                            took.get((cid, p), took.get((cid, ""), 0.0))) for cid, c in cs), key=lambda h: (h.since, h.card))
+            for p, cs in shared.items()}
 
-def lost_to(cid: str, cards: dict[str, Card]) -> dict[str, Hold]:
-    """The modules in a card's surface that another card in play took first, each with the hold that has it."""
-    return {m: hs[0] for m, hs in overlaps(cards).items() if hs[0].card != cid and any(h.card == cid for h in hs)}
+def lost_to(cid: str, cards: dict[str, Card]) -> dict[str, FileHold]:
+    """The files a card leases that another card leased first, each with the hold that has it."""
+    return {p: hs[0] for p, hs in overlaps(cards).items() if hs[0].card != cid and any(h.card == cid for h in hs)}
 
 def owner_of(path: str, cards: dict[str, Card]) -> tuple[str | None, str | None]:
-    """The card in someone's hands whose box takes in a file, and who holds it. A card that is open, waiting or done
-    holds nothing, whoever its last holder was. Where two cards in play have the module, it is the one that took it first."""
-    first = overlaps(cards).get(module_of_path(path) or "")
-    if first:
-        return first[0].card, first[0].holder
+    """The card that holds a file, and who holds it: the card that leases it, or else the first card in someone's
+    hands whose box takes it in, which is where a need on it is answered. A card that is open, waiting or done holds
+    nothing by its box, whoever its last holder was."""
+    for cid, c in sorted(cards.items()):
+        if path in leased(c):
+            return cid, c.get("owner") or (c.get("handed_back") or {}).get("held_by")
     for cid, c in sorted(cards.items()):
         if c.get("status") == "doing" and in_box(path, c):
             return cid, c.get("owner")

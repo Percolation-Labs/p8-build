@@ -25,7 +25,7 @@ let note ?(text = "") agent say : Board.message =
 let card ?owner ?(status = Card_types.Open) ?(surface = [ "m" ]) id : Card_types.card =
   { id; module_ = "m"; title = id; accept = None; owner; status; surface; extended = None; handed_back = None; closed_by = None;
     opened_for = None; resumed = None; waits_on = None; waits_why = None; box = None; do_ = None; rule = None;
-    no_commit = None }
+    no_commit = None; files = None; contract = None }
 let ok r = match r with Ok v -> v | Error e -> failwith e
 
 let shape_tests a =

@@ -38,6 +38,10 @@ record Card
   surface : list string
   # The modules p8 extend added.
   extended : list string optional
+  # The files the card holds a file lease on: opened with p8 open and not yet committed or dropped.
+  files : list string optional
+  # The modules whose contract the card holds, settled when it was cut with p8 cut --contract.
+  contract : list string optional
   handed_back : Handback optional
   closed_by : Handback optional
   # The path whose need opened this card.

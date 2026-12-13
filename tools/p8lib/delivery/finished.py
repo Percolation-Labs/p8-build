@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import os, shlex, shutil, sys
 
-from p8lib.gitio import ROOT, ZERO, git
+from p8lib.gitio import Args, ROOT, ZERO, git
 from p8lib.record import Card, event
 from p8lib.jurisdiction import module_of_path, owner_of
 from p8lib.delivery.landing import hashes
@@ -34,8 +34,8 @@ def put_only(card: str, agent: str, paths: list[str]) -> list[str]:
     return paths
 
 def closed(card: str, agent: str, paths: list[str]) -> None:
-    """A commit ends the transaction of each file it took: the file is closed and its copy leaves the scratch space.
-    A copy that was edited again after the put stays open. The card may go on, so the line that opens them again is printed."""
+    """A commit ends the transaction of each file it took: the file is closed, its copy leaves the scratch space and
+    its file lease goes back. A copy that was edited again after the put stays open and leased. The card may go on, so the line that opens them again is printed."""
     book = ledger(card)
     mine = hashes(list(book), space(card))
     shut: list[str] = []
@@ -48,6 +48,8 @@ def closed(card: str, agent: str, paths: list[str]) -> None:
         else:
             book[p] = Open(book[p].base, None)
     keep(card, book)
+    from p8lib.claim.asking import release  # asked here, not at the top: p8lib.claim imports this module
+    release(Args(card=card, agent=agent), [p for p in paths if p not in book], "committed")
     if shut:
         print("closed %d files. To go on with them: p8 open %s %s --agent %s" % (len(shut), card, shlex.join(shut), agent))
 

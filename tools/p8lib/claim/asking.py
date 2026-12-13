@@ -30,17 +30,35 @@ def worked(now: float) -> str:
     times = [(cid, worked_here(cid, now)) for cid, c in sorted(all_cards().items()) if c.get("status") == "doing"]
     return ",".join("%s=%.3f" % (cid, t) for cid, t in times if t)
 
-def ask(p8b: str, a: Args, words: list[str]) -> None:
+def ask(p8b: str, a: Args, words: list[str], later: bool = False) -> str:
     """Ask the core: it syncs the board, decides the lease once, writes each card whose lease ran out and then the
     ask, and says the verdict. What it says is passed on as it is. A refusal ends here with its status, 3 when a
-    module is held on a lease that still runs."""
+    module is held on a lease that still runs. With later, what a grant says is answered instead of printed."""
     seen = worked(time.time())
     # Every board commit p8b makes carries state.json from this tool's one writer: this interpreter running this
     # p8.py, never a launcher found by a path from the repository root, which an installed p8 does not have.
     tool = ["--state-by", sys.executable, "--state-by", os.path.join(TOOLS, "p8.py")]
     r = subprocess.run([p8b, *words, "--agent", a.agent, "--project", ROOT] + tool + (["--worked", seen] if seen else []),
                        capture_output=True, text=True)
-    sys.stdout.write(r.stdout)
     sys.stderr.write(r.stderr)
+    if r.returncode or not later:
+        sys.stdout.write(r.stdout)
     if r.returncode:
         sys.exit(r.returncode)
+    return r.stdout if later else ""
+
+def lease(a: Args, files: list[str], contracts: list[str] = [], later: bool = False) -> str:
+    """Ask the core for a file lease on each file and a contract lease on each module, in one decision: granted when
+    no other card holds them, taken over at once from a holder whose lease ran out, refused otherwise, naming who holds
+    each and when its lease runs out. Without the core there is no lease to ask, and the board says nothing of files.
+    With later, what a grant says is answered for the caller to print after its own lines, and a refusal is said at once."""
+    p8b = core()
+    if p8b and (files or contracts):
+        return ask(p8b, a, ["open", a.card] + [w for f in files for w in ("--file", f)] + [w for m in contracts for w in ("--contract", m)], later)
+    return ""
+
+def release(a: Args, files: list[str], why: str) -> None:
+    """Give the file leases on these files back, on a commit that took them or a drop."""
+    p8b = core()
+    if p8b and files:
+        ask(p8b, a, ["release", a.card, "--why", why] + [w for f in files for w in ("--file", f)])

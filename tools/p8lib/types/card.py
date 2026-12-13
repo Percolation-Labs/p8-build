@@ -42,6 +42,10 @@ class Card:
     surface: list[str] = need("surface", listof(STR))
     # The modules p8 extend added.
     extended: list[str] | None = optional("extended", listof(STR))
+    # The files the card holds a file lease on: opened with p8 open and not yet committed or dropped.
+    files: list[str] | None = optional("files", listof(STR))
+    # The modules whose contract the card holds, settled when it was cut with p8 cut --contract.
+    contract: list[str] | None = optional("contract", listof(STR))
     handed_back: Handback | None = optional("handed_back", nested(Handback))
     closed_by: Handback | None = optional("closed_by", nested(Handback))
     # The path whose need opened this card.
