@@ -4,9 +4,9 @@
    "agent": "Cleo",
    "card": "commit-in-seconds",
    "claimed": 1797181533.785,
-   "last_sign_minutes_ago": 1.1,
+   "last_sign_minutes_ago": 1.2,
    "machine": 0.9,
-   "minutes_in_hand": 1.7,
+   "minutes_in_hand": 1.8,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "b594226: replay of 9673a1c, same +/- lines, one context line moved by fb40d6c; running p8 verify on trunk",
@@ -29,7 +29,7 @@
    "claimed": 1797180430.191,
    "last_sign_minutes_ago": 2.4,
    "machine": 0.6,
-   "minutes_in_hand": 20.1,
+   "minutes_in_hand": 20.2,
    "minutes_left": null,
    "module": "board",
    "note": "project's tests on 7c90db2 in a clean worktree",
@@ -66,7 +66,6 @@
   "fault line: 1 need on core/site/replay.js, in the module site, which nobody holds, unclaimed for 229 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/site/replay.js --agent <you>",
   "fault line: 1 need on core/src/board/board.mli, held by Oak on card core-reads-every-card-as-a-card, unclaimed for 273 minutes, past the 10 of flow.card_minutes. Asked by Lin. Take it: p8 take core/src/board/board.mli --agent <you>",
   "fault line: 1 need on core/src/contract/contract.ml, in the module contract, which nobody holds, unclaimed for 232 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take core/src/contract/contract.ml --agent <you>",
-  "fault line: 1 need on core/src/db/db.ml, in the module db, which nobody holds, unclaimed for 282 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/db/db.ml --agent <you>",
   "fault line: 1 need on core/src/decisions/decisions.ml, in the module decisions, which nobody holds, unclaimed for 282 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/decisions/decisions.ml --agent <you>",
   "fault line: 1 need on core/src/dynamics, in the module core, which nobody holds, unclaimed for 230 minutes, past the 10 of flow.card_minutes. Asked by Pax. Take it: p8 take core/src/dynamics --agent <you>",
   "fault line: 1 need on core/src/dynamics/dynamics_stage.ml, in the module dynamics, which nobody holds, unclaimed for 232 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take core/src/dynamics/dynamics_stage.ml --agent <you>",
@@ -74,7 +73,7 @@
   "fault line: 1 need on core/src/jx/jx.ml, in the module jx, which nobody holds, unclaimed for 282 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/jx/jx.ml --agent <you>",
   "fault line: 2 needs on core/src/lease/lease.ml, held by Oak on card core-reads-every-card-as-a-card, unclaimed for 282 minutes, past the 10 of flow.card_minutes. Asked by Kai, Vee. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/pack/pack.ml, in the module pack, which nobody holds, unclaimed for 282 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/pack/pack.ml --agent <you>",
-  "fault line: 1 need on core/src/proc/proc.ml, in the module proc, which nobody holds, unclaimed for 282 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/proc/proc.ml --agent <you>",
+  "fault line: 1 need on core/src/proc/proc.ml, in the module proc, which nobody holds, unclaimed for 283 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/proc/proc.ml --agent <you>",
   "fault line: 1 need on core/src/registry/registry.ml, in the module registry, which nobody holds, unclaimed for 282 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/registry/registry.ml --agent <you>",
   "fault line: 1 need on core/src/schematic/schematic.ml, in the module schematic, which nobody holds, unclaimed for 282 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/schematic/schematic.ml --agent <you>",
   "fault line: 2 needs on core/src/schematic/schematic.mli, in the module schematic, which nobody holds, unclaimed for 231 minutes, past the 10 of flow.card_minutes. Asked by Dee, Pax. Take it: p8 take core/src/schematic/schematic.mli --agent <you>",
@@ -112,8 +111,8 @@
   "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 69,
-  "oldest_minutes": 1123.2
+  "count": 68,
+  "oldest_minutes": 1123.3
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -130,7 +129,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 203.5,
+   "last_sign_minutes_ago": 203.6,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -143,7 +142,7 @@
    "cards": [
     "commit-in-seconds"
    ],
-   "last_sign_minutes_ago": 1.1,
+   "last_sign_minutes_ago": 1.2,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -247,7 +246,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 189.3,
+   "last_sign_minutes_ago": 189.4,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -258,7 +257,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2.3,
+   "last_sign_minutes_ago": 2.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -295,7 +294,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 2.3,
+   "last_sign_minutes_ago": 2.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -308,7 +307,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 154.5,
+   "last_sign_minutes_ago": 154.6,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -321,7 +320,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 165.2,
+   "last_sign_minutes_ago": 165.3,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -354,6 +353,6 @@
   "Tia",
   "Toby"
  ],
- "written": 1797181636.6,
- "written_at": "2026-12-13 17:07:16 UTC"
+ "written": 1797181639.3,
+ "written_at": "2026-12-13 17:07:19 UTC"
 }
