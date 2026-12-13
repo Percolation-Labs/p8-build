@@ -1,16 +1,24 @@
 (* unsaid: the idle spells not told yet, as the board stood at the commit beside them. A spell is a card and when it began. *)
-type t = { project : Project.t; names : string list; me : string; mark : string; told : string; mutable unsaid : string * (string * float) list }
+type t = {
+  project : Project.t;
+  names : string list;
+  me : string;
+  mark : string;
+  told : string;
+  state_by : string list;
+  mutable unsaid : string * (string * float) list;
+}
 
 let ( let* ) = Result.bind
 let board = "refs/heads/p8-board"
 
-let start (project : Project.t) ~names =
+let start ?(state_by = []) (project : Project.t) ~names =
   let names = List.filter (( <> ) "") (List.map String.trim (String.split_on_char ',' names)) in
   let plain = String.for_all (function 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '-' | '_' -> true | _ -> false) in
   match names with
   | me :: _ when List.for_all plain names ->
       let ref_ kind = Printf.sprintf "refs/p8/%s/%s/%s" kind project.schematic.name me in
-      Ok { project; names; me; mark = ref_ "watch"; told = ref_ "idle"; unsaid = ("", []) }
+      Ok { project; names; me; mark = ref_ "watch"; told = ref_ "idle"; state_by; unsaid = ("", []) }
   | _ -> Error "say who listens: --for <name>[,<name>...], in letters, digits, - and _"
 
 (* A message a person sends, as the global type Event has it: its kind, who wrote it, whom to and its words. *)
@@ -67,9 +75,9 @@ let tip w =
 
 let have w sha = if Git.resolve w.project.repo sha <> None then Ok "" else git w [ "fetch"; "-q"; "--no-tags"; "origin"; board ]
 
-(* A receipt is a commit with the tree of the board as it is, so it can undo nothing. The push moves the board only
-   from the commit it was made on. If someone else was first, it is made again on theirs. The event is the global type
-   Event's case seen, written by Board as every event is. *)
+(* A receipt is a commit with the tree of the board as it is, so it can undo nothing, but for the state file the tool
+   writes for every board commit. The push moves the board only from the commit it was made on. If someone else was
+   first, it is made again on theirs. The event is the global type Event's case seen, written by Board as every event is. *)
 let rec receipt ?(tries = 5) w (s : said) =
   let t = one_line s.words in
   let said = Printf.sprintf "%s has your message: %s" w.me (if String.length t > 60 then String.sub t 0 60 ^ "..." else t) in
@@ -78,8 +86,11 @@ let rec receipt ?(tries = 5) w (s : said) =
   let* at = tip w in
   let* at = Option.to_result ~none:"the board is gone" at in
   let* _ = have w at in
-  let* made = git ~stdin:(Board.text ~project:w.project.schematic.name ~now:(Unix.gettimeofday ()) message) w
-                [ "-c"; "user.name=" ^ w.me; "-c"; "user.email=" ^ w.me ^ "@p8.local"; "commit-tree"; at ^ "^{tree}"; "-p"; at ] in
+  let project = w.project.schematic.name in
+  let text = Board.text ~project ~now:(Unix.gettimeofday ()) message in
+  let event = List.fold_left (fun _ l -> l) "" (String.split_on_char '\n' (String.trim text)) in
+  let* tree = Watch_state.tree ~repo:w.project.repo ~project ~state_by:w.state_by ~at ~event in
+  let* made = git ~stdin:text w [ "-c"; "user.name=" ^ w.me; "-c"; "user.email=" ^ w.me ^ "@p8.local"; "commit-tree"; tree; "-p"; at ] in
   match if shared w then git w [ "push"; "-q"; "origin"; made ^ ":" ^ board ] else git w [ "update-ref"; board; made; at ] with
   | Ok _ -> Ok ()
   | Error _ when tries > 1 -> receipt ~tries:(tries - 1) w s
@@ -111,22 +122,34 @@ let founding drawn =
   let rec upto = function [] -> [] | "6-acceptance" :: _ -> [ "6-acceptance"; "7-first-cards" ] | id :: rest -> id :: upto rest in
   if List.mem "6-acceptance" drawn then upto drawn else []
 
-let idle ~drawn cards =
-  let id c = Jx.str c "id" and is status c = Jx.str c "status" = status in
-  let held = List.concat_map (fun c -> Jx.strings c "surface") (List.filter (is "doing") cards) in
-  let queued c = List.exists (fun m -> List.mem m held) (Jx.strings c "surface") in
-  let to_do name = List.exists (fun c -> id c = name && not (is "done" c || is "parked" c)) cards in
+let idle ~drawn (cards : Card_types.card list) =
+  let held = List.concat_map (fun (c : Card_types.card) -> c.surface) (List.filter (fun (c : Card_types.card) -> c.status = Doing) cards) in
+  let queued (c : Card_types.card) = List.exists (fun m -> List.mem m held) c.surface in
+  let to_do name = List.exists (fun (c : Card_types.card) -> c.id = name && not (c.status = Done || c.status = Parked)) cards in
   let later = match List.filter to_do (founding drawn) with [] -> [] | _ :: later -> later in
-  List.filter (fun c -> is "open" c && not (queued c || List.mem (id c) later)) cards |> List.map id
+  List.filter (fun (c : Card_types.card) -> c.status = Open && not (queued c || List.mem c.id later)) cards
+  |> List.map (fun (c : Card_types.card) -> c.id)
 
 let lines text = List.filter (( <> ) "") (String.split_on_char '\n' text)
 
-(* Read at the commit origin has, because the board of this clone can be behind it. One Git process reads every card. *)
+(* One card file read into the global type Card, or what is wrong with it, named by the card's id. *)
+let card_at path text =
+  let id = Filename.chop_suffix (Filename.basename path) ".json" in
+  let read t = Result.bind (Jx.parse t) Card_types.card_of_json in
+  match text with
+  | None -> Error (Printf.sprintf "the card %s could not be read from the board" id)
+  | Some t -> Result.map_error (fun e -> Printf.sprintf "the card %s is not a Card: %s" id e) (read t)
+
+let rec all = function [] -> Ok [] | r :: rest -> let* x = r in let* xs = all rest in Ok (x :: xs)
+
+(* Read at the commit origin has, because the board of this clone can be behind it. One Git process reads every card,
+   and a card that is not a Card stops the read by name: it is never taken for one that holds nothing. *)
 let cards w at =
   let* listed = git w [ "ls-tree"; "--full-tree"; "--name-only"; at; w.project.schematic.name ^ "/cards/" ] in
-  let asked = List.map (fun path -> at ^ ":" ^ path ^ "\n") (lines listed) in
+  let paths = List.filter (fun p -> Filename.check_suffix p ".json") (lines listed) in
+  let asked = List.map (fun path -> at ^ ":" ^ path ^ "\n") paths in
   let* said = raw ~stdin:(String.concat "" asked) w [ "cat-file"; "--batch" ] in
-  Ok (List.filter_map (fun text -> Option.bind text (fun t -> Result.to_option (Jx.parse t))) (Git.parse_batch said))
+  all (List.map2 card_at paths (Git.parse_batch said))
 
 (* When each of these open cards last became open: the newest commit that put the word into its file or took it out.
    A card only redrawn while it is open goes on with the same spell. The time is the event's own, because a commit

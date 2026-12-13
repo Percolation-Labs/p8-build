@@ -1617,6 +1617,21 @@
    "does": "read"
   },
   {
+   "from": "watch",
+   "to": "type Card",
+   "does": "read"
+  },
+  {
+   "from": "watch",
+   "to": "file state.json",
+   "does": "write"
+  },
+  {
+   "from": "watch",
+   "to": "command p8 state-file",
+   "does": "run"
+  },
+  {
    "from": "cli",
    "to": "setting flow.lease_minutes",
    "does": "read"

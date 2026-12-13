@@ -39,8 +39,8 @@ type verdict =
           card, so the lease has not started to run. Nothing is taken over, so a refused ask changes nothing and may be
           asked again once the soonest of those minutes has passed. *)
 
-val holds : Jx.t list -> hold list
-(** Pure. The holds on the board, from its cards as {!Git.read_board_cards} reads them: one for each module in the surface of a
+val holds : Card_types.card list -> hold list
+(** Pure. The holds on the board, from its cards read into the global type Card: one for each module in the surface of a
     card whose status is [doing] and that has an owner, sorted by card then module. *)
 
 val last_heard : seen -> holder:string -> card:string -> float option

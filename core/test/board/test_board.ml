@@ -46,7 +46,7 @@ let guard_tests a =
   List.iter (fun id -> ignore (ok (Board.write_card a ~project:"shop" ~blob:None (card id) (note "p8" (id ^ " opened"))))) [ "x"; "y" ];
   let before = run a [ "rev-parse"; "p8-board" ] in
   let held_elsewhere id tip =
-    List.exists (fun c -> Jx.str c "id" <> id && Jx.str_opt c "status" = Some "doing") (ok (Board.cards_at a ~project:"shop" tip))
+    List.exists (fun (c : Card_types.card) -> c.id <> id && c.status = Doing) (ok (Board.cards_at a ~project:"shop" tip))
   in
   let claim id =
     let blob = fst (Option.get (ok (Board.read_card a ~project:"shop" id))) in
@@ -59,7 +59,7 @@ let guard_tests a =
     | pid -> pid
   in
   let codes = List.map (fun pid -> snd (Unix.waitpid [] pid)) (List.map claim [ "x"; "y" ]) in
-  let doing = List.filter (fun c -> Jx.str_opt c "status" = Some "doing") (ok (Board.cards_at a ~project:"shop" (Some (run a [ "rev-parse"; "p8-board" ])))) in
+  let doing = List.filter (fun (c : Card_types.card) -> c.status = Doing) (ok (Board.cards_at a ~project:"shop" (Some (run a [ "rev-parse"; "p8-board" ])))) in
   check "BRD-7 a write is guarded over the tip it lands on: of two cards taking one module at once one wins, and the refused one writes nothing"
     (List.sort compare codes = [ Unix.WEXITED 0; Unix.WEXITED 1 ] && List.length doing = 1
     && run a [ "rev-list"; "--count"; before ^ "..p8-board" ] = "1")
@@ -105,13 +105,25 @@ let edit_tests () =
     (l.entries = [ file "a.md" "m"; file "z.json" "2" ]
     && List.map folder l.folders = [ ("b", None, [ "inner" ]); ("cards", Some "t", [ "c.json"; "d.json" ]) ])
 
-(* A folder that is no repository: every read fails, and failing must not look like a board nobody holds. *)
-let failure_tests top =
+(* A board commit off the branch that holds one card file written by hand, as a card with no surface was written. *)
+let planted a text =
+  let piped stdin args = String.trim (Proc.run ~stdin "git" ([ "-C"; a ] @ args)).out in
+  let blob = piped text [ "hash-object"; "-w"; "--stdin" ] in
+  let cards = piped ("100644 blob " ^ blob ^ "\tbad.json\n") [ "mktree" ] in
+  let shop = piped ("040000 tree " ^ cards ^ "\tcards\n") [ "mktree" ] in
+  let top = piped ("040000 tree " ^ shop ^ "\tshop\n") [ "mktree" ] in
+  run a [ "commit-tree"; top; "-m"; "planted" ]
+
+(* A folder that is no repository: every read fails, and failing must not look like a board nobody holds. A card that
+   is not a Card fails the read of every card, named by its id, and never reads as a card holding nothing. *)
+let failure_tests top a =
   let gone = top ^ "/no-repository" in
   let failed r = match r with Error _ -> true | Ok _ -> false in
-  check "BRD-9 a board Git cannot read is an error, never an empty board: cards, flashes and a write each say what failed"
+  let malformed = Board.cards_at a ~project:"shop" (Some (planted a {|{"id": "bad", "module": "m", "status": "doing", "owner": "Ida", "title": "t"}|})) in
+  check "BRD-13 a board Git cannot read is an error, never an empty board: cards, flashes and a write each say what failed, and a card that is not a Card is named by its id"
     (failed (Board.cards_at gone ~project:"shop" (Some "p8-board")) && failed (Board.latest_flashes gone ~project:"shop")
-    && failed (Board.record gone ~project:"shop" (note "Ida" "lost")))
+    && failed (Board.record gone ~project:"shop" (note "Ida" "lost"))
+    && match malformed with Error e -> String.length e > 13 && String.sub e 0 13 = "the card bad:" | Ok _ -> false)
 
 let sync_tests origin a b =
   ignore (ok (Board.sync a));
@@ -204,7 +216,7 @@ let () =
   race_tests a;
   edit_tests ();
   state_tests a;
-  failure_tests top;
+  failure_tests top a;
   sync_tests origin a b;
   store_tests a;
   lock_tests origin a b;
