@@ -26,7 +26,7 @@
    "claimed": 1797182571.409,
    "last_sign_minutes_ago": 0.9,
    "machine": 8.0,
-   "minutes_in_hand": 46.8,
+   "minutes_in_hand": 46.9,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "Python side: open leases via p8b, commit/drop release, put asks contract lease on a broken signature, jurisdiction holds files; updating stories",
@@ -45,7 +45,7 @@
     "tool-jurisdiction",
     "watch"
    ],
-   "worked": 38.8
+   "worked": 38.9
   },
   {
    "agent": "Quin",
@@ -53,7 +53,7 @@
    "claimed": 1797182900.988,
    "last_sign_minutes_ago": 0.0,
    "machine": 1.5,
-   "minutes_in_hand": 41.3,
+   "minutes_in_hand": 41.4,
    "minutes_left": null,
    "module": "test",
    "note": "harness committed; writing S2-S27",
@@ -79,9 +79,9 @@
    "agent": "Ivo",
    "card": "commit-in-seconds",
    "claimed": 1797184304.443,
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.9,
    "machine": 3.3,
-   "minutes_in_hand": 17.9,
+   "minutes_in_hand": 18.0,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "blocked: trunk red at 9bbcb1f (STATE-2 with p8b, from b6888d0); my commit 467f5da taken back; measuring meanwhile",
@@ -145,7 +145,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 265.9,
+   "last_sign_minutes_ago": 266.0,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -169,7 +169,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 290.1,
+   "last_sign_minutes_ago": 290.2,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -182,7 +182,7 @@
    "cards": [
     "commit-in-seconds"
    ],
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.9,
    "reason": null,
    "role": null,
    "started": null,
@@ -221,7 +221,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 316.6,
+   "last_sign_minutes_ago": 316.7,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -260,7 +260,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 36.4,
+   "last_sign_minutes_ago": 36.5,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -286,7 +286,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 292.7,
+   "last_sign_minutes_ago": 292.8,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -312,7 +312,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 251.7,
+   "last_sign_minutes_ago": 251.8,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -336,7 +336,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 241.4,
+   "last_sign_minutes_ago": 241.5,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -347,7 +347,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 56.5,
+   "last_sign_minutes_ago": 56.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -386,7 +386,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 216.9,
+   "last_sign_minutes_ago": 217.0,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -399,7 +399,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 227.6,
+   "last_sign_minutes_ago": 227.7,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -412,7 +412,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 209.0,
+   "last_sign_minutes_ago": 209.1,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -422,8 +422,8 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "554b2b7e6cbc96bc301ff3c0f44d785a2d53beb8",
-  "subject": "card: a landing moves the trunk only to content that was verified and recorded: it fast-forwards a verified commit, or re-verifies the merged result and records it before main moves"
+  "commit": "0adf76b6b0293b06f2b4258aafce47a57fe08ee1",
+  "subject": "scenario: the catalogue holds all 27 scenarios of the decision, and p8b build of the tool runs the core set as a stage"
  },
  "working": [
   "Ivo",
@@ -433,6 +433,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797185379.5,
- "written_at": "2026-12-13 18:09:39 UTC"
+ "written": 1797185382.7,
+ "written_at": "2026-12-13 18:09:42 UTC"
 }
