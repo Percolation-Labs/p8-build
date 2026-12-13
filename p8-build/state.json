@@ -47,6 +47,7 @@
   }
  ],
  "faults": [
+  "fault line: the card a-command-starts-few-gits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -112,6 +113,7 @@
   "oldest_minutes": 970.0
  },
  "open_unheld": [
+  "a-command-starts-few-gits",
   "reading-output-means-handling-failure",
   "the-tool-judges-its-own-modules",
   "trunk-reads-results"
@@ -215,7 +217,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 8.5,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -303,14 +305,14 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "40a445124be01f76379b088360825fd2666eb08f",
-  "subject": "tool-cli: a command's list of words is read wherever its words stand among its options, so p8 say note --agent Ada --to Bob 'words' works on Python 3.12 as on 3.13"
+  "commit": "7040112e7c88b003dfb78eadd6cfce5c78209ef4",
+  "subject": "card: a p8 command fetches at most once, starts Git a handful of times, and a board push starts no hook and no maintenance"
  },
  "working": [
   "Rook",
   "Toby",
   "Yan"
  ],
- "written": 1797172442.0,
+ "written": 1797172442.2,
  "written_at": "2026-12-13 14:34:02 UTC"
 }

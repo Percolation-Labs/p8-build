@@ -1,0 +1,12 @@
+{
+ "accept": "strace-counted process starts per command (claim, put, commit with --no-verify, say, board) before and after, quoted; each command fetches origin at most once; board pushes start no pre-push hook Python and no git maintenance; the transaction story's 949 starts fall by at least half; every story still passes with p8b on the PATH",
+ "id": "a-command-starts-few-gits",
+ "module": "tool-sync",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "tool-sync",
+  "tool-gitio"
+ ],
+ "title": "a p8 command fetches at most once, starts Git a handful of times, and a board push starts no hook and no maintenance"
+}
