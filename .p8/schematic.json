@@ -1001,32 +1001,14 @@
    "accept": "the site stage of a project with 320 cards takes about a second and not 18 (38)"
   },
   {
-   "id": "the-roster-says-who-is-where",
-   "module": "tool-heliograph",
-   "title": "every agent says on start its name, role and where it runs, and a rename keeps the identity",
+   "id": "the-guides-say-announce-yourself",
+   "module": "skills",
+   "title": "the guides tell an agent to announce itself and a coordinator that idle cards wake it",
    "surface": [
-    "tool-heliograph",
-    "tool-cli"
-   ],
-   "accept": "two clones with a bare origin: an agent announced in one is on the roster in the other after sync with name, role, place and start; announced again under a new name it is one entry with the old name as an alias; no host name or user name is recorded"
-  },
-  {
-   "id": "silence-is-a-state",
-   "module": "tool-export",
-   "title": "p8 status and the board say of every agent whether it is working, blocked, finished or stopped",
-   "surface": [
-    "tool-export"
-   ],
-   "accept": "p8 status and p8 status --json give each agent on the roster exactly one of working, blocked, finished, stopped; one silent past flow.lease_minutes with work in hand is stopped; one whose last card closed is finished; a renamed agent is shown once"
-  },
-  {
-   "id": "an-idle-card-wakes-the-coordinator",
-   "module": "watch",
-   "title": "an open card nobody took past flow.card_minutes wakes the listening coordinator, once",
-   "surface": [
-    "watch"
-   ],
-   "accept": "p8b watch for a coordinator prints one line for an open card with no holder past flow.card_minutes, with no message sent, prints it once and not again after a restart, says nothing to a listener who is not the coordinator, and stays quiet for a card queued behind another"
+    "skills",
+    "core",
+    "ci"
+   ]
   }
  ]
 }
