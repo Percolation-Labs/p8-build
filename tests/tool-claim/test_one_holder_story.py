@@ -26,12 +26,20 @@ os.utime(copy, (0, 0)); signal("Cy", card="root", step=1, of=2, note="still here
 signal("Cy", card="another", step=1, of=2, note=""); asked()
 """ % os.path.dirname(P8)
 
-EARLIER = ("import runpy, sys, time; sys.path.insert(0, %r); then = time.time() - 150; time.time = lambda: then\n"
+EARLIER = ("import os, runpy, sys, time; sys.path.insert(0, %r); then = time.time() - 150; time.time = lambda: then\n"
            "from p8lib.gitio import Args; from p8lib.record import read_card; from p8lib.claim.holding import take; from p8lib.sync import sync\n"
+           "from p8lib.delivery.scratch import space\n"
+           "def tool(*args):\n"
+           "    sys.argv = [%r, *args]\n"
+           "    try: runpy.run_path(sys.argv[0], run_name='__main__')\n"
+           "    except SystemExit as stop:\n"
+           "        if stop.code: raise\n"
            "sha, c = read_card('store'); c['owner'], c['status'] = 'Ada', 'doing'\n"
            "take(Args(card='store', agent='Ada'), c, sha, 'claim', c['surface']); sync()\n"
-           "sys.argv = [%r, 'commit', 'store', '--agent', 'Ada', '-m', 'store: built']; runpy.run_path(sys.argv[0], run_name='__main__')"
-           % (os.path.dirname(P8), P8))  # Ada claims, commits and is verified two and a half minutes ago, then says nothing
+           "tool('open', 'store', 'demo/store/_impl/words.py', '--agent', 'Ada')\n"
+           "with open(os.path.join(space('store'), 'demo', 'store', '_impl', 'words.py'), 'w') as f: f.write('WORDS = 1\\n')\n"
+           "tool('put', 'store', '--agent', 'Ada'); tool('commit', 'store', '--agent', 'Ada', '-m', 'store: built')"
+           % (os.path.dirname(P8), P8))  # Ada claims, writes through p8 open and p8 put, commits and is verified two and a half minutes ago, then says nothing
 
 CORE = "import sys; sys.path.insert(0, %r); from p8lib.claim.asking import core; print(bool(core()))" % os.path.dirname(P8)
 
@@ -44,8 +52,8 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     """HOLD-1: a module has one holder at a time: claim and extend refuse a module that a card in play holds, and say who holds it.
     With HOLD-2, a nested project's files are never an outer card's, HOLD-3, a card with no commit does not close, and BACK-1,
     the one escape from the rule: a card whose holder gave no sign past the target is handed back and its modules are free,
-    which with BACK-2 holds too for one that said what blocks it and then stopped. With LEASE-2 and LEASE-3,
-    a lease runs out on silence alone, and work in the scratch space is not silence."""
+    which with BACK-2 holds too for one that said what blocks it and then stopped. With LEASE-2,
+    a lease runs out on silence alone, and work in the scratch space or a flash is not silence."""
     a = designed(tmp_path, "store,orders")
     shop = os.path.join(a, "examples", "shop")
     p8(a, "init", shop, "--package", "shop", "--modules", "stock")
@@ -87,7 +95,7 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     p8(a, "claim", "root", "--agent", "Cy")
     r = run(a, "claim", "store", "--agent", "Ada")  # Cy has just been heard from, so its lease holds and the module is its own
     assert r.returncode == 3 and "occupied: the module store is held by Cy on card root, last heard from" in r.stdout
-    # LEASE-3: an edit in the scratch space, a flash and a try are signs, so a lease is neither silent nor taken after one
+    # LEASE-2: an edit in the scratch space, a flash and a try are signs, so a lease is neither silent nor taken after one
     p8(a, "open", "root", "examples/README.md", "--agent", "Cy")
     p8(a, "try", "root", "--agent", "Cy")
     took = subprocess.run([sys.executable, "-c", TAKEN], cwd=a, capture_output=True, text=True, env=ENV).stdout.splitlines()  # as it stands past the lease
@@ -109,9 +117,6 @@ def quiet_on_another_clone(tmp_path) -> None:
     git(a, "commit", "-q", "-am", "a lease of one minute"); git(a, "push", "-q", "--no-verify", "origin", "main")
     p8(a, "init-board")
     core = subprocess.run([sys.executable, "-c", CORE], cwd=a, capture_output=True, text=True, env=ENV).stdout.strip() == "True"
-    os.makedirs(os.path.join(a, "demo", "store", "_impl"))
-    with open(os.path.join(a, "demo", "store", "_impl", "words.py"), "w") as f:
-        f.write("WORDS = 1\n")
     subprocess.run([sys.executable, "-c", EARLIER], cwd=a, capture_output=True, text=True, env=ENV, check=True)
     git(a, "push", "-q", "--no-verify", "origin", "main")
     p8(a, "claim", "api", "--agent", "Cy")  # Cy is heard from now
