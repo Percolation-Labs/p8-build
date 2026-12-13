@@ -48,7 +48,25 @@ let public_summary_test () =
     && Sys.file_exists (Db.path ~git_dir:project.git_dir ~project:project.schematic.name));
   ignore (Proc.run "rm" [ "-rf"; root ])
 
+let broken_repository_test () =
+  let root = Filename.temp_file "broken-project-" "" in
+  Sys.remove root;
+  Proc.mkdir_p (Filename.concat root ".p8");
+  Proc.write_file (Filename.concat root ".p8/schematic.json") schematic_text;
+  let git args = ignore (Proc.run "git" ([ "-C"; root; "-c"; "user.name=t"; "-c"; "user.email=t@t" ] @ args)) in
+  git [ "init"; "-q" ];
+  git [ "add"; "." ];
+  git [ "commit"; "-q"; "-m"; "shop: founded" ];
+  let project = Result.get_ok (Project.load root) in
+  ignore (Proc.run "sh" [ "-c"; "rm -rf \"$1\"/.git/objects/??"; "-"; root ]);
+  let context = { Registry.project; option = (fun _ -> None); flag = (fun _ -> false) } in
+  let outcome = ((Option.get (Registry.find "db")).make context).run [] in
+  check "DB-2 a db stage pointed at a repository whose history Git cannot read fails with Git's error, never a count of no facts"
+    (outcome.status = Stage.Fail && has "could not read the history" outcome.summary && has "bad object" outcome.summary);
+  ignore (Proc.run "rm" [ "-rf"; root ])
+
 let () =
   public_summary_test ();
+  broken_repository_test ();
   db_tests ();
   finish ()

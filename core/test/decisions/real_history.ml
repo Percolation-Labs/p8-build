@@ -14,11 +14,11 @@ let projects =
 
 let () =
   let dir = if Array.length Sys.argv > 1 then Sys.argv.(1) else "." in
-  let top = match Git.toplevel dir with Ok top -> top | Error e -> failwith e in
-  print_string (Decisions.chapter (Decisions.of_commits (Git.trunk top)));
-  let projects = projects top in
-  let count name =
-    List.length (List.filter (fun (c : Clause.t) -> Decisions.project_of projects c.id = Some name) (Git.clauses top).live)
-  in
+  let ok = function Ok v -> v | Error e -> failwith e in
+  let top = ok (Git.toplevel dir) in
+  let trunk = ok (Git.trunk top) in
+  print_string (Decisions.chapter (Decisions.of_commits trunk));
+  let projects = projects top and live = (ok (Git.clauses top)).live in
+  let count name = List.length (List.filter (fun (c : Clause.t) -> Decisions.project_of projects c.id = Some name) live) in
   List.iter (fun (p : Decisions.project) -> Printf.printf "\n%s: %d live clauses" p.name (count p.name)) projects;
   print_newline ()

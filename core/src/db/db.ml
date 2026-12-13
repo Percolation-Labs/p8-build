@@ -73,14 +73,25 @@ let write file facts =
   Proc.mkdir_p (Filename.dirname file);
   Proc.write_file file (String.concat "" (List.map (fun f -> Jx.to_line f ^ "\n") facts))
 
+let ( let* ) = Result.bind
+
+(* The facts from every history they are drawn from; the first read Git fails is the error. *)
+let read (p : Project.t) =
+  let name = p.schematic.name in
+  let* builds = Git.read_events ~branch:"p8-builds" p.root ~project:name in
+  let* trunk = Git.trunk p.root in
+  let* events = Git.read_events p.root ~project:name in
+  let* board = Git.lookup_ref p.root "p8-board" in
+  Ok (facts ~builds ~trunk ~events (), board)
+
 let stage (c : Registry.context) _ =
   let p = c.project in
-  let name = p.schematic.name in
-  let facts = facts ~builds:(Git.events ~branch:"p8-builds" p.root ~project:name) ~trunk:(Git.trunk p.root) ~events:(Git.events p.root ~project:name) () in
-  let file = path ~git_dir:p.git_dir ~project:name in
-  write file facts;
-  let board = if Git.board_ref p.root = None then ", no board branch found" else "" in
-  Stage.pass (Printf.sprintf "%d facts%s" (List.length facts) board)
+  match read p with
+  | Error e -> Stage.fail ("could not read the history: " ^ e)
+  | Ok (facts, board) ->
+      write (path ~git_dir:p.git_dir ~project:p.schematic.name) facts;
+      let board = match board with None -> ", no board branch found" | Some _ -> "" in
+      Stage.pass (Printf.sprintf "%d facts%s" (List.length facts) board)
 
 (* The facts include the build the trunk stage has just looked at, and the book comes first to keep the printed order. *)
 let () =

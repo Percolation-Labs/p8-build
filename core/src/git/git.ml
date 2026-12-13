@@ -27,6 +27,7 @@ let kinds = List.map fst words
 let kind_of_string word = Option.value (By_word.find_opt word by_word) ~default:(Other word)
 let kind_name = function Other word -> word | known -> By_kind.find known by_kind
 
+let ( let* ) = Result.bind
 let git dir args = Proc.run "git" ("-C" :: dir :: args)
 
 let one_line dir args =
@@ -38,21 +39,38 @@ let git_dir dir = one_line dir [ "rev-parse"; "--absolute-git-dir" ]
 let head dir = Result.to_option (one_line dir [ "rev-parse"; "--short"; "HEAD" ])
 let log_format = "--format=%H%x1f%an%x1f%at%x1f%B%x1e"
 
+(* Each commit is a record ended by \x1e, its four fields split by \x1f; what follows the last record is only a newline. *)
 let parse_log out =
   let record r =
     match String.split_on_char '\x1f' r with
-    | [ sha; author; time; message ] ->
-        Some { sha = String.trim sha; author; time = Option.value (float_of_string_opt time) ~default:0.; message }
-    | _ -> None
+    | _ when String.trim r = "" -> Ok None
+    | [ sha; author; time; message ] -> (
+        match float_of_string_opt time with
+        | Some time -> Ok (Some { sha = String.trim sha; author; time; message })
+        | None -> Error (Printf.sprintf "commit %s in the log has no time it can read: %S" (String.trim sha) time))
+    | _ -> Error ("a record of the log is not hash, author, time and message: " ^ String.trim r)
   in
-  List.filter_map record (String.split_on_char '\x1e' out)
+  let add r acc = let* c = record r in let* rest = acc in Ok (match c with Some c -> c :: rest | None -> rest) in
+  List.fold_right add (String.split_on_char '\x1e' out) (Ok [])
 
-let log dir rev =
-  let r = git dir [ "log"; "--reverse"; log_format; rev ] in
-  if r.code = 0 then parse_log r.out else []
+(* What a run of Git that failed says, so an error names what was attempted and what came back. *)
+let failed dir args (r : Proc.result) =
+  Printf.sprintf "git %s in %s failed (exit %d): %s" (String.concat " " args) dir r.code (String.trim r.err)
 
-let trunk dir = log dir "HEAD"
-let clauses dir = Clause.of_commits (List.map (fun c -> (c.sha, c.message)) (trunk dir))
+let read dir args = let r = git dir args in if r.code = 0 then Ok r.out else Error (failed dir args r)
+
+(* [rev-parse -q --verify] exits 1, and says nothing, when no object has the name; any other failure is Git's. *)
+let lookup dir rev =
+  let args = [ "rev-parse"; "-q"; "--verify"; rev ] in
+  let r = git dir args in
+  if r.code = 0 then Ok (Some (String.trim r.out)) else if r.code = 1 && String.trim r.err = "" then Ok None else Error (failed dir args r)
+
+let log dir rev = Result.bind (read dir [ "log"; "--reverse"; log_format; rev ]) parse_log
+
+(* A repository with no commit yet has an empty history; one whose history Git cannot read is an error. *)
+let from_head dir f = match lookup dir "HEAD" with Ok None -> Ok [] | Ok (Some _) -> f () | Error e -> Error e
+let trunk dir = from_head dir (fun () -> log dir "HEAD")
+let clauses dir = Result.map (fun trunk -> Clause.of_commits (List.map (fun c -> (c.sha, c.message)) trunk)) (trunk dir)
 
 (* A path names a project when it is a .p8/schematic.json; the project's folder is two levels up. *)
 let roots_of_listing out =
@@ -62,7 +80,7 @@ let roots_of_listing out =
   in
   List.sort_uniq compare (List.filter_map root (String.split_on_char '\n' out))
 
-let project_roots dir = roots_of_listing (git dir [ "ls-files"; ".p8/schematic.json"; "*/.p8/schematic.json" ]).out
+let project_roots dir = Result.map roots_of_listing (read dir [ "ls-files"; ".p8/schematic.json"; "*/.p8/schematic.json" ])
 
 let parse_touched out =
   let commit block =
@@ -72,11 +90,16 @@ let parse_touched out =
   in
   List.filter_map commit (String.split_on_char '\x1e' out)
 
-let touched dir = parse_touched (git dir [ "log"; "--name-only"; "--format=%x1e%H" ]).out
+let touched dir = from_head dir (fun () -> Result.map parse_touched (read dir [ "log"; "--name-only"; "--format=%x1e%H" ]))
 
-let find_ref dir name =
-  let exists r = (git dir [ "rev-parse"; "-q"; "--verify"; r ]).code = 0 in
-  List.find_opt exists [ "refs/heads/" ^ name; "refs/remotes/origin/" ^ name ]
+let lookup_ref dir name =
+  let rec first = function
+    | [] -> Ok None
+    | r :: rest -> ( match lookup dir r with Ok (Some _) -> Ok (Some r) | Ok None -> first rest | Error e -> Error e)
+  in
+  first [ "refs/heads/" ^ name; "refs/remotes/origin/" ^ name ]
+
+let find_ref dir name = Result.value (lookup_ref dir name) ~default:None
 
 let file_at dir ~rev ~path =
   let r = git dir [ "show"; rev ^ ":" ^ (if String.length path > 0 && path.[0] = '/' then path else "./" ^ path) ] in
@@ -109,14 +132,23 @@ let blobs_at dir ~rev paths =
     let asked = String.concat "" (List.map (fun p -> rev ^ ":" ^ p ^ "\n") paths) in
     parse_batch (Proc.run ~stdin:asked "git" [ "-C"; dir; "cat-file"; "--batch" ]).out
 
-let board_cards dir ~project =
-  match board_ref dir with
-  | None -> []
+(* A card file the board holds that is not JSON is an error that names it, never a card that is not there. *)
+let card_of path = function
+  | None -> Error (Printf.sprintf "the board's %s could not be read" path)
+  | Some text -> Result.map_error (fun m -> Printf.sprintf "the board's %s is not JSON: %s" path m) (Jx.parse text)
+
+let read_board_cards dir ~project =
+  let* board = lookup_ref dir "p8-board" in
+  match board with
+  | None -> Ok []
   | Some r ->
-      let listing = git dir [ "ls-tree"; "--full-tree"; "--name-only"; r; project ^ "/cards/" ] in
-      let paths = List.filter (fun p -> Filename.check_suffix p ".json") (String.split_on_char '\n' listing.out) in
-      let read = function Some text -> Result.to_option (Jx.parse text) | None -> None in
-      List.filter_map read (blobs_at dir ~rev:r (List.sort compare paths))
+      let* listing = read dir [ "ls-tree"; "--full-tree"; "--name-only"; r; project ^ "/cards/" ] in
+      let paths = List.sort compare (List.filter (fun p -> Filename.check_suffix p ".json") (String.split_on_char '\n' listing)) in
+      let blobs = blobs_at dir ~rev:r paths in
+      if List.length blobs <> List.length paths then Error ("git cat-file --batch was cut short reading the board's cards in " ^ dir)
+      else List.fold_right2 (fun path blob acc -> let* card = card_of path blob in let* rest = acc in Ok (card :: rest)) paths blobs (Ok [])
+
+let board_cards dir ~project = Result.value (read_board_cards dir ~project) ~default:[]
 
 let parse_event body : (event, string) result =
   match String.split_on_char '\n' (String.trim body) with
@@ -145,9 +177,10 @@ let events_of ~project commits =
   List.filter_map (fun c -> Result.to_option (parse_event (body_of c.message))) commits
   |> List.filter (fun (e : event) -> Jx.str_opt e.json "project" = Some project)
 
-let events ?(branch = "p8-board") dir ~project =
-  match find_ref dir branch with None -> [] | Some r -> events_of ~project (log dir r)
+let read_events ?(branch = "p8-board") dir ~project =
+  let* found = lookup_ref dir branch in
+  match found with None -> Ok [] | Some r -> Result.map (events_of ~project) (log dir r)
 
-let events_since dir ~project ~since rev =
-  let r = git dir [ "log"; "--reverse"; log_format; since ^ ".." ^ rev ] in
-  if r.code = 0 then Ok (events_of ~project (parse_log r.out)) else Error (String.trim r.err)
+let events ?branch dir ~project = Result.value (read_events ?branch dir ~project) ~default:[]
+
+let events_since dir ~project ~since rev = Result.map (events_of ~project) (log dir (since ^ ".." ^ rev))
