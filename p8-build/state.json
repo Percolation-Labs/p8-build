@@ -1,27 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Lars",
-   "card": "a-dead-connection-is-given-up",
-   "claimed": 1797159474.883,
-   "last_sign_minutes_ago": 0.2,
-   "machine": 1.6,
-   "minutes_in_hand": 5.2,
-   "minutes_left": null,
-   "module": "tool-sync",
-   "note": null,
-   "of": null,
-   "reason": null,
-   "staffed": 0.8,
-   "state": "working",
-   "step": null,
-   "surface": [
-    "tool-sync",
-    "tool-gitio"
-   ],
-   "worked": 3.6
-  },
-  {
    "agent": "Kit",
    "card": "put-judges-the-caps",
    "claimed": 1797159550.269,
@@ -83,6 +62,16 @@
    "worked": 7.0
   },
   {
+   "agent": "Lars",
+   "card": "a-dead-connection-is-given-up",
+   "machine": 1.6,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 5.2,
+   "staffed": 0.8,
+   "state": "finished",
+   "worked": 3.6
+  },
+  {
    "agent": "Mona",
    "card": "a-clause-names-its-test",
    "machine": 2.3,
@@ -118,9 +107,9 @@
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Kit on card put-judges-the-caps, unclaimed for 870 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Kit on card put-judges-the-caps, unclaimed for 748 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 722 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Lars on card a-dead-connection-is-given-up, unclaimed for 876 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 876 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 953 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/sync/__init__.py, held by Lars on card a-dead-connection-is-given-up, unclaimed for 961 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
+  "fault line: 2 needs on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 961 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 33,
@@ -150,9 +139,8 @@
  },
  "working": [
   "Joss",
-  "Lars",
   "coord"
  ],
- "written": 1797159786.9,
- "written_at": "2026-12-13 11:03:06 UTC"
+ "written": 1797159787.0,
+ "written_at": "2026-12-13 11:03:07 UTC"
 }
