@@ -7,6 +7,7 @@ from typing import Callable
 from p8lib.gitio import PREFIX, ROOT, commit_at, git, schematic, tree_of
 from p8lib.record import events
 from p8lib.clauses import clauses, untested
+from p8lib.delivery.core import built
 from p8lib.delivery.surface import standing
 
 ALL = ["tests"]                  # what judges a module with no tests of its own
@@ -49,12 +50,16 @@ def say_untested(card: str) -> None:
 
 def committed_tests(module: str) -> tuple[int, float, str]:
     """Run a module's contract tests on the committed work: in a spare checkout of the last commit, as p8 commit
-    judges, so no unfinished file that lies in the shared folder takes part. A module with no tests of its own is
-    judged by all of them."""
+    judges, so no unfinished file that lies in the shared folder takes part, and with the p8b built from that commit's
+    core, as p8 commit gives its copy. A module with no tests of its own is judged by all of them."""
     work = tempfile.mkdtemp(prefix="p8-done-")
     os.rmdir(work)
-    git("worktree", "add", "-q", "--detach", work, commit_at("HEAD"))
+    head = commit_at("HEAD")
+    git("worktree", "add", "-q", "--detach", work, head)
     try:
+        why, _ = built(work, head)  # the stories run the p8b a user runs, as p8 commit's do, never only the Python path
+        if why:
+            return 1, 0.0, why
         where = os.path.join(work, PREFIX)
         return run_tests(tests_of(module, lambda home: os.path.isdir(os.path.join(where, home))), where)
     finally:
