@@ -2,16 +2,14 @@
 quality and whether the host will load the workflows, judged with no model."""
 from __future__ import annotations
 
-import ast, os, subprocess, sys
-from typing import Union
+import ast, json, os, subprocess, sys
 
-from p8lib.gitio import Args, ENTRY, Json, ROOT, schematic
+from p8lib.gitio import Args, ENTRY, Json, P8DIR, ROOT, schematic
 from p8lib.record import event
-from p8lib.settings import PARAMS, setting
+from p8lib.settings import setting
 from p8lib.jurisdiction import declares_jurisdiction, owners, tracked
 from p8lib.check.arrows import arrow_problems, package_sources, parsed
-
-FunctionNode = Union[ast.FunctionDef, ast.AsyncFunctionDef]
+from p8lib.check.caps import file_problems, quality_problems
 
 def own_files(found: list[str]) -> list[str]:
     """The files this project's check judges, from the files a commit holds or could take. A folder with a schematic
@@ -101,74 +99,31 @@ HOLE = ("p8: a file in no module is a hole in the schematic, whether a commit ho
         "card can commit it. Move it into a module's folder, or ask for a module to own it: p8 need .p8/schematic.json "
         '--agent <you> --why "...". ' "If it is not the project's, delete it or name it in .gitignore.")
 
+def unread() -> list[str]:
+    """One line for each card with files open, since this check reads the shared folder and not a copy in somebody's
+    scratch space. In the view p8 try makes nothing is open, so there it says nothing."""
+    where = os.path.join(P8DIR, "scratch")
+    out: list[str] = []
+    for name in sorted(os.listdir(where)) if os.path.isdir(where) else []:
+        if name.endswith(".json"):
+            with open(os.path.join(where, name)) as f:
+                held = len(json.load(f))
+            if held:
+                out.append("not read: %d files the card %s has open. Judge them with: p8 try %s --agent <you> -- p8 check" % (held, name[:-5], name[:-5]))
+    return out
+
 def cmd_check(a: Args) -> None:
     """Judge the project against its schematic and settings: jurisdiction, arrows, the cap on gating tests, code
     quality, and whether the host will load the project's workflows."""
     files = own_files(tracked())
     s = schematic()
     bad = (jurisdiction_problems(s, files) + arrow_problems(s) + cap_problems(s, files) + file_problems(files)
-           + quality_problems() + workflow_problems(files))
+           + quality_problems(package_sources()) + workflow_problems(files))
     if not os.environ.get("P8_NO_RECORD"):  # a build or a bisect step checks many times and must not fill the board
         event("check", violations=len(bad))
     print("\n".join(bad) if bad else "schematic and imports agree")
+    for line in unread():
+        print(line, file=sys.stderr)
     if any(b.endswith(": in no module") for b in bad):
         print(HOLE, file=sys.stderr)
     sys.exit(1 if bad else 0)
-
-BRANCHES = (ast.If, ast.For, ast.While, ast.Try, ast.With, ast.BoolOp, ast.IfExp, ast.ExceptHandler, ast.comprehension)
-
-def untyped(where: str, f: FunctionNode) -> list[str]:
-    """The parameters and the return of one function that have no type."""
-    args = f.args.posonlyargs + f.args.args + f.args.kwonlyargs + [x for x in (f.args.vararg, f.args.kwarg) if x]
-    missing = [x.arg for x in args if x.annotation is None and x.arg not in ("self", "cls")]
-    bad = ["%s: no type on %s" % (where, ", ".join(missing))] if missing else []
-    return bad + (["%s: no return type" % where] if f.returns is None else [])
-
-def function_problems(where: str, f: FunctionNode, q: dict[str, Json]) -> list[str]:
-    """What one function breaks of the quality settings: its types, its length and its branches."""
-    bad = untyped(where, f) if q.get("typed") else []
-    lines = (f.end_lineno or f.lineno) - f.lineno + 1
-    if q.get("max_function_lines") and lines > q["max_function_lines"]:
-        bad.append("%s: %d lines, the limit is %d" % (where, lines, q["max_function_lines"]))
-    branches = sum(isinstance(n, BRANCHES) for n in ast.walk(f))
-    if q.get("max_branches") and branches > q["max_branches"]:
-        bad.append("%s: %d branches, the limit is %d" % (where, branches, q["max_branches"]))
-    return bad
-
-KIND_ENDINGS: dict[str, tuple[str, ...]] = {"json": (".json",), "lock": (".lock", "-lock.json", "-lock.yaml")}
-
-def lines_of_text(rel: str) -> int | None:
-    """How many lines a file has, or None when it is not text."""
-    with open(os.path.join(ROOT, rel), "rb") as f:
-        data = f.read()
-    try:
-        data.decode("utf-8")
-    except UnicodeDecodeError:
-        return None
-    return None if b"\0" in data else data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)
-
-def file_problems(files: list[str]) -> list[str]:
-    """Tracked text files longer than quality.max_file_lines, whatever they hold. The only files left out are
-    the kinds named in quality.uncapped_kinds."""
-    cap = setting("quality.max_file_lines")
-    spared = tuple(e for kind in setting("quality.uncapped_kinds") for e in KIND_ENDINGS[kind])
-    bad = []
-    for rel in files:
-        lines = None if rel.endswith(spared) else lines_of_text(rel)
-        if lines is not None and lines > cap:
-            bad.append("%s: %d lines, the cap is %d. Split it." % (rel, lines, cap))
-    return bad
-
-def quality_problems() -> list[str]:
-    """Typing and size rules from the quality settings, checked on every function in the package. No model involved."""
-    q = {k.split(".")[1]: setting(k) for k in PARAMS if k.startswith("quality.")}
-    bad: list[str] = []
-    for rel in package_sources():
-        try:
-            tree = parsed(rel)
-        except SyntaxError:  # the arrow check reports a file that does not parse
-            continue
-        for f in ast.walk(tree):
-            if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                bad += function_problems("%s:%d %s" % (rel, f.lineno, f.name), f, q)
-    return bad

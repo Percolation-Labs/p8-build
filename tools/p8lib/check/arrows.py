@@ -40,9 +40,9 @@ def package_sources() -> list[str]:
             for folder, _, files in os.walk(os.path.join(ROOT, PKG)) for name in sorted(files) if name.endswith(".py")]
 
 
-def parsed(rel: str) -> ast.Module:
+def parsed(rel: str, root: str = ROOT) -> ast.Module:
     """The syntax tree of a source file."""
-    with open(os.path.join(ROOT, rel)) as source:
+    with open(os.path.join(root, rel)) as source:
         return ast.parse(source.read())
 
 
