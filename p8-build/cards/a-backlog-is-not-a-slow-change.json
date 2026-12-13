@@ -1,0 +1,11 @@
+{
+ "accept": "a delivery of several commits, each inside its budget, passes; a commit that adds a slow story is refused, naming the story",
+ "id": "a-backlog-is-not-a-slow-change",
+ "module": "tool-delivery",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "tool-delivery"
+ ],
+ "title": "a delivery is not refused for the sum of its backlog's tests: testing.local_budget_secs judges a commit's own owed tests, and the per-story budget judges every run"
+}
