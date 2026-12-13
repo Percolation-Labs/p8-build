@@ -6,7 +6,7 @@
    "claimed": 1797159367.581,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 0.2,
+   "minutes_in_hand": 0.4,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -18,15 +18,15 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 0.2
+   "worked": 0.4
   },
   {
    "agent": "Joss",
    "card": "one-count-of-the-founding-cards",
    "claimed": 1797116085.121,
-   "last_sign_minutes_ago": 296.1,
+   "last_sign_minutes_ago": 296.3,
    "machine": 223.7,
-   "minutes_in_hand": 721.6,
+   "minutes_in_hand": 721.8,
    "minutes_left": null,
    "module": "ci",
    "note": "patches for all four tool cards are written and tested in a clone; waiting for tool-stories, held by Vera",
@@ -40,15 +40,15 @@
     "tool",
     "tool-stories"
    ],
-   "worked": 497.9
+   "worked": 498.1
   },
   {
    "agent": "Mona",
    "card": "the-board-folds-what-is-finished",
    "claimed": 1797159136.484,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.3,
    "machine": 0.8,
-   "minutes_in_hand": 4.1,
+   "minutes_in_hand": 4.3,
    "minutes_left": null,
    "module": "tool-claim",
    "note": null,
@@ -61,15 +61,15 @@
     "tool-claim",
     "tool-cli"
    ],
-   "worked": 3.2
+   "worked": 3.4
   },
   {
    "agent": "coord",
    "card": "the-manifesto-owns-what-ends-and-what-proves",
    "claimed": 1797159280.325,
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.6,
    "machine": 0.7,
-   "minutes_in_hand": 1.7,
+   "minutes_in_hand": 1.9,
    "minutes_left": null,
    "module": "contracts",
    "note": null,
@@ -81,7 +81,7 @@
    "surface": [
     "contracts"
    ],
-   "worked": 1.0
+   "worked": 1.2
   }
  ],
  "faults": [
@@ -107,13 +107,13 @@
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Kit on card a-refusal-says-whose-fault, unclaimed for 864 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Kit on card a-refusal-says-whose-fault, unclaimed for 741 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 716 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 869 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 946 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 870 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 947 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 955 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 34,
-  "oldest_minutes": 1150.2
+  "oldest_minutes": 1150.4
  },
  "open_unheld": [
   "a-clause-names-its-test",
@@ -144,6 +144,6 @@
   "Mona",
   "coord"
  ],
- "written": 1797159381.4,
- "written_at": "2026-12-13 10:56:21 UTC"
+ "written": 1797159393.7,
+ "written_at": "2026-12-13 10:56:33 UTC"
 }
