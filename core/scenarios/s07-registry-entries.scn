@@ -1,0 +1,110 @@
+# S7: eight agents each add one entry to one registry. Registries merge by entry (M4).
+# Each agent takes in the trunk after its claim and adds its entry to what its copy holds, as an agent would.
+scenario S7 eight agents each add a registry entry
+modules store
+card c-ada store
+card c-bo store
+card c-cy store
+card c-di store
+card c-ed store
+card c-fi store
+card c-gu store
+card c-hal store
+text reg
+SETTINGS = {
+    "base": 0,
+}
+end
+file demo/store/_impl/registry.py reg
+text anchor
+    "base": 0,
+end
+text e-ada
+    "ada": 1,
+end
+text e-bo
+    "bo": 2,
+end
+text e-cy
+    "cy": 3,
+end
+text e-di
+    "di": 4,
+end
+text e-ed
+    "ed": 5,
+end
+text e-fi
+    "fi": 6,
+end
+text e-gu
+    "gu": 7,
+end
+text e-hal
+    "hal": 8,
+end
+at 0 Ada claim c-ada
+at 60 Ada follow
+at 61 Ada insert c-ada demo/store/_impl/registry.py anchor e-ada
+at 62 Ada put c-ada
+at 63 Ada commit c-ada
+at 64 Ada land
+at 65 Ada done c-ada
+at 1 Bo claim c-bo
+at 61 Bo follow
+at 62 Bo insert c-bo demo/store/_impl/registry.py anchor e-bo
+at 63 Bo put c-bo
+at 64 Bo commit c-bo
+at 65 Bo land
+at 66 Bo done c-bo
+at 2 Cy claim c-cy
+at 62 Cy follow
+at 63 Cy insert c-cy demo/store/_impl/registry.py anchor e-cy
+at 64 Cy put c-cy
+at 65 Cy commit c-cy
+at 66 Cy land
+at 67 Cy done c-cy
+at 3 Di claim c-di
+at 63 Di follow
+at 64 Di insert c-di demo/store/_impl/registry.py anchor e-di
+at 65 Di put c-di
+at 66 Di commit c-di
+at 67 Di land
+at 68 Di done c-di
+at 4 Ed claim c-ed
+at 64 Ed follow
+at 65 Ed insert c-ed demo/store/_impl/registry.py anchor e-ed
+at 66 Ed put c-ed
+at 67 Ed commit c-ed
+at 68 Ed land
+at 69 Ed done c-ed
+at 5 Fi claim c-fi
+at 65 Fi follow
+at 66 Fi insert c-fi demo/store/_impl/registry.py anchor e-fi
+at 67 Fi put c-fi
+at 68 Fi commit c-fi
+at 69 Fi land
+at 70 Fi done c-fi
+at 6 Gu claim c-gu
+at 66 Gu follow
+at 67 Gu insert c-gu demo/store/_impl/registry.py anchor e-gu
+at 68 Gu put c-gu
+at 69 Gu commit c-gu
+at 70 Gu land
+at 71 Gu done c-gu
+at 7 Hal claim c-hal
+at 67 Hal follow
+at 68 Hal insert c-hal demo/store/_impl/registry.py anchor e-hal
+at 69 Hal put c-hal
+at 70 Hal commit c-hal
+at 71 Hal land
+at 72 Hal done c-hal
+expect landed Ada 1
+expect landed Bo 1
+expect landed Cy 1
+expect landed Di 1
+expect landed Ed 1
+expect landed Fi 1
+expect landed Gu 1
+expect landed Hal 1
+expect blocked-at-most Hal 0

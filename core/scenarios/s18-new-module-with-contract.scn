@@ -1,0 +1,29 @@
+# S18: a new module founded with its contract (cut --contract); its schematic entry is its own file.
+# Today a new module is a schematic change: the card must hold the project module, which every new module needs.
+scenario S18 a new module, founded with its contract
+modules store,orders
+card c-found store,project
+card c-other orders,project
+text marker
+"""Notes of the store."""
+end
+text ov
+def build() -> object:
+    return 5
+end
+
+at 0 Ada claim c-found
+at 1 Bo claim c-other
+at 60 Ada write c-found tests/project/notes.py marker
+at 120 Ada put c-found
+at 121 Ada commit c-found
+at 122 Ada land
+at 123 Ada done c-found
+at 61 Bo write c-other demo/orders/_impl/__init__.py ov
+at 121 Bo put c-other
+at 122 Bo commit c-other
+at 123 Bo land
+at 124 Bo done c-other
+expect landed Ada 1
+expect landed Bo 1
+expect blocked-at-most Bo 0

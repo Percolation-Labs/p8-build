@@ -1,0 +1,83 @@
+# S6: a rename in a contract three modules use. A breaking delta goes to the holder, and the dependants are told.
+scenario S6 a rename in a contract three modules use
+modules store,orders,billing,ship
+arrow orders store
+arrow billing store
+arrow ship store
+card c-rename store,contracts
+card c-orders orders
+card c-billing billing
+card c-ship ship
+text iface-old
+"""Contract for Store."""
+from typing import Protocol
+
+
+class Store(Protocol):
+    """The operations Store offers."""
+
+
+def count() -> int:
+    """STO-1: how many items the store holds."""
+    return 0
+end
+text iface-new
+"""Contract for Store."""
+from typing import Protocol
+
+
+class Store(Protocol):
+    """The operations Store offers."""
+
+
+def size() -> int:
+    """STO-1: how many items the store holds."""
+    return 0
+end
+text use-old
+from demo.store.interface import count
+
+
+def build() -> object:
+    return count()
+end
+text use-new
+from demo.store.interface import size
+
+
+def build() -> object:
+    return size()
+end
+file demo/store/interface.py iface-old
+file demo/orders/_impl/__init__.py use-old
+file demo/billing/_impl/__init__.py use-old
+file demo/ship/_impl/__init__.py use-old
+at 0 Ada claim c-rename
+at 60 Ada write c-rename demo/store/interface.py iface-new
+at 120 Ada put c-rename
+at 121 Ada commit c-rename
+at 122 Ada land
+at 123 Ada done c-rename
+at 300 Bo claim c-orders
+at 300 Cy claim c-billing
+at 300 Di claim c-ship
+at 359 Bo follow
+at 360 Bo write c-orders demo/orders/_impl/__init__.py use-new
+at 420 Bo put c-orders
+at 421 Bo commit c-orders
+at 422 Bo land
+at 423 Bo done c-orders
+at 359 Cy follow
+at 360 Cy write c-billing demo/billing/_impl/__init__.py use-new
+at 420 Cy put c-billing
+at 421 Cy commit c-billing
+at 422 Cy land
+at 423 Cy done c-billing
+at 359 Di follow
+at 360 Di write c-ship demo/ship/_impl/__init__.py use-new
+at 420 Di put c-ship
+at 421 Di commit c-ship
+at 422 Di land
+at 423 Di done c-ship
+expect landed Ada 1
+expect trunk-green

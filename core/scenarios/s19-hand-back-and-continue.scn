@@ -1,0 +1,24 @@
+# S19: an agent hands a card back mid-work, and another continues it. The scratch copies carry over; nothing is lost.
+scenario S19 hand-back mid-work, another agent continues
+modules store
+card c-half store
+text half
+def build() -> object:
+    return "half"
+end
+text whole
+def build() -> object:
+    return "whole"
+end
+at 0 Ada claim c-half
+at 30 Ada write c-half demo/store/_impl/__init__.py half
+at 31 Ada put c-half
+at 40 Ada hand-back c-half
+at 41 Ada stop
+at 60 Bo claim c-half
+at 70 Bo write c-half demo/store/_impl/__init__.py whole
+at 130 Bo put c-half
+at 131 Bo commit c-half
+at 132 Bo land
+at 133 Bo done c-half
+expect landed Bo 1

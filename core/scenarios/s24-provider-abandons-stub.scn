@@ -1,0 +1,47 @@
+# S24: the provider abandons its card with a stub on the trunk. The delta passes to the contract holder as a need; consumers are told.
+scenario S24 the provider abandons its card with a stub on the trunk
+modules store,orders
+arrow orders store
+card c-provide store,contracts
+card c-finish store,contracts
+text stub
+"""Contract for Store."""
+from typing import Protocol
+
+
+class Store(Protocol):
+    """The operations Store offers."""
+
+
+def count() -> int:
+    """STO-1: how many items the store holds."""
+    raise NotImplementedError("pending: c-provide")
+end
+text real
+"""Contract for Store."""
+from typing import Protocol
+
+
+class Store(Protocol):
+    """The operations Store offers."""
+
+
+def count() -> int:
+    """STO-1: how many items the store holds."""
+    return 0
+end
+at 0 Ada claim c-provide
+at 10 Ada write c-provide demo/store/interface.py stub
+at 70 Ada put c-provide
+at 71 Ada commit c-provide
+at 72 Ada land
+at 100 Ada hand-back c-provide
+at 101 Ada stop
+at 120 Bo claim c-finish
+at 130 Bo write c-finish demo/store/interface.py real
+at 190 Bo put c-finish
+at 191 Bo commit c-finish
+at 192 Bo land
+at 193 Bo done c-finish
+expect landed Ada 1
+expect landed Bo 1

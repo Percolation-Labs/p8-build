@@ -1,0 +1,45 @@
+# S21: two additive deltas add the same name at once. The compare-and-swap on the board refuses the second, naming the first.
+scenario S21 two deltas add the same name at once
+modules store,orders,billing
+card c-one store,contracts
+card c-two orders,contracts
+text a
+"""Contract for Store."""
+from typing import Protocol
+
+
+class Store(Protocol):
+    """The operations Store offers."""
+
+
+def count() -> int:
+    """STO-1: how many items the store holds."""
+    return 0
+end
+text b
+"""Contract for Store."""
+from typing import Protocol
+
+
+class Store(Protocol):
+    """The operations Store offers."""
+
+
+def count() -> int:
+    """STO-1: how many items the store holds."""
+    return 1
+end
+at 0 Ada claim c-one
+at 0 Bo claim c-two
+at 30 Ada write c-one demo/store/interface.py a
+at 90 Ada put c-one
+at 91 Ada commit c-one
+at 92 Ada land
+at 93 Ada done c-one
+at 30 Bo write c-two demo/store/interface.py b
+at 90 Bo put c-two
+at 91 Bo commit c-two
+at 92 Bo land
+at 93 Bo done c-two
+expect landed Ada 1
+expect refused-at-most Bo 1

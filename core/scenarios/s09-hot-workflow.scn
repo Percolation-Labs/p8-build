@@ -1,0 +1,132 @@
+# S9: ten cards touching the build workflow. A hot file is split, and the warning fires (M4).
+scenario S9 ten cards touching the build workflow
+modules store,ci
+card c-ci0 ci
+card c-ci1 ci
+card c-ci2 ci
+card c-ci3 ci
+card c-ci4 ci
+card c-ci5 ci
+card c-ci6 ci
+card c-ci7 ci
+card c-ci8 ci
+card c-ci9 ci
+text wf
+STEPS = [
+    "build",
+]
+end
+file demo/ci/_impl/workflow.py wf
+text anchor
+    "build",
+end
+text step0
+    "step0",
+end
+at 0 Ada claim c-ci0
+at 60 Ada follow
+at 61 Ada insert c-ci0 demo/ci/_impl/workflow.py anchor step0
+at 62 Ada put c-ci0
+at 63 Ada commit c-ci0
+at 64 Ada land
+at 65 Ada done c-ci0
+text step1
+    "step1",
+end
+at 1 Bo claim c-ci1
+at 61 Bo follow
+at 62 Bo insert c-ci1 demo/ci/_impl/workflow.py anchor step1
+at 63 Bo put c-ci1
+at 64 Bo commit c-ci1
+at 65 Bo land
+at 66 Bo done c-ci1
+text step2
+    "step2",
+end
+at 2 Cy claim c-ci2
+at 62 Cy follow
+at 63 Cy insert c-ci2 demo/ci/_impl/workflow.py anchor step2
+at 64 Cy put c-ci2
+at 65 Cy commit c-ci2
+at 66 Cy land
+at 67 Cy done c-ci2
+text step3
+    "step3",
+end
+at 3 Di claim c-ci3
+at 63 Di follow
+at 64 Di insert c-ci3 demo/ci/_impl/workflow.py anchor step3
+at 65 Di put c-ci3
+at 66 Di commit c-ci3
+at 67 Di land
+at 68 Di done c-ci3
+text step4
+    "step4",
+end
+at 4 Ed claim c-ci4
+at 64 Ed follow
+at 65 Ed insert c-ci4 demo/ci/_impl/workflow.py anchor step4
+at 66 Ed put c-ci4
+at 67 Ed commit c-ci4
+at 68 Ed land
+at 69 Ed done c-ci4
+text step5
+    "step5",
+end
+at 5 Fi claim c-ci5
+at 65 Fi follow
+at 66 Fi insert c-ci5 demo/ci/_impl/workflow.py anchor step5
+at 67 Fi put c-ci5
+at 68 Fi commit c-ci5
+at 69 Fi land
+at 70 Fi done c-ci5
+text step6
+    "step6",
+end
+at 6 Gu claim c-ci6
+at 66 Gu follow
+at 67 Gu insert c-ci6 demo/ci/_impl/workflow.py anchor step6
+at 68 Gu put c-ci6
+at 69 Gu commit c-ci6
+at 70 Gu land
+at 71 Gu done c-ci6
+text step7
+    "step7",
+end
+at 7 Hal claim c-ci7
+at 67 Hal follow
+at 68 Hal insert c-ci7 demo/ci/_impl/workflow.py anchor step7
+at 69 Hal put c-ci7
+at 70 Hal commit c-ci7
+at 71 Hal land
+at 72 Hal done c-ci7
+text step8
+    "step8",
+end
+at 8 Io claim c-ci8
+at 68 Io follow
+at 69 Io insert c-ci8 demo/ci/_impl/workflow.py anchor step8
+at 70 Io put c-ci8
+at 71 Io commit c-ci8
+at 72 Io land
+at 73 Io done c-ci8
+text step9
+    "step9",
+end
+at 9 Jo claim c-ci9
+at 69 Jo follow
+at 70 Jo insert c-ci9 demo/ci/_impl/workflow.py anchor step9
+at 71 Jo put c-ci9
+at 72 Jo commit c-ci9
+at 73 Jo land
+at 74 Jo done c-ci9
+expect landed Ada 1
+expect landed Bo 1
+expect landed Cy 1
+expect landed Di 1
+expect landed Ed 1
+expect landed Fi 1
+expect landed Gu 1
+expect landed Hal 1
+expect landed Io 1
+expect landed Jo 1
