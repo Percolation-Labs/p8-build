@@ -4,9 +4,9 @@
    "agent": "Cleo",
    "card": "a-command-starts-few-gits",
    "claimed": 1797182112.89,
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.7,
    "machine": 0.4,
-   "minutes_in_hand": 5.2,
+   "minutes_in_hand": 5.5,
    "minutes_left": null,
    "module": "tool-sync",
    "note": "Ari's gitio change cuts 0 starts (938 vs 938, unused); putting the trunk's version back",
@@ -19,15 +19,15 @@
     "tool-sync",
     "tool-gitio"
    ],
-   "worked": 4.8
+   "worked": 5.1
   },
   {
    "agent": "Lux",
    "card": "a-push-in-under-a-minute",
    "claimed": 1797182109.912,
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.6,
    "machine": 0.1,
-   "minutes_in_hand": 5.2,
+   "minutes_in_hand": 5.6,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "resumed; committing p8 pr smoke wiring (tool-delivery), then rebuild p8b and measure",
@@ -42,15 +42,15 @@
     "skills",
     "ci"
    ],
-   "worked": 5.2
+   "worked": 5.5
   },
   {
    "agent": "Nix",
    "card": "founding-in-one-step-never-crashes",
    "claimed": 1797182059.784,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.3,
    "machine": 0.0,
-   "minutes_in_hand": 6.1,
+   "minutes_in_hand": 6.4,
    "minutes_left": null,
    "module": "tool",
    "note": "reproduced: screen() parses an absent schematic as empty text; --accept exits before init founds",
@@ -64,7 +64,7 @@
     "types",
     "tool-stories"
    ],
-   "worked": 6.1
+   "worked": 6.4
   }
  ],
  "faults": [
@@ -80,7 +80,7 @@
  ],
  "needs_unclaimed": {
   "count": 1,
-  "oldest_minutes": 5.8
+  "oldest_minutes": 6.2
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -102,7 +102,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 216.7,
+   "last_sign_minutes_ago": 217.0,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -115,7 +115,7 @@
    "cards": [
     "a-command-starts-few-gits"
    ],
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.7,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -128,7 +128,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 240.9,
+   "last_sign_minutes_ago": 241.2,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -141,7 +141,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 233.3,
+   "last_sign_minutes_ago": 233.6,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -154,7 +154,7 @@
    "cards": [
     "a-push-in-under-a-minute"
    ],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -167,7 +167,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 267.4,
+   "last_sign_minutes_ago": 267.7,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -180,7 +180,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 68.4,
+   "last_sign_minutes_ago": 68.7,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -193,7 +193,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 267.6,
+   "last_sign_minutes_ago": 268.0,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -206,7 +206,7 @@
    "cards": [
     "founding-in-one-step-never-crashes"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.3,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -219,7 +219,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 9.8,
+   "last_sign_minutes_ago": 10.2,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -232,7 +232,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 243.5,
+   "last_sign_minutes_ago": 243.8,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -245,7 +245,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 202.5,
+   "last_sign_minutes_ago": 202.8,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -256,7 +256,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 5.5,
+   "last_sign_minutes_ago": 5.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -269,7 +269,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 192.2,
+   "last_sign_minutes_ago": 192.5,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -280,7 +280,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 7.3,
+   "last_sign_minutes_ago": 7.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -293,7 +293,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 15.5,
+   "last_sign_minutes_ago": 15.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -304,7 +304,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 8.5,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -317,7 +317,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 167.7,
+   "last_sign_minutes_ago": 168.0,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -330,7 +330,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 178.4,
+   "last_sign_minutes_ago": 178.7,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -343,7 +343,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 159.8,
+   "last_sign_minutes_ago": 160.1,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -365,6 +365,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797182424.8,
- "written_at": "2026-12-13 17:20:24 UTC"
+ "written": 1797182443.7,
+ "written_at": "2026-12-13 17:20:43 UTC"
 }
