@@ -3,40 +3,28 @@
   {
    "agent": "coord2",
    "card": "a-message-wakes-its-coordinator",
-   "claimed": 1797160903.416,
-   "last_sign_minutes_ago": 0.1,
    "machine": 0.7,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 2.8,
-   "minutes_left": null,
-   "module": "process",
-   "note": null,
-   "of": null,
-   "reason": null,
    "staffed": 0.1,
-   "state": "working",
-   "step": null,
-   "surface": [
-    "process",
-    "core",
-    "cli",
-    "git",
-    "skills"
-   ],
+   "state": "finished",
    "worked": 2.1
   }
  ],
  "faults": [
+  "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card install-without-a-version is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card mac-acceptance is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card the-board-has-a-cap is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card where-the-macos-minutes-go is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 1178 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 775 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/rules.json, held by coord2 on card a-message-wakes-its-coordinator, unclaimed for 1073 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 4 needs on .p8/schematic.json, held by coord2 on card a-message-wakes-its-coordinator, unclaimed for 979 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Kit, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on README.md, held by coord2 on card a-message-wakes-its-coordinator, unclaimed for 725 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
+  "fault line: 2 needs on .p8/rules.json, in the module process, which nobody holds, unclaimed for 1073 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 4 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 979 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Kit, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 725 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
   "fault line: 3 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 915 minutes, past the 10 of flow.card_minutes. Asked by Joss, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tests/tool-claim/test_claim_story.py, in the module tool-claim, which nobody holds, unclaimed for 23 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tests/tool-claim/test_claim_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 780 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
@@ -75,9 +63,7 @@
   "commit": "c08a47a69733b43dc8244ddfe2dbd7bd07b9b969",
   "subject": "watch: a message written to the board from any machine wakes the coordinator it is for"
  },
- "working": [
-  "coord2"
- ],
- "written": 1797161072.8,
+ "working": [],
+ "written": 1797161072.9,
  "written_at": "2026-12-13 11:24:32 UTC"
 }
