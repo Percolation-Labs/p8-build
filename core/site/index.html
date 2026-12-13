@@ -10,7 +10,7 @@
   Everything shown comes from window.P8_DATA, so the page opens from disk and from any static host and runs nothing.
   Opened from disk it asks no server for anything. Served over http it also reads the live state of the board and
   the progress agents flash onto the signal branch, and nothing else.
-  The page opens on who is working now, then the schematic and the cards in play. Everything that grows with the project is folded to one line.
+  The page opens on who is working now, then the schematic, where a recorded motif can be replayed step by step, and the cards in play. Everything that grows with the project is folded to one line.
 -->
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -31,12 +31,14 @@
       <h2>Schematic</h2>
       <div id="drawing"></div>
       <div class="key small" id="key"></div>
+      <div class="replay" id="replay"></div>
     </section>
     <section aria-live="polite">
       <h2 id="detail-title">Details</h2>
       <div id="detail"><p class="empty">Tap a box to see what it uses and what uses it.</p></div>
     </section>
   </div>
+  <section><details><summary><h2>Play an edge <span class="count" id="edges-count"></span></h2></summary><div id="edges"></div></details></section>
   <section>
     <h2>Board</h2>
     <div class="board" id="board"></div>
@@ -59,6 +61,8 @@
 <script src="progress.js"></script>
 <script src="now.js"></script>
 <script src="sections.js"></script>
+<script src="replay.js"></script>
+<script src="edges.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
