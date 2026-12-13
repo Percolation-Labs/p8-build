@@ -2,6 +2,7 @@
     this. *)
 
 val sync : string -> (string list, string) result
+(** As {!Board.sync}. *)
 
 val replay : string -> mine:string -> theirs:string -> (string * string list, string) result
 (** [replay dir ~mine ~theirs]: the events [mine] has and [theirs] has not, written again on top of [theirs] with

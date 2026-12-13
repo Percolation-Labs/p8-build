@@ -88,6 +88,19 @@ let state_tests a =
     (run a [ "rev-parse"; "p8-board:shop/state.json" ] = state && run a [ "rev-parse"; "p8-board:shop/cards/c.json" ] = card
     && run a [ "status"; "--porcelain" ] = "" && not (Sys.file_exists (a ^ "/.git/index")))
 
+(* The tree edit alone: values in, values out, no repository. *)
+let edit_tests () =
+  let file name hash = { Board_tree.name; kind = Board_tree.Blob Board_tree.Regular; hash } in
+  let held = [ file "state.json" "s"; { Board_tree.name = "cards"; kind = Board_tree.Tree; hash = "t" }; file "a.md" "m"; file "b" "f" ] in
+  let put path hash = { Board_tree.path; change = Board_tree.Put hash } in
+  let edits = [ put "cards/c.json" "1"; { path = "state.json"; change = Board_tree.Remove }; put "z.json" "2"; put "b/inner" "3";
+                { path = "gone"; change = Board_tree.Remove }; put "cards/d.json" "4" ] in
+  let l = Board_tree.level held edits in
+  let folder (f : Board_tree.folder) = (f.name, f.was, List.map (fun (e : Board_tree.edit) -> e.path) f.edits) in
+  check "BRD-8 a tree edit puts and removes the files it names in a folder, keeps every other entry, and hands each folder a change reaches its old tree and the changes inside it"
+    (l.entries = [ file "a.md" "m"; file "z.json" "2" ]
+    && List.map folder l.folders = [ ("b", None, [ "inner" ]); ("cards", Some "t", [ "c.json"; "d.json" ]) ])
+
 let sync_tests origin a b =
   ignore (ok (Board.sync a));
   ignore (ok (Board.sync b));
@@ -108,6 +121,7 @@ let () =
   shape_tests a;
   guard_tests a;
   race_tests a;
+  edit_tests ();
   state_tests a;
   sync_tests origin a b;
   ignore (Proc.run "rm" [ "-rf"; top ]);
