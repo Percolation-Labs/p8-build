@@ -14,9 +14,10 @@ from p8lib.delivery.scratch import ledger, space
 from p8lib.claim.holding import lease_term
 
 WORK = ("open", "try", "drop", "put", "commit", "test")  # the commands that work on a card, and so renew its lease
-ON_A_CARD = WORK + ("progress", "extend", "done")         # the commands an agent gives on a card it believes it holds
+ON_A_CARD = WORK + ("progress", "extend", "done", "wait") # the commands an agent gives on a card it believes it holds
 FLASHES = ("progress", "extend", "done", "hand-back")      # the commands that give their own sign, or end the holding
-LONG = {"verify": "verifying a commit", "pr": "delivering a pull request", "follow": "following the trunk"}
+LONG = {"verify": "verifying a commit", "pr": "delivering a pull request", "follow": "following the trunk",
+        "wait": "waiting for what it was refused"}
 # the long commands that beat every heliograph.BEAT_SECS while they run; p8 commit beats inside, around its verify
 
 def card_of(a: Args, cards: dict[str, Card]) -> str | None:

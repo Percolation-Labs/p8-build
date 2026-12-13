@@ -15,6 +15,7 @@ from p8lib.claim.board import cmd_board, cmd_init_board
 from p8lib.claim.cutting import cmd_cut
 from p8lib.claim.parking import cmd_park, cmd_roadmap, hand_back
 from p8lib.claim.taking import cmd_needs, cmd_take
+from p8lib.claim.waiting import cmd_wait
 from p8lib.claim.working import at_work
 from p8lib.delivery import cmd_find_break, cmd_guard, cmd_pr, cmd_verify
 from p8lib.delivery.following import cmd_follow
@@ -59,6 +60,7 @@ def board_commands() -> list[Command]:
         ("claim", cmd_claim, [("card", {}), A]),
         ("extend", cmd_extend, [("card", {}), ("module", {}), A, ("--why", {"required": True})]),
         ("who", cmd_who, [("path", {})]),
+        ("wait", cmd_wait, [("card", {}), ("things", {"nargs": "+"}), A, ("--look", {"action": "store_true"}), ("--every", {"type": float, "default": 2.0})]),
         ("delta", cmd_delta, [("--agent", {"default": None})]),
         ("need", cmd_need, [("path", {}), A, ("--why", {"required": True})]),
         ("needs", cmd_needs, [("--all", {"action": "store_true"}), ("--json", {"action": "store_true"})]),

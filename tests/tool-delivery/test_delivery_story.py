@@ -11,6 +11,7 @@ def test_settings_are_enforced(tmp_path):
     With VFY-6: a story that declares the owner of a command runs that program whole, so a change to any module the owner reaches owes it.
     With VFY-7: a commit fails when one test file cost more processor seconds than testing.story_budget_secs, and names it.
     With BLD-21: testing.local_budget_secs weighs a commit's own run; a delivery, which owes its whole backlog's tests, is weighed story by story only.
+    With BLD-22: a commit over the budget is weighed against what the same owed stories cost before it, and a refusal names each story that grew.
     With VFY-4: under verify.mode surface a commit runs only the tests of the modules it touched, a delivery those of their users one arrow away too, and none twice on the same content.
     With VFY-9: a delivery owes the users' stories only of the modules whose face the change moved."""
     a = designed(tmp_path, origin=True)  # the first push creates main and is allowed
@@ -73,25 +74,38 @@ def test_settings_are_enforced(tmp_path):
     assert said[0].startswith("['tests/c/test_c.py: declares b on its first line") and said[1] == "[] []", said
     assert "pushed pr/more" in out and "/compare/" not in out and "git checkout -B landing origin/pr/more" in out  # BLD-14: a bare origin has no page
     # BLD-12: a commit over the budget answers for what it adds. Inside it, over it like the trunk, much slower than the trunk, and nothing to compare with
-    ask = ("import sys; sys.path.insert(0, %r); from p8lib.delivery.budget import weighed as w; "
-           "print(w(59, 60, lambda: 1 / 0)); print(*w(65, 60, lambda: 61.0)); print(*w(90, 60, lambda: 61.0)); print(*w(65, 60, lambda: None))" % os.path.dirname(P8))
+    ask = ("import sys; sys.path.insert(0, %r); from p8lib.delivery.budget import Baseline as B, weighed as w; "
+           "print(w(59, 60, lambda: 1 / 0)); print(*w(65, 60, lambda: B(65.0, 61.0, []))); print(*w(90, 60, lambda: B(90.0, 61.0, ['t.py: 90.0s, was 61.0s']))); "
+           "print(*w(65, 60, lambda: None))" % os.path.dirname(P8))
     said = subprocess.run([sys.executable, "-c", ask], cwd=a, capture_output=True, text=True, env=ENV).stdout.splitlines()
     assert said[0] == "(None, None)" and said[1].startswith("None ") and "not refused" in said[1]
-    assert "took 90s" in said[2] and "it took 61s, and the budget is 60s" in said[2] and said[2].endswith("None")
-    assert "took 65s" in said[3] and said[3].endswith("None")
-    # BLD-13: the same work on a busy machine, where the fixed job slows down too, a third more work there, and a cost an older p8 kept without that job
+    assert "took 90s" in said[2] and "owed took 90s, and 61s before this commit" in said[2] and "budget of 60s" in said[2], said
+    assert said[3].strip() == "t.py: 90.0s, was 61.0s None" and "took 65s" in said[4] and said[4].endswith("None"), said
+    # BLD-13: the same work on a busy machine, where the fixed job slows down too, and a third more work there. A run not traced story by story is weighed whole against the same tests on the parent
     ask = ("import sys; sys.path.insert(0, %r); import p8lib.delivery as p, p8lib.delivery.verifying as d, p8lib.delivery.budget as b; b.reference = lambda: 1.3; "
-           "d.clean_copy_verdict = lambda head: d.Verdict(None, '', 118.0, '', 90); "
+           "d.clean_copy_verdict = lambda *a: d.Verdict(None, '', 118.0, '', 90); "
            "judged = lambda secs: print(d.in_budget(d.Verdict(None, '', secs, '', 90), 'HEAD', 1.3).failure); "
-           "b.keep_cost(b.Cost(91.0, 1.0, 1.0)); judged(124.0); judged(161.0); b.keep_cost(b.Cost(91.0)); judged(124.0); b.keep_cost(b.Cost(91.0)); judged(161.0); "
+           "b.keep_cost(b.Cost(91.0, 1.0, 1.0)); judged(124.0); judged(161.0); "
            "print(*{p.next_step(u, 'pr/x') for u in ('git@github.com:o/r.git', 'https://github.com/o/r', 'ssh://git@github.com/o/r.git')}); "
-           "d.cost_before = lambda head, now: 12.0; w = d.Verdict(None, '', 161.0, '', 90); "  # BLD-21: a run far over a 12 s trunk refuses a commit, not a delivery
+           "d.whole_before = lambda *a: b.Baseline(140.0, 12.0, []); w = d.Verdict(None, '', 161.0, '', 90); "  # BLD-21: a run far over a 12 s trunk refuses a commit, not a delivery
            "print(d.weighed_for('delivery', w, 'HEAD', 1.0).failure); print(d.weighed_for('commit', w, 'HEAD', 1.0).failure)" % os.path.dirname(P8))
-    said = [l for l in subprocess.run([sys.executable, "-c", ask], cwd=a, capture_output=True, text=True, env=ENV).stdout.splitlines() if "not refused" not in l]
-    assert said[0] == "None" and "took 124s" in said[1] and "it took 95s" in said[1] and "itself took 161s" in said[1]
-    assert said[2] == "None" and "Before this commit it took 118s" in said[3]  # the parent is run again, beside the same work
-    assert said[4] == "open: https://github.com/o/r/compare/main...pr/x?expand=1"
-    assert said[5] == "None" and "Before this commit it took 12s" in said[6], said  # a delivery's backlog is weighed story by story
+    said = [l for l in subprocess.run([sys.executable, "-c", ask], cwd=a, capture_output=True, text=True, env=ENV).stdout.splitlines() if "not refused" not in l and l.strip()]
+    assert said[0] == "None" and "took 124s" in said[1] and "owed took 124s, and 91s before" in said[1], said
+    assert "itself took 161s" in said[1] and said[2] == "open: https://github.com/o/r/compare/main...pr/x?expand=1", said
+    assert said[-2] == "None" and "and 12s before this commit" in said[-1], said  # a delivery's backlog is weighed story by story
+    # BLD-22: the reference is what the same owed stories cost before, each kept here as it last stood; the parent runs only stories never seen here,
+    # an unchanged owed set passes, and a story made twice as slow is refused by name
+    ask = ("import sys; sys.path.insert(0, %r); import p8lib.delivery.verifying as d, p8lib.delivery.budget as b; b.reference = lambda: 1.0; d.in_tree = lambda c, t: t != 'tests/n.py'; "
+           "d.clean_copy_verdict = lambda head, tests=None: (print('parent ran', tests), d.Verdict(None, '', 60.0, '', 90, costs={'tests/c.py': 60.0}))[1]; "
+           "judged = lambda costs: print(d.in_budget(d.Verdict(None, '', sum(costs.values()) + 5, '', 90, costs=costs), 'HEAD', 1.0).failure); "
+           "b.keep_cost(b.Cost(1.0, 1.0, 1.0, {'tests/a.py': 50.0, 'tests/b.py': 50.0})); judged({'tests/a.py': 50.0, 'tests/b.py': 52.0}); "
+           "judged({'tests/a.py': 100.0, 'tests/b.py': 50.0}); judged({'tests/a.py': 50.0, 'tests/c.py': 62.0}); judged({'tests/a.py': 50.0, 'tests/n.py': 60.0}); "
+           "print(sorted(b.cost_here().files.items()))" % os.path.dirname(P8))
+    said = [l for l in subprocess.run([sys.executable, "-c", ask], cwd=a, capture_output=True, text=True, env=ENV).stdout.splitlines() if "not refused" not in l and l.strip()]
+    assert said[0] == "None" and "owed took 150s, and 102s before" in said[1] and said[2].strip() == "tests/a.py: 100.0s, was 50.0s", said
+    assert "tests/b.py" not in "".join(said[1:3]) and said[3] == "parent ran ['tests/c.py']" and said[4] == "None", said
+    assert "tests/n.py: 60.0s, was 0.0s" in said[6] and "parent ran" not in said[5], said  # a story the parent lacks is new, and costs what it adds
+    assert said[7] == "[('tests/a.py', 50.0), ('tests/b.py', 52.0), ('tests/c.py', 62.0)]", said  # each story keeps its newest cost that stood
     p8(a, "set", "testing.local_budget_secs", "0", ok=False)  # a budget is a positive whole number
     p8(a, "set", "testing.mode", "sometimes", ok=False)  # not one of the choices
     assert 'testing.mode = "after-interfaces"' in p8(a, "settings")  # a refused value never reached the file

@@ -17,6 +17,9 @@ type t = {
 
 type running = { proc : Spawn.t; step : Scenario.step; since : float; kill_at : float option }
 
+(* An agent refused what it asked for, waiting to be woken when it frees (ADR M9): its card and the files. *)
+type sleeper = { card : string; things : string list }
+
 type state = {
   w : Scenario_world.t;
   s : Scenario.t;
@@ -26,6 +29,7 @@ type state = {
   running : running M.t;
   log : entry list;  (** newest first *)
   writes : Agent.write list;  (** newest first *)
+  asleep : sleeper M.t;  (** by agent *)
 }
 
 let retry_default = 30.
@@ -95,7 +99,7 @@ let launch st (a : Agent.t) step dir argv =
 
 let begin_step st (a : Agent.t) step =
   let a = { a with first = (match a.first with Some t -> Some t | None -> Some (now st)) } in
-  let st = put_agent st a in
+  let st = put_agent { st with asleep = M.remove a.name st.asleep } a in
   match Agent.command ~p8:st.w.tool.p8 ~scenario:st.s.id ~founding:st.w.founding a step with
   | Nothing -> at_once st a step
   | Run argv -> launch st a step a.dir argv
@@ -108,6 +112,33 @@ let start_ready st =
 
 let retry st (a : Agent.t) ~in_ = { a with due = now st +. in_ }
 
+(* What a refused step waits for: the file an open for a write asked for, or the files its agent has open on the
+   card it put; none for any other step. *)
+let sleeper_of (a : Agent.t) (step : Scenario.step) =
+  match step.verb with
+  | Write { card; path; _ } | Insert { card; path; _ } -> Some { card; things = [ path ] }
+  | Put card | Kill { during = During_put; card; _ } -> (
+      match List.filter_map (fun (c, p) -> if c = card then Some p else None) a.opened with [] -> None | things -> Some { card; things })
+  | Claim _ | Extend _ | Commit _ | Done _ | Land | Follow | Sync | Step _ | Flash _ | Hand_back _ | Need _
+  | Stop | Offline | Online | Rebase_trunk | Kill { during = During_commit; _ } -> None
+
+(* One look by the tool, p8 wait --look, at whether what a sleeper waits for is free for it now and its turn. *)
+let free_for st (a : Agent.t) (z : sleeper) =
+  let argv = st.w.tool.p8 @ [ "wait"; z.card ] @ z.things @ [ "--agent"; a.name; "--look" ] in
+  match Spawn.run ~dir:a.dir ~env:(Scenario_world.env st.w st.s.clock ~offline:a.offline) argv with
+  | Ok { code = Exited 0; _ } -> true
+  | Ok _ | Error _ -> false
+
+(* After a step that may have freed something, each sleeper that the tool finds free is woken at once. *)
+let wake st =
+  M.fold
+    (fun name z st ->
+      let a = M.find name st.agents in
+      if free_for st a z then put_agent { st with asleep = M.remove name st.asleep } (retry st a ~in_:0.) else st)
+    st.asleep st
+
+let sleep st (a : Agent.t) step = match sleeper_of a step with Some z -> { st with asleep = M.add a.name z st.asleep } | None -> st
+
 (* What an ended command means for its agent. *)
 let settle st (a : Agent.t) (r : running) (ended : Spawn.ended) =
   let outcome = Verdict.judge r.step.verb ended in
@@ -116,12 +147,13 @@ let settle st (a : Agent.t) (r : running) (ended : Spawn.ended) =
   match (outcome, r.step.verb) with
   | Ok_, Write { card; path; text } -> let a, st = write st a ~card ~path ~text in put_agent st (next st a)
   | Ok_, Insert { card; path; after; text } -> let a, st = insert st a ~card ~path ~after ~text in put_agent st (next st a)
-  | Ok_, Land -> put_agent st (next st { a with landed = t :: a.landed })
-  | Ok_, _ | Failed _, _ -> put_agent st (next st a)
+  | Ok_, Land -> wake (put_agent st (next st { a with landed = t :: a.landed }))
+  | Ok_, _ -> wake (put_agent st (next st a))
+  | Failed _, _ -> put_agent st (next st a)
   | Refused { holder; retry_in }, _ ->
       let on = Option.value holder ~default:"someone" and wait = Option.value retry_in ~default:retry_default in
       let a = Agent.begin_wait { a with refusals = a.refusals + 1 } Blocked ~on ~now:t in
-      put_agent st (retry st a ~in_:(Float.max 1. wait))
+      sleep (put_agent st (retry st a ~in_:(Float.max 1. wait))) a r.step
   | Trunk_moved, _ -> put_agent st (retry st (Agent.begin_wait a Idle ~on:"origin's main moved" ~now:t) ~in_:0.)
   | Killed, _ -> put_agent st { (Agent.end_wait a ~now:t) with gone = true; pending = [] }
 
@@ -163,7 +195,7 @@ let run w (s : Scenario.t) ~limit =
   let names = Scenario.agents s in
   let agents = List.fold_left (fun m n -> M.add n (agent n) m) M.empty names in
   let last = List.fold_left (fun m (st : Scenario.step) -> Float.max m st.at) 0. s.steps in
-  let st0 = { w; s; start; offset; agents; running = M.empty; log = []; writes = [] } in
+  let st0 = { w; s; start; offset; agents; running = M.empty; log = []; writes = []; asleep = M.empty } in
   let st, timed_out = loop st0 ~until:(start +. last +. 7200.) ~real_end:(real0 +. limit) in
   stop_all st;
   let closed n = Agent.end_wait (M.find n st.agents) ~now:(now st) in

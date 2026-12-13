@@ -7,7 +7,7 @@ a suite starts and slows down by the same part, and a cost is stated as what it 
 from __future__ import annotations
 
 import json, os, shutil, subprocess, sys, tempfile
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field, replace
 from typing import Callable
 
 from p8lib.gitio import P8DIR, identity
@@ -16,22 +16,45 @@ from p8lib.settings import setting
 
 ROOM = 1.2       # a run may cost a fifth more than the one before it: that is the spread of one unchanged suite, load taken out
 
-COST = os.path.join(P8DIR, "verify-cost.json")  # what the last commit that stood cost here. It is this machine's own and never on the board
+COST = os.path.join(P8DIR, "verify-cost.json")  # what each story cost here when last it stood. It is this machine's own and never on the board
 
 @dataclass(frozen=True)
 class Cost:
     """What a machine knows of its own speed. secs is what the last verified commit took, as measured. reference is
-    what the fixed job took around it, None when it was not measured. rest is the least that job ever took here."""
+    what the fixed job took around it, None when it was not measured. rest is the least that job ever took here.
+    files is what each test file cost at rest the last time a run that owed it stood here."""
     secs: float | None = None
     reference: float | None = None
     rest: float | None = None
+    files: dict[str, float] = field(default_factory=dict)
+
+    def scale(self) -> float:
+        """What a second measured in this run is worth with the machine at rest: 1 where the fixed job was not measured."""
+        return self.rest / self.reference if self.reference and self.rest else 1.0
 
     def at_rest(self) -> float | None:
         """What the run would have cost on this machine with nothing else going on. Where the fixed job was not
         measured, what it did cost."""
-        if not (self.secs and self.reference and self.rest):
-            return self.secs
-        return round(self.secs * self.rest / self.reference, 2)
+        return None if self.secs is None else round(self.secs * self.scale(), 2)
+
+    def rested(self, costs: dict[str, float]) -> dict[str, float]:
+        """Each test file's seconds, measured in this run, as they would be at rest."""
+        return {t: round(secs * self.scale(), 2) for t, secs in costs.items()}
+
+@dataclass(frozen=True)
+class Baseline:
+    """The owed stories of one run weighed against what the same stories cost before. now and was are sums over the
+    same files, at rest; grown names each story that cost more than ROOM times what it did."""
+    now: float
+    was: float
+    grown: list[str]
+
+def compared(now: dict[str, float], was: dict[str, float]) -> Baseline:
+    """The same owed stories, now and before. A story with no cost before is new in this commit, so all it costs is
+    what the commit adds."""
+    grown = sorted((secs, t) for t, secs in now.items() if secs > was.get(t, 0.0) * ROOM)
+    return Baseline(round(sum(now.values()), 2), round(sum(was.get(t, 0.0) for t in now), 2),
+                    ["%s: %.1fs, was %.1fs" % (t, secs, was.get(t, 0.0)) for secs, t in reversed(grown)])
 
 def children() -> float:
     """The processor seconds the programs this process started have used so far."""
@@ -62,31 +85,35 @@ def cost_here() -> Cost:
         return Cost()
     with open(COST) as f:
         kept = json.load(f)
-    return Cost(kept.get("secs"), kept.get("reference"), kept.get("rest"))
+    return Cost(kept.get("secs"), kept.get("reference"), kept.get("rest"), kept.get("files") or {})
 
 def keep_cost(cost: Cost) -> None:
-    """Remember what a commit that stood cost here, for the next one to be weighed against."""
-    with open(COST, "w") as f:
-        json.dump(asdict(cost), f)
+    """Remember what a commit that stood cost here, for the next one to be weighed against. Each story keeps its
+    newest cost, and a story this run did not owe keeps the one it had."""
+    merged = replace(cost, files={**cost_here().files, **cost.files})
+    with open(COST + ".new", "w") as f:
+        json.dump(asdict(merged), f)
+    os.replace(COST + ".new", COST)
 
 def near(secs: float | None, budget: float) -> bool:
     """Whether a cost is close enough to the budget for the load to decide. Below half of it nothing is measured, so a
     small project pays nothing for this."""
     return bool(secs and budget and 2 * secs > budget)
 
-def weighed(secs: float, budget: float, before: Callable[[], float | None]) -> tuple[str | None, str | None]:
+def weighed(secs: float, budget: float, before: Callable[[], Baseline | None]) -> tuple[str | None, str | None]:
     """Why a run is refused for its time, and what to say about it when it stands. Inside the budget there is nothing
-    to ask. Over it, what the trunk cost before the commit decides, and it is asked for only then."""
+    to ask. Over it, what the same owed stories cost before the commit decides, and it is asked for only then."""
     if secs <= budget:
         return None, None
-    was = before()
-    if was is None:
+    b = before()
+    if b is None:
         return "p8: verification took %.0fs of processor time and the budget is %ds. Make it faster or do less before you deliver." % (secs, budget), None
-    if secs > was * ROOM:
-        return ("p8: verification took %.0fs of processor time. Before this commit it took %.0fs, and the budget is %ds. "
-                "Make what this commit adds faster, or do less, before you deliver." % (secs, was, budget)), None
-    return None, ("p8: verification took %.0fs of processor time, over the budget of %ds, and the trunk took %.0fs before this commit. "
-                  "The commit is not refused for what the trunk already costs." % (secs, budget, was))
+    if b.now > b.was * ROOM:
+        return ("p8: verification took %.0fs of processor time, past the budget of %ds. The stories it owed took %.0fs, and %.0fs before this commit. "
+                "Make what this commit adds faster, or do less, before you deliver.%s"
+                % (secs, budget, b.now, b.was, "".join("\n  " + g for g in b.grown))), None
+    return None, ("p8: verification took %.0fs of processor time, over the budget of %ds; the stories it owed took %.0fs, and %.0fs before this commit. "
+                  "The commit is not refused for what the trunk already costs." % (secs, budget, b.now, b.was))
 
 def before_run(budget: float) -> float | None:
     """The fixed job, measured before a run the load may decide. None where it will not."""

@@ -10,7 +10,7 @@ from p8lib.check import cmd_check
 from p8lib.check.stories import keep, problems, traced
 from p8lib.record import event, held_now
 from p8lib.settings import setting, verify_mode
-from p8lib.delivery.budget import Cost, after_run, before_run, cost_here, keep_cost, weighed
+from p8lib.delivery.budget import Baseline, Cost, after_run, before_run, compared, cost_here, keep_cost, weighed
 from p8lib.delivery.surface import planned, remember, told
 from p8lib.delivery.core import built
 
@@ -26,6 +26,7 @@ class Verdict:
     budget: float = 0.0  # the setting in that clean copy, for whoever weighs the seconds. A copy that names none is not weighed
     tests: list[str] | None = None  # the tests the run owed, or None when it ran every command of verify.commands
     calls: dict[str, Json] | None = None  # what each test file the run traced called, by p8lib.check.stories.traced
+    costs: dict[str, float] | None = None  # the processor seconds each test file cost, as traced, or None where the run was not traced
 
 def owed_commands(where: str, owed: str | None) -> list[str]:
     """What a clean copy runs: every command of verify.commands, or pytest on the tests the change owes when the
@@ -88,6 +89,7 @@ def judged_calls(v: Verdict, out: str) -> Verdict:
             texts[test] = f.read()
     s = schematic()
     calls = traced(raw, texts, s)
+    v = replace(v, costs={t: float(r["secs"]) for t, r in raw.items() if "secs" in r})
     bad, slow = problems(calls, texts, s), costly(raw, setting("testing.story_budget_secs", ROOT))
     if bad and v.failure is None:
         return replace(v, failure="p8: a story declares a module it never calls into, so this is not verified", detail="\n".join(bad), calls=calls)
@@ -148,31 +150,54 @@ def clean_copy_verdict(head: str, tests: list[str] | None = None) -> Verdict:
     finally:
         git("worktree", "remove", "--force", work, check=False)
 
-def cost_before(head: str, now: Cost) -> float | None:
-    """What verification cost before a commit, on this machine: what the last commit that stood cost here, or a run
-    of the commit's parent when this machine has verified nothing yet or did not measure its own speed then. The
-    parent runs under the load this commit ran under, so now tells its speed too. None when the parent does not pass."""
-    known = cost_here()
-    if known.reference:
-        return replace(known, rest=now.rest).at_rest()
-    parent = git("rev-parse", "-q", "--verify", head + "^", check=False).stdout.strip()
-    v = clean_copy_verdict(parent) if parent else None
-    return replace(now, secs=v.secs).at_rest() if v and v.failure is None else None
+def in_tree(commit: str, path: str) -> bool:
+    """Whether a file is in a commit."""
+    return git("cat-file", "-e", "%s:%s" % (commit, path), check=False).returncode == 0
+
+def parent_of(head: str) -> str | None:
+    """The commit before this one, or None for the first."""
+    return git("rev-parse", "-q", "--verify", head + "^", check=False).stdout.strip() or None
+
+def cost_before(head: str, now: Cost, owed: dict[str, float]) -> Baseline | None:
+    """What the stories this commit owed cost before it, on this machine, against what they cost now, at rest. Each
+    story's own kept cost is the reference; only the stories this machine never saw stand are run, on the commit's
+    parent, under the load this commit ran under, so now tells their speed too. A story the parent lacks is new and
+    cost nothing before. None when the parent's run does not pass."""
+    kept, parent = cost_here().files, parent_of(head)
+    present = [t for t in sorted(owed) if parent and in_tree(parent, t)]
+    unseen = [t for t in present if t not in kept]
+    if parent is None or not unseen:
+        return compared(now.rested(owed), kept)
+    v = clean_copy_verdict(parent, unseen)
+    if v.failure is None and v.costs is None:  # the parent's own tool traces no story's seconds
+        return whole_before(head, now, present)
+    return None if v.failure else compared(now.rested(owed), {**kept, **now.rested(v.costs or {})})
+
+def whole_before(head: str, now: Cost, tests: list[str] | None) -> Baseline | None:
+    """Where a run was not traced story by story: the same owed tests run whole on the parent, under this load, and
+    the two runs compared whole."""
+    parent = parent_of(head)
+    v = clean_copy_verdict(parent, tests) if parent else None
+    if v is None or v.failure:
+        return None
+    return Baseline(now.at_rest() or 0.0, replace(now, secs=v.secs).at_rest() or 0.0, [])
 
 def in_budget(v: Verdict, head: str, before: float | None) -> Verdict:
     """The verdict with its seconds weighed, and stated as they would be with this machine at rest. before is what the
     fixed job took before the run. One that stands is what the next commit on this machine is weighed against."""
     if v.failure or not v.budget:
         return v
-    now = after_run(v.secs, v.budget, before)
+    run = after_run(v.secs, v.budget, before)
+    now = replace(run, files=run.rested(v.costs or {}))
     secs = now.at_rest() or v.secs
-    refused, note = weighed(secs, v.budget, lambda: cost_before(head, now))
+    refused, note = weighed(secs, v.budget, lambda: whole_before(head, run, v.tests) if v.costs is None else cost_before(head, run, v.costs))
     if note:
         print(note)
     if refused is None:
         keep_cost(now)
     elif secs != v.secs:
-        refused += " Both figures are for this machine at rest. The run itself took %.0fs, because the machine was busy." % v.secs
+        head_line, _, grown = refused.partition("\n")
+        refused = head_line + " Every figure is for this machine at rest. The run itself took %.0fs, because the machine was busy." % v.secs + ("\n" + grown if grown else "")
     return replace(v, failure=refused, secs=secs)
 
 def weighed_for(tier: str, v: Verdict, head: str, before: float | None) -> Verdict:

@@ -31,6 +31,10 @@ val refusal : Lease.seen -> now:float -> Lease.hold * float option -> string
     there, the step it declared if that step has not passed, and in how many minutes its lease runs out, or that it has
     not started to run. A contract names its holder, so a change to it goes to the holder as a need. *)
 
+val wait_offer : ask -> (Lease.hold * float option) list -> string option
+(** Pure. The [p8 wait] that a refused ask offers: the files refused, and for a contract the card that holds it,
+    once each; none when nothing was refused. *)
+
 val back : ask -> Lease.seen -> now:float -> term:int -> Lease.hold -> Lease.outcome -> Card_types.handback
 (** The global type Handback a card whose lease ran out carries: who held it, who took it, why, and its last flash. *)
 
