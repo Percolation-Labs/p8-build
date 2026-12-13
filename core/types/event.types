@@ -13,9 +13,18 @@ tagged Event by kind
   case claim
     agent : string
     card : string
+  # A done closes the card. When the tool closes a silent holder's card whose work is in, it carries the hand-back
+  # record of that lease: who held it, who closed it and why.
   case done
     agent : string
     card : string
+    held_by : string optional
+    by : string optional
+    why : string optional
+    silent_minutes : float optional
+    step : int optional
+    of : int optional
+    note : string optional
   case commit
     agent : string
     card : string
@@ -40,6 +49,8 @@ tagged Event by kind
     holder : string
     module : string optional
     wanted : string optional
+    # Minutes the holder's lease had left when the ask was refused.
+    left : float optional
   case extend
     agent : string
     card : string
@@ -48,6 +59,8 @@ tagged Event by kind
     granted : bool
     other : string optional
     holder : string optional
+    # Minutes the holder's lease had left when the ask was refused.
+    left : float optional
   case open
     card : string
     agent : string optional
@@ -159,6 +172,26 @@ tagged Event by kind
     agent : string
     text : string
     upto : string
+  # A step declared with how long it will take: the card's lease runs until it has passed, within flow.step_cap_minutes.
+  case progress
+    agent : string
+    card : string
+    step : int
+    of : int
+    note : string
+    minutes : float
+  # The watchdog stepped verify.mode one level stricter by itself, and why.
+  case mode
+    agent : string
+    mode : string
+    why : string
+  # The trunk build traced a break to a commit verified under a cheaper verify.mode.
+  case escape
+    agent : string
+    commit : string
+    card : string nullable
+    culprit : string nullable
+    build : string
   case postmortem
     agent : string
     card : string

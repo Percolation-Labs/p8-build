@@ -39,7 +39,8 @@ let enum_py name doc values =
 
 let tagged_py defs name doc tag common cases =
   let case_name c = name ^ camel c.cname in
-  let case c = dataclass defs (case_name c) [ sprintf "The fields of the %s case %s." name c.cname ] c.cfields in
+  (* A case's class says what it is by its name; a docstring that repeated it would cost a line a case under the cap. *)
+  let case c = dataclass defs (case_name c) [] c.cfields in
   let union = sprintf "%sBody = Union[%s]" name (String.concat ", " (List.map case_name cases)) in
   let table = String.concat ", " (List.map (fun c -> sprintf "%S: %s" c.cname (case_name c)) cases) in
   List.concat_map case cases @ [ union; "" ]
