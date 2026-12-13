@@ -3,7 +3,8 @@
  "contract": [],
  "extended": [
   "tool",
-  "tool-check"
+  "tool-check",
+  "tool-claim"
  ],
  "files": [
   "tests/story_kit.py",
@@ -20,7 +21,8 @@
   "tool-gitio",
   "tool-stories",
   "tool",
-  "tool-check"
+  "tool-check",
+  "tool-claim"
  ],
  "title": "gitio finds the project per command through one function, so a story imports the tool once and runs every command in its own process"
 }
