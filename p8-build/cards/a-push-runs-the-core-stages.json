@@ -1,0 +1,11 @@
+{
+ "accept": "p8 pr of a one-module change stays under 60 s wall; a planted scenarios-stage failure is refused at push, quoted",
+ "id": "a-push-runs-the-core-stages",
+ "module": "tool-delivery",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "tool-delivery"
+ ],
+ "title": "a push runs p8b's cheap gating stages (check and the core scenarios) on the content it delivers, remembered by the content of core, tools and the schematic, so a core stage that fails never reaches a pull request"
+}
