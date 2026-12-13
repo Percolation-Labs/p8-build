@@ -35,6 +35,8 @@ type expectation =
 type tier = Push | Trunk | Nightly
 type clock = Virtual | Real
 
+type derived = { path : string; command : string }
+
 type t = {
   id : string;
   title : string;
@@ -42,6 +44,7 @@ type t = {
   clock : clock;
   modules : string list;
   arrows : (string * string) list;
+  derived : derived list;
   settings : (string * string) list;
   cards : card list;
   files : (string * string) list;
@@ -124,20 +127,25 @@ let expectation texts n = function
 
 let commas w = List.filter (( <> ) "") (String.split_on_char ',' w)
 
-let empty = { id = ""; title = ""; tier = Nightly; clock = Virtual; modules = []; arrows = []; settings = []; cards = []; files = []; steps = []; expects = [] }
+let empty = { id = ""; title = ""; tier = Nightly; clock = Virtual; modules = []; arrows = []; derived = []; settings = []; cards = []; files = []; steps = []; expects = [] }
 
-(* One line of the header, added to what was read so far. Lists are kept newest first. *)
+(* One line of the header that draws the scratch project, added to what was read so far. Lists are kept newest first. *)
+let world texts s n = function
+  | [ "modules"; ms ] -> Ok { s with modules = commas ms }
+  | [ "arrow"; a; b ] -> Ok { s with arrows = (a, b) :: s.arrows }
+  | "derived" :: path :: (_ :: _ as command) -> Ok { s with derived = { path; command = String.concat " " command } :: s.derived }
+  | "setting" :: key :: value -> Ok { s with settings = (key, String.concat " " value) :: s.settings }
+  | [ "card"; id; surface ] -> Ok { s with cards = { id; surface = commas surface } :: s.cards }
+  | [ "file"; path; name ] -> Result.map (fun t -> { s with files = (path, t) :: s.files }) (text texts n name)
+  | ws -> Error (Printf.sprintf "line %d: no line starts %S" n (String.concat " " ws))
+
+(* One line of the header: the scenario's own name, tier and clock, or a line of its world. *)
 let header texts s n = function
   | "scenario" :: id :: title -> Ok { s with id; title = String.concat " " title }
   | [ "tier"; "push" ] -> Ok { s with tier = Push }
   | [ "tier"; "trunk" ] -> Ok { s with tier = Trunk }
   | [ "clock"; "real" ] -> Ok { s with clock = Real }
-  | [ "modules"; ms ] -> Ok { s with modules = commas ms }
-  | [ "arrow"; a; b ] -> Ok { s with arrows = (a, b) :: s.arrows }
-  | "setting" :: key :: value -> Ok { s with settings = (key, String.concat " " value) :: s.settings }
-  | [ "card"; id; surface ] -> Ok { s with cards = { id; surface = commas surface } :: s.cards }
-  | [ "file"; path; name ] -> Result.map (fun t -> { s with files = (path, t) :: s.files }) (text texts n name)
-  | ws -> Error (Printf.sprintf "line %d: no line starts %S" n (String.concat " " ws))
+  | ws -> world texts s n ws
 
 (* One line of the header or the script. *)
 let line texts s n = function
@@ -152,7 +160,7 @@ let item (s, texts) = function
   | Words (n, ws) -> Result.map (fun s -> (s, texts)) (line texts s n ws)
 
 let finished s =
-  let s = { s with arrows = List.rev s.arrows; settings = List.rev s.settings; cards = List.rev s.cards; files = List.rev s.files;
+  let s = { s with arrows = List.rev s.arrows; derived = List.rev s.derived; settings = List.rev s.settings; cards = List.rev s.cards; files = List.rev s.files;
                    steps = List.rev s.steps; expects = List.rev s.expects } in
   if s.id = "" then Error "no line scenario <id> <title>"
   else if s.modules = [] then Error (s.id ^ ": no line modules <a,b>")

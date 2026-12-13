@@ -70,6 +70,12 @@ type clock =
       (** the machine's clock; for a scenario whose lease the core decides while the core does not read P8_CLOCK
           yet, with flow.lease_minutes scaled down instead *)
 
+type derived = {
+  path : string;  (** the derived file, from the project's root *)
+  command : string;  (** the shell command, run at the project's root, that rebuilds it from its sources; read as words, so it holds no [#] and no run of spaces *)
+}
+(** A file never edited by hand and never leased: every landing rebuilds it. *)
+
 type t = {
   id : string;
   title : string;
@@ -77,6 +83,7 @@ type t = {
   clock : clock;
   modules : string list;  (** the modules of the scratch project *)
   arrows : (string * string) list;
+  derived : derived list;  (** declared by a [derived <path> <command>] line, in the owning module's schematic entry *)
   settings : (string * string) list;  (** a setting's key and its value as JSON *)
   cards : card list;
   files : (string * string) list;  (** files committed with the founding: path and text *)
