@@ -7,9 +7,13 @@
  "files": [
   "tests/tool-claim/test_claim_story.py",
   "tests/tool-claim/test_cut_story.py",
+  "tests/tool-claim/test_one_holder_story.py",
+  "tests/tool-sync/test_state_story.py",
+  "tools/p8lib/claim/__init__.py",
   "tools/p8lib/claim/board.py",
   "tools/p8lib/claim/cutting.py",
-  "tools/p8lib/claim/flags.py"
+  "tools/p8lib/claim/flags.py",
+  "tools/p8lib/claim/holding.py"
  ],
  "id": "cut-queues-on-contract-overlap",
  "module": "tool-claim",
