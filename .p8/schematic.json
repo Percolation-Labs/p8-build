@@ -2158,6 +2158,16 @@
     "skills"
    ],
    "accept": "none of the contradictions of 60 remains, and the rule on who adds a clause is one rule (60, 45)"
+  },
+  {
+   "id": "a-dead-connection-is-given-up",
+   "module": "tool-sync",
+   "title": "a fetch or a push whose connection died is given up, and the command goes on with the local board",
+   "surface": [
+    "tool-sync",
+    "tool-gitio"
+   ],
+   "accept": "with an origin that accepts a connection and never answers, p8 board and p8 done end within the limit and say that origin was not reached"
   }
  ]
 }
