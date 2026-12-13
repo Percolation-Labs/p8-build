@@ -71,3 +71,7 @@ val event_of_body : string -> event option
 val events : ?branch:string -> string -> project:string -> event list
 (** Events for one project on a branch that holds one event per commit, oldest first. The branch is the
     board, [p8-board], unless another is named. Empty when the branch does not exist. *)
+
+val events_since : string -> project:string -> since:string -> string -> (event list, string) result
+(** [events_since dir ~project ~since rev]: the events [rev] has and [since] has not, oldest first. An error when Git
+    cannot read the range, so that a caller who waits for messages never takes that for silence. *)

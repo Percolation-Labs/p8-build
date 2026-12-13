@@ -36,9 +36,21 @@ Each stage gives two times: the seconds on the clock, and after them, marked `c`
 
 Every stage runs even when an earlier one fails, so one build shows everything that is wrong. The exit code is 0 when every gating stage passed, 1 when one failed, 2 when the command could not start. A failed stage prints its details under its line.
 
-Each stage also runs alone: `p8b check`, `p8b test`, `p8b faults`, `p8b trunk`, `p8b book`, `p8b db`, `p8b site`. Two more commands are not stages: `p8b gate` runs only the gating stages, and `p8b mark` records a build of the trunk in Git. Options: `--faults`, `--project DIR`, `--pack NAME`, `--book-dir DIR`, `--site-dir DIR`, and `--print` for `book`. `p8b --help` lists them, and so does `--help` after any command, as in `p8b build --help`. The stage commands and every option except `--project` are read from the stages themselves, so the help is always the list of what is built in.
+Each stage also runs alone: `p8b check`, `p8b test`, `p8b faults`, `p8b trunk`, `p8b book`, `p8b db`, `p8b site`. Three more commands are not stages: `p8b gate` runs only the gating stages, `p8b mark` records a build of the trunk in Git, and `p8b watch` waits for messages. Options: `--faults`, `--project DIR`, `--pack NAME`, `--book-dir DIR`, `--site-dir DIR`, and `--print` for `book`. `p8b --help` lists them, and so does `--help` after any command, as in `p8b build --help`. The stage commands and every option except `--project` are read from the stages themselves, so the help is always the list of what is built in.
 
-`P8_OFFLINE=1` is read by the Python tool under the pack. It stops that tool from talking to origin. The core itself never uses the network.
+`P8_OFFLINE=1` is read by the Python tool under the pack. It stops that tool from talking to origin. A build by the core never uses the network. `p8b watch` does, and with `P8_OFFLINE` set it watches the board of this clone alone.
+
+## Wait for messages
+
+    p8b watch --for coord,coordinator --once
+
+A message on Heliograph is a commit on `p8-board`, so it can be written from any machine that can push. This process waits for the ones sent to the names after `--for`, or to all, and prints each on one line. The first name is who listens, the others are names it answers to as well.
+
+- Every 20 seconds, or `--every SECONDS`, it asks origin where the board is. It fetches only when the board moved. It takes about 7 MB of memory.
+- What was written while the machine slept or nothing listened is handed over at the next start. The place is kept in this clone, in `refs/p8/watch/`. The very first start begins from now.
+- For each message it writes a receipt to the board, `<name> has your message: ...`, so the sender sees on any device that it arrived. A receipt says that the message was handed over, not that it was acted on.
+- With `--once` it ends after the first messages. An agent that started it in the background is woken by that, reads them and starts it again. Without it, it goes on until it is stopped.
+- It ends when the process that started it is gone, and a second listener for the same name in one clone is refused.
 
 ## The stages
 

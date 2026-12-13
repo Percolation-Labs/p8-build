@@ -28,5 +28,6 @@ Agents, the supervisor, the board and the builder all talk through one bus. It i
 ## What you owe the bus
 
 - Flash your progress at each numbered step of your brief. A supervisor should never have to ask where you are.
+- A coordinator is woken by its messages: `p8b watch --for <you>,coordinator --once`, as `coordinator.md` says.
 - Between steps, read what is addressed to you: `p8 hear --to <you> --last 5`. A message of kind `steer` from the supervisor is a decision already made. Act on it.
 - To ask another agent for something, say it to them on the bus. Do not edit their files.

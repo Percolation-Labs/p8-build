@@ -44,6 +44,8 @@ Plain Git half: run `p8b build` on the trunk anywhere, by hand or from any sched
 
 Open the repository in the GitHub app and switch to the branch `p8-board`. The commit list is the activity log and the files are the cards.
 
+A message to the coordinator is a commit there as well. An agent on the phone, with a clone of its own, writes it with `p8 say steer --agent supervisor --to coordinator --text "..."`. If the coordinator listens with `p8b watch`, the commit list shows `<name> has your message` within half a minute. If that line does not come, nobody is listening yet, and the message is handed over when somebody does.
+
 ## 6. Serve the site
 
 After each build of the trunk the runner writes the read-only site of every project and pushes it as the branch `p8-site`, a single commit that is overwritten each time. Settings, Pages, deploy from a branch, `p8-site`, folder `/`. The address is then `https://<owner>.github.io/<repository>/`.

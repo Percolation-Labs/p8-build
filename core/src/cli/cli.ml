@@ -2,6 +2,10 @@ type command = { name : string; project : string; options : (string * string) li
 
 let project_option = ("project", "run against the project at or above DIR (default: the current folder)")
 
+(* What p8b watch reads. It is not a stage: it never ends by itself, so no build could run it. *)
+let watch_options = [ ("for", ("NAMES", "watch: who listens, then the other names it answers to, after commas")); ("every", ("SECONDS", "watch: the time between two looks (default: 20)")) ]
+let watch_flags = [ ("once", "watch: end after the first messages, which wakes an agent that waits for a command") ]
+
 (* What every stage declares, each name once, in build order. *)
 let declared pick (entries : Registry.entry list) =
   List.fold_left (fun acc d -> if List.mem_assoc (fst d) acc then acc else acc @ [ d ]) [] (List.concat_map pick entries)
@@ -25,14 +29,15 @@ let usage entries =
        command ("build", "run every stage in order: " ^ String.concat ", " (names entries)) ]
     @ List.map (fun (e : Registry.entry) -> command (e.name, e.summary)) entries
     @ [ command ("gate", "run only the gating stages. Exit 0 pass, 1 fail, 125 could not start. Bisect runs this");
-        command ("mark", "record the last build here in Git: one commit on p8-builds, and p8-good moves if it was clean"); "";
+        command ("mark", "record the last build here in Git: one commit on p8-builds, and p8-good moves if it was clean");
+        command ("watch", "wait for messages on the board to the names given by --for, print each, and leave a receipt"); "";
         "options:"; "  --project DIR     " ^ snd project_option ]
-    @ List.map (fun (n, (value, help)) -> option (n, value, help)) (options entries)
-    @ List.map (fun (n, help) -> option (n, "", help)) (flags entries)
+    @ List.map (fun (n, (value, help)) -> option (n, value, help)) (watch_options @ options entries)
+    @ List.map (fun (n, help) -> option (n, "", help)) (watch_flags @ flags entries)
     @ [ "" ])
 
 let parse entries args =
-  let option = options entries and flag = flags entries in
+  let option = watch_options @ options entries and flag = watch_flags @ flags entries in
   let named arg = if String.length arg > 2 && String.sub arg 0 2 = "--" then Some (String.sub arg 2 (String.length arg - 2)) else None in
   let rec go c = function
     | [] -> Ok c
@@ -44,7 +49,7 @@ let parse entries args =
         | _ -> Error ("unknown or incomplete option " ^ arg))
   in
   match args with
-  | name :: rest when List.mem name ("build" :: "gate" :: "mark" :: names entries) -> go { name; project = "."; options = []; flags = [] } rest
+  | name :: rest when List.mem name ("build" :: "gate" :: "mark" :: "watch" :: names entries) -> go { name; project = "."; options = []; flags = [] } rest
   | name :: _ -> Error ("unknown command " ^ name)
   | [] -> Error "no command given"
 
@@ -100,6 +105,13 @@ let mark project =
   | Ok said -> print_endline said; 0
   | Error e -> prerr_endline ("p8b: " ^ e); 2
 
+let watch (c : command) project =
+  let every = match List.assoc_opt "every" c.options with None -> Some 20. | Some s -> float_of_string_opt s in
+  match (Watch.start project ~names:(Option.value (List.assoc_opt "for" c.options) ~default:""), every) with
+  | Ok w, Some every when every >= 1. -> Watch.run w ~every ~once:(List.mem "once" c.flags)
+  | Error e, _ -> prerr_endline ("p8b: " ^ e); 2
+  | Ok _, _ -> prerr_endline "p8b: --every takes a number of seconds, 1 or more"; 2
+
 (* A stage that says its detail is raw under a flag gives, with that flag, what it made and nothing else, so it can be piped. *)
 let single (c : command) project =
   match Registry.find c.name with
@@ -118,6 +130,7 @@ let run entries args =
       | Ok project, "build" -> build entries c project
       | Ok project, "gate" -> gate c project
       | Ok project, "mark" -> mark project
+      | Ok project, "watch" -> watch c project
       | Ok project, _ -> single c project)
 
 (* Help is asked for by its word as the command, or by its option anywhere, as in p8b build --help. *)
