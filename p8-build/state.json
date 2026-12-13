@@ -4,9 +4,9 @@
    "agent": "Vik",
    "card": "delivery-stories-cost-less",
    "claimed": 1797171519.55,
-   "last_sign_minutes_ago": 1.7,
+   "last_sign_minutes_ago": 1.8,
    "machine": 2.3,
-   "minutes_in_hand": 6.6,
+   "minutes_in_hand": 6.7,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "73c502b in: check in-process; now committed-tool story bytecode",
@@ -24,7 +24,7 @@
    "agent": "Yan",
    "card": "installed-p8-claims",
    "claimed": 1797171888.569,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "machine": 0.0,
    "minutes_in_hand": 0.5,
    "minutes_left": null,
@@ -91,7 +91,7 @@
   "fault line: 1 need on core/src/jx/jx.ml, in the module jx, which nobody holds, unclaimed for 120 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/jx/jx.ml --agent <you>",
   "fault line: 2 needs on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 120 minutes, past the 10 of flow.card_minutes. Asked by Kai, Vee. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/pack/pack.ml, in the module pack, which nobody holds, unclaimed for 120 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/pack/pack.ml --agent <you>",
-  "fault line: 1 need on core/src/proc/proc.ml, in the module proc, which nobody holds, unclaimed for 120 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/proc/proc.ml --agent <you>",
+  "fault line: 1 need on core/src/proc/proc.ml, in the module proc, which nobody holds, unclaimed for 121 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/proc/proc.ml --agent <you>",
   "fault line: 1 need on core/src/registry/registry.ml, in the module registry, which nobody holds, unclaimed for 120 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/registry/registry.ml --agent <you>",
   "fault line: 1 need on core/src/schematic/schematic.ml, in the module schematic, which nobody holds, unclaimed for 120 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/schematic/schematic.ml --agent <you>",
   "fault line: 2 needs on core/src/schematic/schematic.mli, in the module schematic, which nobody holds, unclaimed for 69 minutes, past the 10 of flow.card_minutes. Asked by Dee, Pax. Take it: p8 take core/src/schematic/schematic.mli --agent <you>",
@@ -196,7 +196,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 92.5,
+   "last_sign_minutes_ago": 92.6,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -222,7 +222,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 27.3,
+   "last_sign_minutes_ago": 27.4,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -272,7 +272,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1.7,
+   "last_sign_minutes_ago": 1.8,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -285,7 +285,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 3.2,
+   "last_sign_minutes_ago": 3.3,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -298,7 +298,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "reason": "the module tool-delivery is held by Vik",
    "role": "builder",
    "started": 1797171077.34,
@@ -329,6 +329,6 @@
   "Toby",
   "Vik"
  ],
- "written": 1797171917.0,
- "written_at": "2026-12-13 14:25:17 UTC"
+ "written": 1797171919.9,
+ "written_at": "2026-12-13 14:25:19 UTC"
 }
