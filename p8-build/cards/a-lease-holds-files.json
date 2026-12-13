@@ -1,7 +1,8 @@
 {
  "accept": "two agents on two cards in one module edit disjoint files at the same time and both commit, on two clones; the second to open a file another agent has open is refused with who holds it and when the lease runs out; a contract file (interface or .mli, and the schematic's own entry for the module) is held exclusively, so a contract change still has one holder; the stale-holder rules (silence, declared step, hand-back keeping copies) apply to file leases; the dynamics lease sequence still fits",
  "contract": [
-  "board"
+  "board",
+  "types"
  ],
  "extended": [
   "types",
