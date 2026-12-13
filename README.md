@@ -78,7 +78,7 @@ The acceptance story for P8 Build itself runs from the top: `python3 -m pytest t
 
 ## A project
 
-- `.p8/schematic.json` is the source. It names the package, the modules, the arrows between them and the cards on the board.
+- `.p8/schematic.json` is the source. It names the package, the modules, the arrows between them and the cards still to be done. Finished cards are on the board, `p8 board --all`, and in the book.
 - `.p8/config.json` sets the testing mode and the cap on tests for each surface.
 - `<package>/<module>/interface.py` is a contract. `<package>/<module>/_impl/` is a box that one agent builds.
 - `fakes/` holds in-memory fakes written from the contracts.
