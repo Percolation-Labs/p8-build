@@ -4,7 +4,7 @@
    "agent": "Joss",
    "card": "one-count-of-the-founding-cards",
    "claimed": 1797116085.121,
-   "last_sign_minutes_ago": 292.8,
+   "last_sign_minutes_ago": 292.9,
    "machine": 223.7,
    "minutes_in_hand": 718.3,
    "minutes_left": null,
@@ -20,13 +20,13 @@
     "tool",
     "tool-stories"
    ],
-   "worked": 494.6
+   "worked": 494.7
   },
   {
    "agent": "Mona",
    "card": "the-board-folds-what-is-finished",
    "claimed": 1797159136.484,
-   "last_sign_minutes_ago": -0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
    "minutes_in_hand": 0.8,
    "minutes_left": null,
@@ -48,7 +48,7 @@
    "card": "the-budget-is-really-load-proof",
    "claimed": 1797117153.384,
    "last_sign_minutes_ago": 0.5,
-   "machine": 305.0,
+   "machine": 305.4,
    "minutes_in_hand": 700.5,
    "minutes_left": null,
    "module": "tool-delivery",
@@ -61,7 +61,7 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 395.5
+   "worked": 395.2
   }
  ],
  "faults": [
@@ -86,7 +86,7 @@
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Mona on card the-board-folds-what-is-finished, unclaimed for 699 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/cli/__init__.py, held by Mona on card the-board-folds-what-is-finished, unclaimed for 716 minutes, past the 10 of flow.card_minutes. Asked by Kit, Mona. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Kit on card the-budget-is-really-load-proof, unclaimed for 860 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/following.py, held by Kit on card the-budget-is-really-load-proof, unclaimed for 737 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/following.py, held by Kit on card the-budget-is-really-load-proof, unclaimed for 738 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 712 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 866 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 943 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
@@ -125,6 +125,6 @@
  "working": [
   "Kit"
  ],
- "written": 1797159182.2,
- "written_at": "2026-12-13 10:53:02 UTC"
+ "written": 1797159185.8,
+ "written_at": "2026-12-13 10:53:05 UTC"
 }
