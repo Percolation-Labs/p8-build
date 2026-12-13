@@ -14,7 +14,7 @@
    "agent": "Kit",
    "card": "a-refusal-says-whose-fault",
    "machine": 1.2,
-   "minutes_ago": 0.5,
+   "minutes_ago": 0.6,
    "minutes_in_hand": 5.5,
    "staffed": 736.7,
    "state": "finished",
@@ -24,7 +24,7 @@
    "agent": "Lars",
    "card": "the-schematic-holds-open-cards",
    "machine": 1.7,
-   "minutes_ago": 6.3,
+   "minutes_ago": 6.4,
    "minutes_in_hand": 4.1,
    "staffed": 731.9,
    "state": "finished",
@@ -48,6 +48,7 @@
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-board-has-a-cap is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card the-readme-names-what-the-schematic-holds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card where-the-macos-minutes-go is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 1168 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
@@ -62,7 +63,7 @@
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 726 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 4 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 976 minutes, past the 10 of flow.card_minutes. Asked by Fay, Kit, Nia, supervisor. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 720 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 737 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 738 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 881 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, in the module tool-delivery, which nobody holds, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 759 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
@@ -73,7 +74,7 @@
  ],
  "needs_unclaimed": {
   "count": 35,
-  "oldest_minutes": 1168.0
+  "oldest_minutes": 1168.1
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -82,6 +83,7 @@
   "reading-output-means-handling-failure",
   "refuse-is-the-default",
   "the-board-has-a-cap",
+  "the-readme-names-what-the-schematic-holds",
   "the-tool-judges-its-own-modules",
   "where-the-macos-minutes-go"
  ],
@@ -90,10 +92,10 @@
  "serves": 10,
  "trunk": {
   "build": null,
-  "commit": "04fb78d56b55c90475422e39b95a296d1be17022",
-  "subject": "tool-claim: a refused commit says when the trunk was already red, and a commit answers for its own card alone"
+  "commit": "5493704a7fa33963bcaa1b9fa415f3badf43556c",
+  "subject": "card: the README says which cards the schematic holds"
  },
  "working": [],
- "written": 1797160450.3,
- "written_at": "2026-12-13 11:14:10 UTC"
+ "written": 1797160454.0,
+ "written_at": "2026-12-13 11:14:14 UTC"
 }
