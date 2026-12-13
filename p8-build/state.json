@@ -1,26 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Tess",
-   "card": "board-reads-as-types",
-   "claimed": 1797164340.436,
-   "last_sign_minutes_ago": 2.3,
-   "machine": 7.4,
-   "minutes_in_hand": 34.3,
-   "minutes_left": null,
-   "module": "board",
-   "note": "acceptance carried out: 10 racing rounds one winner each, 12 of 12 cards byte-equal to Python's, tips equal on a, b and origin; closing",
-   "of": 8,
-   "reason": "its need on core/src/cli/asking.ml is unanswered",
-   "staffed": 0.7,
-   "state": "working",
-   "step": 8,
-   "surface": [
-    "board"
-   ],
-   "worked": 26.9
-  },
-  {
    "agent": "Kai",
    "card": "edges-have-kinds",
    "claimed": 1797166247.053,
@@ -100,6 +80,16 @@
    "worked": 5.7
   },
   {
+   "agent": "Tess",
+   "card": "board-reads-as-types",
+   "machine": 7.4,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 34.3,
+   "staffed": 0.7,
+   "state": "finished",
+   "worked": 26.9
+  },
+  {
    "agent": "Uri",
    "card": "put-asks-the-lease",
    "machine": 0.9,
@@ -111,7 +101,6 @@
   }
  ],
  "faults": [
-  "fault line: the card board-reads-as-types has been in the hands of Tess for 34 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card git-speaks-types has been in the hands of Gil for 26 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card commit-in-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card luck-with-a-watchdog is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -122,7 +111,7 @@
   "fault line: 1 need on README.md, held by Kai on card edges-have-kinds, unclaimed for 814 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 38 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take core/README.md --agent <you>",
   "fault line: 2 needs on core/packs/python/pack.py, held by Kai on card edges-have-kinds, unclaimed for 22 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take core/packs/python/pack.py --agent <you>",
-  "fault line: 1 need on core/src/board/board.mli, held by Tess on card board-reads-as-types, unclaimed for 19 minutes, past the 10 of flow.card_minutes. Asked by Lin. Take it: p8 take core/src/board/board.mli --agent <you>",
+  "fault line: 1 need on core/src/board/board.mli, in the module board, which nobody holds, unclaimed for 19 minutes, past the 10 of flow.card_minutes. Asked by Lin. Take it: p8 take core/src/board/board.mli --agent <you>",
   "fault line: 1 need on core/src/book/book.ml, held by Gil on card git-speaks-types, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/book/book.ml --agent <you>",
   "fault line: 1 need on core/src/clause/clause.ml, in the module clause, which nobody holds, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/clause/clause.ml --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, held by Gil on card git-speaks-types, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Tess. Take it: p8 take core/src/cli/asking.ml --agent <you>",
@@ -155,7 +144,7 @@
   "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 858 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 833 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 822 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: 7 agents are working and this machine can serve 2. Every wall-clock figure is 7/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 6 agents are working and this machine can serve 2. Every wall-clock figure is 6/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 49,
@@ -274,11 +263,11 @@
    "cards": [
     "board-reads-as-types"
    ],
-   "last_sign_minutes_ago": 2.3,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Toby",
@@ -319,9 +308,8 @@
   "Kai",
   "Lin",
   "Rook",
-  "Tess",
   "Toby"
  ],
- "written": 1797166400.6,
+ "written": 1797166400.7,
  "written_at": "2026-12-13 12:53:20 UTC"
 }
