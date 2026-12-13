@@ -63,6 +63,7 @@ A message on Heliograph is a commit on `p8-board`, so it can be written from any
 | `trunk` | no | core | Counts the merges since the last clean trunk and, when a gate has failed, traces the break to a commit, a card and an agent. |
 | `book` | no | core | Regenerates the book from Git history into `<project>/.p8/book/`: an index, the founding (`01-founding.md`: the brief as `README.md` stood at the founding, who accepted it and in what words, and the decisions made up to there, or a note that there is no recorded founding), then, as `02` to `05`, the schematic, the live clauses grouped by prefix, the acceptance stories (clauses whose id starts with `STORY` or `ACC`) and the decisions, read from the `Decision:` blocks of commit messages. A repository can hold several projects in one history. The book of one holds only its own clauses: a clause belongs to the project whose schematic lists its prefix, else to the project that holds the files its commit touched, else to the root project. The Decisions chapter is the same in every book of a repository, because a decision names no project. |
 | `db` | no | core | Rebuilds the facts file from Git history. |
+| `scenarios` | yes | core runs the tool | Scripted agents, each on its own clone of a shared bare origin, against the real `p8` and `p8b`: the catalogue in `core/scenarios/`. A broken invariant fails it; every other figure is a measurement. Skipped in a project with no catalogue. See below. |
 | `site` | no | core | Writes a static, read-only view of the project into `<project>/.p8/site/`: one data file and one page that draws it. Served from its site, the page also follows the agents' progress live. |
 
 ### Adding a stage
@@ -88,6 +89,16 @@ That is all. `p8b <name>` now runs it, `p8b build` runs it in its place, and `p8
 - An entry names one of its flags as `raw`, or none. Run alone with that flag, the stage prints its detail and nothing else, so the output can be piped, and it should write nothing. `book` says `raw = Some "print"`, and that is how `p8b book --print` works. A stage that names none prints its line as always.
 - The command line holds no convention about any stage. Everything it knows of one is in that stage's entry (`core/src/registry/registry.mli`).
 - `p8b` is linked with `-linkall` (`core/bin/dune`), because nothing refers to a stage by name. Without it OCaml would leave the stage's file out of the executable and it would never register.
+
+### Agents measured in scenarios
+
+    p8b scenarios --set push          # S1 S2 S4 S5 S11, before every push
+    p8b scenarios                     # the trunk set: those and S13, what p8b build runs
+    p8b scenarios --set all --jobs 3  # the whole catalogue, nightly and for a release
+
+A scenario file names the scratch project's modules and cards, each agent's steps with their times (claim, open and write, insert, put, commit, land, done, step, hand-back, stop, kill mid-put or mid-commit, offline, rebase-trunk) and what is expected at the end. Each scenario runs in a process and a world of its own. The run keeps a virtual now in the file `P8_CLOCK` names and jumps over idle time, so a 25-minute lease costs no seconds; `p8` and `p8b` read the time only through that seam (`Clock.now`, `gitio.now`).
+
+Each scenario's metrics go to `<git dir>/p8/scenarios/<id>.json`: per agent the time from its first step to landing, the time blocked and on whom, time idle, refusals, failures with their first line, landed commits, board writes with the rounds of fetch and push they took; per scenario escapes and the time to the first named failure, orphaned files, lost work, live leases taken, real and processor seconds. Five invariants fail the stage: one holder of a file or contract, every trunk commit recorded (matched by patch id), no lost work, no stolen live lease, no stale decision. `--break NAME` breaks one on purpose after the run, and the stage then passes only if that invariant is reported.
 
 ### The facts file
 
