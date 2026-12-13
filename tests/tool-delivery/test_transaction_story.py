@@ -70,6 +70,7 @@ def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
 def test_a_commit_takes_what_was_put_and_a_follow_lands_the_trunk(tmp_path):
     """TXN-3: a commit takes the files its card put, a take-back leaves nothing staged, and a file edited in place is a fault line no commit takes while edit.in_place is refuse.
     With TXN-5, p8 follow puts the trunk's files into the shared folder of any machine in one step and replays what was not delivered.
+    With TXN-14, p8 put refuses a file over the caps.
     With TXN-13, it waits for a commit that is being verified.
     With LEASE-1, it first gives up the view checkout and the scratch space of every card that has ended, and touches nothing of a card in hand."""
     a, two = designed(tmp_path, "store,orders", origin=True), str(tmp_path / "two")
@@ -92,12 +93,17 @@ def test_a_commit_takes_what_was_put_and_a_follow_lands_the_trunk(tmp_path):
     assert "1 files of the module orders were edited in place" in p8(a, "board")
     r = run(a, "commit", "orders", "--agent", "Bob", "-m", "orders: build")
     assert r.returncode == 4 and "never put, not committed" in r.stdout
-    with open(scratch(a, "store", impl), "a") as f:  # PHIL-22: a file over the cap is answered without a clean copy
-        f.write("\n" + "".join("X%d: int = %d\n" % (i, i) for i in range(400)))
+    shared = open(os.path.join(a, impl)).read()  # TXN-14: what is over a cap is named before anyone else sees it
+    scratch(a, "store", impl, BUILD % ("Store", "store") + "\n\ndef long(n: int) -> int:\n" + "    n += 1\n" * 45 + "    return n\n" + "# a line\n" * 300)
+    r = run(a, "put", "store", "--agent", "Ada")
+    assert r.returncode == 4 and "long: 47 lines, the limit is 40" in r.stdout and "lines, the cap is 300" in r.stdout and "nothing was put" in r.stdout
+    assert open(os.path.join(a, impl)).read() == shared
+    assert "not read: 1 files the card store has open" in run(a, "check").stderr
+    scratch(a, "store", impl, "from demo.orders.interface import Orders\n" + BUILD % ("Store", "store"))  # PHIL-22: an arrow that is not drawn is answered without a clean copy
     p8(a, "put", "store", "--agent", "Ada")
     r = run(a, "commit", "store", "--agent", "Ada", "-m", "store: build")
     said = r.stdout + r.stderr
-    assert r.returncode == 5 and "lines, the cap is 300" in said and "no test was run" in said, said
+    assert r.returncode == 5 and "no arrow store -> orders" in said and "no test was run" in said, said
     scratch(a, "store", impl, BUILD % ("Store", "store"))
     p8(a, "put", "store", "--agent", "Ada")
     with open(os.path.join(a, ".git", "index.lock"), "w"):  # TXN-9: another agent's Git command holds the index for a moment

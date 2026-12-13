@@ -7,6 +7,7 @@ from dataclasses import asdict, dataclass
 from p8lib.gitio import Args, P8DIR, PROJECT, ROOT, git, tip
 from p8lib.record import Card, event, held_card
 from p8lib.settings import setting
+from p8lib.check.caps import over_the_caps
 from p8lib.jurisdiction import changed_paths, in_box, lost_to, module_of_path, owner_of
 from p8lib.delivery.landing import Arrival, hashes, land, landing
 
@@ -150,11 +151,21 @@ def arrivals(card: str, moving: list[str]) -> list[Arrival]:
             out.append(Arrival(p, None))
     return out
 
+def refuse_over(a: Args, over: list[str]) -> None:
+    """Stop a put of files that p8 commit would refuse for the caps, while nobody else has seen them."""
+    if not over:
+        return
+    print("\n".join(over))
+    event("put_refused", agent=a.agent, card=a.card, why=over)
+    print("p8: nothing was put, because p8 commit would refuse these. Fix the copies in %s and put them again. A branch is an if, a loop, "
+             "a try, a with, an and or an or, and a comprehension counts as one." % space(a.card))
+    sys.exit(4)
+
 def cmd_put(a: Args) -> None:
     """The transaction: every open file of the card that differs from the shared one goes into the shared folder in
     one step, all or nothing. Each is written whole beside its place and renamed into it, so nobody reads half a
     file. It is refused whole if one file is in a module the card does not solely hold, or if the shared version of
-    one changed since it was opened. With one holder that cannot happen, so it is a fault and never a merge."""
+    one changed since it was opened, or if a file is over a cap of the quality settings. With one holder that cannot happen, so it is a fault and never a merge."""
     t0 = time.time()
     _, card = held_card(a.card, a.agent)
     book = ledger(a.card)
@@ -168,6 +179,7 @@ def cmd_put(a: Args) -> None:
             for p in moving if shared[p] != book[p].base]
         if bad:
             refuse(a, bad, "put")
+        refuse_over(a, over_the_caps([p for p in moving if mine[p]], space(a.card)))
         land(arrivals(a.card, moving))
         keep(a.card, {**book, **{p: Open(mine[p], mine[p] or GONE) for p in moving}})
     secs = time.time() - t0
