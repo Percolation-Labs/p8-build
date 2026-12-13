@@ -2,8 +2,10 @@
     {!ask}, and the asker decides nothing.
 
     A card in hand holds each module of its surface on a lease. The lease runs while its holder is heard from on that
-    card, and it runs out once the holder has been silent on it past the term, [flow.lease_minutes]. A lease that has
-    run out is handed over at once to whoever asks; one that is still running is refused with the time it runs out.
+    card, and it runs out once the holder has been silent on it past the term, [flow.lease_minutes]. A holder may
+    declare how long its step will take, and the lease then runs at least until that step has passed, within a cap. A
+    lease that has run out is handed over at once to whoever asks; one that is still running is refused with the time
+    it runs out.
 
     Pure: no processes and no Git. What the board and the trunk say is read by the caller and passed in. *)
 
@@ -45,11 +47,24 @@ val last_heard : seen -> holder:string -> card:string -> float option
 (** The newest of the holder's events on the card, its flash if that names the card, and the card's scratch work.
     None when there is no sign of the holder on that card at all. *)
 
+type step = {
+  declared : float;  (** when the holder declared it, in seconds: the time of its [progress] event *)
+  minutes : float;  (** how long the holder said the step would take *)
+}
+(** A step a holder declared on its card with [p8 progress --minutes]: a [progress] event on the board that carries
+    [minutes]. *)
+
+val declared : seen -> holder:string -> card:string -> step option
+(** The newest step the holder declared on that card. None when it declared none. *)
+
 val closable : seen -> string -> bool
 (** Whether a card's work is in: a trunk commit carries its [Card:] trailer and a [verified] event names it. *)
 
 val ask :
+  ?step_cap_minutes:int ->
   now:float -> term_minutes:int -> seen -> holds:hold list -> card:string -> modules:string list -> verdict
 (** [ask ~now ~term_minutes seen ~holds ~card ~modules]: the verdict on the card [card] asking for these modules.
     Holds of [card] itself never stand in its way. A lease has run out when its holder has been silent on its card
-    for more than [term_minutes] minutes at [now]. *)
+    for more than [term_minutes] minutes at [now], and the newest step it {!declared} there has passed. A step holds
+    the lease for at most [step_cap_minutes] from when it was declared, four times [term_minutes] when not given, so
+    a holder that declared a long step and stopped does not hold a module for good. *)

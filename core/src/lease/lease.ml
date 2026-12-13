@@ -29,24 +29,42 @@ let closable (seen : seen) (card : string) : bool =
   List.mem card seen.carried
   && List.exists (fun (e : Git.event) -> e.kind = Git.Verified && e.card = Some card) seen.events
 
-(* The minutes left on a hold's lease: [Some (Some m)] while it runs, [Some None] when it has not started to run
-   because its holder was never heard from on that card, [None] once it has run out. A sign that lies ahead of [now],
-   a scratch file copied with its own time, counts as heard from just now. *)
-let left (seen : seen) ~(now : float) ~(term : float) (h : hold) : float option option =
+type step = { declared : float; minutes : float }
+
+let step_of (holder : string) (card : string) (e : Git.event) : step option =
+  match (e.kind, Jx.float_opt e.json "minutes") with
+  | Git.Progress, Some minutes when e.agent = Some holder && e.card = Some card && minutes > 0. -> Some { declared = e.t; minutes }
+  | _ -> None
+
+let declared (seen : seen) ~(holder : string) ~(card : string) : step option =
+  List.fold_left (fun newest e -> match step_of holder card e with Some s -> Some s | None -> newest) None seen.events
+
+type left = Runs_for of float | Not_started | Run_out
+
+(* A sign that lies ahead of [now], a scratch file copied with its own time, counts as heard from just now. A declared
+   step holds the lease until it has passed, but never past [cap] minutes from when it was declared. *)
+let left (seen : seen) ~(now : float) ~(term : float) ~(cap : float) (h : hold) : left =
   match last_heard seen ~holder:h.holder ~card:h.card with
-  | None -> Some None
+  | None -> Not_started
   | Some last ->
-      let quiet = Float.max 0. ((now -. last) /. 60.) in
-      if quiet > term then None else Some (Some (term -. quiet))
+      let by_silence = term -. Float.max 0. ((now -. last) /. 60.) in
+      let step_ends (s : step) = ((s.declared -. now) /. 60.) +. Float.min s.minutes cap in
+      let by_step = Option.fold ~none:by_silence ~some:step_ends (declared seen ~holder:h.holder ~card:h.card) in
+      let minutes = Float.max by_silence by_step in
+      if minutes < 0. then Run_out else Runs_for minutes
 
 let in_the_way (holds : hold list) ~(card : string) (modules : string list) : hold list =
   List.concat_map (fun m -> List.filter (fun h -> h.module_ = m && h.card <> card) holds) modules
 
-let ask ~(now : float) ~(term_minutes : int) (seen : seen) ~(holds : hold list) ~(card : string)
+let running (seen : seen) ~(now : float) ~(term : float) ~(cap : float) (h : hold) : (hold * float option) option =
+  match left seen ~now ~term ~cap h with Runs_for m -> Some (h, Some m) | Not_started -> Some (h, None) | Run_out -> None
+
+let ask ?step_cap_minutes ~(now : float) ~(term_minutes : int) (seen : seen) ~(holds : hold list) ~(card : string)
     ~(modules : string list) : verdict =
   let term = float_of_int term_minutes in
+  let cap = float_of_int (Option.value step_cap_minutes ~default:(4 * term_minutes)) in
   let found = in_the_way holds ~card modules in
-  let running = List.filter_map (fun h -> Option.map (fun m -> (h, m)) (left seen ~now ~term h)) found in
+  let still = List.filter_map (running seen ~now ~term ~cap) found in
   if found = [] then Granted
-  else if running <> [] then Refused running
+  else if still <> [] then Refused still
   else Taken_over (List.map (fun h -> (h, if closable seen h.card then Closed else Handed_back)) found)

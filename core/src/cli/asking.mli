@@ -25,9 +25,14 @@ val usage : (string * string) list
 val term : Jx.t -> int
 (** Pure. [flow.lease_minutes] from the settings as read, 25 when it is missing or not a positive whole number. *)
 
+val step_cap : Jx.t -> term:int -> int
+(** Pure. [flow.step_cap_minutes] from the settings as read: the longest a declared step holds a lease, in minutes from
+    when it was declared; four times the term when it is missing or not a positive whole number. *)
+
 val refusal : Lease.seen -> now:float -> Lease.hold * float option -> string
 (** Pure. What a refused ask is told about one module: who holds it on which card, when that holder was last heard
-    from there, and in how many minutes its lease runs out, or that it has not started to run. *)
+    from there, the step it declared if that step has not passed, and in how many minutes its lease runs out, or
+    that it has not started to run. *)
 
 val run : Project.t -> ask -> int
 (** Ask and say the verdict. 0 granted, 1 refused by a rule of the card (none such, done, not held by the agent, no
