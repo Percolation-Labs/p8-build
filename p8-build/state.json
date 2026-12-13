@@ -4,7 +4,7 @@
    "agent": "Tess",
    "card": "board-reads-as-types",
    "claimed": 1797164340.436,
-   "last_sign_minutes_ago": 3.1,
+   "last_sign_minutes_ago": 3.2,
    "machine": 3.7,
    "minutes_in_hand": 18.0,
    "minutes_left": null,
@@ -90,7 +90,7 @@
    "agent": "Uri",
    "card": "put-asks-the-lease",
    "claimed": 1797164600.253,
-   "last_sign_minutes_ago": 6.1,
+   "last_sign_minutes_ago": 6.2,
    "machine": 0.0,
    "minutes_in_hand": 13.7,
    "minutes_left": null,
@@ -127,7 +127,8 @@
     "tool-stories",
     "tool-claim",
     "tool-heliograph",
-    "skills"
+    "skills",
+    "tool"
    ],
    "worked": 0.8
   },
@@ -135,7 +136,7 @@
    "agent": "Toby",
    "card": "mac-acceptance",
    "machine": 2.4,
-   "minutes_ago": 5.4,
+   "minutes_ago": 5.5,
    "minutes_in_hand": 1.2,
    "staffed": 1137.7,
    "state": "finished",
@@ -143,7 +144,7 @@
   }
  ],
  "faults": [
-  "fault line: the card board-reads-as-types has been in the hands of Tess for 17 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card board-reads-as-types has been in the hands of Tess for 18 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card caps-judge-ocaml has been in the hands of Cal for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card git-speaks-types has been in the hands of Gil for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card put-asks-the-lease has been in the hands of Uri for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
@@ -157,7 +158,7 @@
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 22 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take core/README.md --agent <you>",
   "fault line: 1 need on core/src/book/book.ml, held by Gil on card git-speaks-types, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/book/book.ml --agent <you>",
   "fault line: 1 need on core/src/clause/clause.ml, in the module clause, which nobody holds, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/clause/clause.ml --agent <you>",
-  "fault line: 1 need on core/src/cli/cli.ml, held by Uri on card put-asks-the-lease, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/cli/cli.ml --agent <you>",
+  "fault line: 1 need on core/src/cli/cli.ml, held by Uri on card put-asks-the-lease, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/cli/cli.ml --agent <you>",
   "fault line: 1 need on core/src/contract/contract.ml, in the module contract, which nobody holds, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/contract/contract.ml --agent <you>",
   "fault line: 1 need on core/src/db/db.ml, held by Gil on card git-speaks-types, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/db/db.ml --agent <you>",
   "fault line: 1 need on core/src/decisions/decisions.ml, held by Gil on card git-speaks-types, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/decisions/decisions.ml --agent <you>",
@@ -176,8 +177,8 @@
   "fault line: 1 need on core/src/watch/watch.ml, held by Gil on card git-speaks-types, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/watch/watch.ml --agent <you>",
   "fault line: 1 need on skills/coordinator.md, held by Milo on card refuse-is-the-default, unclaimed for 22 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take skills/coordinator.md --agent <you>",
   "fault line: 3 needs on tests/test_tool_story.py, held by Milo on card refuse-is-the-default, unclaimed for 988 minutes, past the 10 of flow.card_minutes. Asked by Joss, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
-  "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 852 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
-  "fault line: 1 need on tools/p8_init.py, in the module tool, which nobody holds, unclaimed for 820 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
+  "fault line: 1 need on tools/p8_founding.py, held by Milo on card refuse-is-the-default, unclaimed for 852 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
+  "fault line: 1 need on tools/p8_init.py, held by Milo on card refuse-is-the-default, unclaimed for 820 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, held by Cal on card caps-judge-ocaml, unclaimed for 809 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Milo on card refuse-is-the-default, unclaimed for 1059 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Milo on card refuse-is-the-default, unclaimed for 803 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
@@ -192,7 +193,7 @@
  ],
  "needs_unclaimed": {
   "count": 58,
-  "oldest_minutes": 1250.8
+  "oldest_minutes": 1250.9
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -271,7 +272,7 @@
    "cards": [
     "board-reads-as-types"
    ],
-   "last_sign_minutes_ago": 3.1,
+   "last_sign_minutes_ago": 3.2,
    "reason": null,
    "role": null,
    "started": null,
@@ -297,7 +298,7 @@
    "cards": [
     "put-asks-the-lease"
    ],
-   "last_sign_minutes_ago": 6.1,
+   "last_sign_minutes_ago": 6.2,
    "reason": null,
    "role": null,
    "started": null,
@@ -320,6 +321,6 @@
   "Toby",
   "Uri"
  ],
- "written": 1797165419.6,
- "written_at": "2026-12-13 12:36:59 UTC"
+ "written": 1797165421.8,
+ "written_at": "2026-12-13 12:37:01 UTC"
 }
