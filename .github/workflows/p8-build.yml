@@ -6,6 +6,13 @@ name: p8-build
 
 # Cost: runs only for the trunk, never for text-only changes, and stops at twenty minutes.
 # OCaml comes from the runner's own package manager, which takes seconds.
+#
+# The trunk is built in batches. A merge waits for five quiet minutes, and a newer merge cancels that wait and
+# starts its own, so one build covers every merge of a batch and a red batch is traced to its commit, card and agent
+# by the trunk stage. The wait is the wait timer of the environment trunk-quiet: GitHub holds the job before any
+# runner is given it, so waiting costs no runner minutes, and a cancelled wait costs none either. What a batch
+# costs is the one-step job that ends the wait (billed as one minute) and the build. core/ci/environment.sh sets
+# the timer once; without it GitHub makes the environment with no wait, and every merge is built as before.
 on:
   push:
     branches: [main]
@@ -15,14 +22,28 @@ on:
 permissions:
   contents: write   # the runner pushes the branches p8-good and p8-builds
 
-# One build runs and at most one waits. A newer merge replaces the one waiting, never the one running,
-# so a steady stream of merges cannot cancel every build before it finishes.
-concurrency:
-  group: p8-trunk
-  cancel-in-progress: false
-
 jobs:
+  # Five quiet minutes since the last merge. A newer merge cancels this job while it waits, and waits again.
+  # Started by hand, the build does not wait.
+  quiet:
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-24.04
+    environment: trunk-quiet
+    concurrency:
+      group: p8-trunk-quiet
+      cancel-in-progress: true
+    timeout-minutes: 1
+    steps:
+      - run: echo "five quiet minutes since the last merge to main"
+
+  # One build runs and at most one waits. A newer batch replaces the one waiting, never the one running,
+  # so a steady stream of merges cannot cancel every build before it finishes.
   build:
+    needs: quiet
+    if: ${{ !cancelled() && (needs.quiet.result == 'success' || needs.quiet.result == 'skipped') }}
+    concurrency:
+      group: p8-trunk
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 20   # the tool's suite is about two minutes here, and a trace of a break runs it once per bisect step
     steps:
