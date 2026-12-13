@@ -15,10 +15,19 @@
   "tools/p8lib/claim/flags.py",
   "tools/p8lib/claim/holding.py"
  ],
+ "handed_back": {
+  "by": "Wren",
+  "held_by": "Wren",
+  "note": "verifying a commit",
+  "of": 4,
+  "silent_minutes": 0.3,
+  "step": 4,
+  "why": "State: code done and put (7 files: claim/{holding,cutting,flags,board}.py, tests tool-claim/{test_cut_story,test_one_holder_story}.py, tool-sync/test_state_story.py; CUT-8 supersedes CUT-3; init-board carries contracts). 22 owed stories pass in a clean clone; p8b check + push scenarios pass, all invariants. Commit refused twice: (1) need-wording half broke GIT-10 (8 git starts) -> split out as a need on tools/p8lib/claim/__init__.py, belongs in a core p8b need; (2) verify 108 s cpu > 90 s testing.local_budget_secs because a tool-claim change owes 11 story files: a budget-vs-contract-change question for Quin/Rook, not a code fault. Next holder: get that budget decision, then p8 commit with the message in Wren's last attempt (hear 21:0x), then p8 done. Wren's context is spent."
+ },
  "id": "cut-queues-on-contract-overlap",
  "module": "tool-claim",
- "owner": "Wren",
- "status": "doing",
+ "owner": null,
+ "status": "open",
  "surface": [
   "tool-claim",
   "tool-sync"
