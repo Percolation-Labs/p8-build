@@ -100,17 +100,21 @@ let write_card ?(guard : string option -> bool = fun _ -> true) ?(follow : follo
 type found = { stem : string; blob : string }
 
 let json_files (dir : string) (commit : string option) ~(folder : string) : (found list, string) result =
-  let* files = match commit with None -> Ok [] | Some c -> Board_git.files_at dir c in
+  let* entries = match commit with None -> Ok [] | Some c -> Board_git.folder_at dir c folder in
   let named (e : Board_tree.entry) =
-    if Filename.dirname e.name = folder && Filename.check_suffix e.name ".json" then
-      Some { stem = Filename.chop_suffix (Filename.basename e.name) ".json"; blob = e.hash }
-    else None
+    match e.kind with
+    | Board_tree.Blob _ when Filename.check_suffix e.name ".json" -> Some { stem = Filename.chop_suffix e.name ".json"; blob = e.hash }
+    | Board_tree.Blob _ | Board_tree.Tree -> None
   in
-  Ok (List.filter_map named files)
+  Ok (List.filter_map named entries)
 
 let cards_at (dir : string) ~(project : string) (tip : string option) : (Jx.t list, string) result =
   let* found = json_files dir tip ~folder:(project ^ "/cards") in
   each (fun f -> typed_at dir Result.ok f.blob) found
+
+let cards (dir : string) ~(project : string) : (Jx.t list, string) result =
+  let* tip = Board_git.tip dir Board_git.board in
+  cards_at dir ~project tip
 
 let newest (by : Flash_types.flash Agents.t) (f : Flash_types.flash) : Flash_types.flash Agents.t =
   Agents.update f.agent (function Some (had : Flash_types.flash) when had.t >= f.t -> Some had | _ -> Some f) by
@@ -125,4 +129,4 @@ let latest_flashes (dir : string) ~(project : string) : (Flash_types.flash list,
   let* mine = flashes_at dir ~project Board_git.signal in
   Ok (List.map snd (Agents.bindings (List.fold_left newest Agents.empty (theirs @ mine))))
 
-let sync : string -> (string list, string) result = Board_sync.sync
+let sync : ?tool:string -> string -> (string list, string) result = Board_sync.sync
