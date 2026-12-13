@@ -6,7 +6,7 @@
    "claimed": 1797182571.409,
    "last_sign_minutes_ago": 1.6,
    "machine": 12.6,
-   "minutes_in_hand": 93.0,
+   "minutes_in_hand": 93.1,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "Python side: open leases via p8b, commit/drop release, put asks contract lease on a broken signature, jurisdiction holds files; updating stories",
@@ -35,9 +35,9 @@
    "agent": "Quin",
    "card": "agents-are-measured-in-scenarios",
    "claimed": 1797182900.988,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 2.1,
-   "minutes_in_hand": 87.5,
+   "minutes_in_hand": 87.6,
    "minutes_left": null,
    "module": "test",
    "note": "baseline runs: pre-file-lease tree and trunk 7ed7895, then the core set timing",
@@ -66,9 +66,9 @@
    "agent": "Lux",
    "card": "commits-verify-in-parallel",
    "claimed": 1797186241.288,
-   "last_sign_minutes_ago": 19.2,
+   "last_sign_minutes_ago": 19.3,
    "machine": 1.7,
-   "minutes_in_hand": 31.8,
+   "minutes_in_hand": 31.9,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -87,9 +87,9 @@
    "agent": "Lux",
    "card": "local-escapes-count",
    "claimed": 1797187838.792,
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.8,
    "machine": 0.0,
-   "minutes_in_hand": 5.2,
+   "minutes_in_hand": 5.3,
    "minutes_left": null,
    "module": "tool-settings",
    "note": "at work: p8 open",
@@ -102,7 +102,7 @@
     "tool-settings",
     "tool-delivery"
    ],
-   "worked": 5.2
+   "worked": 5.3
   }
  ],
  "faults": [
@@ -114,7 +114,7 @@
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 1 need on .github/workflows/p8-scenarios.yml, in the module ci, which nobody holds, unclaimed for 47 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .github/workflows/p8-scenarios.yml --agent <you>",
+  "fault line: 1 need on .github/workflows/p8-scenarios.yml, in the module ci, which nobody holds, unclaimed for 48 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .github/workflows/p8-scenarios.yml --agent <you>",
   "fault line: 1 need on .p8/config.json, in the module process, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 43 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, in the module process, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 19 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, leased by Vale on card a-lease-holds-files, unclaimed for 81 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
@@ -123,7 +123,7 @@
   "fault line: 1 need on core/types/event.types, in the module types, where card a-lease-holds-files (Vale) works, unclaimed for 93 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 46 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, leased by Quin on card agents-are-measured-in-scenarios, unclaimed for 26 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-lease-holds-files (Vale) works, unclaimed for 80 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-lease-holds-files (Vale) works, unclaimed for 81 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card a-lease-holds-files (Vale) works, unclaimed for 101 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card a-lease-holds-files (Vale) works, unclaimed for 46 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, leased by Lux on card commits-verify-in-parallel, unclaimed for 46 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
@@ -137,7 +137,7 @@
  ],
  "needs_unclaimed": {
   "count": 21,
-  "oldest_minutes": 101.3
+  "oldest_minutes": 101.4
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -156,7 +156,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 312.1,
+   "last_sign_minutes_ago": 312.2,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -207,7 +207,7 @@
     "commits-verify-in-parallel",
     "local-escapes-count"
    ],
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -220,7 +220,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 362.8,
+   "last_sign_minutes_ago": 362.9,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -259,7 +259,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 82.6,
+   "last_sign_minutes_ago": 82.7,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -272,7 +272,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 105.3,
+   "last_sign_minutes_ago": 105.4,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -285,7 +285,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 338.9,
+   "last_sign_minutes_ago": 339.0,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -298,7 +298,7 @@
    "cards": [
     "agents-are-measured-in-scenarios"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -311,7 +311,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 297.9,
+   "last_sign_minutes_ago": 298.0,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -322,7 +322,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 5.7,
+   "last_sign_minutes_ago": 5.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -359,7 +359,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 24.4,
+   "last_sign_minutes_ago": 24.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -385,7 +385,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 263.1,
+   "last_sign_minutes_ago": 263.2,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -398,7 +398,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 273.8,
+   "last_sign_minutes_ago": 273.9,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -431,6 +431,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797188151.9,
- "written_at": "2026-12-13 18:55:51 UTC"
+ "written": 1797188155.3,
+ "written_at": "2026-12-13 18:55:55 UTC"
 }
