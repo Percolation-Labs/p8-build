@@ -1,6 +1,26 @@
 {
  "agents": [
   {
+   "agent": "Sage",
+   "card": "an-ocaml-commit-is-tested-at-commit",
+   "claimed": 1797203618.806,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "tool-delivery",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 15.9,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "tool-delivery"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "Tove",
    "card": "contract-deltas-with-stubs",
    "claimed": 1797203191.698,
@@ -25,24 +45,13 @@
     "types",
     "dynamics"
    ],
-   "worked": 2.0
-  },
-  {
-   "agent": "Sage",
-   "card": "p8-runs-from-the-trunk",
-   "machine": 1.7,
-   "minutes_ago": 0.1,
-   "minutes_in_hand": 15.7,
-   "staffed": 0.2,
-   "state": "finished",
-   "worked": 14.0
+   "worked": 2.1
   }
  ],
  "faults": [
   "fault line: the card a-clause-id-is-never-reused is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-command-starts-few-gits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-need-closes-on-the-commit-that-answered-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card an-ocaml-commit-is-tested-at-commit is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card commit-in-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card contract-stories-at-put is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card every-machine-check-is-seen-to-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -70,14 +79,14 @@
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 64 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card contract-deltas-with-stubs (Tove) works, unclaimed for 283 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card contract-deltas-with-stubs (Tove) works, unclaimed for 338 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, where card contract-deltas-with-stubs (Tove) works, unclaimed for 151 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, where card contract-deltas-with-stubs (Tove) works, unclaimed for 152 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, where card contract-deltas-with-stubs (Tove) works, unclaimed for 149 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card contract-deltas-with-stubs (Tove) works, unclaimed for 359 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card contract-deltas-with-stubs (Tove) works, unclaimed for 304 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card contract-deltas-with-stubs (Tove) works, unclaimed for 304 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card contract-deltas-with-stubs (Tove) works, unclaimed for 301 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card contract-deltas-with-stubs (Tove) works, unclaimed for 328 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card contract-deltas-with-stubs (Tove) works, unclaimed for 332 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card an-ocaml-commit-is-tested-at-commit (Sage) works, unclaimed for 304 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card an-ocaml-commit-is-tested-at-commit (Sage) works, unclaimed for 301 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card an-ocaml-commit-is-tested-at-commit (Sage) works, unclaimed for 328 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card an-ocaml-commit-is-tested-at-commit (Sage) works, unclaimed for 332 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 334 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 326 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 33 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
@@ -86,13 +95,12 @@
  ],
  "needs_unclaimed": {
   "count": 37,
-  "oldest_minutes": 359.0
+  "oldest_minutes": 359.1
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
   "a-command-starts-few-gits",
   "a-need-closes-on-the-commit-that-answered-it",
-  "an-ocaml-commit-is-tested-at-commit",
   "commit-in-seconds",
   "contract-stories-at-put",
   "every-machine-check-is-seen-to-fail",
@@ -127,7 +135,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 351.1,
+   "last_sign_minutes_ago": 351.2,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -192,7 +200,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 620.8,
+   "last_sign_minutes_ago": 620.9,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -205,7 +213,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 340.3,
+   "last_sign_minutes_ago": 340.4,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -218,7 +226,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 363.0,
+   "last_sign_minutes_ago": 363.1,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -244,7 +252,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 188.4,
+   "last_sign_minutes_ago": 188.5,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -257,7 +265,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 555.6,
+   "last_sign_minutes_ago": 555.7,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -279,13 +287,13 @@
    "aliases": [],
    "at": null,
    "cards": [
-    "p8-runs-from-the-trunk"
+    "an-ocaml-commit-is-tested-at-commit"
    ],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "finished"
+   "state": "working"
   },
   {
    "agent": "Sky",
@@ -318,7 +326,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 109.8,
+   "last_sign_minutes_ago": 109.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -395,8 +403,9 @@
   "subject": "tool, tool-delivery: every agent's ./p8 runs the tool the trunk committed, from a copy kept per trunk commit with p8b built from its core, and only p8 try runs a card's own tool, in its view"
  },
  "working": [
+  "Sage",
   "Tove"
  ],
- "written": 1797203616.2,
- "written_at": "2026-12-13 23:13:36 UTC"
+ "written": 1797203619.0,
+ "written_at": "2026-12-13 23:13:38 UTC"
 }
