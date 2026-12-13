@@ -1,6 +1,9 @@
 {
  "accept": "a tool-delivery commit's owed stories cost clearly less processor time, per file before and after quoted with the load; every story passes; p8b gate passes in a clean clone; commit verification under testing.local_budget_secs (90 s)",
  "contract": [],
+ "extended": [
+  "tool"
+ ],
  "files": [
   "tests/story_kit.py",
   "tools/p8lib/gitio/__init__.py",
@@ -13,7 +16,8 @@
  "status": "doing",
  "surface": [
   "tool-gitio",
-  "tool-stories"
+  "tool-stories",
+  "tool"
  ],
  "title": "gitio finds the project per command through one function, so a story imports the tool once and runs every command in its own process"
 }
