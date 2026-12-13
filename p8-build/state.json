@@ -73,7 +73,7 @@
    "agent": "Pax",
    "card": "surfaces-can-be-played",
    "machine": 0.0,
-   "minutes_ago": 2.6,
+   "minutes_ago": 2.7,
    "minutes_in_hand": 10.4,
    "staffed": 7.9,
    "state": "finished",
@@ -81,7 +81,7 @@
   }
  ],
  "faults": [
-  "fault line: the card luck-with-a-watchdog has been in the hands of Ash for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card luck-with-a-watchdog has been in the hands of Ash for 14 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card working-renews-the-lease has been in the hands of Lin for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -108,7 +108,7 @@
   "fault line: 1 need on core/src/schematic/schematic.ml, in the module schematic, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/schematic/schematic.ml --agent <you>",
   "fault line: 1 need on core/src/site/site.ml, in the module site, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/site/site.ml --agent <you>",
   "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 55 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stage/stage.ml --agent <you>",
-  "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
+  "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 55 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
   "fault line: 1 need on core/src/test/test.ml, in the module test, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/test/test.ml --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, held by Ash on card luck-with-a-watchdog, unclaimed for 34 minutes, past the 10 of flow.card_minutes. Asked by Nell. Take it: p8 take docs/hosts/github.md --agent <you>",
   "fault line: 1 need on skills/coordinator.md, in the module skills, which nobody holds, unclaimed for 64 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take skills/coordinator.md --agent <you>",
@@ -130,8 +130,8 @@
   "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 68,
-  "oldest_minutes": 895.4
+  "count": 67,
+  "oldest_minutes": 895.5
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -173,7 +173,7 @@
    "cards": [
     "edges-have-kinds"
    ],
-   "last_sign_minutes_ago": 1.7,
+   "last_sign_minutes_ago": 1.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -199,7 +199,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 26.4,
+   "last_sign_minutes_ago": 26.5,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -225,7 +225,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2.5,
+   "last_sign_minutes_ago": 2.6,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -268,6 +268,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797167966.5,
- "written_at": "2026-12-13 13:19:26 UTC"
+ "written": 1797167969.3,
+ "written_at": "2026-12-13 13:19:29 UTC"
 }
