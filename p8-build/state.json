@@ -28,7 +28,7 @@
     "tool-sync",
     "tool-record"
    ],
-   "worked": 59.7
+   "worked": 59.8
   },
   {
    "agent": "Quin",
@@ -91,7 +91,7 @@
   "fault line: 1 need on .github/workflows/p8-scenarios.yml, in the module ci, which nobody holds, unclaimed for 26 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .github/workflows/p8-scenarios.yml --agent <you>",
   "fault line: 1 need on .p8/config.json, in the module process, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 21 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, leased by Vale on card a-lease-holds-files, unclaimed for 59 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
-  "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card a-lease-holds-files (Vale) works, unclaimed for 24 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
+  "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card a-lease-holds-files (Vale) works, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, where card a-lease-holds-files (Vale) works, unclaimed for 71 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, where card a-lease-holds-files (Vale) works, unclaimed for 71 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 24 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
@@ -139,7 +139,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 71.4,
+   "last_sign_minutes_ago": 71.5,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -402,6 +402,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797186836.7,
+ "written": 1797186837.0,
  "written_at": "2026-12-13 18:33:56 UTC"
 }
