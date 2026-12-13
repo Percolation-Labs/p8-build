@@ -7,9 +7,11 @@
 
 type t
 
-val start : Project.t -> names:string -> (t, string) result
+val start : ?state_by:string list -> Project.t -> names:string -> (t, string) result
 (** [names] is the agent that listens and, after commas, the other names it answers to. Refused for a name that could
-    not be part of a ref. *)
+    not be part of a ref. [state_by] is the tool's command, such as its interpreter and its p8.py, whose [state-file]
+    writes the state file every receipt carries, as every other board commit does; with none, a receipt carries the
+    state file of the commit it is made on. *)
 
 val wanted : string list -> Event_types.event -> bool
 (** Pure. Whether a message, read into the global type Event, is for one of these names: a note, a steer or a need,
@@ -20,7 +22,7 @@ val wanted : string list -> Event_types.event -> bool
 val line : Event_types.event -> string
 (** Pure. A message on one line, whatever its text holds. *)
 
-val idle : drawn:string list -> Jx.t list -> string list
+val idle : drawn:string list -> Card_types.card list -> string list
 (** Pure. Which cards of a board wait for an agent, as the fault lines of [p8 board] count them: open, with no module
     that a card in play holds, and not a founding card whose turn has not come. [drawn] is the cards of the schematic
     in order, which says what the founding cards are. *)

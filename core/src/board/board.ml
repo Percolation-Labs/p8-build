@@ -108,11 +108,13 @@ let json_files (dir : string) (commit : string option) ~(folder : string) : (fou
   in
   Ok (List.filter_map named entries)
 
-let cards_at (dir : string) ~(project : string) (tip : string option) : (Jx.t list, string) result =
+(* A card that is not a Card is named by its file, which is its id, so nobody has to find it by its blob. *)
+let cards_at (dir : string) ~(project : string) (tip : string option) : (Card_types.card list, string) result =
   let* found = json_files dir tip ~folder:(project ^ "/cards") in
-  each (fun f -> typed_at dir Result.ok f.blob) found
+  let card f = Result.map_error (fun e -> Printf.sprintf "the card %s: %s" f.stem e) (typed_at dir Card_types.card_of_json f.blob) in
+  each card found
 
-let cards (dir : string) ~(project : string) : (Jx.t list, string) result =
+let cards (dir : string) ~(project : string) : (Card_types.card list, string) result =
   let* tip = Board_git.tip dir Board_git.board in
   cards_at dir ~project tip
 
