@@ -4,9 +4,9 @@
    "agent": "Joss",
    "card": "init-in-a-folder-with-work-in-it",
    "claimed": 1797159914.947,
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.5,
    "machine": 0.7,
-   "minutes_in_hand": 1.4,
+   "minutes_in_hand": 1.7,
    "minutes_left": null,
    "module": "tool",
    "note": null,
@@ -19,15 +19,15 @@
     "tool",
     "tool-stories"
    ],
-   "worked": 0.7
+   "worked": 1.0
   },
   {
    "agent": "coord",
    "card": "the-manifesto-owns-what-ends-and-what-proves",
    "claimed": 1797159280.325,
-   "last_sign_minutes_ago": 9.6,
+   "last_sign_minutes_ago": 9.9,
    "machine": 1.4,
-   "minutes_in_hand": 12.0,
+   "minutes_in_hand": 12.3,
    "minutes_left": null,
    "module": "contracts",
    "note": null,
@@ -39,15 +39,15 @@
    "surface": [
     "contracts"
    ],
-   "worked": 10.5
+   "worked": 10.8
   },
   {
    "agent": "Lars",
    "card": "the-schematic-holds-open-cards",
    "claimed": 1797159827.755,
-   "last_sign_minutes_ago": 0.9,
+   "last_sign_minutes_ago": 1.2,
    "machine": 0.0,
-   "minutes_in_hand": 2.8,
+   "minutes_in_hand": 3.1,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "ready and tested; waits for tool-delivery (drawing.py and the follow story)",
@@ -64,13 +64,13 @@
     "site",
     "tool-delivery"
    ],
-   "worked": 2.8
+   "worked": 3.1
   },
   {
    "agent": "Kit",
    "card": "put-judges-the-caps",
    "machine": 2.9,
-   "minutes_ago": 2.0,
+   "minutes_ago": 2.3,
    "minutes_in_hand": 5.5,
    "staffed": 727.6,
    "state": "finished",
@@ -80,7 +80,7 @@
    "agent": "Mona",
    "card": "a-clause-names-its-test",
    "machine": 2.3,
-   "minutes_ago": 3.7,
+   "minutes_ago": 4.0,
    "minutes_in_hand": 6.2,
    "staffed": 725.0,
    "state": "finished",
@@ -88,7 +88,7 @@
   }
  ],
  "faults": [
-  "fault line: the card the-manifesto-owns-what-ends-and-what-proves has been in the hands of coord for 11 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card the-manifesto-owns-what-ends-and-what-proves has been in the hands of coord for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card install-without-a-version is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card mac-acceptance is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -97,16 +97,16 @@
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card where-the-macos-minutes-go is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 1160 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, held by coord on card the-manifesto-owns-what-ends-and-what-proves, unclaimed for 757 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/rules.json, in the module process, which nobody holds, unclaimed for 1055 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 1 need on .p8/contracts/philosophy.md, held by coord on card the-manifesto-owns-what-ends-and-what-proves, unclaimed for 758 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 2 needs on .p8/rules.json, in the module process, which nobody holds, unclaimed for 1056 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 3 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 961 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 707 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
-  "fault line: 3 needs on tests/test_tool_story.py, held by Joss on card init-in-a-folder-with-work-in-it, unclaimed for 897 minutes, past the 10 of flow.card_minutes. Asked by Joss, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
+  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 708 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
+  "fault line: 3 needs on tests/test_tool_story.py, held by Joss on card init-in-a-folder-with-work-in-it, unclaimed for 898 minutes, past the 10 of flow.card_minutes. Asked by Joss, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, held by Joss on card init-in-a-folder-with-work-in-it, unclaimed for 762 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 1 need on tools/p8_init.py, held by Joss on card init-in-a-folder-with-work-in-it, unclaimed for 730 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 718 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Lars on card the-schematic-holds-open-cards, unclaimed for 968 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Lars on card the-schematic-holds-open-cards, unclaimed for 712 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 719 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Lars on card the-schematic-holds-open-cards, unclaimed for 969 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Lars on card the-schematic-holds-open-cards, unclaimed for 713 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 730 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Lars on card the-schematic-holds-open-cards, unclaimed for 874 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Lars on card the-schematic-holds-open-cards, unclaimed for 751 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
@@ -117,7 +117,7 @@
  ],
  "needs_unclaimed": {
   "count": 35,
-  "oldest_minutes": 1160.5
+  "oldest_minutes": 1160.8
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -144,6 +144,6 @@
   "Lars",
   "coord"
  ],
- "written": 1797159997.6,
- "written_at": "2026-12-13 11:06:37 UTC"
+ "written": 1797160015.7,
+ "written_at": "2026-12-13 11:06:55 UTC"
 }
