@@ -55,8 +55,14 @@ let refusal_tests () =
     && Result.is_error (Asking.parse [ "open"; "orders"; "--agent"; "Bram" ]));
   let held = Who.answer seen ~now:600. ~term_minutes:25 ~holds:[ hold ] in
   check "HOLD-8 who holds a file is what the lease decides for an open of it: held with its minutes, lapsed once its lease ran out, free when nobody has it"
-    (held "src/store/store.ml" = Who.Held { hold; left = Some 15. } && held "src/store/other.ml" = Who.Free
-     && Who.answer seen ~now:6000. ~term_minutes:25 ~holds:[ hold ] "src/store/store.ml" = Who.Lapsed hold);
+    (held (Lease.File "src/store/store.ml") = Who.Held { hold; left = Some 15. } && held (Lease.File "src/store/other.ml") = Who.Free
+     && Who.answer seen ~now:6000. ~term_minutes:25 ~holds:[ hold ] (Lease.File "src/store/store.ml") = Who.Lapsed hold);
+  let contract = { hold with thing = Lease.Contract "store" } in
+  let line = Who.line ~now:600. (Lease.Contract "store") (Who.answer seen ~now:600. ~term_minutes:25 ~holds:[ contract ] (Lease.Contract "store")) in
+  check "HOLD-10 who holds a module's contract is answered as a file's is, under contract, with its holder and when its lease runs out"
+    (Jx.to_line line = Jx.to_line (`Assoc [ ("contract", `String "store"); ("card", `String "store"); ("holder", `String "Ada"); ("kept", `Bool false);
+                                             ("left", `Float 15.); ("until", `String "00:25") ])
+     && held (Lease.Contract "orders") = Who.Free);
   check "flow.quiet_minutes is read, 10 when it is not a positive whole number"
     (Asking.term (`Assoc [ ("flow", `Assoc [ ("quiet_minutes", `Int 1) ]) ]) = 1 && Asking.term (`Assoc []) = 10)
 
