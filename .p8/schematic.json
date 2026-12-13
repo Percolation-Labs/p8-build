@@ -1955,6 +1955,16 @@
     "skills"
    ],
    "accept": "testing.delivery_budget_secs (default 120) is declared and stated in skills/settings.md; p8 verify and p8 pr are weighed against it and p8 commit against testing.local_budget_secs; a delivery of 100 s passes and one of 130 s is refused, shown in a scratch project"
+  },
+  {
+   "id": "the-trunk-checks-every-object",
+   "module": "trunk",
+   "title": "every trunk build checks the integrity of the board's Git objects, because the core writes them itself",
+   "surface": [
+    "trunk",
+    "ci"
+   ],
+   "accept": "p8b build runs git fsck (or the cheapest full check of every object reachable from p8-board and p8-now) and fails naming the object on a planted corrupt object written by hand in a scratch clone; on p8-build it passes, and its cost is quoted"
   }
  ]
 }
