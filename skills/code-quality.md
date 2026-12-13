@@ -2,7 +2,7 @@
 
 Code quality comes before features. A card that ships a feature in poor code is not done. If you run short of time, ship less and ship it clean.
 
-Run `p8 settings`. The `quality` settings hold the limits that `p8 check` enforces. Read the language pack in `.p8/skills/packs/` for the language you are writing.
+Run `p8 settings`. The `quality` settings hold the limits that `p8 check` enforces. Read the language pack in `.p8/skills/packs/` for the language you are writing: `python.md` for Python, `ocaml.md` for OCaml.
 
 ## Rules in every language
 
