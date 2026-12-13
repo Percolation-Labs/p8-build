@@ -4,9 +4,9 @@
    "agent": "Moss",
    "card": "a-quiet-holder-is-stopped",
    "claimed": 1797192315.724,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 0.0,
+   "minutes_in_hand": 0.1,
    "minutes_left": null,
    "module": "lease",
    "note": null,
@@ -25,15 +25,15 @@
     "site",
     "tool-export"
    ],
-   "worked": 0.0
+   "worked": 0.1
   },
   {
    "agent": "Wren",
    "card": "an-open-starts-from-the-trunk",
    "claimed": 1797190872.945,
-   "last_sign_minutes_ago": 7.1,
+   "last_sign_minutes_ago": 7.2,
    "machine": 0.0,
-   "minutes_in_hand": 24.0,
+   "minutes_in_hand": 24.1,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -47,15 +47,15 @@
     "tool-sync",
     "cli"
    ],
-   "worked": 24.0
+   "worked": 24.1
   },
   {
    "agent": "Wren",
    "card": "cut-queues-on-contract-overlap",
    "claimed": 1797191672.535,
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.4,
    "machine": 0.0,
-   "minutes_in_hand": 10.7,
+   "minutes_in_hand": 10.8,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "at work: p8 drop",
@@ -68,15 +68,15 @@
     "tool-claim",
     "tool-sync"
    ],
-   "worked": 10.7
+   "worked": 10.8
   },
   {
    "agent": "Wren",
    "card": "derived-files-are-never-held",
    "claimed": 1797190642.027,
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.4,
    "machine": 3.1,
-   "minutes_in_hand": 27.9,
+   "minutes_in_hand": 28.0,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -93,13 +93,13 @@
     "scenario",
     "tool-jurisdiction"
    ],
-   "worked": 24.8
+   "worked": 24.9
   },
   {
    "agent": "Quin",
    "card": "nightly-scenarios",
    "machine": 0.0,
-   "minutes_ago": 0.2,
+   "minutes_ago": 0.3,
    "minutes_in_hand": 16.5,
    "staffed": 0.1,
    "state": "finished",
@@ -107,7 +107,6 @@
   }
  ],
  "faults": [
-  "fault line: the card a-quiet-holder-is-stopped has been in the hands of Moss for 15 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card an-open-starts-from-the-trunk has been in the hands of Wren for 24 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card cut-queues-on-contract-overlap has been in the hands of Wren for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card derived-files-are-never-held has been in the hands of Wren for 27 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
@@ -123,7 +122,7 @@
   "fault line: 2 needs on core/src/scenario/scenario.mli, leased by Wren on card derived-files-are-never-held, unclaimed for 29 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 163 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 163 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
-  "fault line: 1 need on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card a-quiet-holder-is-stopped (Moss) works, unclaimed for 65 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
+  "fault line: 1 need on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card a-quiet-holder-is-stopped (Moss) works, unclaimed for 66 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 116 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, leased by Wren on card cut-queues-on-contract-overlap, unclaimed for 95 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-quiet-holder-is-stopped (Moss) works, unclaimed for 150 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
@@ -139,7 +138,7 @@
  ],
  "needs_unclaimed": {
   "count": 26,
-  "oldest_minutes": 170.7
+  "oldest_minutes": 170.8
  },
  "open_unheld": [
   "every-machine-check-is-seen-to-fail",
@@ -158,7 +157,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 381.5,
+   "last_sign_minutes_ago": 381.6,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -208,7 +207,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 432.2,
+   "last_sign_minutes_ago": 432.3,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -221,7 +220,7 @@
    "cards": [
     "a-quiet-holder-is-stopped"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -247,7 +246,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 432.5,
+   "last_sign_minutes_ago": 432.6,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -260,7 +259,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 152.0,
+   "last_sign_minutes_ago": 152.1,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -273,7 +272,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 174.7,
+   "last_sign_minutes_ago": 174.8,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -286,7 +285,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 408.3,
+   "last_sign_minutes_ago": 408.4,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -299,7 +298,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -312,7 +311,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 367.3,
+   "last_sign_minutes_ago": 367.4,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -323,7 +322,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 75.1,
+   "last_sign_minutes_ago": 75.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -360,7 +359,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 93.8,
+   "last_sign_minutes_ago": 93.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -384,7 +383,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 332.5,
+   "last_sign_minutes_ago": 332.6,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -397,7 +396,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 343.2,
+   "last_sign_minutes_ago": 343.3,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -412,7 +411,7 @@
     "cut-queues-on-contract-overlap",
     "derived-files-are-never-held"
    ],
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.4,
    "reason": null,
    "role": null,
    "started": null,
@@ -442,6 +441,6 @@
   "Moss",
   "Wren"
  ],
- "written": 1797192315.9,
- "written_at": "2026-12-13 20:05:15 UTC"
+ "written": 1797192320.3,
+ "written_at": "2026-12-13 20:05:20 UTC"
 }
