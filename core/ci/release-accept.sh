@@ -111,7 +111,7 @@ deliver_formula() {
     already) echo "formula: main installs $v already" ;;
     # A push made with the runner's own token starts no workflow, so the trunk build is asked for, as p8-merge
     # asks for it. One build runs and at most one waits, so a second ask here costs nothing.
-    now) echo "formula: $v is on main"; gh workflow run p8-build.yml --repo "$host_repo" --ref main ;;
+    now) echo "formula: $v is on main"; gh workflow run p8-build.yml --repo "$host_repo" --ref main -f batch=true ;;
     refused)
       # Work that landed in between is no refusal: the branch is made again on the new tip.
       git -C "$repo" fetch -q origin main

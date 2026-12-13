@@ -25,7 +25,7 @@ jobs:
       - name: Merge by rebase
         run: gh pr merge "${{ github.event.pull_request.number }}" --rebase --repo "${{ github.repository }}"
       - name: Start the trunk build
-        run: gh workflow run p8-build.yml --repo "${{ github.repository }}" --ref main
+        run: gh workflow run p8-build.yml --repo "${{ github.repository }}" --ref main -f batch=true
       # A merge made by the runner's own token starts no workflow, so a change to VERSION that arrives through a
       # pull request would never start the release. It is started here, the same way as the trunk build.
       - name: Start the release when the pull request changed VERSION
