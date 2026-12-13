@@ -1,0 +1,13 @@
+{
+ "accept": "two agents on two cards each add an edge from their own module at the same time, and neither waits for process; p8 check reads one schematic",
+ "id": "a-module-draws-its-own-edges",
+ "module": "process",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "process",
+  "tool-check",
+  "tool-claim"
+ ],
+ "title": "a card draws an edge from its own module without holding the whole schematic, so no card waits on whoever holds process for one or two edges"
+}
