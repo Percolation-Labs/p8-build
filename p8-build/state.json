@@ -4,7 +4,7 @@
    "agent": "Sky",
    "card": "python-writes-the-global-types",
    "machine": 1.8,
-   "minutes_ago": 0.7,
+   "minutes_ago": 0.8,
    "minutes_in_hand": 39.9,
    "staffed": 9.6,
    "state": "finished",
@@ -24,7 +24,7 @@
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 908 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 5 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 187 minutes, past the 10 of flow.card_minutes. Asked by Ash, Dee, Kit, Rho, Rook. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 2 needs on README.md, in the module process, which nobody holds, unclaimed for 890 minutes, past the 10 of flow.card_minutes. Asked by Lars, Nell. Take it: p8 take README.md --agent <you>",
-  "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 113 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take core/README.md --agent <you>",
+  "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 114 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take core/README.md --agent <you>",
   "fault line: 1 need on core/ci/acceptance.sh, in the module ci, which nobody holds, unclaimed for 80 minutes, past the 10 of flow.card_minutes. Asked by Milo. Take it: p8 take core/ci/acceptance.sh --agent <you>",
   "fault line: 2 needs on core/packs/python/pack.py, in the module pack, which nobody holds, unclaimed for 98 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take core/packs/python/pack.py --agent <you>",
   "fault line: 1 need on core/site/replay.js, in the module site, which nobody holds, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/site/replay.js --agent <you>",
@@ -33,7 +33,7 @@
   "fault line: 1 need on core/src/clause/clause.ml, in the module clause, which nobody holds, unclaimed for 104 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/clause/clause.ml --agent <you>",
   "fault line: 1 need on core/src/cli/cli.ml, in the module cli, which nobody holds, unclaimed for 103 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/cli/cli.ml --agent <you>",
   "fault line: 2 needs on core/src/contract/contract.ml, in the module contract, which nobody holds, unclaimed for 103 minutes, past the 10 of flow.card_minutes. Asked by Kai, Vee. Take it: p8 take core/src/contract/contract.ml --agent <you>",
-  "fault line: 1 need on core/src/db/db.ml, in the module db, which nobody holds, unclaimed for 103 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/db/db.ml --agent <you>",
+  "fault line: 1 need on core/src/db/db.ml, in the module db, which nobody holds, unclaimed for 104 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/db/db.ml --agent <you>",
   "fault line: 1 need on core/src/decisions/decisions.ml, in the module decisions, which nobody holds, unclaimed for 103 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/decisions/decisions.ml --agent <you>",
   "fault line: 1 need on core/src/dynamics, in the module core, which nobody holds, unclaimed for 52 minutes, past the 10 of flow.card_minutes. Asked by Pax. Take it: p8 take core/src/dynamics --agent <you>",
   "fault line: 1 need on core/src/dynamics/dynamics_stage.ml, in the module dynamics, which nobody holds, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take core/src/dynamics/dynamics_stage.ml --agent <you>",
@@ -63,7 +63,6 @@
   "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 944 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 1 need on tools/p8_init.py, in the module tool, which nobody holds, unclaimed for 912 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 900 minutes, past the 10 of flow.card_minutes. Asked by Noa, Rook. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 4 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 81 minutes, past the 10 of flow.card_minutes. Asked by Kai, Rook. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 894 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, which nobody holds, unclaimed for 24 minutes, past the 10 of flow.card_minutes. Asked by Sky. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 912 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
@@ -78,7 +77,7 @@
   "fault line: 3 agents are working and this machine can serve 2. Every wall-clock figure is 3/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 75,
+  "count": 71,
   "oldest_minutes": 944.7
  },
  "open_unheld": [
@@ -114,7 +113,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 49.2,
+   "last_sign_minutes_ago": 49.3,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -127,7 +126,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 41.6,
+   "last_sign_minutes_ago": 41.7,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -140,7 +139,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 75.7,
+   "last_sign_minutes_ago": 75.8,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -153,7 +152,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 75.9,
+   "last_sign_minutes_ago": 76.0,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -166,7 +165,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 51.8,
+   "last_sign_minutes_ago": 51.9,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -203,7 +202,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -216,7 +215,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 6.4,
+   "last_sign_minutes_ago": 6.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -245,6 +244,6 @@
   "Toby",
   "Vik"
  ],
- "written": 1797170922.9,
- "written_at": "2026-12-13 14:08:42 UTC"
+ "written": 1797170926.3,
+ "written_at": "2026-12-13 14:08:46 UTC"
 }
