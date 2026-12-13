@@ -6,7 +6,7 @@
    "claimed": 1797163370.904,
    "last_sign_minutes_ago": 0.3,
    "machine": 1.0,
-   "minutes_in_hand": 15.7,
+   "minutes_in_hand": 15.8,
    "minutes_left": null,
    "module": "cli",
    "note": "committing the join (verify running)",
@@ -19,7 +19,29 @@
     "cli",
     "tool-claim"
    ],
-   "worked": 14.7
+   "worked": 14.8
+  },
+  {
+   "agent": "Toby",
+   "card": "the-guides-say-announce-yourself",
+   "claimed": 1797164316.752,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "skills",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.0,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "skills",
+    "core",
+    "ci"
+   ],
+   "worked": 0.0
   },
   {
    "agent": "Ines",
@@ -35,7 +57,7 @@
    "agent": "Oren",
    "card": "an-idle-card-wakes-the-coordinator",
    "machine": 0.7,
-   "minutes_ago": 3.7,
+   "minutes_ago": 3.8,
    "minutes_in_hand": 7.6,
    "staffed": 1.0,
    "state": "finished",
@@ -56,20 +78,15 @@
   "fault line: the card claim-and-extend-through-the-core has been in the hands of Sol for 15 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card board-reads-as-types is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card install-without-a-version is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card mac-acceptance is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card ocaml-standards is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card the-guides-say-announce-yourself is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card where-the-macos-minutes-go is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 1232 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 829 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/rules.json, in the module process, which nobody holds, unclaimed for 1127 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 4 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 1033 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Kit, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 779 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
-  "fault line: 1 need on core/src/board/board.mli, in the module core, which nobody holds, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by Sol. Take it: p8 take core/src/board/board.mli --agent <you>",
+  "fault line: 1 need on core/src/board/board.mli, held by Toby on card the-guides-say-announce-yourself, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by Sol. Take it: p8 take core/src/board/board.mli --agent <you>",
   "fault line: 3 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 969 minutes, past the 10 of flow.card_minutes. Asked by Joss, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 834 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 1 need on tools/p8_init.py, in the module tool, which nobody holds, unclaimed for 802 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
@@ -87,19 +104,14 @@
  ],
  "needs_unclaimed": {
   "count": 37,
-  "oldest_minutes": 1232.4
+  "oldest_minutes": 1232.5
  },
  "open_unheld": [
   "a-default-matches-its-skill",
   "board-reads-as-types",
-  "install-without-a-version",
-  "mac-acceptance",
-  "ocaml-standards",
   "reading-output-means-handling-failure",
   "refuse-is-the-default",
-  "the-guides-say-announce-yourself",
-  "the-tool-judges-its-own-modules",
-  "where-the-macos-minutes-go"
+  "the-tool-judges-its-own-modules"
  ],
  "processors": 10,
  "project": "p8-build",
@@ -124,7 +136,7 @@
    "cards": [
     "an-idle-card-wakes-the-coordinator"
    ],
-   "last_sign_minutes_ago": 3.7,
+   "last_sign_minutes_ago": 3.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -155,6 +167,19 @@
    "role": null,
    "started": null,
    "state": "working"
+  },
+  {
+   "agent": "Toby",
+   "aliases": [],
+   "at": null,
+   "cards": [
+    "the-guides-say-announce-yourself"
+   ],
+   "last_sign_minutes_ago": 0.0,
+   "reason": null,
+   "role": null,
+   "started": null,
+   "state": "working"
   }
  ],
  "serves": 10,
@@ -164,8 +189,9 @@
   "subject": "card: the guides tell an agent to announce itself and a coordinator that idle cards wake it"
  },
  "working": [
-  "Sol"
+  "Sol",
+  "Toby"
  ],
- "written": 1797164313.8,
- "written_at": "2026-12-13 12:18:33 UTC"
+ "written": 1797164316.8,
+ "written_at": "2026-12-13 12:18:36 UTC"
 }
