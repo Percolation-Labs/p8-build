@@ -1,32 +1,12 @@
 {
  "agents": [
   {
-   "agent": "Quin",
-   "card": "a-backlog-is-not-a-slow-change",
-   "claimed": 1797191528.264,
-   "last_sign_minutes_ago": 0.2,
-   "machine": 0.6,
-   "minutes_in_hand": 12.3,
-   "minutes_left": null,
-   "module": "tool-delivery",
-   "note": "verifying a commit",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "tool-delivery"
-   ],
-   "worked": 11.7
-  },
-  {
    "agent": "Wren",
    "card": "an-open-starts-from-the-trunk",
    "claimed": 1797190872.945,
    "last_sign_minutes_ago": 6.3,
    "machine": 0.0,
-   "minutes_in_hand": 23.2,
+   "minutes_in_hand": 23.3,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -40,7 +20,7 @@
     "tool-sync",
     "cli"
    ],
-   "worked": 23.2
+   "worked": 23.3
   },
   {
    "agent": "Wren",
@@ -110,7 +90,6 @@
   }
  ],
  "faults": [
-  "fault line: the card a-backlog-is-not-a-slow-change has been in the hands of Quin for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card an-open-starts-from-the-trunk has been in the hands of Wren for 23 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card derived-files-are-never-held has been in the hands of Wren for 27 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card nightly-scenarios has been in the hands of Quin for 15 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
@@ -136,8 +115,8 @@
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Wren) works, unclaimed for 115 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/following.py, leased by Wren on card derived-files-are-never-held, unclaimed for 115 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/scratch.py, leased by Wren on card an-open-starts-from-the-trunk, unclaimed for 111 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card a-backlog-is-not-a-slow-change (Quin) works, unclaimed for 139 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card a-backlog-is-not-a-slow-change (Quin) works, unclaimed for 143 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card an-open-starts-from-the-trunk (Wren) works, unclaimed for 139 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card an-open-starts-from-the-trunk (Wren) works, unclaimed for 143 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 145 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 137 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, where card derived-files-are-never-held (Wren) works, unclaimed for 162 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
@@ -189,7 +168,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 404.9,
+   "last_sign_minutes_ago": 405.0,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -291,10 +270,9 @@
    "aliases": [],
    "at": "cloud",
    "cards": [
-    "a-backlog-is-not-a-slow-change",
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 12.6,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -437,6 +415,6 @@
   "Quin",
   "Wren"
  ],
- "written": 1797192267.8,
+ "written": 1797192268.0,
  "written_at": "2026-12-13 20:04:27 UTC"
 }
