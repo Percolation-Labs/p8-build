@@ -18,32 +18,23 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 2.4
+   "worked": 2.5
   },
   {
    "agent": "Wes",
    "card": "the-record-comes-first",
-   "claimed": 1797170941.63,
-   "last_sign_minutes_ago": 0.1,
    "machine": 0.7,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 12.7,
-   "minutes_left": null,
-   "module": "tool-claim",
-   "note": "committed e2f64ca; checking dynamics and closing",
-   "of": 6,
-   "reason": "its need on tools/p8lib/cli/__init__.py is unanswered",
    "staffed": 0.4,
-   "state": "working",
-   "step": 5,
-   "surface": [
-    "tool-claim"
-   ],
+   "state": "finished",
    "worked": 12.0
   }
  ],
  "faults": [
-  "fault line: the card the-record-comes-first has been in the hands of Wes for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card installed-p8-claims is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card the-board-has-a-cap is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on no named file, in no module, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Vik.",
@@ -86,12 +77,12 @@
   "fault line: 1 need on tests/story_kit.py, in the module tool-stories, which nobody holds, unclaimed for 60 minutes, past the 10 of flow.card_minutes. Asked by Ash. Take it: p8 take tests/story_kit.py --agent <you>",
   "fault line: 3 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 921 minutes, past the 10 of flow.card_minutes. Asked by Joss, Kai, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tests/tool-check/test_ocaml_caps.py, in the module tool-stories, which nobody holds, unclaimed for 97 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take tests/tool-check/test_ocaml_caps.py --agent <you>",
-  "fault line: 1 need on tests/tool-claim/test_needs_story.py, held by Wes on card the-record-comes-first, unclaimed for 37 minutes, past the 10 of flow.card_minutes. Asked by Sky. Take it: p8 take tests/tool-claim/test_needs_story.py --agent <you>",
+  "fault line: 1 need on tests/tool-claim/test_needs_story.py, in the module tool-claim, which nobody holds, unclaimed for 37 minutes, past the 10 of flow.card_minutes. Asked by Sky. Take it: p8 take tests/tool-claim/test_needs_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 957 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 1 need on tools/p8_init.py, in the module tool, which nobody holds, unclaimed for 925 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 913 minutes, past the 10 of flow.card_minutes. Asked by Noa, Rook. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Wes on card the-record-comes-first, unclaimed for 907 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/parking.py, held by Wes on card the-record-comes-first, unclaimed for 37 minutes, past the 10 of flow.card_minutes. Asked by Sky. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 907 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, which nobody holds, unclaimed for 37 minutes, past the 10 of flow.card_minutes. Asked by Sky. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 925 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/__init__.py, held by Vik on card delivery-stories-cost-less, unclaimed for 131 minutes, past the 10 of flow.card_minutes. Asked by Kai, Rook, Sky. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Vik on card delivery-stories-cost-less, unclaimed for 197 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
@@ -101,14 +92,16 @@
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 67 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 84 minutes, past the 10 of flow.card_minutes. Asked by Kai, Lin. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 910 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 72,
   "oldest_minutes": 957.7
  },
  "open_unheld": [
+  "installed-p8-claims",
   "reading-output-means-handling-failure",
+  "the-board-has-a-cap",
   "the-tool-judges-its-own-modules",
   "trunk-reads-results"
  ],
@@ -263,11 +256,11 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Yan",
@@ -291,9 +284,8 @@
   "Rook",
   "Toby",
   "Vik",
-  "Wes",
   "Yan"
  ],
- "written": 1797171703.6,
+ "written": 1797171703.8,
  "written_at": "2026-12-13 14:21:43 UTC"
 }
