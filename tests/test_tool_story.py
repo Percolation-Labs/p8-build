@@ -54,7 +54,13 @@ def test_a_project_from_a_name_alone_is_founded_by_its_cards(tmp_path, monkeypat
     With FND-10: no sentence a newcomer reads counts the founding cards.
     With INIT-7: an old Python is refused before anything is written.
     With INIT-6: work that was in the folder before stays out of the first commit.
-    With FND-11: the last card says how to cut one that waits."""
+    With FND-11: the last card says how to cut one that waits.
+    With FND-12: p8 init . --accept NAME in a fresh repository founds the project in one step and says in a sentence what
+    comes before the acceptance, never a traceback; on a project with its modules it puts the acceptance on the record."""
+    fresh = os.path.join(str(tmp_path), "b")
+    os.makedirs(fresh); git(fresh, "init", "-q")
+    once = run(fresh, "init", ".", "--accept", "Ada")  # FND-12: a crash here fails the story, as it did before founding came first
+    assert once.returncode == 1 and "project b is ready" in once.stdout and "before 6-acceptance come first" in once.stderr
     root = os.path.join(str(tmp_path), "a")
     ast.parse(open(P8).read(), feature_version=(3, 7))
     with monkeypatch.context() as old:
@@ -80,7 +86,8 @@ def test_a_project_from_a_name_alone_is_founded_by_its_cards(tmp_path, monkeypat
     p8(root, "claim", "4-schematic", "--agent", "Ada")
     assert "added 2 modules" in p8(root, "init", ".", "--modules", "store,orders")
     assert "edited in place" not in p8(root, "board")  # TXN-11: what p8 init writes is put, whoever commits it
-    schematic(root, lambda s: s.update(status="Signed off by Ada"))
+    assert "Signed off by Ada on" in p8(root, "init", ".", "--accept", "Ada")  # FND-12: the acceptance by name
+    assert "Ada accepts the founding of a" in p8(root, "hear", "--agent", "Ada")  # is on the record as a message of its own kind
     git(root, "add", "-A"); git(root, "commit", "-q", "-m", "design")
     p8(root, "hand-back", "4-schematic", "--agent", "Ada", "--why", "drawn")
     last = p8(root, "claim", "7-first-cards", "--agent", "Ada")

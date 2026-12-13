@@ -257,17 +257,23 @@ class EventEscape:
     build: str = need("build", STR)
 
 @dataclass(frozen=True)
+class EventAccepted:
+    agent: str = need("agent", STR)
+    card: str = need("card", STR)
+    text: str = need("text", STR)
+
+@dataclass(frozen=True)
 class EventPostmortem:
     agent: str = need("agent", STR)
     card: str = need("card", STR)
     text: str = need("text", STR)
     commit: str | None = optional("commit", STR)
 
-EventBody = Union[EventClaim, EventDone, EventCommit, EventNeed, EventTake, EventOccupied, EventExtend, EventOpen, EventRebox, EventWaiting, EventParked, EventHandedBack, EventTest, EventCheck, EventPut, EventPutRefused, EventInPlace, EventUnownedDirty, EventTakenBack, EventVerified, EventDecision, EventSetting, EventPr, EventFollow, EventBreakFound, EventRetro, EventNote, EventSteer, EventFinding, EventRoster, EventSeen, EventVerification, EventProgress, EventMode, EventEscape, EventPostmortem]
+EventBody = Union[EventClaim, EventDone, EventCommit, EventNeed, EventTake, EventOccupied, EventExtend, EventOpen, EventRebox, EventWaiting, EventParked, EventHandedBack, EventTest, EventCheck, EventPut, EventPutRefused, EventInPlace, EventUnownedDirty, EventTakenBack, EventVerified, EventDecision, EventSetting, EventPr, EventFollow, EventBreakFound, EventRetro, EventNote, EventSteer, EventFinding, EventRoster, EventSeen, EventVerification, EventProgress, EventMode, EventEscape, EventAccepted, EventPostmortem]
 
 @dataclass(frozen=True)
 class Event:
     """One message on the board: one commit on p8-board, its body this object on one line. Its kind says which case it is."""
     t: float = need("t", FLOAT)
     project: str = need("project", STR)
-    body: EventBody = tagged("kind", {"claim": EventClaim, "done": EventDone, "commit": EventCommit, "need": EventNeed, "take": EventTake, "occupied": EventOccupied, "extend": EventExtend, "open": EventOpen, "rebox": EventRebox, "waiting": EventWaiting, "parked": EventParked, "handed_back": EventHandedBack, "test": EventTest, "check": EventCheck, "put": EventPut, "put_refused": EventPutRefused, "in_place": EventInPlace, "unowned_dirty": EventUnownedDirty, "taken_back": EventTakenBack, "verified": EventVerified, "decision": EventDecision, "setting": EventSetting, "pr": EventPr, "follow": EventFollow, "break_found": EventBreakFound, "retro": EventRetro, "note": EventNote, "steer": EventSteer, "finding": EventFinding, "roster": EventRoster, "seen": EventSeen, "verification": EventVerification, "progress": EventProgress, "mode": EventMode, "escape": EventEscape, "postmortem": EventPostmortem})
+    body: EventBody = tagged("kind", {"claim": EventClaim, "done": EventDone, "commit": EventCommit, "need": EventNeed, "take": EventTake, "occupied": EventOccupied, "extend": EventExtend, "open": EventOpen, "rebox": EventRebox, "waiting": EventWaiting, "parked": EventParked, "handed_back": EventHandedBack, "test": EventTest, "check": EventCheck, "put": EventPut, "put_refused": EventPutRefused, "in_place": EventInPlace, "unowned_dirty": EventUnownedDirty, "taken_back": EventTakenBack, "verified": EventVerified, "decision": EventDecision, "setting": EventSetting, "pr": EventPr, "follow": EventFollow, "break_found": EventBreakFound, "retro": EventRetro, "note": EventNote, "steer": EventSteer, "finding": EventFinding, "roster": EventRoster, "seen": EventSeen, "verification": EventVerification, "progress": EventProgress, "mode": EventMode, "escape": EventEscape, "accepted": EventAccepted, "postmortem": EventPostmortem})
