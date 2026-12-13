@@ -4,22 +4,22 @@
    "agent": "Cleo",
    "card": "a-command-starts-few-gits",
    "claimed": 1797182112.89,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.4,
    "minutes_in_hand": 0.1,
    "minutes_left": null,
    "module": "tool-sync",
-   "note": null,
-   "of": null,
+   "note": "Ari's gitio change cuts 0 starts (938 vs 938, unused); putting the trunk's version back",
+   "of": 5,
    "reason": null,
    "staffed": 161.2,
    "state": "working",
-   "step": null,
+   "step": 2,
    "surface": [
     "tool-sync",
     "tool-gitio"
    ],
-   "worked": -0.4
+   "worked": -0.3
   },
   {
    "agent": "Lux",
@@ -27,30 +27,30 @@
    "claimed": 1797182109.912,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 0.1,
+   "minutes_in_hand": 0.2,
    "minutes_left": null,
    "module": "tool-delivery",
-   "note": null,
-   "of": null,
+   "note": "claimed; drafts proven in a scratch clone",
+   "of": 5,
    "reason": null,
    "staffed": 35.7,
    "state": "working",
-   "step": null,
+   "step": 1,
    "surface": [
     "tool-delivery",
     "tool-settings",
     "skills",
     "ci"
    ],
-   "worked": 0.1
+   "worked": 0.2
   },
   {
    "agent": "Nix",
    "card": "founding-in-one-step-never-crashes",
    "claimed": 1797182059.784,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 0.9,
+   "minutes_in_hand": 1.0,
    "minutes_left": null,
    "module": "tool",
    "note": "reproduced: screen() parses an absent schematic as empty text; --accept exits before init founds",
@@ -62,13 +62,13 @@
    "surface": [
     "tool"
    ],
-   "worked": 0.9
+   "worked": 1.0
   },
   {
    "agent": "Oak",
    "card": "core-reads-every-card-as-a-card",
    "machine": 3.5,
-   "minutes_ago": 5.3,
+   "minutes_ago": 5.4,
    "minutes_in_hand": 22.8,
    "staffed": 172.1,
    "state": "finished",
@@ -89,7 +89,7 @@
  ],
  "needs_unclaimed": {
   "count": 1,
-  "oldest_minutes": 0.7
+  "oldest_minutes": 0.8
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -112,7 +112,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 211.5,
+   "last_sign_minutes_ago": 211.6,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -125,7 +125,7 @@
    "cards": [
     "a-command-starts-few-gits"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -203,7 +203,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 262.5,
+   "last_sign_minutes_ago": 262.6,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -216,7 +216,7 @@
    "cards": [
     "founding-in-one-step-never-crashes"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -229,7 +229,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 4.7,
+   "last_sign_minutes_ago": 4.8,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -242,7 +242,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 238.3,
+   "last_sign_minutes_ago": 238.4,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -255,7 +255,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 197.3,
+   "last_sign_minutes_ago": 197.4,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -303,7 +303,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 10.3,
+   "last_sign_minutes_ago": 10.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -314,7 +314,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 3.4,
+   "last_sign_minutes_ago": 3.5,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -327,7 +327,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 162.5,
+   "last_sign_minutes_ago": 162.6,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -340,7 +340,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 173.2,
+   "last_sign_minutes_ago": 173.3,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -375,6 +375,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797182116.1,
- "written_at": "2026-12-13 17:15:16 UTC"
+ "written": 1797182120.8,
+ "written_at": "2026-12-13 17:15:20 UTC"
 }
