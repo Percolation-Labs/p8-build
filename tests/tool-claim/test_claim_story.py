@@ -52,8 +52,9 @@ def test_delta_shows_where_every_changed_file_falls(tmp_path):
     assert "?? notes.txt" in left and "demo/api/interface.py" in left and "tests/orders/__init__.py" in left and "tests/store" not in left
 
 
-def test_a_commit_that_fails_from_a_clean_copy_is_taken_back(tmp_path):
-    """BLD-7: every commit made through the tool is built and tested from a clean copy of itself, and is taken back if that fails.
+def test_a_commit_reaches_the_trunk_only_verified_and_recorded(tmp_path):
+    """BLD-17: every commit made through the tool is made beside the trunk, built and tested from a clean copy of itself, recorded on
+    the board and only then made the trunk, so one that fails never reaches it and one stopped at any point leaves no commit there that the record does not name.
     With what closes a card and what follows: DONE-2, a done card is not claimed again, BRD-5, the board folds it, TST-5, its tests
     are the ones the schematic gives its module, and LIST-3, the clauses it added that no test names are said."""
     a = project(tmp_path)
@@ -103,8 +104,17 @@ def test_a_commit_that_fails_from_a_clean_copy_is_taken_back(tmp_path):
     assert "no module nowhere in the schematic" in run(a, "test", "nowhere", "--agent", "Cy").stderr
     p8(a, "park", "more", "--why", "later"); p8(a, "claim", "more", "--agent", "Cy")  # a parked card is not done, so it is taken up again
     put(a, "more", "Cy", {**test, **more(a, "demo/app.py", "MORE = True\n")})
-    p8(a, "commit", "more", "--agent", "Cy", "--no-verify", "-m", "app: more"); p8(a, "done", "more", "--agent", "Cy")  # never verified, so the tests run
-    assert '"secs": 0.0}' not in p8(a, "hear", "--kind", "test", "--last", "1")  # 0.09 s is a run too
+    p8(a, "commit", "more", "--agent", "Cy", "--no-verify", "-m", "app: more")
+    r = run(a, "done", "more", "--agent", "Cy")  # DONE-3: a card never closes on work the record holds no verification of
+    assert r.returncode == 1 and "holds no verification of" in r.stderr and "p8 verify --agent Cy" in r.stderr, r.stdout + r.stderr
+    p8(a, "verify", "--agent", "Cy"); p8(a, "done", "more", "--agent", "Cy")  # the verification is on the record now, and done takes it
     p8(a, "set", "verify.commands", '["false"]'); p8(a, "set", "verify.mode", '"strict"')  # strict runs every command of verify.commands
     git(a, "commit", "-q", "-m", "settings", ".p8/config.json")
     assert "`false` fails on the committed work" in run(a, "verify").stderr
+    seen = os.path.join(str(tmp_path), "trunk-while-verified")
+    p8(a, "set", "verify.commands", '["git rev-parse main > %s"]' % seen)
+    git(a, "commit", "-q", "-m", "settings", ".p8/config.json")
+    before = head(a)
+    put(a, "store", "Ada", more(a, "demo/store/_impl/__init__.py", "# once more\n"))
+    p8(a, "commit", "store", "--agent", "Ada", "-m", "store: once more")
+    assert open(seen).read() == before != head(a)  # while the commit was verified the trunk had not moved

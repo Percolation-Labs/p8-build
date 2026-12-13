@@ -8,6 +8,7 @@ from p8lib.settings import raw_config
 from p8lib.jurisdiction import module_of_path, nested_in, owner_of, taken_at
 from p8lib.claim.founding import founding_ahead
 from p8lib.claim.holding import fault_lines, held_elsewhere
+from p8lib.claim.recording import unheard_lines
 from p8lib.delivery.budget import slow_trunk
 from p8lib.delivery.finished import in_place_lines
 
@@ -81,6 +82,8 @@ def place(path: str, doing: dict[str, Card]) -> str:
     return "in the module %s, which nobody holds" % module if module else "in no module"
 
 def flags(cards: dict[str, Card], found: list[Need], now: float) -> list[str]:
-    """Every fault line of the board: a module with two holders, a file edited in place, a card in hand too long, an open card nobody has,
-    a need nobody took, and a trunk whose own tests are past the time budget. The time is given, so the same board can be read as it will stand later."""
-    return fault_lines(cards) + in_place_lines(cards) + late_cards(cards, now) + idle_cards(cards) + late_needs(cards, found, now) + slow_trunk()
+    """Every fault line of the board: a module with two holders, a file edited in place, a trunk commit the record never heard of, a card in
+    hand too long, an open card nobody has, a need nobody took, and a trunk whose own tests are past the time budget. The time is given, so
+    the same board can be read as it will stand later."""
+    return (fault_lines(cards) + in_place_lines(cards) + unheard_lines(cards) + late_cards(cards, now) + idle_cards(cards)
+            + late_needs(cards, found, now) + slow_trunk())

@@ -15,6 +15,7 @@ TURNS = ("import sys; sys.path.insert(0, %r); from p8lib.gitio import schematic;
 def test_the_board_raises_every_flag_itself(tmp_path):
     """FLAG-2: p8 board and p8 status print a fault line for every card in hand past flow.card_minutes, every need unclaimed past them and every open
     card nobody has, except a founding card whose turn has not come: of the founding cards only the first that is not done can be one.
+    FLAG-3: they print one for each trunk commit of a card not done that the record holds no event of.
     With JOIN-2, merged here because both catch work that waits with nobody on it: a changed contract opens the card of the join, once what it joins is built."""
     a = designed(tmp_path, "store,orders,api")
     schematic(a, lambda s: s["arrows"].append(["api", "orders"]))
@@ -51,6 +52,13 @@ def test_the_board_raises_every_flag_itself(tmp_path):
     put(a, "store", "Ada", more(a, "demo/orders/interface.py", "# changed again\n"))
     out = p8(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "orders: the total is in pence")
     assert "The join app is on card join-orders, open, so put an agent on it." in out and "join-orders-2" not in p8(a, "board")
+    # FLAG-3: a commit on the trunk that the record never heard of, made outside p8 commit, is a fault line until the record holds it
+    with open(os.path.join(a, "demo", "orders", "_impl", "__init__.py"), "a") as f:
+        f.write("# by hand\n")
+    git(a, "commit", "-q", "-am", "orders: by hand\n\nCard: orders")
+    hand = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=a, capture_output=True, text=True).stdout.strip()
+    assert ("fault line: the trunk commit %s carries Card: orders and the record holds no event of it, so it was made outside p8 commit or by one "
+            "stopped before it was recorded. Its holder verifies it so the record holds it: p8 verify --agent Dov" % hand) in p8(a, "status")
     # the seven founding cards and a building card: all open, then with the first in hand, then with the first done
     founding = runpy.run_path(os.path.join(os.path.dirname(P8), "p8_founding.py"))["founding_cards"]()
     schematic(a, lambda s: s.update(cards=founding + [{"id": "till", "title": "Build the till", "surface": ["app"]}]))

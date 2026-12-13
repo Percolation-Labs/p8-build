@@ -33,7 +33,7 @@ def test_a_card_is_cut_in_one_step_and_the_board_says_what_waits(tmp_path):
     p8(a, "park", "orders", "--agent", "Bram", "--on", "store", "--why", "needs the store's totals")
     board = p8(a, "board")
     assert "    waiting on store: needs the store's totals" in board and "the card orders has been in the hands" not in board
-    p8(a, "done", "store", "--agent", "Ada")
+    p8(a, "verify", "--agent", "Ada"); p8(a, "done", "store", "--agent", "Ada")  # committed with --no-verify, so verified before it closes
     p8(a, "cut", "store-rows", "--module", "store", "--title", "The store keeps its rows", "--surface", "store", "--after", "store", "--agent", "Cora")
     with open(os.path.join(a, ".p8/schematic.json")) as f:
         assert [c["id"] for c in json.load(f)["cards"]] == ["store-rows", "orders-notes", "orders", "store-totals"]  # CUT-5: in the place it was given

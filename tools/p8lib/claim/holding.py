@@ -8,6 +8,7 @@ from p8lib.record import Card, all_cards, card_path, record
 from p8lib.settings import raw_config
 from p8lib.jurisdiction import Hold, lost_to, module_of_path, overlaps
 from p8lib.claim.signs import declared_step, silent_minutes
+from p8lib.claim.recording import landed
 
 def held_elsewhere(cid: str, modules: list[str], cards: dict[str, Card]) -> list[Hold]:
     """The modules among these that a card in play other than this one already has, each with who holds it."""
@@ -89,7 +90,4 @@ def solely_held(a: Args, paths: list[str]) -> list[str]:
 
 def owes_commit(cid: str, card: Card) -> bool:
     """Whether a card may not close yet: no commit carries its Card line, and the design did not mark it no_commit."""
-    if card.get("no_commit"):
-        return False
-    said = git("log", "--format=%(trailers:key=Card,valueonly)", "--", ".").stdout
-    return cid not in {line.strip() for line in said.splitlines()}
+    return not card.get("no_commit") and cid not in landed()
