@@ -31,11 +31,6 @@ let conv ~what read fields =
   in
   { read; write = (fun x -> `Assoc (fields x)) }
 
-let only o keys =
-  match Fields.min_binding_opt (Fields.filter (fun k _ -> not (List.mem k keys)) o.kv) with
-  | Some (k, _) -> Error (Printf.sprintf "%s: the field %s is not part of the type" o.what k)
-  | None -> Ok ()
-
 let named o k c j = Result.map_error (fun e -> Printf.sprintf "%s: field %s: %s" o.what k e) (c.read j)
 
 let required o k c =

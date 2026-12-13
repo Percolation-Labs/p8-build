@@ -118,17 +118,18 @@ let idle_wake_tests origin here phone =
     (again = [] && redrawn = [] && back = [] && look 41 = [ told "a" 10 ] && look 42 = []);
   put phone 2600 "done" ~fields:{|"agent":"sup","card":"c"|} [ one "c" "done" ];
   check "WCH-9 a card that was queued is told of once nothing stands before it, with all the minutes it was open" (look 44 = [ told "queued" 43 ]);
-  put phone 2700 "note" ~fields:{|"agent":"sup","text":"t","colour":"red"|} [];
-  check "WCH-10 a message that is not an Event is told to the coordinator with why, and to no other listener"
-    (look ~who:(start "joe") 46 = [] && match look 46 with [ l ] -> has "unread: a message on the board is not an Event" l && has "colour" l | _ -> false);
+  put phone 2700 "note" ~fields:{|"agent":"sup","words":"t"|} [];
+  check "WCH-10 a message of a kind this p8 knows that misses a field or mistypes one is told to the coordinator with why, and to no other listener"
+    (look ~who:(start "joe") 46 = [] && match look 46 with [ l ] -> has "unread: a message on the board is not an Event" l && has "text" l | _ -> false);
   let newer = "the board has kinds this p8 doesn't know: lease_of_a_newer_p8; update p8. Events of that kind are skipped." in
   let w = start "ida,coordinator" in
   let lease t = put phone t "lease_of_a_newer_p8" ~fields:{|"agent":"sup","card":"a","files":["x.ml"]|} [] in
   lease 2710; lease 2720;
+  put phone 2725 "note" ~fields:{|"agent":"sup","text":"shelf","to":"ida","colour":"red"|} [];
   let first = look ~who:w 46 in
   lease 2730;
-  check "WCH-13 an event of a kind this p8 has no case for is skipped and said once a run as a p8 older than the board, never as an alarm"
-    (first = [ newer ] && look ~who:w 46 = [] && look ~who:(start "ida,coordinator") 46 = []);
+  check "WCH-13 an event of a kind this p8 has no case for is skipped and said once a run as a p8 older than the board, and a field it does not know is passed over, never an alarm"
+    (first = [ newer; "00:45:25 note from sup to ida: shelf" ] && look ~who:w 46 = [] && look ~who:(start "ida,coordinator") 46 = []);
   put phone 2800 "rebox" ~fields:{|"card":"bad"|} [ ("bad", {|{"id": "bad", "module": "m", "owner": "sup", "status": "doing", "title": "t"}|}) ];
   check "WCH-11 a card that is not a Card stops the read of the idle cards by its id, and is never taken for one that holds nothing"
     (match Watch.look ~now:2900. (start "ida,coordinator") (fun _ -> ()) with

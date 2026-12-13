@@ -82,8 +82,12 @@ SAY: dict[str, str] = {
 def typed(kind: str, fields: dict[str, Json]) -> BoardEvent:
     """One event as the global type Event reads it. A kind with no case, or a field the case does not have or types
     otherwise, stops the tool before anything is written."""
+    given = {**fields, "t": round(now(), 3), "kind": kind, "project": PROJECT}
     try:
-        return codec.decode(BoardEvent, {**fields, "t": round(now(), 3), "kind": kind, "project": PROJECT})
+        slips = codec.extra(BoardEvent, given)
+        if slips:
+            raise ValueError("the field %s is not part of the type" % slips[0])
+        return codec.decode(BoardEvent, given)
     except ValueError as e:
         sys.exit("p8: the event %s cannot go on the record: %s. An event is a case of the type Event of core/types/event.types." % (kind, e))
 

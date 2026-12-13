@@ -87,20 +87,28 @@ def _field(what: str, f: Field, d: dict[str, object]) -> object:
         raise ValueError("%s: field %s: %s" % (what, name, e)) from None
 
 def decode(cls: type[T], value: object, beside: tuple[str, ...] = ()) -> T:
-    """A value of a generated type from what json.loads gave, or ValueError saying what was missing, mistyped or not
-    part of the type. beside names the keys a tagged type's common fields and tag already took."""
+    """A value of a generated type from what json.loads gave, or ValueError saying what was missing or mistyped. A
+    field the type does not have is passed over: a newer writer may have added it, and adding a field never breaks a
+    released reader. beside names the keys a tagged type's common fields and tag already took."""
     d = _is(dict, "an object")(value)
     assert isinstance(d, dict)
     plain = [f for f in fields(cls) if "tag" not in f.metadata]
     keys = {f.metadata["json"] for f in plain} | set(beside)
     case = [f for f in fields(cls) if "tag" in f.metadata]
-    extra = sorted(set(d) - keys) if not case else []
-    if extra:
-        raise ValueError("%s: the field %s is not part of the type" % (cls.__name__, extra[0]))
     got = {f.name: _field(cls.__name__, f, d) for f in plain}
     for f in case:
         got[f.name] = _case(cls.__name__, f, d, tuple(keys))
     return cls(**got)
+
+def extra(cls: type[T], value: object) -> list[str]:
+    """The keys of what a writer gives that the type has no field for, so a writer is stopped where a reader would
+    only pass over them: a key a writer names and the type lacks is a slip of the writer."""
+    d = value if isinstance(value, dict) else {}
+    found = {f.metadata["json"] for f in fields(cls) if "tag" not in f.metadata}
+    for f in [f for f in fields(cls) if "tag" in f.metadata]:
+        tag, case = f.metadata["tag"], f.metadata["cases"].get(d.get(f.metadata["tag"]))
+        found |= {tag} | ({g.metadata["json"] for g in fields(case)} if case else set())
+    return sorted(set(d) - found)
 
 def _case(what: str, f: Field, d: dict[str, object], taken: tuple[str, ...]) -> object:
     """The case of a tagged value that its tag names."""

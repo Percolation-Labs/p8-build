@@ -21,9 +21,6 @@ val list : 'a conv -> 'a list conv
 val conv : what:string -> (obj -> ('a, string) result) -> ('a -> (string * json) list) -> 'a conv
 (** Pure. The conv of a record type named [what], from how it reads the fields of an object and which it writes. *)
 
-val only : obj -> string list -> (unit, string) result
-(** Pure. An error naming the first field of the object that is not one of these. *)
-
 val required : obj -> string -> 'a conv -> ('a, string) result
 (** Pure. The field, which must be there and not null. *)
 
