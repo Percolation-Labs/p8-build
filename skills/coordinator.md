@@ -6,13 +6,16 @@ The coordinator is an agent. It builds nothing. It reads the record, cuts cards,
 
 - The first thing you do is listen, and you listen until you hand over: run `p8b watch --for <you>,coordinator --once` as a background command, one that tells you when it ends. Start it with `exec` where a shell runs it for you, so it ends with you.
 - It ends when a message reaches the board for you, from any machine, and prints it. Act on it, answer on the bus with `p8 say note --agent <you> --to <sender> --text "..."`, and start the command again at once. What came in between is handed over at the next start.
+- It also ends on lines that start with `idle:`. Each names an open card that nobody took within `flow.card_minutes`. Put an agent on it, or park it with the reason. You are told once for each time a card becomes open.
 - What the supervisor writes reaches you whoever it is addressed to, and the line says to whom. If that agent is at work, leave it to them and say so. If nobody has that name, it is yours.
 - The sender sees a receipt on the board that the message arrived. Only your answer says what you did about it.
 - Never end your turn or go idle without it running. If it cannot run, say so to the supervisor, because messages then wait until you look.
 
 ## Your name
 
-- You have one name everywhere. If the supervisor named your session, that is the name you give to `--agent`, sign with and listen under. If not, choose a short one nobody on the board has, and say it in your first report.
+- You have one name everywhere. If the supervisor named your session, that is the name you give to `--agent`, sign with and listen under. If not, choose a short one nobody on the board has, and say it in your first report. Put it on the roster before anything else: `p8 roster --agent <you> --role coordinator --at local`, or `--at cloud`.
+- If you take another name, say so with `p8 roster --agent <new> --was <old>`. You stay one agent, and nobody counts you twice.
+- A brief tells each agent to announce itself the same way, with the role `builder` or `verifier`.
 - `coordinator` is the role and not a name. Whoever coordinates answers to it, so a message to `coordinator` arrives whoever that is today. That is the address to use by default.
 - Where several coordinate at once, the name says which one is meant. A message to the role then reaches each of them: the one whose round it concerns answers, and the others leave it.
 
