@@ -35,7 +35,7 @@
    "agent": "Lux",
    "card": "commits-verify-side-by-side",
    "claimed": 1797189590.687,
-   "last_sign_minutes_ago": 6.5,
+   "last_sign_minutes_ago": 6.6,
    "machine": 1.5,
    "minutes_in_hand": 15.4,
    "minutes_left": null,
@@ -58,7 +58,7 @@
    "claimed": 1797189677.602,
    "last_sign_minutes_ago": 1.6,
    "machine": 2.1,
-   "minutes_in_hand": 13.9,
+   "minutes_in_hand": 14.0,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "at work: p8 open",
@@ -93,7 +93,7 @@
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card derived-files-are-never-held (Vale) works, unclaimed for 120 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 86 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 133 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
-  "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 132 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
+  "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 133 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 35 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 86 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 65 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
@@ -141,7 +141,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 132.7,
+   "last_sign_minutes_ago": 132.8,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -167,7 +167,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 368.1,
+   "last_sign_minutes_ago": 368.2,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -180,7 +180,7 @@
    "cards": [
     "commits-verify-side-by-side"
    ],
-   "last_sign_minutes_ago": 6.5,
+   "last_sign_minutes_ago": 6.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -219,7 +219,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 402.4,
+   "last_sign_minutes_ago": 402.5,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -295,7 +295,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 45.0,
+   "last_sign_minutes_ago": 45.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -394,14 +394,14 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "111d6d74747b05e19929a4eafd1075ae40358708",
-  "subject": "tool-sync: p8 sync pushes the board only once every object it built can be read, so a bad tree never leaves the machine"
+  "commit": "317548c0acab5b44ae09841f44b47fe4636539aa",
+  "subject": "scenario: scenarios run side by side, each in a process and a world of its own, and name their tier: push (S1, S2, S4, S5, S11) before every push, trunk (S13) with them on every trunk build, the rest nightly"
  },
  "working": [
   "Lux",
   "Quin",
   "Vale"
  ],
- "written": 1797190513.2,
- "written_at": "2026-12-13 19:35:13 UTC"
+ "written": 1797190515.3,
+ "written_at": "2026-12-13 19:35:15 UTC"
 }
