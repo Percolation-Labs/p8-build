@@ -5,7 +5,8 @@
   "types",
   "board",
   "tool-jurisdiction",
-  "watch"
+  "watch",
+  "tool-export"
  ],
  "files": [
   "core/src/board/board.ml",
@@ -27,7 +28,8 @@
   "types",
   "board",
   "tool-jurisdiction",
-  "watch"
+  "watch",
+  "tool-export"
  ],
  "title": "an agent holds the files it has open, not the whole module: p8 open takes a file lease, put or commit gives it back, and only a module's contract files are held for the module"
 }
