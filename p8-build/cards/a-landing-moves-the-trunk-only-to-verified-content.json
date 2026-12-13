@@ -1,5 +1,10 @@
 {
  "accept": "S3 and S22 in p8b scenarios (Quin's harness) hold the invariant that every trunk commit is recorded, where today a landing replays a commit as a three-way merge whose content was never verified or recorded; a planted unverified merge is refused or re-verified and recorded, quoted",
+ "contract": [],
+ "files": [
+  "tools/p8lib/delivery/following.py",
+  "tools/p8lib/delivery/replays.py"
+ ],
  "id": "a-landing-moves-the-trunk-only-to-verified-content",
  "module": "tool-delivery",
  "owner": "Lux",
