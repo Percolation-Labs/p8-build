@@ -35,9 +35,9 @@
    "agent": "Lux",
    "card": "commits-verify-side-by-side",
    "claimed": 1797189590.687,
-   "last_sign_minutes_ago": -0.0,
+   "last_sign_minutes_ago": 0.0,
    "machine": 1.5,
-   "minutes_in_hand": 8.8,
+   "minutes_in_hand": 8.9,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "M7 put (verify outside the lock, overlap rule at commit and at landing); refuse_what_is_held removed; running S13/S14/S3/S22",
@@ -50,22 +50,22 @@
     "tool-delivery",
     "tool-claim"
    ],
-   "worked": 7.3
+   "worked": 7.4
   },
   {
    "agent": "Vale",
    "card": "derived-files-are-never-held",
    "claimed": 1797189677.602,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
    "minutes_in_hand": 7.4,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "at work: p8 open",
    "of": 0,
-   "reason": "the file tools/p8lib/delivery/following.py is held by Lux",
+   "reason": null,
    "staffed": 1.5,
-   "state": "blocked",
+   "state": "working",
    "step": 0,
    "surface": [
     "tool-delivery",
@@ -87,24 +87,25 @@
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .github/workflows/p8-scenarios.yml, in the module ci, which nobody holds, unclaimed for 80 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .github/workflows/p8-scenarios.yml --agent <you>",
   "fault line: 1 need on .p8/config.json, in the module process, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 76 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
-  "fault line: 1 need on .p8/schematic.json, in the module process, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/schematic.json, in the module process, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 52 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card derived-files-are-never-held (Vale) works, unclaimed for 113 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 79 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 126 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 126 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 29 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 79 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/__init__.py, leased by Lux on card commits-verify-side-by-side, unclaimed for 58 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 58 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 113 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 134 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 79 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/following.py, leased by Lux on card commits-verify-side-by-side, unclaimed for 79 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, where card commits-verify-side-by-side (Lux) works, unclaimed for 79 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/scratch.py, leased by Vale on card derived-files-are-never-held, unclaimed for 76 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card commits-verify-side-by-side (Lux) works, unclaimed for 103 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card commits-verify-side-by-side (Lux) works, unclaimed for 107 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 109 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, leased by Quin on card agents-are-measured-in-scenarios, unclaimed for 101 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, leased by Vale on card derived-files-are-never-held, unclaimed for 126 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
+  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, leased by Vale on card derived-files-are-never-held, unclaimed for 126 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
+  "fault line: 3 agents are working and this machine can serve 2. Every wall-clock figure is 3/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 23,
@@ -127,7 +128,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 344.9,
+   "last_sign_minutes_ago": 345.0,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -151,7 +152,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 369.1,
+   "last_sign_minutes_ago": 369.2,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -164,7 +165,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 361.5,
+   "last_sign_minutes_ago": 361.6,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -177,7 +178,7 @@
    "cards": [
     "commits-verify-side-by-side"
    ],
-   "last_sign_minutes_ago": -0.0,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -190,7 +191,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 395.6,
+   "last_sign_minutes_ago": 395.7,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -203,7 +204,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 196.6,
+   "last_sign_minutes_ago": 196.7,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -255,7 +256,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 371.7,
+   "last_sign_minutes_ago": 371.8,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -305,7 +306,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 320.4,
+   "last_sign_minutes_ago": 320.5,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -316,7 +317,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 135.5,
+   "last_sign_minutes_ago": 135.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -342,11 +343,11 @@
    "cards": [
     "derived-files-are-never-held"
    ],
-   "last_sign_minutes_ago": 0.0,
-   "reason": "the file tools/p8lib/delivery/following.py is held by Lux",
+   "last_sign_minutes_ago": 0.1,
+   "reason": null,
    "role": "builder",
    "started": 1797181895.703,
-   "state": "blocked"
+   "state": "working"
   },
   {
    "agent": "Vik",
@@ -368,7 +369,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 306.6,
+   "last_sign_minutes_ago": 306.7,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -381,7 +382,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 288.0,
+   "last_sign_minutes_ago": 288.1,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -391,13 +392,14 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "d6eee4cf138aa1d068fb1217342f7127d61ca532",
-  "subject": "card: p8 open copies a file as the trunk on origin holds it, so a file whose lease another clone gave back after landing is not edited from a stale base"
+  "commit": "5f5a2dbcf9564be41e0d9705d62e36d1c24f8247",
+  "subject": "tool-claim: a commit verifies outside the trunk lock and holds it only to move the trunk, verifying again on a new tip only when what landed meets it; a landing lets the local work's verification stand the same way"
  },
  "working": [
   "Lux",
-  "Quin"
+  "Quin",
+  "Vale"
  ],
- "written": 1797190119.0,
- "written_at": "2026-12-13 19:28:39 UTC"
+ "written": 1797190121.9,
+ "written_at": "2026-12-13 19:28:41 UTC"
 }
