@@ -19,7 +19,7 @@
     "tool-sync",
     "tool-gitio"
    ],
-   "worked": 39.5
+   "worked": 39.6
   },
   {
    "agent": "Lux",
@@ -27,7 +27,7 @@
    "claimed": 1797179539.33,
    "last_sign_minutes_ago": 0.3,
    "machine": 0.7,
-   "minutes_in_hand": 14.7,
+   "minutes_in_hand": 14.8,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "committing the tracer, the check and the surface",
@@ -52,7 +52,7 @@
    "agent": "Oak",
    "card": "the-trunk-builds-in-batches",
    "machine": 0.5,
-   "minutes_ago": 0.0,
+   "minutes_ago": 0.1,
    "minutes_in_hand": 1.9,
    "staffed": 5.5,
    "state": "finished",
@@ -61,7 +61,7 @@
  ],
  "faults": [
   "fault line: the trunk commit b594226 carries Card: commit-in-seconds and the record holds no event of it, so it was made outside p8 commit or by one stopped before it was recorded. Claim the card and verify it so the record holds it: p8 verify --agent <you>",
-  "fault line: the card a-command-starts-few-gits has been in the hands of Ari for 39 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card a-command-starts-few-gits has been in the hands of Ari for 40 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card stories-declare-what-they-cover has been in the hands of Lux for 14 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -107,12 +107,12 @@
   "fault line: 1 need on tools/p8_init.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 1070 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/check/__init__.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 1059 minutes, past the 10 of flow.card_minutes. Asked by Noa, Rook, Vik. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 1053 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/parking.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 182 minutes, past the 10 of flow.card_minutes. Asked by Sky. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/parking.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 183 minutes, past the 10 of flow.card_minutes. Asked by Sky. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 120 minutes, past the 10 of flow.card_minutes. Asked by Bex. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 1070 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 4 needs on tools/p8lib/delivery/__init__.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 277 minutes, past the 10 of flow.card_minutes. Asked by Bex, Kai, Rook, Sky. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 342 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/following.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 1091 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 343 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/following.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 1092 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/surface.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 63 minutes, past the 10 of flow.card_minutes. Asked by Rue. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/verifying.py, held by Lux on card stories-declare-what-they-cover, unclaimed for 137 minutes, past the 10 of flow.card_minutes. Asked by Yan. Take it: p8 take tools/p8lib/delivery/verifying.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 212 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
@@ -168,7 +168,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 207.5,
+   "last_sign_minutes_ago": 207.6,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -181,7 +181,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 199.9,
+   "last_sign_minutes_ago": 200.0,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -207,7 +207,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 234.0,
+   "last_sign_minutes_ago": 234.1,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -220,7 +220,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 35.0,
+   "last_sign_minutes_ago": 35.1,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -259,7 +259,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 210.1,
+   "last_sign_minutes_ago": 210.2,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -296,7 +296,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 158.8,
+   "last_sign_minutes_ago": 158.9,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -348,7 +348,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 126.4,
+   "last_sign_minutes_ago": 126.5,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -366,6 +366,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797180422.4,
- "written_at": "2026-12-13 16:47:02 UTC"
+ "written": 1797180424.4,
+ "written_at": "2026-12-13 16:47:04 UTC"
 }
