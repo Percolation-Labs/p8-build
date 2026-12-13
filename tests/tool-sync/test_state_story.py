@@ -14,14 +14,14 @@ def state(origin: str) -> dict:
 
 def test_one_fetch_reads_who_is_working(tmp_path):
     """STATE-1: origin holds the whole state in one file, written in the commit of every event and by no other commit,
-    an event reaches origin whichever command made it, and p8 status says the same from local refs with no network."""
+    an event reaches origin whichever command made it, and p8 status says the same from local refs with no network. With TOOL-10, it takes the name of the agent that asks."""
     a, origin = designed(tmp_path, "store,orders", origin=True), str(tmp_path / "origin.git")
     for card, who in (("store", "Ada"), ("orders", "Bram")):
         p8(a, "claim", card, "--agent", who)
         p8(a, "progress", card, "--agent", who, "--step", "2", "--of", "4", "--note", "half way")
     p8(a, "need", "demo/orders/interface.py", "--agent", "Cal", "--why", "a count")  # no sync of its own: the tool pushes it
     kept = state(origin)
-    said = subprocess.run([sys.executable, P8, "status"], cwd=a, capture_output=True, text=True, env=dict(ENV, P8_OFFLINE="1")).stdout
+    said = subprocess.run([sys.executable, P8, "status", "--agent", "Ada"], cwd=a, capture_output=True, text=True, env=dict(ENV, P8_OFFLINE="1")).stdout
     assert "2 agents working of" in said and "the machine can serve" in said and "processors)" in said and ": Ada, Bram" in said
     assert "step 2 of 4: half way" in said and "1 unclaimed needs" in said
     assert "store: in hand " in said and "= staffed " in said and " + machine " in said and " + worked " in said  # where the minutes went

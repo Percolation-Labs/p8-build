@@ -99,6 +99,8 @@ def main() -> None:
         sp = sub.add_parser(name, help=doc.split(". ")[0], description=doc)
         for arg, kw in options:
             sp.add_argument(arg, **kw)
+        if "--agent" not in [arg for arg, _ in options]:
+            sp.add_argument("--agent", default=None, help="not needed: taken so that an agent can give its name to every command")
         sp.set_defaults(fn=fn)
     argv = sys.argv[1:]
     cut = argv.index("--") if "--" in argv else len(argv)  # what follows -- is a command for p8 try, word for word

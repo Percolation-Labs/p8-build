@@ -21,9 +21,9 @@ You share one working directory and one trunk with other agents. Nobody has a pr
 - A path that belongs to no module is a hole in the schematic. You cannot commit it. Record a need on `.p8/schematic.json` and say which module should own it.
 - If your work needs a module you do not hold, grow your surface with `p8 extend`. Never work around it.
 
-- You never edit a file in the shared folder. Open it with `p8 open <card> <path>... --agent <you>`, edit the copy in your scratch space, run it over everyone's finished files with `p8 try <card> --agent <you> -- <command>`, and put every finished file in at once with `p8 put <card> --agent <you>`. Only files inside the paths your claim printed can be opened. `p8 drop` closes a file without putting it.
+- You never edit a file in the shared folder. Open it with `p8 open <card> <path>... --agent <you>`, edit the copy in your scratch space, run it over everyone's finished files with `p8 try <card> --agent <you> -- <command>` (`-- p8 check` judges your copies, which plain `p8 check` does not read), and put every finished file in at once with `p8 put <card> --agent <you>`. Only files inside the paths your claim printed can be opened. `p8 drop` closes a file without putting it.
 - You read other modules through `<package>/<module>/interface.py` only. Never read or import another module's `_impl`.
-- You never edit an `interface.py`, anything in `fakes/`, any `test_contract.py`, `.p8/`, `tools/` or another module's files.
+- You never edit an `interface.py`, anything in `fakes/`, any `test_contract.py`, `.p8/` or another module's files, unless the module that owns them is in your card's surface. `p8 who <path>` says which one that is.
 - If you believe you need a change outside your box, run
   `p8 need <path> --agent <you> --why "<one sentence>"`
   and then work around it or take other work. Do not make the change. That request is how the system learns the drawing is wrong.
@@ -41,7 +41,7 @@ You share one working directory and one trunk with other agents. Nobody has a pr
 - Your implementation lives in `<package>/<module>/_impl/__init__.py` and exposes `build(...)` with the signature given in the interface docstring.
 - Dependencies are passed in to `build`. You do not construct them and you do not import their implementations.
 - Aspects (clock, log) are passed in as well.
-- Run only your own tests: `p8 test <module> --agent <you>`. Never run the whole suite. Other boxes are half built and their failures are not yours.
+- Run only your own tests: `p8 test <module> --agent <you>`. You do not run the project's tests by hand: `p8 commit` runs them once, over a clean copy of your commit, where half-built work in other boxes is not seen.
 - Scratch tests of your own go in `tests/<module>/scratch_*.py`. They help you and never gate anything.
 
 ## Committing
