@@ -1,4 +1,5 @@
-type t = { project : Project.t; names : string list; me : string; mark : string }
+(* unsaid: the idle spells not told yet, as the board stood at the commit beside them. A spell is a card and when it began. *)
+type t = { project : Project.t; names : string list; me : string; mark : string; told : string; mutable unsaid : string * (string * float) list }
 
 let ( let* ) = Result.bind
 let board = "refs/heads/p8-board"
@@ -7,7 +8,9 @@ let start (project : Project.t) ~names =
   let names = List.filter (( <> ) "") (List.map String.trim (String.split_on_char ',' names)) in
   let plain = String.for_all (function 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '-' | '_' -> true | _ -> false) in
   match names with
-  | me :: _ when List.for_all plain names -> Ok { project; names; me; mark = Printf.sprintf "refs/p8/watch/%s/%s" project.schematic.name me }
+  | me :: _ when List.for_all plain names ->
+      let ref_ kind = Printf.sprintf "refs/p8/%s/%s/%s" kind project.schematic.name me in
+      Ok { project; names; me; mark = ref_ "watch"; told = ref_ "idle"; unsaid = ("", []) }
   | _ -> Error "say who listens: --for <name>[,<name>...], in letters, digits, - and _"
 
 let wanted names (e : Git.event) =
@@ -16,9 +19,11 @@ let wanted names (e : Git.event) =
   let stray = List.mem "coordinator" names && spoken && (from = "supervisor" || (to_ = "" && e.kind <> "need")) in
   e.kind <> "seen" && (not (List.mem from names)) && (to_ = "all" || List.mem to_ names || stray)
 
+let one_line = String.map (fun c -> if Char.code c < 32 || Char.code c = 127 then ' ' else c)
+
 let text (e : Git.event) =
   let said = List.find_map (Jx.str_opt e.json) [ "text"; "why"; "what" ] in
-  String.map (fun c -> if Char.code c < 32 || Char.code c = 127 then ' ' else c) (Option.value said ~default:(Jx.to_line e.json))
+  one_line (Option.value said ~default:(Jx.to_line e.json))
 
 let line (e : Git.event) =
   let at = Unix.gmtime e.t and or_dash = Option.value ~default:"-" in
@@ -26,9 +31,11 @@ let line (e : Git.event) =
     (Jx.str ~default:"nobody by name" e.json "to")
     (match e.card with Some c -> " on " ^ c | None -> "") (text e)
 
-let git w args =
-  let r = Git.git w.project.repo args in
-  if r.code = 0 then Ok (String.trim r.out) else Error (String.trim (if r.err = "" then "git " ^ List.hd args ^ " failed" else r.err))
+let raw ?stdin w args =
+  let r = Proc.run ?stdin "git" ("-C" :: w.project.repo :: args) in
+  if r.code = 0 then Ok r.out else Error (String.trim (if r.err = "" then "git " ^ List.hd args ^ " failed" else r.err))
+
+let git ?stdin w args = Result.map String.trim (raw ?stdin w args)
 
 (* An empty P8_OFFLINE counts as not set, as it does in the Python tool. *)
 let shared w = Option.value (Sys.getenv_opt "P8_OFFLINE") ~default:"" = "" && Result.is_ok (git w [ "remote"; "get-url"; "origin" ])
@@ -59,12 +66,10 @@ let rec receipt ?(tries = 5) w (e : Git.event) =
   | Error _ when tries > 1 -> receipt ~tries:(tries - 1) w e
   | Error why -> Error why
 
-let look w hand =
-  let* now = tip w in
-  match (now, Git.resolve w.project.repo w.mark) with
-  | None, _ -> Ok 0
-  | Some now, Some last when now = last -> Ok 0
-  | Some now, last ->
+let messages w now hand =
+  match Git.resolve w.project.repo w.mark with
+  | Some last when now = last -> Ok 0
+  | last ->
       let* _ = have w now in
       let* found = match last with None -> Ok [] | Some last -> Git.events_since w.project.repo ~project:w.project.schematic.name ~since:last now in
       let mine = List.filter (wanted w.names) found in
@@ -73,6 +78,89 @@ let look w hand =
       let unsaid e = match receipt w e with Ok () -> () | Error why -> prerr_endline ("p8b: no receipt was written: " ^ why) in
       List.iter unsaid mine;
       Ok (List.length mine)
+
+(* The founding cards as the Python tool knows them: all up to the acceptance, then the one that cuts the first cards. *)
+let founding drawn =
+  let rec upto = function [] -> [] | "6-acceptance" :: _ -> [ "6-acceptance"; "7-first-cards" ] | id :: rest -> id :: upto rest in
+  if List.mem "6-acceptance" drawn then upto drawn else []
+
+let idle ~drawn cards =
+  let id c = Jx.str c "id" and is status c = Jx.str c "status" = status in
+  let held = List.concat_map (fun c -> Jx.strings c "surface") (List.filter (is "doing") cards) in
+  let queued c = List.exists (fun m -> List.mem m held) (Jx.strings c "surface") in
+  let to_do name = List.exists (fun c -> id c = name && not (is "done" c || is "parked" c)) cards in
+  let later = match List.filter to_do (founding drawn) with [] -> [] | _ :: later -> later in
+  List.filter (fun c -> is "open" c && not (queued c || List.mem (id c) later)) cards |> List.map id
+
+let lines text = List.filter (( <> ) "") (String.split_on_char '\n' text)
+
+(* Read at the commit origin has, because the board of this clone can be behind it. One Git process reads every card. *)
+let cards w at =
+  let* listed = git w [ "ls-tree"; "--full-tree"; "--name-only"; at; w.project.schematic.name ^ "/cards/" ] in
+  let asked = List.map (fun path -> at ^ ":" ^ path ^ "\n") (lines listed) in
+  let* said = raw ~stdin:(String.concat "" asked) w [ "cat-file"; "--batch" ] in
+  Ok (List.filter_map (fun text -> Option.bind text (fun t -> Result.to_option (Jx.parse t))) (Git.parse_batch said))
+
+(* When each of these open cards last became open: the newest commit that put the word into its file or took it out.
+   A card only redrawn while it is open goes on with the same spell. The time is the event's own, because a commit
+   replayed onto another board keeps that and not its hash. *)
+let opened w at ids =
+  let path id = Printf.sprintf "%s/cards/%s.json" w.project.schematic.name id in
+  let* log = raw w ([ "log"; "--no-renames"; "--name-only"; "--pickaxe-regex"; {|-S"status": *"open"|}; "--format=%x1e%at%x1f%b%x1f"; at; "--" ] @ List.map path ids) in
+  let change block =
+    match String.split_on_char '\x1f' block with
+    | [ at; body; files ] ->
+        let t = match Git.event_of_body body with Some e when e.t > 0. -> Some e.t | _ -> float_of_string_opt at in
+        List.filter_map (fun file -> Option.map (fun t -> (file, t)) t) (lines files)
+    | _ -> []
+  in
+  let changes = List.concat_map change (String.split_on_char '\x1e' log) in
+  Ok (List.filter_map (fun id -> Option.map (fun t -> (id, t)) (List.assoc_opt (path id) changes)) ids)
+
+let told w = Result.value (Result.bind (git w [ "cat-file"; "-p"; w.told ]) Jx.parse) ~default:`Null
+
+let unsaid_at w at =
+  let drawn = List.map (fun c -> Jx.str c "id") (Jx.list w.project.schematic.raw "cards") in
+  let* all = cards w at in
+  match idle ~drawn all with
+  | [] -> Ok []
+  | ids ->
+      let* spells = opened w at ids in
+      let told = told w in
+      Ok (List.filter (fun (id, t) -> Jx.float_opt told id <> Some t) spells)
+
+(* One spell for each card, the last one told. It is kept in this clone, because telling it is no news to anybody else. *)
+let remember w spells =
+  let before = match told w with `Assoc kept -> List.filter (fun (id, _) -> not (List.mem_assoc id spells)) kept | _ -> [] in
+  let* blob = git ~stdin:(Jx.to_line (`Assoc (before @ List.map (fun (id, t) -> (id, `Float t)) spells))) w [ "hash-object"; "-w"; "--stdin" ] in
+  git w [ "update-ref"; w.told; blob ]
+
+(* The same limit as the board's own fault lines. *)
+let limit w =
+  match Jx.int_opt (Jx.field w.project.config.raw_config "flow") "card_minutes" with Some n when n > 0 -> n | _ -> 10
+
+(* The board is read again only when it moved. Until then time alone makes a card idle, and that costs no process. *)
+let idle_cards w now at hand =
+  let* () = if fst w.unsaid = at then Ok () else Result.map (fun spells -> w.unsaid <- (at, spells)) (unsaid_at w at) in
+  let minutes t = (now -. t) /. 60. in
+  let due, later = List.partition (fun (_, t) -> minutes t > float_of_int (limit w)) (snd w.unsaid) in
+  let say (id, t) =
+    hand (one_line (Printf.sprintf "idle: the card %s has been open for %.0f minutes with nobody on it, past the %d of flow.card_minutes. Put an agent on it, or park it with p8 park %s."
+      id (Float.trunc (minutes t)) (limit w) id)) in
+  List.iter say due;
+  w.unsaid <- (at, later);
+  match if due = [] then Ok "" else remember w due with
+  | Ok _ -> Ok (List.length due)
+  | Error why -> prerr_endline ("p8b: these idle cards will be told again at the next start: " ^ why); Ok (List.length due)
+
+let look ?(now = Unix.gettimeofday ()) w hand =
+  let* at = tip w in
+  match at with
+  | None -> Ok 0
+  | Some at -> (
+      let* heard = messages w at hand in
+      if not (List.mem "coordinator" w.names) then Ok heard
+      else match idle_cards w now at hand with Ok n -> Ok (heard + n) | Error _ when heard > 0 -> Ok heard | Error why -> Error why)
 
 (* A machine that slept wakes with a connection nobody answers, and Git would wait on it for good. What a person set is kept. *)
 let give_up_dead_connections w =

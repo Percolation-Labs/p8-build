@@ -1,4 +1,4 @@
-(* Listening to the board: what is for whom, and one message from a second clone to the first through a bare origin. *)
+(* Listening to the board: what is for whom, and messages and idle cards from a second clone to the first through a bare origin. *)
 open P8core
 open Support
 
@@ -29,7 +29,8 @@ let say dir text =
   let made = run dir [ "commit-tree"; "FETCH_HEAD^{tree}"; "-p"; "FETCH_HEAD"; "-m"; "shop: sup"; "-m"; body ] in
   run dir [ "push"; "-q"; "origin"; made ^ ":refs/heads/p8-board" ] |> ignore
 
-let wake_tests () =
+(* Two clones with a bare origin between them, and a board on it. *)
+let clones use =
   let top = Filename.temp_file "p8b-watch" "" in
   Sys.remove top;
   let origin = top ^ "/origin" and here = top ^ "/here" and phone = top ^ "/phone" in
@@ -39,6 +40,10 @@ let wake_tests () =
   Proc.write_file (here ^ "/.p8/schematic.json") schematic_text;
   let first = run here [ "commit-tree"; run here [ "write-tree" ]; "-m"; "board" ] in
   run here [ "push"; "-q"; "origin"; first ^ ":refs/heads/p8-board" ] |> ignore;
+  use origin here phone;
+  ignore (Proc.run "rm" [ "-rf"; top ])
+
+let wake_tests origin here phone =
   let listener () = Result.get_ok (Watch.start (Result.get_ok (Project.load here)) ~names:"ida") in
   let heard = ref [] in
   let look () = heard := []; let n = Watch.look (listener ()) (fun l -> heard := l :: !heard) in (n, List.rev !heard) in
@@ -50,11 +55,59 @@ let wake_tests () =
   check "WCH-4 whoever wrote it finds a receipt on the board at origin" (log = "ida|shop: ida: ida has your message: two\nida|shop: ida: ida has your message: one");
   say phone "three";
   (try ignore (Watch.look (listener ()) (fun _ -> raise Exit)) with Exit -> ());
-  check "WCH-5 a message that was cut off while it was handed over comes again" (look () = (Ok 1, [ "00:00:01 note from sup to ida: three" ]));
-  ignore (Proc.run "rm" [ "-rf"; top ])
+  check "WCH-5 a message that was cut off while it was handed over comes again" (look () = (Ok 1, [ "00:00:01 note from sup to ida: three" ]))
+
+let card ?(surface = "x") id status = Printf.sprintf {|{"id": "%s", "status": "%s", "surface": ["%s"]}|} id status surface
+
+let idle_tests () =
+  let idle drawn cards = Watch.idle ~drawn (List.map (fun c -> Result.get_ok (Jx.parse c)) cards) in
+  let founding = [ "1-brief"; "2-till"; "6-acceptance"; "7-first-cards"; "till" ] in
+  check "WCH-9 a card queued behind another, parked, waiting, done or in hand is not idle, and of the founding cards only the next one is"
+    (idle [] [ card "a" "open"; card "b" "open" ~surface:"y"; card "c" "doing" ~surface:"y"; card "d" "parked"; card "e" "waiting"; card "f" "done" ] = [ "a" ]
+    && idle founding (card "1-brief" "done" :: List.map (fun id -> card id "open") (List.tl founding)) = [ "2-till"; "till" ])
+
+(* What p8 cut, claim and hand-back do on another machine: card files and one event in one commit on the board, pushed. *)
+let put dir t kind cards =
+  run dir [ "fetch"; "-q"; "origin"; "refs/heads/p8-board" ] |> ignore;
+  run dir [ "read-tree"; "FETCH_HEAD" ] |> ignore;
+  Proc.mkdir_p (dir ^ "/shop/cards");
+  List.iter (fun (id, text) -> Proc.write_file (Printf.sprintf "%s/shop/cards/%s.json" dir id) text; run dir [ "add"; "shop/cards/" ^ id ^ ".json" ] |> ignore) cards;
+  let body = Printf.sprintf {|{"t":%d.5,"kind":"%s","project":"shop","agent":"sup"}|} t kind in
+  let made = run dir [ "commit-tree"; run dir [ "write-tree" ]; "-p"; "FETCH_HEAD"; "-m"; "shop: sup"; "-m"; body ] in
+  run dir [ "push"; "-q"; "origin"; made ^ ":refs/heads/p8-board" ] |> ignore
+
+let idle_wake_tests origin here phone =
+  let start names = Result.get_ok (Watch.start (Result.get_ok (Project.load here)) ~names) in
+  let heard = ref [] in
+  let look ?(who = start "ida,coordinator") minute =
+    heard := [];
+    let n = Watch.look ~now:(float_of_int (minute * 60) +. 1.) who (fun l -> heard := l :: !heard) in
+    if n <> Ok (List.length !heard) then failwith "the count is not what was handed over";
+    List.rev !heard in
+  let told id minutes = Printf.sprintf "idle: the card %s has been open for %d minutes with nobody on it, past the 10 of flow.card_minutes. Put an agent on it, or park it with p8 park %s." id minutes id in
+  let one id status = (id, card id status ~surface:id) in
+  put phone 60 "open" [ one "a" "open"; one "b" "open"; one "c" "doing"; ("queued", card "queued" "open" ~surface:"c") ];
+  let waits = start "ida,coordinator" and board () = run origin [ "rev-parse"; "p8-board" ] in
+  let early = look ~who:waits 10 and before = board () in
+  let late = look ~who:waits 11 in
+  check "WCH-7 with no message and no move of the board, the coordinator is told in one look of every card open past the minutes, and no other listener is"
+    (early = [] && late = [ told "a" 10; told "b" 10 ] && look ~who:(start "joe") 12 = [] && look ~who:(start "joe") 12 = [] && board () = before);
+  let again = look ~who:waits 13 @ look 14 in
+  put phone 900 "rebox" [ ("a", card "a" "open" ~surface:"more") ];
+  let redrawn = look 30 in
+  put phone 1800 "claim" [ one "a" "doing" ];
+  put phone 1860 "handed_back" [ one "a" "open" ];
+  let back = look 40 in
+  (try ignore (Watch.look ~now:2461. (start "ida,coordinator") (fun _ -> raise Exit)) with Exit -> ());
+  check "WCH-8 an idle card is told of once, also after a restart and when it is redrawn, and again when it was taken and handed back"
+    (again = [] && redrawn = [] && back = [] && look 41 = [ told "a" 10 ] && look 42 = []);
+  put phone 2600 "done" [ one "c" "done" ];
+  check "WCH-9 a card that was queued is told of once nothing stands before it, with all the minutes it was open" (look 44 = [ told "queued" 43 ])
 
 let () =
   Unix.putenv "P8_OFFLINE" ""; (* the release sets it, and the origin of these tests is a folder *)
   wanted_tests ();
-  wake_tests ();
+  clones wake_tests;
+  idle_tests ();
+  clones idle_wake_tests;
   finish ()
