@@ -1,0 +1,12 @@
+{
+ "accept": "two merges within five minutes start one trunk build that covers both, shown on GitHub or by the workflow's own dry run; a planted break in the second merge of a batch is named by the trace with commit, card and agent; the runner minutes a batch costs are stated, and waiting costs no runner minutes, or as few as GitHub allows (say which)",
+ "id": "the-trunk-builds-in-batches",
+ "module": "ci",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "ci",
+  "trunk"
+ ],
+ "title": "the trunk build waits for five quiet minutes after a merge and builds the batch, and a red batch is bisected to the commit, card and agent"
+}
