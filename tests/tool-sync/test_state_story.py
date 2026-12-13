@@ -1,4 +1,4 @@
-# covers: tool-sync, tool-export, tool-record
+# covers: tool-sync, tool-export, tool-record, cli
 """Stories of the state file: the whole live state of a project in one file on the board, read with one fetch."""
 import json, os, subprocess, sys
 
@@ -44,8 +44,8 @@ def test_one_fetch_reads_who_is_working(tmp_path):
 
 
 def test_an_agent_is_working_blocked_or_a_fault(tmp_path):
-    """STATE-2: the holder of a card reads as working, as blocked on what it named, or as a fault line when nothing was
-    heard from it. Events made apart on two machines both survive a sync, and a card with its optional fields missing and
+    """STATE-7: the holder of a card reads as working, as blocked on a need it named or on a file or contract it was refused
+    while another card holds it, until it is granted another, or as a fault line when nothing was heard from it. Events made apart on two machines both survive a sync, and a card with its optional fields missing and
     no module in its surface, as a card from before surfaces is kept, still reads."""
     a, origin, b = designed(tmp_path, "store,orders", origin=True), str(tmp_path / "origin.git"), str(tmp_path / "b")
     p8(a, "sync")
@@ -53,6 +53,7 @@ def test_an_agent_is_working_blocked_or_a_fault(tmp_path):
     p8(b, "board")
     for where, card, who in ((a, "store", "Ada"), (b, "orders", "Bram")):  # each machine moves before either has synced
         assert subprocess.run([sys.executable, P8, "claim", card, "--agent", who], cwd=where, env=dict(ENV, P8_OFFLINE="1"), capture_output=True).returncode == 0
+    p8(a, "open", "store", "demo/store/_impl/__init__.py", "--agent", "Ada")
     p8(a, "sync")
     assert "dropped" not in p8(b, "sync")
     blob = subprocess.run(["git", "hash-object", "-w", "--stdin"], cwd=b, input='{"id": "old", "module": "store", "owner": "Old", "status": "doing", "surface": [], "title": "a card from before"}\n', capture_output=True, text=True).stdout.strip()
@@ -60,12 +61,16 @@ def test_an_agent_is_working_blocked_or_a_fault(tmp_path):
     out(b, "read-tree", "p8-board", GIT_INDEX_FILE=idx); out(b, "update-index", "--add", "--cacheinfo", "100644,%s,a/cards/old.json" % blob, GIT_INDEX_FILE=idx)
     old = out(b, "-c", "user.name=x", "-c", "user.email=x@x", "commit-tree", out(b, "write-tree", GIT_INDEX_FILE=idx), "-p", "p8-board", "-m", "a card from before")
     git(b, "update-ref", "refs/heads/p8-board", old)
-    p8(b, "extend", "orders", "store", "--agent", "Bram", "--why", "needs the shelf", ok=False)
+    p8(b, "extend", "orders", "store", "--agent", "Bram", "--why", "needs the shelf")  # granted: a module is where a card may work
+    refused = p8(b, "open", "orders", "demo/store/_impl/__init__.py", "--agent", "Bram", ok=False)  # the file Ada has open is hers
+    assert "held by Ada on card store" in refused and "Its lease runs out in" in refused
     kept = state(origin)
     assert {h["agent"]: h["state"] for h in kept["agents"]} == {"Ada": "working", "Bram": "blocked", "Old": "silent"}
     assert {r["agent"]: r["state"] for r in kept["roster"]} == {"Ada": "working", "Bram": "blocked", "Old": "stopped"}
-    assert [h["reason"] for h in kept["agents"] if h["agent"] == "Bram"] == ["the module store is held by Ada"]
+    assert [h["reason"] for h in kept["agents"] if h["agent"] == "Bram"] == ["the file demo/store/_impl/__init__.py is held by Ada"]
     assert any("no sign from Old for any minutes" in line for line in kept["faults"])
+    p8(b, "open", "orders", "demo/store/_impl/words.py", "--agent", "Bram")  # another file of the store is free, and Bram works on
+    assert {h["agent"]: h["state"] for h in state(origin)["agents"]}["Bram"] == "working"
 
 
 def test_every_agent_is_in_exactly_one_state(tmp_path):
@@ -87,7 +92,9 @@ def test_every_agent_is_in_exactly_one_state(tmp_path):
     for who, role in (("Ada", "builder"), ("Bram", "builder"), ("coord2", "coordinator"), ("Dee", "builder")):
         p8(a, "roster", "--agent", who, "--role", role, "--at", "local")
     p8(a, "claim", "store", "--agent", "Ada"); p8(a, "claim", "orders", "--agent", "Bram")
-    p8(a, "extend", "orders", "store", "--agent", "Bram", "--why", "needs the shelf", ok=False)
+    p8(a, "open", "store", "demo/store/_impl/__init__.py", "--agent", "Ada")
+    p8(a, "extend", "orders", "store", "--agent", "Bram", "--why", "needs the shelf")
+    p8(a, "open", "orders", "demo/store/_impl/__init__.py", "--agent", "Bram", ok=False)
     p8(a, "roster", "--agent", "Bo", "--was", "Bram")  # renamed with a card in hand, which stays in the old name
     p8(a, "roster", "--agent", "Toby", "--was", "coord2")
     for who in ("Dee", "Eve", "Toby"):  # each closed a card: Eve never announced herself, and a coordinator's work is no card
