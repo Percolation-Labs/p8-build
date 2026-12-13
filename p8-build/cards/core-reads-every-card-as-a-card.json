@@ -1,0 +1,14 @@
+{
+ "accept": "once the parked card trickle is repaired (or the type says how a card with no surface reads, which STATE-2's planted card also needs), Board.cards_at, Lease.holds and the watch's idle cards take Card_types.card; on p8-build every card reads (N read, N byte for byte, 0 refused); with p8b built, the stories pass; and p8b watch receipts carry state.json like every other board commit",
+ "id": "core-reads-every-card-as-a-card",
+ "module": "board",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "board",
+  "cli",
+  "watch",
+  "lease"
+ ],
+ "title": "the core reads every card on the board through the global type Card, and a card that is not one is named, never taken for one that holds nothing"
+}
