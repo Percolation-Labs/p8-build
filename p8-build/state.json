@@ -22,27 +22,6 @@
    "worked": 11.7
   },
   {
-   "agent": "Toby",
-   "card": "release-0-0-13",
-   "claimed": 1797178713.517,
-   "last_sign_minutes_ago": 0.0,
-   "machine": 0.0,
-   "minutes_in_hand": 0.7,
-   "minutes_left": null,
-   "module": "ci",
-   "note": "at work: p8 open",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "ci",
-    "process"
-   ],
-   "worked": 0.6
-  },
-  {
    "agent": "Ned",
    "card": "the-board-has-a-cap",
    "machine": 0.3,
@@ -51,20 +30,31 @@
    "staffed": 312.5,
    "state": "finished",
    "worked": 2.8
+  },
+  {
+   "agent": "Toby",
+   "card": "release-0-0-13",
+   "machine": 0.0,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 0.7,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 0.6
   }
  ],
  "faults": [
   "fault line: the trunk commit b594226 carries Card: commit-in-seconds and the record holds no event of it, so it was made outside p8 commit or by one stopped before it was recorded. Claim the card and verify it so the record holds it: p8 verify --agent <you>",
   "fault line: the card a-command-starts-few-gits has been in the hands of Ari for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-card-can-release-a-module is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card commit-in-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card stories-cost-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 6 needs on no named file, in no module, unclaimed for 1473 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, Vik, trial-paths.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 1070 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/rules.json, held by Toby on card release-0-0-13, unclaimed for 1368 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 3 needs on .p8/schematic.json, held by Toby on card release-0-0-13, unclaimed for 1274 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 2 needs on .p8/rules.json, in the module process, which nobody holds, unclaimed for 1368 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 3 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 1274 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 244 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take core/README.md --agent <you>",
   "fault line: 2 needs on core/packs/python/pack.py, in the module pack, which nobody holds, unclaimed for 228 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take core/packs/python/pack.py --agent <you>",
   "fault line: 1 need on core/site/replay.js, in the module site, which nobody holds, unclaimed for 181 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/site/replay.js --agent <you>",
@@ -125,6 +115,7 @@
  },
  "open_unheld": [
   "a-card-can-release-a-module",
+  "commit-in-seconds",
   "reading-output-means-handling-failure",
   "stories-cost-seconds",
   "the-tool-judges-its-own-modules",
@@ -280,9 +271,7 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [
-    "release-0-0-13"
-   ],
+   "cards": [],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
@@ -344,6 +333,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797178753.8,
- "written_at": "2026-12-13 16:19:13 UTC"
+ "written": 1797178754.0,
+ "written_at": "2026-12-13 16:19:14 UTC"
 }
