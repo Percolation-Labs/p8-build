@@ -1,0 +1,13 @@
+{
+ "accept": "testing.delivery_budget_secs (default 120) is declared and stated in skills/settings.md; p8 verify and p8 pr are weighed against it and p8 commit against testing.local_budget_secs; a delivery of 100 s passes and one of 130 s is refused, shown in a scratch project",
+ "id": "pushes-have-their-own-budget",
+ "module": "tool-settings",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "tool-settings",
+  "tool-delivery",
+  "skills"
+ ],
+ "title": "a delivery has its own budget of two minutes of processor time, as the supervisor set, apart from the commit budget"
+}
