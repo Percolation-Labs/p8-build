@@ -74,26 +74,6 @@
    "worked": 27.6
   },
   {
-   "agent": "Toby",
-   "card": "the-acceptance-puts-its-files",
-   "claimed": 1797166420.881,
-   "last_sign_minutes_ago": 0.0,
-   "machine": 1.0,
-   "minutes_in_hand": 2.7,
-   "minutes_left": null,
-   "module": "ci",
-   "note": null,
-   "of": null,
-   "reason": null,
-   "staffed": 0.1,
-   "state": "working",
-   "step": null,
-   "surface": [
-    "ci"
-   ],
-   "worked": 1.8
-  },
-  {
    "agent": "Cal",
    "card": "caps-judge-ocaml",
    "machine": 4.1,
@@ -132,6 +112,16 @@
    "staffed": 0.7,
    "state": "finished",
    "worked": 26.9
+  },
+  {
+   "agent": "Toby",
+   "card": "the-acceptance-puts-its-files",
+   "machine": 1.0,
+   "minutes_ago": -0.0,
+   "minutes_in_hand": 2.7,
+   "staffed": 0.1,
+   "state": "finished",
+   "worked": 1.8
   },
   {
    "agent": "Uri",
@@ -321,10 +311,8 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [
-    "the-acceptance-puts-its-files"
-   ],
-   "last_sign_minutes_ago": 0.0,
+   "cards": [],
+   "last_sign_minutes_ago": -0.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -358,6 +346,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797166584.9,
- "written_at": "2026-12-13 12:56:24 UTC"
+ "written": 1797166585.0,
+ "written_at": "2026-12-13 12:56:25 UTC"
 }
