@@ -4,9 +4,9 @@
    "agent": "Quin",
    "card": "a-backlog-is-not-a-slow-change",
    "claimed": 1797191528.264,
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.5,
    "machine": 0.0,
-   "minutes_in_hand": 2.1,
+   "minutes_in_hand": 2.3,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "at work: p8 open",
@@ -18,15 +18,15 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 2.1
+   "worked": 2.3
   },
   {
    "agent": "Lux",
    "card": "a-quiet-holder-is-stopped",
    "claimed": 1797191387.828,
-   "last_sign_minutes_ago": 3.3,
+   "last_sign_minutes_ago": 3.5,
    "machine": 0.0,
-   "minutes_in_hand": 4.4,
+   "minutes_in_hand": 4.6,
    "minutes_left": null,
    "module": "lease",
    "note": "at work: p8 open",
@@ -45,15 +45,15 @@
     "site",
     "tool-export"
    ],
-   "worked": 4.4
+   "worked": 4.6
   },
   {
    "agent": "Wren",
    "card": "an-open-starts-from-the-trunk",
    "claimed": 1797190872.945,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.2,
    "machine": 0.0,
-   "minutes_in_hand": 13.0,
+   "minutes_in_hand": 13.2,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "put; S4 extra-refusal postmortem run queued on heavy.lock behind a full suite",
@@ -67,15 +67,15 @@
     "tool-sync",
     "cli"
    ],
-   "worked": 13.0
+   "worked": 13.2
   },
   {
    "agent": "Wren",
    "card": "derived-files-are-never-held",
    "claimed": 1797190642.027,
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 1.2,
    "machine": 3.1,
-   "minutes_in_hand": 16.9,
+   "minutes_in_hand": 17.1,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -92,15 +92,15 @@
     "scenario",
     "tool-jurisdiction"
    ],
-   "worked": 13.8
+   "worked": 14.0
   },
   {
    "agent": "Quin",
    "card": "nightly-scenarios",
    "claimed": 1797191311.086,
-   "last_sign_minutes_ago": 2.3,
+   "last_sign_minutes_ago": 2.5,
    "machine": 0.0,
-   "minutes_in_hand": 5.7,
+   "minutes_in_hand": 5.9,
    "minutes_left": null,
    "module": "ci",
    "note": null,
@@ -112,12 +112,12 @@
    "surface": [
     "ci"
    ],
-   "worked": 5.7
+   "worked": 5.9
   }
  ],
  "faults": [
   "fault line: the card an-open-starts-from-the-trunk has been in the hands of Wren for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card derived-files-are-never-held has been in the hands of Wren for 16 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card derived-files-are-never-held has been in the hands of Wren for 17 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card every-machine-check-is-seen-to-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -130,8 +130,8 @@
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card a-quiet-holder-is-stopped (Lux) works, unclaimed for 105 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, leased by Wren on card derived-files-are-never-held, unclaimed for 18 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 152 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
-  "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 151 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
-  "fault line: 1 need on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card a-quiet-holder-is-stopped (Lux) works, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
+  "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 152 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
+  "fault line: 1 need on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card a-quiet-holder-is-stopped (Lux) works, unclaimed for 55 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 105 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, leased by Lux on card a-quiet-holder-is-stopped, unclaimed for 84 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-quiet-holder-is-stopped (Lux) works, unclaimed for 139 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
@@ -143,11 +143,11 @@
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card a-backlog-is-not-a-slow-change (Quin) works, unclaimed for 133 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, where card a-quiet-holder-is-stopped (Lux) works, unclaimed for 135 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 127 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, where card derived-files-are-never-held (Wren) works, unclaimed for 151 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
+  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, where card derived-files-are-never-held (Wren) works, unclaimed for 152 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 26,
-  "oldest_minutes": 159.7
+  "oldest_minutes": 159.9
  },
  "open_unheld": [
   "every-machine-check-is-seen-to-fail",
@@ -166,7 +166,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 370.5,
+   "last_sign_minutes_ago": 370.7,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -177,7 +177,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 151.7,
+   "last_sign_minutes_ago": 151.9,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -190,7 +190,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 394.7,
+   "last_sign_minutes_ago": 394.9,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -203,7 +203,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 387.1,
+   "last_sign_minutes_ago": 387.3,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -216,7 +216,7 @@
    "cards": [
     "a-quiet-holder-is-stopped"
    ],
-   "last_sign_minutes_ago": 3.3,
+   "last_sign_minutes_ago": 3.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -229,7 +229,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 421.2,
+   "last_sign_minutes_ago": 421.4,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -242,7 +242,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 222.2,
+   "last_sign_minutes_ago": 222.4,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -255,7 +255,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 421.5,
+   "last_sign_minutes_ago": 421.7,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -268,7 +268,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 141.0,
+   "last_sign_minutes_ago": 141.2,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -281,7 +281,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 163.7,
+   "last_sign_minutes_ago": 163.9,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -294,7 +294,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 397.3,
+   "last_sign_minutes_ago": 397.5,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -308,7 +308,7 @@
     "a-backlog-is-not-a-slow-change",
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.5,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -321,7 +321,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 356.3,
+   "last_sign_minutes_ago": 356.5,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -332,7 +332,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 64.1,
+   "last_sign_minutes_ago": 64.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -345,7 +345,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 346.0,
+   "last_sign_minutes_ago": 346.2,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -356,7 +356,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 161.1,
+   "last_sign_minutes_ago": 161.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -369,7 +369,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 82.8,
+   "last_sign_minutes_ago": 83.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -380,7 +380,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 17.8,
+   "last_sign_minutes_ago": 18.0,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -393,7 +393,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 321.5,
+   "last_sign_minutes_ago": 321.7,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -406,7 +406,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 332.2,
+   "last_sign_minutes_ago": 332.4,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -420,7 +420,7 @@
     "an-open-starts-from-the-trunk",
     "derived-files-are-never-held"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.2,
    "reason": null,
    "role": null,
    "started": null,
@@ -433,7 +433,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 313.6,
+   "last_sign_minutes_ago": 313.8,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -443,13 +443,13 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "bbf66e664e67332ee3d11ad8a9457978982b65ad",
-  "subject": "card: a delivery is not refused for the sum of its backlog's tests: testing.local_budget_secs judges a commit's own owed tests, and the per-story budget judges every run"
+  "commit": "c80c1685a96e612bc51ed284d7f2ef2d18391845",
+  "subject": "card: a card is queued only behind a card in play that holds a contract it was cut with, never behind a module in play; and p8 need names a leased file's holder as the lease decides it"
  },
  "working": [
   "Quin",
   "Wren"
  ],
- "written": 1797191654.2,
- "written_at": "2026-12-13 19:54:14 UTC"
+ "written": 1797191665.7,
+ "written_at": "2026-12-13 19:54:25 UTC"
 }
