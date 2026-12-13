@@ -29,28 +29,6 @@
   },
   {
    "agent": "Wren",
-   "card": "an-open-starts-from-the-trunk",
-   "claimed": 1797190872.945,
-   "last_sign_minutes_ago": 1.6,
-   "machine": 0.6,
-   "minutes_in_hand": 29.0,
-   "minutes_left": null,
-   "module": "tool-delivery",
-   "note": "committing; clean-clone core stages passed, S21 both land 4/4",
-   "of": 4,
-   "reason": null,
-   "staffed": 21.3,
-   "state": "working",
-   "step": 4,
-   "surface": [
-    "tool-delivery",
-    "tool-sync",
-    "cli"
-   ],
-   "worked": 28.4
-  },
-  {
-   "agent": "Wren",
    "card": "cut-queues-on-contract-overlap",
    "claimed": 1797191672.535,
    "last_sign_minutes_ago": 4.2,
@@ -92,10 +70,10 @@
   }
  ],
  "faults": [
-  "fault line: the card an-open-starts-from-the-trunk has been in the hands of Wren for 29 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card cut-queues-on-contract-overlap has been in the hands of Wren for 15 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card every-machine-check-is-seen-to-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card shared-files-merge-by-entry is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -112,10 +90,10 @@
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-quiet-holder-is-stopped (Moss) works, unclaimed for 155 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, leased by Moss on card a-quiet-holder-is-stopped, unclaimed for 175 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card a-quiet-holder-is-stopped (Moss) works, unclaimed for 121 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card an-open-starts-from-the-trunk (Wren) works, unclaimed for 121 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card an-open-starts-from-the-trunk (Wren) works, unclaimed for 117 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card an-open-starts-from-the-trunk (Wren) works, unclaimed for 144 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card an-open-starts-from-the-trunk (Wren) works, unclaimed for 149 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 121 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 117 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, which nobody holds, unclaimed for 144 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 149 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, where card a-quiet-holder-is-stopped (Moss) works, unclaimed for 151 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 143 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 167 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
@@ -123,11 +101,12 @@
  ],
  "needs_unclaimed": {
   "count": 26,
-  "oldest_minutes": 175.6
+  "oldest_minutes": 175.7
  },
  "open_unheld": [
   "every-machine-check-is-seen-to-fail",
   "reading-output-means-handling-failure",
+  "shared-files-merge-by-entry",
   "the-tool-judges-its-own-modules",
   "the-trunk-stage-takes-seconds",
   "trunk-reads-results"
@@ -231,7 +210,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 437.4,
+   "last_sign_minutes_ago": 437.5,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -392,10 +371,9 @@
    "aliases": [],
    "at": null,
    "cards": [
-    "an-open-starts-from-the-trunk",
     "cut-queues-on-contract-overlap"
    ],
-   "last_sign_minutes_ago": 1.6,
+   "last_sign_minutes_ago": 4.2,
    "reason": null,
    "role": null,
    "started": null,
@@ -426,6 +404,6 @@
   "Rook",
   "Wren"
  ],
- "written": 1797192613.1,
+ "written": 1797192613.4,
  "written_at": "2026-12-13 20:10:13 UTC"
 }
