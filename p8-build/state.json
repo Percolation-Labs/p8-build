@@ -1,12 +1,35 @@
 {
  "agents": [
   {
+   "agent": "Juno",
+   "card": "contract-deltas-with-stubs",
+   "claimed": 1797198014.393,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "tool-claim",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 140.4,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "tool-claim",
+    "tool-delivery",
+    "lease",
+    "cli"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "Iris",
    "card": "events-wake-waiters",
    "claimed": 1797195878.024,
-   "last_sign_minutes_ago": 1.3,
+   "last_sign_minutes_ago": 1.5,
    "machine": 2.0,
-   "minutes_in_hand": 35.5,
+   "minutes_in_hand": 35.6,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "p8b scenarios running",
@@ -22,7 +45,7 @@
     "scenario",
     "tool-delivery"
    ],
-   "worked": 33.4
+   "worked": 33.6
   }
  ],
  "faults": [
@@ -31,7 +54,6 @@
   "fault line: the card a-command-starts-few-gits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-need-closes-on-the-commit-that-answered-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card commit-in-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card contract-deltas-with-stubs is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card every-machine-check-is-seen-to-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card hot-files-shrink is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -44,39 +66,38 @@
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/config.json, in the module process, which nobody holds, unclaimed for 207 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 183 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card events-wake-waiters (Iris) works, unclaimed for 245 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
-  "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 211 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
+  "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card contract-deltas-with-stubs (Juno) works, unclaimed for 245 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
+  "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card contract-deltas-with-stubs (Juno) works, unclaimed for 211 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 87 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
-  "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, where card events-wake-waiters (Iris) works, unclaimed for 123 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
+  "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, where card events-wake-waiters (Iris) works, unclaimed for 124 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, where card events-wake-waiters (Iris) works, unclaimed for 89 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
-  "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 257 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
+  "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 258 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 257 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
-  "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card events-wake-waiters (Iris) works, unclaimed for 160 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
+  "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card contract-deltas-with-stubs (Juno) works, unclaimed for 160 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 211 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card events-wake-waiters (Iris) works, unclaimed for 190 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card events-wake-waiters (Iris) works, unclaimed for 245 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, where card events-wake-waiters (Iris) works, unclaimed for 58 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, where card events-wake-waiters (Iris) works, unclaimed for 56 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card events-wake-waiters (Iris) works, unclaimed for 265 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card events-wake-waiters (Iris) works, unclaimed for 211 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card events-wake-waiters (Iris) works, unclaimed for 211 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card events-wake-waiters (Iris) works, unclaimed for 207 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card events-wake-waiters (Iris) works, unclaimed for 234 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card events-wake-waiters (Iris) works, unclaimed for 239 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card contract-deltas-with-stubs (Juno) works, unclaimed for 190 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card contract-deltas-with-stubs (Juno) works, unclaimed for 245 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, where card contract-deltas-with-stubs (Juno) works, unclaimed for 58 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, where card contract-deltas-with-stubs (Juno) works, unclaimed for 56 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card contract-deltas-with-stubs (Juno) works, unclaimed for 265 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card contract-deltas-with-stubs (Juno) works, unclaimed for 211 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card contract-deltas-with-stubs (Juno) works, unclaimed for 211 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card contract-deltas-with-stubs (Juno) works, unclaimed for 207 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card contract-deltas-with-stubs (Juno) works, unclaimed for 234 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card contract-deltas-with-stubs (Juno) works, unclaimed for 239 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 241 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 232 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 233 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 257 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 34,
-  "oldest_minutes": 265.5
+  "oldest_minutes": 265.7
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
   "a-command-starts-few-gits",
   "a-need-closes-on-the-commit-that-answered-it",
   "commit-in-seconds",
-  "contract-deltas-with-stubs",
   "every-machine-check-is-seen-to-fail",
   "hot-files-shrink",
   "reading-output-means-handling-failure",
@@ -98,7 +119,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 476.4,
+   "last_sign_minutes_ago": 476.5,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -109,7 +130,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 257.6,
+   "last_sign_minutes_ago": 257.7,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -122,7 +143,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 500.6,
+   "last_sign_minutes_ago": 500.7,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -135,7 +156,20 @@
    "cards": [
     "events-wake-waiters"
    ],
-   "last_sign_minutes_ago": 1.3,
+   "last_sign_minutes_ago": 1.5,
+   "reason": null,
+   "role": null,
+   "started": null,
+   "state": "working"
+  },
+  {
+   "agent": "Juno",
+   "aliases": [],
+   "at": null,
+   "cards": [
+    "contract-deltas-with-stubs"
+   ],
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -148,7 +182,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 493.0,
+   "last_sign_minutes_ago": 493.1,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -161,7 +195,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 527.1,
+   "last_sign_minutes_ago": 527.2,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -174,7 +208,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 328.1,
+   "last_sign_minutes_ago": 328.2,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -187,7 +221,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 527.3,
+   "last_sign_minutes_ago": 527.5,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -200,7 +234,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 246.9,
+   "last_sign_minutes_ago": 247.0,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -213,7 +247,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 269.5,
+   "last_sign_minutes_ago": 269.7,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -226,7 +260,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 503.2,
+   "last_sign_minutes_ago": 503.3,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -239,7 +273,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 95.0,
+   "last_sign_minutes_ago": 95.1,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -252,7 +286,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 462.2,
+   "last_sign_minutes_ago": 462.3,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -263,7 +297,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 87.8,
+   "last_sign_minutes_ago": 87.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -276,7 +310,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 451.9,
+   "last_sign_minutes_ago": 452.0,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -287,7 +321,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 267.0,
+   "last_sign_minutes_ago": 267.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -300,7 +334,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 16.4,
+   "last_sign_minutes_ago": 16.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -311,7 +345,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 123.7,
+   "last_sign_minutes_ago": 123.8,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -324,7 +358,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 427.4,
+   "last_sign_minutes_ago": 427.5,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -337,7 +371,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 438.1,
+   "last_sign_minutes_ago": 438.2,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -350,7 +384,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 419.5,
+   "last_sign_minutes_ago": 419.6,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -364,8 +398,9 @@
   "subject": "tool-claim: the claim story is two files, the box and how a commit reaches the trunk, so each stays well inside testing.story_budget_secs"
  },
  "working": [
-  "Iris"
+  "Iris",
+  "Juno"
  ],
- "written": 1797198006.7,
- "written_at": "2026-12-13 21:40:06 UTC"
+ "written": 1797198014.6,
+ "written_at": "2026-12-13 21:40:14 UTC"
 }
