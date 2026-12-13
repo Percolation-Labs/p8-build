@@ -1025,16 +1025,6 @@
    "accept": "behaviour is unchanged: Pia's acceptance (two clones, OCaml and Python events both reach origin, one winner of ten racing claims, card bytes equal to Python's) passes again, quoted; no magic hash, no tuple of anonymous strings and no loose JSON crosses a function boundary in core/src/board"
   },
   {
-   "id": "put-asks-the-lease",
-   "module": "tool-delivery",
-   "title": "p8 put asks the same lease decision as claim and extend, so a quiet holder gives up what it held on every path",
-   "surface": [
-    "tool-delivery",
-    "cli"
-   ],
-   "accept": "two clones, flow.lease_minutes 1: agent A holds module m and goes silent; agent B, whose card already holds a file it put under m's neighbour, runs p8 put on a file in m and gets the module on that one ask, with A's card closed or handed back as Lease decides"
-  },
-  {
    "id": "git-speaks-types",
    "module": "git",
    "title": "the Git module hands out types, not strings and loose JSON: an event's kind is a variant, a failed read is an error and never an empty history",
@@ -1042,15 +1032,6 @@
     "git"
    ],
    "accept": "every caller of Git in core builds and its tests pass unchanged in behaviour; Vee's need on core/src/git/git.ml is answered; a log that Git fails to read is reported as an error by the stage that asked, shown by a test that points a stage at a broken repository"
-  },
-  {
-   "id": "caps-judge-ocaml",
-   "module": "tool-check",
-   "title": "p8 check measures OCaml functions against the 40-line and 10-branch caps, as it does Python's",
-   "surface": [
-    "tool-check"
-   ],
-   "accept": "a scratch OCaml function of 41 lines, and one of 11 branches, are each named by p8 check with file and function; the core as it stands passes or every breach is named"
   },
   {
    "id": "working-renews-the-lease",
@@ -1082,6 +1063,17 @@
     "ci"
    ],
    "accept": "with verify.mode lucky, a planted break that only the full suite catches reaches the trunk; the trunk build names the commit, card and agent, counts it as an escape, and after the configured number of escapes in the window (default 2 in 24 hours) or a red trunk older than its limit, sets the mode one step stricter, records why on the board and wakes the coordinator; p8 status shows the mode, the escapes and the time since the trunk was last green"
+  },
+  {
+   "id": "edges-have-kinds",
+   "module": "process",
+   "title": "the schematic's edges have kinds (data flow, shared state, invocation, sequence) and every data flow names a globally defined type, so the check judges every crossing and not only imports",
+   "surface": [
+    "process",
+    "tool-check",
+    "pack"
+   ],
+   "accept": "the schematic of p8-build declares its real crossings with kinds, including Python running p8b, the board's card and event shapes, the p8-board and p8-now refs and the settings both tools read; one global place defines those types once and both the OCaml and the Python side use types generated from it, with no hand-written JSON at the boundary; p8 check names an undeclared crossing of each kind it can see, shown on a scratch project; culture (style, format, toolchain) is stated in the manifesto and is not an edge"
   }
  ]
 }
