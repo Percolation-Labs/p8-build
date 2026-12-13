@@ -62,8 +62,8 @@ def usable(package: str, mods: list[str]) -> None:
 def arguments(argv: list[str]) -> tuple[str, str, list[str], bool]:
     """The folder, the package, the modules asked for and whether they are added to a project started from a name
     alone. Stops on a name that cannot be used and on a project that already has its modules."""
-    ap = argparse.ArgumentParser(prog="p8 init", description="Make a project. With DIR alone its board opens with the six founding cards, "
-                                 "and the modules are added at the fourth with: p8 init DIR --modules a,b,c")
+    ap = argparse.ArgumentParser(prog="p8 init", description="Make a project. With DIR alone its board opens with the founding cards, "
+                                 "and the modules are added at the card 4-schematic with: p8 init DIR --modules a,b,c")
     ap.add_argument("dir")
     ap.add_argument("--package", help="the name of the code package. Without it, the name of the folder")
     ap.add_argument("--modules", default="", help="comma separated, for example store,orders,api")
@@ -119,7 +119,7 @@ def built_modules(package: str, pre: dict[str, str]) -> list[dict[str, object]]:
 
 
 def draft_schematic(project: str, package: str, pre: dict[str, str]) -> dict[str, object]:
-    """With modules, one building card for each. From a name alone, the six founding cards."""
+    """With modules, one building card for each. From a name alone, the founding cards."""
     cards = [{"id": m, "module": m, "title": "Build %s" % m, "surface": [m]} for m in pre]
     return {
         "name": project, "package": package, "about": ABOUT.replace("{pkg}", package),
@@ -255,7 +255,7 @@ def main(argv: list[str]) -> None:
     if mods:
         print("next: fill in the contracts under %s/, add the arrows to .p8/schematic.json, then commit the design." % package)
     else:
-        print("next: p8 board lists the seven founding cards, in order. Start with: p8 claim 1-brief --agent <your name>")
+        print("next: p8 board lists the founding cards, in order. Start with: p8 claim 1-brief --agent <your name>")
         print("      The claim prints what the card says: what to do, its rule and what closes it.")
     for line in missing_on_this_machine(carried):
         print(line)
