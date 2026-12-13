@@ -1,8 +1,18 @@
 {
  "accept": "S8 passes in p8b scenarios with every invariant: three agents each regenerate one derived file in one module and all three land with no refusal and no block",
+ "contract": [],
  "extended": [
   "scenario",
   "tool-jurisdiction"
+ ],
+ "files": [
+  "core/scenarios/s08-derived-files.scn",
+  "core/src/scenario/scenario.ml",
+  "core/src/scenario/scenario.mli",
+  "core/src/scenario/scenario_world.ml",
+  "tools/p8lib/delivery/derived.py",
+  "tools/p8lib/delivery/scratch.py",
+  "tools/p8lib/jurisdiction/__init__.py"
  ],
  "id": "derived-files-are-never-held",
  "module": "tool-delivery",
