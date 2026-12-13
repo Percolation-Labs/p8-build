@@ -11,18 +11,21 @@ Run `p8 settings` before you start. It prints every setting, its value, what it 
 - `testing.mode`, default `after-interfaces`. See `testing.md`. The other value is `as-you-go`. A contract and a gating test belong to their module: the holder of a card on that module may change them, and nobody else.
 - `testing.cap_per_surface`, default `6`.
 - `testing.local_budget_secs`, default `60`. The project's tests must run locally inside it.
-- `verify.commands`, default the Python tests. What verification runs, each command in a clean copy of the committed work.
+- `verify.commands`, default `["python3 -B -m pytest -q -p no:cacheprovider tests"]`, the Python tests. What verification runs, each command in a clean copy of the committed work.
 - `verify.on_commit`, default `true`. `p8 commit` checks every commit from a clean copy and takes it back if that fails.
-- `edit.in_place`, default `refuse`. A commit takes only files that were put with `p8 put`. The other value is `flag`: a file changed in the shared folder is a fault line on the board and its holder's commit takes it anyway.
+- `edit.in_place`, default `flag`. A file changed in the shared folder is a fault line on the board and its holder's commit takes it anyway. The other value is `refuse`: a commit takes only files that were put with `p8 put`.
 - `quality.typed`, default `true`; `quality.max_function_lines`, default `40`; `quality.max_branches`, default `10`. See `code-quality.md`.
 - `quality.max_file_lines`, default `300`. The longest any text file may be.
 - `quality.uncapped_kinds`, default `["json", "lock"]`. The kinds of file that cap leaves out, from a closed list.
 - `verification.agent`, default `true`. See `verifier.md`. When `false`, no verifier is started.
+- `flow.agents`, default the number of processors. How many agents may work at once, read from the machine when the project is made.
 - `flow.card_minutes`, default `10`. How long a card may stay in hand and a need may wait. `p8 board` prints a fault line past it.
+- `flow.lease_minutes`, default `25`. How long an agent may be silent before the next one may take the modules its card holds.
 - `process.max_rules`, default `25`; `process.max_skills`, default `12`; `process.max_skill_lines`, default `60`; `process.max_philosophy_lines`, default `100`. The caps on the process itself.
 
 ## Rules
 
+- The defaults above are the ones a new project starts with. A story compares each with the file `p8 init` writes, so change a default here and in the tool together.
 - `p8 set` writes `.p8/config.json` the way every other change is written: it is put, so the project's own refusal of an edit made in place never stops a settings card.
 - The tool's settings module is the one reader of `.p8/config.json`. Code asks it for a value and gets the default when the file is silent. Nothing else reads the file.
 - A setting is a decision, so it is changed the way every decision is made: never wait. When a choice is unclear and a team could differ on it, take the sensible default with `p8 set <key> <value>`, commit the file with the reasoning and the evidence in the message, and flag that it was unclear so the daily review settles it. A setting the supervisor has already decided is theirs, and an agent that disagrees with one records a need rather than changing it.

@@ -1,12 +1,29 @@
 """The story of the whole tool: a new developer starts a project and an agent can work in it."""
-import ast, os, re, shutil, subprocess, sys
+import ast, json, os, re, shutil, subprocess, sys
 
 from story_kit import ENV, P8, designed, git, p8, run, schematic, status
 
 
+def settings_written(root: str) -> dict[str, str]:
+    """Every setting in the file p8 init wrote, with its value as JSON."""
+    with open(os.path.join(root, ".p8", "config.json")) as f:
+        return {"%s.%s" % (group, name): json.dumps(value) for group, held in json.load(f).items() for name, value in held.items()}
+
+
+def settings_stated(root: str) -> dict[str, str]:
+    """Every setting the project's own copy of the settings skill lists, with the default it states as JSON. A value
+    written as a bare word is a string. The number of processors is the one default said in words: it is the machine's."""
+    with open(os.path.join(root, ".p8", "skills", "settings.md")) as f:
+        listed = re.findall(r"`(\w+\.\w+)`, default (?:`([^`]+)`|(the number of processors))", f.read())
+    cores = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count()
+    return {key: str(cores) if words else value if re.match(r"[\[\d]|true$|false$", value) else json.dumps(value) for key, value, words in listed}
+
+
 def test_a_new_project_is_ready_for_an_agent(tmp_path):
-    """STORY-1, STORY-2: after init, which never overwrites a project, an agent can claim a card, build inside its box, commit and close the card."""
+    """STORY-1, STORY-2: after init, which never overwrites a project, an agent can claim a card, build inside its box, commit and close the card.
+    SET-10: it starts with every setting at the default its settings skill states."""
     root = designed(tmp_path, "store,orders")
+    assert settings_written(root) == settings_stated(root)  # SET-10: a setting the skill leaves out is a difference too
     again = run(str(tmp_path), "init", root, "--package", "demo", "--modules", "store,orders")
     assert again.returncode != 0 and "is already a project" in again.stderr  # STORY-2: refused by the rule, not by a crash
     assert "open" in p8(root, "board")
