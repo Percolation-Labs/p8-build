@@ -4,8 +4,10 @@ open Support
 
 let git_tests () =
   let log = "abc\x1fStock\x1f100\x1fstock: one\n\nClause: STK-1: one\n\x1e\ndef\x1fp8\x1f200\x1fshop: x\n\n{\"kind\": \"claim\", \"t\": 1.5, \"agent\": \"Stock\", \"card\": \"stock\", \"project\": \"shop\"}\n\x1e\n" in
-  let commits = Git.parse_log log in
-  check "a log is split into commits" (List.map (fun (c : Git.commit) -> (c.sha, c.author, c.time)) commits = [ ("abc", "Stock", 100.); ("def", "p8", 200.) ]);
+  let commits = Result.value (Git.parse_log log) ~default:[] in
+  check "a log is split into commits, and a commit with no time it can read is an error"
+    (List.map (fun (c : Git.commit) -> (c.sha, c.author, c.time)) commits = [ ("abc", "Stock", 100.); ("def", "p8", 200.) ]
+    && Result.is_error (Git.parse_log "abc\x1fStock\x1fsoon\x1fone\n\x1e\n"));
   (match Git.parse_event "{\"kind\": \"claim\", \"t\": 1.5, \"agent\": \"Stock\", \"card\": \"stock\"}\n" with
   | Ok e -> check "a board event is read from a commit body" (e.kind = Git.Claim && e.t = 1.5 && e.agent = Some "Stock" && e.card = Some "stock")
   | Error m -> check ("a board event is read from a commit body: " ^ m) false);
@@ -41,8 +43,35 @@ let file_at_tests () =
   check "GIT-3 a file asked for at a revision that is not there is none, and no command is built by the caller"
     (Git.file_at "/" ~rev:"nope" ~path:"README.md" = None)
 
+(* A repository with two commits and a board, whose objects are then taken away: Git still finds HEAD and the board
+   by name but cannot read the history behind them. *)
+let broken_repository () =
+  let root = Filename.temp_file "broken-repository-" "" in
+  Sys.remove root;
+  let git args = ignore (Proc.run "git" ([ "-C"; root; "-c"; "user.name=t"; "-c"; "user.email=t@t" ] @ args)) in
+  Proc.mkdir_p root;
+  git [ "init"; "-q" ];
+  git [ "commit"; "-q"; "--allow-empty"; "-m"; "one" ];
+  git [ "branch"; "p8-board" ];
+  ignore (Proc.run "sh" [ "-c"; "rm -rf \"$1\"/.git/objects/??"; "-"; root ]);
+  root
+
+let failure_tests () =
+  let unborn = Filename.temp_file "unborn-repository-" "" in
+  Sys.remove unborn;
+  Proc.mkdir_p unborn;
+  ignore (Proc.run "git" [ "-C"; unborn; "init"; "-q" ]);
+  let broken = broken_repository () in
+  let says sub = function Error e -> has sub e | Ok _ -> false in
+  check "GIT-6 a history Git cannot read is an error that says what Git said, and a repository with no commit yet is an empty history"
+    (Git.trunk unborn = Ok [] && Git.touched unborn = Ok [] && Git.read_events unborn ~project:"x" = Ok []
+    && says "bad object" (Git.trunk broken) && says "bad object" (Git.touched broken)
+    && says "git log" (Git.read_events broken ~project:"x") && Result.is_error (Git.clauses broken));
+  ignore (Proc.run "rm" [ "-rf"; unborn; broken ])
+
 let () =
   git_tests ();
+  failure_tests ();
   kind_tests ();
   batch_tests ();
   file_at_tests ();
