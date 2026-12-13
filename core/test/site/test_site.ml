@@ -25,7 +25,7 @@ let inputs () : Site.inputs =
       stages = [ Stage.run stage ];
       faults = Some ([ "tests/stock/test_contract.py::test_a"; "tests/store/test_contract.py::test_b" ], [ fault "stock" [ "tests/stock/test_contract.py::test_a" ]; fault "stock" [] ]);
       trunk_builds = [ ev {|{"kind":"build","t":3.0,"commit":"c1","covered":4,"broke":false}|}; ev {|{"kind":"build","t":4.0,"commit":"c2","covered":6,"broke":true}|} ];
-      last_trunk = None; flashed = [ "Mia"; "Bram" ]; stated = true }
+      last_trunk = None; flashed = [ "Mia"; "Bram" ]; stated = true; topology = ([], []) }
 
 let module_tests inputs =
   let d = Site.data inputs in

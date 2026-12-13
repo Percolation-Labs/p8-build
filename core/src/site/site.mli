@@ -19,6 +19,7 @@ type inputs = {
   last_trunk : Jx.t option;  (** what the trunk stage found in this build *)
   flashed : string list;  (** the agents with a file on the signal branch, the only ones the page reads *)
   stated : bool;  (** whether the board branch holds [<project>/state.json], the live state the page reads *)
+  topology : Played.edge list * Played.thing list;  (** the edges and the things the schematic draws *)
 }
 
 val data : inputs -> Jx.t
