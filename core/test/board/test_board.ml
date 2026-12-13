@@ -60,13 +60,15 @@ let race_tests a =
   check "BRD-3 of two writers racing on one card read from the same blob, exactly one wins and the card is its"
     (List.length wins = 1 && (owner = "Ida" || owner = "Joe"))
 
+(* A nested project writes from its own folder: Git answers there with paths cut to that folder unless told otherwise. *)
 let state_tests a =
   ignore (ok (Board.record ~files:[ ("shop/state.json", "{\"cards\": 7}\n") ] a ~project:"shop" (note "p8" "state")));
-  let state = run a [ "rev-parse"; "p8-board:shop/state.json" ] in
-  ignore (ok (Board.record a ~project:"shop" (note "Ida" "after")));
-  check "BRD-5 an event written from OCaml leaves <project>/state.json as its parent holds it, and touches no index or working file"
-    (run a [ "rev-parse"; "p8-board:shop/state.json" ] = state && run a [ "status"; "--porcelain" ] = ""
-    && not (Sys.file_exists (a ^ "/.git/index")))
+  let state = run a [ "rev-parse"; "p8-board:shop/state.json" ] and card = run a [ "rev-parse"; "p8-board:shop/cards/c.json" ] in
+  Proc.mkdir_p (a ^ "/shop/sub");
+  ignore (ok (Board.record (a ^ "/shop/sub") ~project:"sub" (note "Ida" "after")));
+  check "BRD-6 an event leaves every file it does not change as its parent holds it, wherever in the repository it is written from, and touches no index or working file"
+    (run a [ "rev-parse"; "p8-board:shop/state.json" ] = state && run a [ "rev-parse"; "p8-board:shop/cards/c.json" ] = card
+    && run a [ "status"; "--porcelain" ] = "" && not (Sys.file_exists (a ^ "/.git/index")))
 
 let sync_tests origin a b =
   ignore (ok (Board.sync a));
@@ -79,7 +81,7 @@ let sync_tests origin a b =
   let dropped = ok (Board.sync b) in
   let subjects = run origin [ "log"; "--format=%s"; "-3"; "p8-board" ] in
   check "BRD-4 sync replays on origin's board the events only this clone has, dropping one whose card changed there"
-    (first && second && dropped = [ "shop: Bob took c" ] && subjects = "shop: Bob was here\nshop: Ann took c\nshop: after"
+    (first && second && dropped = [ "shop: Bob took c" ] && subjects = "shop: Bob was here\nshop: Ann took c\nsub: after"
     && run b [ "rev-parse"; "p8-board" ] = run origin [ "rev-parse"; "p8-board" ])
 
 let () =
