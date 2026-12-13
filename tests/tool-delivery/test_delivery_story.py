@@ -5,7 +5,8 @@ from story_kit import adr, designed, ENV, git, P8, p8, run, schematic, status
 
 
 def test_settings_are_enforced(tmp_path):
-    """STORY-4: a setting is a choice the team makes and the tool enforces, starting with pull requests."""
+    """STORY-4: a setting is a choice the team makes and the tool enforces, starting with pull requests.
+    With VFY-1: under verify.mode surface a change runs only the tests it owes, and none twice on the same content."""
     a = designed(tmp_path, origin=True)  # the first push creates main and is allowed
     assert "delivery.pull_requests = true" in p8(a, "settings")
     before = subprocess.run(["git", "ls-remote", "origin"], cwd=a, capture_output=True, text=True).stdout
@@ -22,8 +23,16 @@ def test_settings_are_enforced(tmp_path):
     pr = ("pr", "more", "--title", "ADR: more", "--body")
     assert "Consequences" in run(a, *pr, adr(tmp_path, "")).stderr  # a section left empty
     assert "not been verified" in run(a, *pr, adr(tmp_path)).stderr
-    assert "verified in" in p8(a, "verify")
+    assert "1 test files run: 1 passed" in p8(a, "verify")  # VFY-1: the README is the project module's, so its test is owed
+    impl = os.path.join(a, "demo", "store", "_impl", "__init__.py")
+    os.makedirs(os.path.dirname(impl))
+    with open(impl, "w") as f:
+        f.write("def build() -> object:\n    return object()\n")
+    git(a, "add", "-A"); git(a, "commit", "-q", "-m", "store: build")
+    assert "1 test files run: 1 passed in" in p8(a, "verify")  # store's test runs, the project's stood on the same content
+    assert "0 test files run, 2 passed before on the same content, owed by project, store" in p8(a, "verify")
     out = p8(a, *pr, adr(tmp_path))
+    assert "delivery verified" in out and "0 test files run, 2 passed before on the same content" in out
     assert "pushed pr/more" in out and "/compare/" not in out and "git checkout -B landing origin/pr/more" in out  # BLD-14: a bare origin has no page
     # BLD-12: a commit over the budget answers for what it adds. Inside it, over it like the trunk, much slower than the trunk, and nothing to compare with
     ask = ("import sys; sys.path.insert(0, %r); from p8lib.delivery.budget import weighed as w; "

@@ -109,6 +109,6 @@ def test_a_commit_that_fails_from_a_clean_copy_is_taken_back(tmp_path):
         f.write("MORE = True\n")
     p8(a, "commit", "more", "--agent", "Cy", "--no-verify", "-m", "app: more"); p8(a, "done", "more", "--agent", "Cy")  # never verified, so the tests run
     assert '"secs": 0.0}' not in p8(a, "hear", "--kind", "test", "--last", "1")  # 0.09 s is a run too
-    p8(a, "set", "verify.commands", '["false"]')
+    p8(a, "set", "verify.commands", '["false"]'); p8(a, "set", "verify.mode", '"strict"')  # strict runs every command of verify.commands
     git(a, "commit", "-q", "-m", "settings", ".p8/config.json")
     assert "`false` fails on the committed work" in run(a, "verify").stderr

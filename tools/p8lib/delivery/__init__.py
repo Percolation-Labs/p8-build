@@ -103,12 +103,25 @@ def cmd_pr(a: Args) -> None:
     if git("branch", "-r", "--contains", commit).stdout.strip():  # asked first: a landed commit carries a decision already
         sys.exit("p8: this work has not been verified. The newest verified commit, %s, is already on origin and the %d commits "
                  "made since have not passed p8 verify, so there is nothing to deliver. Run p8 verify first." % (commit[:8], later))
+    owed(a.agent, commit)
     branch = "pr/" + a.name
     deliver_branch(branch, decided(commit, a.title[5:], body))
     if later:
         print("delivered up to %s, the newest verified commit. %d later commits wait for the next round: p8 verify, then p8 pr." % (commit[:8], later))
     event("pr", name=a.name, title=a.title, branch=branch, commit=commit[:8], waiting=later)
     sync()
+
+def owed(agent: str, commit: str) -> None:
+    """Run what a delivery owes before it leaves: under verify.mode strict the commit already passed everything, and
+    otherwise the tests of what the delivered commits touched and of the modules that use them, less what passed on
+    the same content. A failure delivers nothing."""
+    if setting("verify.mode") == "strict":
+        return
+    v = verified(agent, commit, tier="delivery")
+    if v.failure:
+        print(v.detail)
+        sys.exit(v.failure + ". Nothing was delivered.")
+    print("delivery verified in %.2fs of processor time: %s" % (v.secs, v.summary))
 
 def cmd_find_break(a: Args) -> None:
     """The local, Python-only tracer: which commit broke the tests. Git bisect does the search in a spare worktree,
@@ -125,7 +138,7 @@ def cmd_verify(a: Args) -> None:
     if found:
         print("\n".join(found))
         sys.exit(TOOL_FIRST)
-    v = verified(a.agent, head)
+    v = verified(a.agent, head, tier="delivery")
     if v.failure:
         print(v.detail)
         sys.exit(v.failure)
