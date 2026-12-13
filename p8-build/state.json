@@ -4,7 +4,7 @@
    "agent": "Vale",
    "card": "a-lease-holds-files",
    "claimed": 1797182571.409,
-   "last_sign_minutes_ago": 2.4,
+   "last_sign_minutes_ago": 2.5,
    "machine": 17.0,
    "minutes_in_hand": 117.0,
    "minutes_left": null,
@@ -30,13 +30,13 @@
     "tool-heliograph",
     "dynamics"
    ],
-   "worked": 99.9
+   "worked": 100.0
   },
   {
    "agent": "Quin",
    "card": "agents-are-measured-in-scenarios",
    "claimed": 1797182900.988,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "machine": 3.7,
    "minutes_in_hand": 111.5,
    "minutes_left": null,
@@ -61,13 +61,13 @@
     "tool-claim",
     "tool-cli"
    ],
-   "worked": 107.7
+   "worked": 107.8
   },
   {
    "agent": "Lux",
    "card": "local-escapes-count",
    "machine": 1.2,
-   "minutes_ago": 5.8,
+   "minutes_ago": 5.9,
    "minutes_in_hand": 23.4,
    "staffed": 0.1,
    "state": "finished",
@@ -75,17 +75,17 @@
   }
  ],
  "faults": [
-  "fault line: the card a-lease-holds-files has been in the hands of Vale for 116 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card a-lease-holds-files has been in the hands of Vale for 117 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card agents-are-measured-in-scenarios has been in the hands of Quin for 111 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 1 need on .github/workflows/p8-scenarios.yml, in the module ci, which nobody holds, unclaimed for 71 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .github/workflows/p8-scenarios.yml --agent <you>",
+  "fault line: 1 need on .github/workflows/p8-scenarios.yml, in the module ci, which nobody holds, unclaimed for 72 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .github/workflows/p8-scenarios.yml --agent <you>",
   "fault line: 1 need on .p8/config.json, in the module process, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 67 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, in the module process, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 43 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card a-lease-holds-files (Vale) works, unclaimed for 104 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
+  "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card a-lease-holds-files (Vale) works, unclaimed for 105 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card a-lease-holds-files (Vale) works, unclaimed for 70 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, where card a-lease-holds-files (Vale) works, unclaimed for 117 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, where card a-lease-holds-files (Vale) works, unclaimed for 117 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
@@ -124,7 +124,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 336.1,
+   "last_sign_minutes_ago": 336.2,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -135,7 +135,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 117.3,
+   "last_sign_minutes_ago": 117.4,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -148,7 +148,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 360.3,
+   "last_sign_minutes_ago": 360.4,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -161,7 +161,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 352.7,
+   "last_sign_minutes_ago": 352.8,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -187,7 +187,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 386.8,
+   "last_sign_minutes_ago": 386.9,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -200,7 +200,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 187.8,
+   "last_sign_minutes_ago": 187.9,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -252,7 +252,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 362.9,
+   "last_sign_minutes_ago": 363.0,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -265,7 +265,7 @@
    "cards": [
     "agents-are-measured-in-scenarios"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -302,7 +302,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 311.6,
+   "last_sign_minutes_ago": 311.7,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -313,7 +313,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 126.7,
+   "last_sign_minutes_ago": 126.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -339,7 +339,7 @@
    "cards": [
     "a-lease-holds-files"
    ],
-   "last_sign_minutes_ago": 2.4,
+   "last_sign_minutes_ago": 2.5,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -365,7 +365,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 297.8,
+   "last_sign_minutes_ago": 297.9,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -378,7 +378,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 279.2,
+   "last_sign_minutes_ago": 279.3,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -388,13 +388,13 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "55dbb07cf0d5cce7e05479f0dde6704931678839",
-  "subject": "card: an additive contract delta (p8 contract --add) is granted at once with a stub that fails if called, a breaking one goes to the holder as a need, and p8 give hands a file's lease and content to another card"
+  "commit": "d6eee4cf138aa1d068fb1217342f7127d61ca532",
+  "subject": "card: p8 open copies a file as the trunk on origin holds it, so a file whose lease another clone gave back after landing is not edited from a stale base"
  },
  "working": [
   "Quin",
   "Vale"
  ],
- "written": 1797189590.7,
- "written_at": "2026-12-13 19:19:50 UTC"
+ "written": 1797189593.5,
+ "written_at": "2026-12-13 19:19:53 UTC"
 }
