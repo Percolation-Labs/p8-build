@@ -28,15 +28,15 @@ With Homebrew:
     brew tap percolation-labs/p8 https://github.com/Percolation-Labs/p8-build
     brew install p8
 
-Without Homebrew, fetch the install script and the sums of the newest release, check the script against its sum, then run it. Never pipe it into a shell.
+Without Homebrew, fetch the install script and the sums of the newest accepted release, check the script against its sum, then run it. Never pipe it into a shell.
 
-    v=$(curl -fsSL "https://api.github.com/repos/Percolation-Labs/p8-build/releases?per_page=1" | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p')
+    v=$(git ls-remote --tags --refs --sort=v:refname https://github.com/Percolation-Labs/p8-build 'accepted/v*' | tail -1 | sed 's|.*accepted/||')
     curl -fsSLO "https://github.com/Percolation-Labs/p8-build/releases/download/$v/install.sh"
     curl -fsSLO "https://github.com/Percolation-Labs/p8-build/releases/download/$v/SHA256SUMS"
     grep ' install.sh$' SHA256SUMS | shasum -a 256 -c -
     sh install.sh
 
-The first line asks the host for its newest release, pre-releases included, because only the address that fetches the script needs a version. The script finds the newest release the same way and names it before it downloads anything. To install another one, pass `--version <version>`.
+The first line asks Git for the newest release that was accepted on every platform, which carries the tag `accepted/v<version>`. The script finds it the same way and names it before it downloads anything. A release that was published and not accepted is never chosen. To install another one, pass `--version <version>`.
 
 The script checks the download against its sha256 and installs nothing if they differ. `p8` and `p8b` land in `~/.local/bin`, or under the folder given with `--prefix`. Put that folder on your PATH.
 
