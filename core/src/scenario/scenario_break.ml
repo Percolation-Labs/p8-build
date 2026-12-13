@@ -35,7 +35,8 @@ let board_commit (w : W.t) ~files ~event =
        ([ "git fetch -q origin p8-board"; "git checkout -q --detach FETCH_HEAD" ] @ writes
        @ [ "git add -A"; Printf.sprintf "git commit -q --allow-empty -m %s" (q ("broken on purpose\n\n" ^ event)); "git push -q origin HEAD:p8-board" ]))
 
-let card_text id m owner = Printf.sprintf {|{"id": %S, "module": %S, "owner": %S, "status": "doing", "surface": [%S], "title": "broken"}|} id m owner m
+let card_text id m owner =
+  Printf.sprintf {|{"id": %S, "module": %S, "owner": %S, "status": "doing", "surface": [%S], "files": ["m/x.py"], "contract": [%S], "title": "broken"}|} id m owner m m
 
 let event fields = Printf.sprintf {|{%s, "project": "project", "t": %.3f}|} fields (Unix.gettimeofday ())
 

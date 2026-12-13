@@ -1,4 +1,11 @@
-type held = { card : string; owner : string option; status : Card_types.status; surface : string list }
+type held = {
+  card : string;
+  owner : string option;
+  status : Card_types.status;
+  surface : string list;
+  files : string list option;
+  contract : string list option;
+}
 type snapshot = { t : float; cards : held list }
 type takeover = { at : float; card : string; held_by : string; by : string }
 type recorded = { card : string; agent : string; commit : string; patch : string option }
@@ -19,6 +26,7 @@ type t = {
   blobs : string list;
   on_trunk : (string * string) list;
   founded : (string * string) list;
+  rounds : (string * int list) list;
   shared : (string * string) list;
 }
 
@@ -48,7 +56,7 @@ let card_at (w : W.t) sha path =
   | Ok text ->
       let* j = Jx.parse text in
       let* c = Card_types.card_of_json j in
-      Ok (Some { card = c.id; owner = c.owner; status = c.status; surface = c.surface })
+      Ok (Some { card = c.id; owner = c.owner; status = c.status; surface = c.surface; files = c.files; contract = c.contract })
 
 let snapshots (w : W.t) =
   let module M = Map.Make (String) in
@@ -121,6 +129,11 @@ let texts dir paths = List.filter_map (fun p -> let f = Filename.concat dir p in
 
 let shared (w : W.t) run = List.concat_map (fun (_, dir) -> texts dir (paths run)) w.clones
 
+(* The tool keeps one line for each board write in the clone's Git folder: the rounds it took. *)
+let rounds_of (agent, dir) =
+  let file = List.fold_left Filename.concat dir [ ".git"; "p8"; "board-rounds" ] in
+  (agent, if Sys.file_exists file then List.filter_map int_of_string_opt (lines (Proc.read_file file)) else [])
+
 let read (w : W.t) (run : Scenario_run.t) =
   let* snapshots = snapshots w in
   let* evs = events w in
@@ -132,7 +145,7 @@ let read (w : W.t) (run : Scenario_run.t) =
   Ok { snapshots; takeovers = List.filter_map takeover evs; recorded = List.filter_map (recorded w) evs; landed; written = List.map written evs; build;
        built_at; copies = List.concat_map (scratch_files w) w.clones; blobs; on_trunk = texts w.trunk (paths run);
        founded = List.filter_map (fun p -> Result.to_option (Result.map (fun t -> (p, t)) (git w w.origin [ "show"; w.founding ^ ":" ^ p ]))) (paths run);
-       shared = shared w run }
+       rounds = List.map rounds_of w.clones; shared = shared w run }
 
 let blob_of (w : W.t) text =
   let file = Filename.temp_file "p8blob" ".txt" in

@@ -1,7 +1,14 @@
 (** What origin and the clones hold once a scenario has run, read from Git and the file system once, at the edge,
     into these types. Shell: the judging is {!Scenario_judge}'s. *)
 
-type held = { card : string; owner : string option; status : Card_types.status; surface : string list }
+type held = {
+  card : string;
+  owner : string option;
+  status : Card_types.status;
+  surface : string list;
+  files : string list option;  (** the files it holds a lease on, where the tool leases files *)
+  contract : string list option;  (** the modules whose contract it holds, where the tool leases contracts *)
+}
 (** One card as the board held it. *)
 
 type snapshot = { t : float; cards : held list }
@@ -36,6 +43,8 @@ type t = {
   blobs : string list;  (** every blob any clone or origin holds in any ref, sorted *)
   on_trunk : (string * string) list;  (** each path an agent wrote, with the text origin's main holds there *)
   founded : (string * string) list;  (** each path an agent wrote, with the text the founding held there *)
+  rounds : (string * int list) list;
+      (** by agent, the rounds of fetch and push each of its board writes took, as the tool tallies them in the clone *)
   shared : (string * string) list;  (** each path an agent wrote, with the text a clone's working folder holds there *)
 }
 
