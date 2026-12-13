@@ -1,0 +1,54 @@
+(** Writing to the board, the branch [p8-board]: one event per commit, a card changed only by a compare-and-swap on the
+    ref, and the same record on every clone through origin. It writes what tools/p8lib/record and tools/p8lib/sync
+    write, so either tool reads what the other wrote.
+
+    A board commit has the subject [<project>: <words>] and, after a blank line, the event as one line of JSON with
+    sorted keys: [t], [kind], [project] and the event's own fields. It is written with [git commit-tree] and
+    [git update-ref], so no working file, index or checkout takes part, and its author and committer are the event's
+    agent, or [p8] when it has none.
+
+    [<project>/state.json] is left as the parent commit holds it. Python rewrites it from the whole board in every
+    commit it makes, so the next Python event brings it in step; until then it may lag an event written here, and
+    [p8 status] never reads it. {!sync} carries it no more than Python does. *)
+
+type message = {
+  kind : string;
+  agent : string option;
+  card : string option;
+  fields : (string * Jx.t) list;  (** the event's own fields, beside [t], [kind], [project], [agent] and [card] *)
+  say : string;  (** the subject after [<project>: ], a plain sentence a person can read on a phone *)
+}
+
+val card_path : project:string -> string -> string
+(** [card_path ~project card] is [<project>/cards/<card>.json], where the board keeps a card. *)
+
+val record :
+  ?files:(string * string) list -> ?guard:(string option -> bool) -> string -> project:string -> message ->
+  (bool, string) result
+(** [record dir ~project m] adds one event to the board of the repository holding [dir], at the time it is written,
+    with the files it changes, as (path on the board, contents). [guard] is asked about the tip the commit would go
+    on, none when there is no board yet, and may refuse. When another writer moves the tip first, it starts again from
+    the new tip and asks [guard] again, so a guard always holds over the tip the event lands on. [Ok true] when the
+    event was written, [Ok false] when [guard] refused, and an error when Git failed or the board kept moving. *)
+
+val read_card : string -> project:string -> string -> (string * Jx.t) option
+(** [read_card dir ~project card]: the card as the tip of the board holds it, with the hash of the blob it was read
+    from. None when the board has no such card. *)
+
+val write_card :
+  string -> project:string -> card:string -> blob:string option -> Jx.t -> message -> (bool, string) result
+(** [write_card dir ~project ~card ~blob data m]: the card becomes [data], in the commit of the event [m], which names
+    the card, only if the card is still the blob [blob] it was read from, none for a card the board does not have
+    yet. That compare-and-swap is the claim: of two writers who read the same card, one wins. [Ok false] when the
+    card had changed. *)
+
+val flashes : string -> project:string -> Jx.t list
+(** The latest flash of each agent of the project from the signal branch [p8-now], newer of this clone's and
+    origin's as the last {!sync} brought it in, sorted by agent. Read only: the flashes a lease is measured by. *)
+
+val sync : string -> (string list, string) result
+(** Bring the board in step with origin: fetch origin's board and its signal branch, take origin's board when this
+    clone has nothing of its own, replay on top of it each event only this clone has, and push. An event is dropped
+    when a file it changes is no longer what it started from on origin; [Ok] lists the subjects of those dropped.
+    With no origin, or with [P8_OFFLINE] set, it does nothing and gives [Ok []]. An error when origin cannot be
+    reached or kept moving, so the caller says it works on the local board. *)
