@@ -4,7 +4,7 @@
    "agent": "Vale",
    "card": "a-lease-holds-files",
    "claimed": 1797182571.409,
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.0,
    "machine": 1.3,
    "minutes_in_hand": 28.9,
    "minutes_left": null,
@@ -22,7 +22,8 @@
     "tool-delivery",
     "types",
     "board",
-    "tool-jurisdiction"
+    "tool-jurisdiction",
+    "watch"
    ],
    "worked": 27.6
   },
@@ -30,7 +31,7 @@
    "agent": "Lux",
    "card": "a-push-in-under-a-minute",
    "claimed": 1797184300.344,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.7,
    "minutes_in_hand": 0.1,
    "minutes_left": null,
@@ -53,7 +54,7 @@
    "agent": "Quin",
    "card": "agents-are-measured-in-scenarios",
    "claimed": 1797182900.988,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 1.1,
    "minutes_in_hand": 23.4,
    "minutes_left": null,
@@ -98,14 +99,13 @@
     "tool-claim",
     "ci"
    ],
-   "worked": -3.3
+   "worked": -3.2
   }
  ],
  "faults": [
   "fault line: the card a-lease-holds-files has been in the hands of Vale for 28 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-push-in-under-a-minute has been in the hands of Lux for 36 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card agents-are-measured-in-scenarios has been in the hands of Quin for 23 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card commit-in-seconds has been in the hands of Ivo for 46 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -153,7 +153,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 29.2,
+   "last_sign_minutes_ago": 29.3,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -166,7 +166,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 272.2,
+   "last_sign_minutes_ago": 272.3,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -192,7 +192,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 264.6,
+   "last_sign_minutes_ago": 264.7,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -205,7 +205,7 @@
    "cards": [
     "a-push-in-under-a-minute"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -218,7 +218,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 298.7,
+   "last_sign_minutes_ago": 298.8,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -231,7 +231,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 99.7,
+   "last_sign_minutes_ago": 99.8,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -283,7 +283,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 274.8,
+   "last_sign_minutes_ago": 274.9,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -296,7 +296,7 @@
    "cards": [
     "agents-are-measured-in-scenarios"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -333,7 +333,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 223.5,
+   "last_sign_minutes_ago": 223.6,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -344,7 +344,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 38.6,
+   "last_sign_minutes_ago": 38.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -370,7 +370,7 @@
    "cards": [
     "a-lease-holds-files"
    ],
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -409,7 +409,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 191.1,
+   "last_sign_minutes_ago": 191.2,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -430,6 +430,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797184304.6,
- "written_at": "2026-12-13 17:51:44 UTC"
+ "written": 1797184306.7,
+ "written_at": "2026-12-13 17:51:46 UTC"
 }
