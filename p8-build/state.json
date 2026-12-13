@@ -25,7 +25,7 @@
     "tool-jurisdiction",
     "watch"
    ],
-   "worked": 37.9
+   "worked": 38.0
   },
   {
    "agent": "Quin",
@@ -33,7 +33,7 @@
    "claimed": 1797182900.988,
    "last_sign_minutes_ago": 0.1,
    "machine": 1.1,
-   "minutes_in_hand": 40.4,
+   "minutes_in_hand": 40.5,
    "minutes_left": null,
    "module": "test",
    "note": "harness committed; writing S2-S27",
@@ -59,9 +59,9 @@
    "agent": "Ivo",
    "card": "commit-in-seconds",
    "claimed": 1797184304.443,
-   "last_sign_minutes_ago": 1.6,
+   "last_sign_minutes_ago": 1.7,
    "machine": 3.3,
-   "minutes_in_hand": 17.0,
+   "minutes_in_hand": 17.1,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "blocked: trunk red at 9bbcb1f (STATE-2 with p8b, from b6888d0); my commit 467f5da taken back; measuring meanwhile",
@@ -80,7 +80,7 @@
     "tool-sync",
     "tool"
    ],
-   "worked": 13.7
+   "worked": 13.8
   },
   {
    "agent": "Lux",
@@ -135,7 +135,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 265.0,
+   "last_sign_minutes_ago": 265.1,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -159,7 +159,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 289.2,
+   "last_sign_minutes_ago": 289.3,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -172,7 +172,7 @@
    "cards": [
     "commit-in-seconds"
    ],
-   "last_sign_minutes_ago": 1.6,
+   "last_sign_minutes_ago": 1.7,
    "reason": null,
    "role": null,
    "started": null,
@@ -185,7 +185,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 281.6,
+   "last_sign_minutes_ago": 281.7,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -211,7 +211,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 315.7,
+   "last_sign_minutes_ago": 315.8,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -224,7 +224,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 116.7,
+   "last_sign_minutes_ago": 116.8,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -276,7 +276,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 291.8,
+   "last_sign_minutes_ago": 291.9,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -326,7 +326,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 240.5,
+   "last_sign_minutes_ago": 240.6,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -337,7 +337,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 55.6,
+   "last_sign_minutes_ago": 55.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -389,7 +389,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 226.7,
+   "last_sign_minutes_ago": 226.8,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -402,7 +402,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 208.1,
+   "last_sign_minutes_ago": 208.2,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -412,8 +412,8 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "e29ce60e24ad7f81a73a242475f7c77940a37ac1",
-  "subject": "tool-claim: p8 done runs a module's tests with the p8b built from the committed core, as p8 commit does"
+  "commit": "8559e5063e76dabda576b0842438271c8c701829",
+  "subject": "lease: every lease and board event reads the one clock, and p8 open without the core opens nothing"
  },
  "working": [
   "Ivo",
@@ -422,6 +422,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797185325.1,
- "written_at": "2026-12-13 18:08:45 UTC"
+ "written": 1797185328.1,
+ "written_at": "2026-12-13 18:08:48 UTC"
 }
