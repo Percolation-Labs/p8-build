@@ -1,0 +1,57 @@
+# S8: agents that each change their module and regenerate a derived file (generated types). Derived files are never held (M5).
+scenario S8 agents that all regenerate a derived file
+modules store,orders,billing,gen
+card c-store store,gen
+card c-orders orders,gen
+card c-billing billing,gen
+text gen0
+TYPES = []
+end
+file demo/gen/_impl/types.py gen0
+text store-v
+def build() -> object:
+    return "store"
+end
+text gen-store
+TYPES = ["store"]
+end
+at 0 Ada claim c-store
+at 60 Ada write c-store demo/store/_impl/__init__.py store-v
+at 61 Ada write c-store demo/gen/_impl/types.py gen-store
+at 121 Ada put c-store
+at 122 Ada commit c-store
+at 123 Ada land
+at 124 Ada done c-store
+text orders-v
+def build() -> object:
+    return "orders"
+end
+text gen-orders
+TYPES = ["orders"]
+end
+at 1 Bo claim c-orders
+at 61 Bo write c-orders demo/orders/_impl/__init__.py orders-v
+at 62 Bo write c-orders demo/gen/_impl/types.py gen-orders
+at 122 Bo put c-orders
+at 123 Bo commit c-orders
+at 124 Bo land
+at 125 Bo done c-orders
+text billing-v
+def build() -> object:
+    return "billing"
+end
+text gen-billing
+TYPES = ["billing"]
+end
+at 2 Cy claim c-billing
+at 62 Cy write c-billing demo/billing/_impl/__init__.py billing-v
+at 63 Cy write c-billing demo/gen/_impl/types.py gen-billing
+at 123 Cy put c-billing
+at 124 Cy commit c-billing
+at 125 Cy land
+at 126 Cy done c-billing
+expect landed Ada 1
+expect landed Bo 1
+expect landed Cy 1
+expect never-refused Bo
+expect never-refused Cy

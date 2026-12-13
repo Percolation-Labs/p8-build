@@ -1,0 +1,21 @@
+# S16: the trunk is rebased under open needs. Needs and records follow patch id, not hash.
+scenario S16 the trunk rebased under open needs
+modules store,orders
+card c-store store
+card c-orders orders
+text sv
+def build() -> object:
+    return object()
+end
+
+at 0 Ada claim c-store
+at 1 Bo claim c-orders
+at 2 Bo need demo/store/_impl/__init__.py
+at 10 Ada write c-store demo/store/_impl/__init__.py sv
+at 70 Ada put c-store
+at 71 Ada commit c-store
+at 72 Ada land
+at 73 Ada done c-store
+at 120 Rook rebase-trunk
+at 130 Bo land
+expect landed Ada 1

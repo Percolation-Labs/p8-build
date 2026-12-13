@@ -1,0 +1,54 @@
+# S27: a stale sync. The consumer programs against an old copy; its put is checked against the trunk's contract, not its own.
+scenario S27 a stale sync: the consumer programs against an old copy
+modules store,orders
+arrow orders store
+card c-rename store,contracts
+card c-old orders
+text iface-old
+"""Contract for Store."""
+from typing import Protocol
+
+
+class Store(Protocol):
+    """The operations Store offers."""
+
+
+def count() -> int:
+    """STO-1: how many items the store holds."""
+    return 0
+end
+text iface-new
+"""Contract for Store."""
+from typing import Protocol
+
+
+class Store(Protocol):
+    """The operations Store offers."""
+
+
+def size() -> int:
+    """STO-1: how many items the store holds."""
+    return 0
+end
+text use-old
+from demo.store.interface import count
+
+
+def build() -> object:
+    return count()
+end
+file demo/store/interface.py iface-old
+at 0 Ada claim c-rename
+at 10 Ada write c-rename demo/store/interface.py iface-new
+at 70 Ada put c-rename
+at 71 Ada commit c-rename
+at 72 Ada land
+at 73 Ada done c-rename
+at 0 Bo claim c-old
+at 100 Bo write c-old demo/orders/_impl/__init__.py use-old
+at 160 Bo put c-old
+at 161 Bo commit c-old
+at 162 Bo land
+at 163 Bo done c-old
+expect landed Ada 1
+expect trunk-green

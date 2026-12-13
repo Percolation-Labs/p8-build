@@ -1,0 +1,46 @@
+# S4: two agents change the same lines of one file. A real conflict: one waits, and is told who and until when.
+scenario S4 one file, same lines
+core
+modules store
+card c-x store
+card c-y store
+text base
+def one() -> int:
+    return 1
+
+
+def two() -> int:
+    return 2
+end
+text ada
+def one() -> int:
+    return 100
+
+
+def two() -> int:
+    return 2
+end
+text bo
+def one() -> int:
+    return 200
+
+
+def two() -> int:
+    return 2
+end
+file demo/store/_impl/parts.py base
+at 0 Ada claim c-x
+at 1 Bo claim c-y
+at 60 Ada write c-x demo/store/_impl/parts.py ada
+at 120 Ada put c-x
+at 121 Ada commit c-x
+at 122 Ada land
+at 123 Ada done c-x
+at 61 Bo write c-y demo/store/_impl/parts.py bo
+at 121 Bo put c-y
+at 122 Bo commit c-y
+at 123 Bo land
+at 124 Bo done c-y
+expect landed Ada 1
+expect refused-at-most Bo 1
+expect blocked-at-most Bo 300

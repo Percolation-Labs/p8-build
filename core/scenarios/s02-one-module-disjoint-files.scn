@@ -1,0 +1,55 @@
+# S2: two agents in one module, on disjoint files. File leases (M1) should let both work at once.
+# Today a card holds its whole module, so the second claim is refused until the first card is done.
+scenario S2 one module, disjoint files
+core
+modules store
+card c-a store
+card c-b store
+text init
+def build() -> object:
+    from demo.store._impl.a import a
+    from demo.store._impl.b import b
+    return (a(), b())
+end
+
+text a1
+def a() -> int:
+    return 1
+end
+
+text b1
+def b() -> int:
+    return 2
+end
+
+file demo/store/_impl/__init__.py init
+file demo/store/_impl/a.py a1
+file demo/store/_impl/b.py b1
+text a2
+def a() -> int:
+    return 10
+end
+
+text b2
+def b() -> int:
+    return 20
+end
+
+at 0 Ada claim c-a
+at 1 Bo claim c-b
+at 60 Ada write c-a demo/store/_impl/a.py a2
+at 120 Ada put c-a
+at 121 Ada commit c-a
+at 122 Ada land
+at 123 Ada done c-a
+at 61 Bo write c-b demo/store/_impl/b.py b2
+at 121 Bo put c-b
+at 122 Bo commit c-b
+at 123 Bo land
+at 124 Bo done c-b
+expect landed Ada 1
+expect landed Bo 1
+expect never-refused Bo
+expect blocked-at-most Bo 0
+expect trunk-holds demo/store/_impl/b.py b2
+expect trunk-green

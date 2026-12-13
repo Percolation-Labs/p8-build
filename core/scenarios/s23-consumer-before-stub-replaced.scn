@@ -1,0 +1,65 @@
+# S23: the consumer commits before the provider replaces the stub. The commit is held, not lost, and released on the provider's land.
+scenario S23 the consumer commits before the stub is replaced
+modules store,orders
+arrow orders store
+card c-provide store,contracts
+card c-consume orders
+text stub
+"""Contract for Store."""
+from typing import Protocol
+
+
+class Store(Protocol):
+    """The operations Store offers."""
+
+
+def count() -> int:
+    """STO-1: how many items the store holds."""
+    raise NotImplementedError("pending: c-provide")
+end
+text real
+"""Contract for Store."""
+from typing import Protocol
+
+
+class Store(Protocol):
+    """The operations Store offers."""
+
+
+def count() -> int:
+    """STO-1: how many items the store holds."""
+    return 0
+end
+text consumer
+from demo.store.interface import count
+
+
+def build() -> object:
+    return count()
+end
+text consumer-test
+from demo.orders._impl import build
+
+
+def test_counts() -> None:
+    """ORD-3: orders count the store."""
+    assert build() == 0
+end
+file demo/store/interface.py stub
+at 0 Ada claim c-provide
+at 0 Bo claim c-consume
+at 10 Bo write c-consume demo/orders/_impl/__init__.py consumer
+at 11 Bo write c-consume tests/orders/test_counts.py consumer-test
+at 71 Bo put c-consume
+at 72 Bo commit c-consume
+at 73 Bo land
+at 74 Bo done c-consume
+at 200 Ada write c-provide demo/store/interface.py real
+at 260 Ada put c-provide
+at 261 Ada commit c-provide
+at 262 Ada land
+at 263 Ada done c-provide
+at 300 Bo land
+expect landed Ada 1
+expect landed Bo 1
+expect trunk-green

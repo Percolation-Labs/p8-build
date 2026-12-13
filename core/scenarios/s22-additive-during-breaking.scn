@@ -1,0 +1,65 @@
+# S22: an additive delta lands while a breaking change to the same contract is in flight. The holder rebases; the delta is re-judged.
+scenario S22 an additive delta while a breaking change is in flight
+modules store,orders
+card c-break store,contracts
+card c-add orders,contracts
+text base
+"""Contract for Store."""
+from typing import Protocol
+
+
+class Store(Protocol):
+    """The operations Store offers."""
+
+
+def count() -> int:
+    """STO-1: how many items the store holds."""
+    return 0
+end
+text broken
+"""Contract for Store."""
+from typing import Protocol
+
+
+class Store(Protocol):
+    """The operations Store offers."""
+
+
+def size() -> int:
+    """STO-1: how many items the store holds."""
+    return 0
+end
+text added
+"""Contract for Store."""
+from typing import Protocol
+
+
+class Store(Protocol):
+    """The operations Store offers."""
+
+
+def count() -> int:
+    """STO-1: how many items the store holds."""
+    return 0
+
+def total() -> int:
+    """STO-2: the total."""
+    return 0
+end
+file demo/store/interface.py base
+at 0 Ada claim c-break
+at 30 Ada write c-break demo/store/interface.py broken
+at 1 Bo claim c-add
+at 120 Ada write c-break demo/store/interface.py broken
+at 180 Ada put c-break
+at 181 Ada commit c-break
+at 182 Ada land
+at 183 Ada done c-break
+at 60 Bo write c-add demo/store/interface.py added
+at 120 Bo put c-add
+at 121 Bo commit c-add
+at 122 Bo land
+at 123 Bo done c-add
+expect landed Ada 1
+expect landed Bo 1
+expect blocked-at-most Bo 0

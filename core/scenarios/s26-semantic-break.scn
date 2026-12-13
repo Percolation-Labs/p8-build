@@ -1,0 +1,49 @@
+# S26: a semantic break with no signature change. A contract story catches it at put.
+scenario S26 a semantic break with no signature change
+modules store,orders
+arrow orders store
+card c-change store,contracts
+text iface
+"""Contract for Store."""
+from typing import Protocol
+
+
+class Store(Protocol):
+    """The operations Store offers."""
+
+
+def count() -> int:
+    """STO-1: how many items the store holds."""
+    return 3
+end
+text iface-break
+"""Contract for Store."""
+from typing import Protocol
+
+
+class Store(Protocol):
+    """The operations Store offers."""
+
+
+def count() -> int:
+    """STO-1: how many items the store holds."""
+    return -1
+end
+text story
+from demo.store.interface import count
+
+
+def test_count_is_never_negative() -> None:
+    """ORD-4: orders rely on count never being negative."""
+    assert count() >= 0
+end
+file demo/store/interface.py iface
+file tests/orders/test_story.py story
+at 0 Ada claim c-change
+at 30 Ada write c-change demo/store/interface.py iface-break
+at 90 Ada put c-change
+at 91 Ada commit c-change
+at 92 Ada land
+at 93 Ada done c-change
+expect refused-at-most Ada 0
+expect trunk-green

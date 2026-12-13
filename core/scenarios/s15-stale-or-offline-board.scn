@@ -1,0 +1,27 @@
+# S15: an agent with a stale board, offline. A write re-reads the board; no decision is made on stale state.
+scenario S15 an agent with a stale board, or offline
+modules store
+card c-on store
+card c-off store
+text on
+def build() -> object:
+    return object()
+end
+
+text off
+def build() -> object:
+    return 2
+end
+
+at 0 Bo offline
+at 0 Ada claim c-on
+at 5 Bo claim c-off
+at 60 Ada write c-on demo/store/_impl/__init__.py on
+at 120 Ada put c-on
+at 121 Ada commit c-on
+at 122 Ada land
+at 123 Ada done c-on
+at 70 Bo online
+at 71 Bo sync
+expect landed Ada 1
+expect refused-at-most Bo 0

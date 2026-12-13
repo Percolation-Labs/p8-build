@@ -1,0 +1,50 @@
+# S10: one feature across a provider and a consumer. The contract is set at planning (M3); both build at once.
+scenario S10 a feature across a provider and a consumer
+modules store,orders
+arrow orders store
+card c-provide store,contracts
+card c-consume orders
+text iface-count
+"""Contract for Store."""
+from typing import Protocol
+
+
+class Store(Protocol):
+    """The operations Store offers."""
+
+
+def count() -> int:
+    """STO-1: how many items the store holds."""
+    return 0
+end
+text provider
+from demo.store.interface import count
+
+
+def build() -> object:
+    return count() + 1
+end
+text consumer
+from demo.store.interface import count
+
+
+def build() -> object:
+    return count()
+end
+at 0 Ada claim c-provide
+at 0 Bo claim c-consume
+at 60 Ada write c-provide demo/store/interface.py iface-count
+at 61 Ada write c-provide demo/store/_impl/__init__.py provider
+at 121 Ada put c-provide
+at 122 Ada commit c-provide
+at 123 Ada land
+at 124 Ada done c-provide
+at 61 Bo write c-consume demo/orders/_impl/__init__.py consumer
+at 121 Bo put c-consume
+at 122 Bo commit c-consume
+at 123 Bo land
+at 124 Bo done c-consume
+expect landed Ada 1
+expect landed Bo 1
+expect never-refused Bo
+expect blocked-at-most Bo 0

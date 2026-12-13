@@ -1,0 +1,40 @@
+# S20: a flaky story. A flake is named as a flake, not an escape.
+scenario S20 a flaky story
+modules store,orders
+card c-flake store
+card c-other orders
+text flaky
+import os
+import tempfile
+
+
+def test_flaky() -> None:
+    """STO-7: the store answers, every second run."""
+    mark = os.environ.get("P8_CLOCK", os.path.join(tempfile.gettempdir(), "p8")) + ".flake"
+    first = not os.path.exists(mark)
+    open(mark, "w").close()
+    assert not first
+end
+text ov
+def build() -> object:
+    return object()
+end
+
+at 0 Ada claim c-flake
+at 0 Bo claim c-other
+at 60 Ada write c-flake tests/store/test_flaky.py flaky
+at 120 Ada put c-flake
+at 121 Ada commit c-flake
+at 122 Ada land
+at 123 Ada done c-flake
+at 70 Bo write c-other demo/orders/_impl/__init__.py ov
+at 130 Bo put c-other
+at 131 Bo commit c-other
+at 132 Bo land
+at 133 Bo done c-other
+at 200 Ada commit c-flake
+at 201 Ada land
+at 202 Ada done c-flake
+expect landed Ada 1
+expect landed Bo 1
+expect trunk-green

@@ -1,0 +1,54 @@
+# S11: an agent killed mid-put, another mid-commit. Liveness (M6): their leases free in minutes, and the put files are kept, not orphaned.
+# The core decides these leases on the machine's clock until cli reads Clock, so this runs on real time with a one-minute lease.
+scenario S11 an agent killed mid-put and one mid-commit
+core
+clock real
+setting flow.lease_minutes 1
+modules store,orders
+card c-a store
+card c-b orders
+card c-c store
+card c-d orders
+text va
+def build() -> object:
+    return object()
+end
+
+text vb
+def build() -> object:
+    return 2
+end
+
+text vc
+def build() -> object:
+    return 3
+end
+
+text vd
+def build() -> object:
+    return 4
+end
+
+at 0 Ada claim c-a
+at 0 Bo claim c-b
+at 1 Ada write c-a demo/store/_impl/__init__.py va
+at 2 Ada kill put c-a 100
+at 1 Bo write c-b demo/orders/_impl/__init__.py vb
+at 2 Bo put c-b
+at 3 Bo kill commit c-b 600
+at 5 Cy claim c-c
+at 5 Di claim c-d
+at 6 Cy write c-c demo/store/_impl/__init__.py vc
+at 66 Cy put c-c
+at 67 Cy commit c-c
+at 68 Cy land
+at 69 Cy done c-c
+at 6 Di write c-d demo/orders/_impl/__init__.py vd
+at 66 Di put c-d
+at 67 Di commit c-d
+at 68 Di land
+at 69 Di done c-d
+expect landed Cy 1
+expect landed Di 1
+expect blocked-at-most Cy 150
+expect blocked-at-most Di 150

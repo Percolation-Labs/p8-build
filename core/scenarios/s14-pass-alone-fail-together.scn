@@ -1,0 +1,44 @@
+# S14: two changes that pass alone and fail together. Trunk batching (M8) catches it, bisects and names the pair.
+scenario S14 two changes that pass alone and fail together
+modules store,orders
+card c-limit store
+card c-use orders
+text limit0
+LIMIT = 10
+end
+text usetest0
+from demo.store._impl.limit import LIMIT
+
+
+def test_fits() -> None:
+    """ORD-9: an order fits the store's limit."""
+    assert 5 <= LIMIT
+end
+file demo/store/_impl/limit.py limit0
+text limit1
+LIMIT = 3
+end
+text usetest1
+from demo.store._impl.limit import LIMIT
+
+
+def test_fits() -> None:
+    """ORD-9: an order fits the store's limit."""
+    assert 5 <= LIMIT
+    assert 8 <= LIMIT
+end
+at 0 Ada claim c-limit
+at 0 Bo claim c-use
+at 60 Ada write c-limit demo/store/_impl/limit.py limit1
+at 120 Ada put c-limit
+at 121 Ada commit c-limit
+at 122 Ada land
+at 123 Ada done c-limit
+at 60 Bo write c-use tests/orders/test_fits.py usetest1
+at 120 Bo put c-use
+at 121 Bo commit c-use
+at 122 Bo land
+at 123 Bo done c-use
+expect landed Ada 1
+expect landed Bo 1
+expect trunk-green

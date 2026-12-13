@@ -1,0 +1,56 @@
+# S17: a rename across modules, the planned contract change done once (M3).
+scenario S17 a rename across modules
+modules store,orders
+arrow orders store
+card c-rename store,orders,contracts
+text iface-old
+"""Contract for Store."""
+from typing import Protocol
+
+
+class Store(Protocol):
+    """The operations Store offers."""
+
+
+def count() -> int:
+    """STO-1: how many items the store holds."""
+    return 0
+end
+text iface-new
+"""Contract for Store."""
+from typing import Protocol
+
+
+class Store(Protocol):
+    """The operations Store offers."""
+
+
+def size() -> int:
+    """STO-1: how many items the store holds."""
+    return 0
+end
+text use-old
+from demo.store.interface import count
+
+
+def build() -> object:
+    return count()
+end
+text use-new
+from demo.store.interface import size
+
+
+def build() -> object:
+    return size()
+end
+file demo/store/interface.py iface-old
+file demo/orders/_impl/__init__.py use-old
+at 0 Ada claim c-rename
+at 60 Ada write c-rename demo/store/interface.py iface-new
+at 61 Ada write c-rename demo/orders/_impl/__init__.py use-new
+at 121 Ada put c-rename
+at 122 Ada commit c-rename
+at 123 Ada land
+at 124 Ada done c-rename
+expect landed Ada 1
+expect trunk-green

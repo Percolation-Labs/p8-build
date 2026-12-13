@@ -1,0 +1,100 @@
+# S13: eight agents commit in the same minute. Parallel verify (M7): no queue behind one verify.
+scenario S13 eight agents commit in the same minute
+core
+modules m0,m1,m2,m3,m4,m5,m6,m7
+card c-0 m0
+text v0
+def build() -> object:
+    return 0
+end
+card c-1 m1
+text v1
+def build() -> object:
+    return 1
+end
+card c-2 m2
+text v2
+def build() -> object:
+    return 2
+end
+card c-3 m3
+text v3
+def build() -> object:
+    return 3
+end
+card c-4 m4
+text v4
+def build() -> object:
+    return 4
+end
+card c-5 m5
+text v5
+def build() -> object:
+    return 5
+end
+card c-6 m6
+text v6
+def build() -> object:
+    return 6
+end
+card c-7 m7
+text v7
+def build() -> object:
+    return 7
+end
+at 0 Ada claim c-0
+at 10 Ada write c-0 demo/m0/_impl/__init__.py v0
+at 20 Ada put c-0
+at 30 Ada commit c-0
+at 31 Ada land
+at 32 Ada done c-0
+at 0 Bo claim c-1
+at 10 Bo write c-1 demo/m1/_impl/__init__.py v1
+at 20 Bo put c-1
+at 30 Bo commit c-1
+at 31 Bo land
+at 32 Bo done c-1
+at 0 Cy claim c-2
+at 10 Cy write c-2 demo/m2/_impl/__init__.py v2
+at 20 Cy put c-2
+at 30 Cy commit c-2
+at 31 Cy land
+at 32 Cy done c-2
+at 0 Di claim c-3
+at 10 Di write c-3 demo/m3/_impl/__init__.py v3
+at 20 Di put c-3
+at 30 Di commit c-3
+at 31 Di land
+at 32 Di done c-3
+at 0 Ed claim c-4
+at 10 Ed write c-4 demo/m4/_impl/__init__.py v4
+at 20 Ed put c-4
+at 30 Ed commit c-4
+at 31 Ed land
+at 32 Ed done c-4
+at 0 Fi claim c-5
+at 10 Fi write c-5 demo/m5/_impl/__init__.py v5
+at 20 Fi put c-5
+at 30 Fi commit c-5
+at 31 Fi land
+at 32 Fi done c-5
+at 0 Gu claim c-6
+at 10 Gu write c-6 demo/m6/_impl/__init__.py v6
+at 20 Gu put c-6
+at 30 Gu commit c-6
+at 31 Gu land
+at 32 Gu done c-6
+at 0 Hal claim c-7
+at 10 Hal write c-7 demo/m7/_impl/__init__.py v7
+at 20 Hal put c-7
+at 30 Hal commit c-7
+at 31 Hal land
+at 32 Hal done c-7
+expect landed Ada 1
+expect landed Bo 1
+expect landed Cy 1
+expect landed Di 1
+expect landed Ed 1
+expect landed Fi 1
+expect landed Gu 1
+expect landed Hal 1

@@ -1,0 +1,46 @@
+# S3: two agents edit disjoint regions of one file. Small-file pressure; regions later (M4).
+scenario S3 one file, disjoint regions
+modules store
+card c-one store
+card c-two store
+text base
+def one() -> int:
+    return 1
+
+
+def two() -> int:
+    return 2
+end
+text mine-one
+def one() -> int:
+    return 11
+
+
+def two() -> int:
+    return 2
+end
+text both
+def one() -> int:
+    return 11
+
+
+def two() -> int:
+    return 22
+end
+file demo/store/_impl/parts.py base
+at 0 Ada claim c-one
+at 1 Bo claim c-two
+at 60 Ada write c-one demo/store/_impl/parts.py mine-one
+at 120 Ada put c-one
+at 121 Ada commit c-one
+at 122 Ada land
+at 123 Ada done c-one
+at 61 Bo write c-two demo/store/_impl/parts.py both
+at 121 Bo put c-two
+at 122 Bo commit c-two
+at 123 Bo land
+at 124 Bo done c-two
+expect landed Ada 1
+expect landed Bo 1
+expect blocked-at-most Bo 0
+expect trunk-holds demo/store/_impl/parts.py both

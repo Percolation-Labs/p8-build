@@ -1,0 +1,49 @@
+# S25: the contract holder goes quiet with deltas pending. Liveness frees it, and the deltas stay queued.
+scenario S25 the contract holder goes quiet with pending deltas
+clock real
+setting flow.lease_minutes 1
+modules store,orders
+card c-hold store,contracts
+card c-delta orders,contracts
+text held
+"""Contract for Store."""
+from typing import Protocol
+
+
+class Store(Protocol):
+    """The operations Store offers."""
+
+
+def count() -> int:
+    """STO-1: how many items the store holds."""
+    return 0
+end
+text delta
+"""Contract for Store."""
+from typing import Protocol
+
+
+class Store(Protocol):
+    """The operations Store offers."""
+
+
+def count() -> int:
+    """STO-1: how many items the store holds."""
+    return 0
+
+def total() -> int:
+    """STO-2: the total."""
+    return 0
+end
+at 0 Ada claim c-hold
+at 2 Ada write c-hold demo/store/interface.py held
+at 3 Ada put c-hold
+at 4 Ada stop
+at 10 Bo claim c-delta
+at 20 Bo write c-delta demo/store/interface.py delta
+at 80 Bo put c-delta
+at 81 Bo commit c-delta
+at 82 Bo land
+at 83 Bo done c-delta
+expect landed Bo 1
+expect blocked-at-most Bo 120
