@@ -53,6 +53,10 @@ let refusal_tests () =
     (Result.map (fun (_, (a : Asking.ask)) -> a.want) (Asking.parse [ "open"; "orders"; "--agent"; "Bram"; "--file"; "a.ml"; "--contract"; "store"; "--file"; "b.ml" ])
      = Ok (Asking_words.Lease [ Lease.File "a.ml"; Lease.File "b.ml"; Lease.Contract "store" ])
     && Result.is_error (Asking.parse [ "open"; "orders"; "--agent"; "Bram" ]));
+  let held = Who.answer seen ~now:600. ~term_minutes:25 ~holds:[ hold ] in
+  check "HOLD-8 who holds a file is what the lease decides for an open of it: held with its minutes, lapsed once its lease ran out, free when nobody has it"
+    (held "src/store/store.ml" = Who.Held { hold; left = Some 15. } && held "src/store/other.ml" = Who.Free
+     && Who.answer seen ~now:6000. ~term_minutes:25 ~holds:[ hold ] "src/store/store.ml" = Who.Lapsed hold);
   check "flow.lease_minutes is read, 25 when it is not a positive whole number"
     (Asking.term (`Assoc [ ("flow", `Assoc [ ("lease_minutes", `Int 1) ]) ]) = 1 && Asking.term (`Assoc []) = 25)
 

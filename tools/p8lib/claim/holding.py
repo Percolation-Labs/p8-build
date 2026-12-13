@@ -56,12 +56,12 @@ def refuse_held(a: Args, found: list[Hold]) -> None:
     sys.exit(3)
 
 def take(a: Args, card: Card, sha: str | None, kind: str, modules: list[str], **fields: Json) -> bool:
-    """Write a card that now holds these modules. It loses if the card is no longer what was read, or if another
-    card in play came to hold one of the modules meanwhile, so two claims at once cannot both win a module."""
+    """Write a card that now works in these modules. It loses if the card is no longer what was read. A module is
+    where a card may work and holds nobody out: only files and contracts are held, and only the core decides them."""
     new = git("hash-object", "-w", "--stdin", inp=json.dumps(card, sort_keys=True, indent=1) + "\n").stdout.strip()
     path = card_path(a.card)
     return record(kind, _files={path: new}, card=a.card, agent=a.agent, **fields,
-                  _guard=lambda t: blob_at(t, path) == sha and not held_elsewhere(a.card, modules, all_cards()))
+                  _guard=lambda t: blob_at(t, path) == sha)
 
 def fault_lines(cards: dict[str, Card], only: str | None = None) -> list[str]:
     """One line for each file more than one card leases, or only those that touch one card. The lease decides once,

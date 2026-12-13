@@ -14,15 +14,18 @@ def test_delta_shows_where_every_changed_file_falls(tmp_path):
     # Merged here: both stories catch a file taken for the wrong card, the extension by moving a module and delta by showing where each file falls.
     out = p8(a, "extend", "store", "api", "--agent", "Ada", "--why", "the store needs a route to seed it")
     assert "demo/api/" in out and "tests/api/" in out  # granted at once, and the box is the modules' homes
-    assert "module api, card store, held by Ada" in p8(a, "who", "demo/api/_impl/__init__.py")
+    assert "module api, where card store (Ada) works, nobody has it open" in p8(a, "who", "demo/api/_impl/__init__.py")
     p8(a, "open", "orders", "tests/orders/__init__.py", "--agent", "Bram")
     assert "extended store into the module orders" in p8(a, "extend", "store", "orders", "--agent", "Ada", "--why", "wanted to fix orders")
     r = run(a, "open", "store", "tests/orders/__init__.py", "--agent", "Ada")  # Bram's open file is his: the lease refuses it at once
     assert r.returncode == 3 and "occupied: the file tests/orders/__init__.py is held by Bram on card orders" in r.stdout and "Its lease runs out in" in r.stdout
+    # HOLD-8: who and need answer as the open was answered, from the one lease decision
+    assert "leased by Bram on card orders until " in p8(a, "who", "tests/orders/__init__.py")
+    assert "tests/orders/__init__.py is leased by Bram on card orders" in p8(a, "need", "tests/orders/__init__.py", "--agent", "Ada", "--why", "a word")
     r = run(a, "extend", "store", "demo/api/x.py", "--agent", "Ada", "--why", "a path is not a module")
     assert r.returncode == 1 and "takes a module, never a path" in r.stderr  # SRF-9
     p8(a, "init-board")
-    assert "held by Ada" in p8(a, "who", "demo/api/_impl/__init__.py")  # an extension outlives a reading of the schematic
+    assert "where card store (Ada) works" in p8(a, "who", "demo/api/_impl/__init__.py")  # an extension outlives a reading of the schematic
     assert "Boxes drawn too small: 2" in p8(a, "retro")  # SRF-2: granted or refused, every extension is counted
     assert '"surface_extensions": 2' in p8(a, "export-board")
     assert run(a, "delta", "--agent", "Ada").returncode == 0  # nothing changed, nothing in the way
@@ -94,7 +97,7 @@ def test_a_commit_reaches_the_trunk_only_verified_and_recorded(tmp_path):
     # DONE-2: the last holder cannot claim the finished card again by accident, and its module reads as free
     r = run(a, "claim", "wire", "--agent", "Cy")
     assert r.returncode == 1 and "wire is done, closed by Cy" in r.stderr and "p8 cut <new-card> --module app" in r.stderr and "--surface app --agent Cy" in r.stderr
-    assert p8(a, "who", "demo/app.py") == "demo/app.py: module app, no card in hand\n"
+    assert p8(a, "who", "demo/app.py") == "demo/app.py: module app, where no card in hand works, nobody has it open\n"
     assert "demo/app.py is in the module app, which nobody holds." in p8(a, "need", "demo/app.py", "--agent", "Ada", "--why", "a second word")
     # BRD-5: the finished card is a count on the board, and the need it still owes an answer is not lost with it
     p8(a, "take", "demo/app.py", "--agent", "Cy", "--card", "wire")

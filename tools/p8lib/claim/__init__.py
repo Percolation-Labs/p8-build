@@ -9,7 +9,7 @@ from p8lib.sync import sync
 from p8lib.delivery.scratch import release
 from p8lib.delivery.ground import ground
 from p8lib.jurisdiction import GROUPS, box_leaks, box_of, declares_jurisdiction, delta, module_of_path, nested_in, owner_of
-from p8lib.claim.asking import ask, core
+from p8lib.claim.asking import ask, core, held_words, who
 from p8lib.claim.committing import cmd_commit as cmd_commit
 from p8lib.claim.flags import place
 from p8lib.claim.founding import card_lines, drawn, refuse_unfounded
@@ -17,6 +17,12 @@ from p8lib.claim.parking import handed_back_line, taken_over
 from p8lib.claim.recording import refuse_unverified
 from p8lib.claim.proving import committed_tests, run_tests, say_untested, tests_of, verified_already
 from p8lib.claim.holding import fault_lines, held_elsewhere, owes_commit, refuse_done, refuse_held, take
+
+def no_core(what: str) -> None:
+    """Stop where no p8b that knows every ask came with the tool: the lease is the core's one decision, and a tool that
+    judged modules on its own would answer otherwise than p8 open does."""
+    sys.exit("p8: no p8b that knows this tool's asks came with it, so no lease can be decided and nothing was %s. "
+             "Build it beside the tool with: dune build --root core" % what)
 
 def occupied(a: Args, holder: str | None) -> None:
     """Record that a card was found in other hands, say so and end with status 3."""
@@ -50,7 +56,8 @@ def cmd_claim(a: Args) -> None:
         refuse_done(a, c)
         if c.get("owner") and c["owner"] != a.agent:
             occupied(a, c["owner"])
-        refuse_what_is_held(a, c)
+        if c.get("contract"):
+            no_core("claimed")  # only the core decides a contract lease
         if c.pop("waits_on", None):
             c["resumed"] = time.time()  # a card that waited is in hand from now, not from its first claim
         c["owner"], c["status"] = a.agent, "doing"
@@ -103,11 +110,6 @@ def cmd_extend(a: Args) -> None:
     if p8b:
         extend_through(p8b, a)
         return
-    held = [h for h in held_elsewhere(a.card, [a.module], all_cards()) if not taken_over(a.agent, h, time.time())]
-    if held:
-        event("extend", agent=a.agent, card=a.card, module=a.module, why=a.why, granted=False, other=held[0].card, holder=held[0].holder)
-        sync()
-        refuse_held(a, held)
     if a.module not in card["surface"]:
         card["extended"] = card.get("extended", []) + [a.module]
         card["surface"] = card["surface"] + [a.module]
@@ -119,9 +121,12 @@ def cmd_extend(a: Args) -> None:
         print("  " + line)
 
 def cmd_who(a: Args) -> None:
-    """Where a path falls: its module, and the card and holder if a card in someone's hands has that module."""
+    """Where a path falls: its module, the card in someone's hands that works in it, and who holds the file, as the
+    one lease decision would answer an open of it."""
     cid, owner = owner_of(a.path, all_cards())
-    held = "card %s, held by %s" % (cid, owner) if cid else "no card in hand"
+    answer = who([a.path]).get(a.path)
+    works = "where card %s (%s) works" % (cid, owner) if cid else "where no card in hand works"
+    held = "%s, %s" % (works, held_words(answer)) if answer else works
     if nested_in(a.path):
         print("%s: inside the nested project %s. Its own modules and cards hold it, and no card of this project can. Run p8 from that folder." % (a.path, nested_in(a.path)))
     elif not declares_jurisdiction(schematic()):
@@ -135,7 +140,7 @@ def cmd_need(a: Args) -> None:
     """Record that the work needs something outside the box. The file is not edited."""
     cid, owner = owner_of(a.path, all_cards())
     event("need", agent=a.agent, path=a.path, why=a.why, card=cid, holder=owner)
-    where = place(a.path, all_cards(), ground(fresh=False).nested)  # the folder as the event's own state read it
+    where = place(a.path, all_cards(), ground(fresh=False).nested)  # the folder as the event's own state read it, its leases from the board's cards
     print("logged. %s is %s. Do not edit it. Work around it or stop and report." % (a.path, where))
 
 def cmd_delta(a: Args) -> None:

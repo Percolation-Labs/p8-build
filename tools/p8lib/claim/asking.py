@@ -1,7 +1,7 @@
 """An ask for modules, a claim or an extension, decided and written by the core when the core came with this tool."""
 from __future__ import annotations
 
-import os, subprocess, sys, time
+import json, os, subprocess, sys, time
 
 from p8lib.gitio import Args, ROOT
 from p8lib.record import all_cards
@@ -14,13 +14,13 @@ PLACES = (os.path.join("core", "bin", "p8b"), os.path.join("core", "_build", "in
 def core() -> str | None:
     """The p8b that came with this tool, found the way the language pack finds the tool: beside it in one tree. A
     release holds it at core/bin/p8b, a checkout that built it at core/_build/install/default/bin/p8b. One on the PATH
-    alone is not taken, and neither is one too old to know claim, because then the lease would be decided by a
-    builder this tool does not ship with."""
+    alone is not taken, and neither is one too old to know every ask this tool makes (claim, extend, open, release,
+    who), because then the lease would be decided by a builder this tool does not ship with."""
     for place in PLACES:
         found = os.path.join(TOP, place)
         if os.access(found, os.X_OK):
             said = subprocess.run([found, "--help"], capture_output=True, text=True).stdout
-            if "\n  claim " in said and "\n  extend " in said:
+            if all("\n  %s " % word in said for word in ("claim", "extend", "open", "release", "who")):
                 return found
     return None
 
@@ -54,8 +54,8 @@ def lease(a: Args, files: list[str], contracts: list[str] = [], later: bool = Fa
     With later, what a grant says is answered for the caller to print after its own lines, and a refusal is said at once."""
     p8b = core()
     if not p8b and (files or contracts):
-        sys.exit("p8: no p8b came with this tool, so no lease can be decided and nothing was opened. The lease is the core's one "
-                 "decision; build it beside the tool with: dune build --root core")
+        sys.exit("p8: no p8b that knows this tool's asks came with it, so no lease can be decided and nothing was opened. "
+                 "Build it beside the tool with: dune build --root core")
     if p8b and (files or contracts):
         return ask(p8b, a, ["open", a.card] + [w for f in files for w in ("--file", f)] + [w for m in contracts for w in ("--contract", m)], later)
     return ""
@@ -65,3 +65,26 @@ def release(a: Args, files: list[str], why: str) -> None:
     p8b = core()
     if p8b and files:
         ask(p8b, a, ["release", a.card, "--why", why] + [w for f in files for w in ("--file", f)])
+
+def who(paths: list[str]) -> dict[str, dict[str, object]]:
+    """Who holds each file, as the one lease decision would answer an open of it: the card, its holder, whether the
+    card only keeps it after a hand-back, and when its lease runs out. Empty without the core."""
+    p8b = core()
+    if not p8b or not paths:
+        return {}
+    r = subprocess.run([p8b, "who", *paths, "--project", ROOT], capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(r.stderr.strip() or "p8: p8b who failed")
+    found = [json.loads(l) for l in r.stdout.splitlines() if l.startswith("{")]
+    return {str(f["path"]): f for f in found}
+
+def held_words(f: dict[str, object]) -> str:
+    """One file's holder in words, as p8 open would be told it."""
+    if "card" not in f:
+        return "nobody has it open"
+    if f.get("lapsed"):
+        return "leased by %s on card %s, whose lease ran out: the next open takes it" % (f["holder"], f["card"])
+    if f.get("kept"):
+        return "kept by card %s, handed back by %s with what was put in it: the next open carries it" % (f["card"], f["holder"])
+    until = " until %s UTC" % f["until"] if "until" in f else ", its lease not yet started"
+    return "leased by %s on card %s%s" % (f["holder"], f["card"], until)

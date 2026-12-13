@@ -5,7 +5,7 @@ from p8lib.gitio import schematic
 from p8lib.record import Card
 from p8lib.record.needs import Need
 from p8lib.settings import raw_config
-from p8lib.jurisdiction import module_of_path, nested_in, owner_of, taken_at
+from p8lib.jurisdiction import leased, module_of_path, nested_in, owner_of, taken_at
 from p8lib.claim.founding import founding_ahead
 from p8lib.claim.holding import fault_lines, held_elsewhere
 from p8lib.claim.recording import unheard_lines
@@ -77,8 +77,10 @@ def place(path: str, doing: dict[str, Card], nested: tuple[str, ...] | None = No
     """Where a file that is asked for falls, in the words of a fault line: among the nested projects given, or those
     in the folder now when none are given."""
     cid, holder = owner_of(path, doing) if path else (None, None)
+    if cid and path in leased(doing[cid]):
+        return "leased by %s on card %s" % (holder, cid)
     if cid:
-        return "held by %s on card %s" % (holder, cid)
+        return "in the module %s, where card %s (%s) works" % (module_of_path(path), cid, holder)
     inside = nested_in(path, nested) if path else None
     if inside:
         return "inside the nested project %s, whose own board holds it" % inside
