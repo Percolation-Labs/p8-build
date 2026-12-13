@@ -81,6 +81,9 @@ STEPS: list[tuple[str, str, list[str], str]] = [
         "Cut one card for each piece of work: p8 cut <card> --module <module> --title \"<what is true when it is done>\" "
         "--surface <module> --accept \"<what must be seen to close it>\" --agent <you>. The surface is the modules the card may "
         "change, comma separated. A card should take about flow.card_minutes.",
+        "A card that can start only when another is done: add --after <other> to its cut, so it is drawn next to the card it follows, then "
+        "p8 park <card> --on <other> --why \"<what it needs from it>\". The board shows it waiting, not as a fault, and says when to "
+        "take it up. Cards on the same module need neither: the board queues them.",
         "p8 board shows the cards you cut, open. Once this card is done agents take them: p8 claim <card> --agent <name>, "
         "build in <package>/<module>/_impl/__init__.py with a typed build(), p8 commit, p8 done. p8b build builds the trunk."],
      "p8 board shows building cards that are open, and an agent can claim one"),
