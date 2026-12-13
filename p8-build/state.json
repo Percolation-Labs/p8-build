@@ -71,31 +71,6 @@
    "worked": 15.6
   },
   {
-   "agent": "Wren",
-   "card": "derived-files-are-never-held",
-   "claimed": 1797190642.027,
-   "last_sign_minutes_ago": 2.9,
-   "machine": 3.6,
-   "minutes_in_hand": 32.8,
-   "minutes_left": null,
-   "module": "tool-delivery",
-   "note": null,
-   "of": null,
-   "reason": "its need on core/src/scenario/scenario.mli is unanswered",
-   "staffed": 17.6,
-   "state": "working",
-   "step": null,
-   "surface": [
-    "tool-delivery",
-    "tool-claim",
-    "schematic",
-    "cli",
-    "scenario",
-    "tool-jurisdiction"
-   ],
-   "worked": 29.2
-  },
-  {
    "agent": "Quin",
    "card": "nightly-scenarios",
    "machine": 0.0,
@@ -119,7 +94,6 @@
  "faults": [
   "fault line: the card an-open-starts-from-the-trunk has been in the hands of Wren for 28 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card cut-queues-on-contract-overlap has been in the hands of Wren for 15 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card derived-files-are-never-held has been in the hands of Wren for 32 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card every-machine-check-is-seen-to-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -129,7 +103,7 @@
   "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 93 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, leased by Moss on card a-quiet-holder-is-stopped, unclaimed for 155 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card a-quiet-holder-is-stopped (Moss) works, unclaimed for 121 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
-  "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, where card derived-files-are-never-held (Wren) works, unclaimed for 34 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
+  "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, which nobody holds, unclaimed for 34 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 167 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 167 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tests/tool-claim/test_one_holder_story.py, leased by Moss on card a-quiet-holder-is-stopped, unclaimed for 70 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
@@ -144,7 +118,7 @@
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card an-open-starts-from-the-trunk (Wren) works, unclaimed for 149 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, where card a-quiet-holder-is-stopped (Moss) works, unclaimed for 151 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 143 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, where card derived-files-are-never-held (Wren) works, unclaimed for 167 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 167 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
   "fault line: 3 agents are working and this machine can serve 2. Every wall-clock figure is 3/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
@@ -168,7 +142,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 386.4,
+   "last_sign_minutes_ago": 386.5,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -419,8 +393,7 @@
    "at": null,
    "cards": [
     "an-open-starts-from-the-trunk",
-    "cut-queues-on-contract-overlap",
-    "derived-files-are-never-held"
+    "cut-queues-on-contract-overlap"
    ],
    "last_sign_minutes_ago": 1.6,
    "reason": null,
@@ -453,6 +426,6 @@
   "Rook",
   "Wren"
  ],
- "written": 1797192610.4,
+ "written": 1797192610.8,
  "written_at": "2026-12-13 20:10:10 UTC"
 }
