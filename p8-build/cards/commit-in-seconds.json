@@ -1,0 +1,12 @@
+{
+ "accept": "on a quiet machine: a commit touching one module verifies in under 10 seconds of processor time; a commit that changes nothing a test depends on runs no test; a delivery (p8 pr) runs only the stories whose surface the delivered commits touch, in under 2 minutes and the aim is 10 seconds; the full suite still runs on the trunk build; numbers quoted before and after",
+ "id": "commit-in-seconds",
+ "module": "tool-delivery",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "tool-delivery",
+  "tool-settings"
+ ],
+ "title": "a commit is verified in seconds and a delivery in under two minutes, by running only what the change's surface can break and never running again what already passed on the same content"
+}
