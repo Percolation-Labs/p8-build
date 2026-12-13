@@ -10,18 +10,18 @@
   "tool"
  ],
  "handed_back": {
-  "by": "Cleo",
-  "held_by": "Cleo",
-  "note": "tool-delivery commit 9019333: verify 37.8 s processor (5 stories), command 52.7 s; 10 s not met; handing back",
+  "by": "Ivo",
+  "held_by": "Ivo",
+  "note": "trunk green at 0f55a66; committing",
   "of": 5,
-  "silent_minutes": 0.0,
-  "step": 4,
-  "why": "acceptance not met: a commit to tool-delivery (9019333) verified in 37.8 s processor (5 story files owed by covers lines), the command 52.7 s, against 10 s; b594226 now answered by verify e0d43ca6. What is left is making stories cost seconds (stories-cost-seconds) or owing fewer of them; released so Lux (tool-delivery, tool-settings) and Vale (tool-claim) can go on"
+  "silent_minutes": 0.2,
+  "step": 5,
+  "why": "acceptance not met: 82a513b verified (VFY-6 p8b stories owed by core, VFY-7 testing.story_budget_secs, find-break pytest probe); with 373b06b the five stories a tool-delivery commit owes went from 51.3 s to 38.6 s processor in one clean copy at load 3.3 (~28 s in verdict units), against 10 s. Floor: every tool command re-imports the tool (gitio finds the project at import, ~5.6 s) and each clean copy inside a story nests a pytest (~12 s). To go further: gitio project discovery per command (own card), the hot path in p8b, or fewer clean copies inside stories (the supervisor's call)."
  },
  "id": "commit-in-seconds",
  "module": "tool-delivery",
- "owner": "Ivo",
- "status": "doing",
+ "owner": null,
+ "status": "open",
  "surface": [
   "tool-delivery",
   "tool-settings",
