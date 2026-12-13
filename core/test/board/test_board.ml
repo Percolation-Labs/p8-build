@@ -127,6 +127,75 @@ let sync_tests origin a b =
     (first && second && dropped = [ "shop: Bob took c" ] && subjects = "shop: Bob was here\nshop: Ann took c\nsub: after"
     && run b [ "rev-parse"; "p8-board" ] = run origin [ "rev-parse"; "p8-board" ])
 
+(* Objects written with no Git are the ones Git writes: the same names, read back byte for byte, a blob past one stored
+   block of zlib among them, and a tree in Git's order, where a folder sorts as if its name ended in a slash. *)
+let store_tests a =
+  let big = String.make 70000 'x' ^ "end" in
+  let blob = ok (Board_git.write_blob a "hello\n") and large = ok (Board_git.write_blob a big) in
+  let file name hash = { Board_tree.name; kind = Board_tree.Blob Board_tree.Regular; hash } in
+  let inner = ok (Board_git.write_tree a [ file "x" blob ]) in
+  let held = [ { Board_tree.name = "b"; kind = Board_tree.Tree; hash = inner }; file "b.json" blob; file "a" large ] in
+  let tree = ok (Board_git.write_tree a held) in
+  let listing = Printf.sprintf "040000 tree %s\tb\n100644 blob %s\tb.json\n100644 blob %s\ta\n" inner blob large in
+  let sha1s = [ ("", "da39a3ee5e6b4b0d3255bfef95601890afd80709"); ("abc", "a9993e364706816aba3e25717850c26c9cd0d89d");
+                ("abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq", "84983e441c3bd26ebaae4aa1f95129e5e54670f1") ] in
+  check "BRD-10 an object written by the board with no start of Git is the object Git writes and reads back, a tree in Git's order"
+    (List.for_all (fun (m, h) -> Board_loose.sha1 m = h) sha1s
+    && blob = String.trim (Proc.run "git" [ "-C"; a; "hash-object"; "--stdin" ] ~stdin:"hello\n").out
+    && (Proc.run "git" [ "-C"; a; "cat-file"; "blob"; large ]).out = big
+    && tree = String.trim (Proc.run "git" [ "-C"; a; "mktree" ] ~stdin:listing).out
+    && ok (Board_git.read_tree a (Some tree)) = List.sort (fun (x : Board_tree.entry) y -> compare (x.name ^ "/") (y.name ^ "/")) held
+    && run a [ "fsck"; "--no-dangling"; "--connectivity-only" ] = "")
+
+(* A child process, so this process's one fetch is not counted: [f] in it, its exit status, and what it wrote. *)
+let in_child (f : string -> int) : Unix.process_status * string =
+  let said = Filename.temp_file "p8b-said" "" in
+  match Unix.fork () with
+  | 0 -> Unix._exit (f said)
+  | pid ->
+      let status = snd (Unix.waitpid [] pid) in
+      (status, Proc.read_file said)
+
+let synced said dir ?tool () = match Board.sync ?tool dir with Ok _ -> 0 | Error e -> Proc.write_file said e; 1
+
+(* Another sync of the same clone holds the lock on origin's board this instant: tried again, never origin unreached. *)
+let lock_tests origin a b =
+  let lock = a ^ "/.git/refs/remotes/origin/p8-board.lock" in
+  let moved () = ignore (ok (Board.record b ~project:"shop" (note "Bob" "origin moved"))); ignore (ok (Board.sync b)) in
+  moved ();
+  Proc.write_file lock "";
+  let freed = match Unix.fork () with 0 -> Unix.sleepf 0.3; Sys.remove lock; Unix._exit 0 | pid -> pid in
+  let status, _ = in_child (fun said -> synced said a ()) in
+  ignore (Unix.waitpid [] freed);
+  let taken = run a [ "rev-parse"; "p8-board" ] = run origin [ "rev-parse"; "p8-board" ] in
+  moved ();
+  Proc.write_file lock "";
+  let kept, why = in_child (fun said -> synced said a ()) in
+  Sys.remove lock;
+  check "BRD-11 a sync that finds origin's board locked by another sync of the clone tries again and takes origin's board; a lock kept past its tries is said to be one, never an unreachable origin"
+    (status = Unix.WEXITED 0 && taken && Board_reach.is_lock_lost "error: cannot lock ref 'x'"
+    && kept = Unix.WEXITED 1 && has "lock" why && not (has "could not reach origin" why))
+
+(* One fetch for a process, and a push of the board that leaves out the hook only when it is the tool's own guard. *)
+let reach_tests a =
+  let trace = Filename.temp_file "p8b-trace" "" in
+  let twice, _ = in_child (fun said -> Unix.putenv "GIT_TRACE" trace; ignore (synced said a ()); synced said a ()) in
+  let fetches = List.filter (fun l -> has "built-in: git fetch" l) (String.split_on_char '\n' (Proc.read_file trace)) in
+  let hook = a ^ "/.git/hooks/pre-push" in
+  Proc.mkdir_p (Filename.dirname hook);
+  Proc.write_file hook (Board_reach.guard_hook ~entry:"/nowhere/p8.py");
+  Unix.chmod hook 0o755;
+  ignore (ok (Board.record a ~project:"shop" (note "Ann" "past the guard")));
+  let guard, _ = in_child (fun said -> synced said a ~tool:"/nowhere/p8.py" ()) in
+  ignore (ok (Board.record a ~project:"shop" (note "Ann" "held by a hook")));
+  let other, _ = in_child (fun said -> synced said a ~tool:"/elsewhere/p8.py" ()) in
+  Sys.remove hook;
+  check "BRD-12 a process fetches origin once, and a push of the board leaves out the pre-push hook only when it is the asking tool's guard"
+    (twice = Unix.WEXITED 0 && List.length fetches = 1 && guard = Unix.WEXITED 0 && other = Unix.WEXITED 1
+    && Board_reach.origin_in "[core]\n\tbare = false\n[remote \"origin\"]\n\turl = ../origin.git\n"
+    && not (Board_reach.origin_in "[remote \"origin\"]\n\turl = gh:x\n[url \"https://x/\"]\n\tinsteadOf = gh:\n")
+    && not (Board_reach.origin_in "[remote \"upstream\"]\n\turl = ../origin.git\n"))
+
 let () =
   Unix.putenv "P8_OFFLINE" "";
   let top, origin, a, b = scratch () in
@@ -137,5 +206,8 @@ let () =
   state_tests a;
   failure_tests top;
   sync_tests origin a b;
+  store_tests a;
+  lock_tests origin a b;
+  reach_tests a;
   ignore (Proc.run "rm" [ "-rf"; top ]);
   finish ()

@@ -70,15 +70,22 @@ val cards_at : string -> project:string -> string option -> (Jx.t list, string) 
     into the global type Card: one parked card on p8-build has no surface, and the stories plant a card with fields
     missing (STATE-2), so a typed read of every card waits on how such a card is read. *)
 
+val cards : string -> project:string -> (Jx.t list, string) result
+(** [cards dir ~project]: the cards of the project at the tip of the board, as {!cards_at} reads them; none when there
+    is no board yet. Read through the one reader, so a board of four hundred cards starts no Git of its own. *)
+
 val latest_flashes : string -> project:string -> (Flash_types.flash list, string) result
 (** The latest flash of each agent of the project, read into the global type Flash, newer of this clone's and
     origin's as the last {!sync} brought it in, sorted by agent; of two with the same time, origin's. An error when Git could not read a signal branch or a flash is not a
     Flash, naming the file and the field, so an unreadable [p8-now] never makes a live holder look silent. Read only:
     the flashes a lease is measured by. *)
 
-val sync : string -> (string list, string) result
-(** Bring the board in step with origin: fetch origin's board and its signal branch, take origin's board when this
+val sync : ?tool:string -> string -> (string list, string) result
+(** Bring the board in step with origin: fetch origin's board and its signal branch, once for the whole process
+    unless a push finds origin moved, take origin's board when this
     clone has nothing of its own, replay on top of it each event only this clone has, and push. An event is dropped
     when a file it changes is no longer what it started from on origin; [Ok] lists the subjects of those dropped.
-    With no origin, or with [P8_OFFLINE] set, it does nothing and gives [Ok []]. An error when origin cannot be
-    reached or kept moving, so the caller says it works on the local board. *)
+    With no origin, or with [P8_OFFLINE] set, it does nothing and gives [Ok []]. [tool] is the p8.py of the tool
+    that asked, whose guard a push of the board may leave out ({!Board_reach.push_board}). An error when origin
+    cannot be reached, when another sync of this clone kept the lock on origin's board past its retries, or when
+    origin kept moving, each saying which, so the caller says plainly that it works on the local board. *)
