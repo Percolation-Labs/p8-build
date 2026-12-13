@@ -3,10 +3,19 @@
  "extended": [
   "ci"
  ],
+ "handed_back": {
+  "by": "Lux",
+  "held_by": "Lux",
+  "note": "resumed; committing p8 pr smoke wiring (tool-delivery), then rebuild p8b and measure",
+  "of": 5,
+  "silent_minutes": 0.1,
+  "step": 3,
+  "why": "committed 17f965f (ci: acceptance on trunk, smoke script) and 428d6a8 (tool-delivery: p8 pr runs the smoke); freeing tool-delivery for Vale at Rook's word; left: measuring two pushes in a scratch clone, then reclaim to close"
+ },
  "id": "a-push-in-under-a-minute",
  "module": "tool-delivery",
- "owner": "Lux",
- "status": "doing",
+ "owner": null,
+ "status": "open",
  "surface": [
   "tool-delivery",
   "tool-settings",
