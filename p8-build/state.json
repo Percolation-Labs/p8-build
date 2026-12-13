@@ -4,7 +4,7 @@
    "agent": "Vale",
    "card": "a-lease-holds-files",
    "claimed": 1797182571.409,
-   "last_sign_minutes_ago": 4.9,
+   "last_sign_minutes_ago": 5.0,
    "machine": 2.0,
    "minutes_in_hand": 43.5,
    "minutes_left": null,
@@ -25,7 +25,7 @@
     "tool-jurisdiction",
     "watch"
    ],
-   "worked": 41.5
+   "worked": 41.6
   },
   {
    "agent": "Lux",
@@ -85,7 +85,7 @@
    "claimed": 1797184304.443,
    "last_sign_minutes_ago": 1.1,
    "machine": 3.3,
-   "minutes_in_hand": 14.6,
+   "minutes_in_hand": 14.7,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "blocked: trunk red at 9bbcb1f (STATE-2 with p8b, from b6888d0); my commit 467f5da taken back; measuring meanwhile",
@@ -150,7 +150,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 262.6,
+   "last_sign_minutes_ago": 262.7,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -174,7 +174,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 286.8,
+   "last_sign_minutes_ago": 286.9,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -226,7 +226,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 313.3,
+   "last_sign_minutes_ago": 313.4,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -291,7 +291,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 289.4,
+   "last_sign_minutes_ago": 289.5,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -378,7 +378,7 @@
    "cards": [
     "a-lease-holds-files"
    ],
-   "last_sign_minutes_ago": 4.9,
+   "last_sign_minutes_ago": 5.0,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -404,7 +404,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 224.3,
+   "last_sign_minutes_ago": 224.4,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -427,8 +427,8 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "9bbcb1fd42aac0b7aa845ade41847a5f21a59191",
-  "subject": "watch: an event of a kind this p8 has no case for is skipped and said once a run, never an alarm"
+  "commit": "e29ce60e24ad7f81a73a242475f7c77940a37ac1",
+  "subject": "tool-claim: p8 done runs a module's tests with the p8b built from the committed core, as p8 commit does"
  },
  "working": [
   "Ivo",
@@ -437,6 +437,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797185181.7,
- "written_at": "2026-12-13 18:06:21 UTC"
+ "written": 1797185183.9,
+ "written_at": "2026-12-13 18:06:23 UTC"
 }
