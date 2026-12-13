@@ -2245,6 +2245,15 @@
     "tool-delivery"
    ],
    "accept": "a delivery of several commits, each inside its budget, passes; a commit that adds a slow story is refused, naming the story"
+  },
+  {
+   "id": "cut-queues-on-contract-overlap",
+   "module": "tool-claim",
+   "title": "a card is queued only behind a card in play that holds a contract it was cut with, never behind a module in play; and p8 need names a leased file's holder as the lease decides it",
+   "surface": [
+    "tool-claim"
+   ],
+   "accept": "p8 cut of a card sharing a module, but no contract, with a card in play prints no 'queued behind' and the board shows none; p8 need on a file another card has open says 'leased by <holder> on card <card> until <time>', a story shows both"
   }
  ]
 }
