@@ -1,7 +1,8 @@
 {
  "accept": "the schematic of p8-build declares its real crossings with kinds, including Python running p8b, the board's card and event shapes, the p8-board and p8-now refs and the settings both tools read; one global place defines those types once and both the OCaml and the Python side use types generated from it, with no hand-written JSON at the boundary; p8 check names an undeclared crossing of each kind it can see, shown on a scratch project; culture (style, format, toolchain) is stated in the manifesto and is not an edge",
  "extended": [
-  "contracts"
+  "contracts",
+  "types"
  ],
  "id": "edges-have-kinds",
  "module": "process",
@@ -11,7 +12,8 @@
   "process",
   "tool-check",
   "pack",
-  "contracts"
+  "contracts",
+  "types"
  ],
  "title": "the schematic's edges have kinds (data flow, shared state, invocation, sequence) and every data flow names a globally defined type, so the check judges every crossing and not only imports"
 }
