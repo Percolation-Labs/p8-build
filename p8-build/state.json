@@ -4,9 +4,9 @@
    "agent": "Mona",
    "card": "a-clause-names-its-test",
    "claimed": 1797159403.758,
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.8,
    "machine": 0.0,
-   "minutes_in_hand": 4.3,
+   "minutes_in_hand": 4.4,
    "minutes_left": null,
    "module": "tool-clauses",
    "note": "drafted and green; last run, then commit",
@@ -22,7 +22,7 @@
     "ci",
     "process"
    ],
-   "worked": 4.3
+   "worked": 4.4
   },
   {
    "agent": "Lars",
@@ -30,7 +30,7 @@
    "claimed": 1797159474.883,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 3.1,
+   "minutes_in_hand": 3.2,
    "minutes_left": null,
    "module": "tool-sync",
    "note": null,
@@ -43,22 +43,22 @@
     "tool-sync",
     "tool-gitio"
    ],
-   "worked": 3.1
+   "worked": 3.2
   },
   {
    "agent": "Kit",
    "card": "put-judges-the-caps",
    "claimed": 1797159550.269,
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
    "minutes_in_hand": 1.9,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
    "of": null,
-   "reason": "the module process is held by Mona",
+   "reason": "its need on tests/tool-claim/test_claim_story.py is unanswered",
    "staffed": 727.6,
-   "state": "working",
+   "state": "blocked",
    "step": null,
    "surface": [
     "tool-delivery",
@@ -90,7 +90,7 @@
    "agent": "coord",
    "card": "the-manifesto-owns-what-ends-and-what-proves",
    "claimed": 1797159280.325,
-   "last_sign_minutes_ago": 4.0,
+   "last_sign_minutes_ago": 4.1,
    "machine": 1.4,
    "minutes_in_hand": 6.4,
    "minutes_left": null,
@@ -104,7 +104,7 @@
    "surface": [
     "contracts"
    ],
-   "worked": 4.9
+   "worked": 5.0
   }
  ],
  "faults": [
@@ -124,14 +124,14 @@
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Mona on card a-clause-names-its-test, unclaimed for 707 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 724 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Kit on card put-judges-the-caps, unclaimed for 868 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/following.py, held by Kit on card put-judges-the-caps, unclaimed for 745 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/following.py, held by Kit on card put-judges-the-caps, unclaimed for 746 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 720 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Lars on card a-dead-connection-is-given-up, unclaimed for 874 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 951 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/sync/__init__.py, held by Lars on card a-dead-connection-is-given-up, unclaimed for 959 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 31,
+  "count": 32,
   "oldest_minutes": 1154.9
  },
  "open_unheld": [
@@ -158,11 +158,10 @@
  },
  "working": [
   "Joss",
-  "Kit",
   "Lars",
   "Mona",
   "coord"
  ],
- "written": 1797159663.2,
- "written_at": "2026-12-13 11:01:03 UTC"
+ "written": 1797159665.2,
+ "written_at": "2026-12-13 11:01:05 UTC"
 }
