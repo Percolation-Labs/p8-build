@@ -15,9 +15,9 @@ let start (project : Project.t) ~names =
 
 let wanted names (e : Git.event) =
   let to_ = Jx.str e.json "to" and from = Option.value e.agent ~default:"" in
-  let spoken = List.mem e.kind [ "note"; "steer"; "need" ] in
-  let stray = List.mem "coordinator" names && spoken && (from = "supervisor" || (to_ = "" && e.kind <> "need")) in
-  e.kind <> "seen" && (not (List.mem from names)) && (to_ = "all" || List.mem to_ names || stray)
+  let spoken = match e.kind with Git.Note | Git.Steer | Git.Need -> true | _ -> false in
+  let stray = List.mem "coordinator" names && spoken && (from = "supervisor" || (to_ = "" && e.kind <> Git.Need)) in
+  e.kind <> Git.Seen && (not (List.mem from names)) && (to_ = "all" || List.mem to_ names || stray)
 
 let one_line = String.map (fun c -> if Char.code c < 32 || Char.code c = 127 then ' ' else c)
 
@@ -27,7 +27,7 @@ let text (e : Git.event) =
 
 let line (e : Git.event) =
   let at = Unix.gmtime e.t and or_dash = Option.value ~default:"-" in
-  Printf.sprintf "%02d:%02d:%02d %s from %s to %s%s: %s" at.tm_hour at.tm_min at.tm_sec e.kind (or_dash e.agent)
+  Printf.sprintf "%02d:%02d:%02d %s from %s to %s%s: %s" at.tm_hour at.tm_min at.tm_sec (Git.kind_name e.kind) (or_dash e.agent)
     (Jx.str ~default:"nobody by name" e.json "to")
     (match e.card with Some c -> " on " ^ c | None -> "") (text e)
 

@@ -7,13 +7,14 @@ let has s sub =
   let rec from i = i + n <= String.length s && (String.sub s i n = sub || from (i + 1)) in
   from 0
 
-let site_tests () =
+let ev body = Result.get_ok (Git.parse_event body)
+let nth j n = match j with `List l -> List.nth l n | _ -> `Null
+
+let inputs () : Site.inputs =
   let s = Result.get_ok (Schematic.of_string ~default_name:"x" schematic_text) in
-  let ev body = Option.get (Git.event_of_body body) in
   let stage = { Stage.name = "check"; gates = true; run = (fun _ -> Stage.pass "fine") } in
   let fault module_id killed_by = { Faults.module_id; kind = "cmp"; line = 3; killed_by } in
-  let inputs =
-    { Site.generated = "2026-01-01T00:00:00Z"; commit = Some "abc1234"; schematic = s; config = Schematic.no_config;
+  { Site.generated = "2026-01-01T00:00:00Z"; commit = Some "abc1234"; schematic = s; config = Schematic.no_config;
       board = [ Result.get_ok (Jx.parse {|{"id":"stock","module":"stock","status":"doing","owner":"Bram"}|}) ];
       events = [ ev {|{"kind":"claim","t":1.0,"agent":"Bram","card":"stock"}|}; ev {|{"kind":"test","t":2.0,"agent":"Bram","module":"stock","rc":0,"secs":0.4}|};
           ev {|{"kind":"progress","t":2.5,"agent":"Bram","card":"stock","step":1,"of":3,"note":"first"}|};
@@ -25,10 +26,10 @@ let site_tests () =
       faults = Some ([ "tests/stock/test_contract.py::test_a"; "tests/store/test_contract.py::test_b" ], [ fault "stock" [ "tests/stock/test_contract.py::test_a" ]; fault "stock" [] ]);
       trunk_builds = [ ev {|{"kind":"build","t":3.0,"commit":"c1","covered":4,"broke":false}|}; ev {|{"kind":"build","t":4.0,"commit":"c2","covered":6,"broke":true}|} ];
       last_trunk = None; flashed = [ "Mia"; "Bram" ]; stated = true }
-  in
+
+let module_tests inputs =
   let d = Site.data inputs in
   let at path = List.fold_left Jx.field d path in
-  let nth j n = match j with `List l -> List.nth l n | _ -> `Null in
   let stock = nth (at [ "modules" ]) 1 and store = nth (at [ "modules" ]) 0 in
   check "the data carries its time and its commit" (Jx.str d "generated" = "2026-01-01T00:00:00Z" && Jx.str d "commit" = "abc1234");
   check "a module takes status and owner from its card on the board" (Jx.str stock "status" = "doing" && Jx.str stock "owner" = "Bram" && Jx.str stock "card" = "stock");
@@ -44,7 +45,11 @@ let site_tests () =
     (Jx.to_line (Jx.field stock "test_runs") = {|{"runs":1,"last_secs":0.4,"last_rc":0}|}
     && List.map (fun r -> Jx.str r "module") (Jx.list (at [ "events" ]) "test_runs") = [ "stock" ]);
   check "arrows name both ends" (Jx.to_line (at [ "arrows" ]) = {|[{"from":"stock","to":"store"}]|});
-  check "a card has its claim time and no done time" (Jx.float_opt (nth (at [ "cards" ]) 0) "claimed" = Some 1.0 && Jx.field (nth (at [ "cards" ]) 0) "done" = `Null);
+  check "a card has its claim time and no done time" (Jx.float_opt (nth (at [ "cards" ]) 0) "claimed" = Some 1.0 && Jx.field (nth (at [ "cards" ]) 0) "done" = `Null)
+
+let card_tests inputs =
+  let d = Site.data inputs in
+  let at path = List.fold_left Jx.field d path in
   let taken = Result.get_ok (Jx.parse {|{"id":"needs-store","module":"store","status":"open","owner":null,"surface":["store","stock"],"title":"Needs on store"}|}) in
   let held = Jx.list (Site.data { inputs with board = inputs.board @ [ taken ] }) "cards" in
   check "SITE-35 a card opened on the board that the schematic does not draw is in the data, with its title, module, status and surface"
@@ -62,7 +67,11 @@ let site_tests () =
   let wide = Result.get_ok (Schematic.of_string ~default_name:"x" {|{"name":"w","package":"w","modules":[{"id":"a","name":"A","layer":"domain","prefix":"A"},{"id":"b","name":"B","layer":"domain","prefix":"B"}],"arrows":[],"cards":[{"id":"c","module":"a","title":"t","surface":["a","b"]}]}|}) in
   check "a card carries the surface the schematic names for it"
     (Jx.strings (nth (Jx.field (Site.data { inputs with schematic = wide }) "cards") 0) "surface" = [ "a"; "b" ]);
-  check "a card with no progress recorded has none" (Jx.field (nth (Jx.field (Site.data { inputs with events = [] }) "cards") 0) "progress" = `Null);
+  check "a card with no progress recorded has none" (Jx.field (nth (Jx.field (Site.data { inputs with events = [] }) "cards") 0) "progress" = `Null)
+
+let page_tests inputs =
+  let d = Site.data inputs in
+  let at path = List.fold_left Jx.field d path in
   check "the signal names its branch, the project and only the agents with a file on it"
     (Jx.to_line (at [ "signal" ]) = {|{"branch":"p8-now","project":"shop","agents":["Bram","Mia"]}|}
     && Jx.strings (Jx.field (Site.data { inputs with flashed = [] }) "signal") "agents" = []);
@@ -88,5 +97,8 @@ let site_tests () =
     (String.sub js 0 17 = "window.P8_DATA = " && Jx.parse (String.sub js 17 (String.length js - 19)) = Ok d)
 
 let () =
-  site_tests ();
+  let i = inputs () in
+  module_tests i;
+  card_tests i;
+  page_tests i;
   finish ()

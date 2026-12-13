@@ -2,13 +2,43 @@
 
 type commit = { sha : string; author : string; time : float; message : string }
 
+(** What a message on the board is: the kinds the tool records (the [SAY] table and the events of
+    [tools/p8lib]), the founding's [accepted] and the core's own receipt, [seen]. A kind this list does not name is
+    kept as [Other] with its word, never lost. *)
+type kind =
+  | Claim | Done | Commit | Need | Take | Occupied | Test | Check | Unowned_dirty | Open | Setting | Pr | Break_found
+  | Follow | Decision | Note | Steer | Progress | Parked | Handed_back | Taken_back | Extend | Rebox | Verified | Retro
+  | Put | Put_refused | In_place | Accepted | Seen
+  | Other of string  (** a kind the core does not know, with the word it was recorded under *)
+
+val kind_of_string : string -> kind
+(** Pure. The kind a recorded word names: [kind_of_string "put_refused"] is [Put_refused], an unknown word is [Other]. *)
+
+val kind_name : kind -> string
+(** Pure. The word a kind is recorded under, so [kind_of_string (kind_name k) = k] for every [k]. *)
+
+val kinds : kind list
+(** Pure. Every kind the core knows by name, which is every kind but [Other]. *)
+
 type event = {
-  t : float;
-  kind : string;
+  t : float;  (** when it was recorded, in seconds since the epoch *)
+  kind : kind;
   agent : string option;
   card : string option;
   json : Jx.t;  (** the whole event as recorded *)
 }
+
+val parse_event : string -> (event, string) result
+(** Pure. A board commit carries its event as one line of JSON at the start of the body. An error says why the body is
+    not an event: it does not start with a JSON object, or the object has no [kind] or no [t]. *)
+
+type loose_event = { t : float; kind : string; agent : string option; card : string option; json : Jx.t }
+(** The event as {!event_of_body} reads it, its kind a bare word. Kept only for [core/test/board] while the board's
+    holder moves to {!parse_event}; nothing else may use it. *)
+
+val event_of_body : string -> loose_event option
+(** Pure. {!parse_event} with the kind left as a word and the reason dropped. Kept only for [core/test/board], as
+    {!loose_event} says. *)
 
 val git : string -> string list -> Proc.result
 (** Run git in a folder. *)
@@ -64,9 +94,6 @@ val parse_batch : string -> string option list
 val board_cards : string -> project:string -> Jx.t list
 (** Each card file of one project as it stands at the tip of the board, sorted by path. Empty when there is no
     board. Every card is read in one Git process, so a board of four hundred cards costs what one card costs. *)
-
-val event_of_body : string -> event option
-(** Pure. A board commit carries its event as one line of JSON at the start of the body. *)
 
 val events : ?branch:string -> string -> project:string -> event list
 (** Events for one project on a branch that holds one event per commit, oldest first. The branch is the

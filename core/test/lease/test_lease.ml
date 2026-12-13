@@ -15,7 +15,7 @@ let board = [ card ~id:joss_card ~owner:"Joss" ~surface:[ "ci"; "tool"; "tool-st
               card ~id:mona_card ~owner:"Mona" ~surface:[ "tool-stories-lister" ] ]
 
 (* An event as a board commit carries it in its body. *)
-let event fields t = Option.get (Git.event_of_body (Printf.sprintf {|{%s, "project": "p8-build", "t": %.3f}|} fields t))
+let event fields t = Result.get_ok (Git.parse_event (Printf.sprintf {|{%s, "project": "p8-build", "t": %.3f}|} fields t))
 
 let quiet = 1797141000.
 let now = quiet +. (5. *. 3600.)
@@ -35,7 +35,7 @@ let hold m = { Lease.module_ = m; card = joss_card; holder = "Joss" }
 let () =
   check "LSE-3 Joss silent five hours on a committed, verified card: Mona's ask for tool-stories takes it over and closes the card"
     (ask [ "tool-stories" ] = Lease.Taken_over [ (hold "tool-stories", Lease.Closed) ]);
-  let unverified = List.filter (fun (e : Git.event) -> e.kind <> "verified") events in
+  let unverified = List.filter (fun (e : Git.event) -> e.kind <> Git.Verified) events in
   let back = Lease.Taken_over [ (hold "ci", Lease.Handed_back); (hold "tool", Lease.Handed_back) ] in
   check "LSE-3 a silent holder whose work no trunk commit carries, or no verified event names, is handed back open"
     (ask ~seen:{ seen with carried = [] } [ "ci"; "tool" ] = back && ask ~seen:{ seen with events = unverified } [ "ci"; "tool" ] = back);
