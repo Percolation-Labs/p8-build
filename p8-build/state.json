@@ -38,7 +38,7 @@
    "claimed": 1797182900.988,
    "last_sign_minutes_ago": 1.6,
    "machine": 2.3,
-   "minutes_in_hand": 105.6,
+   "minutes_in_hand": 105.7,
    "minutes_left": null,
    "module": "test",
    "note": "baseline runs: pre-file-lease tree and trunk 7ed7895, then the core set timing",
@@ -66,29 +66,17 @@
   {
    "agent": "Lux",
    "card": "local-escapes-count",
-   "claimed": 1797187838.792,
-   "last_sign_minutes_ago": 0.2,
    "machine": 1.2,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 23.4,
-   "minutes_left": null,
-   "module": "tool-settings",
-   "note": "at work: p8 open",
-   "of": 0,
-   "reason": null,
    "staffed": 0.1,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "tool-settings",
-    "tool-delivery"
-   ],
+   "state": "finished",
    "worked": 22.1
   }
  ],
  "faults": [
   "fault line: the card a-lease-holds-files has been in the hands of Vale for 111 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card agents-are-measured-in-scenarios has been in the hands of Quin for 105 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card local-escapes-count has been in the hands of Lux for 23 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -107,14 +95,14 @@
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-lease-holds-files (Vale) works, unclaimed for 99 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card a-lease-holds-files (Vale) works, unclaimed for 119 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card a-lease-holds-files (Vale) works, unclaimed for 64 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, where card a-lease-holds-files (Vale) works, unclaimed for 64 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, where card a-lease-holds-files (Vale) works, unclaimed for 65 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card a-lease-holds-files (Vale) works, unclaimed for 61 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card a-lease-holds-files (Vale) works, unclaimed for 88 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, leased by Lux on card local-escapes-count, unclaimed for 92 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card a-lease-holds-files (Vale) works, unclaimed for 92 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, where card a-lease-holds-files (Vale) works, unclaimed for 95 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 86 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, where card a-lease-holds-files (Vale) works, unclaimed for 111 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 3 agents are working and this machine can serve 2. Every wall-clock figure is 3/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 22,
@@ -187,11 +175,11 @@
    "cards": [
     "local-escapes-count"
    ],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Milo",
@@ -365,7 +353,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 281.2,
+   "last_sign_minutes_ago": 281.3,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -405,11 +393,10 @@
   "subject": "tool-settings: the watchdog counts a break traced on a machine as an escape, and a commit taken back on a red trunk traces the break"
  },
  "working": [
-  "Lux",
   "Quin",
   "Rook",
   "Vale"
  ],
- "written": 1797189240.0,
- "written_at": "2026-12-13 19:13:59 UTC"
+ "written": 1797189240.4,
+ "written_at": "2026-12-13 19:14:00 UTC"
 }
