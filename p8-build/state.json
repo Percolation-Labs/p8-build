@@ -1,26 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Zoe",
-   "card": "generated-types-split-by-group",
-   "claimed": 1797201149.423,
-   "last_sign_minutes_ago": 0.1,
-   "machine": 0.2,
-   "minutes_in_hand": 11.3,
-   "minutes_left": null,
-   "module": "types",
-   "note": "gate in clean clone running; put",
-   "of": 4,
-   "reason": null,
-   "staffed": 22.3,
-   "state": "working",
-   "step": 3,
-   "surface": [
-    "types"
-   ],
-   "worked": 11.1
-  },
-  {
    "agent": "Rhea",
    "card": "the-dynamics-read-every-event",
    "claimed": 1797200398.382,
@@ -42,10 +22,19 @@
     "process"
    ],
    "worked": 22.6
+  },
+  {
+   "agent": "Zoe",
+   "card": "generated-types-split-by-group",
+   "machine": 0.2,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 11.3,
+   "staffed": 22.3,
+   "state": "finished",
+   "worked": 11.1
   }
  ],
  "faults": [
-  "fault line: the card generated-types-split-by-group has been in the hands of Zoe for 11 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-dynamics-read-every-event has been in the hands of Rhea for 23 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-clause-id-is-never-reused is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-command-starts-few-gits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -71,8 +60,8 @@
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 151 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, which nobody holds, unclaimed for 187 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, which nobody holds, unclaimed for 153 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
-  "fault line: 1 need on core/types/card.types, in the module types, where card generated-types-split-by-group (Zoe) works, unclaimed for 321 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
-  "fault line: 1 need on core/types/event.types, in the module types, where card generated-types-split-by-group (Zoe) works, unclaimed for 321 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
+  "fault line: 1 need on core/types/card.types, in the module types, where card the-dynamics-read-every-event (Rhea) works, unclaimed for 321 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
+  "fault line: 1 need on core/types/event.types, in the module types, where card the-dynamics-read-every-event (Rhea) works, unclaimed for 321 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, which nobody holds, unclaimed for 224 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 274 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 34 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
@@ -361,7 +350,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 501.7,
+   "last_sign_minutes_ago": 501.8,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -387,11 +376,11 @@
    "cards": [
     "generated-types-split-by-group"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   }
  ],
  "serves": 2,
@@ -401,9 +390,8 @@
   "subject": "types: p8types writes a tagged type whose cases sit in groups as one Python part a group plus an index that re-exports every name, so the event types grow by kind without any file nearing the 300-line cap"
  },
  "working": [
-  "Rhea",
-  "Zoe"
+  "Rhea"
  ],
- "written": 1797201827.4,
+ "written": 1797201827.6,
  "written_at": "2026-12-13 22:43:47 UTC"
 }
