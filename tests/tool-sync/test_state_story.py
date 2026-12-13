@@ -1,5 +1,5 @@
 """Stories of the state file: the whole live state of a project in one file on the board, read with one fetch."""
-import json, subprocess, sys
+import json, os, subprocess, sys
 
 from story_kit import ENV, P8, designed, git, p8, schematic
 
@@ -10,6 +10,10 @@ time.time = lambda: later
 sys.argv[0] = %r
 runpy.run_path(sys.argv[0], run_name="__main__")
 """ % P8  # the tool as it answers that many minutes from now
+
+
+CLOSED = ("import sys; sys.path.insert(0, %r); import p8lib.export.state; from p8lib.record import event; event('done', agent=%%r, card='bills')"
+          % os.path.dirname(P8))  # a done on the record, as the tool writes one, for a card nobody held here
 
 
 def out(repo: str, *args: str, **env: str) -> str:
@@ -85,7 +89,8 @@ def test_every_agent_is_in_exactly_one_state(tmp_path):
     p8(a, "roster", "--agent", "Bo", "--was", "Bram")  # renamed with a card in hand, which stays in the old name
     p8(a, "roster", "--agent", "Toby", "--was", "coord2")
     for who in ("Dee", "Eve", "Toby"):  # each closed a card: Eve never announced herself, and a coordinator's work is no card
-        p8(a, "say", "done", "--agent", who, "--card", "bills")
+        subprocess.run([sys.executable, "-c", CLOSED % who], cwd=a, check=True, env=ENV)
+    p8(a, "sync")
     now = {"Ada": "working", "Bo": "blocked", "Dee": "finished", "Eve": "finished", "Toby": "working"}
     assert states(0) == now == {r["agent"]: r["state"] for r in state(origin)["roster"]}
     assert state(origin)["open_unheld"] == ["bills"]  # STATE-6: Ada holds the module shelf needs, so shelf is queued

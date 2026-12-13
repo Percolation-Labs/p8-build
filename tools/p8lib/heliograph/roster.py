@@ -5,7 +5,8 @@ import re, sys, time
 from dataclasses import dataclass
 
 from p8lib.gitio import Args
-from p8lib.record import Event, SAY, event, events
+from p8lib.record import Event, SAY, events, publish
+from p8lib.types.event import EventRoster
 from p8lib.sync import sync
 
 KIND = "roster"                 # the kind of message an agent announces itself with
@@ -80,7 +81,7 @@ def announce(a: Args) -> None:
     sync()
     role, at = role_and_place(a, by_name(events()))
     text = "%s is a %s, %s" % (a.agent, role, at) + (", and was called %s" % a.was if a.was else "")
-    event(KIND, agent=a.agent, text=text, role=role, at=at, **({"was": a.was} if a.was else {}))
+    publish(EventRoster(a.agent, text, at, role, a.was))
 
 def cmd_roster(a: Args) -> None:
     """Who is at work: each agent once, with its role, where it says it runs, when it started and the names it had before.

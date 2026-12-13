@@ -5,10 +5,13 @@ import hashlib, inspect, json, os, sys, time
 from typing import Callable
 
 from p8lib.gitio import BOARD, Json, OBJECTS, P8DIR, PROJECT, ZERO, blob_at, git, is_ancestor, line_from, new_commit, tip
+from p8lib.types import codec
+from p8lib.types.card import Card as BoardCard
+from p8lib.types.event import Event as BoardEvent, EventBody
 
-Card = dict[str, Json]          # one card as it is kept on the board
+Card = dict[str, Json]          # one card as a reader holds it: what the global type Card writes, read back as JSON
 
-Event = dict[str, Json]         # one event as it is kept on the board
+Event = dict[str, Json]         # one event as a reader holds it: what the global type Event writes, read back as JSON
 
 Follower = Callable[[str | None, dict[str, str], Event], str]  # given the commit an event is made on, the files it
 # changes and the event itself, the content of a file that follows the board
@@ -31,6 +34,25 @@ def board_commit(parent: str | None, files: dict[str, str], msg: str, who: str, 
     kept = {path: git("hash-object", "-w", "--stdin", inp=write(parent, files, event or {})).stdout.strip()
             for path, write in FOLLOW.items()}
     return new_commit(parent, {**files, **kept}, msg, who=who, when=when)
+
+def card_text(data: Card) -> str:
+    """A card as the global type Card writes it, one file on the board. A card the type refuses stops the tool before
+    anything is written, so no shape but the one defined in core/types/card.types reaches the board."""
+    try:
+        return codec.pretty(codec.decode(BoardCard, data)) + "\n"
+    except ValueError as e:
+        sys.exit("p8: the card %s cannot go on the board: %s. A card is the type Card of core/types/card.types." % (data.get("id"), e))
+
+def typed_files(files: dict[str, str]) -> dict[str, str]:
+    """The files one message changes, with every card among them written as the type Card writes it, whoever made the
+    blob. The record is the one writer of the board, so a card built by hand anywhere in the tool still goes through the type."""
+    cards = "%s/cards/" % PROJECT
+    out = dict(files)
+    for path, sha in files.items():
+        held = OBJECTS.read(sha) if path.startswith(cards) else None
+        if held:
+            out[path] = OBJECTS.write("blob", card_text(json.loads(held[2])).encode())
+    return out
 
 def folder(at: str | None, name: str, changed: dict[str, str] | None = None) -> dict[str, Json]:
     """Every JSON file directly in one folder of the board at a commit, by its name without .json. changed holds files
@@ -57,19 +79,39 @@ SAY: dict[str, str] = {
     "extend": "{agent} asked to extend {card} into the module {module}, granted: {granted}",
     "rebox": "card {card} takes its box from its surface in the schematic", "verified": "{agent} verified the work locally in {secs}s", "retro": "retro held, {items} items reviewed"}
 
-def record(kind: str, _files: dict[str, str] | None = None, _guard: Callable[[str | None], bool] | None = None, **fields: Json) -> bool:
-    """Add one event to the board, with any card files it changes. guard(tip) may refuse. Returns False if refused."""
-    rec = {"t": round(time.time(), 3), "kind": kind, "project": PROJECT, **fields}
+def typed(kind: str, fields: dict[str, Json]) -> BoardEvent:
+    """One event as the global type Event reads it. A kind with no case, or a field the case does not have or types
+    otherwise, stops the tool before anything is written."""
     try:
-        subject = SAY.get(kind, kind).format(**fields)
+        return codec.decode(BoardEvent, {**fields, "t": round(time.time(), 3), "kind": kind, "project": PROJECT})
+    except ValueError as e:
+        sys.exit("p8: the event %s cannot go on the record: %s. An event is a case of the type Event of core/types/event.types." % (kind, e))
+
+def publish(body: EventBody, _files: dict[str, str] | None = None, _guard: Callable[[str | None], bool] | None = None) -> bool:
+    """Add one event to the board, with any card files it changes. guard(tip) may refuse. Returns False if refused.
+    The event is the global type Event and is written only as that type writes it."""
+    ev = BoardEvent(round(time.time(), 3), PROJECT, body)
+    return written(codec.encode(ev), codec.line(ev), _files or {}, _guard)
+
+def record(kind: str, _files: dict[str, str] | None = None, _guard: Callable[[str | None], bool] | None = None, **fields: Json) -> bool:
+    """Add one event given by its kind and fields. Returns False if refused. Until the last writer of an event the
+    type refuses has moved (a words-only need planted by the needs story), the fields are written as given."""
+    rec: Event = {"t": round(time.time(), 3), "kind": kind, "project": PROJECT, **fields}
+    return written(rec, json.dumps(rec, sort_keys=True), _files or {}, _guard)
+
+def written(rec: Event, line: str, files: dict[str, str], guard: Callable[[str | None], bool] | None) -> bool:
+    """Put one event, written as line, on the board with the files it changes, every card among them through the type Card."""
+    try:
+        subject = SAY.get(str(rec["kind"]), str(rec["kind"])).format(**rec)
     except KeyError:
-        subject = kind
-    msg = "%s: %s\n\n%s" % (PROJECT, subject, json.dumps(rec, sort_keys=True))
+        subject = str(rec["kind"])
+    msg = "%s: %s\n\n%s" % (PROJECT, subject, line)
+    typed_in = typed_files(files)
     for _ in range(200):
         parent = tip()
-        if _guard and not _guard(parent):
+        if guard and not guard(parent):
             return False
-        new = board_commit(parent, _files or {}, msg, fields.get("agent") or "p8", event=rec)
+        new = board_commit(parent, typed_in, msg, str(rec.get("agent") or "p8"), event=rec)
         if git("update-ref", BOARD, new, parent or ZERO, check=False).returncode == 0:
             return True
         time.sleep(0.01)
@@ -155,7 +197,7 @@ def held_card(cid: str, agent: str) -> tuple[str | None, Card]:
 
 def write_card(cid: str, data: Card, old: str | None, kind: str, **fields: Json) -> bool:
     """Change a card only if it still is what the caller read. That is the claim."""
-    sha = git("hash-object", "-w", "--stdin", inp=json.dumps(data, sort_keys=True, indent=1) + "\n").stdout.strip()
+    sha = OBJECTS.write("blob", card_text(data).encode())
     return record(kind, _files={card_path(cid): sha}, _guard=lambda t: blob_at(t, card_path(cid)) == old, card=cid, **fields)
 
 def all_cards(at: str | None = None, changed: dict[str, str] | None = None) -> dict[str, Card]:
