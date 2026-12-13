@@ -6,7 +6,7 @@
    "claimed": 1797203618.806,
    "last_sign_minutes_ago": 1.6,
    "machine": 0.0,
-   "minutes_in_hand": 26.7,
+   "minutes_in_hand": 26.8,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "verifying a commit",
@@ -18,7 +18,7 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 26.7
+   "worked": 26.8
   },
   {
    "agent": "Tove",
@@ -71,7 +71,7 @@
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card contract-deltas-with-stubs (Tove) works, unclaimed for 365 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card contract-deltas-with-stubs (Tove) works, unclaimed for 331 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 208 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
-  "fault line: 2 needs on core/src/scenario/scenario.mli, leased by Tove on card contract-deltas-with-stubs, unclaimed for 244 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
+  "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, where card contract-deltas-with-stubs (Tove) works, unclaimed for 244 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, where card contract-deltas-with-stubs (Tove) works, unclaimed for 209 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, where card contract-deltas-with-stubs (Tove) works, unclaimed for 378 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, where card contract-deltas-with-stubs (Tove) works, unclaimed for 378 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
@@ -91,12 +91,12 @@
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 361 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 353 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 60 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 377 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 378 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
   "fault line: verifying the trunk takes 114s of processor time, past the 90 of testing.local_budget_secs. Cut a card to make the tests faster."
  ],
  "needs_unclaimed": {
   "count": 37,
-  "oldest_minutes": 385.8
+  "oldest_minutes": 385.9
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -200,7 +200,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 647.6,
+   "last_sign_minutes_ago": 647.7,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -213,7 +213,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 367.1,
+   "last_sign_minutes_ago": 367.2,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -226,7 +226,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 389.8,
+   "last_sign_minutes_ago": 389.9,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -252,7 +252,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 215.2,
+   "last_sign_minutes_ago": 215.3,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -265,7 +265,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 582.4,
+   "last_sign_minutes_ago": 582.5,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -326,7 +326,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 136.6,
+   "last_sign_minutes_ago": 136.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -363,7 +363,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 547.6,
+   "last_sign_minutes_ago": 547.7,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -376,7 +376,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 558.3,
+   "last_sign_minutes_ago": 558.4,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -399,13 +399,13 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "91ec11016b716e963d6650366316f225b0f8f14c",
-  "subject": "scenario: a refused agent waits as p8 wait does, on what its refusal offered, and looks once as it falls asleep, so a release that landed while it was refused on an older board wakes it at once"
+  "commit": "7d4c2136fc6a3f07b5b7d2852f1ee4d5fe66de48",
+  "subject": "tool-claim, scenario: p8 contract --add lands the name on the trunk as its own commit, the interface plus a stub raising 'pending: <card>', with no file lease, so a consumer is never blocked by the card holding the interface"
  },
  "working": [
   "Sage",
   "Tove"
  ],
- "written": 1797205223.4,
- "written_at": "2026-12-13 23:40:23 UTC"
+ "written": 1797205225.7,
+ "written_at": "2026-12-13 23:40:25 UTC"
 }
