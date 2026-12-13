@@ -4,9 +4,9 @@
    "agent": "Zoe",
    "card": "contract-deltas-with-stubs",
    "claimed": 1797201840.617,
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.4,
    "machine": 5.1,
-   "minutes_in_hand": 20.9,
+   "minutes_in_hand": 21.0,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "postmortem of S22 (Bo blocked 128-733 s, expected 0)",
@@ -25,7 +25,7 @@
     "types",
     "dynamics"
    ],
-   "worked": 15.8
+   "worked": 15.9
   },
   {
    "agent": "Sage",
@@ -33,7 +33,7 @@
    "claimed": 1797202667.472,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 7.1,
+   "minutes_in_hand": 7.2,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "story BLD-23 passes in the view; seeing it go red with the old launcher",
@@ -48,7 +48,7 @@
     "tool-delivery",
     "process"
    ],
-   "worked": 7.1
+   "worked": 7.2
   }
  ],
  "faults": [
@@ -70,10 +70,10 @@
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/config.json, in the module process, where card p8-runs-from-the-trunk (Sage) works, unclaimed for 292 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
-  "fault line: 1 need on .p8/schematic.json, in the module process, where card p8-runs-from-the-trunk (Sage) works, unclaimed for 268 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/schematic.json, leased by Sage on card p8-runs-from-the-trunk, unclaimed for 268 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 83 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 330 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
-  "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 295 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
+  "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 296 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 172 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 208 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 174 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
@@ -140,7 +140,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 342.4,
+   "last_sign_minutes_ago": 342.5,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -166,7 +166,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 577.8,
+   "last_sign_minutes_ago": 577.9,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -192,7 +192,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 412.9,
+   "last_sign_minutes_ago": 413.0,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -205,7 +205,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 612.1,
+   "last_sign_minutes_ago": 612.2,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -307,7 +307,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 536.7,
+   "last_sign_minutes_ago": 536.8,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -318,7 +318,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 351.8,
+   "last_sign_minutes_ago": 351.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -381,7 +381,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 504.3,
+   "last_sign_minutes_ago": 504.4,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -394,7 +394,7 @@
    "cards": [
     "contract-deltas-with-stubs"
    ],
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.4,
    "reason": null,
    "role": null,
    "started": null,
@@ -411,6 +411,6 @@
   "Sage",
   "Zoe"
  ],
- "written": 1797203095.1,
- "written_at": "2026-12-13 23:04:55 UTC"
+ "written": 1797203097.7,
+ "written_at": "2026-12-13 23:04:57 UTC"
 }
