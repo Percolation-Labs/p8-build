@@ -26,9 +26,12 @@ $dune test --root "$core"
 # The Python pack runs the project's tests with pytest.
 python3 -c "import pytest" 2>/dev/null || python3 -m pip install --quiet pytest || python3 -m pip install --quiet --break-system-packages pytest
 
-# The book and the facts are rebuilt from the board branch. A fresh clone has it only on origin.
+# The book and the facts are rebuilt from the board branch, and the trunk stage checks every object of the board and
+# the signal. A fresh clone has them only on origin. Each is fetched as a pattern that matches its one branch, so a
+# branch origin lacks is no error.
 if [ -z "${P8_OFFLINE:-}" ] && git -C "$repo" remote get-url origin >/dev/null 2>&1; then
-  git -C "$repo" fetch --quiet origin "+refs/heads/p8-board:refs/remotes/origin/p8-board" || echo "setup: no p8-board branch on origin"
+  git -C "$repo" fetch --quiet origin "+refs/heads/p8-board*:refs/remotes/origin/p8-board*" \
+    "+refs/heads/p8-now*:refs/remotes/origin/p8-now*" || echo "setup: could not fetch the board and the signal from origin"
 fi
 if ! git -C "$repo" rev-parse -q --verify refs/heads/p8-board >/dev/null \
    && git -C "$repo" rev-parse -q --verify refs/remotes/origin/p8-board >/dev/null; then
