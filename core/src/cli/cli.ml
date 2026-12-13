@@ -35,7 +35,8 @@ let usage entries =
         command ("mark", "record the last build here in Git: one commit on p8-builds, and p8-good moves if it was clean");
         command ("watch", "wait for messages on the board to the names given by --for, print each, and leave a receipt") ]
     @ List.map command Asking.usage
-    @ [ "";
+    @ [ command ("who", "who <path>...: who holds each file, as the lease decides an open of it, one line of JSON each");
+        "";
         "options:"; "  --project DIR     " ^ snd project_option ]
     @ List.map (fun (n, (value, help)) -> option (n, value, help)) (watch_options @ options entries)
     @ List.map (fun (n, help) -> option (n, "", help)) (watch_flags @ flags entries)
@@ -150,10 +151,23 @@ let ask args =
   | Ok (project, a) -> Asking.run project a
   | Error e -> prerr_endline ("p8b: " ^ e); 2
 
+(* Who holds files reads its own words, paths and the project, which no stage declares. *)
+let who args =
+  let rec go dir paths = function
+    | "--project" :: d :: rest -> go d paths rest
+    | a :: _ when String.length a > 1 && a.[0] = '-' -> Error ("unknown or incomplete option " ^ a)
+    | a :: rest -> go dir (a :: paths) rest
+    | [] -> if paths = [] then Error "say which files: p8b who <path>..." else Ok (dir, List.rev paths)
+  in
+  match Result.bind (go "." [] args) (fun (dir, paths) -> Result.map (fun p -> (p, paths)) (Project.load dir)) with
+  | Ok (project, paths) -> Who.run project paths
+  | Error e -> prerr_endline ("p8b: " ^ e); 2
+
 let main argv =
   match (Array.to_list argv, Registry.entries ()) with
   | exception Invalid_argument e -> prerr_endline ("p8b: " ^ e); 2
   | _ :: args, entries when help_asked args -> print_string (usage entries); 0
   | _ :: (("claim" | "extend" | "open" | "release") :: _ as args), _ -> ask args
+  | _ :: "who" :: args, _ -> who args
   | _ :: args, entries -> run entries args
   | [], _ -> 2

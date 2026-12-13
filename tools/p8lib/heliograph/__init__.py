@@ -48,9 +48,10 @@ def signals() -> dict[str, Json]:
     return {os.path.basename(p)[:-5]: json.loads(git("cat-file", "-p", sha).stdout) for p, sha in newest.items() if p.startswith(PROJECT + "/")}
 
 def flash_text(agent: str, card: str, step: int, of: int, note: str) -> str:
-    """One flash as the global type Flash writes it. A flash the type refuses stops the tool before it is pushed."""
+    """One flash as the global type Flash writes it, at the millisecond as an event is, so the flash a command gives
+    before its event never reads as a sign after it. A flash the type refuses stops the tool before it is pushed."""
     try:
-        return codec.line(codec.decode(Flash, {"t": round(now(), 1), "agent": agent, "card": card, "step": step, "of": of, "note": note})) + "\n"
+        return codec.line(codec.decode(Flash, {"t": round(now(), 3), "agent": agent, "card": card, "step": step, "of": of, "note": note})) + "\n"
     except ValueError as e:
         sys.exit("p8: the flash cannot go on the signal: %s. A flash is the type Flash of core/types/flash.types." % e)
 

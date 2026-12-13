@@ -35,7 +35,7 @@ def test_the_board_raises_every_flag_itself(tmp_path, monkeypatch):
     assert "fault line: the card store has been in the hands of Ada for 30 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need." in later
     assert ("fault line: 1 need on demo/orders/interface.py, in the module contracts, which nobody holds, unclaimed for 30 minutes, past the 10 of "
             "flow.card_minutes. Asked by Ada. Take it: p8 take demo/orders/interface.py --agent <you>") in later
-    assert any(l.startswith("fault line: 1 need on tests/api/__init__.py, held by Bram on card api, unclaimed for 30 minutes") for l in later)
+    assert any(l.startswith("fault line: 1 need on tests/api/__init__.py, in the module api, where card api (Bram) works, unclaimed for 30 minutes") for l in later)
     p8(a, "take", "tests/api/__init__.py", "--agent", "Bram")  # a need that was taken is no longer a flag
     later = subprocess.run([sys.executable, "-c", LATER], cwd=a, capture_output=True, text=True, env=ENV).stdout.splitlines()
     assert len(later) == 4 and not any("tests/api/__init__.py" in l for l in later)

@@ -10,7 +10,7 @@ def test_every_file_belongs_to_one_module(tmp_path):
     With TXN-8, a new file no commit holds yet is judged like a tracked one, so a file that was never staged dodges nothing."""
     a = project(tmp_path)
     p8(a, "check")  # a new project has no hole and no pattern
-    assert "module store, card store, held by Ada" in p8(a, "who", "demo/store/_impl/__init__.py")
+    assert "module store, where card store (Ada) works, nobody has it open" in p8(a, "who", "demo/store/_impl/__init__.py")
     assert "a hole in the schematic" in p8(a, "who", "notes.txt")
     with open(os.path.join(a, "notes.txt"), "w") as f:
         f.write("a file the schematic does not know\n")
