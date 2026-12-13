@@ -1,7 +1,8 @@
 {
  "accept": "every story file states the modules it covers in one line at its top; p8 check names a story that calls into a module it did not declare (shown by planting one); a commit's and a delivery's owed stories are read from those declarations, so the tool-stories arrows that loosened imports can go; the GIT-10 story is still owed by a delivery touching tool-claim; the whole suite passes with p8b on PATH",
  "extended": [
-  "tool"
+  "tool",
+  "tool-claim"
  ],
  "id": "stories-declare-what-they-cover",
  "module": "tool-delivery",
@@ -12,7 +13,8 @@
   "tool-stories",
   "tool-check",
   "process",
-  "tool"
+  "tool",
+  "tool-claim"
  ],
  "title": "each story declares the modules it exercises, the check compares that with what the story really calls, and the surface reads coverage from the stories instead of the drawing"
 }
