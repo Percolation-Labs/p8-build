@@ -4,7 +4,7 @@
    "agent": "Vale",
    "card": "a-lease-holds-files",
    "claimed": 1797182571.409,
-   "last_sign_minutes_ago": 2.3,
+   "last_sign_minutes_ago": 2.4,
    "machine": 11.3,
    "minutes_in_hand": 63.3,
    "minutes_left": null,
@@ -28,13 +28,13 @@
     "tool-sync",
     "tool-record"
    ],
-   "worked": 51.9
+   "worked": 52.0
   },
   {
    "agent": "Quin",
    "card": "agents-are-measured-in-scenarios",
    "claimed": 1797182900.988,
-   "last_sign_minutes_ago": 13.5,
+   "last_sign_minutes_ago": 13.6,
    "machine": 2.1,
    "minutes_in_hand": 57.8,
    "minutes_left": null,
@@ -102,7 +102,7 @@
   "fault line: 1 need on tools/p8lib/delivery/surface.py, held by Vale on card a-lease-holds-files, unclaimed for 40 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, held by Vale on card a-lease-holds-files, unclaimed for 45 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, held by Vale on card a-lease-holds-files, unclaimed for 47 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Quin on card agents-are-measured-in-scenarios, unclaimed for 38 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Quin on card agents-are-measured-in-scenarios, unclaimed for 39 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, held by Vale on card a-lease-holds-files, unclaimed for 63 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
   "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
  ],
@@ -138,7 +138,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 63.6,
+   "last_sign_minutes_ago": 63.7,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -216,7 +216,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 333.3,
+   "last_sign_minutes_ago": 333.4,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -268,7 +268,7 @@
    "cards": [
     "agents-are-measured-in-scenarios"
    ],
-   "last_sign_minutes_ago": 13.5,
+   "last_sign_minutes_ago": 13.6,
    "reason": "its need on .p8/config.json is unanswered",
    "role": "builder",
    "started": 1797182714.635,
@@ -292,7 +292,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 7.2,
+   "last_sign_minutes_ago": 7.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -329,7 +329,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 7.1,
+   "last_sign_minutes_ago": 7.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -342,7 +342,7 @@
    "cards": [
     "a-lease-holds-files"
    ],
-   "last_sign_minutes_ago": 2.3,
+   "last_sign_minutes_ago": 2.4,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -400,6 +400,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797186367.2,
- "written_at": "2026-12-13 18:26:07 UTC"
+ "written": 1797186368.8,
+ "written_at": "2026-12-13 18:26:08 UTC"
 }
