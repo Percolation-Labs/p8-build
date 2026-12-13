@@ -9,6 +9,7 @@ from p8lib.record import event, held_now
 from p8lib.settings import setting, verify_mode
 from p8lib.delivery.budget import Cost, after_run, before_run, cost_here, keep_cost, weighed
 from p8lib.delivery.surface import planned, remember, told
+from p8lib.delivery.core import built
 
 OWED = "P8_OWED"  # the tests a clean copy owes, as a JSON list, when verify.mode is not strict
 
@@ -79,9 +80,13 @@ def clean_copy_verdict(head: str, tests: list[str] | None = None) -> Verdict:
     where = os.path.join(work, PREFIX) if PREFIX else work
     env = dict(os.environ, P8_NO_RECORD="1", P8_OFFLINE="1", **({} if tests is None else {OWED: json.dumps(tests)}))
     try:
+        why, secs = built(work, head)  # the stories run the p8b a user runs, never only the Python path
+        if why:
+            return Verdict(why.split("\n", 1)[0], why, secs, "", tests=tests)
         r = subprocess.run([sys.executable, "-B", "-c", JUDGE, tool_for(os.path.realpath(work))], cwd=where, capture_output=True, text=True, env=env)
         try:
-            return replace(Verdict(**json.loads((r.stdout.strip().splitlines() or [""])[-1])), tests=tests)
+            v = Verdict(**json.loads((r.stdout.strip().splitlines() or [""])[-1]))
+            return replace(v, tests=tests, secs=round(v.secs + secs, 2))
         except (ValueError, TypeError):
             return Verdict("p8: the committed tool could not judge the committed work, so this is not verified", r.stderr.strip() or r.stdout.strip(), 0.0, "")
     finally:

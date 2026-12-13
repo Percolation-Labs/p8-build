@@ -14,6 +14,7 @@ from dataclasses import dataclass
 
 from p8lib.gitio import ENTRY, Json, P8DIR, TOP, git, local, tip
 from p8lib.jurisdiction import owners, schematic_at
+from p8lib.delivery.core import CORE
 
 PASSED = os.path.join(P8DIR, "verify-passed.json")  # the content each test passed on here. This machine's own
 
@@ -65,10 +66,11 @@ def support_of(test: str, files: dict[str, str]) -> list[str]:
     return [p for p in files if folder_of(p) in above and not is_test(p)]
 
 def key_of(test: str, files: dict[str, str], module_of: dict[str, str], reach: set[str]) -> str:
-    """The name of one test on what it runs on: the test, then itself, what is beside and above it, and every file of
-    the modules it reaches. The test is named apart from the content, because two tests can run on the same files and
+    """The name of one test on what it runs on: the test, then itself, what is beside and above it, every file of
+    the modules it reaches and the core its clean copy builds p8b from. The test is named apart from the content, because two tests can run on the same files and
     a pass of one says nothing of the other."""
-    mine = sorted({test, *support_of(test, files)} | {p for p, m in module_of.items() if m in reach})
+    core = {p for p in files if p.startswith(CORE + "/")}  # the p8b a clean copy builds runs under every story
+    mine = sorted({test, *support_of(test, files)} | {p for p, m in module_of.items() if m in reach} | core)
     return hashlib.sha1(("%s\0" % test + "".join("%s %s\n" % (p, files[p]) for p in mine)).encode()).hexdigest()
 
 def owner_of(paths: list[str], mods: list[Json]) -> dict[str, str]:
