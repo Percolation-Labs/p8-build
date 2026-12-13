@@ -1792,15 +1792,6 @@
    "accept": "once the parked card trickle is repaired (or the type says how a card with no surface reads, which STATE-2's planted card also needs), Board.cards_at, Lease.holds and the watch's idle cards take Card_types.card; on p8-build every card reads (N read, N byte for byte, 0 refused); with p8b built, the stories pass; and p8b watch receipts carry state.json like every other board commit"
   },
   {
-   "id": "the-record-comes-first",
-   "module": "tool-claim",
-   "title": "a commit is recorded on the board before it moves the trunk, and a card closes only on a commit the record verified",
-   "surface": [
-    "tool-claim"
-   ],
-   "accept": "an agent stopped (killed) during verification leaves either no commit on the trunk or a commit with its event on the board, never a commit with no event, shown by killing a commit mid-verify in a scratch project; p8 done refuses a card whose commit has no verified event on the record; p8 status names a trunk commit with no event as a fault line; the dynamics stage still fits the card lifecycle"
-  },
-  {
    "id": "installed-p8-claims",
    "module": "tool-claim",
    "title": "an installed p8 claims, extends and says as the repository does, on the Python versions the runners use, and a delivery is refused until the packed release's acceptance passes",
@@ -1820,6 +1811,16 @@
     "tool-delivery"
    ],
    "accept": "every assertion of every tool-delivery story kept; processor seconds and process starts per story measured before and after on the same machine and quoted; the per-step pytest probe of find-break and the clean copy's second Python for the check are gone"
+  },
+  {
+   "id": "a-card-can-release-a-module",
+   "module": "tool-claim",
+   "title": "a card can give up one module of its surface once nothing of it is open, so a card's surface shrinks as well as grows",
+   "surface": [
+    "tool-claim",
+    "cli"
+   ],
+   "accept": "p8 release <card> <module> --agent A frees one module of a held card and another agent claims it at once; it is refused while a file of that module is open in the card's scratch space; carried out on two clones"
   }
  ]
 }
