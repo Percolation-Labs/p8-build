@@ -16,10 +16,11 @@ def nested() -> tuple[str, ...]:
     out = git("ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", ":(glob)**" + MARK).stdout
     return tuple(sorted({f[:-len(MARK)] for f in out.split("\0") if f.endswith(MARK)}))
 
-def nested_in(path: str) -> str | None:
-    """The nested project a file lies in. None when the file is this project's own. A nested project's folder is not
-    this project's: no module here owns a file in it, so no card here can hold it or commit it."""
-    return next((n for n in nested() if path.startswith(n + "/")), None)
+def nested_in(path: str, among: tuple[str, ...] | None = None) -> str | None:
+    """The nested project a file lies in, among the folders given or, when none are given, those in the folder now.
+    None when the file is this project's own. A nested project's folder is not this project's: no module here owns a
+    file in it, so no card here can hold it or commit it."""
+    return next((n for n in (nested() if among is None else among) if path.startswith(n + "/")), None)
 
 def owners(path: str, mods: list[Json]) -> list[str]:
     """Every module that claims a file. A module lists the file by its full path, or the file sits under one of the
