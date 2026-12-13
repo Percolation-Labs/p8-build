@@ -44,7 +44,7 @@ PARAMS: dict[str, dict[str, Json]] = {
         "means": "what verification runs for this project, each in the project's folder of a clean copy of the committed work",
         "enforced": "p8 verify and p8 commit run every command, and one that fails means the work is not verified"},
     "verify.mode": {"default": "surface", "choices": ["strict", "surface", "lucky"],
-        "means": "how much a commit and a delivery spend before the trunk build, which runs everything. strict: both run every command of verify.commands. surface: a commit runs the tests of the modules it touched, a delivery those and the tests of the modules one arrow away that use them, and a test that passed on the same content is not run again. lucky: a commit runs only the schematic check, a delivery the tests of the modules it touched",
+        "means": "how much a commit and a delivery spend before the trunk build, which runs everything. strict: both run every command of verify.commands. surface: a commit and a delivery run the tests of the modules they touched and of the modules one arrow away that use them, and a test that passed on the same content is not run again. lucky: a commit runs only the schematic check, a delivery the tests of the modules it touched",
         "enforced": "p8 commit, p8 verify and p8 pr choose what to run by it, and say what they ran and what stood already"},
     "watchdog.escapes": {"default": 2, "choices": "a whole number",
         "means": "how many escapes in watchdog.window_hours step verify.mode one level stricter. An escape is a break the trunk build traced to a commit verified under surface or lucky",
