@@ -33,7 +33,7 @@ let board_commit (w : W.t) ~files ~event =
   sh w w.trunk
     (String.concat " && "
        ([ "git fetch -q origin p8-board"; "git checkout -q --detach FETCH_HEAD" ] @ writes
-       @ [ "git add -A"; Printf.sprintf "git commit -q -m %s" (q ("broken on purpose\n\n" ^ event)); "git push -q origin HEAD:p8-board" ]))
+       @ [ "git add -A"; Printf.sprintf "git commit -q --allow-empty -m %s" (q ("broken on purpose\n\n" ^ event)); "git push -q origin HEAD:p8-board" ]))
 
 let card_text id m owner = Printf.sprintf {|{"id": %S, "module": %S, "owner": %S, "status": "doing", "surface": [%S], "title": "broken"}|} id m owner m
 

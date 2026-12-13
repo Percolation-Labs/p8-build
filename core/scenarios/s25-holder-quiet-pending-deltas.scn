@@ -1,7 +1,5 @@
 # S25: the contract holder goes quiet with deltas pending. Liveness frees it, and the deltas stay queued.
 scenario S25 the contract holder goes quiet with pending deltas
-clock real
-setting flow.lease_minutes 1
 modules store,orders
 card c-hold store,contracts
 card c-delta orders,contracts
@@ -46,4 +44,4 @@ at 81 Bo commit c-delta
 at 82 Bo land
 at 83 Bo done c-delta
 expect landed Bo 1
-expect blocked-at-most Bo 120
+expect blocked-at-most Bo 180

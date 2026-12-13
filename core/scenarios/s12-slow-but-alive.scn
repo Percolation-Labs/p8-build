@@ -1,7 +1,5 @@
 # S12: an agent slow but alive on a long declared step. Its lease is not stolen (M6).
 scenario S12 an agent slow but alive, on a long step
-clock real
-setting flow.lease_minutes 1
 modules store
 card c-slow store
 card c-want store
@@ -16,13 +14,13 @@ def build() -> object:
 end
 
 at 0 Ada claim c-slow
-at 1 Ada step c-slow 2
+at 1 Ada step c-slow 40
 at 5 Bo claim c-want
-at 60 Ada write c-slow demo/store/_impl/__init__.py slow
-at 120 Ada put c-slow
-at 121 Ada commit c-slow
-at 122 Ada land
-at 123 Ada done c-slow
+at 30m Ada write c-slow demo/store/_impl/__init__.py slow
+at 34m Ada put c-slow
+at 35m Ada commit c-slow
+at 36m Ada land
+at 37m Ada done c-slow
 at 130 Bo write c-want demo/store/_impl/__init__.py want
 at 131 Bo put c-want
 at 132 Bo commit c-want
@@ -30,3 +28,4 @@ at 133 Bo land
 at 134 Bo done c-want
 expect landed Ada 1
 expect landed Bo 1
+expect blocked-at-most Bo 2400
