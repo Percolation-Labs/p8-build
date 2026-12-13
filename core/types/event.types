@@ -1,0 +1,166 @@
+# The board's event: what tools/p8lib and the core write as one commit per message on the branch p8-board.
+# Each is defined once, here. core/types/p8types generates the OCaml (core/src/types) and the Python
+# (tools/p8lib/types/event.py) from this file, and no side writes these shapes by hand.
+#
+# A line `name : type` is a field. A type is string, int, float, bool, a name defined above, or `list` of one.
+# `optional` after it: the field is left out when there is none. `nullable`: it is written as null.
+# A line starting with # right above a definition or a field is its documentation.
+
+# One message on the board: one commit on p8-board, its body this object on one line. Its kind says which case it is.
+tagged Event by kind
+  t : float
+  project : string
+  case claim
+    agent : string
+    card : string
+  case done
+    agent : string
+    card : string
+  case commit
+    agent : string
+    card : string
+    commit : string
+    files : int
+    waited : float
+  case need
+    agent : string
+    path : string
+    why : string
+    card : string nullable
+    holder : string nullable
+  case take
+    agent : string
+    card : string
+    path : string
+    needs : int
+    opened : bool
+  case occupied
+    agent : string
+    card : string
+    holder : string
+    module : string optional
+    wanted : string optional
+  case extend
+    agent : string
+    card : string
+    module : string
+    why : string
+    granted : bool
+    other : string optional
+    holder : string optional
+  case open
+    card : string
+    agent : string optional
+    why : string optional
+  case rebox
+    card : string
+  case waiting
+    agent : string
+    card : string
+    on : list string
+    why : string
+  case parked
+    card : string
+    why : string
+  case handed_back
+    agent : string
+    card : string
+    held_by : string
+    by : string
+    why : string
+    silent_minutes : float nullable
+    step : int nullable
+    of : int nullable
+    note : string nullable
+  case test
+    agent : string
+    module : string
+    rc : int
+    secs : float
+  case check
+    violations : int
+  case put
+    agent : string
+    card : string
+    files : int
+    secs : float
+  case put_refused
+    agent : string
+    card : string
+    why : list string
+  case in_place
+    agent : string
+    card : string
+    paths : list string
+  case unowned_dirty
+    agent : string
+    paths : list string
+  case taken_back
+    agent : string
+    card : string
+    commit : string
+    why : string
+  case verified
+    agent : string
+    card : string nullable
+    commit : string
+    tree : string
+    secs : float
+    summary : string
+    mode : string optional
+  case decision
+    agent : string
+    what : string
+    why : string
+  case setting
+    key : string
+    value : string
+  case pr
+    name : string
+    title : string
+    branch : string
+    commit : string
+    waiting : int
+  case follow
+    onto : string
+    replayed : int
+    files : int
+  case break_found
+    commit : string
+    card : string nullable
+  case retro
+    items : int
+  case note
+    agent : string
+    text : string
+    to : string optional
+    card : string optional
+  case steer
+    agent : string
+    text : string
+    to : string optional
+    card : string optional
+  case finding
+    agent : string
+    text : string
+    rule : string
+    where : string
+  case roster
+    agent : string
+    text : string
+    at : string
+    role : string
+    was : string optional
+  case seen
+    agent : string
+    text : string
+    to : string optional
+  case verification
+    agent : string
+    text : string
+    upto : string
+  case postmortem
+    agent : string
+    card : string
+    text : string
+    commit : string optional
