@@ -21,7 +21,7 @@
     "tool-claim",
     "ci"
    ],
-   "worked": 4.2
+   "worked": 4.3
   },
   {
    "agent": "Oak",
@@ -54,7 +54,6 @@
   "fault line: 1 need on core/src/proc/proc.ml, in the module proc, which nobody holds, unclaimed for 286 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/proc/proc.ml --agent <you>",
   "fault line: 2 needs on core/src/schematic/schematic.mli, in the module schematic, which nobody holds, unclaimed for 235 minutes, past the 10 of flow.card_minutes. Asked by Dee, Pax. Take it: p8 take core/src/schematic/schematic.mli --agent <you>",
   "fault line: 1 need on core/src/site/site.ml, in the module site, which nobody holds, unclaimed for 236 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take core/src/site/site.ml --agent <you>",
-  "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 233 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on skills/packs/ocaml.md, in the module skills, which nobody holds, unclaimed for 266 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take skills/packs/ocaml.md --agent <you>",
   "fault line: 1 need on skills/testing.md, in the module skills, which nobody holds, unclaimed for 20 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take skills/testing.md --agent <you>",
   "fault line: 2 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 1090 minutes, past the 10 of flow.card_minutes. Asked by Kai, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
@@ -67,8 +66,8 @@
   "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 26,
-  "oldest_minutes": 1121.8
+  "count": 25,
+  "oldest_minutes": 1121.9
  },
  "open_unheld": [
   "a-command-starts-few-gits",
@@ -89,7 +88,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 207.0,
+   "last_sign_minutes_ago": 207.1,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -115,7 +114,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 231.2,
+   "last_sign_minutes_ago": 231.3,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -128,7 +127,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 223.6,
+   "last_sign_minutes_ago": 223.7,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -141,7 +140,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 257.7,
+   "last_sign_minutes_ago": 257.8,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -154,7 +153,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 58.7,
+   "last_sign_minutes_ago": 58.8,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -193,7 +192,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 233.8,
+   "last_sign_minutes_ago": 233.9,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -217,7 +216,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 5.8,
+   "last_sign_minutes_ago": 5.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -230,7 +229,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 182.5,
+   "last_sign_minutes_ago": 182.6,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -293,7 +292,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 150.1,
+   "last_sign_minutes_ago": 150.2,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -312,6 +311,6 @@
   "Tia",
   "Toby"
  ],
- "written": 1797181844.0,
- "written_at": "2026-12-13 17:10:43 UTC"
+ "written": 1797181847.0,
+ "written_at": "2026-12-13 17:10:47 UTC"
 }
