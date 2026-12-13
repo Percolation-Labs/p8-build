@@ -1,26 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Sage",
-   "card": "an-ocaml-commit-is-tested-at-commit",
-   "claimed": 1797203618.806,
-   "last_sign_minutes_ago": 0.1,
-   "machine": 0.9,
-   "minutes_in_hand": 41.7,
-   "minutes_left": null,
-   "module": "tool-delivery",
-   "note": "verifying a commit",
-   "of": 4,
-   "reason": null,
-   "staffed": 15.9,
-   "state": "working",
-   "step": 4,
-   "surface": [
-    "tool-delivery"
-   ],
-   "worked": 40.8
-  },
-  {
    "agent": "Ula",
    "card": "stories-load-the-tool-once",
    "claimed": 1797205386.864,
@@ -51,10 +31,19 @@
     "tool-clauses"
    ],
    "worked": 12.2
+  },
+  {
+   "agent": "Sage",
+   "card": "an-ocaml-commit-is-tested-at-commit",
+   "machine": 0.9,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 41.7,
+   "staffed": 15.9,
+   "state": "finished",
+   "worked": 40.8
   }
  ],
  "faults": [
-  "fault line: the card an-ocaml-commit-is-tested-at-commit has been in the hands of Sage for 41 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card stories-load-the-tool-once has been in the hands of Ula for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-clause-id-is-never-reused is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-command-starts-few-gits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -232,7 +221,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 404.7,
+   "last_sign_minutes_ago": 404.8,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -295,11 +284,11 @@
    "cards": [
     "an-ocaml-commit-is-tested-at-commit"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Sky",
@@ -409,9 +398,8 @@
   "subject": "tool-delivery: a commit that changes the core runs p8b check and dynamics on its clean copy, and every verdict says what the core's dune tests proved"
  },
  "working": [
-  "Sage",
   "Ula"
  ],
- "written": 1797206118.7,
- "written_at": "2026-12-13 23:55:18 UTC"
+ "written": 1797206119.0,
+ "written_at": "2026-12-13 23:55:19 UTC"
 }
