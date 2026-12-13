@@ -31,7 +31,7 @@
    "module": "process",
    "note": "p8 check names undrawn crossings (ref, file, setting, env, command, bad edges); p8-build redrawn: 31 things, 99 edges; committing",
    "of": 6,
-   "reason": "its need on tools/p8lib/record/__init__.py is unanswered",
+   "reason": "its need on tools/p8lib/heliograph/__init__.py is unanswered",
    "staffed": 0.6,
    "state": "blocked",
    "step": 5,
@@ -74,7 +74,7 @@
    "claimed": 1797167181.951,
    "last_sign_minutes_ago": 3.2,
    "machine": 0.0,
-   "minutes_in_hand": 7.6,
+   "minutes_in_hand": 7.7,
    "minutes_left": null,
    "module": "site",
    "note": "committed e2108fb, 51bb64d; running the acceptance: p8b build, Chromium replay of 13 Dec",
@@ -86,13 +86,13 @@
    "surface": [
     "site"
    ],
-   "worked": 7.6
+   "worked": 7.7
   },
   {
    "agent": "Lin",
    "card": "working-renews-the-lease",
    "claimed": 1797167153.098,
-   "last_sign_minutes_ago": 3.4,
+   "last_sign_minutes_ago": 3.5,
    "machine": 0.0,
    "minutes_in_hand": 8.1,
    "minutes_left": null,
@@ -129,7 +129,7 @@
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .github/workflows/p8-build.yml, held by Ash on card luck-with-a-watchdog, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Ash. Take it: p8 take .github/workflows/p8-build.yml --agent <you>",
   "fault line: 1 need on .p8/contracts/philosophy.md, held by Kai on card edges-have-kinds, unclaimed for 885 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 1 need on .p8/rules.json, held by Kai on card edges-have-kinds, unclaimed for 853 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, held by Kai on card edges-have-kinds, unclaimed for 854 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, held by Kai on card edges-have-kinds, unclaimed for 132 minutes, past the 10 of flow.card_minutes. Asked by Kit, Rook. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 2 needs on README.md, held by Kai on card edges-have-kinds, unclaimed for 835 minutes, past the 10 of flow.card_minutes. Asked by Lars, Nell. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 59 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take core/README.md --agent <you>",
@@ -139,7 +139,7 @@
   "fault line: 1 need on core/src/book/book.ml, in the module book, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/book/book.ml --agent <you>",
   "fault line: 1 need on core/src/clause/clause.ml, in the module clause, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/clause/clause.ml --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, held by Lin on card working-renews-the-lease, unclaimed for 23 minutes, past the 10 of flow.card_minutes. Asked by Gil. Take it: p8 take core/src/cli/asking.ml --agent <you>",
-  "fault line: 1 need on core/src/cli/cli.ml, held by Lin on card working-renews-the-lease, unclaimed for 48 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/cli/cli.ml --agent <you>",
+  "fault line: 1 need on core/src/cli/cli.ml, held by Lin on card working-renews-the-lease, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/cli/cli.ml --agent <you>",
   "fault line: 1 need on core/src/contract/contract.ml, in the module contract, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/contract/contract.ml --agent <you>",
   "fault line: 1 need on core/src/db/db.ml, in the module db, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/db/db.ml --agent <you>",
   "fault line: 1 need on core/src/decisions/decisions.ml, in the module decisions, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/decisions/decisions.ml --agent <you>",
@@ -175,8 +175,8 @@
   "fault line: 6 agents are working and this machine can serve 2. Every wall-clock figure is 6/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 51,
-  "oldest_minutes": 889.9
+  "count": 52,
+  "oldest_minutes": 890.0
  },
  "open_unheld": [
   "reading-output-means-handling-failure"
@@ -231,7 +231,7 @@
     "edges-have-kinds"
    ],
    "last_sign_minutes_ago": 0.0,
-   "reason": "its need on tools/p8lib/record/__init__.py is unanswered",
+   "reason": "its need on tools/p8lib/heliograph/__init__.py is unanswered",
    "role": null,
    "started": null,
    "state": "blocked"
@@ -243,7 +243,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 3.4,
+   "last_sign_minutes_ago": 3.5,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -256,7 +256,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 20.9,
+   "last_sign_minutes_ago": 21.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -327,6 +327,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797167637.9,
- "written_at": "2026-12-13 13:13:57 UTC"
+ "written": 1797167641.0,
+ "written_at": "2026-12-13 13:14:00 UTC"
 }
