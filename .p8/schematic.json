@@ -1079,6 +1079,16 @@
     "board"
    ],
    "accept": "in a scratch repository with a bare origin and two clones, an event written by Board.record in one clone and an event written by ./p8 in the other both reach origin after sync, ./p8 board reads both, two writers racing write_card on one card produce exactly one winner, and no working file, index or checkout is touched"
+  },
+  {
+   "id": "claim-and-extend-through-the-core",
+   "module": "cli",
+   "title": "p8 claim and p8 extend ask the core for the lease decision and the board write, so a quiet holder gives up what it held on either path",
+   "surface": [
+    "cli",
+    "tool-claim"
+   ],
+   "accept": "two clones of a scratch project with a bare origin: agent A claims a card holding module m, commits and is recorded verified, then is silent past flow.lease_minutes; agent B on the other clone runs p8 extend into m and is granted at once with no second ask, A's card shows done on both clones after sync, and a refusal while A is still heard from prints the minutes until A's lease runs out"
   }
  ]
 }
