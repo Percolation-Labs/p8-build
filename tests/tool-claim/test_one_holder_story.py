@@ -161,7 +161,7 @@ def two_clones_one_file(tmp_path) -> None:
         r = subprocess.run([sys.executable, P8, "open", card, shelf, "--agent", who], cwd=where, env=offline, capture_output=True, text=True)
         assert r.returncode == 0 and "the file %s to %s" % (shelf, card) in r.stdout, r.stdout + r.stderr
     p8(a, "sync")
-    assert "dropped" in p8(b, "sync")  # the second grant to reach origin loses whole, its card with it
+    assert "dropped" in p8(b, "sync", ok=False)  # the second grant to reach origin loses whole, its card with it, and the sync fails
     assert "leased by Ada on card store" in p8(b, "who", shelf)
     r = run(b, "open", "orders", "demo/store/_impl/words.py", "--agent", "Bram")  # and Bram goes on with another file
     assert r.returncode == 0, r.stdout + r.stderr

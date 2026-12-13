@@ -5,7 +5,7 @@ import os, sys, time
 
 from p8lib.gitio import Args, ROOT, schematic
 from p8lib.record import Card, all_cards, event, held_card, read_card, write_card
-from p8lib.sync import sync
+from p8lib.sync import delivered, sync
 from p8lib.delivery.scratch import release
 from p8lib.delivery.ground import ground
 from p8lib.jurisdiction import GROUPS, box_leaks, box_of, declares_jurisdiction, delta, module_of_path, nested_in, owner_of
@@ -140,6 +140,7 @@ def cmd_need(a: Args) -> None:
     """Record that the work needs something outside the box. The file is not edited."""
     cid, owner = owner_of(a.path, all_cards())
     event("need", agent=a.agent, path=a.path, why=a.why, card=cid, holder=owner)
+    delivered()  # said done only once origin holds it
     where = place(a.path, all_cards(), ground(fresh=False).nested)  # the folder as the event's own state read it, its leases from the board's cards
     print("logged. %s is %s. Do not edit it. Work around it or stop and report." % (a.path, where))
 
@@ -185,7 +186,7 @@ def cmd_done(a: Args) -> None:
     if not write_card(a.card, card, sha, "done", agent=a.agent):
         sys.exit("p8: the card changed while the tests ran, try again")
     gone = release(a.card)
-    sync()
+    delivered()
     print("card %s done" % a.card)
     say_untested(a.card)
     if gone:
@@ -202,5 +203,5 @@ def cmd_audit(a: Args) -> None:
 def cmd_decide(a: Args) -> None:
     """An agent records a choice it made on its own, so the supervisor can review it at the retro."""
     event("decision", agent=a.agent, what=a.what, why=a.why)
-    sync()
+    delivered()
     print("recorded. Carry on.")

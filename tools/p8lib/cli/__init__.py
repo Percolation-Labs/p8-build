@@ -6,7 +6,7 @@ from typing import Callable, TextIO
 
 from p8lib.gitio import Args, Json, REMOTE, tip
 from p8lib.settings import cmd_set, cmd_settings
-from p8lib.sync import cmd_sync, sync
+from p8lib.sync import cmd_sync, delivered, sync
 from p8lib.clauses import cmd_clauses
 from p8lib.check import cmd_check
 from p8lib.claim import (
@@ -174,9 +174,12 @@ def run(argv: list[str]) -> None:
     try:
         at_work(a)  # every command on a card is a sign of its holder, and tells one whose card was taken
         a.fn(a)
-    finally:
-        if tip() not in (before, tip(REMOTE)):  # the command left an event origin lacks: it is pushed here, whatever the
-            sync()                               # command, so no command has to remember to and a reader is never behind
+    except SystemExit:
+        if tip() not in (before, tip(REMOTE)):  # a command that stopped still delivers what it wrote, and says if it could not
+            sync()
+        raise
+    if tip() not in (before, tip(REMOTE)):  # the command left an event origin lacks: it is pushed here, whatever the
+        delivered()                          # command, and the command fails unless origin holds it
 
 def main() -> None:
     """Run the command the command line names. One handler here, for every command, answers a reader that closed the
