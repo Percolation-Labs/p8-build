@@ -2020,6 +2020,17 @@
     "site"
    ],
    "accept": "at 390 px wide, pressing Next keeps the step text and the lit boxes in view without scrolling"
+  },
+  {
+   "id": "settings-are-one-global-type",
+   "module": "types",
+   "title": "the settings are one global type, Settings, generated for OCaml and Python, so flow.lease_minutes and flow.step_cap_minutes have one definition and one default, and cli, dynamics, site and tool-claim read them through it",
+   "surface": [
+    "types",
+    "tool-settings",
+    "schematic"
+   ],
+   "accept": "git grep for the literal default 25 next to lease_minutes finds one place; p8 settings lists flow.step_cap_minutes; Asking.term, Dynamics_stage and Site read the setting through the type"
   }
  ]
 }
