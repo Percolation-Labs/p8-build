@@ -17,7 +17,7 @@ from p8lib.claim.flags import flags, notes, place
 from p8lib.claim.founding import card_lines, drawn, refuse_unfounded
 from p8lib.claim.parking import handed_back_line, taken_over
 from p8lib.claim.joining import open_join
-from p8lib.claim.proving import committed_tests, run_tests, verified_already
+from p8lib.claim.proving import committed_tests, run_tests, tests_of, verified_already
 from p8lib.claim.holding import fault_lines, held_elsewhere, owes_commit, refuse_done, refuse_held, solely_held, take
 
 def surface_of(drawn: Card, cur: Card) -> list[str]:
@@ -208,7 +208,7 @@ def cmd_commit(a: Args) -> None:
     module, in a module nobody holds, or in a module of the box that another card took first, unless --leave-unowned
     is given. A file in no module, in a nested project or in a module the card does not solely hold is never committed. The
     commit is then checked from a clean copy of itself and taken back if that fails, unless verify.on_commit is false
-    or --no-verify is given. A commit that changes a contract other modules use opens the card of the join that builds them."""
+    or --no-verify is given. A commit that changes a contract other modules use opens the card of the join that builds them, once all of them are built."""
     sha, card = held_card(a.card, a.agent)
     t0 = time.time()
     lock = open(os.path.join(P8DIR, "commit.lock"), "w")
@@ -240,8 +240,8 @@ def cmd_commit(a: Args) -> None:
     open_join(a, mine)
 
 def cmd_test(a: Args) -> None:
-    """Run the contract tests of one module and record the run."""
-    rc, secs, out = run_tests("tests/" + a.module)
+    """Run the tests of one module where the schematic says they are, as p8 done does, and record the run."""
+    rc, secs, out = run_tests(tests_of(a.module, lambda home: os.path.isdir(os.path.join(ROOT, home))))
     event("test", agent=a.agent, module=a.module, rc=rc, secs=secs)
     print("\n".join(out.strip().splitlines()[-25:]))
     sys.exit(rc)

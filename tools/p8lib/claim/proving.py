@@ -2,21 +2,33 @@
 from __future__ import annotations
 
 import os, subprocess, sys, tempfile, time
+from typing import Callable
 
-from p8lib.gitio import PREFIX, ROOT, commit_at, git, tree_of
+from p8lib.gitio import PREFIX, ROOT, commit_at, git, schematic, tree_of
 from p8lib.record import events
 
-def run_tests(target: str, where: str = ROOT) -> tuple[int, float, str]:
-    """Run pytest on a target in the project, or in a copy of it: its status, the seconds it took and what it printed."""
+ALL = ["tests"]                  # what judges a module with no tests of its own
+
+def tests_of(module: str, there: Callable[[str], bool]) -> list[str]:
+    """The folders that hold a module's tests, for p8 test and p8 done alike: the homes the schematic gives it under
+    tests/ that are there, or all the tests when it has none. A schematic with no homes has them in tests/<module>."""
+    found = next((m for m in schematic()["modules"] if m["id"] == module), None)
+    if found is None:
+        sys.exit("p8: no module %s in the schematic, so it has no tests to run." % module)
+    homes: list[str] = found.get("homes") or ["tests/" + module]
+    return [h for h in homes if h.split("/")[0] == "tests" and there(h)] or ALL
+
+def run_tests(targets: list[str], where: str = ROOT) -> tuple[int, float, str]:
+    """Run pytest on targets in the project, or in a copy of it: its status, the seconds it took and what it printed."""
     t0 = time.time()
-    r = subprocess.run([sys.executable, "-B", "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", target], cwd=where, capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-B", "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", *targets], cwd=where, capture_output=True, text=True)
     return r.returncode, round(time.time() - t0, 2), (r.stdout + r.stderr)
 
 def verified_already(module: str) -> str | None:
     """What the verification of the trunk as it stands printed last, when it settles a module with no tests of its own.
     Such a module is judged by all the project's tests, which is what p8 commit has just run on the same tree, so a
     second run could only say it again. A run that skipped a test or ran none settles nothing."""
-    if git("ls-tree", "HEAD", "tests/" + module).stdout.strip():
+    if tests_of(module, lambda home: bool(git("ls-tree", "HEAD", home).stdout.strip())) != ALL:
         return None
     tree = tree_of(commit_at("HEAD"))
     said = next((e.get("summary", "") for e in reversed(events()) if e["kind"] == "verified" and e.get("tree") == tree), "")
@@ -31,6 +43,6 @@ def committed_tests(module: str) -> tuple[int, float, str]:
     git("worktree", "add", "-q", "--detach", work, commit_at("HEAD"))
     try:
         where = os.path.join(work, PREFIX)
-        return run_tests("tests/" + module if os.path.isdir(os.path.join(where, "tests", module)) else "tests", where)
+        return run_tests(tests_of(module, lambda home: os.path.isdir(os.path.join(where, home))), where)
     finally:
         git("worktree", "remove", "--force", work, check=False)
