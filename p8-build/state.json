@@ -26,7 +26,7 @@
    "claimed": 1797164783.772,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 1.6,
+   "minutes_in_hand": 1.7,
    "minutes_left": null,
    "module": "tool-check",
    "note": "read brief, skills, check and contract; writing the lexical OCaml measure",
@@ -38,7 +38,7 @@
    "surface": [
     "tool-check"
    ],
-   "worked": 1.6
+   "worked": 1.7
   },
   {
    "agent": "Gil",
@@ -131,6 +131,7 @@
   "fault line: the card the-board-has-a-cap is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card where-the-macos-minutes-go is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card working-renews-the-lease is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 839 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 808 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 86 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take .p8/schematic.json --agent <you>",
@@ -162,15 +163,16 @@
   "refuse-is-the-default",
   "the-board-has-a-cap",
   "the-tool-judges-its-own-modules",
-  "where-the-macos-minutes-go"
+  "where-the-macos-minutes-go",
+  "working-renews-the-lease"
  ],
  "processors": 2,
  "project": "p8-build",
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "d7d370df9def4698d9fb19a67a9478dfad46fa9b",
-  "subject": "board: of two cards taking one module at once, only one wins"
+  "commit": "c3e855610737d25f63bda86e3190cdb2fe762e3a",
+  "subject": "card: working on a card renews its lease on every machine, an agent can declare how long its step will take, and a holder whose card was taken is told so and keeps its scratch work"
  },
  "working": [
   "Cal",
@@ -178,6 +180,6 @@
   "Tess",
   "Uri"
  ],
- "written": 1797164882.7,
+ "written": 1797164882.9,
  "written_at": "2026-12-13 12:28:02 UTC"
 }
