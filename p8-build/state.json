@@ -11,7 +11,7 @@
    "module": "lease",
    "note": "verifying a commit",
    "of": 6,
-   "reason": "its need on tools/p8lib/delivery/scratch.py is unanswered",
+   "reason": "its need on tools/p8lib/claim/committing.py is unanswered",
    "staffed": 15.5,
    "state": "blocked",
    "step": 5,
@@ -86,8 +86,8 @@
   "fault line: verifying the trunk takes 98s of processor time, past the 90 of testing.local_budget_secs. Cut a card to make the tests faster."
  ],
  "needs_unclaimed": {
-  "count": 30,
-  "oldest_minutes": 207.0
+  "count": 31,
+  "oldest_minutes": 207.1
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -116,7 +116,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 199.1,
+   "last_sign_minutes_ago": 199.2,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -169,7 +169,7 @@
     "a-quiet-holder-is-stopped"
    ],
    "last_sign_minutes_ago": 0.0,
-   "reason": "its need on tools/p8lib/delivery/scratch.py is unanswered",
+   "reason": "its need on tools/p8lib/claim/committing.py is unanswered",
    "role": null,
    "started": null,
    "state": "blocked"
@@ -194,7 +194,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 468.8,
+   "last_sign_minutes_ago": 468.9,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -220,7 +220,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 211.0,
+   "last_sign_minutes_ago": 211.1,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -386,6 +386,6 @@
  "working": [
   "Wren"
  ],
- "written": 1797194496.7,
- "written_at": "2026-12-13 20:41:36 UTC"
+ "written": 1797194498.9,
+ "written_at": "2026-12-13 20:41:38 UTC"
 }
