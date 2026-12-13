@@ -25,4 +25,5 @@ val help_asked : string list -> bool
     [--help] anywhere, after a command too. The usage is then printed and nothing runs. *)
 
 val main : string array -> int
-(** Run and return the exit code: 0 all gates passed, 1 a gating stage failed, 2 the command could not start. *)
+(** Run and return the exit code: 0 all gates passed, 1 a gating stage failed, 2 the command could not start.
+    [claim] and [extend] are asks for modules ({!Asking}): 0 granted, 1 refused by a rule of the card, 3 occupied. *)

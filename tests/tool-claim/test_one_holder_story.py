@@ -26,6 +26,15 @@ os.utime(copy, (0, 0)); signal("Cy", card="root", step=1, of=2, note="still here
 signal("Cy", card="another", step=1, of=2, note=""); asked()
 """ % os.path.dirname(P8)
 
+EARLIER = ("import runpy, sys, time; sys.path.insert(0, %r); then = time.time() - 150; time.time = lambda: then\n"
+           "from p8lib.gitio import Args; from p8lib.record import read_card; from p8lib.claim.holding import take; from p8lib.sync import sync\n"
+           "sha, c = read_card('store'); c['owner'], c['status'] = 'Ada', 'doing'\n"
+           "take(Args(card='store', agent='Ada'), c, sha, 'claim', c['surface']); sync()\n"
+           "sys.argv = [%r, 'commit', 'store', '--agent', 'Ada', '-m', 'store: built']; runpy.run_path(sys.argv[0], run_name='__main__')"
+           % (os.path.dirname(P8), P8))  # Ada claims, commits and is verified two and a half minutes ago, then says nothing
+
+CORE = "import sys; sys.path.insert(0, %r); from p8lib.claim.asking import core; print(bool(core()))" % os.path.dirname(P8)
+
 SILENT = ("import sys; sys.path.insert(0, %r); from p8lib.gitio import Args; from p8lib.claim.parking import hand_back; "
           "hand_back(Args(card='root', agent='Jun', why='Cy was stopped mid-card'), {'state': 'blocked', "
           "'last_sign_minutes_ago': 26, 'step': 2, 'of': 5, 'note': 'measuring the event log'})" % os.path.dirname(P8))
@@ -86,3 +95,33 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     assert "took over an expired lease: its lease ran out: Cy was silent on it" in took[3] and took[-1] == "silent True"
     assert "the card root is open and in nobody's hands" in p8(a, "board")  # the card went back to the board, its modules with it
     assert "claimed store" in p8(a, "claim", "store", "--agent", "Ada")  # and the module Ada wanted is free
+    quiet_on_another_clone(tmp_path)
+
+
+def quiet_on_another_clone(tmp_path) -> None:
+    """LEASE-4, part of the one-holder story: an extend asks for a module through the same decision as a claim, so a
+    holder silent past flow.lease_minutes gives it up to an extend on another clone at once, and a holder still heard
+    from keeps it. Where the core came with the tool it also closes the silent card whose work is in (CLI-2) and says
+    when a running lease runs out (CLI-3)."""
+    a = designed(os.path.join(str(tmp_path), "two"), "store,orders,api", origin=True)
+    p8(a, "set", "flow.lease_minutes", "1")
+    git(a, "commit", "-q", "-am", "a lease of one minute"); git(a, "push", "-q", "--no-verify", "origin", "main")
+    p8(a, "init-board")
+    core = subprocess.run([sys.executable, "-c", CORE], cwd=a, capture_output=True, text=True, env=ENV).stdout.strip() == "True"
+    os.makedirs(os.path.join(a, "demo", "store", "_impl"))
+    with open(os.path.join(a, "demo", "store", "_impl", "words.py"), "w") as f:
+        f.write("WORDS = 1\n")
+    subprocess.run([sys.executable, "-c", EARLIER], cwd=a, capture_output=True, text=True, env=ENV, check=True)
+    git(a, "push", "-q", "--no-verify", "origin", "main")
+    p8(a, "claim", "api", "--agent", "Cy")  # Cy is heard from now
+    b = os.path.join(str(tmp_path), "two", "b")
+    git(os.path.dirname(b), "clone", "-q", "origin.git", b)
+    p8(b, "claim", "orders", "--agent", "Bram")
+    r = run(b, "extend", "orders", "api", "--agent", "Bram", "--why", "orders posts to the api")
+    assert r.returncode == 3 and "occupied: the module api is held by Cy on card api, last heard from 0 minutes ago" in r.stdout
+    assert "Its lease runs out in 1 minute, at " in r.stdout or not core
+    out = p8(b, "extend", "orders", "store", "--agent", "Bram", "--why", "orders reads the store")  # granted at once, asked once
+    assert "demo/store/" in out and ("closed store for Ada: its work is in" in out if core else "took over an expired lease" in out)
+    p8(a, "sync")
+    for clone in (a, b):
+        assert ("store              done   Ada" if core else "store              open   -") in p8(clone, "board", "--all")

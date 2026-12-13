@@ -86,7 +86,7 @@ def test_a_commit_that_fails_from_a_clean_copy_is_taken_back(tmp_path):
     put(a, "wire", "Cy", test)
     out = p8(a, "done", "wire", "--agent", "Cy")  # LIST-3: what the card promised and nothing guards is said, and refuses nothing
     assert "no test names 1 of the clauses this card added: ACC-2." in out
-    assert '"secs": 0.0' in p8(a, "hear", "--kind", "test", "--last", "1")
+    assert '"secs": 0.0}' in p8(a, "hear", "--kind", "test", "--last", "1")
     # DONE-2: the last holder cannot claim the finished card again by accident, and its module reads as free
     r = run(a, "claim", "wire", "--agent", "Cy")
     assert r.returncode == 1 and "wire is done, closed by Cy" in r.stderr and "p8 cut <new-card> --module app" in r.stderr and "--surface app --agent Cy" in r.stderr
@@ -104,7 +104,7 @@ def test_a_commit_that_fails_from_a_clean_copy_is_taken_back(tmp_path):
     p8(a, "park", "more", "--why", "later"); p8(a, "claim", "more", "--agent", "Cy")  # a parked card is not done, so it is taken up again
     put(a, "more", "Cy", {**test, **more(a, "demo/app.py", "MORE = True\n")})
     p8(a, "commit", "more", "--agent", "Cy", "--no-verify", "-m", "app: more"); p8(a, "done", "more", "--agent", "Cy")  # never verified, so the tests run
-    assert '"secs": 0.0' not in p8(a, "hear", "--kind", "test", "--last", "1")
+    assert '"secs": 0.0}' not in p8(a, "hear", "--kind", "test", "--last", "1")  # 0.09 s is a run too
     p8(a, "set", "verify.commands", '["false"]')
     git(a, "commit", "-q", "-m", "settings", ".p8/config.json")
     assert "`false` fails on the committed work" in run(a, "verify").stderr

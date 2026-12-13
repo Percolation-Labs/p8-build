@@ -8,6 +8,7 @@ from p8lib.record import Card, all_cards, event, held_card, read_card, write_car
 from p8lib.sync import sync
 from p8lib.delivery.scratch import release
 from p8lib.jurisdiction import GROUPS, box_leaks, box_of, declares_jurisdiction, delta, module_of_path, nested_in, owner_of
+from p8lib.claim.asking import ask, core
 from p8lib.claim.committing import cmd_commit as cmd_commit
 from p8lib.claim.flags import place
 from p8lib.claim.founding import card_lines, drawn, refuse_unfounded
@@ -35,6 +36,10 @@ def cmd_claim(a: Args) -> None:
     is told who does. It is refused when the card is done, while a card in play holds one of its modules, since a module has one holder at a
     time, and while the founding is not accepted and the card is drawn after it. The claim prints what the card says: what to do, its rule and what closes it."""
     refuse_unfounded(a.card, schematic())
+    p8b = core()
+    if p8b:
+        claim_through(p8b, a)
+        return
     sync()
     for _ in range(20):
         sha, c = read_card(a.card)
@@ -52,24 +57,51 @@ def cmd_claim(a: Args) -> None:
             holder = (read_card(a.card)[1] or {}).get("owner")
             if holder != a.agent:
                 occupied(a, holder)
-            print("claimed %s. Your box:" % a.card)
-            print("\n".join(["  " + pat for pat in box_of(c) + fault_lines(all_cards(), a.card)]
-                            + handed_back_line(c) + card_lines(drawn(a.card, schematic()) or c)))
+            your_box(a, "claimed %s" % a.card)
             return
         time.sleep(0.05)
     sys.exit("p8: could not claim, the card kept changing")
 
+def your_box(a: Args, said: str = "") -> None:
+    """What a claim tells its agent once it is granted: the box, the fault lines on it, and what the card says. The
+    core says the verdict itself, so after it the box follows alone."""
+    c = read_card(a.card)[1] or {}
+    print("%s. Your box:" % said if said else "Your box:")
+    print("\n".join(["  " + pat for pat in box_of(c) + fault_lines(all_cards(), a.card)]
+                    + handed_back_line(c) + card_lines(drawn(a.card, schematic()) or c)))
+
+def claim_through(p8b: str, a: Args) -> None:
+    """A claim whose lease decision and board write are the core's. The tool keeps its own checks before it and
+    the box after it."""
+    c = read_card(a.card)[1]
+    if c is not None:  # a card this clone has not seen yet is the core's to find, after it syncs
+        refuse_done(a, c)
+    ask(p8b, a, ["claim", a.card])
+    your_box(a)
+
+def extend_through(p8b: str, a: Args) -> None:
+    """An extension whose lease decision and board write are the core's, with the box it leaves after it."""
+    ask(p8b, a, ["extend", a.card, a.module, "--why", a.why])
+    print("Your box:")
+    print("\n".join("  " + line for line in box_of(read_card(a.card)[1] or {})))
+
 def cmd_extend(a: Args) -> None:
     """Grow the surface of a card you hold by one module. It takes a module, never a path. It is granted at once
-    when no other card in someone's hands has that module, and refused when one does, with who holds it. Either way
-    it is recorded: an extension is a boundary that was drawn too small."""
+    when no other card in someone's hands has that module, and refused while one holds it on a lease that still runs,
+    with who holds it. It asks through the same decision as a claim, so a holder silent past flow.lease_minutes gives
+    the module up at once; where the core came with the tool, the core decides and writes. Either way it is recorded:
+    an extension is a boundary that was drawn too small."""
     sha, card = held_card(a.card, a.agent)
     if "surface" not in card:
         sys.exit("p8: card %s has no surface. Its schematic still uses pattern boxes, and a box grows by module only." % a.card)
     if a.module not in [m["id"] for m in schematic()["modules"]]:
         sys.exit("p8: no module %s in the schematic. p8 extend takes a module, never a path. A file that belongs to no module is a hole "
                  "in the schematic: record it with p8 need .p8/schematic.json --agent %s --why \"...\"" % (a.module, a.agent))
-    held = held_elsewhere(a.card, [a.module], all_cards())
+    p8b = core()
+    if p8b:
+        extend_through(p8b, a)
+        return
+    held = [h for h in held_elsewhere(a.card, [a.module], all_cards()) if not taken_over(a.agent, h, time.time())]
     if held:
         event("extend", agent=a.agent, card=a.card, module=a.module, why=a.why, granted=False, other=held[0].card, holder=held[0].holder)
         sync()
