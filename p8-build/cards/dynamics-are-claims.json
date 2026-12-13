@@ -1,0 +1,11 @@
+{
+ "accept": "the lease handover and the card lifecycle (claim, put, commit, verified, done) are declared as sequences; p8b build reads the board's history of p8-build and reports each instance that fits and each that does not, with time, card and agent; a planted out-of-order history in a scratch project (a done with no verified before it) is named as an escape; the stage takes seconds",
+ "id": "dynamics-are-claims",
+ "module": "dynamics",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "dynamics"
+ ],
+ "title": "the system's dynamics are declared as sequences over the schematic, and every build checks them against the board's recorded events, naming each run that does not fit"
+}
