@@ -4,9 +4,9 @@
    "agent": "Vale",
    "card": "a-lease-holds-files",
    "claimed": 1797182571.409,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.2,
    "machine": 0.0,
-   "minutes_in_hand": 4.7,
+   "minutes_in_hand": 5.4,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "claimed; Lease gains File and Contract leases in scratch; types change needed (need filed on card.types, event.types)",
@@ -23,7 +23,7 @@
     "types",
     "board"
    ],
-   "worked": 4.7
+   "worked": 5.4
   },
   {
    "agent": "Nix",
@@ -31,7 +31,7 @@
    "claimed": 1797182683.896,
    "last_sign_minutes_ago": 0.2,
    "machine": 0.0,
-   "minutes_in_hand": 2.8,
+   "minutes_in_hand": 3.5,
    "minutes_left": null,
    "module": "tool-check",
    "note": "reading check: files listed, -C, edge verbs",
@@ -45,13 +45,13 @@
     "tool",
     "tool-stories"
    ],
-   "worked": 2.8
+   "worked": 3.5
   },
   {
    "agent": "Toby",
    "card": "batching-starts-on-merges",
    "machine": 0.0,
-   "minutes_ago": 4.5,
+   "minutes_ago": 5.2,
    "minutes_in_hand": 0.5,
    "staffed": 17.9,
    "state": "finished",
@@ -60,20 +60,22 @@
  ],
  "faults": [
   "fault line: the card a-command-starts-few-gits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card agents-are-measured-in-scenarios is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 1 need on tools/p8lib/claim/parking.py, held by Vale on card a-lease-holds-files, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/parking.py, held by Vale on card a-lease-holds-files, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 7 agents are working and this machine can serve 2. Every wall-clock figure is 7/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 4,
-  "oldest_minutes": 13.0
+  "oldest_minutes": 13.7
  },
  "open_unheld": [
   "a-command-starts-few-gits",
+  "agents-are-measured-in-scenarios",
   "reading-output-means-handling-failure",
   "the-replay-fits-a-phone",
   "the-tool-judges-its-own-modules",
@@ -90,7 +92,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 223.8,
+   "last_sign_minutes_ago": 224.5,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -101,7 +103,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 5.1,
+   "last_sign_minutes_ago": 5.8,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -114,7 +116,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 248.0,
+   "last_sign_minutes_ago": 248.8,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -127,7 +129,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 240.4,
+   "last_sign_minutes_ago": 241.2,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -140,7 +142,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 274.5,
+   "last_sign_minutes_ago": 275.3,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -153,7 +155,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 75.5,
+   "last_sign_minutes_ago": 76.3,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -166,7 +168,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 274.8,
+   "last_sign_minutes_ago": 275.5,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -192,7 +194,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 17.0,
+   "last_sign_minutes_ago": 17.7,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -205,7 +207,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 250.6,
+   "last_sign_minutes_ago": 251.4,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -216,7 +218,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2.3,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -229,7 +231,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 209.6,
+   "last_sign_minutes_ago": 210.3,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -240,7 +242,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 12.6,
+   "last_sign_minutes_ago": 13.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -253,7 +255,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 199.3,
+   "last_sign_minutes_ago": 200.1,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -264,7 +266,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 14.4,
+   "last_sign_minutes_ago": 15.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -277,7 +279,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 1.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -290,7 +292,7 @@
    "cards": [
     "a-lease-holds-files"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.2,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -303,7 +305,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 174.8,
+   "last_sign_minutes_ago": 175.5,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -316,7 +318,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 185.5,
+   "last_sign_minutes_ago": 186.2,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -329,7 +331,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 166.9,
+   "last_sign_minutes_ago": 167.7,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -339,8 +341,8 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "95ddbf8aada813c9602274b58cf253946c86fc64",
-  "subject": "tool: p8 init . --accept NAME in a fresh folder founds the project in one step and never ends in a traceback"
+  "commit": "855d5b945a784251ecc2ced0cc5ab89763856f73",
+  "subject": "card: agents are measured in scenarios: a harness runs scripted agents on their own clones against the real tool, and a catalogue of 27 scenarios sets the baseline every mechanism must move"
  },
  "working": [
   "Cleo",
@@ -351,6 +353,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797182852.7,
- "written_at": "2026-12-13 17:27:32 UTC"
+ "written": 1797182896.5,
+ "written_at": "2026-12-13 17:28:16 UTC"
 }
