@@ -4,9 +4,9 @@
    "agent": "Vale",
    "card": "a-lease-holds-files",
    "claimed": 1797182571.409,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.4,
    "machine": 0.0,
-   "minutes_in_hand": 0.7,
+   "minutes_in_hand": 1.1,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "claimed; Lease gains File and Contract leases in scratch; types change needed (need filed on card.types, event.types)",
@@ -21,15 +21,15 @@
     "cli",
     "tool-delivery"
    ],
-   "worked": 0.7
+   "worked": 1.1
   },
   {
    "agent": "Nix",
    "card": "founding-in-one-step-never-crashes",
    "claimed": 1797182059.784,
-   "last_sign_minutes_ago": 0.5,
-   "machine": 0.0,
-   "minutes_in_hand": 9.3,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.5,
+   "minutes_in_hand": 9.7,
    "minutes_left": null,
    "module": "tool",
    "note": "story FND-12 fails on trunk (JSONDecodeError), passes with fix; checking core and p8 check",
@@ -43,13 +43,13 @@
     "types",
     "tool-stories"
    ],
-   "worked": 9.3
+   "worked": 9.2
   },
   {
    "agent": "Toby",
    "card": "batching-starts-on-merges",
    "machine": 0.0,
-   "minutes_ago": 0.5,
+   "minutes_ago": 1.0,
    "minutes_in_hand": 0.5,
    "staffed": 17.9,
    "state": "finished",
@@ -68,7 +68,7 @@
  ],
  "needs_unclaimed": {
   "count": 4,
-  "oldest_minutes": 9.0
+  "oldest_minutes": 9.4
  },
  "open_unheld": [
   "a-command-starts-few-gits",
@@ -89,7 +89,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 219.9,
+   "last_sign_minutes_ago": 220.3,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -100,7 +100,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1.1,
+   "last_sign_minutes_ago": 1.5,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -113,7 +113,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 244.1,
+   "last_sign_minutes_ago": 244.5,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -126,7 +126,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 236.5,
+   "last_sign_minutes_ago": 236.9,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -139,7 +139,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 270.6,
+   "last_sign_minutes_ago": 271.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -152,7 +152,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 71.6,
+   "last_sign_minutes_ago": 72.0,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -165,7 +165,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 270.8,
+   "last_sign_minutes_ago": 271.2,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -178,7 +178,7 @@
    "cards": [
     "founding-in-one-step-never-crashes"
    ],
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -191,7 +191,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 13.0,
+   "last_sign_minutes_ago": 13.4,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -204,7 +204,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 246.7,
+   "last_sign_minutes_ago": 247.1,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -217,7 +217,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 205.6,
+   "last_sign_minutes_ago": 206.0,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -228,7 +228,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 8.7,
+   "last_sign_minutes_ago": 9.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -241,7 +241,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 195.4,
+   "last_sign_minutes_ago": 195.8,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -252,7 +252,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 10.5,
+   "last_sign_minutes_ago": 10.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -265,7 +265,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 1.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -278,7 +278,7 @@
    "cards": [
     "a-lease-holds-files"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.4,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -291,7 +291,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 170.8,
+   "last_sign_minutes_ago": 171.2,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -304,7 +304,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 181.5,
+   "last_sign_minutes_ago": 181.9,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -317,7 +317,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 163.0,
+   "last_sign_minutes_ago": 163.4,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -338,6 +338,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797182614.8,
- "written_at": "2026-12-13 17:23:34 UTC"
+ "written": 1797182639.4,
+ "written_at": "2026-12-13 17:23:59 UTC"
 }
