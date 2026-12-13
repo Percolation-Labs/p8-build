@@ -1,26 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Zed",
-   "card": "a-closed-pipe-ends-quietly",
-   "claimed": 1797171907.564,
-   "last_sign_minutes_ago": 0.1,
-   "machine": 0.0,
-   "minutes_in_hand": 0.1,
-   "minutes_left": null,
-   "module": "tool-cli",
-   "note": "put; committing",
-   "of": 4,
-   "reason": null,
-   "staffed": 2.6,
-   "state": "working",
-   "step": 4,
-   "surface": [
-    "tool-cli"
-   ],
-   "worked": 0.1
-  },
-  {
    "agent": "Vik",
    "card": "delivery-stories-cost-less",
    "claimed": 1797171519.55,
@@ -72,6 +52,16 @@
    "staffed": 0.4,
    "state": "finished",
    "worked": 12.0
+  },
+  {
+   "agent": "Zed",
+   "card": "a-closed-pipe-ends-quietly",
+   "machine": 0.0,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 0.1,
+   "staffed": 2.6,
+   "state": "finished",
+   "worked": 0.1
   }
  ],
  "faults": [
@@ -124,7 +114,7 @@
   "fault line: 2 needs on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 917 minutes, past the 10 of flow.card_minutes. Asked by Noa, Rook. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Yan on card installed-p8-claims, unclaimed for 911 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, held by Yan on card installed-p8-claims, unclaimed for 41 minutes, past the 10 of flow.card_minutes. Asked by Sky. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/cli/__init__.py, held by Zed on card a-closed-pipe-ends-quietly, unclaimed for 929 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 929 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/__init__.py, held by Vik on card delivery-stories-cost-less, unclaimed for 135 minutes, past the 10 of flow.card_minutes. Asked by Kai, Rook, Sky. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Vik on card delivery-stories-cost-less, unclaimed for 201 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Vik on card delivery-stories-cost-less, unclaimed for 950 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
@@ -133,7 +123,7 @@
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 70 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 87 minutes, past the 10 of flow.card_minutes. Asked by Kai, Lin. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 914 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 3 agents are working and this machine can serve 2. Every wall-clock figure is 3/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 71,
@@ -321,11 +311,11 @@
    "cards": [
     "a-closed-pipe-ends-quietly"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   }
  ],
  "serves": 2,
@@ -337,9 +327,8 @@
  "working": [
   "Rook",
   "Toby",
-  "Vik",
-  "Zed"
+  "Vik"
  ],
- "written": 1797171913.5,
+ "written": 1797171913.8,
  "written_at": "2026-12-13 14:25:13 UTC"
 }
