@@ -1,5 +1,11 @@
 {
  "accept": "a planted failing OCaml test is refused at p8 commit and the commit taken back; a passing core commit's summary names the dune tests and the stages it ran",
+ "contract": [],
+ "files": [
+  "tools/p8lib/delivery/core.py",
+  "tools/p8lib/delivery/staging.py",
+  "tools/p8lib/delivery/verifying.py"
+ ],
  "id": "an-ocaml-commit-is-tested-at-commit",
  "module": "tool-delivery",
  "owner": "Sage",
