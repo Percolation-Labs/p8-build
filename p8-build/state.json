@@ -4,9 +4,9 @@
    "agent": "Vale",
    "card": "a-lease-holds-files",
    "claimed": 1797182571.409,
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.0,
    "machine": 11.3,
-   "minutes_in_hand": 57.6,
+   "minutes_in_hand": 57.7,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "Python side: open leases via p8b, commit/drop release, put asks contract lease on a broken signature, jurisdiction holds files; updating stories",
@@ -34,7 +34,7 @@
    "agent": "Lux",
    "card": "a-replay-owes-both-sides",
    "claimed": 1797186005.857,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
    "minutes_in_hand": 0.4,
    "minutes_left": null,
@@ -56,7 +56,7 @@
    "claimed": 1797182900.988,
    "last_sign_minutes_ago": 7.9,
    "machine": 2.1,
-   "minutes_in_hand": 52.1,
+   "minutes_in_hand": 52.2,
    "minutes_left": null,
    "module": "test",
    "note": "invariants seen to fail (57d06b6); running the baseline of all 27 on trunk",
@@ -76,7 +76,7 @@
     "tool-export",
     "tool-settings"
    ],
-   "worked": 50.0
+   "worked": 50.1
   }
  ],
  "faults": [
@@ -106,7 +106,7 @@
  ],
  "needs_unclaimed": {
   "count": 18,
-  "oldest_minutes": 65.9
+  "oldest_minutes": 66.0
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -125,7 +125,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 276.7,
+   "last_sign_minutes_ago": 276.8,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -149,7 +149,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 300.9,
+   "last_sign_minutes_ago": 301.0,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -162,7 +162,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 293.3,
+   "last_sign_minutes_ago": 293.4,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -175,7 +175,7 @@
    "cards": [
     "a-replay-owes-both-sides"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -188,7 +188,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 327.4,
+   "last_sign_minutes_ago": 327.5,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -201,7 +201,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 128.4,
+   "last_sign_minutes_ago": 128.5,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -214,7 +214,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 327.7,
+   "last_sign_minutes_ago": 327.8,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -227,7 +227,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 47.2,
+   "last_sign_minutes_ago": 47.3,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -240,7 +240,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 69.9,
+   "last_sign_minutes_ago": 70.0,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -253,7 +253,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 303.5,
+   "last_sign_minutes_ago": 303.6,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -279,7 +279,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 262.5,
+   "last_sign_minutes_ago": 262.6,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -303,7 +303,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 252.2,
+   "last_sign_minutes_ago": 252.3,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -314,7 +314,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 67.3,
+   "last_sign_minutes_ago": 67.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -340,7 +340,7 @@
    "cards": [
     "a-lease-holds-files"
    ],
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -353,7 +353,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 227.7,
+   "last_sign_minutes_ago": 227.8,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -366,7 +366,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 238.4,
+   "last_sign_minutes_ago": 238.5,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -379,7 +379,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 219.8,
+   "last_sign_minutes_ago": 219.9,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -399,6 +399,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797186026.9,
- "written_at": "2026-12-13 18:20:26 UTC"
+ "written": 1797186031.7,
+ "written_at": "2026-12-13 18:20:31 UTC"
 }
