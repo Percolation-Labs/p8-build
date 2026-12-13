@@ -4,7 +4,7 @@
    "agent": "Lux",
    "card": "a-landing-moves-the-trunk-only-to-verified-content",
    "claimed": 1797185333.116,
-   "last_sign_minutes_ago": 2.2,
+   "last_sign_minutes_ago": 2.3,
    "machine": 0.0,
    "minutes_in_hand": 6.6,
    "minutes_left": null,
@@ -26,7 +26,7 @@
    "claimed": 1797182571.409,
    "last_sign_minutes_ago": 0.0,
    "machine": 8.3,
-   "minutes_in_hand": 52.6,
+   "minutes_in_hand": 52.7,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "Python side: open leases via p8b, commit/drop release, put asks contract lease on a broken signature, jurisdiction holds files; updating stories",
@@ -56,7 +56,7 @@
    "claimed": 1797182900.988,
    "last_sign_minutes_ago": 2.9,
    "machine": 2.1,
-   "minutes_in_hand": 47.1,
+   "minutes_in_hand": 47.2,
    "minutes_left": null,
    "module": "test",
    "note": "invariants seen to fail (57d06b6); running the baseline of all 27 on trunk",
@@ -84,7 +84,7 @@
    "claimed": 1797184304.443,
    "last_sign_minutes_ago": 3.1,
    "machine": 3.3,
-   "minutes_in_hand": 23.7,
+   "minutes_in_hand": 23.8,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "9 files put, commit waits on a green trunk (STATE-2 red since b6888d0, with Vale)",
@@ -211,7 +211,7 @@
    "cards": [
     "a-landing-moves-the-trunk-only-to-verified-content"
    ],
-   "last_sign_minutes_ago": 2.2,
+   "last_sign_minutes_ago": 2.3,
    "reason": null,
    "role": null,
    "started": null,
@@ -263,7 +263,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 42.2,
+   "last_sign_minutes_ago": 42.3,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -315,7 +315,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 257.5,
+   "last_sign_minutes_ago": 257.6,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -389,7 +389,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 222.7,
+   "last_sign_minutes_ago": 222.8,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -402,7 +402,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 233.4,
+   "last_sign_minutes_ago": 233.5,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -425,8 +425,8 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "0534e048b21efe2e8a9576b9ea03fa290d284ed3",
-  "subject": "scenario: the harness reads every step its catalogue uses, and the module's tests read the whole catalogue, so a scenario the parser cannot read never reaches the trunk"
+  "commit": "0f55a66700d80b9e389b6eaf1e90ed1a7c8bbea9",
+  "subject": "tool-export: an agent is blocked on a file or contract it was refused while another card holds it, never on an extension"
  },
  "working": [
   "Ivo",
@@ -436,6 +436,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797185728.7,
- "written_at": "2026-12-13 18:15:28 UTC"
+ "written": 1797185730.8,
+ "written_at": "2026-12-13 18:15:30 UTC"
 }
