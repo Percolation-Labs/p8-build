@@ -1,7 +1,7 @@
 """Stories of the delivery module: pull requests as decisions, tracing a break, and following main."""
 import json, os, subprocess, sys
 
-from story_kit import adr, designed, ENV, git, P8, p8, run, schematic, status
+from story_kit import adr, designed, ENV, git, P8, p8, put, run, schematic, status
 
 
 def test_settings_are_enforced(tmp_path):
@@ -56,14 +56,12 @@ def test_a_break_is_traced_to_its_commit(tmp_path, monkeypatch):
     a = designed(tmp_path)
     p8(a, "claim", "store", "--agent", "Ada")
     p8(a, "cut", "words", "--module", "project", "--title", "Words", "--surface", "project", "--agent", "Ada"); p8(a, "claim", "words", "--agent", "Ada")
-    impl = os.path.join(a, "demo", "store", "_impl", "__init__.py")
-    os.makedirs(os.path.dirname(impl))
+    impl = "demo/store/_impl/__init__.py"
     for body, msg in (("def build() -> object:\n    return object()\n", "store: build"),
                       ("def build() -> object:\n    return object()\n\n\nX = 1\n", "store: harmless"),
                       ("def builder() -> object:\n    return object()\n", "store: renamed by mistake"),
                       ("def builder() -> object:\n    return object()\n\n\nY = 2\n", "store: later work")):
-        with open(impl, "w") as f:
-            f.write(body)
+        put(a, "store", "Ada", {impl: body})
         p8(a, "commit", "store", "--agent", "Ada", "-m", msg)
     assert '"card": "store"' in p8(a, "hear", "--kind", "verified", "--last", "1")  # BLD-15: not words, which she took last
     out = p8(a, "find-break", "--good", "HEAD~3")
@@ -79,8 +77,7 @@ def test_a_break_is_traced_to_its_commit(tmp_path, monkeypatch):
     said = run(a, "find-break", "--good", "HEAD~1")  # P8-14: the commit given as good is the broken one
     assert "already fail at" in said.stderr and "Card:" not in said.stdout and said.returncode
     for body, msg in (("build = 1\n", "store: a break forced in\nClause: STO-9: no blank line before this"), ("build = 1\n\n\nZ = 3\n", "store: innocent")):
-        with open(impl, "w") as f:
-            f.write(body)
+        put(a, "store", "Ada", {impl: body})
         with open(os.path.join(a, "stray.txt"), "w") as f:
             f.write("a file of no module\n")
         said = run(a, "commit", "store", "--agent", "Ada", "-m", msg, "--leave-unowned", *(["--no-verify"] if "forced" in msg else []))

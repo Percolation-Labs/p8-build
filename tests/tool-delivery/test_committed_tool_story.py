@@ -1,7 +1,7 @@
 """Story of the delivery module: a clean copy is judged by the tool that is committed, never the shared folder's."""
 import os, shutil, subprocess, sys
 
-from story_kit import ENV, P8, designed, git, schematic
+from story_kit import ENV, P8, designed, git, put, schematic
 
 STRICT = '    sys.exit("stricter: fails every commit")\n'
 
@@ -24,13 +24,9 @@ def test_a_commit_is_judged_by_the_committed_tool(tmp_path):
         body = f.read()
     marker = '    s = schematic()\n    bad = '
     assert marker in body
-    with open(check, "w") as f:  # Bo's unfinished work, in the folder everyone shares
-        f.write(body.replace(marker, STRICT + marker, 1))
+    put(a, "tool", "Bo", {"tools/p8lib/check/__init__.py": body.replace(marker, STRICT + marker, 1)})  # put and not committed, in the folder everyone shares
     assert "stricter" in own("check").stderr
-    impl = os.path.join(a, "demo", "store", "_impl", "__init__.py")
-    os.makedirs(os.path.dirname(impl))
-    with open(impl, "w") as f:
-        f.write("def build() -> object:\n    return object()\n")
+    put(a, "store", "Ada", {"demo/store/_impl/__init__.py": "def build() -> object:\n    return object()\n"})
     ada = own("commit", "store", "--agent", "Ada", "-m", "store: build")
     assert ada.returncode == 0 and "committed" in ada.stdout, ada.stdout + ada.stderr
     bo = own("commit", "tool", "--agent", "Bo", "-m", "project: a stricter check")
