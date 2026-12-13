@@ -37,14 +37,14 @@
    "claimed": 1797182900.988,
    "last_sign_minutes_ago": 0.0,
    "machine": 2.1,
-   "minutes_in_hand": 91.0,
+   "minutes_in_hand": 91.1,
    "minutes_left": null,
    "module": "test",
    "note": "baseline runs: pre-file-lease tree and trunk 7ed7895, then the core set timing",
    "of": 7,
    "reason": "its need on tests/tool-claim/test_one_holder_story.py is unanswered",
    "staffed": 0.1,
-   "state": "blocked",
+   "state": "working",
    "step": 6,
    "surface": [
     "test",
@@ -60,36 +60,15 @@
     "tool-claim",
     "tool-cli"
    ],
-   "worked": 88.9
-  },
-  {
-   "agent": "Lux",
-   "card": "commits-verify-in-parallel",
-   "claimed": 1797186241.288,
-   "last_sign_minutes_ago": 22.7,
-   "machine": 1.7,
-   "minutes_in_hand": 35.3,
-   "minutes_left": null,
-   "module": "tool-delivery",
-   "note": null,
-   "of": null,
-   "reason": "its need on .p8/schematic.json is unanswered",
-   "staffed": 13.7,
-   "state": "blocked",
-   "step": null,
-   "surface": [
-    "tool-delivery",
-    "tool-claim"
-   ],
-   "worked": 33.6
+   "worked": 89.0
   },
   {
    "agent": "Lux",
    "card": "local-escapes-count",
    "claimed": 1797187838.792,
-   "last_sign_minutes_ago": 4.2,
+   "last_sign_minutes_ago": 4.3,
    "machine": 0.0,
-   "minutes_in_hand": 8.7,
+   "minutes_in_hand": 8.8,
    "minutes_left": null,
    "module": "tool-settings",
    "note": "at work: p8 open",
@@ -102,13 +81,12 @@
     "tool-settings",
     "tool-delivery"
    ],
-   "worked": 8.7
+   "worked": 8.8
   }
  ],
  "faults": [
   "fault line: the card a-lease-holds-files has been in the hands of Vale for 96 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card agents-are-measured-in-scenarios has been in the hands of Quin for 90 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card commits-verify-in-parallel has been in the hands of Lux for 35 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card agents-are-measured-in-scenarios has been in the hands of Quin for 91 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -126,14 +104,14 @@
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-lease-holds-files (Vale) works, unclaimed for 84 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card a-lease-holds-files (Vale) works, unclaimed for 104 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card a-lease-holds-files (Vale) works, unclaimed for 50 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/following.py, leased by Lux on card commits-verify-in-parallel, unclaimed for 50 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, where card a-lease-holds-files (Vale) works, unclaimed for 50 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card a-lease-holds-files (Vale) works, unclaimed for 46 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card a-lease-holds-files (Vale) works, unclaimed for 73 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, leased by Lux on card local-escapes-count, unclaimed for 78 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, where card a-lease-holds-files (Vale) works, unclaimed for 80 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 72 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, where card a-lease-holds-files (Vale) works, unclaimed for 96 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: 3 agents are working and this machine can serve 2. Every wall-clock figure is 3/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 22,
@@ -156,7 +134,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 315.6,
+   "last_sign_minutes_ago": 315.7,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -167,7 +145,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 96.8,
+   "last_sign_minutes_ago": 96.9,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -180,7 +158,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 339.8,
+   "last_sign_minutes_ago": 339.9,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -193,7 +171,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 332.2,
+   "last_sign_minutes_ago": 332.3,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -204,10 +182,9 @@
    "aliases": [],
    "at": null,
    "cards": [
-    "commits-verify-in-parallel",
     "local-escapes-count"
    ],
-   "last_sign_minutes_ago": 4.2,
+   "last_sign_minutes_ago": 4.3,
    "reason": null,
    "role": null,
    "started": null,
@@ -220,7 +197,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 366.3,
+   "last_sign_minutes_ago": 366.4,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -233,7 +210,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 167.3,
+   "last_sign_minutes_ago": 167.4,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -285,7 +262,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 342.4,
+   "last_sign_minutes_ago": 342.5,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -299,10 +276,10 @@
     "agents-are-measured-in-scenarios"
    ],
    "last_sign_minutes_ago": 0.0,
-   "reason": "its need on tests/tool-claim/test_one_holder_story.py is unanswered",
+   "reason": null,
    "role": "builder",
    "started": 1797182714.635,
-   "state": "blocked"
+   "state": "working"
   },
   {
    "agent": "Rho",
@@ -335,7 +312,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 291.1,
+   "last_sign_minutes_ago": 291.2,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -346,7 +323,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 106.2,
+   "last_sign_minutes_ago": 106.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -385,7 +362,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 266.6,
+   "last_sign_minutes_ago": 266.7,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -398,7 +375,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 277.3,
+   "last_sign_minutes_ago": 277.4,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -411,7 +388,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 258.7,
+   "last_sign_minutes_ago": 258.8,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -426,9 +403,10 @@
  },
  "working": [
   "Lux",
+  "Quin",
   "Rook",
   "Vale"
  ],
- "written": 1797188360.5,
- "written_at": "2026-12-13 18:59:20 UTC"
+ "written": 1797188364.3,
+ "written_at": "2026-12-13 18:59:24 UTC"
 }

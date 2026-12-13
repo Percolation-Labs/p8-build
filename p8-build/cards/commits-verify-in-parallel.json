@@ -1,5 +1,14 @@
 {
  "accept": "two commits by different agents made within a minute each wait less than 10 s for the trunk lock, quoted with the waited figure; today e29ce60 waited 364 s while 9af8c5f (Vale) and 467f5da (Ivo) verified under the lock and were both taken back",
+ "closed_by": {
+  "by": "Vale",
+  "held_by": "Lux",
+  "note": null,
+  "of": null,
+  "silent_minutes": 25.409419202804564,
+  "step": null,
+  "why": "its work is in, committed under its Card line and verified, and its lease ran out: Lux was silent on it for 25 minutes, past the 25 of flow.lease_minutes, and Vale wanted the contract of the module tool-claim"
+ },
  "contract": [
   "tool-claim",
   "tool-delivery"
@@ -7,15 +16,10 @@
  "extended": [
   "tool-claim"
  ],
- "files": [
-  "tools/p8lib/claim/committing.py",
-  "tools/p8lib/delivery/following.py",
-  "tools/p8lib/delivery/overlap.py"
- ],
  "id": "commits-verify-in-parallel",
  "module": "tool-delivery",
  "owner": "Lux",
- "status": "doing",
+ "status": "done",
  "surface": [
   "tool-delivery",
   "tool-claim"
