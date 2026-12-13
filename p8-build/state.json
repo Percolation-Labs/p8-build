@@ -6,7 +6,7 @@
    "claimed": 1797167033.714,
    "last_sign_minutes_ago": 2.1,
    "machine": 0.0,
-   "minutes_in_hand": 10.7,
+   "minutes_in_hand": 10.8,
    "minutes_left": null,
    "module": "dynamics",
    "note": "dynamics stage reads the history once: 0.03s cpu, 12 escapes on the real board; committing",
@@ -18,7 +18,7 @@
    "surface": [
     "dynamics"
    ],
-   "worked": 10.7
+   "worked": 10.8
   },
   {
    "agent": "Kai",
@@ -31,7 +31,7 @@
    "module": "process",
    "note": "p8 check names undrawn crossings (ref, file, setting, env, command, bad edges); p8-build redrawn: 31 things, 99 edges; committing",
    "of": 6,
-   "reason": "its need on core/src/site/site.ml is unanswered",
+   "reason": "its need on core/src/contract/contract.ml is unanswered",
    "staffed": 0.6,
    "state": "blocked",
    "step": 5,
@@ -48,7 +48,7 @@
    "agent": "Ash",
    "card": "luck-with-a-watchdog",
    "claimed": 1797167129.084,
-   "last_sign_minutes_ago": 2.3,
+   "last_sign_minutes_ago": 2.4,
    "machine": 0.0,
    "minutes_in_hand": 9.2,
    "minutes_left": null,
@@ -72,7 +72,7 @@
    "agent": "Pax",
    "card": "surfaces-can-be-played",
    "claimed": 1797167181.951,
-   "last_sign_minutes_ago": 3.8,
+   "last_sign_minutes_ago": 3.9,
    "machine": 0.0,
    "minutes_in_hand": 8.3,
    "minutes_left": null,
@@ -131,7 +131,7 @@
   "fault line: 1 need on .p8/contracts/philosophy.md, held by Kai on card edges-have-kinds, unclaimed for 885 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 1 need on .p8/rules.json, held by Kai on card edges-have-kinds, unclaimed for 854 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, held by Kai on card edges-have-kinds, unclaimed for 133 minutes, past the 10 of flow.card_minutes. Asked by Kit, Rook. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 2 needs on README.md, held by Kai on card edges-have-kinds, unclaimed for 835 minutes, past the 10 of flow.card_minutes. Asked by Lars, Nell. Take it: p8 take README.md --agent <you>",
+  "fault line: 2 needs on README.md, held by Kai on card edges-have-kinds, unclaimed for 836 minutes, past the 10 of flow.card_minutes. Asked by Lars, Nell. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 59 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take core/README.md --agent <you>",
   "fault line: 1 need on core/ci/acceptance.sh, held by Ash on card luck-with-a-watchdog, unclaimed for 26 minutes, past the 10 of flow.card_minutes. Asked by Milo. Take it: p8 take core/ci/acceptance.sh --agent <you>",
   "fault line: 2 needs on core/packs/python/pack.py, held by Kai on card edges-have-kinds, unclaimed for 44 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take core/packs/python/pack.py --agent <you>",
@@ -143,7 +143,7 @@
   "fault line: 1 need on core/src/contract/contract.ml, in the module contract, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/contract/contract.ml --agent <you>",
   "fault line: 1 need on core/src/db/db.ml, in the module db, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/db/db.ml --agent <you>",
   "fault line: 1 need on core/src/decisions/decisions.ml, in the module decisions, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/decisions/decisions.ml --agent <you>",
-  "fault line: 1 need on core/src/faults/faults.ml, in the module faults, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/faults/faults.ml --agent <you>",
+  "fault line: 1 need on core/src/faults/faults.ml, in the module faults, which nobody holds, unclaimed for 50 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/faults/faults.ml --agent <you>",
   "fault line: 1 need on core/src/jx/jx.ml, in the module jx, which nobody holds, unclaimed for 50 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/jx/jx.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, held by Lin on card working-renews-the-lease, unclaimed for 50 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/pack/pack.ml, held by Kai on card edges-have-kinds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/pack/pack.ml --agent <you>",
@@ -175,8 +175,8 @@
   "fault line: 6 agents are working and this machine can serve 2. Every wall-clock figure is 6/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 63,
-  "oldest_minutes": 890.6
+  "count": 64,
+  "oldest_minutes": 890.7
  },
  "open_unheld": [
   "reading-output-means-handling-failure"
@@ -191,7 +191,7 @@
    "cards": [
     "luck-with-a-watchdog"
    ],
-   "last_sign_minutes_ago": 2.3,
+   "last_sign_minutes_ago": 2.4,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -217,7 +217,7 @@
    "cards": [
     "git-speaks-types"
    ],
-   "last_sign_minutes_ago": 8.7,
+   "last_sign_minutes_ago": 8.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -231,7 +231,7 @@
     "edges-have-kinds"
    ],
    "last_sign_minutes_ago": 0.0,
-   "reason": "its need on core/src/site/site.ml is unanswered",
+   "reason": "its need on core/src/contract/contract.ml is unanswered",
    "role": null,
    "started": null,
    "state": "blocked"
@@ -256,7 +256,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 21.6,
+   "last_sign_minutes_ago": 21.7,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -282,7 +282,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 3.8,
+   "last_sign_minutes_ago": 3.9,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -293,7 +293,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 8.0,
+   "last_sign_minutes_ago": 8.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -327,6 +327,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797167678.7,
- "written_at": "2026-12-13 13:14:38 UTC"
+ "written": 1797167681.9,
+ "written_at": "2026-12-13 13:14:41 UTC"
 }
