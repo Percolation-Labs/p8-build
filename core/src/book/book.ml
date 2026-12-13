@@ -162,7 +162,9 @@ let stage (c : Registry.context) _ =
   let trunk = Git.trunk p.root in
   let founding = founding_of p.root ~project:p.schematic.name ~status:p.schematic.status trunk in
   let first = [ founding_chapter ?founding (Decisions.of_commits trunk) ] in
-  let chapters = chapters ?head:(Git.head p.root) ~first ~more:[ decisions_chapter trunk ] ~own p.schematic (Git.clauses p.root) in
+  let finished = Schematic.finished p.schematic (Git.board_cards p.root ~project:p.schematic.name) in
+  let schematic = { p.schematic with cards = p.schematic.cards @ finished } in
+  let chapters = chapters ?head:(Git.head p.root) ~first ~more:[ decisions_chapter trunk ] ~own schematic (Git.clauses p.root) in
   let n = List.length chapters in
   if c.flag "print" then Stage.pass ~detail:(List.map (fun ch -> ch.body) chapters) (Printf.sprintf "%d chapters" n)
   else begin

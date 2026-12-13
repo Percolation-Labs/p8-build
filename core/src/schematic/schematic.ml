@@ -87,4 +87,9 @@ let load root =
   let* c = if Sys.file_exists (config_path root) then config_of_string (Proc.read_file (config_path root)) else Ok no_config in
   Ok (s, c)
 
+let finished s board =
+  let drawn id = List.exists (fun c -> c.card_id = id) s.cards in
+  let done_ j = Jx.str_opt j "status" = Some "done" && not (drawn (Jx.str j "id")) in
+  List.map (fun j -> { (card_of_json j) with title = Jx.str ~default:(Jx.str j "id") j "title" }) (List.filter done_ board)
+
 let module_of_prefix s prefix = List.find_opt (fun m -> m.prefix = prefix) s.modules

@@ -1,7 +1,7 @@
 """Stories of the delivery module: pull requests as decisions, tracing a break, and following main."""
 import json, os, subprocess, sys
 
-from story_kit import ENV, P8, adr, designed, git, p8, run, status
+from story_kit import adr, designed, ENV, git, P8, p8, run, schematic, status
 
 
 def test_settings_are_enforced(tmp_path):
@@ -109,8 +109,10 @@ def test_the_workspace_follows_a_rebased_pull_request(tmp_path):
     # TXN-10: both teams cut a card before either delivers, which writes one place in the schematic twice, and both cards are kept
     p8(a, "cut", "ours", "--module", "store", "--title", "Ours", "--surface", "store", "--agent", "Ada")
     p8(host, "cut", "theirs", "--module", "store", "--title", "Theirs", "--surface", "store", "--agent", "Bo")
+    for where in (a, host):  # CUT-5: each cut takes out the card that was done, and it stays out
+        schematic(where, lambda s: s["cards"].pop(0)); git(where, "commit", "-q", "-a", "--amend", "--no-edit")
     subprocess.run(["git", "push", "-q", "--no-verify", "origin", "main"], cwd=host, check=True, capture_output=True)
     assert "2 local commits replayed" in p8(a, "follow")
     with open(os.path.join(a, ".p8", "schematic.json")) as f:
-        assert [c["id"] for c in json.load(f)["cards"]][-2:] == ["theirs", "ours"]
+        assert [c["id"] for c in json.load(f)["cards"]] == ["theirs", "ours"]
     assert status(a).strip() == "?? unfinished.txt"

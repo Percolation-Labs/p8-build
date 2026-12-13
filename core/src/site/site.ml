@@ -115,8 +115,9 @@ let module_tests i module_id =
   let mine t = String.length t > String.length prefix && String.sub t 0 (String.length prefix) = prefix in
   match i.faults with Some (tests, _) -> List.filter mine tests | None -> []
 
-let module_json i h (m : Schematic.module_) =
-  let card = List.find_opt (fun (c : Schematic.card) -> c.module_id = m.id) i.schematic.cards in
+(* [known] is the cards a module takes its state from: the drawn ones, then the finished ones that left the drawing. *)
+let module_json i h known (m : Schematic.module_) =
+  let card = List.find_opt (fun (c : Schematic.card) -> c.module_id = m.id) known in
   let state = Option.map (card_json i h) card in
   let of_card key = match state with Some j -> Jx.field j key | None -> `Null in
   let mine = List.filter (fun (c : Clause.t) -> m.prefix <> "" && Clause.prefix c.id = m.prefix) i.clauses.live in
@@ -173,11 +174,11 @@ let trunk_json i =
 
 let data i =
   let s = i.schematic in
-  let h = history_of i.events in
+  let h = history_of i.events and known = s.cards @ Schematic.finished s i.board in
   `Assoc
     [ ("format", `Int 1); ("generated", str i.generated); ("commit", opt_str i.commit);
       ("project", `Assoc [ ("name", str s.name); ("package", str s.package); ("about", str s.about); ("status", str s.status); ("tiers", strs s.tiers) ]);
-      ("modules", `List (List.map (module_json i h) s.modules));
+      ("modules", `List (List.map (module_json i h known) s.modules));
       ("arrows", `List (List.map (fun (a, b) -> `Assoc [ ("from", str a); ("to", str b) ]) s.arrows));
       ("cards", `List (List.map (card_json i h) (s.cards @ board_only i))); ("agents", agents_json i); ("events", events_json i h);
       ("clauses", clauses_json s i.clauses); ("settings", i.config.raw_config);

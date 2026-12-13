@@ -1,19 +1,27 @@
 """Cutting a card: one step draws it in the schematic, commits that one change and opens it on the board."""
 from __future__ import annotations
 
-import fcntl, os, sys
+import fcntl, json, os, sys
 
-from p8lib.gitio import Args, P8DIR, PREFIX, blob_at, commit_at, git, new_commit, schematic
+from p8lib.gitio import Args, Json, P8DIR, PREFIX, blob_at, commit_at, git, new_commit, schematic
 from p8lib.record import Card, all_cards, write_card
 from p8lib.sync import sync
 from p8lib.delivery.drawing import PATH, with_card
 from p8lib.delivery.landing import landing
 from p8lib.delivery.written import put_change
+from p8lib.claim.founding import founding
 from p8lib.claim.holding import held_elsewhere
 
+def finished(s: Json) -> list[Card]:
+    """The cards a schematic draws that are done on the board. Git keeps the commit that drew each and the board keeps
+    the card, so the drawing need not. The founding cards stay: their place in it says whether the founding is over."""
+    board = all_cards()
+    return [c for c in s["cards"] if board.get(c["id"], {}).get("status") == "done" and c["id"] not in founding(s)]
+
 def draw(card: Card, after: str | None, agent: str) -> str:
-    """Draw a card in the schematic and commit that one change, whatever else lies uncommitted in the shared folder.
-    The commit is made from the schematic of the last commit, so it carries the card and nothing more. The shared
+    """Draw a card in the schematic, take out the cards that are done, and commit that one change, whatever else lies
+    uncommitted in the shared folder. The commit is made from the schematic of the last commit, so it carries the
+    cut and nothing more, and its message names the cards it takes out. The shared
     file gets the same card through the landing every put uses, whole or not at all, and keeps what others changed
     in it, and so does the copy of any card that has the schematic open. It waits for a commit that is being verified, so it never lands on one that may be taken back."""
     with open(os.path.join(P8DIR, "commit.lock"), "w") as lock:
@@ -22,13 +30,16 @@ def draw(card: Card, after: str | None, agent: str) -> str:
         was = blob_at(head, PREFIX + PATH)
         if was is None:
             sys.exit("p8: the last commit has no %s, so there is nothing to draw a card in. Commit the design first." % PATH)
-        new = git("hash-object", "-w", "--stdin", inp=with_card(git("cat-file", "-p", was).stdout, card, after)).stdout.strip()
-        commit = new_commit(head, {PREFIX + PATH: new}, "card: %s\n\nCut: %s\nAgent: %s" % (card["title"], card["id"], agent), who=agent)
+        text = git("cat-file", "-p", was).stdout
+        gone = finished(json.loads(text))
+        new = git("hash-object", "-w", "--stdin", inp=with_card(text, card, after, gone)).stdout.strip()
+        done = "Done, and out of the drawing: %s.\n\n" % ", ".join(c["id"] for c in gone) if gone else ""
+        commit = new_commit(head, {PREFIX + PATH: new}, "card: %s\n\n%sCut: %s\nAgent: %s" % (card["title"], done, card["id"], agent), who=agent)
         with landing():
             git("update-ref", "-m", "p8 cut", "HEAD", commit, head)
             if git("ls-files", "-s", "--", PATH).stdout.split()[1:2] == [was]:  # nothing of the schematic was staged
                 git("update-index", "--cacheinfo", "100644,%s,%s" % (new, PREFIX + PATH))
-            put_change(PATH, lambda text: with_card(text, card, after))
+            put_change(PATH, lambda text: with_card(text, card, after, gone))
     return commit[:7]
 
 def refuse_undrawn(a: Args, surface: list[str]) -> None:
@@ -39,14 +50,15 @@ def refuse_undrawn(a: Args, surface: list[str]) -> None:
     if missing:
         sys.exit("p8: no module %s in the schematic. Nothing was cut. A card names modules that are drawn: %s." % (", ".join(missing), ", ".join(drawn)))
     ids = [c["id"] for c in s["cards"]]
-    if a.card in ids or a.card in all_cards():
+    board = all_cards()
+    if a.card in ids or a.card in board:
         sys.exit("p8: the card %s exists. Nothing was cut." % a.card)
-    if a.after and a.after not in ids:
+    if a.after and a.after not in ids and board.get(a.after, {}).get("status") != "done":  # a done card has no place left
         sys.exit("p8: no card %s in the schematic to cut %s after. Nothing was cut." % (a.after, a.card))
 
 def cmd_cut(a: Args) -> None:
     """Cut a card in one step: draw it in the schematic, commit that one change with the subject card: <title>, and
-    open it on the board. Nothing is edited by hand and nothing is left uncommitted, so no other commit meets it. It
+    open it on the board. The cards that are done leave the drawing in the same commit, all but the founding cards. Nothing is edited by hand and nothing is left uncommitted, so no other commit meets it. It
     refuses a module that is not drawn. A card whose module a card in play holds is cut all the same and is queued behind it."""
     surface = [m for m in a.surface.split(",") if m]
     refuse_undrawn(a, surface)
