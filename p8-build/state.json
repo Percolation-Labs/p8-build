@@ -4,7 +4,7 @@
    "agent": "Kit",
    "card": "a-refusal-says-whose-fault",
    "claimed": 1797159367.581,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
    "minutes_in_hand": 0.2,
    "minutes_left": null,
@@ -26,7 +26,7 @@
    "claimed": 1797116085.121,
    "last_sign_minutes_ago": 296.1,
    "machine": 223.7,
-   "minutes_in_hand": 721.5,
+   "minutes_in_hand": 721.6,
    "minutes_left": null,
    "module": "ci",
    "note": "patches for all four tool cards are written and tested in a clone; waiting for tool-stories, held by Vera",
@@ -48,7 +48,7 @@
    "claimed": 1797159136.484,
    "last_sign_minutes_ago": 0.1,
    "machine": 0.8,
-   "minutes_in_hand": 4.0,
+   "minutes_in_hand": 4.1,
    "minutes_left": null,
    "module": "tool-claim",
    "note": null,
@@ -67,9 +67,9 @@
    "agent": "coord",
    "card": "the-manifesto-owns-what-ends-and-what-proves",
    "claimed": 1797159280.325,
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.4,
    "machine": 0.7,
-   "minutes_in_hand": 1.6,
+   "minutes_in_hand": 1.7,
    "minutes_left": null,
    "module": "contracts",
    "note": null,
@@ -81,7 +81,7 @@
    "surface": [
     "contracts"
    ],
-   "worked": 0.9
+   "worked": 1.0
   }
  ],
  "faults": [
@@ -96,7 +96,7 @@
   "fault line: 2 needs on .p8/rules.json, in the module process, which nobody holds, unclaimed for 1045 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 4 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 951 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Mona, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 697 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
-  "fault line: 1 need on core/ci/acceptance-work.sh, held by Joss on card one-count-of-the-founding-cards, unclaimed for 714 minutes, past the 10 of flow.card_minutes. Asked by Mona. Take it: p8 take core/ci/acceptance-work.sh --agent <you>",
+  "fault line: 1 need on core/ci/acceptance-work.sh, held by Joss on card one-count-of-the-founding-cards, unclaimed for 715 minutes, past the 10 of flow.card_minutes. Asked by Mona. Take it: p8 take core/ci/acceptance-work.sh --agent <you>",
   "fault line: 4 needs on tests/test_tool_story.py, held by Joss on card one-count-of-the-founding-cards, unclaimed for 887 minutes, past the 10 of flow.card_minutes. Asked by Joss, Mona, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, held by Joss on card one-count-of-the-founding-cards, unclaimed for 752 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 1 need on tools/p8_init.py, held by Joss on card one-count-of-the-founding-cards, unclaimed for 720 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
@@ -113,7 +113,7 @@
  ],
  "needs_unclaimed": {
   "count": 34,
-  "oldest_minutes": 1150.1
+  "oldest_minutes": 1150.2
  },
  "open_unheld": [
   "a-clause-names-its-test",
@@ -144,6 +144,6 @@
   "Mona",
   "coord"
  ],
- "written": 1797159377.9,
- "written_at": "2026-12-13 10:56:17 UTC"
+ "written": 1797159381.4,
+ "written_at": "2026-12-13 10:56:21 UTC"
 }
