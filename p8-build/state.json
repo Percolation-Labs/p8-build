@@ -4,7 +4,7 @@
    "agent": "Cleo",
    "card": "commit-in-seconds",
    "claimed": 1797181533.785,
-   "last_sign_minutes_ago": 5.2,
+   "last_sign_minutes_ago": 5.3,
    "machine": 0.9,
    "minutes_in_hand": 5.8,
    "minutes_left": null,
@@ -54,7 +54,7 @@
   "fault line: 1 need on core/src/proc/proc.ml, in the module proc, which nobody holds, unclaimed for 287 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/proc/proc.ml --agent <you>",
   "fault line: 1 need on skills/packs/ocaml.md, in the module skills, which nobody holds, unclaimed for 266 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take skills/packs/ocaml.md --agent <you>",
   "fault line: 1 need on skills/testing.md, in the module skills, which nobody holds, unclaimed for 21 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take skills/testing.md --agent <you>",
-  "fault line: 2 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 1091 minutes, past the 10 of flow.card_minutes. Asked by Kai, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
+  "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 236 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tests/tool-check/test_ocaml_caps.py, in the module tool-stories, which nobody holds, unclaimed for 266 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take tests/tool-check/test_ocaml_caps.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 158 minutes, past the 10 of flow.card_minutes. Asked by Vik. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, held by Cleo on card commit-in-seconds, unclaimed for 144 minutes, past the 10 of flow.card_minutes. Asked by Bex. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
@@ -63,8 +63,8 @@
   "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 18,
-  "oldest_minutes": 1122.4
+  "count": 17,
+  "oldest_minutes": 1122.5
  },
  "open_unheld": [
   "a-command-starts-few-gits",
@@ -87,7 +87,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 207.6,
+   "last_sign_minutes_ago": 207.7,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -100,7 +100,7 @@
    "cards": [
     "commit-in-seconds"
    ],
-   "last_sign_minutes_ago": 5.2,
+   "last_sign_minutes_ago": 5.3,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -113,7 +113,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 231.8,
+   "last_sign_minutes_ago": 231.9,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -126,7 +126,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 224.2,
+   "last_sign_minutes_ago": 224.3,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -139,7 +139,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 258.3,
+   "last_sign_minutes_ago": 258.4,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -152,7 +152,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 59.3,
+   "last_sign_minutes_ago": 59.4,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -191,7 +191,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 234.4,
+   "last_sign_minutes_ago": 234.5,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -215,7 +215,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 6.4,
+   "last_sign_minutes_ago": 6.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -228,7 +228,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 183.1,
+   "last_sign_minutes_ago": 183.2,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -252,7 +252,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 6.4,
+   "last_sign_minutes_ago": 6.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -278,7 +278,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 169.3,
+   "last_sign_minutes_ago": 169.4,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -291,7 +291,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 150.7,
+   "last_sign_minutes_ago": 150.8,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -310,6 +310,6 @@
   "Tia",
   "Toby"
  ],
- "written": 1797181880.8,
- "written_at": "2026-12-13 17:11:20 UTC"
+ "written": 1797181884.0,
+ "written_at": "2026-12-13 17:11:23 UTC"
 }
