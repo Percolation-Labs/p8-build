@@ -31,22 +31,22 @@
    "module": "skills",
    "note": "pack committed 0058744; recording audit needs on core/src modules",
    "of": 3,
-   "reason": "its need on core/src/test/test.ml is unanswered",
+   "reason": "its need on core/src/clause/clause.ml is unanswered",
    "staffed": 2.0,
    "state": "blocked",
    "step": 2,
    "surface": [
     "skills"
    ],
-   "worked": 3.2
+   "worked": 3.3
   },
   {
    "agent": "Uri",
    "card": "put-asks-the-lease",
    "claimed": 1797164600.253,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 1.2,
+   "minutes_in_hand": 1.3,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "read Sol's commit and put; plan: put asks p8 extend for each module it lacks, open stops refusing those",
@@ -59,7 +59,7 @@
     "tool-delivery",
     "cli"
    ],
-   "worked": 1.2
+   "worked": 1.3
   },
   {
    "agent": "Ines",
@@ -75,7 +75,7 @@
    "agent": "Oren",
    "card": "an-idle-card-wakes-the-coordinator",
    "machine": 0.7,
-   "minutes_ago": 9.7,
+   "minutes_ago": 9.8,
    "minutes_in_hand": 7.6,
    "staffed": 1.0,
    "state": "finished",
@@ -128,8 +128,8 @@
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 793 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 26,
-  "oldest_minutes": 840.5
+  "count": 27,
+  "oldest_minutes": 840.6
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -153,6 +153,6 @@
   "Tess",
   "Uri"
  ],
- "written": 1797164674.2,
- "written_at": "2026-12-13 12:24:34 UTC"
+ "written": 1797164677.0,
+ "written_at": "2026-12-13 12:24:36 UTC"
 }
