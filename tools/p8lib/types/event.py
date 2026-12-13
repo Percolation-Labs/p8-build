@@ -10,19 +10,23 @@ from p8lib.types.codec import BOOL, FLOAT, INT, STR, choice, listof, need, neste
 
 @dataclass(frozen=True)
 class EventClaim:
-    """The fields of the Event case claim."""
     agent: str = need("agent", STR)
     card: str = need("card", STR)
 
 @dataclass(frozen=True)
 class EventDone:
-    """The fields of the Event case done."""
     agent: str = need("agent", STR)
     card: str = need("card", STR)
+    held_by: str | None = optional("held_by", STR)
+    by: str | None = optional("by", STR)
+    why: str | None = optional("why", STR)
+    silent_minutes: float | None = optional("silent_minutes", FLOAT)
+    step: int | None = optional("step", INT)
+    of: int | None = optional("of", INT)
+    note: str | None = optional("note", STR)
 
 @dataclass(frozen=True)
 class EventCommit:
-    """The fields of the Event case commit."""
     agent: str = need("agent", STR)
     card: str = need("card", STR)
     commit: str = need("commit", STR)
@@ -31,7 +35,6 @@ class EventCommit:
 
 @dataclass(frozen=True)
 class EventNeed:
-    """The fields of the Event case need."""
     agent: str = need("agent", STR)
     path: str = need("path", STR)
     why: str = need("why", STR)
@@ -40,7 +43,6 @@ class EventNeed:
 
 @dataclass(frozen=True)
 class EventTake:
-    """The fields of the Event case take."""
     agent: str = need("agent", STR)
     card: str = need("card", STR)
     path: str = need("path", STR)
@@ -49,16 +51,16 @@ class EventTake:
 
 @dataclass(frozen=True)
 class EventOccupied:
-    """The fields of the Event case occupied."""
     agent: str = need("agent", STR)
     card: str = need("card", STR)
     holder: str = need("holder", STR)
     module: str | None = optional("module", STR)
     wanted: str | None = optional("wanted", STR)
+    # Minutes the holder's lease had left when the ask was refused.
+    left: float | None = optional("left", FLOAT)
 
 @dataclass(frozen=True)
 class EventExtend:
-    """The fields of the Event case extend."""
     agent: str = need("agent", STR)
     card: str = need("card", STR)
     module: str = need("module", STR)
@@ -66,22 +68,21 @@ class EventExtend:
     granted: bool = need("granted", BOOL)
     other: str | None = optional("other", STR)
     holder: str | None = optional("holder", STR)
+    # Minutes the holder's lease had left when the ask was refused.
+    left: float | None = optional("left", FLOAT)
 
 @dataclass(frozen=True)
 class EventOpen:
-    """The fields of the Event case open."""
     card: str = need("card", STR)
     agent: str | None = optional("agent", STR)
     why: str | None = optional("why", STR)
 
 @dataclass(frozen=True)
 class EventRebox:
-    """The fields of the Event case rebox."""
     card: str = need("card", STR)
 
 @dataclass(frozen=True)
 class EventWaiting:
-    """The fields of the Event case waiting."""
     agent: str = need("agent", STR)
     card: str = need("card", STR)
     on: list[str] = need("on", listof(STR))
@@ -89,13 +90,11 @@ class EventWaiting:
 
 @dataclass(frozen=True)
 class EventParked:
-    """The fields of the Event case parked."""
     card: str = need("card", STR)
     why: str = need("why", STR)
 
 @dataclass(frozen=True)
 class EventHandedBack:
-    """The fields of the Event case handed_back."""
     agent: str = need("agent", STR)
     card: str = need("card", STR)
     held_by: str = need("held_by", STR)
@@ -108,7 +107,6 @@ class EventHandedBack:
 
 @dataclass(frozen=True)
 class EventTest:
-    """The fields of the Event case test."""
     agent: str = need("agent", STR)
     module: str = need("module", STR)
     rc: int = need("rc", INT)
@@ -116,12 +114,10 @@ class EventTest:
 
 @dataclass(frozen=True)
 class EventCheck:
-    """The fields of the Event case check."""
     violations: int = need("violations", INT)
 
 @dataclass(frozen=True)
 class EventPut:
-    """The fields of the Event case put."""
     agent: str = need("agent", STR)
     card: str = need("card", STR)
     files: int = need("files", INT)
@@ -129,27 +125,23 @@ class EventPut:
 
 @dataclass(frozen=True)
 class EventPutRefused:
-    """The fields of the Event case put_refused."""
     agent: str = need("agent", STR)
     card: str = need("card", STR)
     why: list[str] = need("why", listof(STR))
 
 @dataclass(frozen=True)
 class EventInPlace:
-    """The fields of the Event case in_place."""
     agent: str = need("agent", STR)
     card: str = need("card", STR)
     paths: list[str] = need("paths", listof(STR))
 
 @dataclass(frozen=True)
 class EventUnownedDirty:
-    """The fields of the Event case unowned_dirty."""
     agent: str = need("agent", STR)
     paths: list[str] = need("paths", listof(STR))
 
 @dataclass(frozen=True)
 class EventTakenBack:
-    """The fields of the Event case taken_back."""
     agent: str = need("agent", STR)
     card: str = need("card", STR)
     commit: str = need("commit", STR)
@@ -157,7 +149,6 @@ class EventTakenBack:
 
 @dataclass(frozen=True)
 class EventVerified:
-    """The fields of the Event case verified."""
     agent: str = need("agent", STR)
     card: str | None = nullable("card", STR)
     commit: str = need("commit", STR)
@@ -168,20 +159,17 @@ class EventVerified:
 
 @dataclass(frozen=True)
 class EventDecision:
-    """The fields of the Event case decision."""
     agent: str = need("agent", STR)
     what: str = need("what", STR)
     why: str = need("why", STR)
 
 @dataclass(frozen=True)
 class EventSetting:
-    """The fields of the Event case setting."""
     key: str = need("key", STR)
     value: str = need("value", STR)
 
 @dataclass(frozen=True)
 class EventPr:
-    """The fields of the Event case pr."""
     name: str = need("name", STR)
     title: str = need("title", STR)
     branch: str = need("branch", STR)
@@ -190,25 +178,21 @@ class EventPr:
 
 @dataclass(frozen=True)
 class EventFollow:
-    """The fields of the Event case follow."""
     onto: str = need("onto", STR)
     replayed: int = need("replayed", INT)
     files: int = need("files", INT)
 
 @dataclass(frozen=True)
 class EventBreakFound:
-    """The fields of the Event case break_found."""
     commit: str = need("commit", STR)
     card: str | None = nullable("card", STR)
 
 @dataclass(frozen=True)
 class EventRetro:
-    """The fields of the Event case retro."""
     items: int = need("items", INT)
 
 @dataclass(frozen=True)
 class EventNote:
-    """The fields of the Event case note."""
     agent: str = need("agent", STR)
     text: str = need("text", STR)
     to: str | None = optional("to", STR)
@@ -216,7 +200,6 @@ class EventNote:
 
 @dataclass(frozen=True)
 class EventSteer:
-    """The fields of the Event case steer."""
     agent: str = need("agent", STR)
     text: str = need("text", STR)
     to: str | None = optional("to", STR)
@@ -224,7 +207,6 @@ class EventSteer:
 
 @dataclass(frozen=True)
 class EventFinding:
-    """The fields of the Event case finding."""
     agent: str = need("agent", STR)
     text: str = need("text", STR)
     rule: str = need("rule", STR)
@@ -232,7 +214,6 @@ class EventFinding:
 
 @dataclass(frozen=True)
 class EventRoster:
-    """The fields of the Event case roster."""
     agent: str = need("agent", STR)
     text: str = need("text", STR)
     at: str = need("at", STR)
@@ -241,31 +222,51 @@ class EventRoster:
 
 @dataclass(frozen=True)
 class EventSeen:
-    """The fields of the Event case seen."""
     agent: str = need("agent", STR)
     text: str = need("text", STR)
     to: str | None = optional("to", STR)
 
 @dataclass(frozen=True)
 class EventVerification:
-    """The fields of the Event case verification."""
     agent: str = need("agent", STR)
     text: str = need("text", STR)
     upto: str = need("upto", STR)
 
 @dataclass(frozen=True)
+class EventProgress:
+    agent: str = need("agent", STR)
+    card: str = need("card", STR)
+    step: int = need("step", INT)
+    of: int = need("of", INT)
+    note: str = need("note", STR)
+    minutes: float = need("minutes", FLOAT)
+
+@dataclass(frozen=True)
+class EventMode:
+    agent: str = need("agent", STR)
+    mode: str = need("mode", STR)
+    why: str = need("why", STR)
+
+@dataclass(frozen=True)
+class EventEscape:
+    agent: str = need("agent", STR)
+    commit: str = need("commit", STR)
+    card: str | None = nullable("card", STR)
+    culprit: str | None = nullable("culprit", STR)
+    build: str = need("build", STR)
+
+@dataclass(frozen=True)
 class EventPostmortem:
-    """The fields of the Event case postmortem."""
     agent: str = need("agent", STR)
     card: str = need("card", STR)
     text: str = need("text", STR)
     commit: str | None = optional("commit", STR)
 
-EventBody = Union[EventClaim, EventDone, EventCommit, EventNeed, EventTake, EventOccupied, EventExtend, EventOpen, EventRebox, EventWaiting, EventParked, EventHandedBack, EventTest, EventCheck, EventPut, EventPutRefused, EventInPlace, EventUnownedDirty, EventTakenBack, EventVerified, EventDecision, EventSetting, EventPr, EventFollow, EventBreakFound, EventRetro, EventNote, EventSteer, EventFinding, EventRoster, EventSeen, EventVerification, EventPostmortem]
+EventBody = Union[EventClaim, EventDone, EventCommit, EventNeed, EventTake, EventOccupied, EventExtend, EventOpen, EventRebox, EventWaiting, EventParked, EventHandedBack, EventTest, EventCheck, EventPut, EventPutRefused, EventInPlace, EventUnownedDirty, EventTakenBack, EventVerified, EventDecision, EventSetting, EventPr, EventFollow, EventBreakFound, EventRetro, EventNote, EventSteer, EventFinding, EventRoster, EventSeen, EventVerification, EventProgress, EventMode, EventEscape, EventPostmortem]
 
 @dataclass(frozen=True)
 class Event:
     """One message on the board: one commit on p8-board, its body this object on one line. Its kind says which case it is."""
     t: float = need("t", FLOAT)
     project: str = need("project", STR)
-    body: EventBody = tagged("kind", {"claim": EventClaim, "done": EventDone, "commit": EventCommit, "need": EventNeed, "take": EventTake, "occupied": EventOccupied, "extend": EventExtend, "open": EventOpen, "rebox": EventRebox, "waiting": EventWaiting, "parked": EventParked, "handed_back": EventHandedBack, "test": EventTest, "check": EventCheck, "put": EventPut, "put_refused": EventPutRefused, "in_place": EventInPlace, "unowned_dirty": EventUnownedDirty, "taken_back": EventTakenBack, "verified": EventVerified, "decision": EventDecision, "setting": EventSetting, "pr": EventPr, "follow": EventFollow, "break_found": EventBreakFound, "retro": EventRetro, "note": EventNote, "steer": EventSteer, "finding": EventFinding, "roster": EventRoster, "seen": EventSeen, "verification": EventVerification, "postmortem": EventPostmortem})
+    body: EventBody = tagged("kind", {"claim": EventClaim, "done": EventDone, "commit": EventCommit, "need": EventNeed, "take": EventTake, "occupied": EventOccupied, "extend": EventExtend, "open": EventOpen, "rebox": EventRebox, "waiting": EventWaiting, "parked": EventParked, "handed_back": EventHandedBack, "test": EventTest, "check": EventCheck, "put": EventPut, "put_refused": EventPutRefused, "in_place": EventInPlace, "unowned_dirty": EventUnownedDirty, "taken_back": EventTakenBack, "verified": EventVerified, "decision": EventDecision, "setting": EventSetting, "pr": EventPr, "follow": EventFollow, "break_found": EventBreakFound, "retro": EventRetro, "note": EventNote, "steer": EventSteer, "finding": EventFinding, "roster": EventRoster, "seen": EventSeen, "verification": EventVerification, "progress": EventProgress, "mode": EventMode, "escape": EventEscape, "postmortem": EventPostmortem})
