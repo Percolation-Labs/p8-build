@@ -3,61 +3,20 @@ from __future__ import annotations
 
 import fcntl, os, sys, time
 
-from p8lib.gitio import Args, P8DIR, PREFIX, ROOT, ZERO, commit_at, git, identity, schematic, tip
+from p8lib.gitio import Args, P8DIR, ROOT, ZERO, commit_at, git, identity, schematic, tip
 from p8lib.record import Card, all_cards, event, held_card, read_card, write_card
-from p8lib.record.needs import needs, tally
 from p8lib.sync import sync
 from p8lib.delivery import Verdict, verified
 from p8lib.delivery.finished import closed, put_only, returned
 from p8lib.delivery.scratch import release
-from p8lib.settings import setting
 from p8lib.jurisdiction import Change, GROUPS, box_leaks, box_of, declares_jurisdiction, delta, in_box, module_of_path, nested_in, owner_of
 from p8lib.claim.cheaply import refuse_cheaply, verifying
-from p8lib.claim.flags import flags, notes, place
+from p8lib.claim.flags import place
 from p8lib.claim.founding import card_lines, drawn, refuse_unfounded
 from p8lib.claim.parking import handed_back_line, taken_over
 from p8lib.claim.joining import open_join
 from p8lib.claim.proving import committed_tests, run_tests, tests_of, verified_already
 from p8lib.claim.holding import fault_lines, held_elsewhere, owes_commit, refuse_done, refuse_held, solely_held, take
-
-def surface_of(drawn: Card, cur: Card) -> list[str]:
-    """The modules a card works on: the ones the schematic gives it, then the ones it was extended into."""
-    drawn_for: list[str] = drawn["surface"]
-    return drawn_for + [m for m in cur.get("extended", []) if m not in drawn_for]
-
-def cmd_init_board(a: Args) -> None:
-    """Open a card on the board for each card in the schematic, and give each card the surface the schematic gives it."""
-    s = schematic()
-    for c in s["cards"]:
-        sha, cur = read_card(c["id"])
-        if cur is None:
-            write_card(c["id"], {**c, "status": "open", "owner": None}, None, "open")
-        elif cur.get("no_commit") != c.get("no_commit") or ("surface" in c and (cur.get("surface") != surface_of(c, cur) or "box" in cur)):
-            cur = {k: v for k, v in cur.items() if k not in ("box", "no_commit")}  # the schematic is the source
-            if "surface" in c:
-                cur["surface"] = surface_of(c, cur)
-            if c.get("no_commit"):
-                cur["no_commit"] = c["no_commit"]
-            write_card(c["id"], cur, sha, "rebox")
-    sync()
-    print("board ready: %d cards" % len(s["cards"]))
-
-def cmd_board(a: Args) -> None:
-    """The cards on the board with their holders, then a fault line for everything that waits on someone: a module
-    with two holders, a card in hand past flow.card_minutes, an open card nobody has and a need nobody took in time.
-    Under a card: what closes it when it is in play, the card it is queued behind, or the cards it waits on."""
-    sync()
-    cards = {k: c for k, c in all_cards().items() if c.get("status") != "parked"}
-    found = needs()
-    attached = tally(found)
-    s = schematic()
-    for cid, c in sorted(cards.items()):
-        asked = " [needs %d, answered %d]" % attached[cid] if cid in attached else ""
-        print("%-18s %-6s %-10s %s%s" % (cid, c.get("status"), c.get("owner") or "-", c.get("title"), asked))
-        for note in notes(cid, c, cards, drawn(cid, s).get("accept")):
-            print("    " + note)
-    for line in flags(cards, found, time.time()):
-        print(line)
 
 def occupied(a: Args, holder: str | None) -> None:
     """Record that a card was found in other hands, say so and end with status 3."""

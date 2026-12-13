@@ -89,6 +89,11 @@ def test_a_commit_that_fails_from_a_clean_copy_is_taken_back(tmp_path):
     assert r.returncode == 1 and "wire is done, closed by Cy" in r.stderr and "p8 cut <new-card> --module app" in r.stderr and "--surface app --agent Cy" in r.stderr
     assert p8(a, "who", "demo/app.py") == "demo/app.py: module app, no card in hand\n"
     assert "demo/app.py is in the module app, which nobody holds." in p8(a, "need", "demo/app.py", "--agent", "Ada", "--why", "a second word")
+    # BRD-5: the finished card is a count on the board, and the need it still owes an answer is not lost with it
+    p8(a, "take", "demo/app.py", "--agent", "Cy", "--card", "wire")
+    board, every = p8(a, "board"), p8(a, "board", "--all")
+    assert "finished cards: 1, 1 of them with a need not answered yet. List them: p8 board --all" in board.splitlines() and "Wire it" not in board
+    assert "wire               done   Cy         Wire it [needs 1, answered 0]" in every.splitlines() and "finished cards" not in every
     p8(a, "cut", "more", "--module", "app", "--title", "More", "--surface", "app", "--agent", "Cy")
     # TST-5: p8 test runs the folder the schematic gives a module, and p8 done takes the same one
     os.makedirs(os.path.join(a, "tests", "acceptance"))
