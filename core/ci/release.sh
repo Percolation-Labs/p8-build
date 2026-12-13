@@ -15,6 +15,7 @@
 #   release.sh verdict <v> <dir>       accept release v if <dir> says so for every platform, else say what failed
 #   release.sh accepted <v>            mark release v accepted on origin, clear its notes, deliver the formula
 #   release.sh front-door <v>          install with no version named, as a stranger, with the install.sh of v
+#   release.sh try <out> [smoke]       pack HEAD into <out> and carry out acceptance.sh against it here, or smoke.sh
 #
 # The order is publish, accept on every platform, then accepted. The mark is the tag accepted/v<version> on
 # origin, plain Git that core/ci/install.sh reads, and brew follows it, so neither gives a release before its
@@ -177,7 +178,8 @@ case "$cmd" in
   accept|verdict) [ $# -eq 2 ] || die "usage: release.sh accept <source> <dir> | verdict <version> <dir>"; "$cmd" "$@" ;;
   accepted) [ $# -eq 1 ] || die "usage: release.sh accepted <version>"; accepted "$1" ;;
   front-door) [ $# -eq 1 ] || die "usage: release.sh front-door <version>"; front_door "$1" ;;
+  try) [ $# -ge 1 ] || die "usage: release.sh try <out> [smoke]"; try_here "$@" ;;
   pack|sums|publish) [ $# -eq 1 ] || die "usage: release.sh $cmd <out>"; "$cmd" "$1" ;;
   place) [ $# -ge 2 ] || die "usage: release.sh place <tree> <prefix> [<home>]"; place "$@" ;;
-  *) sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+  *) sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac
