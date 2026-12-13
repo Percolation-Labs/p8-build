@@ -983,6 +983,14 @@
   [
    "cli",
    "board"
+  ],
+  [
+   "pack",
+   "tool-check"
+  ],
+  [
+   "pack",
+   "tool-jurisdiction"
   ]
  ],
  "things": [
@@ -995,12 +1003,652 @@
    "id": "type Event",
    "owner": "types",
    "about": "one message on the board, one commit per message on p8-board, in order"
+  },
+  {
+   "id": "type Flash",
+   "owner": "types",
+   "about": "where an agent is on its card, one file per agent on p8-now, overwritten"
+  },
+  {
+   "id": "ref p8-board",
+   "owner": "board",
+   "about": "the record: cards, needs and one commit per event, shared through origin"
+  },
+  {
+   "id": "ref p8-now",
+   "owner": "tool-heliograph",
+   "about": "the signal: the newest flash of each agent, always one commit"
+  },
+  {
+   "id": "ref p8-builds",
+   "owner": "trunk",
+   "about": "one commit for each build of the trunk"
+  },
+  {
+   "id": "ref main",
+   "owner": "tool-delivery",
+   "about": "the trunk on origin, reached only through a pull request"
+  },
+  {
+   "id": "file schematic.json",
+   "owner": "process",
+   "about": ".p8/schematic.json: the modules, the topology and the cards"
+  },
+  {
+   "id": "file config.json",
+   "owner": "tool-settings",
+   "about": ".p8/config.json: the settings, written by p8 set"
+  },
+  {
+   "id": "file state.json",
+   "owner": "tool-export",
+   "about": "<project>/state.json on p8-board: the live state a page reads, rewritten with every event"
+  },
+  {
+   "id": "file faults.json",
+   "owner": "db",
+   "about": "<git dir>/p8/facts/<project>.faults.json: the latest fault results"
+  },
+  {
+   "id": "env P8_OFFLINE",
+   "owner": "tool-sync",
+   "about": "set: nothing is fetched from or pushed to origin"
+  },
+  {
+   "id": "env P8_NO_RECORD",
+   "owner": "tool-check",
+   "about": "set: a check writes nothing to the board, as inside a build or a bisect"
+  },
+  {
+   "id": "env GIT_SSH",
+   "owner": "tool-gitio",
+   "about": "how Git reaches origin over SSH; when unset the tool sets limits so a dead connection is given up"
+  },
+  {
+   "id": "command p8b",
+   "owner": "cli",
+   "about": "the core: the build, the site, and the lease decision for claim and extend"
+  },
+  {
+   "id": "setting delivery.pull_requests",
+   "owner": "tool-settings",
+   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
+  },
+  {
+   "id": "setting edit.in_place",
+   "owner": "tool-settings",
+   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
+  },
+  {
+   "id": "setting flow.agents",
+   "owner": "tool-settings",
+   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
+  },
+  {
+   "id": "setting flow.card_minutes",
+   "owner": "tool-settings",
+   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
+  },
+  {
+   "id": "setting flow.lease_minutes",
+   "owner": "tool-settings",
+   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
+  },
+  {
+   "id": "setting quality.max_branches",
+   "owner": "tool-settings",
+   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
+  },
+  {
+   "id": "setting quality.max_file_lines",
+   "owner": "tool-settings",
+   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
+  },
+  {
+   "id": "setting quality.max_function_lines",
+   "owner": "tool-settings",
+   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
+  },
+  {
+   "id": "setting quality.typed",
+   "owner": "tool-settings",
+   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
+  },
+  {
+   "id": "setting quality.uncapped_kinds",
+   "owner": "tool-settings",
+   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
+  },
+  {
+   "id": "setting testing.cap_per_surface",
+   "owner": "tool-settings",
+   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
+  },
+  {
+   "id": "setting testing.local_budget_secs",
+   "owner": "tool-settings",
+   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
+  },
+  {
+   "id": "setting testing.mode",
+   "owner": "tool-settings",
+   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
+  },
+  {
+   "id": "setting verify.commands",
+   "owner": "tool-settings",
+   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
+  },
+  {
+   "id": "setting verify.mode",
+   "owner": "tool-settings",
+   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
+  },
+  {
+   "id": "setting verify.on_commit",
+   "owner": "tool-settings",
+   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
   }
  ],
  "edges": [
   {
    "from": "dynamics",
    "to": "type Event",
+   "does": "read"
+  },
+  {
+   "from": "tool-record",
+   "to": "type Card",
+   "does": "write"
+  },
+  {
+   "from": "tool-claim",
+   "to": "type Card",
+   "does": "write"
+  },
+  {
+   "from": "board",
+   "to": "type Card",
+   "does": "write"
+  },
+  {
+   "from": "cli",
+   "to": "type Card",
+   "does": "write"
+  },
+  {
+   "from": "tool",
+   "to": "type Card",
+   "does": "read"
+  },
+  {
+   "from": "tool-jurisdiction",
+   "to": "type Card",
+   "does": "read"
+  },
+  {
+   "from": "tool-export",
+   "to": "type Card",
+   "does": "read"
+  },
+  {
+   "from": "tool-heliograph",
+   "to": "type Card",
+   "does": "read"
+  },
+  {
+   "from": "tool-delivery",
+   "to": "type Card",
+   "does": "read"
+  },
+  {
+   "from": "lease",
+   "to": "type Card",
+   "does": "read"
+  },
+  {
+   "from": "tool-record",
+   "to": "type Event",
+   "does": "write"
+  },
+  {
+   "from": "tool-check",
+   "to": "type Event",
+   "does": "write"
+  },
+  {
+   "from": "tool-claim",
+   "to": "type Event",
+   "does": "write"
+  },
+  {
+   "from": "tool-delivery",
+   "to": "type Event",
+   "does": "write"
+  },
+  {
+   "from": "tool-export",
+   "to": "type Event",
+   "does": "write"
+  },
+  {
+   "from": "tool-heliograph",
+   "to": "type Event",
+   "does": "write"
+  },
+  {
+   "from": "tool-settings",
+   "to": "type Event",
+   "does": "write"
+  },
+  {
+   "from": "cli",
+   "to": "type Event",
+   "does": "write"
+  },
+  {
+   "from": "board",
+   "to": "type Event",
+   "does": "write"
+  },
+  {
+   "from": "watch",
+   "to": "type Event",
+   "does": "write"
+  },
+  {
+   "from": "tool-cli",
+   "to": "type Event",
+   "does": "read"
+  },
+  {
+   "from": "tool-jurisdiction",
+   "to": "type Event",
+   "does": "read"
+  },
+  {
+   "from": "git",
+   "to": "type Event",
+   "does": "read"
+  },
+  {
+   "from": "book",
+   "to": "type Event",
+   "does": "read"
+  },
+  {
+   "from": "db",
+   "to": "type Event",
+   "does": "read"
+  },
+  {
+   "from": "lease",
+   "to": "type Event",
+   "does": "read"
+  },
+  {
+   "from": "site",
+   "to": "type Event",
+   "does": "read"
+  },
+  {
+   "from": "tool-heliograph",
+   "to": "type Flash",
+   "does": "write"
+  },
+  {
+   "from": "tool-export",
+   "to": "type Flash",
+   "does": "read"
+  },
+  {
+   "from": "lease",
+   "to": "type Flash",
+   "does": "read"
+  },
+  {
+   "from": "site",
+   "to": "type Flash",
+   "does": "read"
+  },
+  {
+   "from": "watch",
+   "to": "type Flash",
+   "does": "read"
+  },
+  {
+   "from": "board",
+   "to": "type Flash",
+   "does": "read"
+  },
+  {
+   "from": "tool-record",
+   "to": "lease",
+   "carries": "type Card"
+  },
+  {
+   "from": "cli",
+   "to": "tool-record",
+   "carries": "type Card"
+  },
+  {
+   "from": "tool-record",
+   "to": "git",
+   "carries": "type Event"
+  },
+  {
+   "from": "board",
+   "to": "tool-record",
+   "carries": "type Event"
+  },
+  {
+   "from": "tool-heliograph",
+   "to": "lease",
+   "carries": "type Flash"
+  },
+  {
+   "from": "tool-gitio",
+   "to": "ref p8-board",
+   "does": "read"
+  },
+  {
+   "from": "tool-sync",
+   "to": "ref p8-board",
+   "does": "write"
+  },
+  {
+   "from": "tool-record",
+   "to": "ref p8-board",
+   "does": "write"
+  },
+  {
+   "from": "git",
+   "to": "ref p8-board",
+   "does": "read"
+  },
+  {
+   "from": "db",
+   "to": "ref p8-board",
+   "does": "read"
+  },
+  {
+   "from": "site",
+   "to": "ref p8-board",
+   "does": "read"
+  },
+  {
+   "from": "watch",
+   "to": "ref p8-board",
+   "does": "read"
+  },
+  {
+   "from": "board",
+   "to": "ref p8-now",
+   "does": "read"
+  },
+  {
+   "from": "site",
+   "to": "ref p8-now",
+   "does": "read"
+  },
+  {
+   "from": "tool-sync",
+   "to": "ref p8-now",
+   "does": "write"
+  },
+  {
+   "from": "db",
+   "to": "ref p8-builds",
+   "does": "read"
+  },
+  {
+   "from": "site",
+   "to": "ref p8-builds",
+   "does": "read"
+  },
+  {
+   "from": "tool-export",
+   "to": "ref p8-builds",
+   "does": "read"
+  },
+  {
+   "from": "tool",
+   "to": "ref main",
+   "does": "read"
+  },
+  {
+   "from": "contract",
+   "to": "file schematic.json",
+   "does": "read"
+  },
+  {
+   "from": "git",
+   "to": "file schematic.json",
+   "does": "read"
+  },
+  {
+   "from": "schematic",
+   "to": "file schematic.json",
+   "does": "read"
+  },
+  {
+   "from": "tool",
+   "to": "file schematic.json",
+   "does": "write"
+  },
+  {
+   "from": "tool-check",
+   "to": "file schematic.json",
+   "does": "read"
+  },
+  {
+   "from": "tool-claim",
+   "to": "file schematic.json",
+   "does": "write"
+  },
+  {
+   "from": "tool-delivery",
+   "to": "file schematic.json",
+   "does": "read"
+  },
+  {
+   "from": "tool-gitio",
+   "to": "file schematic.json",
+   "does": "read"
+  },
+  {
+   "from": "tool-jurisdiction",
+   "to": "file schematic.json",
+   "does": "read"
+  },
+  {
+   "from": "schematic",
+   "to": "file config.json",
+   "does": "read"
+  },
+  {
+   "from": "tool",
+   "to": "file config.json",
+   "does": "write"
+  },
+  {
+   "from": "board",
+   "to": "file state.json",
+   "does": "write"
+  },
+  {
+   "from": "site",
+   "to": "file state.json",
+   "does": "read"
+  },
+  {
+   "from": "tool-record",
+   "to": "file state.json",
+   "does": "write"
+  },
+  {
+   "from": "tool-sync",
+   "to": "file state.json",
+   "does": "read"
+  },
+  {
+   "from": "tool",
+   "to": "file faults.json",
+   "does": "write"
+  },
+  {
+   "from": "site",
+   "to": "file faults.json",
+   "does": "read"
+  },
+  {
+   "from": "board",
+   "to": "env P8_OFFLINE",
+   "does": "read"
+  },
+  {
+   "from": "tool-delivery",
+   "to": "env P8_OFFLINE",
+   "does": "write"
+  },
+  {
+   "from": "watch",
+   "to": "env P8_OFFLINE",
+   "does": "read"
+  },
+  {
+   "from": "tool-delivery",
+   "to": "env P8_NO_RECORD",
+   "does": "write"
+  },
+  {
+   "from": "watch",
+   "to": "env GIT_SSH",
+   "does": "read"
+  },
+  {
+   "from": "tool-claim",
+   "to": "command p8b",
+   "does": "run"
+  },
+  {
+   "from": "tool",
+   "to": "setting delivery.pull_requests",
+   "does": "read"
+  },
+  {
+   "from": "tool-delivery",
+   "to": "setting edit.in_place",
+   "does": "read"
+  },
+  {
+   "from": "tool-export",
+   "to": "setting flow.agents",
+   "does": "read"
+  },
+  {
+   "from": "tool-claim",
+   "to": "setting flow.card_minutes",
+   "does": "read"
+  },
+  {
+   "from": "watch",
+   "to": "setting flow.card_minutes",
+   "does": "read"
+  },
+  {
+   "from": "cli",
+   "to": "setting flow.lease_minutes",
+   "does": "read"
+  },
+  {
+   "from": "tool-claim",
+   "to": "setting flow.lease_minutes",
+   "does": "read"
+  },
+  {
+   "from": "schematic",
+   "to": "setting quality.max_branches",
+   "does": "read"
+  },
+  {
+   "from": "contract",
+   "to": "setting quality.max_file_lines",
+   "does": "read"
+  },
+  {
+   "from": "tool-check",
+   "to": "setting quality.max_file_lines",
+   "does": "read"
+  },
+  {
+   "from": "schematic",
+   "to": "setting quality.max_function_lines",
+   "does": "read"
+  },
+  {
+   "from": "contract",
+   "to": "setting quality.typed",
+   "does": "read"
+  },
+  {
+   "from": "schematic",
+   "to": "setting quality.typed",
+   "does": "read"
+  },
+  {
+   "from": "contract",
+   "to": "setting quality.uncapped_kinds",
+   "does": "read"
+  },
+  {
+   "from": "tool-check",
+   "to": "setting quality.uncapped_kinds",
+   "does": "read"
+  },
+  {
+   "from": "schematic",
+   "to": "setting testing.cap_per_surface",
+   "does": "read"
+  },
+  {
+   "from": "tool-check",
+   "to": "setting testing.cap_per_surface",
+   "does": "read"
+  },
+  {
+   "from": "tool-delivery",
+   "to": "setting testing.local_budget_secs",
+   "does": "read"
+  },
+  {
+   "from": "schematic",
+   "to": "setting testing.mode",
+   "does": "read"
+  },
+  {
+   "from": "tool-delivery",
+   "to": "setting verify.commands",
+   "does": "read"
+  },
+  {
+   "from": "tool-delivery",
+   "to": "setting verify.mode",
+   "does": "read"
+  },
+  {
+   "from": "tool-claim",
+   "to": "setting verify.on_commit",
+   "does": "read"
+  },
+  {
+   "from": "site",
+   "to": "setting flow.lease_minutes",
+   "does": "read"
+  },
+  {
+   "from": "dynamics",
+   "to": "setting flow.lease_minutes",
    "does": "read"
   }
  ],

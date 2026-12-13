@@ -6,6 +6,6 @@
 ; The Python kept in Git is what p8types generates from the same definitions, so the two sides never drift.
 (rule
  (alias runtest)
- (deps %{exe:../../types/p8types.exe} ../../types/card.types ../../types/event.types (universe))
+ (deps %{exe:../../types/p8types.exe} ../../types/card.types ../../types/event.types ../../types/flash.types (universe))
  (action
-  (system "repo=$(cd ../../../../.. && pwd); rc=0; for n in card event; do (cd \"$repo\" && \"$OLDPWD/../../types/p8types.exe\" python core/types/$n.types) | diff -u \"$repo/tools/p8lib/types/$n.py\" - || { echo \"TYP-4 tools/p8lib/types/$n.py is not what core/types/$n.types generates. Regenerate: dune build --root core && core/_build/default/types/p8types.exe python core/types/$n.types > tools/p8lib/types/$n.py\"; rc=1; }; done; [ $rc = 0 ] && echo 'ok   TYP-4 the Python of every global type is what its definition generates'; exit $rc")))
+  (system "repo=$(cd ../../../../.. && pwd); rc=0; for n in card event flash; do (cd \"$repo\" && \"$OLDPWD/../../types/p8types.exe\" python core/types/$n.types) | diff -u \"$repo/tools/p8lib/types/$n.py\" - || { echo \"TYP-4 tools/p8lib/types/$n.py is not what core/types/$n.types generates. Regenerate: dune build --root core && core/_build/default/types/p8types.exe python core/types/$n.types > tools/p8lib/types/$n.py\"; rc=1; }; done; [ $rc = 0 ] && echo 'ok   TYP-4 the Python of every global type is what its definition generates'; exit $rc")))

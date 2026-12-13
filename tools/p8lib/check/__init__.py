@@ -1,4 +1,4 @@
-"""The check: jurisdiction, arrows, the cap on tests of every module, the cap on lines of every text file, code
+"""The check: jurisdiction, arrows, the crossings the topology must draw, the cap on tests of every module, the cap on lines of every text file, code
 quality and whether the host will load the workflows, judged with no model."""
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ from p8lib.record import event
 from p8lib.settings import setting
 from p8lib.jurisdiction import declares_jurisdiction, owners, tracked
 from p8lib.check.arrows import arrow_problems, package_sources, parsed
+from p8lib.check.crossings import crossing_problems
 from p8lib.check.caps import file_problems, ocaml_problems, ocaml_sources, quality_problems
 
 def own_files(found: list[str]) -> list[str]:
@@ -113,11 +114,12 @@ def unread() -> list[str]:
     return out
 
 def cmd_check(a: Args) -> None:
-    """Judge the project against its schematic and settings: jurisdiction, arrows, the cap on gating tests, code
-    quality, and whether the host will load the project's workflows."""
+    """Judge the project against its schematic and settings: jurisdiction, arrows, every crossing the code shows
+    against the topology, the cap on gating tests, code quality, and whether the host will load the project's
+    workflows."""
     files = own_files(tracked())
     s = schematic()
-    bad = (jurisdiction_problems(s, files) + arrow_problems(s) + cap_problems(s, files) + file_problems(files)
+    bad = (jurisdiction_problems(s, files) + arrow_problems(s) + crossing_problems(ROOT, files, s) + cap_problems(s, files) + file_problems(files)
            + quality_problems(package_sources()) + ocaml_problems(ocaml_sources(files)) + workflow_problems(files))
     if not os.environ.get("P8_NO_RECORD"):  # a build or a bisect step checks many times and must not fill the board
         event("check", violations=len(bad))
