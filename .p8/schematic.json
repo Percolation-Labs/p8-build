@@ -1821,6 +1821,15 @@
     "cli"
    ],
    "accept": "p8 release <card> <module> --agent A frees one module of a held card and another agent claims it at once; it is refused while a file of that module is open in the card's scratch space; carried out on two clones"
+  },
+  {
+   "id": "a-closed-pipe-ends-quietly",
+   "module": "tool-cli",
+   "title": "every p8 command ends quietly when its reader closes the pipe",
+   "surface": [
+    "tool-cli"
+   ],
+   "accept": "p8 board | head -1, p8 claim ... | head -1 and p8 needs | head -1 each print one line and exit with no traceback"
   }
  ]
 }
