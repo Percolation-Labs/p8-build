@@ -52,22 +52,11 @@
   {
    "agent": "Ash",
    "card": "verify-runs-the-core",
-   "claimed": 1797169188.027,
-   "last_sign_minutes_ago": 0.1,
    "machine": 0.7,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 3.7,
-   "minutes_left": null,
-   "module": "tool-delivery",
-   "note": "at work: p8 open",
-   "of": 0,
-   "reason": null,
    "staffed": 0.1,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "tool-delivery",
-    "process"
-   ],
+   "state": "finished",
    "worked": 3.0
   },
   {
@@ -88,9 +77,9 @@
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 914 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 1 need on .p8/rules.json, held by Ash on card verify-runs-the-core, unclaimed for 883 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 3 needs on .p8/schematic.json, held by Ash on card verify-runs-the-core, unclaimed for 162 minutes, past the 10 of flow.card_minutes. Asked by Dee, Kit, Rook. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 2 needs on README.md, held by Ash on card verify-runs-the-core, unclaimed for 864 minutes, past the 10 of flow.card_minutes. Asked by Lars, Nell. Take it: p8 take README.md --agent <you>",
+  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 883 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 3 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 162 minutes, past the 10 of flow.card_minutes. Asked by Dee, Kit, Rook. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 2 needs on README.md, in the module process, which nobody holds, unclaimed for 864 minutes, past the 10 of flow.card_minutes. Asked by Lars, Nell. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 88 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take core/README.md --agent <you>",
   "fault line: 1 need on core/ci/acceptance.sh, in the module ci, which nobody holds, unclaimed for 55 minutes, past the 10 of flow.card_minutes. Asked by Milo. Take it: p8 take core/ci/acceptance.sh --agent <you>",
   "fault line: 2 needs on core/packs/python/pack.py, in the module pack, which nobody holds, unclaimed for 73 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take core/packs/python/pack.py --agent <you>",
@@ -110,7 +99,7 @@
   "fault line: 2 needs on core/src/lease/lease.ml, held by Rho on card core-writes-the-global-types, unclaimed for 79 minutes, past the 10 of flow.card_minutes. Asked by Kai, Vee. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/pack/pack.ml, in the module pack, which nobody holds, unclaimed for 78 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/pack/pack.ml --agent <you>",
   "fault line: 1 need on core/src/proc/proc.ml, in the module proc, which nobody holds, unclaimed for 79 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/proc/proc.ml --agent <you>",
-  "fault line: 1 need on core/src/registry/registry.ml, in the module registry, which nobody holds, unclaimed for 78 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/registry/registry.ml --agent <you>",
+  "fault line: 1 need on core/src/registry/registry.ml, in the module registry, which nobody holds, unclaimed for 79 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/registry/registry.ml --agent <you>",
   "fault line: 1 need on core/src/schematic/schematic.ml, in the module schematic, which nobody holds, unclaimed for 78 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/schematic/schematic.ml --agent <you>",
   "fault line: 2 needs on core/src/schematic/schematic.mli, in the module schematic, which nobody holds, unclaimed for 27 minutes, past the 10 of flow.card_minutes. Asked by Dee, Pax. Take it: p8 take core/src/schematic/schematic.mli --agent <you>",
   "fault line: 2 needs on core/src/site/site.ml, in the module site, which nobody holds, unclaimed for 78 minutes, past the 10 of flow.card_minutes. Asked by Kai, Vee. Take it: p8 take core/src/site/site.ml --agent <you>",
@@ -121,7 +110,7 @@
   "fault line: 1 need on core/src/types, in the module core, which nobody holds, unclaimed for 26 minutes, past the 10 of flow.card_minutes. Asked by Pax. Take it: p8 take core/src/types --agent <you>",
   "fault line: 1 need on core/types/card.types, held by Sky on card python-writes-the-global-types, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Rho. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, held by Sky on card python-writes-the-global-types, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Dee. Take it: p8 take core/types/event.types --agent <you>",
-  "fault line: 1 need on docs/hosts/github.md, held by Ash on card verify-runs-the-core, unclaimed for 58 minutes, past the 10 of flow.card_minutes. Asked by Nell. Take it: p8 take docs/hosts/github.md --agent <you>",
+  "fault line: 1 need on docs/hosts/github.md, in the module process, which nobody holds, unclaimed for 58 minutes, past the 10 of flow.card_minutes. Asked by Nell. Take it: p8 take docs/hosts/github.md --agent <you>",
   "fault line: 1 need on skills/coordinator.md, in the module skills, which nobody holds, unclaimed for 88 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take skills/coordinator.md --agent <you>",
   "fault line: 1 need on skills/packs/ocaml.md, in the module skills, which nobody holds, unclaimed for 58 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take skills/packs/ocaml.md --agent <you>",
   "fault line: 1 need on tests/story_kit.py, in the module tool-stories, which nobody holds, unclaimed for 22 minutes, past the 10 of flow.card_minutes. Asked by Ash. Take it: p8 take tests/story_kit.py --agent <you>",
@@ -133,16 +122,16 @@
   "fault line: 4 needs on tools/p8lib/claim/__init__.py, held by Rho on card core-writes-the-global-types, unclaimed for 56 minutes, past the 10 of flow.card_minutes. Asked by Kai, Rook. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Rho on card core-writes-the-global-types, unclaimed for 869 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 887 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/delivery/__init__.py, held by Ash on card verify-runs-the-core, unclaimed for 93 minutes, past the 10 of flow.card_minutes. Asked by Kai, Rook. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Ash on card verify-runs-the-core, unclaimed for 159 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/following.py, held by Ash on card verify-runs-the-core, unclaimed for 908 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 93 minutes, past the 10 of flow.card_minutes. Asked by Kai, Rook. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/drawing.py, in the module tool-delivery, which nobody holds, unclaimed for 159 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 908 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, held by Rho on card core-writes-the-global-types, unclaimed for 29 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, held by Rho on card core-writes-the-global-types, unclaimed for 883 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 29 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/record/__init__.py, held by Sky on card python-writes-the-global-types, unclaimed for 23 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 45 minutes, past the 10 of flow.card_minutes. Asked by Kai, Lin. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 872 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 72,
@@ -163,11 +152,11 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Dee",
@@ -305,12 +294,11 @@
   "subject": "tool-delivery: a clean copy runs the stories with p8b built from its own core, so verification proves the path a user with a built core runs"
  },
  "working": [
-  "Ash",
   "Rho",
   "Rook",
   "Sky",
   "Toby"
  ],
- "written": 1797169411.5,
+ "written": 1797169411.7,
  "written_at": "2026-12-13 13:43:31 UTC"
 }
