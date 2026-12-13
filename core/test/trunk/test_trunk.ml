@@ -72,7 +72,7 @@ let bisect_tests () =
     && match traced "case $n in 1) exit 0;; 5) exit 1;; *) exit 125;; esac" with Trunk.Undecided l -> List.length l = 3 | _ -> false);
   ignore (Proc.run "rm" [ "-rf"; top ])
 
-(* TRK-6: the lines Git's check prints name the bad object, by the path of its loose file where its content hashes to
+(* TRK-7: the lines Git's check prints name the bad object, by the path of its loose file where its content hashes to
    something else; then a real board, sound and then with one of its loose objects cut short by hand. *)
 let objects_tests () =
   let said =
@@ -96,7 +96,7 @@ let objects_tests () =
   let whole = Proc.read_file file in
   Unix.chmod file 0o644;
   Proc.write_file file (String.sub whole 0 (String.length whole / 2));
-  check "TRK-6 every object reachable from the board is checked, and a bad one is named"
+  check "TRK-7 every object reachable from the board is checked, and a bad one is named"
     (List.map (fun (f : Trunk_objects.finding) -> f.object_) (Trunk_objects.findings said)
      = [ "759d6a5383c3fb2d6afb69eb9f870622e698bea9"; "ae4fccb73921e7647990e2f4fee4d3f7a55994f3" ]
     && none = Trunk_objects.No_board
