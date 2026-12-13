@@ -8,6 +8,16 @@
   "tool-cli",
   "types"
  ],
+ "files": [
+  "core/scenarios/s21-two-deltas-same-name.scn",
+  "core/scenarios/s23-consumer-before-stub-replaced.scn",
+  "core/scenarios/s25-holder-quiet-pending-deltas.scn",
+  "tests/tool-delivery/test_delivery_story.py",
+  "tools/p8lib/claim/committing.py",
+  "tools/p8lib/claim/stubbed.py",
+  "tools/p8lib/delivery/following.py",
+  "tools/p8lib/delivery/verifying.py"
+ ],
  "handed_back": {
   "by": "Juno",
   "held_by": "Juno",
