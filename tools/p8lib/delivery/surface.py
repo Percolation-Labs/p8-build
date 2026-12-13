@@ -174,12 +174,15 @@ def base_of(tier: str, head: str) -> str | None:
         return git("merge-base", MAIN, head, check=False).stdout.strip() or None
     return git("rev-parse", "-q", "--verify", head + "^", check=False).stdout.strip() or None
 
-def planned(mode: str, tier: str, head: str) -> Plan:
-    """The plan for one commit at one tier, read from Git: what it touched, under the schematic it was made with."""
-    files, base = files_at(head), base_of(tier, head)
+def planned(mode: str, tier: str, head: str, since: str | None = None) -> Plan:
+    """The plan for one commit at one tier, read from Git: what it touched, under the schematic it was made with.
+    since overrides where the change starts: a replay's is the old merge-base, so both sides of the merge count, and
+    no earlier pass stands for one of its tests, because a test's content key reaches only the modules the schematic
+    draws, and a merge meets what one side's test imports without an arrow (S14)."""
+    files, base = files_at(head), since or base_of(tier, head)
     changed, s = changed_between(base, head), schematic_at(head) or {}
     faced = moved_faces(changed, files, files_at(base) if base else {}, s) if tier == "delivery" else None
-    return decide(mode, tier, changed, files, s, passed_here(), declared_in(files), faced)
+    return decide(mode, tier, changed, files, s, {} if since else passed_here(), declared_in(files), faced)
 
 def moved_faces(changed: list[str], head: dict[str, str], base: dict[str, str], s: Json) -> set[str]:
     """The modules a delivery gave a new face to, read from the objects on either side of it."""

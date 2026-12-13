@@ -80,7 +80,7 @@ def follow_main(mine: str, theirs: str) -> None:
     made = replayed_on(theirs, later)
     new = made[-1] if made else theirs
     if made:
-        vouched(later, made)  # the trunk moves only to content that was verified, never to a merge nobody tested
+        vouched(later, made, git("merge-base", mine, theirs).stdout.strip())  # the trunk moves only to content that was verified
     found = arriving(mine, new)
     with landing():
         bad = in_the_way(found)
