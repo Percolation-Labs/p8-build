@@ -1,7 +1,7 @@
 """Story of the heliograph module: the signal channel is shared by every project of a repository."""
 import json, os, subprocess
 
-from story_kit import designed, git, head, p8
+from story_kit import designed, git, head, p8, put
 
 
 def test_a_flash_keeps_every_other_flash(tmp_path):
@@ -48,9 +48,7 @@ def test_a_flash_is_seen_on_another_machine(tmp_path):
     p8(a, "sync"); p8(b, "sync")
     assert steps(cards(a)) == {"store": 1, "orders": 2} and steps(cards(b)) == {"store": 1, "orders": 2}
     p8(a, "progress", "store", "--agent", "Ada", "--step", "3", "--of", "3", "--note", "newer on the first")
-    os.makedirs(os.path.join(a, "demo", "store", "_impl"))
-    with open(os.path.join(a, "demo", "store", "_impl", "__init__.py"), "w") as f:
-        f.write('"""Store."""\n')
+    put(a, "store", "Ada", {"demo/store/_impl/__init__.py": '"""Store."""\n'})
     p8(a, "commit", "store", "--agent", "Ada", "-m", "store: build", "--no-verify")
     recorded = head(a)[:7]
     git(a, "commit", "-q", "--allow-empty", "-m", "store: build\n\nCard: store\nAgent: Ada")  # says the same and does nothing

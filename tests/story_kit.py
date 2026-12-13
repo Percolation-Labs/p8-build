@@ -81,6 +81,22 @@ def project(tmp_path: "os.PathLike[str]") -> str:
     return a
 
 
+def put(a: str, card: str, agent: str, files: dict[str, str]) -> str:
+    """Write files the way an agent does: open them, write each copy in the scratch space, and put them all in one
+    step. Each file then holds exactly the text given. What p8 put said comes back."""
+    opened = p8(a, "open", card, *files, "--agent", agent).splitlines()
+    for line, text in zip(opened, files.values()):  # p8 open names the copy of each path, in the order they were given
+        with open(line[line.index(os.sep):], "w") as f:
+            f.write(text)
+    return p8(a, "put", card, "--agent", agent)
+
+
+def more(a: str, path: str, text: str) -> dict[str, str]:
+    """One file of the project with a text added at its end, as put takes it."""
+    with open(os.path.join(a, path)) as f:
+        return {path: f.read() + text}
+
+
 def schematic(a: str, change: Callable[[dict], object]) -> None:
     """Rewrite the project's schematic through one change."""
     path = os.path.join(a, ".p8", "schematic.json")

@@ -1,7 +1,7 @@
 """The story of cutting: a card reaches the schematic and the board in one step, and an honest board says what waits."""
 import json, os, subprocess
 
-from story_kit import designed, p8, run, status
+from story_kit import designed, more, p8, put, run, status
 
 
 def test_a_card_is_cut_in_one_step_and_the_board_says_what_waits(tmp_path):
@@ -9,8 +9,7 @@ def test_a_card_is_cut_in_one_step_and_the_board_says_what_waits(tmp_path):
     With CUT-5, the cards that are done leave the drawing with the next cut, and nothing that reads a card loses it."""
     a = designed(tmp_path, "store,orders")
     p8(a, "claim", "store", "--agent", "Ada")
-    with open(os.path.join(a, "tests/store/__init__.py"), "a") as f:
-        f.write("# Ada's work, not committed\n")
+    put(a, "store", "Ada", more(a, "tests/store/__init__.py", "# Ada's work, not committed\n"))
     out = p8(a, "cut", "store-totals", "--module", "store", "--title", "The store totals its items", "--surface", "store", "--accept", "a total prints", "--agent", "Cora")
     assert "queued behind store: the module store is held by Ada" in out
     p8(a, "cut", "orders-notes", "--module", "orders", "--title", "An order keeps a note", "--surface", "orders", "--after", "store", "--agent", "Cora")
@@ -22,9 +21,7 @@ def test_a_card_is_cut_in_one_step_and_the_board_says_what_waits(tmp_path):
     assert drawn[drawn.index("store") + 1] == "orders-notes" and drawn[-1] == "store-totals"
     r = run(a, "cut", "x", "--module", "nowhere", "--title", "t", "--surface", "store,nowhere", "--agent", "Cora")
     assert r.returncode == 1 and "no module nowhere in the schematic. Nothing was cut." in r.stderr  # CUT-2
-    os.makedirs(os.path.join(a, "demo/store/_impl"))
-    with open(os.path.join(a, "demo/store/_impl/__init__.py"), "w") as f:
-        f.write("def build() -> object:\n    return object()\n")
+    put(a, "store", "Ada", {"demo/store/_impl/__init__.py": "def build() -> object:\n    return object()\n"})
     out = p8(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "store: a line")  # no --leave-unowned: the cuts left nothing in the way
     assert out.splitlines()[-1].startswith("committed") and "not committed" not in out
     # CUT-3: a card behind a card in play is queued, not idle. WAIT-1: a card its holder set waiting on others is not late.

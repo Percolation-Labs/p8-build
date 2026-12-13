@@ -1,7 +1,7 @@
 """Stories of the claim module: a box, how it grows, and what a commit takes from it."""
 import os, subprocess, sys
 
-from story_kit import adr, designed, git, head, p8, project, run, status
+from story_kit import adr, designed, git, head, more, p8, project, put, run, status
 
 
 def test_delta_shows_where_every_changed_file_falls(tmp_path):
@@ -23,8 +23,9 @@ def test_delta_shows_where_every_changed_file_falls(tmp_path):
     assert "Boxes drawn too small: 2" in p8(a, "retro")  # SRF-2: granted or refused, every extension is counted
     assert '"surface_extensions": 2' in p8(a, "export-board")
     assert run(a, "delta", "--agent", "Ada").returncode == 0  # nothing changed, nothing in the way
-    for path, text in (("tests/store/__init__.py", "# changed\n"), ("tests/orders/__init__.py", "# changed\n"),
-                       ("demo/api/interface.py", "# changed\n"), ("notes.txt", "a hole\n"), ("tests/store/words.txt", "new\n")):
+    put(a, "store", "Ada", {"tests/store/__init__.py": "# changed\n", "tests/store/words.txt": "new\n"})
+    put(a, "orders", "Bram", {"tests/orders/__init__.py": "# changed\n"})
+    for path, text in (("demo/api/interface.py", "# changed\n"), ("notes.txt", "a hole\n")):  # nobody holds these, so nobody can put them
         with open(os.path.join(a, path), "a") as f:
             f.write(text)
     r = run(a, "delta", "--agent", "Ada")
@@ -58,8 +59,7 @@ def test_a_commit_that_fails_from_a_clean_copy_is_taken_back(tmp_path):
     a = project(tmp_path)
     impl = os.path.join(a, "demo", "store", "_impl", "__init__.py")
     body = 'import os\n\nWORDS = open(os.path.join(os.path.dirname(__file__), "..", "..", "words.txt")).read()\n\n\ndef build() -> object:\n    return object()\n'
-    with open(impl, "w") as f:
-        f.write(body)
+    put(a, "store", "Ada", {"demo/store/_impl/__init__.py": body})
     with open(os.path.join(a, "demo", "words.txt"), "w") as f:
         f.write("the build needs this file, and it is in no module\n")
     assert subprocess.run([sys.executable, "-m", "pytest", "-q", "tests"], cwd=a, capture_output=True).returncode == 0  # the working folder builds
@@ -69,9 +69,8 @@ def test_a_commit_that_fails_from_a_clean_copy_is_taken_back(tmp_path):
     assert "FileNotFoundError" in r.stdout and "was taken back" in r.stdout
     assert head(a) == before
     assert open(impl).read() == body and os.path.exists(os.path.join(a, "demo", "words.txt"))  # nothing was lost
-    os.rename(os.path.join(a, "demo", "words.txt"), os.path.join(a, "demo", "store", "_impl", "words.txt"))
-    with open(impl, "w") as f:
-        f.write(body.replace('"..", "..", "words.txt"', '"words.txt"'))
+    os.remove(os.path.join(a, "demo", "words.txt"))
+    put(a, "store", "Ada", {"demo/store/_impl/__init__.py": body.replace('"..", "..", "words.txt"', '"words.txt"'), "demo/store/_impl/words.txt": "one\n"})
     assert p8(a, "commit", "store", "--agent", "Ada", "-m", "store: build").splitlines()[-1].startswith("committed")  # whole, it passes from a clean copy
     assert "pr/x" in p8(a, "pr", "x", "--title", "ADR: x", "--body", adr(tmp_path))  # the commit was verified when it was made, so it can be delivered
     # HOLD-5: the module app has no tests of its own, so closing its card takes the verification its commit has just had
@@ -81,12 +80,10 @@ def test_a_commit_that_fails_from_a_clean_copy_is_taken_back(tmp_path):
         f.write("def build() -> object:\n    return object()\n")
     git(a, "add", "-A"); git(a, "commit", "-q", "-m", "orders: build")
     p8(a, "cut", "wire", "--module", "app", "--title", "Wire it", "--surface", "app", "--agent", "Cy"); p8(a, "claim", "wire", "--agent", "Cy")
-    with open(os.path.join(a, "demo", "app.py"), "a") as f:
-        f.write("\nWIRED = True\n")
+    put(a, "wire", "Cy", more(a, "demo/app.py", "\nWIRED = True\n"))
     p8(a, "commit", "wire", "--agent", "Cy", "-m", "app: wired\n\nClause: ACC-1: the app says it is wired\nClause: ACC-2: and says it once")
-    os.makedirs(os.path.join(a, "tests", "acceptance"))
-    with open(os.path.join(a, "tests", "acceptance", "test_words.py"), "w") as f:
-        f.write('def test_words() -> None:\n    """ACC-1: it is wired."""\n')
+    test = {"tests/acceptance/test_words.py": 'def test_words() -> None:\n    """ACC-1: it is wired."""\n'}
+    put(a, "wire", "Cy", test)
     out = p8(a, "done", "wire", "--agent", "Cy")  # LIST-3: what the card promised and nothing guards is said, and refuses nothing
     assert "no test names 1 of the clauses this card added: ACC-2." in out
     assert '"secs": 0.0' in p8(a, "hear", "--kind", "test", "--last", "1")
@@ -105,8 +102,7 @@ def test_a_commit_that_fails_from_a_clean_copy_is_taken_back(tmp_path):
     assert "1 passed" in p8(a, "test", "app", "--agent", "Cy")
     assert "no module nowhere in the schematic" in run(a, "test", "nowhere", "--agent", "Cy").stderr
     p8(a, "park", "more", "--why", "later"); p8(a, "claim", "more", "--agent", "Cy")  # a parked card is not done, so it is taken up again
-    with open(os.path.join(a, "demo", "app.py"), "a") as f:
-        f.write("MORE = True\n")
+    put(a, "more", "Cy", {**test, **more(a, "demo/app.py", "MORE = True\n")})
     p8(a, "commit", "more", "--agent", "Cy", "--no-verify", "-m", "app: more"); p8(a, "done", "more", "--agent", "Cy")  # never verified, so the tests run
     assert '"secs": 0.0' not in p8(a, "hear", "--kind", "test", "--last", "1")
     p8(a, "set", "verify.commands", '["false"]')

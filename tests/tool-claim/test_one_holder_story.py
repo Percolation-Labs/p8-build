@@ -2,7 +2,7 @@
 its own, and a card closes on a commit."""
 import os, subprocess, sys
 
-from story_kit import ENV, P8, designed, git, p8, run, schematic, status
+from story_kit import ENV, P8, designed, git, more, p8, put, run, schematic, status
 
 TAKEN = """
 import os, sys, time
@@ -52,11 +52,9 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     r = run(a, "done", "root", "--agent", "Cy")  # HOLD-3: nothing was committed on the card, so there is nothing to close
     assert r.returncode == 1 and "no commit carries 'Card: root'" in r.stderr and "root               doing" in p8(a, "board")
     p8(shop, "claim", "stock", "--agent", "Dee")  # HOLD-2: the shop's own card holds the shop's files
-    with open(os.path.join(shop, "tests", "stock", "__init__.py"), "a") as f:
-        f.write("# Dee's unfinished work\n")
+    put(shop, "stock", "Dee", more(shop, "tests/stock/__init__.py", "# Dee's work, not committed\n"))
     git(a, "add", "examples/shop/tests/stock/__init__.py")
-    with open(os.path.join(a, "examples", "README.md"), "a") as f:
-        f.write("one line\n")
+    put(a, "root", "Cy", more(a, "examples/README.md", "one line\n"))
     assert "inside the nested project examples/shop" in p8(a, "who", "examples/shop/tests/stock/__init__.py")
     assert "examples/shop" not in p8(a, "delta", "--agent", "Cy")
     assert "1 files" in p8(a, "commit", "root", "--agent", "Cy", "--no-verify", "-m", "examples: one line")
