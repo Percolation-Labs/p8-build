@@ -22,6 +22,16 @@ def own_files(found: list[str]) -> list[str]:
     inner = tuple(f[:-len(mark)] + "/" for f in found if f.endswith(mark))
     return [f for f in found if not f.startswith(inner) and os.path.isfile(os.path.join(ROOT, f))]
 
+def judged_nothing(files: list[str]) -> list[str]:
+    """One line when the files Git listed are not this project's: none at all, or none that is its schematic. Git
+    answers for whatever repository its environment names, and a check over another repository's files, or over no
+    file, judged nothing here. It fails and says so, and never reports that schematic and code agree."""
+    if ".p8/schematic.json" in files:
+        return []
+    ambient = os.environ.get("GIT_DIR")
+    why = " GIT_DIR is set to %s, so Git answered for that repository. Judge the project's own: p8 check -C %s" % (ambient, ROOT) if ambient else ""
+    return ["p8 check judged no file of the project in %s: Git listed %d files there, and not its .p8/schematic.json.%s" % (ROOT, len(files), why)]
+
 def is_test_file(rel: str) -> bool:
     """Whether the test runner of this language collects a file by its name. Scratch tests gate nothing."""
     name = os.path.basename(rel)
@@ -117,10 +127,11 @@ def unread() -> list[str]:
 def cmd_check(a: Args) -> None:
     """Judge the project against its schematic and settings: jurisdiction, arrows, every crossing the code shows
     against the topology, the cap on gating tests, code quality, whether the host will load the project's
-    workflows, and whether each story declares every module its last traced run called into."""
+    workflows, and whether each story declares every module its last traced run called into. A check that judged no
+    file of the project fails. Given -C DIR, as p8 check -C DIR, it judges the project at DIR, whatever GIT_DIR says."""
     files = own_files(tracked())
     s = schematic()
-    bad = (jurisdiction_problems(s, files) + arrow_problems(s) + crossing_problems(ROOT, files, s) + cap_problems(s, files) + file_problems(files)
+    bad = judged_nothing(files) or (jurisdiction_problems(s, files) + arrow_problems(s) + crossing_problems(ROOT, files, s) + cap_problems(s, files) + file_problems(files)
            + quality_problems(package_sources()) + ocaml_problems(ocaml_sources(files)) + workflow_problems(files) + story_problems(ROOT, files, s))
     if not os.environ.get("P8_NO_RECORD"):  # a build or a bisect step checks many times and must not fill the board
         event("check", violations=len(bad))
