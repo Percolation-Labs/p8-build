@@ -1,7 +1,7 @@
 # covers: tool-claim, cli
 """The story of one holder: a module is in one card's hands, the one escape when its holder stops, a nested project is
 its own, and a card closes on a commit."""
-import os, subprocess, sys
+import os, subprocess, sys, time
 
 from story_kit import ENV, P8, designed, git, more, p8, put, run, schematic, status
 
@@ -27,10 +27,9 @@ os.utime(copy, (0, 0)); signal("Cy", card="root", step=1, of=2, note="still here
 signal("Cy", card="another", step=1, of=2, note=""); asked()
 """ % os.path.dirname(P8)
 
-EARLIER = ("import os, runpy, sys, time; sys.path.insert(0, %r); then = time.time() - 150; time.time = lambda: then\n"
+EARLIER = ("import os, runpy, sys, time; sys.path.insert(0, %r)\n"
            "from p8lib.gitio import Args; from p8lib.record import read_card; from p8lib.claim.holding import take; from p8lib.sync import sync\n"
            "from p8lib.delivery.scratch import space\n"
-           "import p8lib.claim.asking as asking; asking.core = lambda: None\n"  # the core stamps its events with the clock, not this earlier time
            "def tool(*args):\n"
            "    sys.argv = [%r, *args]\n"
            "    try: runpy.run_path(sys.argv[0], run_name='__main__')\n"
@@ -41,7 +40,7 @@ EARLIER = ("import os, runpy, sys, time; sys.path.insert(0, %r); then = time.tim
            "tool('open', 'store', 'demo/store/_impl/words.py', '--agent', 'Ada')\n"
            "with open(os.path.join(space('store'), 'demo', 'store', '_impl', 'words.py'), 'w') as f: f.write('WORDS = 1\\n')\n"
            "tool('put', 'store', '--agent', 'Ada'); tool('commit', 'store', '--agent', 'Ada', '-m', 'store: built')"
-           % (os.path.dirname(P8), P8))  # Ada claims, writes through p8 open and p8 put, commits and is verified two and a half minutes ago, then says nothing
+           % (os.path.dirname(P8), P8))  # Ada claims, writes through p8 open and p8 put, commits and is verified, then says nothing
 
 CORE = "import sys; sys.path.insert(0, %r); from p8lib.claim.asking import core; print(bool(core()))" % os.path.dirname(P8)
 
@@ -122,7 +121,10 @@ def quiet_on_another_clone(tmp_path) -> None:
     git(a, "commit", "-q", "-am", "a lease of one minute"); git(a, "push", "-q", "--no-verify", "origin", "main")
     p8(a, "init-board")
     core = subprocess.run([sys.executable, "-c", CORE], cwd=a, capture_output=True, text=True, env=ENV).stdout.strip() == "True"
-    subprocess.run([sys.executable, "-c", EARLIER], cwd=a, capture_output=True, text=True, env=ENV, check=True)
+    clock = os.path.join(str(tmp_path), "two", "clock")  # Ada's work, tool and core alike, stands two and a half minutes ago
+    with open(clock, "w") as f:
+        f.write("%.3f\n" % (time.time() - 150))
+    subprocess.run([sys.executable, "-c", EARLIER], cwd=a, capture_output=True, text=True, env={**ENV, "P8_CLOCK": clock}, check=True)
     git(a, "push", "-q", "--no-verify", "origin", "main")
     p8(a, "claim", "api", "--agent", "Cy"); p8(a, "open", "api", "demo/api/_impl/__init__.py", "--agent", "Cy")  # Cy is heard from now
     b = os.path.join(str(tmp_path), "two", "b")

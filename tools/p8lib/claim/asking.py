@@ -50,9 +50,12 @@ def ask(p8b: str, a: Args, words: list[str], later: bool = False) -> str:
 def lease(a: Args, files: list[str], contracts: list[str] = [], later: bool = False) -> str:
     """Ask the core for a file lease on each file and a contract lease on each module, in one decision: granted when
     no other card holds them, taken over at once from a holder whose lease ran out, refused otherwise, naming who holds
-    each and when its lease runs out. Without the core there is no lease to ask, and the board says nothing of files.
+    each and when its lease runs out. Without the core no lease can be decided, so nothing is opened.
     With later, what a grant says is answered for the caller to print after its own lines, and a refusal is said at once."""
     p8b = core()
+    if not p8b and (files or contracts):
+        sys.exit("p8: no p8b came with this tool, so no lease can be decided and nothing was opened. The lease is the core's one "
+                 "decision; build it beside the tool with: dune build --root core")
     if p8b and (files or contracts):
         return ask(p8b, a, ["open", a.card] + [w for f in files for w in ("--file", f)] + [w for m in contracts for w in ("--contract", m)], later)
     return ""

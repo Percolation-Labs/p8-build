@@ -66,7 +66,7 @@ let rec attempt (dir : string) ~(guard : asked) ~(follow : follower list) ~(edit
 
 let write (dir : string) ~(files : file list) ~(guard : asked) ~(follow : follower list) ~(project : string) (m : message) :
     (bool, string) result =
-  let now = Unix.gettimeofday () in
+  let* now = Clock.now () in
   let* edits = put dir files in
   let event = event_line ~project ~now m in
   attempt dir ~guard ~follow ~edits ~ident:(Board_obj.ident m.author now) ~event (body ~project m event) 200
