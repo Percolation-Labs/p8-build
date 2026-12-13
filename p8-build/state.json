@@ -26,7 +26,7 @@
    "claimed": 1797203191.698,
    "last_sign_minutes_ago": 1.8,
    "machine": 5.3,
-   "minutes_in_hand": 27.1,
+   "minutes_in_hand": 27.2,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "gate of the delta commit in a clean clone",
@@ -45,7 +45,7 @@
     "types",
     "dynamics"
    ],
-   "worked": 21.8
+   "worked": 21.9
   }
  ],
  "faults": [
@@ -67,7 +67,7 @@
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/config.json, in the module process, which nobody holds, unclaimed for 321 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
-  "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 296 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 297 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card contract-deltas-with-stubs (Tove) works, unclaimed for 112 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card contract-deltas-with-stubs (Tove) works, unclaimed for 358 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card contract-deltas-with-stubs (Tove) works, unclaimed for 324 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
@@ -125,7 +125,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 589.9,
+   "last_sign_minutes_ago": 590.0,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -149,7 +149,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 614.1,
+   "last_sign_minutes_ago": 614.2,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -162,7 +162,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 606.5,
+   "last_sign_minutes_ago": 606.6,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -175,7 +175,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 640.6,
+   "last_sign_minutes_ago": 640.7,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -188,7 +188,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 441.6,
+   "last_sign_minutes_ago": 441.7,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -240,7 +240,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 616.7,
+   "last_sign_minutes_ago": 616.8,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -303,7 +303,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 565.4,
+   "last_sign_minutes_ago": 565.5,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -314,7 +314,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 380.5,
+   "last_sign_minutes_ago": 380.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -351,7 +351,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 237.2,
+   "last_sign_minutes_ago": 237.3,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -390,7 +390,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 533.0,
+   "last_sign_minutes_ago": 533.1,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -407,6 +407,6 @@
   "Sage",
   "Tove"
  ],
- "written": 1797204818.9,
- "written_at": "2026-12-13 23:33:38 UTC"
+ "written": 1797204821.1,
+ "written_at": "2026-12-13 23:33:41 UTC"
 }
