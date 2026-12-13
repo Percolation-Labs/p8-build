@@ -202,7 +202,7 @@ let gate_ready (c : Registry.context) () =
   match Stages.pack c with Ok _ -> None | Error e -> Some ("the gate cannot run here at all: " ^ e)
 
 (* The board's objects are written by the core with no start of Git, so every trunk build checks them, and a bad one
-   fails the stage by name. A board that is not here passes and says nothing was checked. [TRK-6] *)
+   fails the stage by name. A board that is not here passes and says nothing was checked. [TRK-7] *)
 let objects_said said (v : Trunk_objects.verdict) =
   let line = said ^ ". " ^ Trunk_objects.summary v in
   match v with
