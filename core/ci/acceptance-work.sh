@@ -78,7 +78,7 @@ both; r B p8b build; want "p8b build fails on the delivered work: $(echo "$o" | 
 book() { grep -rqs "MON-1" "$b/.p8/book" || no "the book $1 has no clause MON-1"; grep -rqs "orders totals through money" "$b/.p8/book" || no "the book $1 has no decision 'orders totals through money'"; }
 book "of the build"; rm -rf "$b/.p8/book"; r B p8b book; want "p8b book stopped"; book "rebuilt from nothing but Git history"
 modules="$(python3 -c "import json; print(len(json.load(open('$b/.p8/schematic.json'))['modules']))")"
-cards="$(B p8 board 2>/dev/null | grep -cE '^[a-z0-9-]+ +(open|doing|done) ')"
+cards="$(B p8 board --all 2>/dev/null | grep -cE '^[a-z0-9-]+ +(open|doing|done) ')"
 cat > "$T/page.js" <<'PAGE'
 const { chromium } = require('playwright');
 (async () => {

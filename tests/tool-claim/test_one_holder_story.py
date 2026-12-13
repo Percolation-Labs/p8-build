@@ -35,7 +35,8 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     """HOLD-1: a module has one holder at a time: claim and extend refuse a module that a card in play holds, and say who holds it.
     With HOLD-2, a nested project's files are never an outer card's, HOLD-3, a card with no commit does not close, and BACK-1,
     the one escape from the rule: a card whose holder gave no sign past the target is handed back and its modules are free,
-    which with BACK-2 holds too for one that said what blocks it and then stopped."""
+    which with BACK-2 holds too for one that said what blocks it and then stopped. With LEASE-2 and LEASE-3,
+    a lease runs out on silence alone, and work in the scratch space is not silence."""
     a = designed(tmp_path, "store,orders")
     shop = os.path.join(a, "examples", "shop")
     p8(a, "init", shop, "--package", "shop", "--modules", "stock")

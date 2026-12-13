@@ -52,7 +52,9 @@ def test_delta_shows_where_every_changed_file_falls(tmp_path):
 
 
 def test_a_commit_that_fails_from_a_clean_copy_is_taken_back(tmp_path):
-    """BLD-7: every commit made through the tool is built and tested from a clean copy of itself, and is taken back if that fails."""
+    """BLD-7: every commit made through the tool is built and tested from a clean copy of itself, and is taken back if that fails.
+    With what closes a card and what follows: DONE-2, a done card is not claimed again, BRD-5, the board folds it, TST-5, its tests
+    are the ones the schematic gives its module, and LIST-3, the clauses it added that no test names are said."""
     a = project(tmp_path)
     impl = os.path.join(a, "demo", "store", "_impl", "__init__.py")
     body = 'import os\n\nWORDS = open(os.path.join(os.path.dirname(__file__), "..", "..", "words.txt")).read()\n\n\ndef build() -> object:\n    return object()\n'
@@ -81,8 +83,12 @@ def test_a_commit_that_fails_from_a_clean_copy_is_taken_back(tmp_path):
     p8(a, "cut", "wire", "--module", "app", "--title", "Wire it", "--surface", "app", "--agent", "Cy"); p8(a, "claim", "wire", "--agent", "Cy")
     with open(os.path.join(a, "demo", "app.py"), "a") as f:
         f.write("\nWIRED = True\n")
-    p8(a, "commit", "wire", "--agent", "Cy", "-m", "app: wired")
-    p8(a, "done", "wire", "--agent", "Cy")
+    p8(a, "commit", "wire", "--agent", "Cy", "-m", "app: wired\n\nClause: ACC-1: the app says it is wired\nClause: ACC-2: and says it once")
+    os.makedirs(os.path.join(a, "tests", "acceptance"))
+    with open(os.path.join(a, "tests", "acceptance", "test_words.py"), "w") as f:
+        f.write('def test_words() -> None:\n    """ACC-1: it is wired."""\n')
+    out = p8(a, "done", "wire", "--agent", "Cy")  # LIST-3: what the card promised and nothing guards is said, and refuses nothing
+    assert "no test names 1 of the clauses this card added: ACC-2." in out
     assert '"secs": 0.0' in p8(a, "hear", "--kind", "test", "--last", "1")
     # DONE-2: the last holder cannot claim the finished card again by accident, and its module reads as free
     r = run(a, "claim", "wire", "--agent", "Cy")
@@ -96,9 +102,6 @@ def test_a_commit_that_fails_from_a_clean_copy_is_taken_back(tmp_path):
     assert "wire               done   Cy         Wire it [needs 1, answered 0]" in every.splitlines() and "finished cards" not in every
     p8(a, "cut", "more", "--module", "app", "--title", "More", "--surface", "app", "--agent", "Cy")
     # TST-5: p8 test runs the folder the schematic gives a module, and p8 done takes the same one
-    os.makedirs(os.path.join(a, "tests", "acceptance"))
-    with open(os.path.join(a, "tests", "acceptance", "test_words.py"), "w") as f:
-        f.write("def test_words() -> None:\n    assert True\n")
     assert "1 passed" in p8(a, "test", "app", "--agent", "Cy")
     assert "no module nowhere in the schematic" in run(a, "test", "nowhere", "--agent", "Cy").stderr
     p8(a, "park", "more", "--why", "later"); p8(a, "claim", "more", "--agent", "Cy")  # a parked card is not done, so it is taken up again

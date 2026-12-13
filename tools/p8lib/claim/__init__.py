@@ -15,7 +15,7 @@ from p8lib.claim.flags import place
 from p8lib.claim.founding import card_lines, drawn, refuse_unfounded
 from p8lib.claim.parking import handed_back_line, taken_over
 from p8lib.claim.joining import open_join
-from p8lib.claim.proving import committed_tests, run_tests, tests_of, verified_already
+from p8lib.claim.proving import committed_tests, run_tests, say_untested, tests_of, verified_already
 from p8lib.claim.holding import fault_lines, held_elsewhere, owes_commit, refuse_done, refuse_held, solely_held, take
 
 def occupied(a: Args, holder: str | None) -> None:
@@ -228,6 +228,7 @@ def cmd_done(a: Args) -> None:
     gone = release(a.card)
     sync()
     print("card %s done" % a.card)
+    say_untested(a.card)
     if gone:
         print("gave up %d open file(s): %s. The work is committed, so the copies held nothing the trunk does not."
               % (len(gone), ", ".join(gone)))
