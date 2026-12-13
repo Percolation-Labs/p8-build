@@ -6,7 +6,7 @@
    "claimed": 1797178024.239,
    "last_sign_minutes_ago": 33.5,
    "machine": 0.4,
-   "minutes_in_hand": 43.0,
+   "minutes_in_hand": 43.1,
    "minutes_left": null,
    "module": "tool-sync",
    "note": "gitio: blob names without hash-object, info/exclude in the one rev-parse; measuring what landing would save",
@@ -25,9 +25,9 @@
    "agent": "Oak",
    "card": "core-reads-every-card-as-a-card",
    "claimed": 1797180430.191,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "machine": 0.0,
-   "minutes_in_hand": 2.9,
+   "minutes_in_hand": 3.0,
    "minutes_left": null,
    "module": "board",
    "note": "typed reads built; running their tests",
@@ -42,20 +42,20 @@
     "watch",
     "lease"
    ],
-   "worked": 2.9
+   "worked": 3.0
   },
   {
    "agent": "Lux",
    "card": "stories-declare-what-they-cover",
    "claimed": 1797179539.33,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": -0.0,
    "machine": 2.3,
    "minutes_in_hand": 17.8,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "acceptance: planting a false declaration, owed lists",
    "of": 6,
-   "reason": "its need on tests/tool-sync/test_state_story.py is unanswered",
+   "reason": "its need on skills/testing.md is unanswered",
    "staffed": 0.4,
    "state": "blocked",
    "step": 5,
@@ -137,7 +137,7 @@
   "fault line: 3 agents are working and this machine can serve 2. Every wall-clock figure is 3/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 73,
+  "count": 74,
   "oldest_minutes": 1106.1
  },
  "open_unheld": [
@@ -207,8 +207,8 @@
    "cards": [
     "stories-declare-what-they-cover"
    ],
-   "last_sign_minutes_ago": 0.0,
-   "reason": "its need on tests/tool-sync/test_state_story.py is unanswered",
+   "last_sign_minutes_ago": -0.0,
+   "reason": "its need on skills/testing.md is unanswered",
    "role": null,
    "started": null,
    "state": "blocked"
@@ -246,7 +246,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 237.3,
+   "last_sign_minutes_ago": 237.4,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -259,7 +259,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -322,7 +322,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 10.8,
+   "last_sign_minutes_ago": 10.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -379,6 +379,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797180606.9,
- "written_at": "2026-12-13 16:50:06 UTC"
+ "written": 1797180609.0,
+ "written_at": "2026-12-13 16:50:09 UTC"
 }
