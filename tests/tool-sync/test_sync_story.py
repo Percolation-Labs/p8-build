@@ -7,7 +7,8 @@ from story_kit import ENV, P8, designed, git, p8
 
 def test_two_devices_share_one_board(tmp_path):
     """STORY-3: two clones see the same board through origin, and a card claimed on both goes to one of them.
-    With SYNC-1, a command whose connection to origin died gives it up once, goes on with the local board, and the next sync sends what it made."""
+    With SYNC-1, a command whose connection to origin died gives it up once, goes on with the local board, and the next sync sends what it made.
+    With SYNC-2, a command fetches origin once, and its push of the board runs no push hook of p8's and no maintenance, while the guard still holds main."""
     a, origin, b = designed(tmp_path, "store,orders", origin=True), str(tmp_path / "origin.git"), str(tmp_path / "b")
     p8(a, "sync")
     git(str(tmp_path), "clone", "-q", origin, b)
@@ -35,3 +36,15 @@ def test_two_devices_share_one_board(tmp_path):
     git(a, "remote", "set-url", "origin", origin)
     p8(a, "sync")
     assert "a count of rows" in p8(b, "needs")
+    p8(a, "guard")
+    trace = tmp_path / "starts"
+    r = subprocess.run([sys.executable, P8, "say", "note", "--agent", "Ada", "--text", "one fetch"], cwd=a, env=dict(ENV, GIT_TRACE=str(trace)),
+                       capture_output=True, text=True)
+    lines = trace.read_text().splitlines()
+    assert r.returncode == 0 and [l for l in lines if "built-in: git fetch" in l].__len__() == 1, "\n".join(lines)
+    assert not [l for l in lines if "run_command" in l and ("pre-push" in l or "maintenance" in l)], "\n".join(lines)
+    p8(b, "sync")
+    assert "one fetch" in p8(b, "hear", "--last", "1")  # the push that ran no hook reached origin
+    git(a, "commit", "-q", "--allow-empty", "-m", "straight to main")
+    refused = subprocess.run(["git", "push", "origin", "HEAD:refs/heads/main"], cwd=a, capture_output=True, text=True)
+    assert refused.returncode != 0 and "pull_requests" in refused.stderr

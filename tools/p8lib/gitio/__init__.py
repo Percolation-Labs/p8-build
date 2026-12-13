@@ -5,7 +5,7 @@ import argparse, json, os, re, shutil, subprocess, sys, time
 from typing import Any
 
 from p8lib.gitio.objects import Objects
-from p8lib.gitio.reach import DEAD, NETWORK, limit_http, over_ssh, ssh_with_limit
+from p8lib.gitio.reach import DEAD, NETWORK, OWN, channels_only, limit_http, over_ssh, ssh_with_limit
 
 Json = Any                      # a value read from JSON: the schematic, the settings, a card or an event
 
@@ -53,7 +53,7 @@ def project_root() -> str:
             sys.exit("p8: no .p8/schematic.json here or above. Run p8 from inside a project.")
         d = up
 
-WHERE = git_out("rev-parse", "--show-toplevel", "--absolute-git-dir", "--git-path", "objects").split("\n")  # all in one start of Git
+WHERE = git_out("rev-parse", "--show-toplevel", "--absolute-git-dir", "--git-path", "objects", "--git-path", "hooks/pre-push").split("\n")  # all in one start of Git
 
 TOP = os.path.realpath(WHERE[0])
 
@@ -70,6 +70,13 @@ OBJECTS = Objects(ROOT, os.path.abspath(WHERE[2]))  # what this command reads an
 ENTRY = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "p8.py")  # the script a person runs: the hook and the clean-copy check call it again
 
 ZERO = "0" * 40
+
+HOOK = os.path.abspath(WHERE[3])  # where Git looks for the push hook, core.hooksPath followed
+
+GUARD = """#!/bin/sh
+# Installed by p8 guard. Refuses a push to main while delivery.pull_requests is true.
+exec python3 "%s" pre-push "$@"
+"""                               # the push hook p8 guard installs, with the script a person runs
 
 SHORT = 20                        # how many commits are followed one by one before Git is asked about the whole history
 
@@ -118,12 +125,26 @@ def ssh_limits() -> dict[str, str]:
     command = ssh_with_limit(chosen)
     return {"GIT_SSH_COMMAND": command} if command else {}
 
+def guard_cannot_refuse(a: tuple[str, ...]) -> bool:
+    """Whether a push may leave out the push hook: the hook is p8's guard, which refuses nothing but a push to the
+    trunk, and the push writes only the tool's own channels. A hook of anyone else's always runs, since what it guards
+    is unknown, and so does the guard on any other push."""
+    if a[0] != "push" or not channels_only(a):
+        return False
+    try:
+        with open(HOOK) as f:
+            return f.read() == GUARD % ENTRY
+    except OSError:
+        return False
+
 def reached(a: tuple[str, ...]) -> Done:
-    """One Git command that talks to origin. Where the connection dies it is given up, and whatever else this command
-    of the tool would ask origin is answered as not reached at once. The next command tries again."""
+    """One Git command that talks to origin, started with no housekeeping after it and no hook that cannot apply.
+    Where the connection dies it is given up, and whatever else this command of the tool would ask origin is answered
+    as not reached at once. The next command tries again."""
     if GONE:
         return Done(a, 128, "", GONE[0])
-    r = asked(a, None, {**os.environ, **ssh_limits()})
+    own = OWN + ((a[0], "--no-verify") + a[1:] if guard_cannot_refuse(a) else a)
+    r = asked(own, None, {**os.environ, **ssh_limits()})
     if r.returncode and DEAD.search(r.stderr):
         GONE.append(r.stderr)
     return r
