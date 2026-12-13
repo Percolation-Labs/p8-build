@@ -17,7 +17,14 @@ on:
   push:
     branches: [main]
     paths-ignore: ["**.md", "adr/**", "docs/**", "skills/**"]
+  # A merge made by the runner's own token starts no push workflow, so p8-merge.yml starts this build itself and
+  # says batch. Only a build that a person starts by hand leaves it out, and does not wait.
   workflow_dispatch:
+    inputs:
+      batch:
+        description: "Wait for five quiet minutes first, as after a merge"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # the runner pushes the branches p8-good and p8-builds
@@ -26,7 +33,7 @@ jobs:
   # Five quiet minutes since the last merge. A newer merge cancels this job while it waits, and waits again.
   # Started by hand, the build does not wait.
   quiet:
-    if: ${{ github.event_name == 'push' }}
+    if: ${{ github.event_name == 'push' || inputs.batch }}
     runs-on: ubuntu-24.04
     environment: trunk-quiet
     concurrency:
