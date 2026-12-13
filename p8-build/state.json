@@ -4,9 +4,9 @@
    "agent": "Wren",
    "card": "lease-and-board-are-drawn",
    "claimed": 1797163018.661,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 2.5,
+   "minutes_in_hand": 2.8,
    "minutes_left": null,
    "module": "process",
    "note": "schematic drawn and put; writing lease.mli and board.mli",
@@ -21,13 +21,13 @@
     "lease",
     "board"
    ],
-   "worked": 2.5
+   "worked": 2.8
   },
   {
    "agent": "Toby",
    "card": "release-0-0-10",
    "machine": 0.8,
-   "minutes_ago": 5.8,
+   "minutes_ago": 6.1,
    "minutes_in_hand": 1.0,
    "staffed": 0.0,
    "state": "finished",
@@ -44,7 +44,7 @@
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 810 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 1 need on .p8/rules.json, held by Wren on card lease-and-board-are-drawn, unclaimed for 779 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, held by Wren on card lease-and-board-are-drawn, unclaimed for 58 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on README.md, held by Wren on card lease-and-board-are-drawn, unclaimed for 760 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
+  "fault line: 1 need on README.md, held by Wren on card lease-and-board-are-drawn, unclaimed for 761 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
   "fault line: 2 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 779 minutes, past the 10 of flow.card_minutes. Asked by Joss, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tests/tool-claim/test_claim_story.py, in the module tool-claim, which nobody holds, unclaimed for 58 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tests/tool-claim/test_claim_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 815 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
@@ -56,12 +56,12 @@
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, in the module tool-delivery, which nobody holds, unclaimed for 55 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 804 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 779 minutes, past the 10 of flow.card_minutes. Asked by Pim, supervisor. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by supervisor. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by supervisor. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 768 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 20,
-  "oldest_minutes": 815.4
+  "oldest_minutes": 815.7
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -84,6 +84,6 @@
  "working": [
   "Wren"
  ],
- "written": 1797163167.4,
- "written_at": "2026-12-13 11:59:27 UTC"
+ "written": 1797163186.0,
+ "written_at": "2026-12-13 11:59:46 UTC"
 }
