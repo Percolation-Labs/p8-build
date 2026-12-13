@@ -1,10 +1,12 @@
 """Verifying: one commit checked and tested in a clean copy of exactly itself, and what that run cost."""
 from __future__ import annotations
 
-import json, os, shlex, subprocess, sys, tempfile
+import io, json, os, shlex, subprocess, sys, tempfile
+from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import asdict, dataclass, replace
 
-from p8lib.gitio import ENTRY, PREFIX, ROOT, TOP, git, tree_of
+from p8lib.gitio import Args, ENTRY, PREFIX, ROOT, TOP, git, tree_of
+from p8lib.check import cmd_check
 from p8lib.record import event, held_now
 from p8lib.settings import setting, verify_mode
 from p8lib.delivery.budget import Cost, after_run, before_run, cost_here, keep_cost, weighed
@@ -47,12 +49,24 @@ def run_commands(where: str, env: dict[str, str], commands: list[str]) -> Verdic
         summary = (r.stdout.strip().splitlines() or [""])[-1]
     return Verdict(None, "", secs, summary, budget)
 
+def checked() -> tuple[int, str, str]:
+    """The schematic check of this copy, run in this process, which is already this copy's own tool: its exit code
+    and what it printed. Starting another Python only to import the same tool again cost more than the check."""
+    out, err, code = io.StringIO(), io.StringIO(), 0
+    try:
+        with redirect_stdout(out), redirect_stderr(err):
+            cmd_check(Args())
+    except SystemExit as stop:  # read as Python reads it when a process ends: None passes, words are printed and fail
+        code = stop.code if isinstance(stop.code, int) else 0 if stop.code is None else 1
+        err.write("" if isinstance(stop.code, int) or stop.code is None else "%s\n" % stop.code)
+    return code, out.getvalue(), err.getvalue()
+
 def judge() -> None:
     """Run inside a clean copy, by the tool that judges it: the schematic check, then every command of
     verify.commands. The verdict is the last line printed, as JSON. Settings and rules are this copy's own."""
-    chk = subprocess.run([sys.executable, ENTRY, "check"], cwd=ROOT, capture_output=True, text=True)
-    if chk.returncode:
-        v = Verdict("p8: the schematic check fails on the committed work, so this is not verified", chk.stdout.strip() or chk.stderr.strip(), 0.0, "")
+    code, said, warned = checked()
+    if code:
+        v = Verdict("p8: the schematic check fails on the committed work, so this is not verified", said.strip() or warned.strip(), 0.0, "")
     else:
         owed = os.environ.pop(OWED, None)  # taken out, so no p8 that the tests run inherits this copy's list
         v = run_commands(ROOT, dict(os.environ), owed_commands(ROOT, owed))
