@@ -66,13 +66,13 @@
     "site",
     "decisions"
    ],
-   "worked": 25.2
+   "worked": 25.3
   },
   {
    "agent": "Cal",
    "card": "caps-judge-ocaml",
    "machine": 4.1,
-   "minutes_ago": 3.2,
+   "minutes_ago": 3.3,
    "minutes_in_hand": 23.3,
    "staffed": 0.5,
    "state": "finished",
@@ -110,7 +110,7 @@
   }
  ],
  "faults": [
-  "fault line: the card board-reads-as-types has been in the hands of Tess for 33 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card board-reads-as-types has been in the hands of Tess for 34 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card git-speaks-types has been in the hands of Gil for 26 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card commit-in-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card luck-with-a-watchdog is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -126,7 +126,7 @@
   "fault line: 1 need on core/src/book/book.ml, held by Gil on card git-speaks-types, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/book/book.ml --agent <you>",
   "fault line: 1 need on core/src/clause/clause.ml, in the module clause, which nobody holds, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/clause/clause.ml --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, which nobody holds, unclaimed for 24 minutes, past the 10 of flow.card_minutes. Asked by Tess. Take it: p8 take core/src/cli/asking.ml --agent <you>",
-  "fault line: 1 need on core/src/cli/cli.ml, in the module cli, which nobody holds, unclaimed for 27 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/cli/cli.ml --agent <you>",
+  "fault line: 1 need on core/src/cli/cli.ml, in the module cli, which nobody holds, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/cli/cli.ml --agent <you>",
   "fault line: 1 need on core/src/contract/contract.ml, in the module contract, which nobody holds, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/contract/contract.ml --agent <you>",
   "fault line: 1 need on core/src/db/db.ml, held by Gil on card git-speaks-types, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/db/db.ml --agent <you>",
   "fault line: 1 need on core/src/decisions/decisions.ml, held by Gil on card git-speaks-types, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/decisions/decisions.ml --agent <you>",
@@ -160,7 +160,7 @@
  ],
  "needs_unclaimed": {
   "count": 64,
-  "oldest_minutes": 1266.8
+  "oldest_minutes": 1266.9
  },
  "open_unheld": [
   "commit-in-seconds",
@@ -175,7 +175,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2.6,
+   "last_sign_minutes_ago": 2.7,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -188,7 +188,7 @@
    "cards": [
     "caps-judge-ocaml"
    ],
-   "last_sign_minutes_ago": 3.2,
+   "last_sign_minutes_ago": 3.3,
    "reason": null,
    "role": null,
    "started": null,
@@ -322,6 +322,6 @@
   "Tess",
   "Toby"
  ],
- "written": 1797166378.8,
- "written_at": "2026-12-13 12:52:58 UTC"
+ "written": 1797166381.1,
+ "written_at": "2026-12-13 12:53:01 UTC"
 }
