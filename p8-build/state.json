@@ -4,28 +4,28 @@
    "agent": "Wren",
    "card": "cut-queues-on-contract-overlap",
    "claimed": 1797191672.535,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": -0.0,
    "machine": 0.0,
-   "minutes_in_hand": 68.1,
+   "minutes_in_hand": 68.2,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "verifying a commit",
    "of": 4,
-   "reason": "its need on tools/p8lib/claim/holding.py is unanswered",
+   "reason": "its need on tools/p8lib/claim/__init__.py is unanswered",
    "staffed": 0.1,
-   "state": "working",
+   "state": "blocked",
    "step": 4,
    "surface": [
     "tool-claim",
     "tool-sync"
    ],
-   "worked": 68.1
+   "worked": 68.2
   }
  ],
  "faults": [
   "fault line: 3 files of the module cli were edited in place in the shared folder and never put: core/src/cli/asking.ml, core/src/cli/asking_words.ml, core/src/cli/asking_words.mli. Nobody holds it.",
   "fault line: 1 files of the module scenario were edited in place in the shared folder and never put: core/src/scenario/scenario_run.ml. Nobody holds it.",
-  "fault line: 5 files of the module tool-claim were edited in place in the shared folder and never put: tests/tool-claim/test_claim_story.py, tests/tool-claim/test_needs_story.py, tools/p8lib/claim/__init__.py and 2 more. Its holder Wren opens them as they stand: p8 open cut-queues-on-contract-overlap <path>.",
+  "fault line: 3 files of the module tool-claim were edited in place in the shared folder and never put: tests/tool-claim/test_needs_story.py, tools/p8lib/claim/working.py, tools/p8lib/claim/waiting.py. Its holder Wren opens them as they stand: p8 open cut-queues-on-contract-overlap <path>.",
   "fault line: 1 files of the module tool-cli were edited in place in the shared folder and never put: tools/p8lib/cli/__init__.py. Nobody holds it.",
   "fault line: the card cut-queues-on-contract-overlap has been in the hands of Wren for 68 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-clause-id-is-never-reused is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -70,7 +70,7 @@
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 220 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 33,
+  "count": 34,
   "oldest_minutes": 228.1
  },
  "open_unheld": [
@@ -101,7 +101,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 438.9,
+   "last_sign_minutes_ago": 439.0,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -125,7 +125,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 463.1,
+   "last_sign_minutes_ago": 463.2,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -151,7 +151,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 489.6,
+   "last_sign_minutes_ago": 489.7,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -216,7 +216,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 465.7,
+   "last_sign_minutes_ago": 465.8,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -253,7 +253,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 50.3,
+   "last_sign_minutes_ago": 50.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -327,7 +327,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 400.6,
+   "last_sign_minutes_ago": 400.7,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -340,11 +340,11 @@
    "cards": [
     "cut-queues-on-contract-overlap"
    ],
-   "last_sign_minutes_ago": 0.0,
-   "reason": null,
+   "last_sign_minutes_ago": -0.0,
+   "reason": "its need on tools/p8lib/claim/__init__.py is unanswered",
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "blocked"
   },
   {
    "agent": "Yan",
@@ -367,9 +367,8 @@
   "subject": "card: waits are events (ADR M9): p8 wait <card> <file|card> wakes when the thing frees, in the order the waiters were refused, by one cheap watch of the board ref (git ls-remote), never by polling until expiry; a refused open or claim offers it"
  },
  "working": [
-  "Toby",
-  "Wren"
+  "Toby"
  ],
- "written": 1797195759.7,
- "written_at": "2026-12-13 21:02:39 UTC"
+ "written": 1797195761.7,
+ "written_at": "2026-12-13 21:02:41 UTC"
 }
