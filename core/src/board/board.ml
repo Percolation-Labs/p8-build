@@ -46,10 +46,15 @@ let read_card dir ~project card =
       Option.map (fun j -> (sha, j)) (json_of dir sha))
 
 (* The compare-and-swap of a claim: the guard holds only while the card is the blob it was read from. *)
-let write_card dir ~project ~card ~blob data m =
+let write_card ?(guard = fun _ -> true) dir ~project ~card ~blob data m =
   let path = card_path ~project card in
-  let guard tip = Board_obj.blob_at dir tip path = blob in
-  record ~files:[ (path, Board_json.pretty data ^ "\n") ] ~guard dir ~project { m with card = Some card }
+  let unchanged tip = Board_obj.blob_at dir tip path = blob && guard tip in
+  record ~files:[ (path, Board_json.pretty data ^ "\n") ] ~guard:unchanged dir ~project { m with card = Some card }
+
+let cards_at dir ~project tip =
+  let listed = Option.fold tip ~none:"" ~some:(fun c -> (Git.git dir [ "ls-tree"; "--full-tree"; "--name-only"; c; project ^ "/cards/" ]).out) in
+  let card path = if Filename.check_suffix path ".json" then Option.bind (Board_obj.blob_at dir tip path) (json_of dir) else None in
+  List.filter_map card (String.split_on_char '\n' listed)
 
 (* Each flash of a commit of p8-now, "<project>/<agent>.json", as (agent, flash). *)
 let flashes_at dir ~project commit =

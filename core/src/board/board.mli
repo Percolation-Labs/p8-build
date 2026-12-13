@@ -36,11 +36,18 @@ val read_card : string -> project:string -> string -> (string * Jx.t) option
     from. None when the board has no such card. *)
 
 val write_card :
-  string -> project:string -> card:string -> blob:string option -> Jx.t -> message -> (bool, string) result
+  ?guard:(string option -> bool) -> string -> project:string -> card:string -> blob:string option -> Jx.t -> message ->
+  (bool, string) result
 (** [write_card dir ~project ~card ~blob data m]: the card becomes [data], in the commit of the event [m], which names
     the card, only if the card is still the blob [blob] it was read from, none for a card the board does not have
-    yet. That compare-and-swap is the claim: of two writers who read the same card, one wins. [Ok false] when the
-    card had changed. *)
+    yet. That compare-and-swap is the claim: of two writers who read the same card, one wins. [guard] is asked as
+    {!record} asks it, about the tip the card would land on, so a claim can refuse a tip where another card came to
+    hold one of its modules meanwhile (see {!cards_at}): of two cards taking one module at once, one wins. [Ok false]
+    when the card had changed or [guard] refused. *)
+
+val cards_at : string -> project:string -> string option -> Jx.t list
+(** [cards_at dir ~project tip]: the cards of the project as the board commit [tip] holds them, sorted by path; none
+    for no tip. What a [guard] reads to ask who holds what at the tip it is asked about. *)
 
 val flashes : string -> project:string -> Jx.t list
 (** The latest flash of each agent of the project from the signal branch [p8-now], newer of this clone's and
