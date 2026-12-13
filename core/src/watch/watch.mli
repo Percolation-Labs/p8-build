@@ -11,12 +11,13 @@ val start : Project.t -> names:string -> (t, string) result
 (** [names] is the agent that listens and, after commas, the other names it answers to. Refused for a name that could
     not be part of a ref. *)
 
-val wanted : string list -> Git.event -> bool
-(** Pure. Whether a message is for one of these names: sent to it or to all, by someone else. Who answers to
+val wanted : string list -> Event_types.event -> bool
+(** Pure. Whether a message, read into the global type Event, is for one of these names: a note, a steer or a need,
+    sent to it or to all, by someone else. Who answers to
     [coordinator] also gets what the supervisor says, asks or steers whoever it is sent to, and a note or a steer
     sent to nobody, so a wrong name or a missing one loses nothing. A receipt is for nobody. *)
 
-val line : Git.event -> string
+val line : Event_types.event -> string
 (** Pure. A message on one line, whatever its text holds. *)
 
 val idle : drawn:string list -> Jx.t list -> string list
@@ -26,8 +27,9 @@ val idle : drawn:string list -> Jx.t list -> string list
 
 val look : ?now:float -> t -> (string -> unit) -> (int, string) result
 (** Hand over, through the function given, every message since the last look, the oldest first, and answer each with a
-    receipt on the board. How many there were. The first look of a name that never listened here only marks the place
-    to start from. A message counts as handed over once the function returned, so one that was cut off comes again.
+    receipt on the board, the case seen of the global type Event. How many there were. A message that is not an
+    Event is handed to who answers to [coordinator] as one line that says why, so the fault of its writer is seen.
+    The first look of a name that never listened here only marks the place to start from. A message counts as handed over once the function returned, so one that was cut off comes again.
 
     After the messages, who answers to [coordinator] gets one line for each idle card that has been open for longer
     than [flow.card_minutes] at [now], also at the first look and when the board did not move. A card is told of once

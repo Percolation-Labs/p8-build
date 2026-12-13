@@ -39,7 +39,7 @@ let () =
   let back = Lease.Taken_over [ (hold "ci", Lease.Handed_back); (hold "tool", Lease.Handed_back) ] in
   check "LSE-3 a silent holder whose work no trunk commit carries, or no verified event names, is handed back open"
     (ask ~seen:{ seen with carried = [] } [ "ci"; "tool" ] = back && ask ~seen:{ seen with events = unverified } [ "ci"; "tool" ] = back);
-  let flash = Jx.parse {|{"agent": "Joss", "card": "one-count-of-the-founding-cards", "step": 3, "t": 1797158940.0}|} |> Result.get_ok in
+  let flash = { Flash_types.agent = "Joss"; card = joss_card; step = 3; of_ = 6; note = "n"; t = 1797158940.0 } in
   check "LSE-4 a holder that flashed a minute ago is refused with the 24 minutes its lease has left, and nothing is taken"
     (ask ~seen:{ seen with flashes = [ flash ] } [ "tool"; "tool-stories" ] = Lease.Refused [ (hold "tool", Some 24.); (hold "tool-stories", Some 24.) ]);
   check "LSE-4 a holder never heard from on its card is refused with no minutes, because its lease has not started to run"

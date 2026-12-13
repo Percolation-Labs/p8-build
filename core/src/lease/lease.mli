@@ -14,7 +14,7 @@ type hold = { module_ : string; card : string; holder : string }
 
 type seen = {
   events : Git.event list;  (** the events on the board, oldest first *)
-  flashes : Jx.t list;  (** the latest flash of each agent, each with [agent], [card] and [t] *)
+  flashes : Flash_types.flash list;  (** the latest flash of each agent *)
   worked : (string * float) list;
       (** by card, when its scratch space last changed on this machine; another machine sees only events and flashes *)
   carried : string list;  (** the cards a commit on the trunk names in its [Card:] trailer *)
@@ -40,7 +40,7 @@ type verdict =
           asked again once the soonest of those minutes has passed. *)
 
 val holds : Jx.t list -> hold list
-(** The holds on the board, from its cards as {!Git.read_board_cards} reads them: one for each module in the surface of a
+(** Pure. The holds on the board, from its cards as {!Git.read_board_cards} reads them: one for each module in the surface of a
     card whose status is [doing] and that has an owner, sorted by card then module. *)
 
 val last_heard : seen -> holder:string -> card:string -> float option

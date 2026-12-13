@@ -13,23 +13,41 @@ let start (project : Project.t) ~names =
       Ok { project; names; me; mark = ref_ "watch"; told = ref_ "idle"; unsaid = ("", []) }
   | _ -> Error "say who listens: --for <name>[,<name>...], in letters, digits, - and _"
 
-let wanted names (e : Git.event) =
-  let to_ = Jx.str e.json "to" and from = Option.value e.agent ~default:"" in
-  let spoken = match e.kind with Git.Note | Git.Steer | Git.Need -> true | _ -> false in
-  let stray = List.mem "coordinator" names && spoken && (from = "supervisor" || (to_ = "" && e.kind <> Git.Need)) in
-  e.kind <> Git.Seen && (not (List.mem from names)) && (to_ = "all" || List.mem to_ names || stray)
+(* A message a person sends, as the global type Event has it: its kind, who wrote it, whom to and its words. *)
+type sent = Sent_note | Sent_steer | Sent_need
+
+let word = function Sent_note -> "note" | Sent_steer -> "steer" | Sent_need -> "need"
+
+type said = { kind : sent; from : string; to_ : string option; card : string option; words : string }
+
+let said (e : Event_types.event) : said option =
+  match e.body with
+  | Note n -> Some { kind = Sent_note; from = n.agent; to_ = n.to_; card = n.card; words = n.text }
+  | Steer s -> Some { kind = Sent_steer; from = s.agent; to_ = s.to_; card = s.card; words = s.text }
+  | Need n -> Some { kind = Sent_need; from = n.agent; to_ = None; card = n.card; words = n.why }
+  | _ -> None
+
+let wanted names (e : Event_types.event) =
+  match said e with
+  | None -> false
+  | Some s ->
+      let stray = List.mem "coordinator" names && (s.from = "supervisor" || (s.to_ = None && s.kind <> Sent_need)) in
+      (not (List.mem s.from names)) && (s.to_ = Some "all" || Option.fold ~none:false ~some:(fun t -> List.mem t names) s.to_ || stray)
 
 let one_line = String.map (fun c -> if Char.code c < 32 || Char.code c = 127 then ' ' else c)
 
-let text (e : Git.event) =
-  let said = List.find_map (Jx.str_opt e.json) [ "text"; "why"; "what" ] in
-  one_line (Option.value said ~default:(Jx.to_line e.json))
+let clock t = let at = Unix.gmtime t in Printf.sprintf "%02d:%02d:%02d" at.tm_hour at.tm_min at.tm_sec
 
-let line (e : Git.event) =
-  let at = Unix.gmtime e.t and or_dash = Option.value ~default:"-" in
-  Printf.sprintf "%02d:%02d:%02d %s from %s to %s%s: %s" at.tm_hour at.tm_min at.tm_sec (Git.kind_name e.kind) (or_dash e.agent)
-    (Jx.str ~default:"nobody by name" e.json "to")
-    (match e.card with Some c -> " on " ^ c | None -> "") (text e)
+let line (e : Event_types.event) =
+  match said e with
+  | Some s ->
+      Printf.sprintf "%s %s from %s to %s%s: %s" (clock e.t) (word s.kind) s.from (Option.value s.to_ ~default:"nobody by name")
+        (match s.card with Some c -> " on " ^ c | None -> "") (one_line s.words)
+  | None -> Printf.sprintf "%s %s" (clock e.t) (one_line (Board_json.line (Event_types.event_to_json e)))
+
+(* A message on the board that is not an Event: told to the coordinator, so the writer's fault is seen and not lost. *)
+let unread_line ((e : Git.event), why) =
+  Printf.sprintf "%s unread: a message on the board is not an Event, so it cannot be handed over: %s" (clock e.t) (one_line why)
 
 let raw ?stdin w args =
   let r = Proc.run ?stdin "git" ("-C" :: w.project.repo :: args) in
@@ -50,21 +68,30 @@ let tip w =
 let have w sha = if Git.resolve w.project.repo sha <> None then Ok "" else git w [ "fetch"; "-q"; "--no-tags"; "origin"; board ]
 
 (* A receipt is a commit with the tree of the board as it is, so it can undo nothing. The push moves the board only
-   from the commit it was made on. If someone else was first, it is made again on theirs. *)
-let rec receipt ?(tries = 5) w (e : Git.event) =
-  let said = Printf.sprintf "%s has your message: %s" w.me (let t = text e in if String.length t > 60 then String.sub t 0 60 ^ "..." else t) in
-  let name = w.project.schematic.name in
-  let json = `Assoc [ ("agent", `String w.me); ("kind", `String "seen"); ("project", `String name); ("t", `Float (Float.round (Unix.gettimeofday ())));
-                      ("text", `String said); ("to", `String (Option.value e.agent ~default:"all")) ] in
+   from the commit it was made on. If someone else was first, it is made again on theirs. The event is the global type
+   Event's case seen, written by Board as every event is. *)
+let rec receipt ?(tries = 5) w (s : said) =
+  let t = one_line s.words in
+  let said = Printf.sprintf "%s has your message: %s" w.me (if String.length t > 60 then String.sub t 0 60 ^ "..." else t) in
+  let seen = Event_types.Seen { agent = w.me; text = said; to_ = Some s.from } in
+  let message = { Board.author = w.me; body = seen; say = Printf.sprintf "%s: %s" w.me said } in
   let* at = tip w in
   let* at = Option.to_result ~none:"the board is gone" at in
   let* _ = have w at in
-  let* made = git w [ "-c"; "user.name=" ^ w.me; "-c"; "user.email=" ^ w.me ^ "@p8.local"; "commit-tree"; at ^ "^{tree}"; "-p"; at;
-                      "-m"; Printf.sprintf "%s: %s: %s" name w.me said; "-m"; Jx.to_line json ] in
+  let* made = git ~stdin:(Board.text ~project:w.project.schematic.name ~now:(Unix.gettimeofday ()) message) w
+                [ "-c"; "user.name=" ^ w.me; "-c"; "user.email=" ^ w.me ^ "@p8.local"; "commit-tree"; at ^ "^{tree}"; "-p"; at ] in
   match if shared w then git w [ "push"; "-q"; "origin"; made ^ ":" ^ board ] else git w [ "update-ref"; board; made; at ] with
   | Ok _ -> Ok ()
-  | Error _ when tries > 1 -> receipt ~tries:(tries - 1) w e
+  | Error _ when tries > 1 -> receipt ~tries:(tries - 1) w s
   | Error why -> Error why
+
+(* What is handed over of one message, in the order it came: an Event for one of these names, or one that is not an
+   Event, told to the coordinator. *)
+let heard w (e : Git.event) =
+  match Event_types.event_of_json e.json with
+  | Ok typed when wanted w.names typed -> Some (line typed, said typed)
+  | Ok _ -> None
+  | Error why -> if List.mem "coordinator" w.names then Some (unread_line (e, why), None) else None
 
 let messages w now hand =
   match Git.resolve w.project.repo w.mark with
@@ -72,11 +99,11 @@ let messages w now hand =
   | last ->
       let* _ = have w now in
       let* found = match last with None -> Ok [] | Some last -> Git.events_since w.project.repo ~project:w.project.schematic.name ~since:last now in
-      let mine = List.filter (wanted w.names) found in
-      List.iter (fun e -> hand (line e)) mine;
+      let mine = List.filter_map (heard w) found in
+      List.iter (fun (l, _) -> hand l) mine;
       let* _ = git w [ "update-ref"; w.mark; now ] in
-      let unsaid e = match receipt w e with Ok () -> () | Error why -> prerr_endline ("p8b: no receipt was written: " ^ why) in
-      List.iter unsaid mine;
+      let unsaid s = match receipt w s with Ok () -> () | Error why -> prerr_endline ("p8b: no receipt was written: " ^ why) in
+      List.iter (fun (_, s) -> Option.iter unsaid s) mine;
       Ok (List.length mine)
 
 (* The founding cards as the Python tool knows them: all up to the acceptance, then the one that cuts the first cards. *)

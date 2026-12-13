@@ -1,11 +1,10 @@
-type message = { kind : string; agent : string option; card : string option; fields : (string * Jx.t) list; say : string }
+type message = { author : string; body : Event_types.event_body; say : string }
 type file = { path : string; contents : string }
 
 type follower = {
   path : string;
   write : parent:string option -> files:(string * string) list -> event:string -> (string, string) result;
 }
-type flash = { agent : string; card : string; t : float; step : int; of_ : int; note : string }
 
 module Agents = Map.Make (String)
 
@@ -15,14 +14,11 @@ let card_path ~(project : string) (card : string) : string = Printf.sprintf "%s/
 (* tools/p8lib/record stamps an event with round(time.time(), 3). *)
 let stamp (now : float) : float = Float.round (now *. 1000.) /. 1000.
 
-(* The event as tools/p8lib/record keeps it: its own fields over t, kind, project, agent and card. *)
-let event ~(project : string) (now : float) (m : message) : Jx.t =
-  let named k = Option.map (fun v -> (k, `String v)) in
-  let base = [ ("t", `Float (stamp now)); ("kind", `String m.kind); ("project", `String project) ] in
-  let all = base @ List.filter_map Fun.id [ named "agent" m.agent; named "card" m.card ] @ m.fields in
-  `Assoc (List.fold_left (fun acc (k, v) -> (k, v) :: List.remove_assoc k acc) [] all)
+let event_line ~(project : string) ~(now : float) (m : message) : string =
+  Board_json.line (Event_types.event_to_json { t = stamp now; project; body = m.body })
 
 let body ~(project : string) (m : message) (line : string) : string = Printf.sprintf "%s: %s\n\n%s\n" project m.say line
+let text ~(project : string) ~(now : float) (m : message) : string = body ~project m (event_line ~project ~now m)
 
 (* Each of a list through [f], or the first error. *)
 let each (f : 'a -> ('b, string) result) (xs : 'a list) : ('b list, string) result =
@@ -72,33 +68,33 @@ let write (dir : string) ~(files : file list) ~(guard : asked) ~(follow : follow
     (bool, string) result =
   let now = Unix.gettimeofday () in
   let* edits = put dir files in
-  let event = Board_json.line (event ~project now m) in
-  attempt dir ~guard ~follow ~edits ~ident:(Board_obj.ident (Option.value m.agent ~default:"p8") now) ~event (body ~project m event) 200
+  let event = event_line ~project ~now m in
+  attempt dir ~guard ~follow ~edits ~ident:(Board_obj.ident m.author now) ~event (body ~project m event) 200
 
 let record ?(files : file list = []) ?(guard : string option -> bool = fun _ -> true) ?(follow : follower list = []) (dir : string)
     ~(project : string) (m : message) : (bool, string) result =
   write dir ~files ~guard:(fun tip -> Ok (guard tip)) ~follow ~project m
 
-let json_at (dir : string) (hash : string) : (Jx.t, string) result =
+(* A blob of the board read into a global type, or what is wrong with it. *)
+let typed_at (dir : string) (read : Jx.t -> ('a, string) result) (hash : string) : ('a, string) result =
   let* text = Board_git.cat dir hash in
-  Result.map_error (fun e -> Printf.sprintf "the board blob %s is not JSON: %s" hash e) (Jx.parse text)
+  let* json = Result.map_error (fun e -> Printf.sprintf "the board blob %s is not JSON: %s" hash e) (Jx.parse text) in
+  Result.map_error (fun e -> Printf.sprintf "the board blob %s is not of its type: %s" hash e) (read json)
 
-let card_at (dir : string) ~(project : string) (card : string) : ((string * Jx.t) option, string) result =
+let read_card (dir : string) ~(project : string) (card : string) : ((string * Card_types.card) option, string) result =
   let* tip = Board_git.tip dir Board_git.board in
   let* found = Board_git.blob_at dir tip (card_path ~project card) in
-  match found with None -> Ok None | Some hash -> Result.map (fun j -> Some (hash, j)) (json_at dir hash)
-
-(* The one place a board that cannot be read reads as no card, because core/src/cli takes an option (need n-bfca4b). *)
-let read_card (dir : string) ~(project : string) (card : string) : ((string * Jx.t) option, string) result =
-  card_at dir ~project card
+  match found with
+  | None -> Ok None
+  | Some hash -> Result.map (fun c -> Some (hash, c)) (typed_at dir Card_types.card_of_json hash)
 
 (* The compare-and-swap of a claim: the guard holds only while the card is the blob it was read from. *)
-let write_card ?(guard : string option -> bool = fun _ -> true) ?(follow : follower list = []) (dir : string) ~(project : string) ~(card : string)
-    ~(blob : string option) (data : Jx.t) (m : message) : (bool, string) result =
-  let path = card_path ~project card in
+let write_card ?(guard : string option -> bool = fun _ -> true) ?(follow : follower list = []) (dir : string) ~(project : string) ~(blob : string option)
+    (card : Card_types.card) (m : message) : (bool, string) result =
+  let path = card_path ~project card.id in
   let unchanged tip = Result.map (fun now -> now = blob && guard tip) (Board_git.blob_at dir tip path) in
-  let files = [ { path; contents = Board_json.pretty data ^ "\n" } ] in
-  write dir ~files ~guard:unchanged ~follow ~project { m with card = Some card }
+  let files = [ { path; contents = Board_json.pretty (Card_types.card_to_json card) ^ "\n" } ] in
+  write dir ~files ~guard:unchanged ~follow ~project m
 
 (* A file of a board commit that lies directly in one folder and ends in .json: its name less the suffix, and its blob. *)
 type found = { stem : string; blob : string }
@@ -114,36 +110,19 @@ let json_files (dir : string) (commit : string option) ~(folder : string) : (fou
 
 let cards_at (dir : string) ~(project : string) (tip : string option) : (Jx.t list, string) result =
   let* found = json_files dir tip ~folder:(project ^ "/cards") in
-  each (fun f -> json_at dir f.blob) found
+  each (fun f -> typed_at dir Result.ok f.blob) found
 
-(* A flash as tools/p8lib/heliograph writes it, parsed once, the agent named by its file. One that lacks a field the
-   writer always writes is no flash. *)
-let flash_of (agent : string) (j : Jx.t) : flash option =
-  let ( let* ) = Option.bind in
-  let* card = Jx.str_opt j "card" in
-  let* t = Jx.float_opt j "t" in
-  let* step = Jx.int_opt j "step" in
-  let* of_ = Jx.int_opt j "of" in
-  let* note = Jx.str_opt j "note" in
-  Some { agent; card; t; step; of_; note }
+let newest (by : Flash_types.flash Agents.t) (f : Flash_types.flash) : Flash_types.flash Agents.t =
+  Agents.update f.agent (function Some (had : Flash_types.flash) when had.t >= f.t -> Some had | _ -> Some f) by
 
-let newest (by : flash Agents.t) (f : flash) : flash Agents.t =
-  Agents.update f.agent (function Some had when had.t >= f.t -> Some had | _ -> Some f) by
-
-let flashes_at (dir : string) ~(project : string) (ref : string) : (flash list, string) result =
+let flashes_at (dir : string) ~(project : string) (ref : string) : (Flash_types.flash list, string) result =
   let* tip = Board_git.tip dir ref in
   let* found = json_files dir tip ~folder:project in
-  let* read = each (fun f -> Result.map (fun j -> flash_of f.stem j) (json_at dir f.blob)) found in
-  Ok (List.filter_map Fun.id read)
+  each (fun f -> typed_at dir Flash_types.flash_of_json f.blob) found
 
-let latest_flashes (dir : string) ~(project : string) : (flash list, string) result =
+let latest_flashes (dir : string) ~(project : string) : (Flash_types.flash list, string) result =
   let* theirs = flashes_at dir ~project Board_git.signal_remote in
   let* mine = flashes_at dir ~project Board_git.signal in
   Ok (List.map snd (Agents.bindings (List.fold_left newest Agents.empty (theirs @ mine))))
 
-let flash_json (f : flash) : Jx.t =
-  `Assoc [ ("agent", `String f.agent); ("card", `String f.card); ("note", `String f.note); ("of", `Int f.of_); ("step", `Int f.step); ("t", `Float f.t) ]
-
-let flashes (dir : string) ~(project : string) : (Jx.t list, string) result =
-  Result.map (List.map flash_json) (latest_flashes dir ~project)
 let sync : string -> (string list, string) result = Board_sync.sync

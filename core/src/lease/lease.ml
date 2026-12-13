@@ -1,6 +1,6 @@
 type hold = { module_ : string; card : string; holder : string }
 
-type seen = { events : Git.event list; flashes : Jx.t list; worked : (string * float) list; carried : string list }
+type seen = { events : Git.event list; flashes : Flash_types.flash list; worked : (string * float) list; carried : string list }
 
 type outcome = Handed_back | Closed
 
@@ -16,8 +16,8 @@ let holds_of (c : Jx.t) : hold list =
 let holds (cards : Jx.t list) : hold list =
   List.concat_map holds_of cards |> List.sort (fun a b -> compare (a.card, a.module_) (b.card, b.module_))
 
-let flash_time (holder : string) (card : string) (f : Jx.t) : float option =
-  if Jx.str_opt f "agent" = Some holder && Jx.str_opt f "card" = Some card then Jx.float_opt f "t" else None
+let flash_time (holder : string) (card : string) (f : Flash_types.flash) : float option =
+  if f.agent = holder && f.card = card then Some f.t else None
 
 let last_heard (seen : seen) ~(holder : string) ~(card : string) : float option =
   let said = List.filter_map (fun (e : Git.event) -> if e.agent = Some holder && e.card = Some card then Some e.t else None) seen.events in
