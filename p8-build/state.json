@@ -4,7 +4,7 @@
    "agent": "Zoe",
    "card": "contract-deltas-with-stubs",
    "claimed": 1797201840.617,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "machine": 3.1,
    "minutes_in_hand": 0.8,
    "minutes_left": null,
@@ -30,9 +30,9 @@
    "agent": "Rhea",
    "card": "the-dynamics-read-every-event",
    "claimed": 1797200398.382,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "machine": 1.2,
-   "minutes_in_hand": 24.8,
+   "minutes_in_hand": 24.9,
    "minutes_left": null,
    "module": "dynamics",
    "note": "waiting for what it was refused",
@@ -47,7 +47,7 @@
     "tool-delivery",
     "process"
    ],
-   "worked": 23.6
+   "worked": 23.7
   }
  ],
  "faults": [
@@ -83,7 +83,7 @@
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 255 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 309 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 123 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 120 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 121 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 330 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 275 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 275 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
@@ -96,7 +96,7 @@
  ],
  "needs_unclaimed": {
   "count": 37,
-  "oldest_minutes": 330.2
+  "oldest_minutes": 330.3
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -125,7 +125,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 541.0,
+   "last_sign_minutes_ago": 541.1,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -201,7 +201,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 592.0,
+   "last_sign_minutes_ago": 592.1,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -214,7 +214,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 311.5,
+   "last_sign_minutes_ago": 311.6,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -227,7 +227,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 334.2,
+   "last_sign_minutes_ago": 334.3,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -253,7 +253,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 159.6,
+   "last_sign_minutes_ago": 159.7,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -266,7 +266,7 @@
    "cards": [
     "the-dynamics-read-every-event"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "reason": null,
    "role": null,
    "started": null,
@@ -279,7 +279,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 526.8,
+   "last_sign_minutes_ago": 526.9,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -290,7 +290,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 52.3,
+   "last_sign_minutes_ago": 52.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -327,7 +327,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 81.0,
+   "last_sign_minutes_ago": 81.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -351,7 +351,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 492.0,
+   "last_sign_minutes_ago": 492.1,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -364,7 +364,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 502.7,
+   "last_sign_minutes_ago": 502.8,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -390,7 +390,7 @@
    "cards": [
     "contract-deltas-with-stubs"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -407,6 +407,6 @@
   "Rhea",
   "Zoe"
  ],
- "written": 1797201886.6,
- "written_at": "2026-12-13 22:44:46 UTC"
+ "written": 1797201890.5,
+ "written_at": "2026-12-13 22:44:50 UTC"
 }
