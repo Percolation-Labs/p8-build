@@ -1799,6 +1799,18 @@
     "tool-claim"
    ],
    "accept": "an agent stopped (killed) during verification leaves either no commit on the trunk or a commit with its event on the board, never a commit with no event, shown by killing a commit mid-verify in a scratch project; p8 done refuses a card whose commit has no verified event on the record; p8 status names a trunk commit with no event as a fault line; the dynamics stage still fits the card lifecycle"
+  },
+  {
+   "id": "installed-p8-claims",
+   "module": "tool-claim",
+   "title": "an installed p8 claims, extends and says as the repository does, on the Python versions the runners use, and a delivery is refused until the packed release's acceptance passes",
+   "surface": [
+    "tool-claim",
+    "cli",
+    "tool-heliograph",
+    "ci"
+   ],
+   "accept": "core/ci/release.sh pack dist, release.sh sums dist, then core/ci/acceptance.sh dist gives 14 of 14 at the delivered head; p8 say note --agent Ada --to Bob 'words' works on Python 3.12 (Ubuntu 24.04's) and 3.13; p8b finds the tool's state writer through the interpreter and p8.py that called it, never a path built from the repository root; p8 pr runs the packed acceptance (or refuses to deliver without it) so this cannot be missed again"
   }
  ]
 }
