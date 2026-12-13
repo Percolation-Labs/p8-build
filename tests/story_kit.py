@@ -3,6 +3,9 @@ import atexit, contextlib, io, json, os, runpy, shutil, subprocess, sys, tempfil
 from typing import Callable
 
 P8 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "p8.py")
+# The stories bring their own Git identity, over whatever the machine has or lacks: a runner has none, and p8 init commits as the person.
+os.environ.update(GIT_CONFIG_COUNT="2", GIT_CONFIG_KEY_0="user.name", GIT_CONFIG_VALUE_0="design", GIT_CONFIG_KEY_1="user.email",
+                  GIT_CONFIG_VALUE_1="design@p8.local")
 ENV = {k: v for k, v in os.environ.items() if k != "P8_OFFLINE"}  # the stories need a board that syncs
 PREPARED: dict[tuple[str, bool], str] = {}  # the prepared project of each kind, by its modules and whether it has an origin
 ADR = "## Context\nc\n## Decision\nd\n## Consequences\n%s\n## Alternatives rejected\nf\n"
@@ -60,6 +63,7 @@ def prepared(modules: str, origin: bool) -> str:
         git(a, "add", "-A"); git(a, "commit", "-q", "-m", "design")
         if origin:
             git(there, "init", "-q", "--bare", "-b", "main", os.path.join(there, "origin.git"))
+            git(os.path.join(there, "origin.git"), "config", "receive.autogc", "false")  # origin's own housekeeping is no start of p8's
             git(a, "remote", "add", "origin", os.path.join(there, "origin.git")); git(a, "push", "-q", "origin", "main")
     return PREPARED[key]
 
