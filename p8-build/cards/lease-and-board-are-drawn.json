@@ -1,7 +1,8 @@
 {
  "accept": "p8 check passes with modules lease and board drawn, each with its home and arrows, and dune build --root core builds lease.mli and board.mli with stub .ml files that the builders of each side can code against",
  "extended": [
-  "lease"
+  "lease",
+  "board"
  ],
  "id": "lease-and-board-are-drawn",
  "module": "process",
@@ -10,7 +11,8 @@
  "surface": [
   "process",
   "core",
-  "lease"
+  "lease",
+  "board"
  ],
  "title": "the core draws a lease module and a board module, and their two contracts are published as .mli files"
 }
