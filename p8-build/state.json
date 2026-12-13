@@ -4,9 +4,9 @@
    "agent": "Lux",
    "card": "a-quiet-holder-is-stopped",
    "claimed": 1797191387.828,
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 1.1,
    "machine": 0.0,
-   "minutes_in_hand": 2.1,
+   "minutes_in_hand": 2.2,
    "minutes_left": null,
    "module": "lease",
    "note": "at work: p8 open",
@@ -25,13 +25,13 @@
     "site",
     "tool-export"
    ],
-   "worked": 2.1
+   "worked": 2.2
   },
   {
    "agent": "Wren",
    "card": "an-open-starts-from-the-trunk",
    "claimed": 1797190872.945,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "machine": 0.0,
    "minutes_in_hand": 10.7,
    "minutes_left": null,
@@ -53,9 +53,9 @@
    "agent": "Wren",
    "card": "derived-files-are-never-held",
    "claimed": 1797190642.027,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "machine": 3.1,
-   "minutes_in_hand": 14.5,
+   "minutes_in_hand": 14.6,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "waiting on Quin's scenario contract (to 20:00); files ready in scratch",
@@ -78,7 +78,7 @@
    "agent": "Quin",
    "card": "nightly-scenarios",
    "claimed": 1797191311.086,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
    "minutes_in_hand": 3.4,
    "minutes_left": null,
@@ -107,7 +107,7 @@
   "fault line: 1 need on .p8/config.json, in the module process, which nobody holds, unclaimed for 99 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 75 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, leased by Lux on card a-quiet-holder-is-stopped, unclaimed for 137 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
-  "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card a-quiet-holder-is-stopped (Lux) works, unclaimed for 102 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
+  "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card a-quiet-holder-is-stopped (Lux) works, unclaimed for 103 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, leased by Wren on card derived-files-are-never-held, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 149 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 149 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
@@ -128,7 +128,7 @@
  ],
  "needs_unclaimed": {
   "count": 26,
-  "oldest_minutes": 157.3
+  "oldest_minutes": 157.4
  },
  "open_unheld": [
   "every-machine-check-is-seen-to-fail",
@@ -158,7 +158,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 149.4,
+   "last_sign_minutes_ago": 149.5,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -184,7 +184,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 384.8,
+   "last_sign_minutes_ago": 384.9,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -197,7 +197,7 @@
    "cards": [
     "a-quiet-holder-is-stopped"
    ],
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 1.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -223,7 +223,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 219.9,
+   "last_sign_minutes_ago": 220.0,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -236,7 +236,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 419.1,
+   "last_sign_minutes_ago": 419.2,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -262,7 +262,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 161.3,
+   "last_sign_minutes_ago": 161.4,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -288,7 +288,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -312,7 +312,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 61.7,
+   "last_sign_minutes_ago": 61.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -325,7 +325,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 343.7,
+   "last_sign_minutes_ago": 343.8,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -336,7 +336,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 158.8,
+   "last_sign_minutes_ago": 158.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -400,7 +400,7 @@
     "an-open-starts-from-the-trunk",
     "derived-files-are-never-held"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -413,7 +413,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 311.3,
+   "last_sign_minutes_ago": 311.4,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -431,6 +431,6 @@
   "Quin",
   "Wren"
  ],
- "written": 1797191514.7,
- "written_at": "2026-12-13 19:51:54 UTC"
+ "written": 1797191517.7,
+ "written_at": "2026-12-13 19:51:57 UTC"
 }
