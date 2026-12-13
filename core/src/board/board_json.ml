@@ -77,9 +77,9 @@ let scalar (v : Jx.t) =
 (* [indent] is none for one line, else the depth and the step. *)
 let rec value b (indent : (int * int) option) (v : Jx.t) =
   match v with
-  | `String s | `Variant (s, _) -> string b s
+  | `String s -> string b s
   | `Assoc kv -> items b indent '{' '}' (List.map (fun (k, x) -> (Some k, x)) (sorted kv))
-  | `List l | `Tuple l -> items b indent '[' ']' (List.map (fun x -> (None, x)) l)
+  | `List l -> items b indent '[' ']' (List.map (fun x -> (None, x)) l)
   | v -> Buffer.add_string b (scalar v)
 
 and sorted kv = List.stable_sort (fun (a, _) (c, _) -> compare a c) kv
