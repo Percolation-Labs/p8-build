@@ -6,7 +6,7 @@
    "claimed": 1797182571.409,
    "last_sign_minutes_ago": 0.2,
    "machine": 2.0,
-   "minutes_in_hand": 34.5,
+   "minutes_in_hand": 34.6,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "Python side: open leases via p8b, commit/drop release, put asks contract lease on a broken signature, jurisdiction holds files; updating stories",
@@ -25,7 +25,7 @@
     "tool-jurisdiction",
     "watch"
    ],
-   "worked": 32.5
+   "worked": 32.6
   },
   {
    "agent": "Lux",
@@ -56,7 +56,7 @@
    "claimed": 1797182900.988,
    "last_sign_minutes_ago": 5.7,
    "machine": 1.1,
-   "minutes_in_hand": 29.0,
+   "minutes_in_hand": 29.1,
    "minutes_left": null,
    "module": "test",
    "note": "harness committed; writing S2-S27",
@@ -82,9 +82,9 @@
    "agent": "Ivo",
    "card": "commit-in-seconds",
    "claimed": 1797184304.443,
-   "last_sign_minutes_ago": 1.1,
+   "last_sign_minutes_ago": 0.0,
    "machine": 3.3,
-   "minutes_in_hand": 5.6,
+   "minutes_in_hand": 5.7,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "tracing probe done in scratch; n-cb935a: a story that runs p8b owed by the modules p8b is built from",
@@ -119,8 +119,8 @@
   "fault line: 1 need on tools/p8lib/delivery/surface.py, held by Ivo on card commit-in-seconds, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, held by Ivo on card commit-in-seconds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, held by Quin on card agents-are-measured-in-scenarios, unclaimed for 18 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Ivo on card commit-in-seconds, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, held by Ivo on card commit-in-seconds, unclaimed for 34 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Quin on card agents-are-measured-in-scenarios, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, held by Vale on card a-lease-holds-files, unclaimed for 34 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
   "fault line: 6 agents are working and this machine can serve 2. Every wall-clock figure is 6/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
@@ -144,7 +144,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 253.6,
+   "last_sign_minutes_ago": 253.7,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -181,7 +181,7 @@
    "cards": [
     "commit-in-seconds"
    ],
-   "last_sign_minutes_ago": 1.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -259,7 +259,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 24.1,
+   "last_sign_minutes_ago": 24.2,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -311,7 +311,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 239.4,
+   "last_sign_minutes_ago": 239.5,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -385,7 +385,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 204.6,
+   "last_sign_minutes_ago": 204.7,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -398,7 +398,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 215.3,
+   "last_sign_minutes_ago": 215.4,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -432,6 +432,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797184642.6,
- "written_at": "2026-12-13 17:57:22 UTC"
+ "written": 1797184644.9,
+ "written_at": "2026-12-13 17:57:24 UTC"
 }
