@@ -41,6 +41,10 @@ refused() { [ "$rc" -ne 0 ] || no "$1"; }                          # the command
 has() { echo "$o" | grep -q -- "$1" || no "$2"; }
 now() { python3 -c 'import time; print(time.time())'; }
 sha256() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d" " -f1; else shasum -a 256 "$1" | cut -d" " -f1; fi; }
+# An agent edits a copy and puts it. copy <machine> <card> <agent> <path>: open the file and say where its copy is.
+# put <machine> <card> <agent>: bring every finished copy of the card into the shared folder.
+copy() { "$1" p8 open "$2" "$4" --agent "$3" 2>/dev/null | sed -n '1s|^[^/]*/|/|p'; }
+put() { r "$1" p8 put "$2" --agent "$3"; want "$3 could not put the files of $2"; }
 since() { echo "$1 $(now)" | awk '{ printf "%.1f", $2 - $1 }'; }
 py() { printf '"""%s"""\n' "$1"; shift; printf '%s\n' "$@"; }      # a small Python file: its docstring, then its lines
 
@@ -173,14 +177,14 @@ left_alone() {
   [ -z "$(A git diff --cached --name-only)" ] || no "$1: files were left staged in the shared folder"
   grep -q "$3" "$a/$2" || no "$1: the agent's own work was changed under them"
 }
-mkdir -p "$a/shop/store/_impl"
-py "The store." "def build() -> int:" "    return 1" > "$a/shop/store/_impl/__init__.py"
+py "The store." "def build() -> int:" "    return 1" > "$(copy A store Ada shop/store/_impl/__init__.py)"
+put A store Ada
 r A p8 commit store --agent Ada -m "store: build answers one" --clauses STO-0; want "a commit inside the box was refused"
 r A git log -1 --format=%B; has "^Card: store" "the commit does not name its card"; has "^Agent: Ada" "the commit does not name its agent"
 
 # The half that needs no build: a file outside the surface, which the check sees by reading the schematic.
 head="$(A git rev-parse HEAD)"
-echo "# Ada was here" >> "$a/shop/app.py"; echo "# a second line" >> "$a/shop/store/_impl/__init__.py"
+echo "# Ada was here" >> "$a/shop/app.py"; echo "# a second line" >> "$(copy A store Ada shop/store/_impl/__init__.py)"; put A store Ada
 r A p8 commit store --agent Ada -m "store: a second line"; has "shop/app.py" "the tool said nothing about shop/app.py, outside the box"
 A git log --format= --name-only "$design..HEAD" | grep -q '^shop/app.py$' && no "shop/app.py, outside Ada's box, was committed"
 left_alone "a file outside the surface" shop/store/_impl/__init__.py "a second line"
@@ -190,12 +194,14 @@ A git checkout -q -- shop/app.py; r A p8 commit store --agent Ada -m "store: a s
 # commit carries it. Nothing in the code or the schematic says so, and the tests pass where the file is.
 head="$(A git rev-parse HEAD)"
 mkdir -p "$a/data"; echo 2 > "$a/data/count.txt"
-py "The store." "def build() -> int:" '    with open("data/count.txt") as f:' "        return int(f.read())" > "$a/shop/store/_impl/__init__.py"
-py "Tests of the store." "from tests.util import real" "" "" "def test_store_counts_what_the_project_holds() -> None:" '    """STO-0: store exposes build()."""' '    assert real("store")() == 2' > "$a/tests/store/test_count.py"
+py "The store." "def build() -> int:" '    with open("data/count.txt") as f:' "        return int(f.read())" > "$(copy A store Ada shop/store/_impl/__init__.py)"
+py "Tests of the store." "from tests.util import real" "" "" "def test_store_counts_what_the_project_holds() -> None:" '    """STO-0: store exposes build()."""' '    assert real("store")() == 2' > "$(copy A store Ada tests/store/test_count.py)"
+put A store Ada
 r A p8 test store --agent Ada; want "the store does not pass in the shared folder, so a clean copy would prove nothing"
 r A p8 commit store --agent Ada -m "store: the count comes from a file of the project" --clauses STO-0 --leave-unowned
 has "not verified" "the tool did not say the committed work was not verified: $(said)"
 left_alone "a fault only a clean copy can find" shop/store/_impl/__init__.py "data/count.txt"
+A p8 drop store shop/store/_impl/__init__.py tests/store/test_count.py --agent Ada >/dev/null 2>&1   # the refused commit left them open
 rm -rf "$a/data" "$a/tests/store/test_count.py"; A git reset -q; A git checkout -q -- shop/store/_impl/__init__.py
 line 5 "a commit inside the surface stands, and one that cannot stand leaves nothing committed, HEAD where it was and the work intact, whether the fault needed a build to find or not"
 
@@ -210,7 +216,8 @@ card="$(echo "$o" | sed -n 's/^opened card \([^ ]*\) .*/\1/p')"; [ -n "$card" ] 
 both; r B p8 board; has "^$card " "the card opened for the need is not on the other machine's board"
 r A p8 claim "$card" --agent Dex; want "Dex could not claim the card $card"
 py "Contract for Store. The design stage writes this file. Agents read it and never change it." "from typing import Protocol" "" "" \
-  "class Store(Protocol):" '    """What the store offers."""' "" "    def count(self) -> int:" '        """How many items are held."""' "        ..." > "$a/shop/store/interface.py"
+  "class Store(Protocol):" '    """What the store offers."""' "" "    def count(self) -> int:" '        """How many items are held."""' "        ..." > "$(copy A "$card" Dex shop/store/interface.py)"
+put A "$card" Dex
 r A p8 commit "$card" --agent Dex -m "contracts: the store counts its items
 
 Clause: STO-1: count answers the number of items held
