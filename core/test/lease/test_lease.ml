@@ -44,6 +44,13 @@ let () =
     (ask ~seen:{ seen with flashes = [ flash ] } [ "tool"; "tool-stories" ] = Lease.Refused [ (hold "tool", Some 24.); (hold "tool-stories", Some 24.) ]);
   check "LSE-4 a holder never heard from on its card is refused with no minutes, because its lease has not started to run"
     (ask ~seen:{ seen with events = List.filter (fun (e : Git.event) -> e.agent <> Some "Joss") events } [ "ci" ] = Lease.Refused [ (hold "ci", None) ]);
+  let step minutes ago =
+    event (Printf.sprintf {|"agent": "Joss", "card": %S, "kind": "progress", "minutes": %d|} joss_card minutes) (now -. (ago *. 60.))
+  in
+  let declaring s = { seen with events = events @ [ s ] } in
+  check "LSE-6 a holder that declared a 40-minute step 30 minutes ago is refused with the 10 left of it; one that declared 500 minutes two hours ago is held only to the cap and taken"
+    (ask ~seen:(declaring (step 40 30.)) [ "ci" ] = Lease.Refused [ (hold "ci", Some 10.) ]
+    && ask ~seen:(declaring (step 500 120.)) [ "ci" ] = Lease.Taken_over [ (hold "ci", Lease.Closed) ]);
   check "LSE-1 a card's own holds never stand in its way, and modules nobody holds are granted"
     (ask ~card:joss_card [ "ci"; "tool-stories"; "nobody-holds-this" ] = Lease.Granted);
   finish ()
