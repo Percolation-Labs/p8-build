@@ -67,24 +67,6 @@ let refusal seen ~now ((h : Lease.hold), left) =
   in
   sprintf "occupied: the module %s is held by %s on card %s, %s.%s A module has one holder at a time. %s" h.module_ h.holder h.card ago stepped runs
 
-(* The board as one ask sees it. The trunk's Card lines are read under the project's own folder, as p8 done reads them. *)
-let carried (p : Project.t) =
-  let args = [ "log"; "--format=%(trailers:key=Card,valueonly)"; "--"; "." ] in
-  let r = Git.git p.root args in
-  if r.code <> 0 then Error (sprintf "git %s in %s failed: %s" (String.concat " " args) p.root (String.trim r.err))
-  else Ok (List.sort_uniq compare (List.filter (( <> ) "") (List.map String.trim (String.split_on_char '\n' r.out))))
-
-(* Board and Git are given the top of the repository, because the board is one branch of the whole repository. A board,
-   a signal branch or a trunk Git cannot read is an error, so it is never taken for one on which nobody holds anything
-   or every holder is silent. *)
-let read_board (p : Project.t) worked =
-  let project = p.schematic.name in
-  let* events = Git.read_events p.repo ~project in
-  let* cards = Git.read_board_cards p.repo ~project in
-  let* flashes = Board.latest_flashes p.repo ~project in
-  let* carried = carried p in
-  Ok ({ Lease.events; flashes; worked; carried }, Lease.holds cards)
-
 let message (a : ask) body say = { Board.author = a.agent; body; say }
 (* The state file every board commit carries, written by the tool that asked, its one writer: [<tool> state-file].
    The tool is the command it named, word for word, such as its interpreter and its p8.py. *)
@@ -101,11 +83,6 @@ let follow (p : Project.t) (a : ask) =
   | tool :: words -> [ { Board.path = p.schematic.name ^ "/state.json"; write = state_file tool words } ]
 
 let warn = function Ok _ -> () | Error e -> prerr_endline ("p8b: " ^ e)
-
-let sync (p : Project.t) =
-  match Board.sync p.repo with
-  | Ok dropped -> List.iter (fun s -> print_endline ("dropped on sync, origin had changed what it wrote first: " ^ s)) dropped
-  | Error e -> prerr_endline ("p8b: origin could not be reached, so this works on the local board: " ^ e)
 
 (* What a card whose lease ran out carries about it: the global type Handback, as a hand-back writes it (parking.py). *)
 let back (a : ask) (seen : Lease.seen) ~now ~term (h : Lease.hold) outcome : Card_types.handback =
@@ -176,8 +153,9 @@ let refused (a : ask) ((h : Lease.hold), left) =
 
 let refuse (p : Project.t) a seen ~now held =
   (match held with first :: _ -> warn (Board.record ~follow:(follow p a) p.repo ~project:p.schematic.name (refused a first)) | [] -> ());
-  sync p;
+  let ground = Ground.sync p ~state_by:a.state_by in
   List.iter (fun x -> print_endline (refusal seen ~now x)) held;
+  Ground.written_on ground;
   print_endline (sprintf "nothing was taken. Ask for what you need in it: p8 need <path> --agent %s --why \"...\"" a.agent);
   3
 
@@ -232,7 +210,8 @@ let grant (p : Project.t) a (blob, c) ~wanted ~now =
 
 (* After the write and a sync, another device may have claimed the card first: then this claim was dropped. *)
 let settle (p : Project.t) a =
-  sync p;
+  let ground = Ground.sync p ~state_by:a.state_by in
+  Ground.written_on ground;
   match (a.module_, Board.read_card p.repo ~project:p.schematic.name a.card) with
   | _, Error e -> prerr_endline ("p8b: the ask was written, but the board could not be read back to confirm it: " ^ e); 1
   | Some m, Ok _ -> print_endline (sprintf "extended %s into the module %s." a.card m); 0
@@ -255,7 +234,7 @@ let rec attempt (p : Project.t) a ~tries =
 and decide p a (blob, c) ~tries =
   let now = Unix.gettimeofday () and term = term p.config.raw_config in
   let wanted = asked a c in
-  match read_board p a.worked with
+  match Ground.read_board p a.worked with
   | Error e -> prerr_endline ("p8b: could not read the board, so no lease was decided and nothing was taken: " ^ e); 1
   | Ok (seen, holds) -> (
       match Lease.ask ~step_cap_minutes:(step_cap p.config.raw_config ~term) ~now ~term_minutes:term seen ~holds ~card:a.card ~modules:wanted with
@@ -271,5 +250,7 @@ and written p a ~tries = function
   | Error e -> prerr_endline ("p8b: " ^ e); 1
 
 let run p a =
-  sync p;
-  attempt p a ~tries:20
+  let ground = Ground.sync p ~state_by:a.state_by in
+  let code = attempt p a ~tries:20 in
+  Ground.decided_on ground;
+  code
