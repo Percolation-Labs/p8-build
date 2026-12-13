@@ -1,12 +1,32 @@
 {
  "agents": [
   {
+   "agent": "Tess",
+   "card": "board-reads-as-types",
+   "claimed": 1797164340.436,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "board",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.7,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "board"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "Sol",
    "card": "claim-and-extend-through-the-core",
    "claimed": 1797163370.904,
-   "last_sign_minutes_ago": 0.6,
+   "last_sign_minutes_ago": 0.7,
    "machine": 1.0,
-   "minutes_in_hand": 16.0,
+   "minutes_in_hand": 16.2,
    "minutes_left": null,
    "module": "cli",
    "note": "committing the join (verify running)",
@@ -19,7 +39,7 @@
     "cli",
     "tool-claim"
    ],
-   "worked": 15.0
+   "worked": 15.2
   },
   {
    "agent": "Toby",
@@ -27,7 +47,7 @@
    "claimed": 1797164316.752,
    "last_sign_minutes_ago": 0.2,
    "machine": 0.0,
-   "minutes_in_hand": 0.2,
+   "minutes_in_hand": 0.4,
    "minutes_left": null,
    "module": "skills",
    "note": null,
@@ -41,13 +61,13 @@
     "core",
     "ci"
    ],
-   "worked": 0.2
+   "worked": 0.4
   },
   {
    "agent": "Ines",
    "card": "silence-is-a-state",
    "machine": 1.6,
-   "minutes_ago": 0.7,
+   "minutes_ago": 0.8,
    "minutes_in_hand": 5.6,
    "staffed": 6.4,
    "state": "finished",
@@ -57,7 +77,7 @@
    "agent": "Oren",
    "card": "an-idle-card-wakes-the-coordinator",
    "machine": 0.7,
-   "minutes_ago": 4.0,
+   "minutes_ago": 4.2,
    "minutes_in_hand": 7.6,
    "staffed": 1.0,
    "state": "finished",
@@ -67,7 +87,7 @@
    "agent": "Pia",
    "card": "board-written-from-ocaml",
    "machine": 1.0,
-   "minutes_ago": 9.3,
+   "minutes_ago": 9.4,
    "minutes_in_hand": 6.7,
    "staffed": 0.7,
    "state": "finished",
@@ -75,35 +95,34 @@
   }
  ],
  "faults": [
-  "fault line: the card claim-and-extend-through-the-core has been in the hands of Sol for 15 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card claim-and-extend-through-the-core has been in the hands of Sol for 16 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card board-reads-as-types is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 829 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 830 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 798 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 77 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 780 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
-  "fault line: 1 need on core/src/board/board.mli, in the module board, which nobody holds, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by Sol. Take it: p8 take core/src/board/board.mli --agent <you>",
+  "fault line: 1 need on core/src/board/board.mli, held by Tess on card board-reads-as-types, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by Sol. Take it: p8 take core/src/board/board.mli --agent <you>",
   "fault line: 2 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 798 minutes, past the 10 of flow.card_minutes. Asked by Joss, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 834 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 1 need on tools/p8_init.py, in the module tool, which nobody holds, unclaimed for 802 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 790 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Sol on card claim-and-extend-through-the-core, unclaimed for 784 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 791 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Sol on card claim-and-extend-through-the-core, unclaimed for 785 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 802 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, in the module tool-delivery, which nobody holds, unclaimed for 74 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 823 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 798 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 787 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
+  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 788 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
+  "fault line: 3 agents are working and this machine can serve 2. Every wall-clock figure is 3/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 20,
-  "oldest_minutes": 834.8
+  "oldest_minutes": 835.0
  },
  "open_unheld": [
   "a-default-matches-its-skill",
-  "board-reads-as-types",
   "install-without-a-version",
   "mac-acceptance",
   "ocaml-standards",
@@ -123,8 +142,9 @@
  },
  "working": [
   "Sol",
+  "Tess",
   "Toby"
  ],
- "written": 1797164330.4,
- "written_at": "2026-12-13 12:18:50 UTC"
+ "written": 1797164340.4,
+ "written_at": "2026-12-13 12:19:00 UTC"
 }
