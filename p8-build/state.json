@@ -4,9 +4,9 @@
    "agent": "Joss",
    "card": "one-count-of-the-founding-cards",
    "claimed": 1797116085.121,
-   "last_sign_minutes_ago": 292.3,
+   "last_sign_minutes_ago": 292.4,
    "machine": 223.7,
-   "minutes_in_hand": 717.8,
+   "minutes_in_hand": 717.9,
    "minutes_left": null,
    "module": "ci",
    "note": "patches for all four tool cards are written and tested in a clone; waiting for tool-stories, held by Vera",
@@ -20,36 +20,36 @@
     "tool",
     "tool-stories"
    ],
-   "worked": 494.2
+   "worked": 494.3
   },
   {
    "agent": "Mona",
    "card": "the-board-folds-what-is-finished",
    "claimed": 1797159136.484,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 0.3,
+   "minutes_in_hand": 0.4,
    "minutes_left": null,
    "module": "tool-claim",
    "note": null,
    "of": null,
-   "reason": null,
+   "reason": "the module ci is held by Joss",
    "staffed": 893.2,
-   "state": "working",
+   "state": "blocked",
    "step": null,
    "surface": [
     "tool-claim",
     "tool-cli"
    ],
-   "worked": 0.3
+   "worked": 0.4
   },
   {
    "agent": "Kit",
    "card": "the-budget-is-really-load-proof",
    "claimed": 1797117153.384,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 305.0,
-   "minutes_in_hand": 700.0,
+   "minutes_in_hand": 700.1,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "commit waits in the queue; the first try failed only because the machine slept during a test",
@@ -61,7 +61,7 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 395.0
+   "worked": 395.1
   }
  ],
  "faults": [
@@ -76,7 +76,7 @@
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 743 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/rules.json, in the module process, which nobody holds, unclaimed for 1041 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 4 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 947 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Mona, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 693 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
+  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 694 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/ci/acceptance-work.sh, held by Joss on card one-count-of-the-founding-cards, unclaimed for 711 minutes, past the 10 of flow.card_minutes. Asked by Mona. Take it: p8 take core/ci/acceptance-work.sh --agent <you>",
   "fault line: 4 needs on tests/test_tool_story.py, held by Joss on card one-count-of-the-founding-cards, unclaimed for 883 minutes, past the 10 of flow.card_minutes. Asked by Joss, Mona, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, held by Joss on card one-count-of-the-founding-cards, unclaimed for 748 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
@@ -94,7 +94,7 @@
  ],
  "needs_unclaimed": {
   "count": 34,
-  "oldest_minutes": 1146.4
+  "oldest_minutes": 1146.5
  },
  "open_unheld": [
   "a-clause-names-its-test",
@@ -123,9 +123,8 @@
   "subject": "tool-delivery: the cost of a verification is stated for the machine at rest, so another agent's work refuses nobody"
  },
  "working": [
-  "Kit",
-  "Mona"
+  "Kit"
  ],
- "written": 1797159154.3,
- "written_at": "2026-12-13 10:52:34 UTC"
+ "written": 1797159161.4,
+ "written_at": "2026-12-13 10:52:41 UTC"
 }
