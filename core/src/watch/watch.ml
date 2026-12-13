@@ -30,7 +30,8 @@ let git w args =
   let r = Git.git w.project.repo args in
   if r.code = 0 then Ok (String.trim r.out) else Error (String.trim (if r.err = "" then "git " ^ List.hd args ^ " failed" else r.err))
 
-let shared w = Sys.getenv_opt "P8_OFFLINE" = None && Result.is_ok (git w [ "remote"; "get-url"; "origin" ])
+(* An empty P8_OFFLINE counts as not set, as it does in the Python tool. *)
+let shared w = Option.value (Sys.getenv_opt "P8_OFFLINE") ~default:"" = "" && Result.is_ok (git w [ "remote"; "get-url"; "origin" ])
 
 (* Where the board is now: on origin, or here in a project that has none. None when there is no board yet. *)
 let tip w =
