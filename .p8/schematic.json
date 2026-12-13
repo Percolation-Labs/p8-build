@@ -1881,18 +1881,6 @@
    "accept": "strace-counted process starts per command (claim, put, commit with --no-verify, say, board) before and after, quoted; each command fetches origin at most once; board pushes start no pre-push hook Python and no git maintenance; the transaction story's 949 starts fall by at least half; every story still passes with p8b on the PATH"
   },
   {
-   "id": "stories-declare-what-they-cover",
-   "module": "tool-delivery",
-   "title": "each story declares the modules it exercises, the check compares that with what the story really calls, and the surface reads coverage from the stories instead of the drawing",
-   "surface": [
-    "tool-delivery",
-    "tool-stories",
-    "tool-check",
-    "process"
-   ],
-   "accept": "every story file states the modules it covers in one line at its top; p8 check names a story that calls into a module it did not declare (shown by planting one); a commit's and a delivery's owed stories are read from those declarations, so the tool-stories arrows that loosened imports can go; the GIT-10 story is still owed by a delivery touching tool-claim; the whole suite passes with p8b on PATH"
-  },
-  {
    "id": "pushes-have-their-own-budget",
    "module": "tool-settings",
    "title": "a delivery has its own budget of two minutes of processor time, as the supervisor set, apart from the commit budget",
@@ -1902,16 +1890,6 @@
     "skills"
    ],
    "accept": "testing.delivery_budget_secs (default 120) is declared and stated in skills/settings.md; p8 verify and p8 pr are weighed against it and p8 commit against testing.local_budget_secs; a delivery of 100 s passes and one of 130 s is refused, shown in a scratch project"
-  },
-  {
-   "id": "the-trunk-checks-every-object",
-   "module": "trunk",
-   "title": "every trunk build checks the integrity of the board's Git objects, because the core writes them itself",
-   "surface": [
-    "trunk",
-    "ci"
-   ],
-   "accept": "p8b build runs git fsck (or the cheapest full check of every object reachable from p8-board and p8-now) and fails naming the object on a planted corrupt object written by hand in a scratch clone; on p8-build it passes, and its cost is quoted"
   },
   {
    "id": "a-push-in-under-a-minute",
@@ -1925,14 +1903,13 @@
    "accept": "on this machine, p8 pr of a change to one tool module and of a change to the core each takes under 60 s wall clock, quoted with what ran; the full packed acceptance runs on the trunk build and before a release, not on a push; a push runs a quick install smoke (pack, install to a temporary prefix, one claim) that fails on the two faults Toby found today (state writer by repository path; p8 say on 3.12 argument order, or whichever of them the smoke can reach), shown by planting each; what moved from push to trunk is stated in the clause, in the supervisor's words"
   },
   {
-   "id": "the-trunk-builds-in-batches",
+   "id": "batching-starts-on-merges",
    "module": "ci",
-   "title": "the trunk build waits for five quiet minutes after a merge and builds the batch, and a red batch is bisected to the commit, card and agent",
+   "title": "the quiet wait runs for the builds merges start, which arrive as workflow_dispatch, so batching actually happens",
    "surface": [
-    "ci",
-    "trunk"
+    "ci"
    ],
-   "accept": "two merges within five minutes start one trunk build that covers both, shown on GitHub or by the workflow's own dry run; a planted break in the second merge of a batch is named by the trace with commit, card and agent; the runner minutes a batch costs are stated, and waiting costs no runner minutes, or as few as GitHub allows (say which)"
+   "accept": "p8-build.yml's workflow_dispatch takes a boolean input batch (default false); p8-merge.yml and core/ci/release-accept.sh pass batch=true; the job quiet runs on a push or when batch is true; a build started by hand does not wait; shown on GitHub after delivery by two merges within five minutes giving one build, or until then by the workflow's own dry run with the dispatch payload"
   }
  ]
 }
