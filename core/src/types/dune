@@ -1,0 +1,17 @@
+; The OCaml of the board's global types, generated at build time from core/types by p8types, so each definition is
+; the one source and nothing generated is kept in Git.
+(rule
+ (targets card_types.ml card_types.mli)
+ (deps ../../types/card.types)
+ (action
+  (progn
+   (with-stdout-to card_types.ml (run %{exe:../../types/p8types.exe} ocaml-ml %{deps}))
+   (with-stdout-to card_types.mli (run %{exe:../../types/p8types.exe} ocaml-mli %{deps})))))
+
+(rule
+ (targets event_types.ml event_types.mli)
+ (deps ../../types/event.types)
+ (action
+  (progn
+   (with-stdout-to event_types.ml (run %{exe:../../types/p8types.exe} ocaml-ml %{deps}))
+   (with-stdout-to event_types.mli (run %{exe:../../types/p8types.exe} ocaml-mli %{deps})))))
