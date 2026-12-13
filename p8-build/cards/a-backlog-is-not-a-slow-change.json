@@ -1,6 +1,8 @@
 {
  "accept": "a delivery of several commits, each inside its budget, passes; a commit that adds a slow story is refused, naming the story",
- "contract": [],
+ "contract": [
+  "tool-delivery"
+ ],
  "files": [
   "tests/tool-delivery/test_delivery_story.py",
   "tests/tool-delivery/test_delivery_trace_story.py",
