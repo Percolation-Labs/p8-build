@@ -4,9 +4,9 @@
    "agent": "Tess",
    "card": "board-reads-as-types",
    "claimed": 1797164340.436,
-   "last_sign_minutes_ago": 1.3,
+   "last_sign_minutes_ago": 1.4,
    "machine": 0.0,
-   "minutes_in_hand": 5.8,
+   "minutes_in_hand": 5.9,
    "minutes_left": null,
    "module": "board",
    "note": "took Sol's two board bugs; fixing first",
@@ -18,7 +18,7 @@
    "surface": [
     "board"
    ],
-   "worked": 5.8
+   "worked": 5.9
   },
   {
    "agent": "Vee",
@@ -31,14 +31,14 @@
    "module": "skills",
    "note": "pack committed 0058744; recording audit needs on core/src modules",
    "of": 3,
-   "reason": "its need on core/src/contract/contract.ml is unanswered",
+   "reason": "its need on core/src/decisions/decisions.ml is unanswered",
    "staffed": 2.0,
    "state": "blocked",
    "step": 2,
    "surface": [
     "skills"
    ],
-   "worked": 3.5
+   "worked": 3.6
   },
   {
    "agent": "Uri",
@@ -72,20 +72,10 @@
    "worked": 4.0
   },
   {
-   "agent": "Oren",
-   "card": "an-idle-card-wakes-the-coordinator",
-   "machine": 0.7,
-   "minutes_ago": 10.0,
-   "minutes_in_hand": 7.6,
-   "staffed": 1.0,
-   "state": "finished",
-   "worked": 6.9
-  },
-  {
    "agent": "Sol",
    "card": "claim-and-extend-through-the-core",
    "machine": 2.5,
-   "minutes_ago": 3.5,
+   "minutes_ago": 3.6,
    "minutes_in_hand": 18.4,
    "staffed": 0.7,
    "state": "finished",
@@ -95,7 +85,7 @@
    "agent": "Toby",
    "card": "the-guides-say-announce-yourself",
    "machine": 0.7,
-   "minutes_ago": 4.7,
+   "minutes_ago": 4.8,
    "minutes_in_hand": 1.5,
    "staffed": 0.0,
    "state": "finished",
@@ -120,8 +110,8 @@
   "fault line: 2 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 804 minutes, past the 10 of flow.card_minutes. Asked by Joss, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 840 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 1 need on tools/p8_init.py, in the module tool, which nobody holds, unclaimed for 808 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 796 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 790 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 797 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 791 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 808 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Uri on card put-asks-the-lease, unclaimed for 14 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Uri on card put-asks-the-lease, unclaimed for 80 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
@@ -130,7 +120,7 @@
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 793 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 32,
+  "count": 33,
   "oldest_minutes": 840.8
  },
  "open_unheld": [
@@ -155,6 +145,6 @@
   "Tess",
   "Uri"
  ],
- "written": 1797164690.1,
- "written_at": "2026-12-13 12:24:50 UTC"
+ "written": 1797164692.7,
+ "written_at": "2026-12-13 12:24:52 UTC"
 }
