@@ -1741,17 +1741,6 @@
    "accept": "on a quiet machine: a commit touching one module verifies in under 10 seconds of processor time; a commit that changes nothing a test depends on runs no test; a delivery (p8 pr) runs only the stories whose surface the delivered commits touch, in under 2 minutes and the aim is 10 seconds; the full suite still runs on the trunk build; numbers quoted before and after"
   },
   {
-   "id": "luck-with-a-watchdog",
-   "module": "tool-settings",
-   "title": "a project can choose how much luck it pushes (strict, surface or lucky), and the trunk build steps the choice back the moment luck stops paying",
-   "surface": [
-    "tool-settings",
-    "trunk",
-    "ci"
-   ],
-   "accept": "with verify.mode lucky, a planted break that only the full suite catches reaches the trunk; the trunk build names the commit, card and agent, counts it as an escape, and after the configured number of escapes in the window (default 2 in 24 hours) or a red trunk older than its limit, sets the mode one step stricter, records why on the board and wakes the coordinator; p8 status shows the mode, the escapes and the time since the trunk was last green"
-  },
-  {
    "id": "a-failed-read-takes-no-lease",
    "module": "cli",
    "title": "the claim path takes the board's results: a board or signal that Git cannot read refuses the ask, and never makes a live holder look silent",
@@ -1792,13 +1781,12 @@
    "accept": "p8 say with an unknown kind is refused with the known kinds listed, p8 say note --to X 'text' given positionally works, and every event, card and flash the Python tool writes round-trips through the generated types; quote the counts on p8-build's board"
   },
   {
-   "id": "one-holder-story-puts",
-   "module": "tool-claim",
-   "title": "the one-holder story edits through p8 open and p8 put, as a new project now requires",
+   "id": "verify-runs-the-core",
+   "module": "tool-delivery",
+   "title": "verification runs the stories with the core the user runs: the clean copy has p8b built from its own core, kept by the content of core/",
    "surface": [
-    "tool-claim"
-   ],
-   "accept": "tests/tool-claim/test_one_holder_story.py passes in a clean copy of HEAD, every edit in it goes through the put() helper of tests/story_kit.py, and the story still proves LEASE-4 and LEASE-7 as before"
+    "tool-delivery"
+   ]
   }
  ]
 }
