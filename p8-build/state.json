@@ -28,9 +28,9 @@
    "agent": "Lars",
    "card": "a-dead-connection-is-given-up",
    "claimed": 1797159474.883,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 1.5,
-   "minutes_in_hand": 5.0,
+   "minutes_in_hand": 5.1,
    "minutes_left": null,
    "module": "tool-sync",
    "note": null,
@@ -43,7 +43,7 @@
     "tool-sync",
     "tool-gitio"
    ],
-   "worked": 3.5
+   "worked": 3.6
   },
   {
    "agent": "Kit",
@@ -51,7 +51,7 @@
    "claimed": 1797159550.269,
    "last_sign_minutes_ago": 1.8,
    "machine": 0.0,
-   "minutes_in_hand": 3.7,
+   "minutes_in_hand": 3.8,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -64,15 +64,15 @@
     "tool-delivery",
     "tool-check"
    ],
-   "worked": 3.7
+   "worked": 3.8
   },
   {
    "agent": "Joss",
    "card": "the-launcher-refuses-an-old-python",
    "claimed": 1797159556.629,
-   "last_sign_minutes_ago": 3.5,
+   "last_sign_minutes_ago": 3.6,
    "machine": 0.0,
-   "minutes_in_hand": 3.6,
+   "minutes_in_hand": 3.7,
    "minutes_left": null,
    "module": "tool",
    "note": null,
@@ -84,15 +84,15 @@
    "surface": [
     "tool"
    ],
-   "worked": 3.6
+   "worked": 3.7
   },
   {
    "agent": "coord",
    "card": "the-manifesto-owns-what-ends-and-what-proves",
    "claimed": 1797159280.325,
-   "last_sign_minutes_ago": 5.9,
+   "last_sign_minutes_ago": 6.0,
    "machine": 1.4,
-   "minutes_in_hand": 8.2,
+   "minutes_in_hand": 8.3,
    "minutes_left": null,
    "module": "contracts",
    "note": null,
@@ -104,7 +104,7 @@
    "surface": [
     "contracts"
    ],
-   "worked": 6.8
+   "worked": 6.9
   }
  ],
  "faults": [
@@ -112,7 +112,7 @@
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 1156 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, held by coord on card the-manifesto-owns-what-ends-and-what-proves, unclaimed for 753 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 1 need on .p8/contracts/philosophy.md, held by coord on card the-manifesto-owns-what-ends-and-what-proves, unclaimed for 754 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/rules.json, held by Mona on card a-clause-names-its-test, unclaimed for 1052 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 3 needs on .p8/schematic.json, held by Mona on card a-clause-names-its-test, unclaimed for 957 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on README.md, held by Mona on card a-clause-names-its-test, unclaimed for 704 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
@@ -153,8 +153,8 @@
  "serves": 10,
  "trunk": {
   "build": null,
-  "commit": "a65b885914050084f16f0c54b4382e39a1503751",
-  "subject": "tool-gitio: a fetch or a push whose connection died is given up, and the command goes on with the local board"
+  "commit": "499bd83a9b3d52f027ef1f49555a3bb23551fcce",
+  "subject": "tool-check: p8 put refuses a file over the caps, before anyone else sees it"
  },
  "working": [
   "Joss",
@@ -162,6 +162,6 @@
   "Mona",
   "coord"
  ],
- "written": 1797159774.8,
- "written_at": "2026-12-13 11:02:54 UTC"
+ "written": 1797159778.1,
+ "written_at": "2026-12-13 11:02:58 UTC"
 }
