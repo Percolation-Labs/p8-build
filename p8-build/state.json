@@ -65,31 +65,18 @@
   {
    "agent": "coord2",
    "card": "the-skills-say-what-agents-do",
-   "claimed": 1797116088.762,
-   "last_sign_minutes_ago": 131.9,
    "machine": 400.3,
-   "minutes_in_hand": 689.5,
-   "minutes_left": null,
-   "module": "skills",
-   "note": null,
-   "of": null,
-   "reason": null,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 689.6,
    "staffed": 2.9,
-   "state": "silent",
-   "step": null,
-   "surface": [
-    "skills",
-    "tool-cli",
-    "tool-sync"
-   ],
+   "state": "finished",
    "worked": 289.3
   }
  ],
  "faults": [
   "fault line: the card one-count-of-the-founding-cards has been in the hands of Joss for 689 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-budget-is-really-load-proof has been in the hands of Kit for 671 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card the-first-join-waits has been in the hands of Mona for 540 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card the-skills-say-what-agents-do has been in the hands of coord2 for 689 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card the-first-join-waits has been in the hands of Mona for 541 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -107,16 +94,15 @@
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 676 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Mona on card the-first-join-waits, unclaimed for 926 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Mona on card the-first-join-waits, unclaimed for 670 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/cli/__init__.py, held by coord2 on card the-skills-say-what-agents-do, unclaimed for 688 minutes, past the 10 of flow.card_minutes. Asked by Kit, Mona. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 688 minutes, past the 10 of flow.card_minutes. Asked by Kit, Mona. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Kit on card the-budget-is-really-load-proof, unclaimed for 832 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Kit on card the-budget-is-really-load-proof, unclaimed for 709 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 684 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 837 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 914 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/sync/__init__.py, held by coord2 on card the-skills-say-what-agents-do, unclaimed for 923 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 923 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
   "fault line: the card the-budget-is-really-load-proof is in the hands of Kit, with no sign from Kit for 122 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on.",
-  "fault line: the card the-first-join-waits is in the hands of Mona, with no sign from Mona for 522 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on.",
-  "fault line: the card the-skills-say-what-agents-do is in the hands of coord2, with no sign from coord2 for 131 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on."
+  "fault line: the card the-first-join-waits is in the hands of Mona, with no sign from Mona for 522 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on."
  ],
  "needs_unclaimed": {
   "count": 34,
@@ -150,6 +136,6 @@
   "subject": "tool-claim: a join card opens once there is something to join, and p8 test runs the tests the schematic gives a module"
  },
  "working": [],
- "written": 1797157461.7,
- "written_at": "2026-12-13 10:24:21 UTC"
+ "written": 1797157462.1,
+ "written_at": "2026-12-13 10:24:22 UTC"
 }
