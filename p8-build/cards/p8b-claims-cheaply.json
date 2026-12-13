@@ -1,0 +1,12 @@
+{
+ "accept": "process starts of one p8b claim with an origin counted before (89, Bex) and after, quoted, at most a third; two agents syncing at the same moment both decide on origin's board (no 'origin could not be reached' from a lost ref lock), shown by running two claims at once in a scratch clone; the stale-holder story still passes",
+ "id": "p8b-claims-cheaply",
+ "module": "board",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "board",
+  "cli"
+ ],
+ "title": "p8b claim fetches once, reads through one object reader, and a lost lock on the remote ref is retried, never taken for an unreachable origin"
+}
