@@ -1,0 +1,11 @@
+{
+ "accept": "the workflow p8-scenarios runs p8b scenarios --set all on a schedule, on a push of VERSION and by hand, and keeps the metrics; its command runs as is on a laptop",
+ "id": "nightly-scenarios",
+ "module": "ci",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "ci"
+ ],
+ "title": "the whole scenario catalogue runs nightly and on every release, and its metrics are kept as an artifact"
+}
