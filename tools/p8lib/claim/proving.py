@@ -6,6 +6,7 @@ from typing import Callable
 
 from p8lib.gitio import PREFIX, ROOT, commit_at, git, schematic, tree_of
 from p8lib.record import events
+from p8lib.clauses import clauses, untested
 
 ALL = ["tests"]                  # what judges a module with no tests of its own
 
@@ -33,6 +34,14 @@ def verified_already(module: str) -> str | None:
     tree = tree_of(commit_at("HEAD"))
     said = next((e.get("summary", "") for e in reversed(events()) if e["kind"] == "verified" and e.get("tree") == tree), "")
     return said if "passed" in said and "skipped" not in said else None
+
+def say_untested(card: str) -> None:
+    """Name the clauses a card's commits added that no test names. It is information: a builder finds rules worth
+    keeping where the cap leaves no room for a test, and whoever reads this knows what nothing guards yet."""
+    bare = untested({i: c for i, c in clauses()[0].items() if c["card"] == card})
+    if bare:
+        print("no test names %d of the clauses this card added: %s. The card is done all the same. A test that names one in "
+              "its docstring guards it." % (len(bare), ", ".join(bare)))
 
 def committed_tests(module: str) -> tuple[int, float, str]:
     """Run a module's contract tests on the committed work: in a spare checkout of the last commit, as p8 commit
