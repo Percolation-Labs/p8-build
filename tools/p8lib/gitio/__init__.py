@@ -5,6 +5,7 @@ import argparse, json, os, re, shutil, subprocess, sys, time
 from typing import Any
 
 from p8lib.gitio.objects import Objects
+from p8lib.gitio.reach import DEAD, NETWORK, limit_http, over_ssh, ssh_with_limit
 
 Json = Any                      # a value read from JSON: the schematic, the settings, a card or an event
 
@@ -80,6 +81,10 @@ BOARD = "refs/heads/p8-board"      # the board is a branch, so any clone and any
 
 REMOTE = "refs/remotes/origin/p8-board"
 
+limit_http()                      # every process the tool starts inherits it, as it does the PATH
+
+GONE: list[str] = []              # what Git said when the connection to origin died, so one command waits for it once
+
 # What Git has already answered in this process. A question that names its objects by full hash has one answer for
 # good, and the address of the remote is asked once for each command. Where a ref points is never kept.
 FIXED: dict[tuple[str, ...], Done] = {}
@@ -104,6 +109,25 @@ def asked(a: tuple[str, ...], inp: str | None, env: dict[str, str] | None) -> Do
         time.sleep(0.1)
     return r
 
+def ssh_limits() -> dict[str, str]:
+    """What the environment of a Git command needs so that ssh gives up a silent host. Nothing when origin is not
+    reached through ssh, or a person chose a program of their own for it."""
+    if os.environ.get("GIT_SSH") or not over_ssh(git("remote", "get-url", "origin", check=False).stdout.strip()):
+        return {}
+    chosen = os.environ.get("GIT_SSH_COMMAND") or asked(("config", "core.sshCommand"), None, None).stdout
+    command = ssh_with_limit(chosen)
+    return {"GIT_SSH_COMMAND": command} if command else {}
+
+def reached(a: tuple[str, ...]) -> Done:
+    """One Git command that talks to origin. Where the connection dies it is given up, and whatever else this command
+    of the tool would ask origin is answered as not reached at once. The next command tries again."""
+    if GONE:
+        return Done(a, 128, "", GONE[0])
+    r = asked(a, None, {**os.environ, **ssh_limits()})
+    if r.returncode and DEAD.search(r.stderr):
+        GONE.append(r.stderr)
+    return r
+
 def answered(a: tuple[str, ...], inp: str) -> Done:
     """The answer to one question that Git is asked as it stands: one it gave before, one the reader gives, or a start
     of Git. A blob to keep is written here."""
@@ -111,6 +135,8 @@ def answered(a: tuple[str, ...], inp: str) -> Done:
         return FIXED[(*a, inp)]
     if a == ("hash-object", "-w", "--stdin"):
         return Done(a, 0, OBJECTS.write("blob", inp.encode()) + "\n", "")
+    if a[0] in NETWORK:
+        return reached(a)
     known = OBJECTS.told(a)
     r = Done(a, *known, "") if known else asked(a, inp, None)
     if lasting(a) and (r.returncode == 0 or a[0] == "remote"):
