@@ -1,5 +1,12 @@
 {
  "accept": "S21's second agent wakes within seconds of the first one's release, not 634 s, in p8b scenarios with every invariant holding; a story shows p8 wait waking on a release from another clone and keeping the order of two waiters",
+ "contract": [],
+ "files": [
+  "core/src/cli/asking_words.ml",
+  "tests/tool-claim/test_wait_story.py",
+  "tools/p8lib/claim/waiting.py",
+  "tools/p8lib/cli/__init__.py"
+ ],
  "id": "events-wake-waiters",
  "module": "tool-claim",
  "owner": "Moss",
