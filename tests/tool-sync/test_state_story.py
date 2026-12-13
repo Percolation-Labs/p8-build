@@ -1,7 +1,7 @@
 """Stories of the state file: the whole live state of a project in one file on the board, read with one fetch."""
 import json, subprocess, sys
 
-from story_kit import ENV, P8, designed, git, p8
+from story_kit import ENV, P8, designed, git, p8, schematic
 
 LATER = """
 import runpy, sys, time
@@ -64,7 +64,7 @@ def test_an_agent_is_working_blocked_or_a_fault(tmp_path):
 
 def test_every_agent_is_in_exactly_one_state(tmp_path):
     """STATE-4: p8 status gives each agent once and in one state: working, blocked, finished, or stopped when it fell silent
-    past flow.lease_minutes. With STATE-5, p8 board and the state file on origin say the same."""
+    past flow.lease_minutes. With STATE-5, p8 board and the state file on origin say the same, and STATE-6, a card queued behind one in play waits for no agent."""
     a, origin = designed(tmp_path, "store,orders,bills", origin=True), str(tmp_path / "origin.git")
 
     def after(minutes: int, *args: str) -> str:
@@ -75,6 +75,9 @@ def test_every_agent_is_in_exactly_one_state(tmp_path):
         assert len({r["agent"] for r in rows}) == len(rows)
         return {r["agent"]: r["state"] for r in rows}
 
+    schematic(a, lambda s: s["cards"].append({"id": "shelf", "module": "store", "title": "A shelf", "surface": ["store"]}))
+    git(a, "commit", "-q", "-am", "a second card on the store"); p8(a, "init-board")
+    assert state(origin)["open_unheld"] == ["bills", "orders", "shelf", "store"]
     for who, role in (("Ada", "builder"), ("Bram", "builder"), ("coord2", "coordinator"), ("Dee", "builder")):
         p8(a, "roster", "--agent", who, "--role", role, "--at", "local")
     p8(a, "claim", "store", "--agent", "Ada"); p8(a, "claim", "orders", "--agent", "Bram")
@@ -85,6 +88,7 @@ def test_every_agent_is_in_exactly_one_state(tmp_path):
         p8(a, "say", "done", "--agent", who, "--card", "bills")
     now = {"Ada": "working", "Bo": "blocked", "Dee": "finished", "Eve": "finished", "Toby": "working"}
     assert states(0) == now == {r["agent"]: r["state"] for r in state(origin)["roster"]}
+    assert state(origin)["open_unheld"] == ["bills"]  # STATE-6: Ada holds the module shelf needs, so shelf is queued
     assert states(15) == {"Ada": "working", "Bo": "blocked", "Dee": "finished", "Toby": "working"}  # past flow.card_minutes, inside the lease
     assert states(26) == {"Ada": "stopped", "Bo": "stopped", "Dee": "finished", "Toby": "stopped"}
     said = after(26, "status")
