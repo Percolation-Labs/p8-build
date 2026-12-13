@@ -21,7 +21,7 @@
     "tool-claim",
     "ci"
    ],
-   "worked": 3.5
+   "worked": 3.6
   },
   {
    "agent": "Oak",
@@ -54,7 +54,7 @@
   "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 232 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on skills/packs/ocaml.md, in the module skills, which nobody holds, unclaimed for 265 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take skills/packs/ocaml.md --agent <you>",
   "fault line: 1 need on skills/testing.md, in the module skills, which nobody holds, unclaimed for 19 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take skills/testing.md --agent <you>",
-  "fault line: 2 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 1089 minutes, past the 10 of flow.card_minutes. Asked by Kai, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
+  "fault line: 2 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 1090 minutes, past the 10 of flow.card_minutes. Asked by Kai, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tests/tool-check/test_ocaml_caps.py, in the module tool-stories, which nobody holds, unclaimed for 265 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take tests/tool-check/test_ocaml_caps.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 1126 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 1 need on tools/p8lib, in the module tool, which nobody holds, unclaimed for 23 minutes, past the 10 of flow.card_minutes. Asked by Oak. Take it: p8 take tools/p8lib --agent <you>",
@@ -66,8 +66,8 @@
   "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 31,
-  "oldest_minutes": 1126.0
+  "count": 30,
+  "oldest_minutes": 1126.1
  },
  "open_unheld": [
   "a-command-starts-few-gits",
@@ -85,7 +85,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 206.3,
+   "last_sign_minutes_ago": 206.4,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -111,7 +111,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 230.5,
+   "last_sign_minutes_ago": 230.6,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -124,7 +124,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 222.9,
+   "last_sign_minutes_ago": 223.0,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -137,7 +137,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 257.0,
+   "last_sign_minutes_ago": 257.1,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -150,7 +150,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 58.0,
+   "last_sign_minutes_ago": 58.1,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -176,7 +176,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -189,7 +189,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 233.1,
+   "last_sign_minutes_ago": 233.2,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -213,7 +213,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 5.1,
+   "last_sign_minutes_ago": 5.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -226,7 +226,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 181.8,
+   "last_sign_minutes_ago": 181.9,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -250,7 +250,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 5.1,
+   "last_sign_minutes_ago": 5.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -276,7 +276,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 168.0,
+   "last_sign_minutes_ago": 168.1,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -289,7 +289,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 149.4,
+   "last_sign_minutes_ago": 149.5,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -308,6 +308,6 @@
   "Tia",
   "Toby"
  ],
- "written": 1797181802.6,
- "written_at": "2026-12-13 17:10:02 UTC"
+ "written": 1797181805.5,
+ "written_at": "2026-12-13 17:10:05 UTC"
 }
