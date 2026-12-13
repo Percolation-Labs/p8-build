@@ -1,8 +1,8 @@
 """The command line: every command with its arguments, and the one place they are parsed."""
 from __future__ import annotations
 
-import argparse, sys
-from typing import Callable
+import argparse, os, signal, sys
+from typing import Callable, TextIO
 
 from p8lib.gitio import Args, Json, REMOTE, tip
 from p8lib.settings import cmd_set, cmd_settings
@@ -103,8 +103,39 @@ def trunk_commands() -> list[Command]:
         ("pr", cmd_pr, [("name", {}), ("--title", {"required": True}), ("--body", {"required": True})]),
     ]
 
-def main() -> None:
-    """Read the command line and run the command it names."""
+class QuietPipe:
+    """Standard output for a reader that may stop reading, as head does. Once the reader has closed the pipe, what is
+    printed after goes nowhere instead of raising, so the command runs on to its end: a board write is never cut in
+    half by a line of output that had no reader, and the sync after it still runs."""
+
+    def __init__(self, out: TextIO) -> None:
+        self.out, self.reader_left = out, False
+
+    def write(self, s: str) -> int:
+        try:
+            return self.out.write(s)
+        except BrokenPipeError:
+            self.left()
+            return len(s)
+
+    def flush(self) -> None:
+        try:
+            self.out.flush()
+        except BrokenPipeError:
+            self.left()
+            self.out.flush()  # what was held for the reader goes to the null device, so nothing is flushed at exit
+
+    def left(self) -> None:
+        """The reader is gone: the descriptor is pointed at the null device, so every later write, this process's or
+        a child's that inherits it, succeeds and is dropped."""
+        self.reader_left = True
+        os.dup2(os.open(os.devnull, os.O_WRONLY), self.out.fileno())
+
+    def __getattr__(self, name: str) -> object:
+        return getattr(self.out, name)
+
+def parser() -> argparse.ArgumentParser:
+    """Every command, with the options it takes and its docstring as its help."""
     p = argparse.ArgumentParser(prog="p8")
     sub = p.add_subparsers(dest="cmd", required=True)
     for name, fn, options in board_commands() + bus_commands() + trunk_commands():
@@ -115,9 +146,12 @@ def main() -> None:
         if "--agent" not in [arg for arg, _ in options]:
             sp.add_argument("--agent", default=None, help="not needed: taken so that an agent can give its name to every command")
         sp.set_defaults(fn=fn)
-    argv = sys.argv[1:]
+    return p
+
+def run(argv: list[str]) -> None:
+    """Parse the command line and run the command it names."""
     cut = argv.index("--") if "--" in argv else len(argv)  # what follows -- is a command for p8 try, word for word
-    a = p.parse_args(argv[:cut])
+    a = parser().parse_args(argv[:cut])
     a.command = argv[cut + 1:]
     before = tip()
     try:
@@ -126,3 +160,16 @@ def main() -> None:
     finally:
         if tip() not in (before, tip(REMOTE)):  # the command left an event origin lacks: it is pushed here, whatever the
             sync()                               # command, so no command has to remember to and a reader is never behind
+
+def main() -> None:
+    """Run the command the command line names. One handler here, for every command, answers a reader that closed the
+    pipe: the command finishes its work unheard and ends with the status a process stopped by SIGPIPE has, 141, unless
+    it ended with a status of its own."""
+    out = QuietPipe(sys.stdout)
+    sys.stdout = out
+    try:
+        run(sys.argv[1:])
+    finally:
+        out.flush()
+    if out.reader_left:
+        sys.exit(128 + signal.SIGPIPE)
