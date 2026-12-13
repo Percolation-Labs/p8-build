@@ -31,26 +31,6 @@
    "worked": 49.7
   },
   {
-   "agent": "Lux",
-   "card": "a-replay-owes-both-sides",
-   "claimed": 1797186005.857,
-   "last_sign_minutes_ago": 0.1,
-   "machine": 0.6,
-   "minutes_in_hand": 3.8,
-   "minutes_left": null,
-   "module": "tool-delivery",
-   "note": "at work: p8 open",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "tool-delivery"
-   ],
-   "worked": 3.1
-  },
-  {
    "agent": "Quin",
    "card": "agents-are-measured-in-scenarios",
    "claimed": 1797182900.988,
@@ -77,6 +57,16 @@
     "tool-settings"
    ],
    "worked": 53.5
+  },
+  {
+   "agent": "Lux",
+   "card": "a-replay-owes-both-sides",
+   "machine": 0.6,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 3.8,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 3.2
   }
  ],
  "faults": [
@@ -104,7 +94,7 @@
   "fault line: 1 need on tools/p8lib/export/__init__.py, held by Vale on card a-lease-holds-files, unclaimed for 45 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Quin on card agents-are-measured-in-scenarios, unclaimed for 36 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, held by Vale on card a-lease-holds-files, unclaimed for 61 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 3 agents are working and this machine can serve 2. Every wall-clock figure is 3/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 18,
@@ -177,11 +167,11 @@
    "cards": [
     "a-replay-owes-both-sides"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Milo",
@@ -395,11 +385,10 @@
   "subject": "tool-delivery: a replay's verification owes what either side changed since the old merge-base, and no earlier pass stands for one of its tests"
  },
  "working": [
-  "Lux",
   "Rook",
   "Toby",
   "Vale"
  ],
- "written": 1797186232.3,
+ "written": 1797186232.4,
  "written_at": "2026-12-13 18:23:52 UTC"
 }
