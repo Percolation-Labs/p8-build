@@ -1,0 +1,89 @@
+(** The one place the board talks to Git, by plumbing alone: no working file, index or checkout takes part. Each value
+    runs Git and parses what came back, where it comes in, into {!Board_tree} values and the records below, and
+    decides nothing. An error says which Git command was run and what it answered. Every listing of a tree is made from
+    the top of the repository, whichever folder of it [dir] is. *)
+
+val board : string
+(** [refs/heads/p8-board], the record. *)
+
+val remote : string
+(** [refs/remotes/origin/p8-board], origin's record as the last fetch saw it. *)
+
+val signal : string
+(** [refs/heads/p8-now], the signal branch of this clone. *)
+
+val signal_remote : string
+(** [refs/remotes/origin/p8-now], origin's signal branch as the last fetch saw it. *)
+
+val tip : string -> string -> string option
+(** [tip dir ref]: the commit a ref points at, none when there is no such ref. *)
+
+val tree_of : string -> string -> (string, string) result
+(** [tree_of dir commit]: the tree a commit holds. *)
+
+val blob_at : string -> string option -> string -> string option
+(** [blob_at dir commit path]: the blob a path, from the top of the repository, holds at a commit; none for no commit
+    or no such path. *)
+
+val cat : string -> string -> string option
+(** [cat dir hash]: the contents of one object, none when it cannot be read. *)
+
+val write_blob : string -> string -> (string, string) result
+(** [write_blob dir contents]: the hash of a blob holding [contents], written into the object store. *)
+
+val read_tree : string -> string option -> (Board_tree.entry list, string) result
+(** [read_tree dir tree]: the entries one tree holds directly, none for no tree. *)
+
+val files_at : string -> string -> (Board_tree.entry list, string) result
+(** [files_at dir commit]: every file a commit holds, each named by its whole path from the top. *)
+
+val write_tree : string -> Board_tree.entry list -> (string, string) result
+(** [write_tree dir entries]: the hash of a tree holding exactly these entries, in any order, written into the object
+    store. *)
+
+type commit = { tree : string; parent : string option; ident : string; message : string }
+(** A commit to write. [ident] is the author and committer line after the word, as Git writes it:
+    [name <mail> seconds zone]. [message] is kept byte for byte. *)
+
+val write_commit : string -> commit -> (string, string) result
+(** [write_commit dir c]: the hash of the commit object [c], written into the object store. No ref moves. *)
+
+type swap = Swapped | Lost  (** another writer moved the ref first *)
+
+val swap : string -> string -> next:string -> was:string option -> swap
+(** [swap dir ref ~next ~was]: [ref] moves to [next] only if it still is [was], none meaning it must not exist yet. *)
+
+type stored = { author : string; message : string }
+(** A commit object as Git keeps it: its author line after the word, and its message, both byte for byte. *)
+
+val read_commit : string -> string -> (stored, string) result
+
+type diff = { path : string; before : string option; after : Board_tree.change }
+(** One file a commit changes against its parent: the blob it was, none when it is new, and what the commit did. *)
+
+val diff : string -> string -> (diff list, string) result
+(** [diff dir commit]: every file the commit changes, against its parent or, for a commit with none, all it holds. *)
+
+val merge_base : string -> string -> string -> string option
+(** [merge_base dir a b]: their newest common commit, none when they share no history. *)
+
+val is_ancestor : string -> string -> string -> bool
+(** [is_ancestor dir a b]: whether [a] is [b] or comes before it. *)
+
+val commits_since : string -> base:string option -> string -> string list
+(** [commits_since dir ~base tip]: the commits [tip] has and [base] has not, oldest first; all of them for none. *)
+
+val has_origin : string -> bool
+(** Whether the clone has a remote named origin and [P8_OFFLINE] is not set to anything. *)
+
+val fetch_board : string -> (string option, string) result
+(** Fetch origin's board into {!remote}: its tip, none when origin has no board yet. *)
+
+val fetch_signal : string -> unit
+(** Fetch origin's signal branch into {!signal_remote}. A failure leaves the last one fetched, as a flash is worth
+    nothing once stale and a sync goes on without it. *)
+
+type pushed = Pushed | Moved  (** origin's board moved since the fetch *)
+
+val push_board : string -> string -> (pushed, string) result
+(** [push_board dir mine]: push the local board to origin; once pushed, {!remote} is [mine]. *)
