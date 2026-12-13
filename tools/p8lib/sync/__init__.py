@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import os
 
-from p8lib.gitio import Args, BOARD, REMOTE, ZERO, Done, blob_at, git, is_ancestor, line_from, new_commit, tip
+from p8lib.gitio import Args, BOARD, REMOTE, ZERO, Done, blob_at, git, is_ancestor, line_from, new_commit, origin_configured, tip
 
 # Where this device keeps what origin's signal channel held when it last looked. The channel is the branch p8-now.
 SIGNAL_REMOTE = "refs/remotes/origin/p8-now"
@@ -18,7 +18,9 @@ FETCHED: list[Done] = []
 
 def has_origin() -> bool:
     """Whether there is an origin to share with, and the tool is not told to stay offline."""
-    return not os.environ.get("P8_OFFLINE") and git("remote", "get-url", "origin", check=False).returncode == 0
+    if os.environ.get("P8_OFFLINE"):
+        return False
+    return bool(origin_configured()) or git("remote", "get-url", "origin", check=False).returncode == 0
 
 def fetched(again: bool = False) -> Done:
     """Origin's board and signal, brought in once for the whole command, or again when origin is known to have moved."""

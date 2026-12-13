@@ -30,6 +30,21 @@ def channels_only(a: tuple[str, ...]) -> bool:
     written = [x.lstrip("+").rpartition(":")[2] for x in named]
     return bool(written) and all(w.startswith(CHANNELS) for w in written)
 
+SECTION = re.compile(r'\s*\[\s*(\S+)(?:\s+"((?:[^"\\]|\\.)*)")?\s*\]')  # [remote "origin"], as Git's config writes it
+
+URL = re.compile(r"\s*url\s*=\s*([^\s;#]+)\s*$", re.I)  # a url = line with a plain value
+
+def origin_in(config: str) -> str | None:
+    """The address a config file gives the remote origin, where Git would use it as written. None when the file does
+    not say, or rewrites addresses (insteadOf), since only Git then knows: the caller asks Git."""
+    inside, found = False, None
+    for line in config.splitlines():
+        head = SECTION.match(line)
+        inside = bool(head and head.group(1).lower() == "remote" and head.group(2) == "origin") if head else inside
+        url = URL.match(line) if inside else None
+        found = found or (url.group(1) if url else None)
+    return None if "insteadof" in config.lower() else found
+
 def over_ssh(url: str) -> bool:
     """Whether Git reaches this address through ssh."""
     return bool(SSH_URL.match(url))
