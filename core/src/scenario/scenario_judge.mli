@@ -2,7 +2,8 @@
     {!Scenario_facts}.
 
     The invariants are failures, never numbers:
-    - one holder: no module in the surface of two cards in hand at once, after any board commit;
+    - one holder: no file and no contract held by two cards in hand at once, after any board commit; where the tool
+      leases whole modules (no card carries files or a contract), no module in the surface of two;
     - recorded: every commit on origin's main since the founding matches a [commit] event on the board, by its patch
       id, so a commit replayed by a landing is matched by what it changes and never by its hash;
     - no lost work: the last text each agent wrote to each path is in some ref of origin or a clone, in a scratch
@@ -23,8 +24,12 @@ type agent = {
   refusals : int;
   failures : int;  (** commands that failed with no refusal *)
   said : string list;  (** the first line each failed command printed, for the reason behind a number *)
+  warned : string list;  (** each line starting "p8:" that a command which succeeded printed, such as a board it could not push *)
   landed : int;  (** its commits on origin's main *)
   commands : int;
+  board_writes : int;  (** its board writes the tool tallied *)
+  rounds_max : int;  (** the most rounds of fetch and push one of them took *)
+  rounds_mean : float;
 }
 
 type t = {

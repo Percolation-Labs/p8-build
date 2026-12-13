@@ -13,8 +13,12 @@ type agent = {
   refusals : int;
   failures : int;
   said : string list;
+  warned : string list;
   landed : int;
   commands : int;
+  board_writes : int;
+  rounds_max : int;
+  rounds_mean : float;
 }
 
 type t = {
@@ -37,17 +41,24 @@ type t = {
 let invariant name problems = { name; held = problems = []; detail = problems }
 let opt = function Some s -> s | None -> "-"
 
-(* After every board commit, a module in the surface of two cards in hand is held twice. *)
+(* What a card in hand holds. Where the tool leases files and contracts (a card on the board carries either), each
+   file and each contract; where it leases modules, each module of the surface, its files and contract with it. *)
+let holdings ~leases_files (c : F.held) =
+  if leases_files then
+    List.map (fun p -> "file " ^ p) (Option.value c.files ~default:[]) @ List.map (fun m -> "contract " ^ m) (Option.value c.contract ~default:[])
+  else List.map (fun m -> "module " ^ m) c.surface
+
+(* After every board commit, a file or contract (or a module, where modules are leased) held by two cards in hand. *)
 let one_holder (f : F.t) =
+  let leases_files = List.exists (fun (s : F.snapshot) -> List.exists (fun (c : F.held) -> c.files <> None || c.contract <> None) s.cards) f.snapshots in
   let twice (s : F.snapshot) =
     let doing = List.filter (fun (c : F.held) -> c.status = Card_types.Doing && c.owner <> None) s.cards in
+    let held_by_other (c : F.held) h = List.find_opt (fun (d : F.held) -> d.card > c.card && List.mem h (holdings ~leases_files d)) doing in
     List.concat_map
       (fun (c : F.held) ->
         List.filter_map
-          (fun m -> match List.find_opt (fun (d : F.held) -> d.card > c.card && List.mem m d.surface) doing with
-             | Some d -> Some (Printf.sprintf "%s held by %s on %s and by %s on %s at %.0f" m (opt c.owner) c.card (opt d.owner) d.card s.t)
-             | None -> None)
-          c.surface)
+          (fun h -> Option.map (fun (d : F.held) -> Printf.sprintf "%s held by %s on %s and by %s on %s at %.0f" h (opt c.owner) c.card (opt d.owner) d.card s.t) (held_by_other c h))
+          (holdings ~leases_files c))
       doing
   in
   invariant "one holder" (List.sort_uniq compare (List.concat_map twice f.snapshots))
@@ -124,13 +135,23 @@ let stale (run : R.t) (f : F.t) =
 
 let invariants run f blobs = [ one_holder f; recorded f; lost f blobs; stolen run f; stale run f ]
 
+(* What a command that succeeded still said was wrong: the tool's own lines, which start "p8:". *)
+let warned (e : R.entry) =
+  if e.outcome <> Scenario_verdict.Ok_ then []
+  else
+    List.filter_map
+      (fun l -> if String.starts_with ~prefix:"p8:" l || String.starts_with ~prefix:"p8b:" l then Some (Printf.sprintf "line %d: %s" e.line l) else None)
+      (String.split_on_char '\n' e.output)
+
 let agent (run : R.t) (f : F.t) (a : A.t) =
+  let rounds = Option.value (List.assoc_opt a.name f.rounds) ~default:[] in
   let mine = List.filter (fun (e : R.entry) -> e.agent = a.name) run.entries in
   let said (e : R.entry) = match e.outcome with Scenario_verdict.Failed l -> Some (Printf.sprintf "line %d: %s" e.line l) | Ok_ | Refused _ | Trunk_moved | Killed -> None in
   let to_land = match (a.first, a.landed) with Some f0, last :: _ -> Some (last -. f0) | _, [] | None, _ -> None in
   { name = a.name; to_land; blocked = A.waited a Blocked; blocked_on = A.waited_on a; idle = A.waited a Idle; refusals = a.refusals;
-    failures = List.length (List.filter_map said mine); said = List.filter_map said mine; landed = List.length (List.filter (fun (l : F.landed) -> l.agent = Some a.name) f.landed);
-    commands = List.length mine }
+    failures = List.length (List.filter_map said mine); said = List.filter_map said mine; warned = List.concat_map warned mine; landed = List.length (List.filter (fun (l : F.landed) -> l.agent = Some a.name) f.landed);
+    commands = List.length mine; board_writes = List.length rounds; rounds_max = List.fold_left max 0 rounds;
+    rounds_mean = (match rounds with [] -> 0. | _ -> float (List.fold_left ( + ) 0 rounds) /. float (List.length rounds)) }
 
 let met (agents : agent list) (f : F.t) (e : Scenario.expectation) =
   let about n test = match List.find_opt (fun (a : agent) -> a.name = n) agents with Some a -> test a | None -> false in
@@ -171,7 +192,8 @@ let num_opt = function Some x -> num x | None -> `Null
 let agent_json (a : agent) =
   `Assoc [ ("agent", `String a.name); ("to_land_s", num_opt a.to_land); ("blocked_s", num a.blocked);
            ("blocked_on", `Assoc (List.map (fun (k, v) -> (k, num v)) a.blocked_on)); ("idle_s", num a.idle); ("refusals", `Int a.refusals);
-           ("failures", `Int a.failures); ("said", `List (List.map (fun l -> `String l) a.said)); ("landed", `Int a.landed); ("commands", `Int a.commands) ]
+           ("failures", `Int a.failures); ("said", `List (List.map (fun l -> `String l) a.said)); ("warned", `List (List.map (fun l -> `String l) a.warned)); ("landed", `Int a.landed); ("commands", `Int a.commands);
+           ("board_writes", `Int a.board_writes); ("board_rounds_max", `Int a.rounds_max); ("board_rounds_mean", num a.rounds_mean) ]
 
 let to_json t =
   `Assoc [ ("scenario", `String t.id); ("title", `String t.title); ("clock", `String (match t.clock with Virtual -> "virtual" | Real -> "real"));
@@ -182,13 +204,15 @@ let to_json t =
            ("expectations", `List (List.map (fun (e, m) -> `Assoc [ ("expect", `String e); ("met", `Bool m) ]) t.expectations)) ]
 
 let header =
-  "| # | scenario | to land (s, max) | blocked (s) | idle (s) | refusals | landed | escapes | orphaned | lost | stolen | invariants | target met | real s |\n"
-  ^ "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"
+  "| # | scenario | to land (s, max) | blocked (s) | idle (s) | refusals | landed | escapes | orphaned | lost | stolen | board rounds (mean/max) | invariants | target met | real s |\n"
+  ^ "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"
 
 let row t =
   let sum f = List.fold_left (fun m a -> m +. f a) 0. t.agents and isum f = List.fold_left (fun m a -> m + f a) 0 t.agents in
   let to_land = List.fold_left (fun m a -> match a.to_land with Some x -> Float.max m x | None -> m) 0. t.agents in
   let met = List.length (List.filter snd t.expectations) in
-  Printf.sprintf "| %s | %s | %.0f | %.0f | %.0f | %d | %d | %d | %d | %d | %d | %s | %d/%d | %.1f |" t.id t.title to_land (sum (fun a -> a.blocked))
-    (sum (fun a -> a.idle)) (isum (fun a -> a.refusals)) (isum (fun a -> a.landed)) t.escapes t.orphaned t.lost t.stolen
+  let writes = isum (fun a -> a.board_writes) and worst = List.fold_left (fun m a -> max m a.rounds_max) 0 t.agents in
+  let mean = if writes = 0 then 0. else sum (fun a -> a.rounds_mean *. float a.board_writes) /. float writes in
+  Printf.sprintf "| %s | %s | %.0f | %.0f | %.0f | %d | %d | %d | %d | %d | %d | %.1f/%d | %s | %d/%d | %.1f |" t.id t.title to_land (sum (fun a -> a.blocked))
+    (sum (fun a -> a.idle)) (isum (fun a -> a.refusals)) (isum (fun a -> a.landed)) t.escapes t.orphaned t.lost t.stolen mean worst
     (match failed t with [] -> "hold" | fs -> "FAIL " ^ String.concat "; " fs) met (List.length t.expectations) t.real_seconds
