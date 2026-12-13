@@ -47,7 +47,7 @@
    "agent": "Wren",
    "card": "derived-files-are-never-held",
    "claimed": 1797190642.027,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 3.1,
    "minutes_in_hand": 27.7,
    "minutes_left": null,
@@ -71,21 +71,11 @@
   {
    "agent": "Quin",
    "card": "nightly-scenarios",
-   "claimed": 1797191311.086,
-   "last_sign_minutes_ago": 0.2,
    "machine": 0.0,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 16.5,
-   "minutes_left": null,
-   "module": "ci",
-   "note": "at work: p8 put",
-   "of": 0,
-   "reason": null,
    "staffed": 0.1,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "ci"
-   ],
+   "state": "finished",
    "worked": 16.5
   }
  ],
@@ -93,7 +83,6 @@
   "fault line: the card an-open-starts-from-the-trunk has been in the hands of Wren for 23 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card cut-queues-on-contract-overlap has been in the hands of Wren for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card derived-files-are-never-held has been in the hands of Wren for 27 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card nightly-scenarios has been in the hands of Quin for 16 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card every-machine-check-is-seen-to-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -271,11 +260,11 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Rho",
@@ -384,7 +373,7 @@
     "cut-queues-on-contract-overlap",
     "derived-files-are-never-held"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -411,9 +400,8 @@
   "subject": "ci: the whole scenario catalogue runs nightly, on every release and by hand, and its metrics are kept for fourteen days"
  },
  "working": [
-  "Quin",
   "Wren"
  ],
- "written": 1797192301.8,
- "written_at": "2026-12-13 20:05:01 UTC"
+ "written": 1797192302.1,
+ "written_at": "2026-12-13 20:05:02 UTC"
 }
