@@ -1849,18 +1849,6 @@
    "accept": "a commit touching tool-delivery verifies in under 10 s of processor time on a quiet machine (Ash measured 41-43 s); every assertion of every story kept; process starts per story counted before and after and quoted"
   },
   {
-   "id": "core-reads-every-card-as-a-card",
-   "module": "board",
-   "title": "the core reads every card on the board through the global type Card, and a card that is not one is named, never taken for one that holds nothing",
-   "surface": [
-    "board",
-    "cli",
-    "watch",
-    "lease"
-   ],
-   "accept": "once the parked card trickle is repaired (or the type says how a card with no surface reads, which STATE-2's planted card also needs), Board.cards_at, Lease.holds and the watch's idle cards take Card_types.card; on p8-build every card reads (N read, N byte for byte, 0 refused); with p8b built, the stories pass; and p8b watch receipts carry state.json like every other board commit"
-  },
-  {
    "id": "a-card-can-release-a-module",
    "module": "tool-claim",
    "title": "a card can give up one module of its surface once nothing of it is open, so a card's surface shrinks as well as grows",
@@ -1986,6 +1974,15 @@
     "tool-cli"
    ],
    "accept": "p8 needs lists none of the 23 needs taken onto this card; each shows answered in the commit named in Tia's take (p8 needs --all), and the refused ones show their reason"
+  },
+  {
+   "id": "founding-in-one-step-never-crashes",
+   "module": "tool",
+   "title": "p8 init . --accept <name> in a fresh folder founds the project, or says in a sentence what must come first, and never ends in a Python traceback",
+   "surface": [
+    "tool"
+   ],
+   "accept": "in a fresh git repository, p8 init . --accept Tester ends without a traceback (reproduced by Tia at 17:10 on 13 Dec: JSONDecodeError from screen() reading .p8/schematic.json before init wrote it)"
   }
  ]
 }
