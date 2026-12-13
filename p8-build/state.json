@@ -4,7 +4,7 @@
    "agent": "Iris",
    "card": "a-card-keeps-to-its-own-puts",
    "claimed": 1797198217.265,
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.8,
    "machine": 0.0,
    "minutes_in_hand": 4.0,
    "minutes_left": null,
@@ -63,11 +63,11 @@
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/config.json, in the module process, which nobody holds, unclaimed for 215 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 190 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on core/src/cli/asking.ml, leased by Juno on card contract-deltas-with-stubs, unclaimed for 252 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
+  "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card contract-deltas-with-stubs (Juno) works, unclaimed for 252 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card contract-deltas-with-stubs (Juno) works, unclaimed for 218 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 95 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, where card contract-deltas-with-stubs (Juno) works, unclaimed for 131 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
-  "fault line: 1 need on core/test/scenario/test_scenario.ml, leased by Juno on card contract-deltas-with-stubs, unclaimed for 97 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
+  "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, where card contract-deltas-with-stubs (Juno) works, unclaimed for 97 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 265 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 265 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 168 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
@@ -88,7 +88,7 @@
  ],
  "needs_unclaimed": {
   "count": 35,
-  "oldest_minutes": 273.0
+  "oldest_minutes": 273.1
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -153,7 +153,7 @@
    "cards": [
     "a-card-keeps-to-its-own-puts"
    ],
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -218,7 +218,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 534.8,
+   "last_sign_minutes_ago": 534.9,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -231,7 +231,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 254.3,
+   "last_sign_minutes_ago": 254.4,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -244,7 +244,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 277.0,
+   "last_sign_minutes_ago": 277.1,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -270,7 +270,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 102.4,
+   "last_sign_minutes_ago": 102.5,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -283,7 +283,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 469.6,
+   "last_sign_minutes_ago": 469.7,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -331,7 +331,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 23.8,
+   "last_sign_minutes_ago": 23.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -355,7 +355,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 434.8,
+   "last_sign_minutes_ago": 434.9,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -368,7 +368,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 445.5,
+   "last_sign_minutes_ago": 445.6,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -391,13 +391,13 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "503b46cdf06616c3875ff1211e87252c239c4f3d",
-  "subject": "card: p8 commit refuses, naming them, files the card put that another card leases, and a drop never touches a file another card put: every card's ledger matches the shared folder"
+  "commit": "02b02df384ac92f63bbb5bdaf065687a95c254d7",
+  "subject": "cli: p8b who names a module's contract holder with --contract, and a claim another clone won first is asked again, like a lease"
  },
  "working": [
   "Iris",
   "Juno"
  ],
- "written": 1797198455.4,
- "written_at": "2026-12-13 21:47:35 UTC"
+ "written": 1797198457.6,
+ "written_at": "2026-12-13 21:47:37 UTC"
 }
