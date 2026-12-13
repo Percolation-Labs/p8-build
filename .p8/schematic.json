@@ -1924,16 +1924,6 @@
    "accept": "strace-counted process starts per command (claim, put, commit with --no-verify, say, board) before and after, quoted; each command fetches origin at most once; board pushes start no pre-push hook Python and no git maintenance; the transaction story's 949 starts fall by at least half; every story still passes with p8b on the PATH"
   },
   {
-   "id": "core-builds-on-yojson-3",
-   "module": "board",
-   "title": "The core builds with Yojson 2 and 3, and the version is 0.0.14",
-   "surface": [
-    "board",
-    "ci"
-   ],
-   "accept": "the core builds and its tests pass on Yojson 2.1.2 and 3.0.0, and 0.0.14 is accepted on both platforms"
-  },
-  {
    "id": "stories-declare-what-they-cover",
    "module": "tool-delivery",
    "title": "each story declares the modules it exercises, the check compares that with what the story really calls, and the surface reads coverage from the stories instead of the drawing",
@@ -1965,6 +1955,17 @@
     "ci"
    ],
    "accept": "p8b build runs git fsck (or the cheapest full check of every object reachable from p8-board and p8-now) and fails naming the object on a planted corrupt object written by hand in a scratch clone; on p8-build it passes, and its cost is quoted"
+  },
+  {
+   "id": "a-push-in-under-a-minute",
+   "module": "tool-delivery",
+   "title": "a push (p8 verify, p8 pr) takes under a minute on the clock, relying on the surface and on the trunk to catch the rest",
+   "surface": [
+    "tool-delivery",
+    "tool-settings",
+    "skills"
+   ],
+   "accept": "on this machine, p8 pr of a change to one tool module and of a change to the core each takes under 60 s wall clock, quoted with what ran; the full packed acceptance runs on the trunk build and before a release, not on a push; a push runs a quick install smoke (pack, install to a temporary prefix, one claim) that fails on the two faults Toby found today (state writer by repository path; p8 say on 3.12 argument order, or whichever of them the smoke can reach), shown by planting each; what moved from push to trunk is stated in the clause, in the supervisor's words"
   }
  ]
 }
