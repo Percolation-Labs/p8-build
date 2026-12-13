@@ -1,0 +1,11 @@
+{
+ "accept": "in a scratch repository with a bare origin and two clones, an event written by Board.record in one clone and an event written by ./p8 in the other both reach origin after sync, ./p8 board reads both, two writers racing write_card on one card produce exactly one winner, and no working file, index or checkout is touched",
+ "id": "board-written-from-ocaml",
+ "module": "board",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "board"
+ ],
+ "title": "the core writes to the board as Python does: one event per commit, a card changed only by compare-and-swap, and sync with origin"
+}
