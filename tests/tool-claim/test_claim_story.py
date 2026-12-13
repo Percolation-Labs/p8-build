@@ -46,7 +46,7 @@ def test_delta_shows_where_every_changed_file_falls(tmp_path):
     assert 'extend your box with: p8 extend store contracts --agent Ada --why "..."' in r.stdout
     assert head(a) == before  # nothing was committed
     out = p8(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "store: words", "--leave-unowned")
-    assert "notes.txt: in no box, not committed" in out and out.splitlines()[-1].startswith("committed")
+    assert "left 2 files for other cards" in out and "notes.txt" not in out and out.splitlines()[-1].startswith("committed")
     left = status(a)
     assert "?? notes.txt" in left and "demo/api/interface.py" in left and "tests/orders/__init__.py" in left and "tests/store" not in left
 

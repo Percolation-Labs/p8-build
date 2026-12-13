@@ -22,6 +22,13 @@ TAKEN: dict[str, str] = {"util": "tests/util.py, the helper every contract test 
                          "acceptance": "tests/acceptance, the acceptance tests of the join"}  # a test folder of that name would hide it
 
 
+def put(files: dict[str, str]) -> None:
+    """Write files of a project that is in use the way every command of the tool does, so no commit calls them edited
+    in place. The caller has gone to the project first, since the tool finds it from the current folder."""
+    from p8lib.delivery.written import put_files
+    put_files({path: text.encode() for path, text in files.items()})
+
+
 def write(path: str, text: str) -> None:
     """Write a file that is not there yet. A file that exists is the project's own and is never written over."""
     if os.path.exists(path):
@@ -151,9 +158,7 @@ def add_modules(root: str, package: str, pre: dict[str, str]) -> None:
     for c in s["cards"]:
         if c["id"] == "5-interfaces":
             c["surface"] = ["contracts"] + list(pre)
-    with open(path, "w") as f:
-        f.write(json.dumps(s, indent=2) + "\n")
-    write_code(root, package, pre)
+    put({path: json.dumps(s, indent=2) + "\n", **{p: t for p, t in code_files(root, package, pre).items() if not os.path.exists(p)}})
     print("added %d modules to .p8/schematic.json: %s" % (len(pre), ", ".join(pre)))
     print("next: add the arrows, run p8 check and p8 init-board, then commit the card 4-schematic with --leave-unowned.")
 
@@ -186,20 +191,23 @@ def write_soft_contracts(root: str) -> bool:
     return carried
 
 
-def write_code(root: str, package: str, pre: dict[str, str]) -> None:
+def code_files(root: str, package: str, pre: dict[str, str]) -> dict[str, str]:
     """The package, the fakes and the tests, with one contract stub and one contract test for each module."""
-    write(os.path.join(root, package, "__init__.py"), "")
-    write(os.path.join(root, package, "app.py"), '"""The composition root. The join stage builds the parts here and passes each one what it depends on."""\n')
-    write(os.path.join(root, "fakes", "__init__.py"), '"""In-memory fakes, written from the contracts. Built code never imports this."""\n')
-    write(os.path.join(root, "tests", "__init__.py"), "")
-    write(os.path.join(root, "tests", "util.py"), UTIL.replace("{pkg}", package))
-    write(os.path.join(root, "tests", "project", "__init__.py"), "")
-    write(os.path.join(root, "tests", "project", "test_schematic.py"), PROJECT_TEST.replace("{pkg}", package))
+    out: dict[str, str] = {}
+    out[os.path.join(root, package, "__init__.py")] = ""
+    out[os.path.join(root, package, "app.py")] = '"""The composition root. The join stage builds the parts here and passes each one what it depends on."""\n'
+    out[os.path.join(root, "fakes", "__init__.py")] = '"""In-memory fakes, written from the contracts. Built code never imports this."""\n'
+    out[os.path.join(root, "tests", "__init__.py")] = ""
+    out[os.path.join(root, "tests", "util.py")] = UTIL.replace("{pkg}", package)
+    out[os.path.join(root, "tests", "project", "__init__.py")] = ""
+    out[os.path.join(root, "tests", "project", "test_schematic.py")] = PROJECT_TEST.replace("{pkg}", package)
     for m in pre:
-        write(os.path.join(root, package, m, "__init__.py"), "")
-        write(os.path.join(root, package, m, "interface.py"), INTERFACE.format(name=m.capitalize(), pkg=package, mod=m))
-        write(os.path.join(root, "tests", m, "__init__.py"), "")
-        write(os.path.join(root, "tests", m, "test_contract.py"), CONTRACT_TEST.format(name=m.capitalize(), mod=m, prefix=pre[m]))
+        out[os.path.join(root, package, m, "__init__.py")] = ""
+        out[os.path.join(root, package, m, "interface.py")] = INTERFACE.format(name=m.capitalize(), pkg=package, mod=m)
+        out[os.path.join(root, "tests", m, "__init__.py")] = ""
+        out[os.path.join(root, "tests", m, "test_contract.py")] = CONTRACT_TEST.format(name=m.capitalize(), mod=m, prefix=pre[m])
+    return out
+
 
 
 def files_there(root: str, package: str) -> set[str]:
@@ -272,7 +280,8 @@ def main(argv: list[str]) -> None:
     project = os.path.basename(root)
     write_settings(root, draft_schematic(project, package, pre))
     carried = write_soft_contracts(root)
-    write_code(root, package, pre)
+    for path, text in code_files(root, package, pre).items():
+        write(path, text)
     write(os.path.join(root, ".gitignore"), IGNORED)
     write(os.path.join(root, "README.md"), README.format(project=project, pkg=package))
     start_board(root, not mods, package, before)

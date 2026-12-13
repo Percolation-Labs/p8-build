@@ -33,11 +33,11 @@ def test_settings_are_enforced(tmp_path):
     assert "took 90s" in said[2] and "it took 61s, and the budget is 60s" in said[2] and said[2].endswith("None")
     assert "took 65s" in said[3] and said[3].endswith("None")
     # BLD-13: the same work on a busy machine, where the fixed job slows down too, a third more work there, and a cost an older p8 kept without that job
-    ask = ("import sys; sys.path.insert(0, %r); import p8lib.delivery as d, p8lib.delivery.budget as b; b.reference = lambda: 1.3; "
+    ask = ("import sys; sys.path.insert(0, %r); import p8lib.delivery as p, p8lib.delivery.verifying as d, p8lib.delivery.budget as b; b.reference = lambda: 1.3; "
            "d.clean_copy_verdict = lambda head: d.Verdict(None, '', 118.0, '', 90); "
            "judged = lambda secs: print(d.in_budget(d.Verdict(None, '', secs, '', 90), 'HEAD', 1.3).failure); "
            "b.keep_cost(b.Cost(91.0, 1.0, 1.0)); judged(124.0); judged(161.0); b.keep_cost(b.Cost(91.0)); judged(124.0); b.keep_cost(b.Cost(91.0)); judged(161.0); "
-           "print(*{d.next_step(u, 'pr/x') for u in ('git@github.com:o/r.git', 'https://github.com/o/r', 'ssh://git@github.com/o/r.git')})" % os.path.dirname(P8))
+           "print(*{p.next_step(u, 'pr/x') for u in ('git@github.com:o/r.git', 'https://github.com/o/r', 'ssh://git@github.com/o/r.git')})" % os.path.dirname(P8))
     said = [l for l in subprocess.run([sys.executable, "-c", ask], cwd=a, capture_output=True, text=True, env=ENV).stdout.splitlines() if "not refused" not in l]
     assert said[0] == "None" and "took 124s" in said[1] and "it took 95s" in said[1] and "itself took 161s" in said[1]
     assert said[2] == "None" and "Before this commit it took 118s" in said[3]  # the parent is run again, beside the same work
@@ -52,9 +52,10 @@ def test_settings_are_enforced(tmp_path):
 
 def test_a_break_is_traced_to_its_commit(tmp_path, monkeypatch):
     """STORY-5: when the tests break, the tool names the commit, the card and the agent that broke them.
-    P8-13 and P8-14: and when it cannot prove which commit broke them, it says why and names nobody."""
+    BLD-16: a commit that meets a trunk that is red already is told so. P8-13 and P8-14: and when it cannot prove which commit broke them, it says why and names nobody."""
     a = designed(tmp_path)
     p8(a, "claim", "store", "--agent", "Ada")
+    p8(a, "cut", "words", "--module", "project", "--title", "Words", "--surface", "project", "--agent", "Ada"); p8(a, "claim", "words", "--agent", "Ada")
     impl = os.path.join(a, "demo", "store", "_impl", "__init__.py")
     os.makedirs(os.path.dirname(impl))
     for body, msg in (("def build() -> object:\n    return object()\n", "store: build"),
@@ -64,6 +65,7 @@ def test_a_break_is_traced_to_its_commit(tmp_path, monkeypatch):
         with open(impl, "w") as f:
             f.write(body)
         p8(a, "commit", "store", "--agent", "Ada", "-m", msg)
+    assert '"card": "store"' in p8(a, "hear", "--kind", "verified", "--last", "1")  # BLD-15: not words, which she took last
     out = p8(a, "find-break", "--good", "HEAD~3")
     assert "store: renamed by mistake" in out and "Agent: Ada" in out and "Card: store" in out
     blind = os.path.join(str(tmp_path), "python3-without-pytest")  # -S hides site-packages, so pytest is not there
@@ -76,6 +78,17 @@ def test_a_break_is_traced_to_its_commit(tmp_path, monkeypatch):
     monkeypatch.undo()
     said = run(a, "find-break", "--good", "HEAD~1")  # P8-14: the commit given as good is the broken one
     assert "already fail at" in said.stderr and "Card:" not in said.stdout and said.returncode
+    for body, msg in (("build = 1\n", "store: a break forced in\nClause: STO-9: no blank line before this"), ("build = 1\n\n\nZ = 3\n", "store: innocent")):
+        with open(impl, "w") as f:
+            f.write(body)
+        with open(os.path.join(a, "stray.txt"), "w") as f:
+            f.write("a file of no module\n")
+        said = run(a, "commit", "store", "--agent", "Ada", "-m", msg, "--leave-unowned", *(["--no-verify"] if "forced" in msg else []))
+        assert "left 1 files for other cards" in said.stdout and "stray.txt" not in said.stdout  # COM-1: one line for all that is left
+    assert said.returncode == 5 and "the trunk was already red" in said.stdout and "your work is not what broke it" in said.stdout  # BLD-16
+    assert "p8 find-break" in said.stdout and "Fix them" not in said.stdout + said.stderr
+    log = subprocess.run(["git", "log", "-1", "--format=%s|%b"], cwd=a, capture_output=True, text=True).stdout
+    assert log.startswith("store: a break forced in|Clause: STO-9")  # refused, so the break is still the last commit, and COM-2: its subject is one line
 
 
 def test_the_workspace_follows_a_rebased_pull_request(tmp_path):

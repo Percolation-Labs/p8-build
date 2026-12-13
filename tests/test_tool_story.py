@@ -56,6 +56,7 @@ def test_a_project_from_a_name_alone_is_founded_by_its_cards(tmp_path, monkeypat
     assert early.returncode == 1 and "p8 claim 4-schematic --agent <you>" in early.stderr and status(root) == ""
     p8(root, "claim", "4-schematic", "--agent", "Ada")
     assert "added 2 modules" in p8(root, "init", ".", "--modules", "store,orders")
+    assert "edited in place" not in p8(root, "board")  # TXN-11: what p8 init writes is put, whoever commits it
     schematic(root, lambda s: s.update(status="Signed off by Ada"))
     git(root, "add", "-A"); git(root, "commit", "-q", "-m", "design")
     p8(root, "hand-back", "4-schematic", "--agent", "Ada", "--why", "drawn")

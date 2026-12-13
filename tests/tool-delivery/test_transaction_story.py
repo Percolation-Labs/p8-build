@@ -98,7 +98,7 @@ def test_a_commit_takes_what_was_put_and_a_follow_lands_the_trunk(tmp_path):
     r = run(a, "put", "store", "--agent", "Ada")
     assert r.returncode == 4 and "long: 47 lines, the limit is 40" in r.stdout and "lines, the cap is 300" in r.stdout and "nothing was put" in r.stdout
     assert open(os.path.join(a, impl)).read() == shared
-    assert "not read: 1 files the card store has open" in run(a, "check").stderr
+    assert "not read: 1 files the card store has open" in run(a, "check").stderr  # CHK-25
     scratch(a, "store", impl, "from demo.orders.interface import Orders\n" + BUILD % ("Store", "store"))  # PHIL-22: an arrow that is not drawn is answered without a clean copy
     p8(a, "put", "store", "--agent", "Ada")
     r = run(a, "commit", "store", "--agent", "Ada", "-m", "store: build")
