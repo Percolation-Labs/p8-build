@@ -10,13 +10,13 @@ from p8lib.record import event
 
 SKIP = 125  # the exit code Git bisect reads as "this commit cannot be tested", so it is left out of the search
 
-# What one step of the search runs. A commit whose tests cannot run at all answers SKIP, never a failure: pytest
-# missing, the project folder not there yet, the tests not there yet, and pytest's own 4 and 5, which say it could
-# not collect anything to judge the commit by. A skipped test proves nothing, so a run with skips counts as broken,
-# as it does when a card closes.
+# What one step of the search runs. A commit whose tests cannot run at all answers SKIP, never a failure: the
+# project folder not there yet, the tests not there yet, and pytest's own 4 and 5, which say it could not collect
+# anything to judge the commit by. Whether the interpreter has pytest is asked once, before the search, since it is
+# the same interpreter at every commit. A skipped test proves nothing, so a run with skips counts as broken, as it
+# does when a card closes.
 STEP = """cd %(dir)s 2>/dev/null || exit %(skip)d
 [ -e %(tests)s ] || exit %(skip)d
-%(py)s -B -c 'import pytest' >/dev/null 2>&1 || exit %(skip)d
 out=$(%(py)s -B -m pytest -q -x -p no:cacheprovider %(tests)s 2>&1); rc=$?
 case $rc in 4|5) exit %(skip)d;; esac
 echo "$out" | tail -1 | grep -q skipped && exit 1
