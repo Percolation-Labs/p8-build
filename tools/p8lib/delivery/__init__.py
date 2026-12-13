@@ -103,7 +103,7 @@ def cmd_pr(a: Args) -> None:
     if git("branch", "-r", "--contains", commit).stdout.strip():  # asked first: a landed commit carries a decision already
         sys.exit("p8: this work has not been verified. The newest verified commit, %s, is already on origin and the %d commits "
                  "made since have not passed p8 verify, so there is nothing to deliver. Run p8 verify first." % (commit[:8], later))
-    owed(a.agent, commit)
+    owed(a.agent or "p8", commit)  # pr takes no --agent: its delivery is verified as p8, as p8 verify is by default
     branch = "pr/" + a.name
     deliver_branch(branch, decided(commit, a.title[5:], body))
     if later:

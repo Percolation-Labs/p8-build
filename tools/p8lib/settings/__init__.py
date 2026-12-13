@@ -183,5 +183,5 @@ def cmd_set(a: Args) -> None:
     group, name = a.key.split(".")
     cfg.setdefault(group, {})[name] = value
     put_config(cfg)
-    event("setting", key=a.key, value=value)
+    event("setting", key=a.key, value=a.value)  # as it was typed: the type Event says a string, whatever the setting holds
     print("%s = %s. Commit .p8/config.json so every agent sees it." % (a.key, json.dumps(value)))
