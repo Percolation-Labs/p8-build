@@ -4,7 +4,7 @@
    "agent": "Vale",
    "card": "a-lease-holds-files",
    "claimed": 1797182571.409,
-   "last_sign_minutes_ago": 1.4,
+   "last_sign_minutes_ago": 1.5,
    "machine": 11.3,
    "minutes_in_hand": 74.1,
    "minutes_left": null,
@@ -28,7 +28,27 @@
     "tool-sync",
     "tool-record"
    ],
-   "worked": 62.7
+   "worked": 62.8
+  },
+  {
+   "agent": "Lux",
+   "card": "a-push-runs-the-core-stages",
+   "claimed": 1797187018.959,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "tool-delivery",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.1,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "tool-delivery"
+   ],
+   "worked": 0.0
   },
   {
    "agent": "Quin",
@@ -56,7 +76,7 @@
     "tool-export",
     "tool-settings"
    ],
-   "worked": 66.5
+   "worked": 66.6
   },
   {
    "agent": "Lux",
@@ -64,7 +84,7 @@
    "claimed": 1797186241.288,
    "last_sign_minutes_ago": 0.3,
    "machine": 0.7,
-   "minutes_in_hand": 12.9,
+   "minutes_in_hand": 13.0,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "at work: p8 open",
@@ -77,7 +97,7 @@
     "tool-delivery",
     "tool-claim"
    ],
-   "worked": 12.2
+   "worked": 12.3
   }
  ],
  "faults": [
@@ -92,7 +112,7 @@
   "fault line: 1 need on .github/workflows/p8-scenarios.yml, in the module ci, which nobody holds, unclaimed for 29 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .github/workflows/p8-scenarios.yml --agent <you>",
   "fault line: 1 need on .p8/config.json, in the module process, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 24 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, leased by Vale on card a-lease-holds-files, unclaimed for 62 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
-  "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card a-lease-holds-files (Vale) works, unclaimed for 27 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
+  "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card a-lease-holds-files (Vale) works, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, where card a-lease-holds-files (Vale) works, unclaimed for 74 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, where card a-lease-holds-files (Vale) works, unclaimed for 74 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 27 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
@@ -106,7 +126,7 @@
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, where card a-lease-holds-files (Vale) works, unclaimed for 58 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, where card a-lease-holds-files (Vale) works, unclaimed for 74 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 21,
@@ -129,7 +149,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 293.2,
+   "last_sign_minutes_ago": 293.3,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -140,7 +160,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 74.4,
+   "last_sign_minutes_ago": 74.5,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -153,7 +173,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 317.4,
+   "last_sign_minutes_ago": 317.5,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -166,7 +186,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 309.8,
+   "last_sign_minutes_ago": 309.9,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -177,13 +197,14 @@
    "aliases": [],
    "at": null,
    "cards": [
+    "a-push-runs-the-core-stages",
     "commits-verify-in-parallel"
    ],
-   "last_sign_minutes_ago": 0.3,
-   "reason": "its need on .p8/schematic.json is unanswered",
+   "last_sign_minutes_ago": 0.0,
+   "reason": null,
    "role": null,
    "started": null,
-   "state": "blocked"
+   "state": "working"
   },
   {
    "agent": "Milo",
@@ -192,7 +213,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 343.9,
+   "last_sign_minutes_ago": 344.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -205,7 +226,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 144.9,
+   "last_sign_minutes_ago": 145.0,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -257,7 +278,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 320.0,
+   "last_sign_minutes_ago": 320.1,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -294,7 +315,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 18.0,
+   "last_sign_minutes_ago": 18.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -307,7 +328,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 268.7,
+   "last_sign_minutes_ago": 268.8,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -318,7 +339,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 83.8,
+   "last_sign_minutes_ago": 83.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -344,7 +365,7 @@
    "cards": [
     "a-lease-holds-files"
    ],
-   "last_sign_minutes_ago": 1.4,
+   "last_sign_minutes_ago": 1.5,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -383,7 +404,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 236.3,
+   "last_sign_minutes_ago": 236.4,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -397,11 +418,12 @@
   "subject": "card: a push runs p8b's cheap gating stages (check and the core scenarios) on the content it delivers, remembered by the content of core, tools and the schematic, so a core stage that fails never reaches a pull request"
  },
  "working": [
+  "Lux",
   "Quin",
   "Rook",
   "Toby",
   "Vale"
  ],
- "written": 1797187015.6,
- "written_at": "2026-12-13 18:36:55 UTC"
+ "written": 1797187019.2,
+ "written_at": "2026-12-13 18:36:59 UTC"
 }
