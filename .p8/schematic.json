@@ -1233,6 +1233,11 @@
    "about": "read from .p8/config.json, its default and choices kept by tool-settings"
   },
   {
+   "id": "setting testing.story_budget_secs",
+   "owner": "tool-settings",
+   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
+  },
+  {
    "id": "setting testing.mode",
    "owner": "tool-settings",
    "about": "read from .p8/config.json, its default and choices kept by tool-settings"
@@ -1772,6 +1777,11 @@
   {
    "from": "tool-delivery",
    "to": "setting testing.local_budget_secs",
+   "does": "read"
+  },
+  {
+   "from": "tool-delivery",
+   "to": "setting testing.story_budget_secs",
    "does": "read"
   },
   {
