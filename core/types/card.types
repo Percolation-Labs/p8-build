@@ -48,3 +48,9 @@ record Card
   waits_why : string optional
   # A box written by hand on one early card. p8 check refuses one in the schematic.
   box : list string optional
+  # What a founding card tells the agent that claims it: the steps to do, in order.
+  do : list string optional
+  # The rule a founding card is done under.
+  rule : string optional
+  # Why a card closes with no commit carrying its Card line, as the schematic says.
+  no_commit : string optional
