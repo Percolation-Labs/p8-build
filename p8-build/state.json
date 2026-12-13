@@ -4,9 +4,9 @@
    "agent": "Mona",
    "card": "a-clause-names-its-test",
    "claimed": 1797159403.758,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 2.5,
+   "minutes_in_hand": 2.6,
    "minutes_left": null,
    "module": "tool-clauses",
    "note": null,
@@ -20,7 +20,7 @@
     "tool-claim",
     "tool-stories"
    ],
-   "worked": 2.5
+   "worked": 2.6
   },
   {
    "agent": "Lars",
@@ -49,7 +49,7 @@
    "claimed": 1797159550.269,
    "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 0.1,
+   "minutes_in_hand": 0.2,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -62,7 +62,7 @@
     "tool-delivery",
     "tool-check"
    ],
-   "worked": 0.1
+   "worked": 0.2
   },
   {
    "agent": "Joss",
@@ -75,9 +75,9 @@
    "module": "tool",
    "note": null,
    "of": null,
-   "reason": null,
+   "reason": "the module tool-stories is held by Mona",
    "staffed": 900.2,
-   "state": "working",
+   "state": "blocked",
    "step": null,
    "surface": [
     "tool"
@@ -90,7 +90,7 @@
    "claimed": 1797159280.325,
    "last_sign_minutes_ago": 2.3,
    "machine": 1.4,
-   "minutes_in_hand": 4.6,
+   "minutes_in_hand": 4.7,
    "minutes_left": null,
    "module": "contracts",
    "note": null,
@@ -118,7 +118,7 @@
   "fault line: 2 needs on .p8/rules.json, in the module process, which nobody holds, unclaimed for 1048 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 4 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 954 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Mona, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 700 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
-  "fault line: 1 need on core/ci/acceptance-work.sh, in the module ci, which nobody holds, unclaimed for 717 minutes, past the 10 of flow.card_minutes. Asked by Mona. Take it: p8 take core/ci/acceptance-work.sh --agent <you>",
+  "fault line: 1 need on core/ci/acceptance-work.sh, in the module ci, which nobody holds, unclaimed for 718 minutes, past the 10 of flow.card_minutes. Asked by Mona. Take it: p8 take core/ci/acceptance-work.sh --agent <you>",
   "fault line: 4 needs on tests/test_tool_story.py, held by Mona on card a-clause-names-its-test, unclaimed for 890 minutes, past the 10 of flow.card_minutes. Asked by Joss, Mona, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, held by Joss on card the-launcher-refuses-an-old-python, unclaimed for 755 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 1 need on tools/p8_init.py, held by Joss on card the-launcher-refuses-an-old-python, unclaimed for 723 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
@@ -126,16 +126,16 @@
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Mona on card a-clause-names-its-test, unclaimed for 961 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Mona on card a-clause-names-its-test, unclaimed for 705 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 723 minutes, past the 10 of flow.card_minutes. Asked by Kit, Mona. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Kit on card put-judges-the-caps, unclaimed for 866 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Kit on card put-judges-the-caps, unclaimed for 867 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Kit on card put-judges-the-caps, unclaimed for 744 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 719 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Lars on card a-dead-connection-is-given-up, unclaimed for 872 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 949 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/sync/__init__.py, held by Lars on card a-dead-connection-is-given-up, unclaimed for 957 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
+  "fault line: 2 needs on tools/p8lib/sync/__init__.py, held by Lars on card a-dead-connection-is-given-up, unclaimed for 958 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 35,
-  "oldest_minutes": 1153.1
+  "oldest_minutes": 1153.2
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -160,12 +160,11 @@
   "subject": "card: a fetch or a push whose connection died is given up, and the command goes on with the local board"
  },
  "working": [
-  "Joss",
   "Kit",
   "Lars",
   "Mona",
   "coord"
  ],
- "written": 1797159556.6,
- "written_at": "2026-12-13 10:59:16 UTC"
+ "written": 1797159559.4,
+ "written_at": "2026-12-13 10:59:19 UTC"
 }
