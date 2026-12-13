@@ -2214,15 +2214,6 @@
    "accept": "S21's second agent, granted the file after the first landed and released it, lands its change without a conflict at land"
   },
   {
-   "id": "nightly-scenarios",
-   "module": "ci",
-   "title": "the whole scenario catalogue runs nightly and on every release, and its metrics are kept as an artifact",
-   "surface": [
-    "ci"
-   ],
-   "accept": "the workflow p8-scenarios runs p8b scenarios --set all on a schedule, on a push of VERSION and by hand, and keeps the metrics; its command runs as is on a laptop"
-  },
-  {
    "id": "a-quiet-holder-is-stopped",
    "module": "lease",
    "title": "liveness (ADR M6): a holder quiet past flow.quiet_minutes (2) is stopped, its file and contract leases free and its put files kept under its card; a long command beats on p8-now and a declared step keeps a slow live agent's lease",
@@ -2238,15 +2229,6 @@
    "accept": "S11, S12, S15, S19 in Quin's harness under the heavy lock with every invariant holding, S11's leases freed within about 2 minutes of virtual time, quoted with the load average"
   },
   {
-   "id": "a-backlog-is-not-a-slow-change",
-   "module": "tool-delivery",
-   "title": "a delivery is not refused for the sum of its backlog's tests: testing.local_budget_secs judges a commit's own owed tests, and the per-story budget judges every run",
-   "surface": [
-    "tool-delivery"
-   ],
-   "accept": "a delivery of several commits, each inside its budget, passes; a commit that adds a slow story is refused, naming the story"
-  },
-  {
    "id": "cut-queues-on-contract-overlap",
    "module": "tool-claim",
    "title": "a card is queued only behind a card in play that holds a contract it was cut with, never behind a module in play; and p8 need names a leased file's holder as the lease decides it",
@@ -2254,6 +2236,15 @@
     "tool-claim"
    ],
    "accept": "p8 cut of a card sharing a module, but no contract, with a card in play prints no 'queued behind' and the board shows none; p8 need on a file another card has open says 'leased by <holder> on card <card> until <time>', a story shows both"
+  },
+  {
+   "id": "push-runs-the-push-set",
+   "module": "tool-delivery",
+   "title": "A push runs the push set of scenarios",
+   "surface": [
+    "tool-delivery"
+   ],
+   "accept": "p8 pr's gating stages call p8b scenarios with a set p8b knows (push), and a delivery of the current trunk passes the stages."
   }
  ]
 }
