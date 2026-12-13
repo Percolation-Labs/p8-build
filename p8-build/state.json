@@ -27,7 +27,7 @@
    "claimed": 1797195878.024,
    "last_sign_minutes_ago": 0.0,
    "machine": 1.5,
-   "minutes_in_hand": 12.1,
+   "minutes_in_hand": 12.2,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "verifying a commit",
@@ -43,7 +43,7 @@
     "scenario",
     "tool-delivery"
    ],
-   "worked": 10.6
+   "worked": 10.7
   }
  ],
  "faults": [
@@ -65,7 +65,7 @@
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/config.json, in the module process, which nobody holds, unclaimed for 184 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 160 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on core/src/cli/asking.ml, leased by Iris on card events-wake-waiters, unclaimed for 221 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
+  "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card events-wake-waiters (Iris) works, unclaimed for 221 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 187 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 64 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, where card events-wake-waiters (Iris) works, unclaimed for 100 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
@@ -74,7 +74,7 @@
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 234 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, leased by Juno on card cut-queues-on-contract-overlap, unclaimed for 137 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 187 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Juno) works, unclaimed for 166 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Juno) works, unclaimed for 167 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Juno) works, unclaimed for 221 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Juno) works, unclaimed for 35 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/holding.py, leased by Juno on card cut-queues-on-contract-overlap, unclaimed for 32 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
@@ -119,7 +119,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 453.0,
+   "last_sign_minutes_ago": 453.1,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -143,7 +143,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 477.2,
+   "last_sign_minutes_ago": 477.3,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -182,7 +182,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 469.6,
+   "last_sign_minutes_ago": 469.7,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -195,7 +195,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 503.7,
+   "last_sign_minutes_ago": 503.8,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -208,7 +208,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 304.7,
+   "last_sign_minutes_ago": 304.8,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -260,7 +260,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 479.8,
+   "last_sign_minutes_ago": 479.9,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -297,7 +297,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 64.4,
+   "last_sign_minutes_ago": 64.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -310,7 +310,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 428.5,
+   "last_sign_minutes_ago": 428.6,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -321,7 +321,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 243.6,
+   "last_sign_minutes_ago": 243.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -334,7 +334,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 11.0,
+   "last_sign_minutes_ago": 11.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -345,7 +345,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 100.3,
+   "last_sign_minutes_ago": 100.4,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -384,7 +384,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 396.1,
+   "last_sign_minutes_ago": 396.2,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -394,13 +394,13 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "9ea65bcdf8e14603b6cb4fa3a1bb9cb9be915c79",
-  "subject": "card: waits are events (ADR M9): p8 wait <card> <file|card> wakes when the thing frees, in the order the waiters were refused, by one cheap watch of the board ref (git ls-remote), never by polling until expiry; a refused open or claim offers it"
+  "commit": "f830b1c3c1b261aa153ec65ab29ea57ff5484eee",
+  "subject": "tool-claim, tool-delivery: a refused agent waits on an event, not a clock, and a commit over the budget answers for the owed stories it made slower, by name"
  },
  "working": [
   "Iris",
   "Juno"
  ],
- "written": 1797196604.9,
- "written_at": "2026-12-13 21:16:44 UTC"
+ "written": 1797196607.4,
+ "written_at": "2026-12-13 21:16:47 UTC"
 }
