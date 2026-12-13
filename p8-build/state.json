@@ -4,9 +4,9 @@
    "agent": "Joss",
    "card": "one-count-of-the-founding-cards",
    "claimed": 1797116085.121,
-   "last_sign_minutes_ago": 264.1,
+   "last_sign_minutes_ago": 264.2,
    "machine": 223.7,
-   "minutes_in_hand": 689.6,
+   "minutes_in_hand": 689.7,
    "minutes_left": null,
    "module": "ci",
    "note": "patches for all four tool cards are written and tested in a clone; waiting for tool-stories, held by Vera",
@@ -20,7 +20,7 @@
     "tool",
     "tool-stories"
    ],
-   "worked": 465.9
+   "worked": 466.0
   },
   {
    "agent": "Kit",
@@ -28,7 +28,7 @@
    "claimed": 1797117153.384,
    "last_sign_minutes_ago": 122.4,
    "machine": 0.0,
-   "minutes_in_hand": 671.8,
+   "minutes_in_hand": 671.9,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "commit waits in the queue; the first try failed only because the machine slept during a test",
@@ -40,15 +40,15 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 671.8
+   "worked": 671.9
   },
   {
    "agent": "Mona",
    "card": "the-first-join-waits",
    "claimed": 1797125002.104,
-   "last_sign_minutes_ago": 522.9,
+   "last_sign_minutes_ago": 523.0,
    "machine": 0.0,
-   "minutes_in_hand": 541.0,
+   "minutes_in_hand": 541.1,
    "minutes_left": null,
    "module": "tool-claim",
    "note": null,
@@ -60,13 +60,13 @@
    "surface": [
     "tool-claim"
    ],
-   "worked": 541.0
+   "worked": 541.1
   },
   {
    "agent": "coord2",
    "card": "the-skills-say-what-agents-do",
    "machine": 400.3,
-   "minutes_ago": 0.0,
+   "minutes_ago": 0.1,
    "minutes_in_hand": 689.6,
    "staffed": 2.9,
    "state": "finished",
@@ -102,11 +102,11 @@
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 914 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 923 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
   "fault line: the card the-budget-is-really-load-proof is in the hands of Kit, with no sign from Kit for 122 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on.",
-  "fault line: the card the-first-join-waits is in the hands of Mona, with no sign from Mona for 522 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on."
+  "fault line: the card the-first-join-waits is in the hands of Mona, with no sign from Mona for 523 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on."
  ],
  "needs_unclaimed": {
   "count": 34,
-  "oldest_minutes": 1118.2
+  "oldest_minutes": 1118.3
  },
  "open_unheld": [
   "a-clause-names-its-test",
@@ -136,6 +136,6 @@
   "subject": "tool-claim: a join card opens once there is something to join, and p8 test runs the tests the schematic gives a module"
  },
  "working": [],
- "written": 1797157462.1,
- "written_at": "2026-12-13 10:24:22 UTC"
+ "written": 1797157465.3,
+ "written_at": "2026-12-13 10:24:25 UTC"
 }
