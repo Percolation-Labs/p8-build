@@ -20,12 +20,19 @@ def said(commit: str, key: str) -> str | None:
     out = git("log", "-1", "--format=%(trailers:key=" + key + ",valueonly,separator=%x2C)", commit).stdout.strip()
     return out.split(",")[0].strip() or None
 
+def heard(later: list[str]) -> list[str]:
+    """The local commits the record names by a commit event. A commit made by hand is not one of them, and a replay
+    never makes it one: the record names only what p8 commit made."""
+    named = [e.get("commit", "") for e in events() if e["kind"] == "commit"]
+    return [c for c in later if any(n and c.startswith(n) for n in named)]
+
 def vouched(later: list[str], made: list[str], since: str) -> None:
     """Refuse to move the trunk to replayed content that fails verification, and record the verification of the
     replayed head for every card a replayed commit belongs to, so each closes on what the trunk holds. A tree that
     passed before stands without a run. since is the old merge-base: a merge can break what either side changed, so
     both sides' changes are owed, never the replayed commits' alone."""
-    head, cards = made[-1], sorted({c for c in (said(o, "Card") for o in later) if c})
+    named = heard(later)  # a commit made by hand among them leaves every card to its holder's own p8 verify
+    head, cards = made[-1], sorted({c for c in (said(o, "Card") for o in later) if c}) if len(named) == len(later) else []
     passed = [e for e in events() if e["kind"] == "verified" and e.get("tree") == tree_of(head)]
     if passed:
         summary, secs = "the replayed content passed before, as %s" % passed[-1]["commit"], 0.0
@@ -42,9 +49,11 @@ def vouched(later: list[str], made: list[str], since: str) -> None:
         event("verified", agent="p8", card=card, commit=head[:8], tree=tree_of(head), secs=secs, summary=summary, mode=verify_mode())
 
 def recorded(later: list[str], made: list[str]) -> None:
-    """Record each replayed commit as a commit of its card, as p8 commit records one, now that the trunk holds it."""
+    """Record each replayed commit that the record named as a commit of its card, as p8 commit records one, now that
+    the trunk holds it. One made by hand stays unnamed, so p8 status still asks its holder to verify it."""
+    kept = set(heard(later))
     for old, new in zip(later, made):
         card = said(old, "Card")
-        if card:
+        if card and old in kept:
             files = len(git("diff-tree", "-r", "--no-commit-id", "--name-only", new).stdout.split())
             event("commit", agent=said(old, "Agent") or "p8", card=card, commit=new[:7], files=files, waited=0.0)
