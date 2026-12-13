@@ -1,0 +1,11 @@
+{
+ "accept": "p8 check passes with two new event kinds added; every reader imports Event from tools/p8lib/types/event.py as before; TYP-4 fails on a hand-edited group file",
+ "id": "generated-types-split-by-group",
+ "module": "types",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "types"
+ ],
+ "title": "p8types writes the event types as several files by group (card lifecycle, leases and contracts, messages, builds) with a small index that re-exports them, so every board kind the ADR adds fits the 300-line cap and readers import from one place; TYP-4 proves each file generated"
+}
