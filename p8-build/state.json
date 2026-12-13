@@ -53,7 +53,7 @@
    "agent": "Ash",
    "card": "verify-runs-the-core",
    "machine": 0.7,
-   "minutes_ago": 1.6,
+   "minutes_ago": 1.7,
    "minutes_in_hand": 3.7,
    "staffed": 0.1,
    "state": "finished",
@@ -125,7 +125,7 @@
   "fault line: 2 needs on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 95 minutes, past the 10 of flow.card_minutes. Asked by Kai, Rook. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, in the module tool-delivery, which nobody holds, unclaimed for 161 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 910 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/export/__init__.py, held by Rho on card core-writes-the-global-types, unclaimed for 30 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/export/__init__.py, held by Rho on card core-writes-the-global-types, unclaimed for 31 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, held by Rho on card core-writes-the-global-types, unclaimed for 885 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 30 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/record/__init__.py, held by Sky on card python-writes-the-global-types, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take tools/p8lib/record/__init__.py --agent <you>",
@@ -135,7 +135,7 @@
  ],
  "needs_unclaimed": {
   "count": 76,
-  "oldest_minutes": 921.1
+  "oldest_minutes": 921.2
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -152,7 +152,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1.4,
+   "last_sign_minutes_ago": 1.5,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -165,7 +165,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 25.6,
+   "last_sign_minutes_ago": 25.7,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -178,7 +178,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 18.0,
+   "last_sign_minutes_ago": 18.1,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -191,7 +191,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 52.1,
+   "last_sign_minutes_ago": 52.2,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -230,7 +230,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 28.2,
+   "last_sign_minutes_ago": 28.3,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -299,6 +299,6 @@
   "Sky",
   "Toby"
  ],
- "written": 1797169508.4,
- "written_at": "2026-12-13 13:45:08 UTC"
+ "written": 1797169511.3,
+ "written_at": "2026-12-13 13:45:11 UTC"
 }
