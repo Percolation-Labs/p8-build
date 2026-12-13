@@ -4,9 +4,9 @@
    "agent": "Tess",
    "card": "board-reads-as-types",
    "claimed": 1797164340.436,
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 1.1,
    "machine": 0.0,
-   "minutes_in_hand": 5.5,
+   "minutes_in_hand": 5.6,
    "minutes_left": null,
    "module": "board",
    "note": "took Sol's two board bugs; fixing first",
@@ -18,7 +18,7 @@
    "surface": [
     "board"
    ],
-   "worked": 5.5
+   "worked": 5.6
   },
   {
    "agent": "Vee",
@@ -26,12 +26,12 @@
    "claimed": 1797164416.735,
    "last_sign_minutes_ago": 0.0,
    "machine": 1.0,
-   "minutes_in_hand": 4.2,
+   "minutes_in_hand": 4.3,
    "minutes_left": null,
    "module": "skills",
    "note": "pack committed 0058744; recording audit needs on core/src modules",
    "of": 3,
-   "reason": "its need on core/src/registry/registry.ml is unanswered",
+   "reason": "its need on core/src/test/test.ml is unanswered",
    "staffed": 2.0,
    "state": "blocked",
    "step": 2,
@@ -44,17 +44,17 @@
    "agent": "Uri",
    "card": "put-asks-the-lease",
    "claimed": 1797164600.253,
-   "last_sign_minutes_ago": 1.2,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
    "minutes_in_hand": 1.2,
    "minutes_left": null,
    "module": "tool-delivery",
-   "note": null,
-   "of": null,
+   "note": "read Sol's commit and put; plan: put asks p8 extend for each module it lacks, open stops refusing those",
+   "of": 5,
    "reason": null,
    "staffed": 0.3,
    "state": "working",
-   "step": null,
+   "step": 1,
    "surface": [
     "tool-delivery",
     "cli"
@@ -85,7 +85,7 @@
    "agent": "Sol",
    "card": "claim-and-extend-through-the-core",
    "machine": 2.5,
-   "minutes_ago": 3.2,
+   "minutes_ago": 3.3,
    "minutes_in_hand": 18.4,
    "staffed": 0.7,
    "state": "finished",
@@ -95,7 +95,7 @@
    "agent": "Toby",
    "card": "the-guides-say-announce-yourself",
    "machine": 0.7,
-   "minutes_ago": 4.4,
+   "minutes_ago": 4.5,
    "minutes_in_hand": 1.5,
    "staffed": 0.0,
    "state": "finished",
@@ -128,7 +128,7 @@
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 793 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 25,
+  "count": 26,
   "oldest_minutes": 840.5
  },
  "open_unheld": [
@@ -153,6 +153,6 @@
   "Tess",
   "Uri"
  ],
- "written": 1797164671.5,
- "written_at": "2026-12-13 12:24:31 UTC"
+ "written": 1797164674.2,
+ "written_at": "2026-12-13 12:24:34 UTC"
 }
