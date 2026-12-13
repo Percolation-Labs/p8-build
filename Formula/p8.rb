@@ -3,9 +3,8 @@
 #   brew tap percolation-labs/p8 https://github.com/Percolation-Labs/p8-build
 #   brew install p8
 #
-# The release run writes the version line and the two sha256 lines (core/ci/release.sh formula) and delivers
-# them through a pull request. Nobody edits them by hand. Until the first release the sums are zeros and the
-# formula installs nothing.
+# Once a release is accepted on every platform, its run writes the version line and the two sha256 lines
+# (core/ci/release.sh accepted) and delivers them as the branch pr/release-<version>. Nobody edits them by hand.
 class P8 < Formula
   desc "Parallel development for many agents on one trunk, with Git as the only record"
   homepage "https://github.com/Percolation-Labs/p8-build"

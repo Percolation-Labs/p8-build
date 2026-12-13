@@ -7,7 +7,11 @@ name: p8-release
 # from the address in P8_RELEASE_URL.
 
 # Cost: never on a pull request (BLD-1), two builds and no more, and nothing at all when origin already has
-# the tag of this version. A run started by hand always goes on, so a release that stopped halfway is repaired.
+# the tag of this version. A run started by hand goes on, so a release that stopped halfway is repaired: one not
+# accepted yet is built, published and tried again, and one accepted already only has its notes and formula put right.
+#
+# Order: publish, accept on every platform, then accepted. Publishing offers a release to nobody: install.sh with
+# no version and brew both give the newest accepted release, which the job `accepted` marks with a tag on origin.
 on:
   push:
     branches: [main]
@@ -15,7 +19,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write   # the tag, the release, the branch pr/release-<version> and the push of it to main
+  contents: write   # the two tags, the release, the branch pr/release-<version> and the push of it to main
   actions: write    # the trunk build, which a push made with this token does not start
 
 concurrency:
@@ -29,15 +33,17 @@ jobs:
     outputs:
       version: ${{ steps.plan.outputs.version }}
       go: ${{ steps.plan.outputs.go }}
+      accepted: ${{ steps.plan.outputs.accepted }}
     steps:
       - uses: actions/checkout@v4
       - name: Is this version already released
         id: plan
+        shell: bash   # with pipefail, so an origin that does not answer stops the run instead of skipping it all
         run: core/ci/release.sh plan | tee -a "$GITHUB_OUTPUT"
 
   pack:
     needs: plan
-    if: needs.plan.outputs.go == 'true' || github.event_name == 'workflow_dispatch'
+    if: needs.plan.outputs.accepted == 'false' && (needs.plan.outputs.go == 'true' || github.event_name == 'workflow_dispatch')
     # One platform that fails does not throw the other's package away: release.sh publish decides what a
     # release may go out with. The tarball is named from uname on the machine, never from the label here.
     strategy:
@@ -100,7 +106,7 @@ jobs:
   publish:
     needs: [plan, pack]
     # Runs when a pack job failed too. release.sh publish refuses a release with a platform missing, except 0.0.x.
-    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.plan.outputs.go == 'true' || github.event_name == 'workflow_dispatch') }}
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.accepted == 'false' && (needs.plan.outputs.go == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
@@ -111,7 +117,7 @@ jobs:
         with:
           path: dist
           merge-multiple: true
-      - name: Tag, release, and deliver the formula
+      - name: Tag and release, not accepted yet
         run: core/ci/release.sh publish dist
 
   # Nobody should be the first to install a release. Each platform the release holds installs its own
@@ -130,7 +136,6 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     env:
-      GH_TOKEN: ${{ github.token }}
       P8_VERSION: ${{ needs.plan.outputs.version }}
     steps:
       - uses: actions/checkout@v4
@@ -151,6 +156,8 @@ jobs:
 
       - name: What a stranger's machine needs
         run: |
+          mkdir -p verdict   # what stands here when the job stops is what the release will say of this platform
+          echo "the runner could not be prepared with git, pytest and chromium, so its acceptance was never carried out" > "verdict/$(core/ci/release.sh platform)"
           echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TOOL_CACHE/ms-playwright" >> "$GITHUB_ENV"
           export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TOOL_CACHE/ms-playwright"
           sudo -n python3 -m pip install --quiet --break-system-packages pytest \
@@ -169,43 +176,41 @@ jobs:
             || { echo "accept: Playwright cannot start chromium from $PLAYWRIGHT_BROWSERS_PATH for a home other than this runner's"; exit 1; }
           echo "accept: git, python3 with pytest and chromium are all where a stranger will look"
 
-      - name: Does the release hold a package for this platform
-        run: |
-          plat="$(core/ci/release.sh platform)"
-          gh release view "v$P8_VERSION" --repo "${{ github.repository }}" --json assets -q '.assets[].name' > assets.txt || { echo "accept: there is no release v$P8_VERSION to install"; exit 1; }
-          grep -qx "p8-$plat.tar.gz" assets.txt || { echo "accept: release v$P8_VERSION holds no package for $plat, so nothing can be installed or accepted here"; exit 1; }
-
       - name: Install the published package and carry out the acceptance
-        run: core/ci/acceptance.sh "https://github.com/${{ github.repository }}/releases/download/v$P8_VERSION"
+        run: core/ci/release.sh accept "https://github.com/${{ github.repository }}/releases/download/v$P8_VERSION" verdict
 
-      # The front door, against the real host: the command the instructions give a stranger, with no version
-      # named. The acceptance reaches no host, so this is the only step that can say whether the host answers
-      # which release is newest. Its own latest release leaves out pre-releases and every release so far is one.
-      - name: Install the way the instructions say, with no version named
-        run: |
-          want="$P8_VERSION"
-          export HOME="$(mktemp -d)"
-          curl -fsSL -o "$HOME/install.sh" "https://github.com/${{ github.repository }}/releases/download/v$want/install.sh"
-          env -u P8_VERSION sh "$HOME/install.sh" --prefix "$HOME/prefix" | tee "$HOME/said"
-          grep -q "the newest release is $want" "$HOME/said" \
-            || { echo "accept: an install with no version named did not find $want as the newest release"; exit 1; }
-          got="$(cat "$HOME/prefix/libexec/p8/VERSION")"
-          [ "$got" = "$want" ] || { echo "accept: an install with no version named put $got in the prefix, not $want"; exit 1; }
+      - name: How it went on this platform
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: accept-${{ matrix.os }}
+          path: verdict/
+          overwrite: true   # a failed job that is run again leaves its new verdict in place of the old one
+          retention-days: 3
 
-      # A release that an item did not accept on a platform it holds is a pre-release and says which.
-      - name: This platform did not accept the release
-        if: failure()
-        run: core/ci/release.sh unaccepted "$P8_VERSION" "$(core/ci/release.sh platform)"
-
-  # A release is accepted or it is not. A skipped or cancelled accept job is as bad as a failed one, so the
-  # run is red unless every platform's acceptance passed, and says which platform was left unaccepted.
+  # A release is accepted or it is not. A skipped or cancelled accept job leaves no verdict, which is as bad as a
+  # failed one. The run is red unless every platform's acceptance passed, and the release says what failed on
+  # which. When all passed, origin marks it accepted, the notes lose what an earlier try said, and brew moves.
   accepted:
     needs: [plan, publish, accept]
-    if: ${{ always() && needs.publish.result != 'skipped' }}
+    if: ${{ always() && (needs.publish.result != 'skipped' || (needs.plan.outputs.accepted == 'true' && github.event_name == 'workflow_dispatch')) }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 2
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      P8_VERSION: ${{ needs.plan.outputs.version }}
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: accept-*
+          path: verdicts
+          merge-multiple: true
       - name: Was every platform of this release installed and accepted
-        run: |
-          echo "accept: ${{ needs.accept.result }}"
-          [ "${{ needs.accept.result }}" = success ] || { echo "accepted: release v${{ needs.plan.outputs.version }} was not accepted on every platform it holds (accept: ${{ needs.accept.result }}). It stands as a pre-release."; exit 1; }
+        run: core/ci/release.sh verdict "$P8_VERSION" verdicts
+
+      # The host is the only thing that can say whether a stranger finds the release. It is asked after the mark,
+      # because nothing unaccepted is offered, and on one machine, because the acceptance tries the same script on
+      # every platform. A failure here makes the run red and leaves the release accepted.
+      - name: Install the way the instructions say, with no version named
+        run: core/ci/release.sh front-door "$P8_VERSION"
