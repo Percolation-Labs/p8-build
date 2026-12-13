@@ -1,5 +1,5 @@
 """The story of the whole tool: a new developer starts a project and an agent can work in it."""
-import ast, os, re, subprocess, sys
+import ast, os, re, shutil, subprocess, sys
 
 from story_kit import ENV, P8, designed, git, p8, run, schematic, status
 
@@ -29,14 +29,26 @@ def test_a_new_project_is_ready_for_an_agent(tmp_path):
 def test_a_project_from_a_name_alone_is_founded_by_its_cards(tmp_path, monkeypatch):
     """FND-3: p8 init --modules adds the modules at the fourth card and not before, so the card finds its work and can be closed.
     With FND-10: no sentence a newcomer reads counts the founding cards.
-    With INIT-7: an old Python is refused before anything is written."""
+    With INIT-7: an old Python is refused before anything is written.
+    With INIT-6: work that was in the folder before stays out of the first commit."""
     root = os.path.join(str(tmp_path), "a")
     ast.parse(open(P8).read(), feature_version=(3, 7))
     with monkeypatch.context() as old:
         old.setattr(sys, "version_info", (3, 9, 6, "final", 0))
         refused = run(str(tmp_path), "init", root)
     assert refused.returncode == 1 and "Python 3.9.6" in refused.stderr and "3.10 or newer" in refused.stderr and not os.path.exists(root)  # INIT-7
+    designed(os.path.join(root, "other"))  # work that was in the folder before: a repository, a note, a test and a README
+    theirs = ["README.md", "diary.txt", "tests/mine.py"]
+    os.makedirs(os.path.join(root, "tests"))
+    for f in theirs:
+        with open(os.path.join(root, f), "w") as out:
+            out.write("mine\n")
     said = p8(str(tmp_path), "init", root)
+    assert status(root).splitlines() == ["?? README.md", "?? diary.txt", "?? other/", "?? tests/mine.py"]  # INIT-6
+    assert "not committed, because it was here before: README.md, diary.txt, other/, tests/mine.py." in said
+    shutil.rmtree(os.path.join(root, "other"))
+    for f in theirs:
+        os.remove(os.path.join(root, f))
     shown = said + p8(root, "init", "--help") + open(os.path.join(os.path.dirname(os.path.dirname(P8)), "core", "ci", "install.sh")).read()
     assert "founding cards" in shown and not re.search(r"\b(six|seven|\d+)\s+founding", shown)  # FND-10: the board is the one place that counts them
     early = run(root, "init", ".", "--modules", "store,orders")

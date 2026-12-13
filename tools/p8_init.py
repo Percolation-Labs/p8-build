@@ -9,7 +9,7 @@ Works in any folder, inside a Git repository or not. Writes the schematic, every
 the skills, the philosophy of P8 Build, one contract stub and one box for each module, and the board.
 The contracts are stubs. The design stage fills them in before any agent claims a card.
 """
-import argparse, json, os, re, shutil, subprocess, sys
+import argparse, json, os, re, shlex, shutil, subprocess, sys
 
 from p8_founding import accept, founding_cards, is_founding
 from p8_templates import CONTRACT_TEST, IGNORED, INTERFACE, NO_PHILOSOPHY, OURS, PROJECT_TEST, README, UTIL
@@ -202,25 +202,49 @@ def write_code(root: str, package: str, pre: dict[str, str]) -> None:
         write(os.path.join(root, "tests", m, "test_contract.py"), CONTRACT_TEST.format(name=m.capitalize(), mod=m, prefix=pre[m]))
 
 
-def start_board(root: str, founding: bool) -> None:
+def files_there(root: str, package: str) -> set[str]:
+    """The files in the places init writes to. Read before and after it writes, the difference is what it wrote, and
+    nothing else in the folder is walked, however much work lies there."""
+    found = {f for f in (".gitignore", "README.md") if os.path.exists(os.path.join(root, f))}
+    for top in (".p8", package, "fakes", "tests"):
+        for at, _, names in os.walk(os.path.join(root, top)):
+            found |= {os.path.relpath(os.path.join(at, n), root) for n in names}
+    return found
+
+
+def first_commit(root: str, wrote: list[str]) -> None:
+    """Commit the files init wrote and no other, each by its name, then name what was in the folder before."""
+    subprocess.run(["git", "--literal-pathspecs", "add", "-f", "--pathspec-from-file=-", "--pathspec-file-nul"], cwd=root, check=True,
+                   input="\0".join(wrote), text=True)
+    subject = "project: %s starts as p8 init made it, with its founding on the board" % os.path.basename(root)
+    first = subprocess.run(["git", "commit", "-q", "-m", subject], cwd=root, capture_output=True, text=True)
+    if first.returncode:
+        print("p8 init: the first commit could not be made (%s). What init wrote is staged. Commit it before the first card: git commit -m \"project: the start\""
+              % (first.stderr.strip().splitlines() or ["git said nothing"])[-1])
+    seen = subprocess.run(["git", "status", "--porcelain", "-z"], cwd=root, capture_output=True, text=True).stdout.split("\0")
+    left = [f[3:] for f in seen if f.startswith("?? ")]
+    if left:
+        print("p8 init: left alone and not committed, because it was here before: %s%s. p8 commit stops at a file in no module, "
+              "so name what is not part of the project in .gitignore."
+              % (", ".join(left[:8]), " and %d more" % (len(left) - 8) if len(left) > 8 else ""))
+
+
+def start_board(root: str, founding: bool, package: str, before: set[str]) -> None:
     """Make the folder a Git repository if it is not inside one, then open the board and install the push guard.
     A project started from a name alone in a repository of its own gets its first commit here, so the first
-    founding card starts from a clean trunk."""
+    founding card starts from a clean trunk. What was in the folder before init is never part of that commit."""
     inside = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=root, capture_output=True, text=True)
     if inside.returncode:
         subprocess.run(["git", "init", "-q", "-b", "main"], cwd=root, check=True)
     settings_file(root)
+    wrote = sorted(files_there(root, package) - before)
     subprocess.run([sys.executable, os.path.join(HERE, "p8.py"), "init-board"], cwd=root, check=True)
     subprocess.run([sys.executable, os.path.join(HERE, "p8.py"), "guard"], cwd=root, check=True)
     if founding and inside.returncode:
-        subprocess.run(["git", "add", "-A"], cwd=root, check=True)
-        first = subprocess.run(["git", "commit", "-q", "-m", "project: %s starts as p8 init made it, with its founding on the board" % os.path.basename(root)],
-                               cwd=root, capture_output=True, text=True)
-        if first.returncode:
-            print("p8 init: the first commit could not be made (%s). Make it before the first card: git add -A && git commit -m \"project: the start\""
-                  % (first.stderr.strip().splitlines() or ["git said nothing"])[-1])
+        first_commit(root, wrote)
     elif founding:
-        print("p8 init: this folder is inside a Git repository that was here before. Commit what init wrote before the first card: git add -A && git commit")
+        print("p8 init: this folder is inside a Git repository that was here before. Commit what init wrote before the first card, and nothing else: "
+              "git add %s && git commit" % " ".join([".p8"] + [shlex.quote(f) for f in wrote if not f.startswith(".p8/")]))
 
 
 def missing_on_this_machine(carried: bool) -> list[str]:
@@ -244,13 +268,14 @@ def main(argv: list[str]) -> None:
         refuse_unclaimed(root)
         return add_modules(root, package, pre)
     os.makedirs(root, exist_ok=True)
+    before = files_there(root, package)
     project = os.path.basename(root)
     write_settings(root, draft_schematic(project, package, pre))
     carried = write_soft_contracts(root)
     write_code(root, package, pre)
     write(os.path.join(root, ".gitignore"), IGNORED)
     write(os.path.join(root, "README.md"), README.format(project=project, pkg=package))
-    start_board(root, not mods)
+    start_board(root, not mods, package, before)
     print("project %s is ready in %s" % (project, root))
     if mods:
         print("next: fill in the contracts under %s/, add the arrows to .p8/schematic.json, then commit the design." % package)
