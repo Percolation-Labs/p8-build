@@ -1,4 +1,4 @@
-"""The whole live state of a project as one answer: who is working, blocked or just finished, what waits, the faults
+"""The whole live state of a project as one answer: who is working, blocked, finished or stopped, what waits, the faults
 and the trunk. It is read from local refs with no network, printed by p8 status, and kept as one file on the board."""
 from __future__ import annotations
 
@@ -11,6 +11,8 @@ from p8lib.settings import cores, setting
 from p8lib.claim.flags import flags, limit
 from p8lib.claim.signs import worked_here
 from p8lib.heliograph import signals
+from p8lib.heliograph.roster import by_name
+from p8lib.export.agents import agent_lines, current, roster_view
 
 State = dict[str, Json]         # the state as it is written to the board and printed with --json
 
@@ -41,7 +43,7 @@ def last_sign(mine: list[Event], waits: list[tuple[float, str]], flash: Json, he
     return max(seen, default=None)
 
 def standing(waits: list[tuple[float, str]], last: float | None, now: float) -> str:
-    """Which state the record supports for the holder of a card. Blocked: the last thing heard from it was asking for
+    """What the record says of one card in hand, which agents.py makes the one state of its holder. Blocked: the last thing heard from it was asking for
     what it still waits on, or it waits on something and fell silent. Silent: nothing heard within flow.card_minutes."""
     silent = last is None or (now - last) / 60 > limit()
     if waits and (silent or waits[-1][0] == last):
@@ -92,9 +94,10 @@ def closed_card(a: str, e: Event, ev: list[Event], now: float) -> State:
 
 def finished(ev: list[Event], busy: set[str], now: float) -> list[State]:
     """Each agent that holds nothing now and closed a card within flow.card_minutes: the card and how long ago."""
-    last: dict[str, Event] = {str(e.get("agent")): e for e in ev if e.get("kind") == "done" and e.get("agent") and e.get("t")}
+    named = by_name(ev)
+    last: dict[str, Event] = {current(named, str(e.get("agent"))): e for e in ev if e.get("kind") == "done" and e.get("agent") and e.get("t")}
     return [closed_card(a, e, ev, now)
-            for a, e in sorted(last.items()) if a not in busy and (now - float(e["t"])) / 60 <= limit()]
+            for a, e in sorted(last.items()) if a not in {current(named, b) for b in busy} and (now - float(e["t"])) / 60 <= limit()]
 
 def trunk() -> State:
     """The commit the trunk is at here, and what the last trunk build recorded for this project says, if there is one."""
@@ -130,11 +133,13 @@ def state(at: str | None = None, changed: dict[str, str] | None = None, added: E
     doing = {k: c for k, c in cards.items() if c.get("status") == "doing" and c.get("owner")}
     held = [in_hand(k, c, ev, flashes, found, doing, now) for k, c in sorted(doing.items())]
     free = [n.t for n in found if not n.taken_by]
-    working = sorted({h["agent"] for h in held if h["state"] == "working"})
+    rows = held + finished(ev, {h["agent"] for h in held}, now)
+    roster = roster_view(rows, ev, flashes, now)
+    working = [r["agent"] for r in roster if r["state"] == "working"]
     serves: int = setting("flow.agents")
     return {"project": PROJECT, "written": round(now, 1), "written_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(now)),
             "working": working, "serves": serves, "processors": cores(),
-            "agents": held + finished(ev, {h["agent"] for h in held}, now),
+            "agents": rows, "roster": roster,
             "open_unheld": sorted(k for k, c in cards.items() if c.get("status") == "open"),
             "needs_unclaimed": {"count": len(free), "oldest_minutes": ago(min(free, default=None), now)},
             "faults": flags(cards, found, now) + no_sign(held) + oversubscribed(working, serves), "trunk": trunk()}
@@ -144,24 +149,13 @@ def written(parent: str | None, files: dict[str, str], event: Event) -> str:
     event is made on and the event itself, and written in that same commit. It needs no commit of its own."""
     return json.dumps(state(parent, files, event), sort_keys=True, indent=1) + "\n"
 
-def agent_line(h: State) -> str:
-    """One agent in one plain line: working, blocked, silent or just finished."""
-    if h["state"] == "finished":
-        return "%s just finished %s, %s minutes ago" % (h["agent"], h["card"], h["minutes_ago"])
-    step = ", step %s of %s: %s" % (h["step"], h["of"], h["note"] or "") if h.get("step") is not None else ", no flash yet"
-    left = ", about %s minutes left" % h["minutes_left"] if h.get("minutes_left") is not None else ""
-    what = {"working": "is working on", "blocked": "is blocked on", "silent": "holds"}[h["state"]]
-    tail = {"working": "", "blocked": ". Blocked: %s" % h["reason"],
-            "silent": ". No sign for %s minutes" % h["last_sign_minutes_ago"]}[h["state"]]
-    return "%s %s %s (module %s), %s minutes in hand%s%s%s" % (h["agent"], what, h["card"], h["module"], h["minutes_in_hand"], step, left, tail)
-
 def machine_line(s: State) -> str:
     """The work and the machine under it: a wall-clock figure anywhere below is only worth reading when this machine
     is serving no more agents than it has processors."""
-    count = {k: sum(h["state"] == k for h in s["agents"]) for k in ("blocked", "silent", "finished")}
-    return "%s: %d agents working of %d the machine can serve (%d processors)%s. %d blocked, %d with no sign, %d just finished" % (
+    count = {k: sum(r["state"] == k for r in s["roster"]) for k in ("blocked", "stopped", "finished")}
+    return "%s: %d agents working of %d the machine can serve (%d processors)%s. %d blocked, %d stopped, %d finished" % (
         s["project"], len(s["working"]), s["serves"], s["processors"],
-        ": " + ", ".join(s["working"]) if s["working"] else "", count["blocked"], count["silent"], count["finished"])
+        ": " + ", ".join(s["working"]) if s["working"] else "", count["blocked"], count["stopped"], count["finished"])
 
 def spent_line(h: State) -> str:
     """Where one card's minutes went, read off the record and not guessed."""
@@ -171,20 +165,20 @@ def spent_line(h: State) -> str:
 def lines(s: State) -> list[str]:
     """The state as lines a person can read aloud."""
     build: Json = s["trunk"]["build"]
-    said = "no build of the trunk is on record" if not build else "the last trunk build, of %s, %s" % (
+    last = "no build of the trunk is on record" if not build else "the last trunk build, of %s, %s" % (
         str(build["commit"])[:8], "passed" if build["passed"] else "failed")
     oldest = ", the oldest waiting %s minutes" % s["needs_unclaimed"]["oldest_minutes"] if s["needs_unclaimed"]["count"] else ""
     faults: list[str] = s["faults"]
     return ([machine_line(s)]
-            + [line for h in s["agents"] for line in (agent_line(h), spent_line(h))]
+            + [line for said, h in agent_lines(s) for line in ([said, spent_line(h)] if h else [said])]
             + ["%d open cards with no agent%s" % (len(s["open_unheld"]), ": " + ", ".join(s["open_unheld"]) if s["open_unheld"] else ""),
                "%d unclaimed needs%s" % (s["needs_unclaimed"]["count"], oldest)]
             + faults
-            + ["trunk at %s, %s" % (str(s["trunk"]["commit"])[:8], said), "state written %s" % s["written_at"]])
+            + ["trunk at %s, %s" % (str(s["trunk"]["commit"])[:8], last), "state written %s" % s["written_at"]])
 
 def cmd_status(a: Args) -> None:
     """The whole live state of the project in under a second, from local refs and with no network: each agent as
-    working, blocked or just finished, the open cards nobody has, the unclaimed needs, every fault line, the trunk
+    working, blocked, finished or stopped, the open cards nobody has, the unclaimed needs, every fault line, the trunk
     and its last build. The same JSON is kept on the board as one file, written in the commit of every event."""
     s = state()
     print(json.dumps(s, sort_keys=True, indent=1) if a.json else "\n".join(lines(s)))

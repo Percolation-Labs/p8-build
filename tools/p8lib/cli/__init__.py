@@ -22,6 +22,7 @@ from p8lib.delivery.view import cmd_try
 from p8lib.heliograph import cmd_hear, cmd_progress, cmd_say
 from p8lib.heliograph.roster import ROLES, cmd_roster
 from p8lib.export import cmd_events, cmd_export_board, cmd_retro
+from p8lib.export.agents import agent_lines
 from p8lib.export.state import cmd_status, state
 
 Option = tuple[str, dict[str, Json]]  # one argument of a command, as argparse takes it
@@ -37,11 +38,19 @@ def cmd_hand_back(a: Args) -> None:
     held = [h for h in state()["agents"] if h.get("card") == a.card and h.get("state") != "finished"]
     hand_back(a, held[0] if held else {})
 
+def cmd_board_and_agents(a: Args) -> None:
+    """The cards on the board with their holders, then a fault line for everything that waits on someone, then every
+    agent as p8 status says it: working, blocked, finished or stopped. Under a card: what closes it when it is in play,
+    the card it is queued behind, or the cards it waits on. Finished cards are one line, and --all lists them too."""
+    cmd_board(a)
+    for said, _ in agent_lines(state()):
+        print(said)
+
 def board_commands() -> list[Command]:
     """The board: cards, boxes and what agents do on them."""
     return [
         ("init-board", cmd_init_board, []),
-        ("board", cmd_board, [("--all", {"action": "store_true"})]),
+        ("board", cmd_board_and_agents, [("--all", {"action": "store_true"})]),
         ("cut", cmd_cut, [("card", {}), A, ("--module", {"required": True}), ("--title", {"required": True}), ("--surface", {"required": True}), ("--accept", {"default": None}), ("--after", {"default": None})]),
         ("hand-back", cmd_hand_back, [("card", {}), A, ("--why", {"required": True})]),
         ("park", cmd_park, [("card", {}), ("--why", {"required": True}), ("--on", {"default": None}), ("--agent", {"default": None})]),

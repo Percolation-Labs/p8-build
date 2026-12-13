@@ -3,6 +3,14 @@ import json, subprocess, sys
 
 from story_kit import ENV, P8, designed, git, p8
 
+LATER = """
+import runpy, sys, time
+later = time.time() + 60 * float(sys.argv.pop(1))
+time.time = lambda: later
+sys.argv[0] = %r
+runpy.run_path(sys.argv[0], run_name="__main__")
+""" % P8  # the tool as it answers that many minutes from now
+
 
 def out(repo: str, *args: str, **env: str) -> str:
     return subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True, check=True, env=dict(ENV, **env)).stdout.strip()
@@ -49,5 +57,39 @@ def test_an_agent_is_working_blocked_or_a_fault(tmp_path):
     p8(b, "extend", "orders", "store", "--agent", "Bram", "--why", "needs the shelf", ok=False)
     kept = state(origin)
     assert {h["agent"]: h["state"] for h in kept["agents"]} == {"Ada": "working", "Bram": "blocked", "Old": "silent"}
+    assert {r["agent"]: r["state"] for r in kept["roster"]} == {"Ada": "working", "Bram": "blocked", "Old": "stopped"}
     assert [h["reason"] for h in kept["agents"] if h["agent"] == "Bram"] == ["the module store is held by Ada"]
     assert any("no sign from Old for any minutes" in line for line in kept["faults"])
+
+
+def test_every_agent_is_in_exactly_one_state(tmp_path):
+    """STATE-4: p8 status gives each agent once and in one state: working, blocked, finished, or stopped when it fell silent
+    past flow.lease_minutes. With STATE-5, p8 board and the state file on origin say the same."""
+    a, origin = designed(tmp_path, "store,orders,bills", origin=True), str(tmp_path / "origin.git")
+
+    def after(minutes: int, *args: str) -> str:
+        return subprocess.run([sys.executable, "-c", LATER, str(minutes), *args], cwd=a, capture_output=True, text=True, env=dict(ENV, P8_OFFLINE="1"), check=True).stdout
+
+    def states(minutes: int) -> dict[str, str]:
+        rows = json.loads(after(minutes, "status", "--json"))["roster"]
+        assert len({r["agent"] for r in rows}) == len(rows)
+        return {r["agent"]: r["state"] for r in rows}
+
+    for who, role in (("Ada", "builder"), ("Bram", "builder"), ("coord2", "coordinator"), ("Dee", "builder")):
+        p8(a, "roster", "--agent", who, "--role", role, "--at", "local")
+    p8(a, "claim", "store", "--agent", "Ada"); p8(a, "claim", "orders", "--agent", "Bram")
+    p8(a, "extend", "orders", "store", "--agent", "Bram", "--why", "needs the shelf", ok=False)
+    p8(a, "roster", "--agent", "Bo", "--was", "Bram")  # renamed with a card in hand, which stays in the old name
+    p8(a, "roster", "--agent", "Toby", "--was", "coord2")
+    for who in ("Dee", "Eve", "Toby"):  # each closed a card: Eve never announced herself, and a coordinator's work is no card
+        p8(a, "say", "done", "--agent", who, "--card", "bills")
+    now = {"Ada": "working", "Bo": "blocked", "Dee": "finished", "Eve": "finished", "Toby": "working"}
+    assert states(0) == now == {r["agent"]: r["state"] for r in state(origin)["roster"]}
+    assert states(15) == {"Ada": "working", "Bo": "blocked", "Dee": "finished", "Toby": "working"}  # past flow.card_minutes, inside the lease
+    assert states(26) == {"Ada": "stopped", "Bo": "stopped", "Dee": "finished", "Toby": "stopped"}
+    said = after(26, "status")
+    assert "Ada (builder, local) has stopped on store" in said and "Bo (was Bram; builder, local) has stopped on orders" in said
+    assert "0 agents working of" in said and "3 stopped, 1 finished" in said and "Toby (was coord2; coordinator, local) has stopped" in said
+    board = p8(a, "board")
+    assert "Ada (builder, local) is working on store" in board and "Bo (was Bram; builder, local) is blocked on orders" in board
+    assert board.count("coord2") == 1 and "Eve just finished bills" in board
