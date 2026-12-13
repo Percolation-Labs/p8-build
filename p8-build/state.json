@@ -4,9 +4,9 @@
    "agent": "Joss",
    "card": "one-count-of-the-founding-cards",
    "claimed": 1797116085.121,
-   "last_sign_minutes_ago": 292.1,
+   "last_sign_minutes_ago": 292.2,
    "machine": 223.7,
-   "minutes_in_hand": 717.6,
+   "minutes_in_hand": 717.7,
    "minutes_left": null,
    "module": "ci",
    "note": "patches for all four tool cards are written and tested in a clone; waiting for tool-stories, held by Vera",
@@ -20,15 +20,15 @@
     "tool",
     "tool-stories"
    ],
-   "worked": 493.9
+   "worked": 494.0
   },
   {
    "agent": "Mona",
    "card": "the-board-folds-what-is-finished",
    "claimed": 1797159136.484,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 0.0,
+   "minutes_in_hand": 0.2,
    "minutes_left": null,
    "module": "tool-claim",
    "note": null,
@@ -41,15 +41,15 @@
     "tool-claim",
     "tool-cli"
    ],
-   "worked": 0.0
+   "worked": 0.2
   },
   {
    "agent": "Kit",
    "card": "the-budget-is-really-load-proof",
    "claimed": 1797117153.384,
-   "last_sign_minutes_ago": 150.3,
+   "last_sign_minutes_ago": 150.5,
    "machine": 0.0,
-   "minutes_in_hand": 699.8,
+   "minutes_in_hand": 699.9,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "commit waits in the queue; the first try failed only because the machine slept during a test",
@@ -61,7 +61,7 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 699.8
+   "worked": 699.9
   }
  ],
  "faults": [
@@ -88,14 +88,14 @@
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Kit on card the-budget-is-really-load-proof, unclaimed for 860 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Kit on card the-budget-is-really-load-proof, unclaimed for 737 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 712 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 865 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 866 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 942 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 951 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
   "fault line: the card the-budget-is-really-load-proof is in the hands of Kit, with no sign from Kit for 150 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on."
  ],
  "needs_unclaimed": {
   "count": 34,
-  "oldest_minutes": 1146.2
+  "oldest_minutes": 1146.3
  },
  "open_unheld": [
   "a-clause-names-its-test",
@@ -126,6 +126,6 @@
  "working": [
   "Mona"
  ],
- "written": 1797159138.8,
- "written_at": "2026-12-13 10:52:18 UTC"
+ "written": 1797159147.8,
+ "written_at": "2026-12-13 10:52:27 UTC"
 }
