@@ -2,8 +2,8 @@
  "accept": "on this machine, p8 pr of a change to one tool module and of a change to the core each takes under 60 s wall clock, quoted with what ran; the full packed acceptance runs on the trunk build and before a release, not on a push; a push runs a quick install smoke (pack, install to a temporary prefix, one claim) that fails on the two faults Toby found today (state writer by repository path; p8 say on 3.12 argument order, or whichever of them the smoke can reach), shown by planting each; what moved from push to trunk is stated in the clause, in the supervisor's words",
  "id": "a-push-in-under-a-minute",
  "module": "tool-delivery",
- "owner": null,
- "status": "open",
+ "owner": "Lux",
+ "status": "doing",
  "surface": [
   "tool-delivery",
   "tool-settings",
