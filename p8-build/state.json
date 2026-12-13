@@ -4,9 +4,9 @@
    "agent": "Ash",
    "card": "commit-in-seconds",
    "claimed": 1797166490.677,
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.9,
    "machine": 0.0,
-   "minutes_in_hand": 3.3,
+   "minutes_in_hand": 3.5,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "running delivery and claim stories over scratch",
@@ -21,15 +21,15 @@
     "tool-claim",
     "ci"
    ],
-   "worked": 3.3
+   "worked": 3.5
   },
   {
    "agent": "Kai",
    "card": "edges-have-kinds",
    "claimed": 1797166247.053,
-   "last_sign_minutes_ago": 2.3,
+   "last_sign_minutes_ago": 2.5,
    "machine": 0.0,
-   "minutes_in_hand": 7.3,
+   "minutes_in_hand": 7.5,
    "minutes_left": null,
    "module": "process",
    "note": "Rook's steer taken: topology (modules, global types, edges, one owner per thing); first commit draws types + dynamics modules",
@@ -44,15 +44,15 @@
     "pack",
     "contracts"
    ],
-   "worked": 7.3
+   "worked": 7.5
   },
   {
    "agent": "Gil",
    "card": "git-speaks-types",
    "claimed": 1797164797.342,
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.0,
    "machine": 3.3,
-   "minutes_in_hand": 31.5,
+   "minutes_in_hand": 31.7,
    "minutes_left": null,
    "module": "git",
    "note": "Git slice committed (6f361af); taking Rook's asks n-bfca4b, n-e47133: Asking refuses on a failed board read and guards write_card",
@@ -72,13 +72,13 @@
     "cli",
     "board"
    ],
-   "worked": 28.2
+   "worked": 28.4
   },
   {
    "agent": "Cal",
    "card": "caps-judge-ocaml",
    "machine": 4.1,
-   "minutes_ago": 8.4,
+   "minutes_ago": 8.5,
    "minutes_in_hand": 23.3,
    "staffed": 0.5,
    "state": "finished",
@@ -88,7 +88,7 @@
    "agent": "Milo",
    "card": "refuse-is-the-default",
    "machine": 2.0,
-   "minutes_ago": 5.2,
+   "minutes_ago": 5.4,
    "minutes_in_hand": 16.7,
    "staffed": null,
    "state": "finished",
@@ -98,7 +98,7 @@
    "agent": "Nell",
    "card": "where-the-macos-minutes-go",
    "machine": 2.2,
-   "minutes_ago": 5.3,
+   "minutes_ago": 5.5,
    "minutes_in_hand": 7.8,
    "staffed": null,
    "state": "finished",
@@ -108,7 +108,7 @@
    "agent": "Tess",
    "card": "board-reads-as-types",
    "machine": 7.4,
-   "minutes_ago": 4.8,
+   "minutes_ago": 4.9,
    "minutes_in_hand": 34.3,
    "staffed": 0.7,
    "state": "finished",
@@ -118,7 +118,7 @@
    "agent": "Toby",
    "card": "the-acceptance-puts-its-files",
    "machine": 1.0,
-   "minutes_ago": 1.7,
+   "minutes_ago": 1.9,
    "minutes_in_hand": 2.7,
    "staffed": 0.1,
    "state": "finished",
@@ -130,7 +130,7 @@
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/contracts/philosophy.md, held by Kai on card edges-have-kinds, unclaimed for 869 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 1 need on .p8/rules.json, held by Kai on card edges-have-kinds, unclaimed for 838 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 1 need on .p8/schematic.json, held by Kai on card edges-have-kinds, unclaimed for 116 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/schematic.json, held by Kai on card edges-have-kinds, unclaimed for 117 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 2 needs on README.md, held by Kai on card edges-have-kinds, unclaimed for 819 minutes, past the 10 of flow.card_minutes. Asked by Lars, Nell. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 43 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take core/README.md --agent <you>",
   "fault line: 1 need on core/ci/acceptance.sh, held by Ash on card commit-in-seconds, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Milo. Take it: p8 take core/ci/acceptance.sh --agent <you>",
@@ -161,21 +161,21 @@
   "fault line: 2 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 838 minutes, past the 10 of flow.card_minutes. Asked by Joss, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tests/tool-check/test_ocaml_caps.py, in the module tool-stories, which nobody holds, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take tests/tool-check/test_ocaml_caps.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 874 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
-  "fault line: 1 need on tools/p8_init.py, in the module tool, which nobody holds, unclaimed for 841 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
+  "fault line: 1 need on tools/p8_init.py, in the module tool, which nobody holds, unclaimed for 842 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, held by Kai on card edges-have-kinds, unclaimed for 830 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, held by Ash on card commit-in-seconds, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Ash on card commit-in-seconds, unclaimed for 824 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 841 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 842 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Ash on card commit-in-seconds, unclaimed for 48 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Ash on card commit-in-seconds, unclaimed for 114 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Ash on card commit-in-seconds, unclaimed for 863 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 837 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 838 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 827 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
   "fault line: 6 agents are working and this machine can serve 2. Every wall-clock figure is 6/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 50,
-  "oldest_minutes": 874.1
+  "oldest_minutes": 874.3
  },
  "open_unheld": [
   "reading-output-means-handling-failure"
@@ -190,7 +190,7 @@
    "cards": [
     "commit-in-seconds"
    ],
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.9,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -203,7 +203,7 @@
    "cards": [
     "caps-judge-ocaml"
    ],
-   "last_sign_minutes_ago": 8.4,
+   "last_sign_minutes_ago": 8.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -216,7 +216,7 @@
    "cards": [
     "git-speaks-types"
    ],
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -229,7 +229,7 @@
    "cards": [
     "edges-have-kinds"
    ],
-   "last_sign_minutes_ago": 2.3,
+   "last_sign_minutes_ago": 2.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -240,7 +240,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.7,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -253,7 +253,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 5.1,
+   "last_sign_minutes_ago": 5.3,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -266,7 +266,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 5.3,
+   "last_sign_minutes_ago": 5.5,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -277,7 +277,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -290,7 +290,7 @@
    "cards": [
     "board-reads-as-types"
    ],
-   "last_sign_minutes_ago": 4.8,
+   "last_sign_minutes_ago": 4.9,
    "reason": null,
    "role": null,
    "started": null,
@@ -303,7 +303,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1.7,
+   "last_sign_minutes_ago": 1.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -324,6 +324,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797166685.8,
- "written_at": "2026-12-13 12:58:05 UTC"
+ "written": 1797166697.7,
+ "written_at": "2026-12-13 12:58:17 UTC"
 }
