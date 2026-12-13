@@ -1,7 +1,8 @@
 {
  "accept": "a commit to tool-claim, tool-record, tool-export, tool-sync or tool-heliograph owes the stories that exercise it (shown by p8 commit's owed list); the state file's fault lines cost no git status, ls-files or trunk log per event (starts per board event counted before and after); the whole suite passes with p8b on the PATH",
  "extended": [
-  "tool-delivery"
+  "tool-delivery",
+  "tool-settings"
  ],
  "id": "stories-owe-what-they-read",
  "module": "process",
@@ -10,7 +11,8 @@
  "surface": [
   "process",
   "tool-export",
-  "tool-delivery"
+  "tool-delivery",
+  "tool-settings"
  ],
  "title": "the stories are drawn with every module they exercise, and a board event no longer recomputes the trunk and working tree for the state file"
 }
