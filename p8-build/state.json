@@ -6,7 +6,7 @@
    "claimed": 1797201840.617,
    "last_sign_minutes_ago": 0.0,
    "machine": 3.1,
-   "minutes_in_hand": 6.7,
+   "minutes_in_hand": 6.8,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "delta records rebuilt on the split; clean-clone gate",
@@ -25,7 +25,7 @@
     "types",
     "dynamics"
    ],
-   "worked": 3.6
+   "worked": 3.7
   },
   {
    "agent": "Rhea",
@@ -67,7 +67,7 @@
   "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 231 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 281 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 41 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 260 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 261 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 315 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 129 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, where card contract-deltas-with-stubs (Zoe) works, unclaimed for 126 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
@@ -124,7 +124,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 328.2,
+   "last_sign_minutes_ago": 328.3,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -137,7 +137,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 571.2,
+   "last_sign_minutes_ago": 571.3,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -150,7 +150,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 563.6,
+   "last_sign_minutes_ago": 563.7,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -176,7 +176,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 398.7,
+   "last_sign_minutes_ago": 398.8,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -291,7 +291,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 522.5,
+   "last_sign_minutes_ago": 522.6,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -302,7 +302,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 337.6,
+   "last_sign_minutes_ago": 337.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -326,7 +326,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 194.3,
+   "last_sign_minutes_ago": 194.4,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -365,7 +365,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 490.1,
+   "last_sign_minutes_ago": 490.2,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -394,6 +394,6 @@
  "working": [
   "Zoe"
  ],
- "written": 1797202243.9,
- "written_at": "2026-12-13 22:50:43 UTC"
+ "written": 1797202245.9,
+ "written_at": "2026-12-13 22:50:45 UTC"
 }
