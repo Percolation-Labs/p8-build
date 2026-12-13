@@ -6,7 +6,7 @@
    "claimed": 1797167033.714,
    "last_sign_minutes_ago": 0.9,
    "machine": 0.0,
-   "minutes_in_hand": 12.5,
+   "minutes_in_hand": 12.6,
    "minutes_left": null,
    "module": "dynamics",
    "note": "dynamics stage reads the history once: 0.03s cpu, 12 escapes on the real board; committing",
@@ -18,7 +18,7 @@
    "surface": [
     "dynamics"
    ],
-   "worked": 12.5
+   "worked": 12.6
   },
   {
    "agent": "Kai",
@@ -48,16 +48,16 @@
    "agent": "Ash",
    "card": "luck-with-a-watchdog",
    "claimed": 1797167129.084,
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
    "minutes_in_hand": 11.0,
    "minutes_left": null,
    "module": "tool-settings",
    "note": "watchdog, per-project good ref, tool build on the trunk and a fix to the memory key written; running core tests and the suite",
    "of": 6,
-   "reason": null,
+   "reason": "its need on .p8/schematic.json is unanswered",
    "staffed": 25.3,
-   "state": "working",
+   "state": "blocked",
    "step": 3,
    "surface": [
     "tool-settings",
@@ -72,7 +72,7 @@
    "agent": "Pax",
    "card": "surfaces-can-be-played",
    "claimed": 1797167181.951,
-   "last_sign_minutes_ago": 5.6,
+   "last_sign_minutes_ago": 5.7,
    "machine": 0.0,
    "minutes_in_hand": 10.1,
    "minutes_left": null,
@@ -92,7 +92,7 @@
    "agent": "Lin",
    "card": "working-renews-the-lease",
    "claimed": 1797167153.098,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 1.0,
    "minutes_in_hand": 10.6,
    "minutes_left": null,
@@ -165,10 +165,10 @@
   "fault line: 1 need on tools/p8lib/export/state.py, held by Ash on card luck-with-a-watchdog, unclaimed for 856 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, held by Ash on card luck-with-a-watchdog, unclaimed for 18 minutes, past the 10 of flow.card_minutes. Asked by Lin. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 845 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: 6 agents are working and this machine can serve 2. Every wall-clock figure is 6/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 69,
+  "count": 70,
   "oldest_minutes": 892.4
  },
  "open_unheld": [
@@ -184,11 +184,11 @@
    "cards": [
     "luck-with-a-watchdog"
    ],
-   "last_sign_minutes_ago": 0.3,
-   "reason": null,
+   "last_sign_minutes_ago": 0.0,
+   "reason": "its need on .p8/schematic.json is unanswered",
    "role": "builder",
    "started": 1797165744.509,
-   "state": "working"
+   "state": "blocked"
   },
   {
    "agent": "Dee",
@@ -223,7 +223,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -236,7 +236,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 23.4,
+   "last_sign_minutes_ago": 23.5,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -262,7 +262,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 5.6,
+   "last_sign_minutes_ago": 5.7,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -273,7 +273,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 9.8,
+   "last_sign_minutes_ago": 9.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -300,13 +300,12 @@
   "subject": "process: tool-settings reads the schematic, drawn as an edge"
  },
  "working": [
-  "Ash",
   "Kai",
   "Lin",
   "Pax",
   "Rook",
   "Toby"
  ],
- "written": 1797167786.5,
- "written_at": "2026-12-13 13:16:26 UTC"
+ "written": 1797167788.2,
+ "written_at": "2026-12-13 13:16:28 UTC"
 }
