@@ -1,11 +1,15 @@
 {
  "accept": "A person whose PATH gives python 3.9 is told so by the first p8 command, instead of initialising a project that then crashes",
+ "extended": [
+  "tool-stories"
+ ],
  "id": "the-launcher-refuses-an-old-python",
  "module": "tool",
  "owner": "Joss",
  "status": "doing",
  "surface": [
-  "tool"
+  "tool",
+  "tool-stories"
  ],
  "title": "the launcher names an unsupported python before anything is imported"
 }
