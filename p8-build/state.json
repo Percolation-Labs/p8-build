@@ -4,7 +4,7 @@
    "agent": "Vale",
    "card": "a-lease-holds-files",
    "claimed": 1797182571.409,
-   "last_sign_minutes_ago": 6.2,
+   "last_sign_minutes_ago": 6.3,
    "machine": 2.0,
    "minutes_in_hand": 44.8,
    "minutes_left": null,
@@ -25,22 +25,22 @@
     "tool-jurisdiction",
     "watch"
    ],
-   "worked": 42.8
+   "worked": 42.9
   },
   {
    "agent": "Quin",
    "card": "agents-are-measured-in-scenarios",
    "claimed": 1797182900.988,
-   "last_sign_minutes_ago": 16.0,
+   "last_sign_minutes_ago": -0.0,
    "machine": 1.1,
-   "minutes_in_hand": 39.3,
+   "minutes_in_hand": 39.4,
    "minutes_left": null,
    "module": "test",
    "note": "harness committed; writing S2-S27",
    "of": 7,
    "reason": "its need on tools/p8lib/claim/asking.py is unanswered",
    "staffed": 0.1,
-   "state": "blocked",
+   "state": "working",
    "step": 4,
    "surface": [
     "test",
@@ -59,9 +59,9 @@
    "agent": "Ivo",
    "card": "commit-in-seconds",
    "claimed": 1797184304.443,
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "machine": 3.3,
-   "minutes_in_hand": 15.9,
+   "minutes_in_hand": 16.0,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "blocked: trunk red at 9bbcb1f (STATE-2 with p8b, from b6888d0); my commit 467f5da taken back; measuring meanwhile",
@@ -80,7 +80,7 @@
     "tool-sync",
     "tool"
    ],
-   "worked": 12.6
+   "worked": 12.7
   },
   {
    "agent": "Lux",
@@ -112,7 +112,7 @@
   "fault line: 1 need on tools/p8lib/export/__init__.py, held by Quin on card agents-are-measured-in-scenarios, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Quin on card agents-are-measured-in-scenarios, unclaimed for 20 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, held by Vale on card a-lease-holds-files, unclaimed for 45 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 10,
@@ -135,7 +135,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 263.9,
+   "last_sign_minutes_ago": 264.0,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -159,7 +159,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 288.1,
+   "last_sign_minutes_ago": 288.2,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -172,7 +172,7 @@
    "cards": [
     "commit-in-seconds"
    ],
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -198,7 +198,7 @@
    "cards": [
     "a-push-in-under-a-minute"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -211,7 +211,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 314.6,
+   "last_sign_minutes_ago": 314.7,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -224,7 +224,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 115.6,
+   "last_sign_minutes_ago": 115.7,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -276,7 +276,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 290.7,
+   "last_sign_minutes_ago": 290.8,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -289,11 +289,11 @@
    "cards": [
     "agents-are-measured-in-scenarios"
    ],
-   "last_sign_minutes_ago": 16.0,
-   "reason": "its need on tools/p8lib/claim/asking.py is unanswered",
+   "last_sign_minutes_ago": -0.0,
+   "reason": null,
    "role": "builder",
    "started": 1797182714.635,
-   "state": "blocked"
+   "state": "working"
   },
   {
    "agent": "Rho",
@@ -326,7 +326,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 239.4,
+   "last_sign_minutes_ago": 239.5,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -337,7 +337,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 54.5,
+   "last_sign_minutes_ago": 54.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -363,7 +363,7 @@
    "cards": [
     "a-lease-holds-files"
    ],
-   "last_sign_minutes_ago": 6.2,
+   "last_sign_minutes_ago": 6.3,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -376,7 +376,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 214.9,
+   "last_sign_minutes_ago": 215.0,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -389,7 +389,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 225.6,
+   "last_sign_minutes_ago": 225.7,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -402,7 +402,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 207.0,
+   "last_sign_minutes_ago": 207.1,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -417,10 +417,11 @@
  },
  "working": [
   "Ivo",
+  "Quin",
   "Rook",
   "Toby",
   "Vale"
  ],
- "written": 1797185259.2,
- "written_at": "2026-12-13 18:07:39 UTC"
+ "written": 1797185262.3,
+ "written_at": "2026-12-13 18:07:42 UTC"
 }
