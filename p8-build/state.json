@@ -24,23 +24,11 @@
   {
    "agent": "Ines",
    "card": "silence-is-a-state",
-   "claimed": 1797163956.559,
-   "last_sign_minutes_ago": 0.1,
    "machine": 1.6,
+   "minutes_ago": -0.0,
    "minutes_in_hand": 5.6,
-   "minutes_left": null,
-   "module": "tool-export",
-   "note": "each agent once, in one state; committing",
-   "of": 4,
-   "reason": null,
    "staffed": 6.4,
-   "state": "working",
-   "step": 3,
-   "surface": [
-    "tool-export",
-    "tool-sync",
-    "tool-cli"
-   ],
+   "state": "finished",
    "worked": 4.0
   },
   {
@@ -85,14 +73,14 @@
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 790 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Sol on card claim-and-extend-through-the-core, unclaimed for 1040 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Sol on card claim-and-extend-through-the-core, unclaimed for 784 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/cli/__init__.py, held by Ines on card silence-is-a-state, unclaimed for 801 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 801 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 945 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, in the module tool-delivery, which nobody holds, unclaimed for 74 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 823 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/export/state.py, held by Ines on card silence-is-a-state, unclaimed for 798 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 798 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 951 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 1028 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/sync/__init__.py, held by Ines on card silence-is-a-state, unclaimed for 1036 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
+  "fault line: 2 needs on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 1036 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 37,
@@ -117,11 +105,11 @@
    "cards": [
     "silence-is-a-state"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": -0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Oren",
@@ -170,9 +158,8 @@
   "subject": "tool-export: the open cards with no agent are the ones an agent could take now"
  },
  "working": [
-  "Ines",
   "Sol"
  ],
- "written": 1797164289.9,
- "written_at": "2026-12-13 12:18:09 UTC"
+ "written": 1797164290.0,
+ "written_at": "2026-12-13 12:18:10 UTC"
 }
