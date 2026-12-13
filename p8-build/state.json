@@ -1,33 +1,12 @@
 {
  "agents": [
   {
-   "agent": "Juno",
-   "card": "cut-queues-on-contract-overlap",
-   "claimed": 1797196119.334,
-   "last_sign_minutes_ago": 0.3,
-   "machine": 2.1,
-   "minutes_in_hand": 20.5,
-   "minutes_left": null,
-   "module": "tool-claim",
-   "note": "verifying a commit",
-   "of": 4,
-   "reason": null,
-   "staffed": 74.2,
-   "state": "working",
-   "step": 4,
-   "surface": [
-    "tool-claim",
-    "tool-sync"
-   ],
-   "worked": 18.4
-  },
-  {
    "agent": "Iris",
    "card": "events-wake-waiters",
    "claimed": 1797195878.024,
    "last_sign_minutes_ago": 3.1,
    "machine": 1.5,
-   "minutes_in_hand": 24.5,
+   "minutes_in_hand": 24.6,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "M9 committed f830b1c; a lease lost on the board's compare-and-swap now re-asks on the synced board (S21 1 refusal, 2/2); clean-clone build",
@@ -44,10 +23,19 @@
     "tool-delivery"
    ],
    "worked": 23.1
+  },
+  {
+   "agent": "Juno",
+   "card": "cut-queues-on-contract-overlap",
+   "machine": 2.1,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 20.5,
+   "staffed": 74.2,
+   "state": "finished",
+   "worked": 18.4
   }
  ],
  "faults": [
-  "fault line: the card cut-queues-on-contract-overlap has been in the hands of Juno for 20 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card events-wake-waiters has been in the hands of Iris for 24 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-clause-id-is-never-reused is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-command-starts-few-gits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -73,14 +61,14 @@
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, where card events-wake-waiters (Iris) works, unclaimed for 78 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 246 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 246 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
-  "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Juno) works, unclaimed for 149 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
+  "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card events-wake-waiters (Iris) works, unclaimed for 149 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 200 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Juno) works, unclaimed for 179 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Juno) works, unclaimed for 234 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Juno) works, unclaimed for 47 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Juno) works, unclaimed for 45 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Juno) works, unclaimed for 254 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Juno) works, unclaimed for 200 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card events-wake-waiters (Iris) works, unclaimed for 179 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card events-wake-waiters (Iris) works, unclaimed for 234 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, where card events-wake-waiters (Iris) works, unclaimed for 47 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, where card events-wake-waiters (Iris) works, unclaimed for 45 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card events-wake-waiters (Iris) works, unclaimed for 254 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card events-wake-waiters (Iris) works, unclaimed for 200 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card events-wake-waiters (Iris) works, unclaimed for 200 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card events-wake-waiters (Iris) works, unclaimed for 196 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card events-wake-waiters (Iris) works, unclaimed for 223 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
@@ -88,8 +76,7 @@
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 230 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 222 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 246 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: verifying the trunk takes 97s of processor time, past the 90 of testing.local_budget_secs. Cut a card to make the tests faster.",
-  "fault line: 3 agents are working and this machine can serve 2. Every wall-clock figure is 3/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: verifying the trunk takes 97s of processor time, past the 90 of testing.local_budget_secs. Cut a card to make the tests faster."
  ],
  "needs_unclaimed": {
   "count": 34,
@@ -172,11 +159,11 @@
    "cards": [
     "cut-queues-on-contract-overlap"
    ],
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Lin",
@@ -402,9 +389,8 @@
  },
  "working": [
   "Iris",
-  "Juno",
   "Toby"
  ],
- "written": 1797197351.0,
- "written_at": "2026-12-13 21:29:10 UTC"
+ "written": 1797197351.2,
+ "written_at": "2026-12-13 21:29:11 UTC"
 }
