@@ -1,6 +1,8 @@
 {
  "accept": "p8 check passes with two new event kinds added; every reader imports Event from tools/p8lib/types/event.py as before; TYP-4 fails on a hand-edited group file",
- "contract": [],
+ "contract": [
+  "types"
+ ],
  "files": [
   "core/test/types/dune",
   "core/types/event.types",
