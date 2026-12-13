@@ -6,7 +6,7 @@
    "claimed": 1797181533.785,
    "last_sign_minutes_ago": 3.4,
    "machine": 0.9,
-   "minutes_in_hand": 3.9,
+   "minutes_in_hand": 4.0,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "b594226: replay of 9673a1c, same +/- lines, one context line moved by fb40d6c; running p8 verify on trunk",
@@ -29,7 +29,7 @@
    "claimed": 1797180430.191,
    "last_sign_minutes_ago": 4.6,
    "machine": 0.6,
-   "minutes_in_hand": 22.3,
+   "minutes_in_hand": 22.4,
    "minutes_left": null,
    "module": "board",
    "note": "project's tests on 7c90db2 in a clean worktree",
@@ -47,7 +47,7 @@
     "process",
     "tool-sync"
    ],
-   "worked": 21.7
+   "worked": 21.8
   }
  ],
  "faults": [
@@ -65,7 +65,7 @@
   "fault line: 1 need on core/src/contract/contract.ml, in the module contract, which nobody holds, unclaimed for 234 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take core/src/contract/contract.ml --agent <you>",
   "fault line: 1 need on core/src/dynamics/dynamics_stage.ml, in the module dynamics, which nobody holds, unclaimed for 234 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take core/src/dynamics/dynamics_stage.ml --agent <you>",
   "fault line: 1 need on core/src/proc/proc.ml, in the module proc, which nobody holds, unclaimed for 285 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/proc/proc.ml --agent <you>",
-  "fault line: 2 needs on core/src/schematic/schematic.mli, in the module schematic, which nobody holds, unclaimed for 233 minutes, past the 10 of flow.card_minutes. Asked by Dee, Pax. Take it: p8 take core/src/schematic/schematic.mli --agent <you>",
+  "fault line: 2 needs on core/src/schematic/schematic.mli, in the module schematic, which nobody holds, unclaimed for 234 minutes, past the 10 of flow.card_minutes. Asked by Dee, Pax. Take it: p8 take core/src/schematic/schematic.mli --agent <you>",
   "fault line: 1 need on core/src/site/site.ml, in the module site, which nobody holds, unclaimed for 234 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take core/src/site/site.ml --agent <you>",
   "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 232 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on skills/packs/ocaml.md, held by Oak on card core-reads-every-card-as-a-card, unclaimed for 264 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take skills/packs/ocaml.md --agent <you>",
@@ -81,11 +81,11 @@
   "fault line: 1 need on tools/p8lib/delivery/verifying.py, held by Cleo on card commit-in-seconds, unclaimed for 160 minutes, past the 10 of flow.card_minutes. Asked by Yan. Take it: p8 take tools/p8lib/delivery/verifying.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 93 minutes, past the 10 of flow.card_minutes. Asked by Kip. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, held by Cleo on card commit-in-seconds, unclaimed for 251 minutes, past the 10 of flow.card_minutes. Asked by Kai, Lin. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/sync/__init__.py, held by Oak on card core-reads-every-card-as-a-card, unclaimed for 1078 minutes, past the 10 of flow.card_minutes. Asked by Vera, Vik. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/sync/__init__.py, held by Oak on card core-reads-every-card-as-a-card, unclaimed for 156 minutes, past the 10 of flow.card_minutes. Asked by Vik. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
   "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 35,
+  "count": 34,
   "oldest_minutes": 1125.5
  },
  "open_unheld": [
@@ -181,7 +181,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 256.7,
+   "last_sign_minutes_ago": 256.8,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -220,7 +220,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 191.5,
+   "last_sign_minutes_ago": 191.6,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -281,7 +281,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 156.7,
+   "last_sign_minutes_ago": 156.8,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -327,6 +327,6 @@
   "Tia",
   "Toby"
  ],
- "written": 1797181770.0,
- "written_at": "2026-12-13 17:09:29 UTC"
+ "written": 1797181772.3,
+ "written_at": "2026-12-13 17:09:32 UTC"
 }
