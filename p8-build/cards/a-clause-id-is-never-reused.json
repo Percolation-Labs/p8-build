@@ -1,0 +1,12 @@
+{
+ "accept": "a commit carrying Clause: TRK-6 with new text, while TRK-6 is live, is refused and names the commit that introduced it; the same commit with Supersedes: TRK-6 is taken",
+ "id": "a-clause-id-is-never-reused",
+ "module": "tool-clauses",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "tool-clauses",
+  "tool-claim"
+ ],
+ "title": "p8 commit refuses a Clause line whose id an earlier commit already introduced, unless the same commit names it in Supersedes, so a clause's text is never silently replaced"
+}
