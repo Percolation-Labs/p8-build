@@ -2,8 +2,8 @@
  "accept": "two clones, flow.lease_minutes 1: agent A on clone a runs only p8 open, p8 try and p8 test on its card for two minutes with no flash; agent B on clone b asks for A's module and is refused, with the minutes left. Then A declares a step of 5 minutes and goes quiet; B is refused until the 5 minutes pass. Then A stops; B takes the module; A's next p8 command says its card was handed back to B, and A's scratch copies are still there",
  "id": "working-renews-the-lease",
  "module": "tool-claim",
- "owner": null,
- "status": "open",
+ "owner": "Lin",
+ "status": "doing",
  "surface": [
   "tool-claim",
   "lease"
