@@ -64,10 +64,11 @@ let rec attempt (dir : string) ~(guard : asked) ~(follow : follower list) ~(edit
       | Board_git.Swapped -> Ok true
       | Board_git.Lost -> Unix.sleepf 0.01; attempt dir ~guard ~follow ~edits ~ident ~event message (tries - 1)
 
-let write (dir : string) ~(files : file list) ~(guard : asked) ~(follow : follower list) ~(project : string) (m : message) :
-    (bool, string) result =
+let write ?(removed : string list = []) (dir : string) ~(files : file list) ~(guard : asked) ~(follow : follower list) ~(project : string)
+    (m : message) : (bool, string) result =
   let* now = Clock.now () in
-  let* edits = put dir files in
+  let* puts = put dir files in
+  let edits = puts @ List.map (fun path -> { Board_tree.path; change = Board_tree.Remove }) removed in
   let event = event_line ~project ~now m in
   attempt dir ~guard ~follow ~edits ~ident:(Board_obj.ident m.author now) ~event (body ~project m event) 200
 
@@ -89,12 +90,16 @@ let read_card (dir : string) ~(project : string) (card : string) : ((string * Ca
   | Some hash -> Result.map (fun c -> Some (hash, c)) (typed_at dir Card_types.card_of_json hash)
 
 (* The compare-and-swap of a claim: the guard holds only while the card is the blob it was read from. *)
-let write_card ?(guard : string option -> bool = fun _ -> true) ?(follow : follower list = []) (dir : string) ~(project : string) ~(blob : string option)
-    (card : Card_types.card) (m : message) : (bool, string) result =
+type lease = Taken of file | Freed of string
+
+let write_card ?(guard : string option -> bool = fun _ -> true) ?(follow : follower list = []) ?(leases : lease list = []) (dir : string)
+    ~(project : string) ~(blob : string option) (card : Card_types.card) (m : message) : (bool, string) result =
   let path = card_path ~project card.id in
   let unchanged tip = Result.map (fun now -> now = blob && guard tip) (Board_git.blob_at dir tip path) in
-  let files = [ { path; contents = Board_json.pretty (Card_types.card_to_json card) ^ "\n" } ] in
-  write dir ~files ~guard:unchanged ~follow ~project m
+  let taken = List.filter_map (function Taken f -> Some f | Freed _ -> None) leases in
+  let removed = List.filter_map (function Freed p -> Some p | Taken _ -> None) leases in
+  let files = { path; contents = Board_json.pretty (Card_types.card_to_json card) ^ "\n" } :: taken in
+  write ~removed dir ~files ~guard:unchanged ~follow ~project m
 
 (* A file of a board commit that lies directly in one folder and ends in .json: its name less the suffix, and its blob. *)
 type found = { stem : string; blob : string }

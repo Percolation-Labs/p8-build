@@ -45,6 +45,19 @@ val granted : ask -> Card_types.card -> now:float -> Card_types.card
 (** The card as the grant leaves it: a claim takes it, an extension grows its surface, a lease adds its files and
     contracts, a release removes its files. *)
 
+val lease_path : project:string -> Lease.thing -> string
+(** Pure. Where the board keeps the one file of a lease: [<project>/leases/files/<path>.json] for a file,
+    [<project>/leases/contracts/<module>.json] for a contract. *)
+
+val leases : ask -> Card_types.card -> project:string -> Board.lease list
+(** Pure. The lease files a grant writes in the commit of its card: one naming the card and its holder for each thing a
+    claim or an open takes, and the removal of each file a release gives back. Two clones that grant one thing at once
+    both change its one file, so the sync of the second drops its whole grant. *)
+
+val kept : ask -> Card_types.card -> bool
+(** Pure. Whether the card as the board now holds it carries what the ask was granted: after a sync, a grant another
+    clone won first is no longer there. *)
+
 val grant_event : ask -> Event_types.event_body * string
 (** The event a grant leaves on the board, and its subject. *)
 

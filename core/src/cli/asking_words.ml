@@ -92,6 +92,24 @@ let granted (a : ask) (c : Card_types.card) ~now : Card_types.card =
   | Lease ts -> { c with files = union c.files (files_of ts); contract = union c.contract (contracts_of ts) }
   | Release { files; _ } -> { c with files = nonempty (List.filter (fun p -> not (List.mem p files)) (listed c.files)) }
 
+let lease_path ~project = function
+  | Lease.File p -> Printf.sprintf "%s/leases/files/%s.json" project p
+  | Lease.Contract m -> Printf.sprintf "%s/leases/contracts/%s.json" project m
+
+let leases (a : ask) (c : Card_types.card) ~project : Board.lease list =
+  let names = Jx.to_line (`Assoc [ ("card", `String a.card); ("holder", `String a.agent) ]) ^ "\n" in
+  let take t = Board.Taken { path = lease_path ~project t; contents = names } in
+  match a.want with
+  | Claim | Lease _ -> List.map take (things a c)
+  | Release { files; _ } -> List.map (fun p -> Board.Freed (lease_path ~project (Lease.File p))) files
+  | Extend _ -> []
+
+let kept (a : ask) (c : Card_types.card) =
+  let has xs x = List.mem x (listed xs) in
+  match a.want with
+  | Lease ts -> List.for_all (function Lease.File p -> has c.files p | Lease.Contract m -> has c.contract m) ts
+  | Claim | Extend _ | Release _ -> true
+
 let grant_event (a : ask) =
   match a.want with
   | Claim -> (Event_types.Claim { agent = a.agent; card = a.card }, sprintf "%s claimed %s" a.agent a.card)
