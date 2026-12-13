@@ -1,7 +1,8 @@
 {
  "accept": "p8 status and p8 status --json give each agent on the roster exactly one of working, blocked, finished, stopped; one silent past flow.lease_minutes with work in hand is stopped; one whose last card closed is finished; a renamed agent is shown once",
  "extended": [
-  "tool-sync"
+  "tool-sync",
+  "tool-cli"
  ],
  "id": "silence-is-a-state",
  "module": "tool-export",
@@ -9,7 +10,8 @@
  "status": "doing",
  "surface": [
   "tool-export",
-  "tool-sync"
+  "tool-sync",
+  "tool-cli"
  ],
  "title": "p8 status and the board say of every agent whether it is working, blocked, finished or stopped"
 }
