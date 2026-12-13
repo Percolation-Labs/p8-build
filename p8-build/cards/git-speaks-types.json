@@ -1,0 +1,11 @@
+{
+ "accept": "every caller of Git in core builds and its tests pass unchanged in behaviour; Vee's need on core/src/git/git.ml is answered; a log that Git fails to read is reported as an error by the stage that asked, shown by a test that points a stage at a broken repository",
+ "id": "git-speaks-types",
+ "module": "git",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "git"
+ ],
+ "title": "the Git module hands out types, not strings and loose JSON: an event's kind is a variant, a failed read is an error and never an empty history"
+}
