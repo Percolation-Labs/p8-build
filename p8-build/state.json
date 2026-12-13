@@ -29,12 +29,12 @@
    "minutes_in_hand": 25.7,
    "minutes_left": null,
    "module": "process",
-   "note": "p8 check names undrawn crossings (ref, file, setting, env, command, bad edges); p8-build redrawn: 31 things, 99 edges; committing",
+   "note": "acceptance carried out on a scratch shop; closing",
    "of": 6,
    "reason": "its need on core/src/dynamics/dynamics_stage.ml is unanswered",
    "staffed": 0.6,
    "state": "working",
-   "step": 5,
+   "step": 6,
    "surface": [
     "process",
     "tool-check",
@@ -42,7 +42,7 @@
     "contracts",
     "types"
    ],
-   "worked": 23.1
+   "worked": 23.2
   },
   {
    "agent": "Ash",
@@ -74,7 +74,7 @@
    "claimed": 1797167181.951,
    "last_sign_minutes_ago": 5.7,
    "machine": 0.0,
-   "minutes_in_hand": 10.1,
+   "minutes_in_hand": 10.2,
    "minutes_left": null,
    "module": "site",
    "note": "committed e2108fb, 51bb64d; running the acceptance: p8b build, Chromium replay of 13 Dec",
@@ -86,13 +86,13 @@
    "surface": [
     "site"
    ],
-   "worked": 10.1
+   "worked": 10.2
   },
   {
    "agent": "Lin",
    "card": "working-renews-the-lease",
    "claimed": 1797167153.098,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "machine": 1.0,
    "minutes_in_hand": 10.6,
    "minutes_left": null,
@@ -110,13 +110,13 @@
     "tool-heliograph",
     "cli"
    ],
-   "worked": 9.6
+   "worked": 9.7
   }
  ],
  "faults": [
   "fault line: the card dynamics-are-claims has been in the hands of Dee for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card edges-have-kinds has been in the hands of Kai for 25 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card luck-with-a-watchdog has been in the hands of Ash for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card luck-with-a-watchdog has been in the hands of Ash for 11 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card surfaces-can-be-played has been in the hands of Pax for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card working-renews-the-lease has been in the hands of Lin for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -145,7 +145,7 @@
   "fault line: 1 need on core/src/schematic/schematic.ml, in the module schematic, which nobody holds, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/schematic/schematic.ml --agent <you>",
   "fault line: 1 need on core/src/site/site.ml, held by Pax on card surfaces-can-be-played, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/site/site.ml --agent <you>",
   "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 52 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stage/stage.ml --agent <you>",
-  "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
+  "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 52 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
   "fault line: 1 need on core/src/test/test.ml, in the module test, which nobody holds, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/test/test.ml --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, which nobody holds, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/watch/watch.ml --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, held by Kai on card edges-have-kinds, unclaimed for 31 minutes, past the 10 of flow.card_minutes. Asked by Nell. Take it: p8 take docs/hosts/github.md --agent <you>",
@@ -169,7 +169,7 @@
  ],
  "needs_unclaimed": {
   "count": 70,
-  "oldest_minutes": 892.4
+  "oldest_minutes": 892.5
  },
  "open_unheld": [
   "reading-output-means-handling-failure"
@@ -223,7 +223,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -306,6 +306,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797167788.2,
- "written_at": "2026-12-13 13:16:28 UTC"
+ "written": 1797167791.0,
+ "written_at": "2026-12-13 13:16:31 UTC"
 }
