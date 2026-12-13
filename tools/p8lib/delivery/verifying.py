@@ -88,10 +88,18 @@ def judged_calls(v: Verdict, out: str) -> Verdict:
             texts[test] = f.read()
     s = schematic()
     calls = traced(raw, texts, s)
-    bad = problems(calls, texts, s)
+    bad, slow = problems(calls, texts, s), costly(raw, setting("testing.story_budget_secs", ROOT))
     if bad and v.failure is None:
         return replace(v, failure="p8: a story declares a module it never calls into, so this is not verified", detail="\n".join(bad), calls=calls)
+    if slow and v.failure is None:
+        return replace(v, failure="p8: a test file cost more than testing.story_budget_secs, so this is not verified", detail="\n".join(slow), calls=calls)
     return replace(v, calls=calls)
+
+def costly(raw: dict[str, Json], budget: int) -> list[str]:
+    """One line for each test file whose run cost more processor seconds than the budget, the costliest first. Every
+    commit that owes a story pays for it, so the commit that made it slow is the one told."""
+    over = sorted(((r.get("secs", 0.0), t) for t, r in raw.items() if r.get("secs", 0.0) > budget), reverse=True)
+    return ["%s: %.1fs of processor, past the %ds of testing.story_budget_secs. Make the story cheaper, or split it." % (t, secs, budget) for secs, t in over]
 
 def judge() -> None:
     """Run inside a clean copy, by the tool that judges it: the schematic check, then every command of

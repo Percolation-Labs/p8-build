@@ -1,6 +1,6 @@
 """The trace of what each test file really calls: a pytest plugin the tool loads in the clean copy it verifies.
 
-It records, for each test file, every source file under the project whose functions ran while that file's tests
+It records, for each test file, the processor seconds its tests cost, every source file under the project whose functions ran while that file's tests
 ran, in the test's own process, and every program those tests started. Running a module's body on import is not a
 call into it. sys.monitoring reports the first start of each code object once per test and is then told to stay
 silent there, so the trace costs one callback per function a test reaches, not one per call. A Python without
@@ -19,15 +19,30 @@ OUT = "P8_CALLS_OUT"  # where the trace is written, named by the tool that runs 
 SELF = "p8_calls"  # this plugin's name in PYTEST_PLUGINS
 
 
+def processor() -> float:
+    """The processor seconds this process and the programs it waited for have used so far."""
+    t = os.times()
+    return t.user + t.system + t.children_user + t.children_system
+
+
 class Calls:
     """The files and programs each test file reached, in a project rooted at root."""
 
     def __init__(self, root: str, out: str) -> None:
-        self.root, self.out, self.now = root + os.sep, out, ""
+        self.root, self.out, self.now, self.mark = root + os.sep, out, "", processor()
         self.seen: dict[str, dict[str, set[str]]] = {}
+        self.spent: dict[str, float] = {}
+
+    def charge(self) -> None:
+        """Put the processor seconds since the last mark, the programs started included, on the test file running."""
+        here = processor()
+        if self.now:
+            self.spent[self.now] = self.spent.get(self.now, 0.0) + here - self.mark
+        self.mark = here
 
     def at(self, path: str) -> None:
         """The test file whose tests run from now on."""
+        self.charge()
         self.now = os.path.relpath(os.path.realpath(path), self.root).replace(os.sep, "/")
         self.seen.setdefault(self.now, {"files": set(), "programs": set()})
         sys.monitoring.restart_events()  # every function is reported again, once, for this test
@@ -46,9 +61,9 @@ class Calls:
             self.seen[self.now]["files"].update(a[len(self.root):] for a in argv[1:] if a.startswith(self.root))
 
     def written(self) -> None:
-        """Write the trace, each set as a sorted list."""
+        """Write the trace, each set as a sorted list, with the processor seconds each test file cost."""
         with open(self.out, "w") as f:
-            json.dump({t: {k: sorted(v) for k, v in s.items()} for t, s in self.seen.items()}, f)
+            json.dump({t: {**{k: sorted(v) for k, v in s.items()}, "secs": round(self.spent.get(t, 0.0), 2)} for t, s in self.seen.items()}, f)
 
 
 def free_tool() -> int | None:
@@ -71,6 +86,7 @@ class Plugin:
         """Stop tracing, so nothing is reported while the interpreter shuts down, and write what was traced."""
         sys.monitoring.set_events(self.tool, 0)
         sys.monitoring.free_tool_id(self.tool)
+        self.calls.charge()  # the last test file's seconds, before no file is running
         self.calls.now = ""
         self.calls.written()
 

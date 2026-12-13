@@ -8,6 +8,8 @@ from story_kit import adr, designed, ENV, git, P8, p8, put, run, schematic, stat
 def test_settings_are_enforced(tmp_path):
     """STORY-4: a setting is a choice the team makes and the tool enforces, starting with pull requests.
     With VFY-5: a story is owed by the modules its first line says it proves, and may not name one it never calls.
+    With VFY-6: a story that declares the owner of a command runs that program whole, so a change to any module the owner reaches owes it.
+    With VFY-7: a commit fails when one test file cost more processor seconds than testing.story_budget_secs, and names it.
     With VFY-4: under verify.mode surface a commit runs only the tests of the modules it touched, a delivery those of their users one arrow away too, and none twice on the same content.
     With VFY-9: a delivery owes the users' stories only of the modules whose face the change moved."""
     a = designed(tmp_path, origin=True)  # the first push creates main and is allowed
@@ -52,6 +54,16 @@ def test_settings_are_enforced(tmp_path):
            "print(seen, decide('surface', 'delivery', ['a/x.py'], f, s, {}, {}, seen[0]).tests, decide('surface', 'delivery', ['a/x.py'], f, s, {}, {}, seen[1]).tests)" % os.path.dirname(P8))
     said = subprocess.run([sys.executable, "-c", ask], cwd=a, capture_output=True, text=True, env=ENV)
     assert said.stdout.strip() == "[set(), {'a'}] ['tests/a/test_a.py'] ['tests/a/test_a.py', 'tests/b/test_b.py']", said.stdout + said.stderr
+    ask = ("import sys; sys.path.insert(0, %r); from p8lib.delivery.surface import decide; "  # VFY-6: a story that runs a command whole is owed by every module its owner reaches
+           "s = {'modules': [{'id': m, 'homes': [m, 'tests/' + m]} for m in 'cde'], 'arrows': [['c', 'd']], 'things': [{'id': 'command cx', 'owner': 'c'}]}; "
+           "f = {'d/y.py': '1', 'e/z.py': '2', 'tests/e/test_e.py': '3', 'tests/d/test_d.py': '4'}; "
+           "print(decide('surface', 'commit', ['d/y.py'], f, s, {}, {'tests/e/test_e.py': {'e', 'c'}}).tests, decide('surface', 'commit', ['d/y.py'], f, s, {}, {'tests/e/test_e.py': {'e'}}).tests)" % os.path.dirname(P8))
+    said = subprocess.run([sys.executable, "-c", ask], cwd=a, capture_output=True, text=True, env=ENV)
+    assert said.stdout.strip() == "['tests/d/test_d.py', 'tests/e/test_e.py'] ['tests/d/test_d.py']", said.stdout + said.stderr
+    ask = ("import sys; sys.path.insert(0, %r); from p8lib.delivery.verifying import costly; "  # VFY-7: a test file past testing.story_budget_secs is named with its seconds
+           "print(costly({'tests/a/test_a.py': {'secs': 16.5}, 'tests/b/test_b.py': {'secs': 3.0}, 'tests/c/test_c.py': {}}, 15))" % os.path.dirname(P8))
+    said = subprocess.run([sys.executable, "-c", ask], cwd=a, capture_output=True, text=True, env=ENV).stdout
+    assert "tests/a/test_a.py: 16.5s of processor, past the 15s of testing.story_budget_secs" in said and "test_b" not in said and "test_c" not in said, said
     ask = ("import sys; sys.path.insert(0, %r); from p8lib.check.stories import problems, traced; "  # VFY-5: a declared module the traced run never called into is named
            "s = {'modules': [{'id': 'b', 'homes': ['b']}, {'id': 'c', 'homes': ['c', 'tests/c']}], 'things': [{'id': 'command bx', 'owner': 'b'}]}; "
            "t = {'tests/c/test_c.py': '# covers: c, b\\nx'}; ran = lambda r: problems(traced({'tests/c/test_c.py': r}, t, s), t, s); "

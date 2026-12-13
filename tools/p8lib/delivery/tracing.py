@@ -33,10 +33,14 @@ def step_script(tests: str, path: str) -> str:
     return path
 
 
+# Whether pytest is installed for an interpreter, asked without importing it: finding it costs a tenth of loading it.
+FINDS_PYTEST = "import importlib.util, sys; sys.exit(importlib.util.find_spec('pytest') is None)"
+
+
 def runner_missing(py: str) -> str | None:
     """Why this interpreter can test no commit at all, or None when it can. Asked before a single commit is checked
     out, because a missing runner is knowable here and not after a hundred checkouts. [PHIL-22]"""
-    if subprocess.run([py, "-B", "-c", "import pytest"], capture_output=True).returncode:
+    if subprocess.run([py, "-B", "-c", FINDS_PYTEST], capture_output=True).returncode:
         return ("p8: %s has no pytest, so no commit can be tested and no commit can be blamed. Install pytest for "
                 "this interpreter, or run find-break with one that has it." % py)
     return None
