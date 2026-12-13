@@ -151,9 +151,15 @@ let bisect (p : Project.t) ~head ~good ~gate =
 let traced p ~head ~good ~ready ~gate =
   match ready () with Some why -> Cannot_gate why | None -> bisect p ~head ~good ~gate
 
+let same_folder a b = try Unix.realpath a = Unix.realpath b with Unix.Unix_error _ -> a = b
+
+(* Each project of a repository keeps its own last clean trunk, so one project's clean build never moves the base
+   another project's broken build is traced from. The project at the top of the repository keeps the plain name. *)
+let good_ref (p : Project.t) = if same_folder p.root p.repo then "p8-good" else "p8-good-" ^ p.schematic.name
+
 let find (p : Project.t) ~broke ~ready ~gate =
   let head = Option.value (Git.resolve p.repo "HEAD") ~default:"" in
-  let good = Option.bind (Git.find_ref p.repo "p8-good") (Git.resolve p.repo) in
+  let good = Option.bind (Git.find_ref p.repo (good_ref p)) (Git.resolve p.repo) in
   let plain trace = { head; good; covered = None; broke; trace } in
   match good with
   | None -> plain No_good
@@ -178,8 +184,8 @@ let mark (p : Project.t) event =
   let message = subject ^ "\n\n" ^ Jx.to_line event ^ "\n" in
   let* made = plumb p.repo ([ "commit-tree"; tree; "-m"; message ] @ match parent with Some x -> [ "-p"; x ] | None -> []) in
   let* _ = plumb p.repo [ "update-ref"; "refs/heads/p8-builds"; made ] in
-  let* _ = if broke then Ok "" else plumb p.repo [ "update-ref"; "refs/heads/p8-good"; commit ] in
-  Ok (subject ^ (if broke then ". p8-good stays where it was" else ". p8-good moved to " ^ short commit))
+  let* _ = if broke then Ok "" else plumb p.repo [ "update-ref"; "refs/heads/" ^ good_ref p; commit ] in
+  Ok (subject ^ (if broke then ". " ^ good_ref p ^ " stays where it was" else ". " ^ good_ref p ^ " moved to " ^ short commit))
 
 (* The command bisect runs at each step: this same executable, gating stages only, on the checkout it is given.
    git bisect run hands its own GIT_DIR and GIT_PREFIX to that command, and a gate that inherits them asks Git

@@ -33,6 +33,12 @@ def test_settings_are_enforced(tmp_path):
     assert "0 test files run, 2 passed before on the same content, owed by project, store" in p8(a, "verify")
     out = p8(a, *pr, adr(tmp_path))
     assert "delivery verified" in out and "0 test files run, 2 passed before on the same content" in out
+    ask = ("import sys; sys.path.insert(0, %r); from p8lib.delivery.surface import decide; "  # VFY-1: one test's pass never stands for another's
+           "s = {'modules': [{'id': 'a', 'homes': ['a', 'tests/a']}, {'id': 'b', 'homes': ['b', 'tests/b']}], 'arrows': [['a', 'b'], ['b', 'a']]}; "
+           "f = {'a/x.py': '1', 'b/y.py': '2', 'tests/a/test_a.py': '3', 'tests/b/test_b.py': '4'}; p = decide('surface', 'commit', ['a/x.py'], f, s, {}); "
+           "q = decide('surface', 'commit', ['b/y.py'], f, s, {p.keys['tests/a/test_a.py']: 'ok'}); print(p.tests, q.tests, q.known)" % os.path.dirname(P8))
+    said = subprocess.run([sys.executable, "-c", ask], cwd=a, capture_output=True, text=True, env=ENV)
+    assert said.stdout.strip() == "['tests/a/test_a.py'] ['tests/b/test_b.py'] []", said.stdout + said.stderr
     assert "pushed pr/more" in out and "/compare/" not in out and "git checkout -B landing origin/pr/more" in out  # BLD-14: a bare origin has no page
     # BLD-12: a commit over the budget answers for what it adds. Inside it, over it like the trunk, much slower than the trunk, and nothing to compare with
     ask = ("import sys; sys.path.insert(0, %r); from p8lib.delivery.budget import weighed as w; "
