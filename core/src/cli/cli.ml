@@ -30,7 +30,9 @@ let usage entries =
     @ List.map (fun (e : Registry.entry) -> command (e.name, e.summary)) entries
     @ [ command ("gate", "run only the gating stages. Exit 0 pass, 1 fail, 125 could not start. Bisect runs this");
         command ("mark", "record the last build here in Git: one commit on p8-builds, and p8-good moves if it was clean");
-        command ("watch", "wait for messages on the board to the names given by --for, print each, and leave a receipt"); "";
+        command ("watch", "wait for messages on the board to the names given by --for, print each, and leave a receipt") ]
+    @ List.map command Asking.usage
+    @ [ "";
         "options:"; "  --project DIR     " ^ snd project_option ]
     @ List.map (fun (n, (value, help)) -> option (n, value, help)) (watch_options @ options entries)
     @ List.map (fun (n, help) -> option (n, "", help)) (watch_flags @ flags entries)
@@ -138,9 +140,16 @@ let help_asked = function
   | "help" :: _ -> true
   | args -> List.exists (fun a -> a = "-h" || a = "--help") args
 
+(* An ask for modules reads its own words, a card and a module, which no stage declares. *)
+let ask args =
+  match Result.bind (Asking.parse args) (fun (dir, a) -> Result.map (fun p -> (p, a)) (Project.load dir)) with
+  | Ok (project, a) -> Asking.run project a
+  | Error e -> prerr_endline ("p8b: " ^ e); 2
+
 let main argv =
   match (Array.to_list argv, Registry.entries ()) with
   | exception Invalid_argument e -> prerr_endline ("p8b: " ^ e); 2
   | _ :: args, entries when help_asked args -> print_string (usage entries); 0
+  | _ :: (("claim" | "extend") :: _ as args), _ -> ask args
   | _ :: args, entries -> run entries args
   | [], _ -> 2
