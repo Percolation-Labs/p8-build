@@ -1,6 +1,9 @@
 {
  "accept": "a story: a card puts a tool change that alters a lease rule, and a second agent's ./p8 still decides by the trunk's rule until the change lands, then by the new one",
  "contract": [],
+ "extended": [
+  "process"
+ ],
  "files": [
   "p8",
   "tests/tool-delivery/test_committed_tool_story.py",
@@ -20,7 +23,8 @@
  "surface": [
   "tool",
   "tool-gitio",
-  "tool-delivery"
+  "tool-delivery",
+  "process"
  ],
  "title": "every agent's p8 and p8b run from a copy of the committed trunk kept per trunk commit, refreshed by p8 follow and after each landing; only p8 try runs a card's in-progress tool, in its view"
 }
