@@ -36,6 +36,7 @@
   }
  ],
  "faults": [
+  "fault line: the card a-card-keeps-to-its-own-puts is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-clause-id-is-never-reused is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-command-starts-few-gits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-need-closes-on-the-commit-that-answered-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -68,7 +69,7 @@
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card contract-deltas-with-stubs (Juno) works, unclaimed for 268 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card contract-deltas-with-stubs (Juno) works, unclaimed for 214 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card contract-deltas-with-stubs (Juno) works, unclaimed for 214 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card contract-deltas-with-stubs (Juno) works, unclaimed for 210 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card contract-deltas-with-stubs (Juno) works, unclaimed for 211 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card contract-deltas-with-stubs (Juno) works, unclaimed for 238 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card contract-deltas-with-stubs (Juno) works, unclaimed for 242 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 244 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
@@ -81,6 +82,7 @@
   "oldest_minutes": 269.0
  },
  "open_unheld": [
+  "a-card-keeps-to-its-own-puts",
   "a-clause-id-is-never-reused",
   "a-command-starts-few-gits",
   "a-need-closes-on-the-commit-that-answered-it",
@@ -208,7 +210,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 530.7,
+   "last_sign_minutes_ago": 530.8,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -381,12 +383,12 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "9a2c5eab290cc037047f9ba83788da2dc5144dc6",
-  "subject": "tool-claim: the claim story is two files, the box and how a commit reaches the trunk, so each stays well inside testing.story_budget_secs"
+  "commit": "503b46cdf06616c3875ff1211e87252c239c4f3d",
+  "subject": "card: p8 commit refuses, naming them, files the card put that another card leases, and a drop never touches a file another card put: every card's ledger matches the shared folder"
  },
  "working": [
   "Juno"
  ],
- "written": 1797198211.2,
+ "written": 1797198211.5,
  "written_at": "2026-12-13 21:43:31 UTC"
 }
