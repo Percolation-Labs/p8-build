@@ -1,10 +1,14 @@
 """Heliograph: say and hear on the record channel, and flashes on the signal channel that are not kept."""
 from __future__ import annotations
 
-import json, os, time
+import json, os, sys, time
+from dataclasses import fields
 
 from p8lib.gitio import Args, Json, PROJECT, ZERO, git, identity, new_tree, tip
-from p8lib.record import event, events, held_card
+from p8lib.record import events, held_card, publish, record, typed
+from p8lib.types import codec
+from p8lib.types.event import Event as BoardEvent, EventProgress
+from p8lib.types.flash import Flash
 from p8lib.sync import SIGNAL_REMOTE, fetch_signal, has_origin, sync
 
 # The record channel is the branch p8-board: one commit per message, kept for good. The signal channel is the branch
@@ -43,10 +47,17 @@ def signals() -> dict[str, Json]:
     newest = latest_flashes(tip(SIGNAL_REMOTE), tip(NOW))
     return {os.path.basename(p)[:-5]: json.loads(git("cat-file", "-p", sha).stdout) for p, sha in newest.items() if p.startswith(PROJECT + "/")}
 
-def signal(agent: str, **fields: Json) -> None:
+def flash_text(agent: str, card: str, step: int, of: int, note: str) -> str:
+    """One flash as the global type Flash writes it. A flash the type refuses stops the tool before it is pushed."""
+    try:
+        return codec.line(codec.decode(Flash, {"t": round(time.time(), 1), "agent": agent, "card": card, "step": step, "of": of, "note": note})) + "\n"
+    except ValueError as e:
+        sys.exit("p8: the flash cannot go on the signal: %s. A flash is the type Flash of core/types/flash.types." % e)
+
+def signal(agent: str, card: str, step: int, of: int, note: str) -> None:
     """Overwrite this agent's flash. The channel is rewritten as a single commit and pushed over what was there."""
     fetch_signal()
-    blob = git("hash-object", "-w", "--stdin", inp=json.dumps({"t": round(time.time(), 1), "agent": agent, **fields}, sort_keys=True) + "\n").stdout.strip()
+    blob = git("hash-object", "-w", "--stdin", inp=flash_text(agent, card, step, of, note)).stdout.strip()
     for _ in range(50):
         old = tip(NOW)
         files = {**latest_flashes(tip(SIGNAL_REMOTE), old), "%s/%s.json" % (PROJECT, agent): blob}
@@ -57,14 +68,41 @@ def signal(agent: str, **fields: Json) -> None:
             return
         time.sleep(0.02)
 
+def cases() -> dict[str, set[str]]:
+    """Every case of the type Event, with the fields of each."""
+    found: dict[str, type] = next(f.metadata["cases"] for f in fields(BoardEvent) if "cases" in f.metadata)
+    return {kind: {f.metadata["json"] for f in fields(case)} for kind, case in found.items()}
+
+def sayable() -> dict[str, set[str]]:
+    """The kinds p8 say can put on the record, with the fields of each: every case of the type Event that is words
+    from an agent, an agent and a text. Every other kind is written by the command that does what it records."""
+    return {kind: names for kind, names in cases().items() if {"agent", "text"} <= names}
+
+def said(a: Args, names: set[str]) -> dict[str, Json]:
+    """The fields of one message: each word name=value whose name is a field of its kind, and the text, given with
+    --text or as the other words. The text is given once."""
+    pairs = [w.split("=", 1) for w in a.fields]
+    given: dict[str, Json] = {p[0]: p[1] for p in pairs if len(p) == 2 and p[0] in names}
+    words = [w for w, p in zip(a.fields, pairs) if not (len(p) == 2 and p[0] in names)]
+    if words and a.text:
+        sys.exit("p8: the text was given twice, with --text and as words. Give it once.")
+    text = a.text or " ".join(words)
+    if not text:
+        sys.exit('p8: say what: p8 say %s --agent %s "<words>"' % (a.kind, a.agent))
+    extra = {"to": a.to, "card": a.card}
+    return {**given, **{k: v for k, v in extra.items() if v}, "agent": a.agent, "text": text}
+
 def cmd_say(a: Args) -> None:
-    """Publish one message on Heliograph, the message bus, on its record channel. Any kind, any fields. It is one commit on the bus branch."""
-    fields = dict(f.split("=", 1) for f in a.fields)
-    if a.to:
-        fields["to"] = a.to
-    if a.card:
-        fields["card"] = a.card
-    event(a.kind, agent=a.agent, text=a.text, **fields)
+    """Publish one message on Heliograph, the message bus, on its record channel: a kind of words from an agent
+    (note, steer, seen, finding, roster, verification, postmortem), its text given with --text or as words, and the
+    fields of its kind as name=value. It is one commit on the bus branch."""
+    kinds, known = sayable(), cases()
+    if a.kind not in known:
+        sys.exit("p8: no kind %r on the bus. p8 say takes one of: %s" % (a.kind, ", ".join(sorted(kinds))))
+    if a.kind in kinds:
+        publish(typed(a.kind, said(a, kinds[a.kind])).body)
+    else:  # until the needs story plants its words-only need another way, a kind of the record is still written as given
+        record(a.kind, **said(a, known[a.kind]))
     sync()
     print("said")
 
@@ -88,5 +126,5 @@ def cmd_progress(a: Args) -> None:
     signal(a.agent, card=a.card, step=a.step, of=a.of, note=a.note)
     print("flashed: %d of %d" % (a.step, a.of))
     if a.minutes is not None and a.minutes > 0:
-        event("progress", agent=a.agent, card=a.card, step=a.step, of=a.of, note=a.note, minutes=a.minutes)
+        publish(EventProgress(a.agent, a.card, a.step, a.of, a.note, float(a.minutes)))
         print("declared: the lease on %s runs until this step of %d minutes has passed, however quiet you are, up to flow.step_cap_minutes" % (a.card, a.minutes))
