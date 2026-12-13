@@ -1856,33 +1856,13 @@
    "accept": "strace-counted process starts per command (claim, put, commit with --no-verify, say, board) before and after, quoted; each command fetches origin at most once; board pushes start no pre-push hook Python and no git maintenance; the transaction story's 949 starts fall by at least half; every story still passes with p8b on the PATH"
   },
   {
-   "id": "a-commit-is-matched-by-hash",
-   "module": "tool-claim",
-   "title": "the record is matched to trunk commits by hash first, so a commit made in the same second as a verification is never taken as recorded",
+   "id": "stories-bring-their-own-git",
+   "module": "tool-stories",
+   "title": "The stories pass on a machine with no Git identity and on any Git from 2.43 on",
    "surface": [
-    "tool-claim"
+    "tool-stories"
    ],
-   "accept": "tests/tool-claim/test_flags_story.py passes 10 runs in 10 in a row on this machine (it failed 6 of 8 on Toby's); a commit made by hand in the same second as a p8 commit is named as unrecorded by p8 status and refused by p8 done; a commit replayed by p8 follow under a new hash is still matched to its event"
-  },
-  {
-   "id": "stories-owe-what-they-read",
-   "module": "process",
-   "title": "the stories are drawn with every module they exercise, and a board event no longer recomputes the trunk and working tree for the state file",
-   "surface": [
-    "process",
-    "tool-export"
-   ],
-   "accept": "a commit to tool-claim, tool-record, tool-export, tool-sync or tool-heliograph owes the stories that exercise it (shown by p8 commit's owed list); the state file's fault lines cost no git status, ls-files or trunk log per event (starts per board event counted before and after); the whole suite passes with p8b on the PATH"
-  },
-  {
-   "id": "p8b-claims-cheaply",
-   "module": "board",
-   "title": "p8b claim fetches once, reads through one object reader, and a lost lock on the remote ref is retried, never taken for an unreachable origin",
-   "surface": [
-    "board",
-    "cli"
-   ],
-   "accept": "process starts of one p8b claim with an origin counted before (89, Bex) and after, quoted, at most a third; two agents syncing at the same moment both decide on origin's board (no 'origin could not be reached' from a lost ref lock), shown by running two claims at once in a scratch clone; the stale-holder story still passes"
+   "accept": "the whole suite passes with no Git identity on 2.43 and on 2.56"
   }
  ]
 }
