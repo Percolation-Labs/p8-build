@@ -50,12 +50,13 @@ def capped(a: str) -> None:
 def test_a_card_is_cut_in_one_step_and_the_board_says_what_waits(tmp_path):
     """CUT-1: p8 cut draws a card in the schematic, commits that one change and opens the card on the board, whatever else is uncommitted.
     With CUT-5, the cards that are done leave the drawing with the next cut, and nothing that reads a card loses it.
-    With CUT-7, a board at its cap on open cards or needs takes no new card, names the batch to deal with first, and opens again by dealing with it."""
+    With CUT-7, a board at its cap on open cards or needs takes no new card, names the batch to deal with first, and opens again by dealing with it.
+    With CUT-8, a card is queued only behind a card in play holding a contract it was cut with, never behind a shared module."""
     a = designed(tmp_path, "store,orders")
     p8(a, "claim", "store", "--agent", "Ada")
     put(a, "store", "Ada", more(a, "tests/store/__init__.py", "# Ada's work, not committed\n"))
     out = p8(a, "cut", "store-totals", "--module", "store", "--title", "The store totals its items", "--surface", "store", "--accept", "a total prints", "--agent", "Cora")
-    assert "queued behind store: the module store is held by Ada" in out
+    assert "queued behind" not in out  # CUT-8: it shares the module store with Ada's card, and no contract
     p8(a, "cut", "orders-notes", "--module", "orders", "--title", "An order keeps a note", "--surface", "orders", "--after", "store", "--agent", "Cora")
     log = subprocess.run(["git", "log", "-2", "--format=%s|%an|%(trailers:key=Cut,valueonly)", "--name-only"], cwd=a, capture_output=True, text=True).stdout.split()
     assert "card: An order keeps a note|Cora|orders-notes".split() == log[:len("card: An order keeps a note|Cora|orders-notes".split())]
@@ -68,9 +69,9 @@ def test_a_card_is_cut_in_one_step_and_the_board_says_what_waits(tmp_path):
     put(a, "store", "Ada", {"demo/store/_impl/__init__.py": "def build() -> object:\n    return object()\n"})
     out = p8(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "store: a line")  # no --leave-unowned: the cuts left nothing in the way
     assert out.splitlines()[-1].startswith("committed") and "not committed" not in out
-    # CUT-3: a card behind a card in play is queued, not idle. WAIT-1: a card its holder set waiting on others is not late.
+    # CUT-8: a card that only shares a module with one in play is free to take, so going unstaffed is its fault line.
     board = p8(a, "board")
-    assert "    queued behind store" in board and "the card store-totals is open and in nobody's hands" not in board
+    assert "queued behind" not in board and "the card store-totals is open and in nobody's hands" in board
     assert "the card orders-notes is open and in nobody's hands" in board
     p8(a, "claim", "orders", "--agent", "Bram")
     assert run(a, "park", "orders", "--why", "idle").returncode == 1  # a card in hand is parked only as waiting, by its holder

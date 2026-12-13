@@ -90,7 +90,7 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     assert "root is back on the board: open, with no holder, and the modules examples, store free." in said
     assert "the card root is open and in nobody's hands" in p8(a, "board")  # the hand-back is no fault; going unstaffed is
     assert "claimed store" in p8(a, "claim", "store", "--agent", "Ada")  # the stopped card's modules are free at once
-    assert "    queued behind store" in p8(a, "board")
+    assert "queued behind" not in p8(a, "board")  # CUT-8: root shares the module store with Ada's card, and no contract
     p8(a, "hand-back", "store", "--agent", "Ada", "--why", "Dov takes it from here")  # a holder hands its own card back
     out = p8(a, "claim", "root", "--agent", "Dov")
     assert ("Handed back by Jun: Cy was stopped mid-card. Cy held it and left it at step 2 of 5: measuring the event log, "

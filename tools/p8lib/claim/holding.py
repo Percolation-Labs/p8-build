@@ -10,10 +10,11 @@ from p8lib.jurisdiction import Hold, leased, lost_to, module_of_path, overlaps
 from p8lib.claim.signs import declared_step, silent_minutes
 from p8lib.claim.recording import landed
 
-def held_elsewhere(cid: str, modules: list[str], cards: dict[str, Card]) -> list[Hold]:
-    """The modules among these that a card in play other than this one already has, each with who holds it."""
-    return [Hold(m, k, c.get("owner"), 0.0) for m in modules for k, c in sorted(cards.items())
-            if k != cid and c.get("status") == "doing" and m in c.get("surface", [])]
+def contracts_held_elsewhere(cid: str, contracts: list[str], cards: dict[str, Card]) -> list[Hold]:
+    """The modules among these whose contract a card in play other than this one was cut with, each with who holds
+    it. Sharing a module is no wait: files are leased one by one, and only a contract has one holder."""
+    return [Hold(m, k, c.get("owner"), 0.0) for m in contracts for k, c in sorted(cards.items())
+            if k != cid and c.get("status") == "doing" and m in (c.get("contract") or [])]
 
 def lease_term() -> int:
     """The minutes an agent may be quiet before it counts as stopped and the leases its card holds free:

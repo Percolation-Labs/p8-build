@@ -11,7 +11,7 @@ from p8lib.delivery.landing import landing, trunk_still
 from p8lib.delivery.written import put_change
 from p8lib.claim.capping import refuse_at_cap
 from p8lib.claim.founding import founding
-from p8lib.claim.holding import held_elsewhere
+from p8lib.claim.holding import contracts_held_elsewhere
 
 def finished(s: Json) -> list[Card]:
     """The cards a schematic draws that are done on the board. Git keeps the commit that drew each and the board keeps
@@ -60,7 +60,8 @@ def cmd_cut(a: Args) -> None:
     """Cut a card in one step: draw it in the schematic, commit that one change with the subject card: <title>, and
     open it on the board. The cards that are done leave the drawing in the same commit, all but the founding cards. Nothing is edited by hand and nothing is left uncommitted, so no other commit meets it. It
     refuses a module that is not drawn, and any card while the board is at flow.max_open_cards or flow.max_open_needs: it then names the
-    batch to answer first, and p8 take, which no cap stops, still puts needs on a card. A card whose module a card in play holds is cut all the same and is queued behind it."""
+    batch to answer first, and p8 take, which no cap stops, still puts needs on a card. A card that was cut with a contract a card in play holds is cut all the same and is queued behind it; one that only
+    shares a module with a card in play is not."""
     surface = [m for m in a.surface.split(",") if m]
     refuse_undrawn(a, surface)
     refuse_at_cap(a.agent)
@@ -70,5 +71,5 @@ def cmd_cut(a: Args) -> None:
         sys.exit("p8: the card %s is drawn in commit %s, but the board took a card of that name meanwhile. Run p8 init-board." % (a.card, commit))
     sync()
     print("cut %s in commit %s: it is drawn in %s and open on the board. Put an agent on it: p8 claim %s --agent <agent>" % (a.card, commit, PATH, a.card))
-    for h in held_elsewhere(a.card, surface, all_cards()):
-        print("queued behind %s: the module %s is held by %s on that card, and a module has one holder at a time." % (h.card, h.module, h.holder))
+    for h in contracts_held_elsewhere(a.card, card.get("contract") or [], all_cards()):
+        print("queued behind %s: the contract of the module %s is held by %s on that card, and a contract has one holder at a time." % (h.card, h.module, h.holder))

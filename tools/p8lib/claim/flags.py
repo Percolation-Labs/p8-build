@@ -7,7 +7,7 @@ from p8lib.record.needs import Need
 from p8lib.settings import raw_config
 from p8lib.jurisdiction import leased, module_of_path, nested_in, owner_of, taken_at
 from p8lib.claim.founding import founding_ahead
-from p8lib.claim.holding import fault_lines, held_elsewhere
+from p8lib.claim.holding import contracts_held_elsewhere, fault_lines
 from p8lib.claim.recording import unheard_lines
 from p8lib.delivery.budget import slow_trunk
 from p8lib.delivery.finished import in_place_lines
@@ -29,8 +29,8 @@ def late_cards(cards: dict[str, Card], now: float) -> list[str]:
     return out
 
 def queued_behind(c: Card, cards: dict[str, Card]) -> list[str]:
-    """The cards in play that hold a module an open card names. It cannot be claimed before they close."""
-    return [h.card for h in held_elsewhere("", c.get("surface", []), cards)] if c.get("status") == "open" else []
+    """The cards in play that hold a contract an open card was cut with. It cannot be claimed before they close."""
+    return [h.card for h in contracts_held_elsewhere("", c.get("contract") or [], cards)] if c.get("status") == "open" else []
 
 def still_waits(c: Card, cards: dict[str, Card]) -> list[str]:
     """The cards a waiting card named that are not done yet."""
