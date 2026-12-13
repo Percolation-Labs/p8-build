@@ -31,7 +31,7 @@
    "module": "skills",
    "note": "pack committed 0058744; recording audit needs on core/src modules",
    "of": 3,
-   "reason": "its need on core/src/decisions/decisions.ml is unanswered",
+   "reason": "its need on core/src/book/book.ml is unanswered",
    "staffed": 2.0,
    "state": "blocked",
    "step": 2,
@@ -44,9 +44,9 @@
    "agent": "Uri",
    "card": "put-asks-the-lease",
    "claimed": 1797164600.253,
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.4,
    "machine": 0.0,
-   "minutes_in_hand": 1.5,
+   "minutes_in_hand": 1.6,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "read Sol's commit and put; plan: put asks p8 extend for each module it lacks, open stops refusing those",
@@ -59,13 +59,13 @@
     "tool-delivery",
     "cli"
    ],
-   "worked": 1.5
+   "worked": 1.6
   },
   {
    "agent": "Ines",
    "card": "silence-is-a-state",
    "machine": 1.6,
-   "minutes_ago": 6.7,
+   "minutes_ago": 6.8,
    "minutes_in_hand": 5.6,
    "staffed": 6.4,
    "state": "finished",
@@ -117,11 +117,11 @@
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Uri on card put-asks-the-lease, unclaimed for 80 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Uri on card put-asks-the-lease, unclaimed for 829 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 804 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 793 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
+  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 794 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 33,
-  "oldest_minutes": 840.8
+  "count": 34,
+  "oldest_minutes": 840.9
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -145,6 +145,6 @@
   "Tess",
   "Uri"
  ],
- "written": 1797164692.7,
- "written_at": "2026-12-13 12:24:52 UTC"
+ "written": 1797164695.1,
+ "written_at": "2026-12-13 12:24:55 UTC"
 }
