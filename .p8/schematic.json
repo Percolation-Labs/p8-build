@@ -2201,23 +2201,16 @@
    "accept": "p8b scenarios runs any scenario of the catalogue on today's tool and writes its metrics; the baseline table of all 27 is in the ADR from a real run; the core set S1 S2 S4 S5 S11 S13 runs on every trunk build in under two minutes; each invariant is seen to fail on a deliberately broken run"
   },
   {
-   "id": "commits-verify-in-parallel",
+   "id": "derived-files-are-never-held",
    "module": "tool-delivery",
-   "title": "commits verify in parallel (ADR M7): the trunk lock is held only to move the trunk, not for a whole clean-copy verification, so a commit waits on no other commit's tests",
+   "title": "a derived file (state.json, generated types) is never leased: it is declared with how it is rebuilt, and a landing rebuilds it instead of calling two versions a conflict",
    "surface": [
-    "tool-delivery"
+    "tool-delivery",
+    "tool-claim",
+    "schematic",
+    "cli"
    ],
-   "accept": "two commits by different agents made within a minute each wait less than 10 s for the trunk lock, quoted with the waited figure; today e29ce60 waited 364 s while 9af8c5f (Vale) and 467f5da (Ivo) verified under the lock and were both taken back"
-  },
-  {
-   "id": "local-escapes-count",
-   "module": "tool-settings",
-   "title": "the watchdog counts every escape found locally: a break p8 find-break or a taken-back commit traces to a commit verified under surface or lucky counts against that commit's card, so verify.mode steps stricter without a trunk build on GitHub",
-   "surface": [
-    "tool-settings",
-    "tool-delivery"
-   ],
-   "accept": "today's local breaks (7ed7895 broke test_flags_story) traced on this machine are counted as escapes by p8 status, and enough of them step verify.mode, quoted"
+   "accept": "S8 passes in p8b scenarios with every invariant: three agents each regenerate one derived file in one module and all three land with no refusal and no block"
   }
  ]
 }
