@@ -18,7 +18,7 @@
    "surface": [
     "board"
    ],
-   "worked": 22.1
+   "worked": 22.2
   },
   {
    "agent": "Cal",
@@ -44,9 +44,9 @@
    "agent": "Gil",
    "card": "git-speaks-types",
    "claimed": 1797164797.342,
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.8,
    "machine": 0.0,
-   "minutes_in_hand": 18.2,
+   "minutes_in_hand": 18.3,
    "minutes_left": null,
    "module": "git",
    "note": "kind variant builds and every core test passes; committing it",
@@ -64,13 +64,13 @@
     "site",
     "decisions"
    ],
-   "worked": 18.2
+   "worked": 18.3
   },
   {
    "agent": "Nell",
    "card": "install-without-a-version",
    "claimed": 1797165265.186,
-   "last_sign_minutes_ago": -0.0,
+   "last_sign_minutes_ago": 0.0,
    "machine": 3.6,
    "minutes_in_hand": 10.5,
    "minutes_left": null,
@@ -84,7 +84,7 @@
    "surface": [
     "ci"
    ],
-   "worked": 6.8
+   "worked": 6.9
   },
   {
    "agent": "Uri",
@@ -92,7 +92,7 @@
    "claimed": 1797164600.253,
    "last_sign_minutes_ago": 1.2,
    "machine": 0.0,
-   "minutes_in_hand": 21.5,
+   "minutes_in_hand": 21.6,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "acceptance by hand: live holder refused with the lease time; waiting out Ada's one-minute lease",
@@ -105,15 +105,15 @@
     "tool-delivery",
     "cli"
    ],
-   "worked": 21.5
+   "worked": 21.6
   },
   {
    "agent": "Milo",
    "card": "refuse-is-the-default",
    "claimed": 1797165373.585,
-   "last_sign_minutes_ago": 3.3,
+   "last_sign_minutes_ago": 3.4,
    "machine": 0.8,
-   "minutes_in_hand": 8.6,
+   "minutes_in_hand": 8.7,
    "minutes_left": null,
    "module": "tool-settings",
    "note": "default and seven stories changed in scratch; running them",
@@ -155,7 +155,7 @@
   "fault line: 1 need on core/src/cli/cli.ml, held by Uri on card put-asks-the-lease, unclaimed for 19 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/cli/cli.ml --agent <you>",
   "fault line: 1 need on core/src/contract/contract.ml, in the module contract, which nobody holds, unclaimed for 20 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/contract/contract.ml --agent <you>",
   "fault line: 1 need on core/src/db/db.ml, held by Gil on card git-speaks-types, unclaimed for 20 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/db/db.ml --agent <you>",
-  "fault line: 1 need on core/src/decisions/decisions.ml, held by Gil on card git-speaks-types, unclaimed for 19 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/decisions/decisions.ml --agent <you>",
+  "fault line: 1 need on core/src/decisions/decisions.ml, held by Gil on card git-speaks-types, unclaimed for 20 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/decisions/decisions.ml --agent <you>",
   "fault line: 1 need on core/src/faults/faults.ml, in the module faults, which nobody holds, unclaimed for 20 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/faults/faults.ml --agent <you>",
   "fault line: 1 need on core/src/jx/jx.ml, in the module jx, which nobody holds, unclaimed for 20 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/jx/jx.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module core, which nobody holds, unclaimed for 20 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/lease/lease.ml --agent <you>",
@@ -187,7 +187,7 @@
  ],
  "needs_unclaimed": {
   "count": 63,
-  "oldest_minutes": 1258.7
+  "oldest_minutes": 1258.8
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -201,7 +201,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2.4,
+   "last_sign_minutes_ago": 2.5,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -227,7 +227,7 @@
    "cards": [
     "git-speaks-types"
    ],
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -251,7 +251,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 3.3,
+   "last_sign_minutes_ago": 3.4,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -264,7 +264,7 @@
    "cards": [
     "install-without-a-version"
    ],
-   "last_sign_minutes_ago": -0.0,
+   "last_sign_minutes_ago": 0.0,
    "reason": "its need on docs/hosts/github.md is unanswered",
    "role": "builder",
    "started": 1797165132.387,
@@ -275,7 +275,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1.8,
+   "last_sign_minutes_ago": 1.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -337,6 +337,6 @@
   "Toby",
   "Uri"
  ],
- "written": 1797165892.2,
- "written_at": "2026-12-13 12:44:52 UTC"
+ "written": 1797165894.5,
+ "written_at": "2026-12-13 12:44:54 UTC"
 }
