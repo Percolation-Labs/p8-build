@@ -11,7 +11,7 @@ from p8lib.record import event, events, held_now
 from p8lib.settings import setting
 from p8lib.sync import has_origin, sync
 from p8lib.jurisdiction import changed_paths
-from p8lib.delivery.budget import cost_here, keep_cost, weighed
+from p8lib.delivery.budget import Cost, after_run, before_run, cost_here, keep_cost, weighed
 from p8lib.delivery.cheap import TOOL_FIRST, cheap_findings
 from p8lib.delivery.tracing import trace
 
@@ -174,33 +174,40 @@ def clean_copy_verdict(head: str) -> Verdict:
     finally:
         git("worktree", "remove", "--force", work, check=False)
 
-def cost_before(head: str) -> float | None:
+def cost_before(head: str, now: Cost) -> float | None:
     """What verification cost before a commit, on this machine: what the last commit that stood cost here, or a run
-    of the commit's parent when this machine has verified nothing yet. None when the parent does not pass either."""
+    of the commit's parent when this machine has verified nothing yet or did not measure its own speed then. The
+    parent runs under the load this commit ran under, so now tells its speed too. None when the parent does not pass."""
     known = cost_here()
-    if known is not None:
-        return known
+    if known.reference:
+        return replace(known, rest=now.rest).at_rest()
     parent = git("rev-parse", "-q", "--verify", head + "^", check=False).stdout.strip()
     v = clean_copy_verdict(parent) if parent else None
-    return v.secs if v and v.failure is None else None
+    return replace(now, secs=v.secs).at_rest() if v and v.failure is None else None
 
-def in_budget(v: Verdict, head: str) -> Verdict:
-    """The verdict with its seconds weighed. One that stands is what the next commit on this machine is weighed against."""
+def in_budget(v: Verdict, head: str, before: float | None) -> Verdict:
+    """The verdict with its seconds weighed, and stated as they would be with this machine at rest. before is what the
+    fixed job took before the run. One that stands is what the next commit on this machine is weighed against."""
     if v.failure or not v.budget:
         return v
-    refused, note = weighed(v.secs, v.budget, lambda: cost_before(head))
+    now = after_run(v.secs, v.budget, before)
+    secs = now.at_rest() or v.secs
+    refused, note = weighed(secs, v.budget, lambda: cost_before(head, now))
     if note:
         print(note)
     if refused is None:
-        keep_cost(v.secs)
-    return replace(v, failure=refused)
+        keep_cost(now)
+    elif secs != v.secs:
+        refused += " Both figures are for this machine at rest. The run itself took %.0fs, because the machine was busy." % v.secs
+    return replace(v, failure=refused, secs=secs)
 
 def verified(agent: str, head: str) -> Verdict:
     """The verdict on one commit: what a clean copy of exactly that commit said. The judgements that need no build
     are made before this, by each command at its own cheapest point, so nothing here is spent on work a cap or a
     boundary has already answered. [PHIL-22] A commit that passes is recorded as verified, with the card its agent
     holds, so the processor seconds this run spent are read off that card and not matched by a name and a window."""
-    v = in_budget(clean_copy_verdict(head), head)
+    before = before_run(setting("testing.local_budget_secs"))  # taken first, so it is measured on either side of the run
+    v = in_budget(clean_copy_verdict(head), head, before)
     if v.failure is None:
         event("verified", agent=agent, card=held_now(agent), tree=tree_of(head), commit=head[:8], secs=v.secs, summary=v.summary)
     return v

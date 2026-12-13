@@ -31,6 +31,14 @@ def test_settings_are_enforced(tmp_path):
     assert said[0] == "(None, None)" and said[1].startswith("None ") and "not refused" in said[1]
     assert "took 90s" in said[2] and "it took 61s, and the budget is 60s" in said[2] and said[2].endswith("None")
     assert "took 65s" in said[3] and said[3].endswith("None")
+    # BLD-13: the same work on a busy machine, where the fixed job slows down too, a third more work there, and a cost an older p8 kept without that job
+    ask = ("import sys; sys.path.insert(0, %r); import p8lib.delivery as d, p8lib.delivery.budget as b; b.reference = lambda: 1.3; "
+           "d.clean_copy_verdict = lambda head: d.Verdict(None, '', 118.0, '', 90); "
+           "judged = lambda secs: print(d.in_budget(d.Verdict(None, '', secs, '', 90), 'HEAD', 1.3).failure); "
+           "b.keep_cost(b.Cost(91.0, 1.0, 1.0)); judged(124.0); judged(161.0); b.keep_cost(b.Cost(91.0)); judged(124.0); b.keep_cost(b.Cost(91.0)); judged(161.0)" % os.path.dirname(P8))
+    said = [l for l in subprocess.run([sys.executable, "-c", ask], cwd=a, capture_output=True, text=True, env=ENV).stdout.splitlines() if "not refused" not in l]
+    assert said[0] == "None" and "took 124s" in said[1] and "it took 95s" in said[1] and "itself took 161s" in said[1]
+    assert said[2] == "None" and "Before this commit it took 118s" in said[3]  # the parent is run again, beside the same work
     p8(a, "set", "testing.local_budget_secs", "0", ok=False)  # a budget is a positive whole number
     p8(a, "set", "testing.mode", "sometimes", ok=False)  # not one of the choices
     assert 'testing.mode = "after-interfaces"' in p8(a, "settings")  # a refused value never reached the file
