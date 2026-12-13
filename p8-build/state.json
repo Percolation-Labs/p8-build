@@ -144,7 +144,7 @@
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 152 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Wren) works, unclaimed for 55 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 105 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Wren) works, unclaimed for 84 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/__init__.py, leased by Wren on card cut-queues-on-contract-overlap, unclaimed for 84 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Wren) works, unclaimed for 139 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Wren) works, unclaimed for 160 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Wren) works, unclaimed for 105 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
@@ -226,7 +226,7 @@
    "aliases": [],
    "at": null,
    "cards": [],
-   "last_sign_minutes_ago": 3.5,
+   "last_sign_minutes_ago": 3.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -461,6 +461,6 @@
   "Quin",
   "Wren"
  ],
- "written": 1797191677.7,
- "written_at": "2026-12-13 19:54:37 UTC"
+ "written": 1797191678.6,
+ "written_at": "2026-12-13 19:54:38 UTC"
 }
