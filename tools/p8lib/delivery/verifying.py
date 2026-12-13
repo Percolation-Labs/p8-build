@@ -6,7 +6,7 @@ from dataclasses import asdict, dataclass, replace
 
 from p8lib.gitio import ENTRY, PREFIX, ROOT, TOP, git, tree_of
 from p8lib.record import event, held_now
-from p8lib.settings import setting
+from p8lib.settings import setting, verify_mode
 from p8lib.delivery.budget import Cost, after_run, before_run, cost_here, keep_cost, weighed
 from p8lib.delivery.surface import planned, remember, told
 
@@ -121,7 +121,7 @@ def verified(agent: str, head: str, card: str | None = None, tier: str = "commit
     verify.commands. Otherwise it runs the tests this tier owes for what the change touched, less those that passed
     here on the same content, and a pass is remembered. A commit that passes is recorded as verified, with the card
     it is a commit of, or the one its agent holds when no card is named, so the processor seconds this run spent are read off that card and not matched by a name and a window."""
-    mode = setting("verify.mode")
+    mode = verify_mode()  # the setting, or the stricter mode the watchdog stepped to
     plan = None if mode == "strict" else planned(mode, tier, head)
     before = before_run(setting("testing.local_budget_secs"))  # taken first, so it is measured on either side of the run
     v = in_budget(clean_copy_verdict(head, None if plan is None else plan.tests), head, before)

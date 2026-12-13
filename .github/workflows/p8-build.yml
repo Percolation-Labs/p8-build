@@ -4,7 +4,7 @@ name: p8-build
 # The runner does what a developer does: core/ci/setup.sh, then `p8b build` in the project.
 # There is no build logic in this file. If the runner needs something, it goes in the tool or in core/ci.
 
-# Cost: runs only for the trunk, never for text-only changes, and stops at ten minutes.
+# Cost: runs only for the trunk, never for text-only changes, and stops at twenty minutes.
 # OCaml comes from the runner's own package manager, which takes seconds.
 on:
   push:
@@ -24,7 +24,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20   # the tool's suite is about two minutes here, and a trace of a break runs it once per bisect step
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,6 +45,20 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome != 'skipped' }}
         working-directory: examples/shop
         run: ../../core/ci/publish.sh
+
+      # The tool's own project at the top of the repository: every story of the tool, once. Commits and deliveries
+      # run only what their surface owes (verify.mode), so this build is the net under them, and a break it traces
+      # to a commit that passed a cheaper tier is an escape. It keeps its own last clean trunk, p8-good.
+      - name: p8b build of the tool (the whole story suite)
+        id: tool
+        if: ${{ !cancelled() }}
+        env:
+          P8_OFFLINE: "1"
+        run: p8b build
+
+      - name: Record the tool's build (p8-builds, and p8-good when it was clean)
+        if: ${{ !cancelled() && steps.tool.outcome != 'skipped' }}
+        run: core/ci/publish.sh
 
       - name: Publish the site (branch p8-site, one commit, overwritten)
         if: ${{ !cancelled() && steps.build.outcome != 'skipped' }}
