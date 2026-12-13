@@ -95,7 +95,7 @@
   "fault line: 1 need on core/src/board/board.mli, in the module board, which nobody holds, unclaimed for 45 minutes, past the 10 of flow.card_minutes. Asked by Lin. Take it: p8 take core/src/board/board.mli --agent <you>",
   "fault line: 1 need on core/src/book/book.ml, in the module book, which nobody holds, unclaimed for 55 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/book/book.ml --agent <you>",
   "fault line: 1 need on core/src/clause/clause.ml, in the module clause, which nobody holds, unclaimed for 55 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/clause/clause.ml --agent <you>",
-  "fault line: 1 need on core/src/cli/cli.ml, held by Lin on card working-renews-the-lease, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/cli/cli.ml --agent <you>",
+  "fault line: 1 need on core/src/cli/cli.ml, held by Lin on card working-renews-the-lease, unclaimed for 55 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/cli/cli.ml --agent <you>",
   "fault line: 1 need on core/src/contract/contract.ml, in the module contract, which nobody holds, unclaimed for 55 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/contract/contract.ml --agent <you>",
   "fault line: 1 need on core/src/db/db.ml, in the module db, which nobody holds, unclaimed for 55 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/db/db.ml --agent <you>",
   "fault line: 1 need on core/src/decisions/decisions.ml, in the module decisions, which nobody holds, unclaimed for 55 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/decisions/decisions.ml --agent <you>",
@@ -130,8 +130,8 @@
   "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 68,
-  "oldest_minutes": 895.9
+  "count": 69,
+  "oldest_minutes": 896.0
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -160,7 +160,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -199,7 +199,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 26.9,
+   "last_sign_minutes_ago": 27.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -225,7 +225,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 3.0,
+   "last_sign_minutes_ago": 3.1,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -268,6 +268,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797167997.7,
- "written_at": "2026-12-13 13:19:57 UTC"
+ "written": 1797168000.2,
+ "written_at": "2026-12-13 13:20:00 UTC"
 }
