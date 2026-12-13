@@ -2191,34 +2191,14 @@
    "accept": "S21 and S22 to S25 pass in p8b scenarios: two agents add a function to one interface at once and both land without waiting; a rename by a non-holder is refused naming the holder; p8 give moves a put file and its lease to the named card, and a story shows it"
   },
   {
-   "id": "cut-queues-on-contract-overlap",
-   "module": "tool-claim",
-   "title": "a card is queued only behind a card in play that holds a contract it was cut with, never behind a module in play; and p8 need names a leased file's holder as the lease decides it",
-   "surface": [
-    "tool-claim"
-   ],
-   "accept": "p8 cut of a card sharing a module, but no contract, with a card in play prints no 'queued behind' and the board shows none; p8 need on a file another card has open says 'leased by <holder> on card <card> until <time>', a story shows both"
-  },
-  {
-   "id": "a-put-asks-for-the-lease-it-lacks",
+   "id": "a-card-keeps-to-its-own-puts",
    "module": "tool-delivery",
-   "title": "p8 put asks for the file lease of a copy opened before leases were per file, so an upgrade with open work never gives one file to two cards; the version is 0.0.15",
+   "title": "p8 commit refuses, naming them, files the card put that another card leases, and a drop never touches a file another card put: every card's ledger matches the shared folder",
    "surface": [
     "tool-delivery",
-    "ci"
-   ]
-  },
-  {
-   "id": "events-wake-waiters",
-   "module": "tool-claim",
-   "title": "waits are events (ADR M9): p8 wait <card> <file|card> wakes when the thing frees, in the order the waiters were refused, by one cheap watch of the board ref (git ls-remote), never by polling until expiry; a refused open or claim offers it",
-   "surface": [
-    "tool-claim",
-    "tool-cli",
-    "cli",
-    "scenario"
+    "tool-claim"
    ],
-   "accept": "S21's second agent wakes within seconds of the first one's release, not 634 s, in p8b scenarios with every invariant holding; a story shows p8 wait waking on a release from another clone and keeping the order of two waiters"
+   "accept": "a story: a commit whose put file another card leases is refused naming the file and its holder; a card that opens another card's put file and drops it leaves that put in the shared folder, and both ledgers match the folder"
   }
  ]
 }
