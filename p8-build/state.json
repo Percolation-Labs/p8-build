@@ -4,7 +4,7 @@
    "agent": "Tess",
    "card": "board-reads-as-types",
    "claimed": 1797164340.436,
-   "last_sign_minutes_ago": 1.4,
+   "last_sign_minutes_ago": 1.5,
    "machine": 0.0,
    "minutes_in_hand": 6.0,
    "minutes_left": null,
@@ -31,14 +31,14 @@
    "module": "skills",
    "note": "pack committed 0058744; recording audit needs on core/src modules",
    "of": 3,
-   "reason": "its need on core/src/trunk/trunk.ml is unanswered",
+   "reason": "its need on core/src/cli/cli.ml is unanswered",
    "staffed": 2.0,
    "state": "blocked",
    "step": 2,
    "surface": [
     "skills"
    ],
-   "worked": 3.6
+   "worked": 3.7
   },
   {
    "agent": "Uri",
@@ -46,7 +46,7 @@
    "claimed": 1797164600.253,
    "last_sign_minutes_ago": 0.4,
    "machine": 0.0,
-   "minutes_in_hand": 1.6,
+   "minutes_in_hand": 1.7,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "read Sol's commit and put; plan: put asks p8 extend for each module it lacks, open stops refusing those",
@@ -59,7 +59,7 @@
     "tool-delivery",
     "cli"
    ],
-   "worked": 1.6
+   "worked": 1.7
   },
   {
    "agent": "Ines",
@@ -120,8 +120,8 @@
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 794 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 35,
-  "oldest_minutes": 840.9
+  "count": 36,
+  "oldest_minutes": 841.0
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -145,6 +145,6 @@
   "Tess",
   "Uri"
  ],
- "written": 1797164697.6,
- "written_at": "2026-12-13 12:24:57 UTC"
+ "written": 1797164700.1,
+ "written_at": "2026-12-13 12:25:00 UTC"
 }
