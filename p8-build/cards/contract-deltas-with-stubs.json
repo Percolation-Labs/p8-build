@@ -11,18 +11,18 @@
   "dynamics"
  ],
  "handed_back": {
-  "by": "Pell",
-  "held_by": "Pell",
-  "note": "acceptance: S5 S6 S21 S23-S27, three runs under the heavy lock",
-  "of": 8,
-  "silent_minutes": 2.9,
-  "step": 7,
-  "why": "Pell's context is nearly spent at a clean point. Committed 5543370 (TXN-21: open refuses another card's put, p8 give) and 0442718 (DLT-3: a commit calling a stub is held and released by follow; S25 660 s with reason; S21, S23 in the trunk tier), both verified. Acceptance 3 runs: S5 S6 S21 S23 S24 S25 S27 pass, invariants hold; S26 is card contract-stories-at-put. Left: delta records, which need generated-types-split-by-group first (Rook's decision). Code ready, uncommitted: state note /tmp/claude-0/s/096856933444/scratchpad/pell/state-note.md"
+  "by": "Zoe",
+  "held_by": "Zoe",
+  "note": "postmortem of S22 (Bo blocked 128-733 s, expected 0)",
+  "of": 4,
+  "silent_minutes": 0.0,
+  "step": 4,
+  "why": "Zoe at a clean point: committed f1855ed7 (DLT-1/2 delta records) and 8fc5b438 (SCN-4 setting limits), both verified. Acceptance 3 runs: S5 S6 S21 S23 S24 S25 S27 pass, invariants hold; S22 fails (Bo blocked 128-733 s, expected 0): the additive delta as its own trunk commit without the file lease is not built. State note: /tmp/claude-0/s/096856933444/scratchpad/zoe/state-note.md"
  },
  "id": "contract-deltas-with-stubs",
  "module": "tool-claim",
- "owner": "Zoe",
- "status": "doing",
+ "owner": null,
+ "status": "open",
  "surface": [
   "tool-claim",
   "tool-delivery",
