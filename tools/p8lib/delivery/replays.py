@@ -14,6 +14,8 @@ from p8lib.gitio import git, tree_of
 from p8lib.record import event, events
 from p8lib.settings import verify_mode
 from p8lib.delivery.verifying import verified
+from p8lib.delivery.overlap import met
+from p8lib.jurisdiction import schematic_at
 
 def said(commit: str, key: str) -> str | None:
     """A trailer of a commit's message, such as Card or Agent. None when the commit has none."""
@@ -26,16 +28,29 @@ def heard(later: list[str]) -> list[str]:
     named = [e.get("commit", "") for e in events() if e["kind"] == "commit"]
     return [c for c in later if any(n and c.startswith(n) for n in named)]
 
-def vouched(later: list[str], made: list[str], since: str) -> None:
+def stands(trees: set[str], since: str, mine: str, trunk: str) -> str | None:
+    """Why the local work's own verification stands for the replay, or None: it was verified as it was made, and
+    nothing the trunk gained since the merge-base meets it."""
+    if tree_of(mine) not in trees:
+        return None
+    where = met(since, mine, trunk, schematic_at(trunk) or {})
+    return None if where else "verified as %s, and what landed meanwhile meets none of it" % mine[:8]
+
+def standing(head: str, since: str, mine: str, trunk: str) -> str | None:
+    """What verification already stands for the replayed head, or None when it must be verified here."""
+    trees = {e.get("tree") for e in events() if e["kind"] == "verified"}
+    return "the replayed content passed before" if tree_of(head) in trees else stands(trees, since, mine, trunk)
+
+def vouched(later: list[str], made: list[str], since: str, mine: str, trunk: str) -> None:
     """Refuse to move the trunk to replayed content that fails verification, and record the verification of the
     replayed head for every card a replayed commit belongs to, so each closes on what the trunk holds. A tree that
     passed before stands without a run. since is the old merge-base: a merge can break what either side changed, so
     both sides' changes are owed, never the replayed commits' alone."""
     named = heard(later)  # a commit made by hand among them leaves every card to its holder's own p8 verify
     head, cards = made[-1], sorted({c for c in (said(o, "Card") for o in later) if c}) if len(named) == len(later) else []
-    passed = [e for e in events() if e["kind"] == "verified" and e.get("tree") == tree_of(head)]
-    if passed:
-        summary, secs = "the replayed content passed before, as %s" % passed[-1]["commit"], 0.0
+    alone = standing(head, since, mine, trunk)
+    if alone:
+        summary, secs = alone, 0.0
     else:
         print("the follow replayed %d local commits on the trunk as new content; verifying it before the trunk moves" % len(made), flush=True)
         v = verified("p8", head, cards[-1] if cards else None, tier="delivery", since=since)
