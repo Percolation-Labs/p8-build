@@ -4,9 +4,9 @@
    "agent": "Cleo",
    "card": "commit-in-seconds",
    "claimed": 1797181533.785,
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.3,
    "machine": 2.6,
-   "minutes_in_hand": 6.6,
+   "minutes_in_hand": 6.7,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "b594226: replay of 9673a1c, same +/- lines, one context line moved by fb40d6c; running p8 verify on trunk",
@@ -27,7 +27,7 @@
    "agent": "Oak",
    "card": "core-reads-every-card-as-a-card",
    "machine": 3.5,
-   "minutes_ago": 2.2,
+   "minutes_ago": 2.3,
    "minutes_in_hand": 22.8,
    "staffed": 172.1,
    "state": "finished",
@@ -46,15 +46,14 @@
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 1 need on tools/p8lib/claim/recording.py, held by Cleo on card commit-in-seconds, unclaimed for 145 minutes, past the 10 of flow.card_minutes. Asked by Bex. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Cleo on card commit-in-seconds, unclaimed for 139 minutes, past the 10 of flow.card_minutes. Asked by Bex. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 96 minutes, past the 10 of flow.card_minutes. Asked by Kip. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: verifying the trunk takes 102s of processor time, past the 90 of testing.local_budget_secs. Cut a card to make the tests faster.",
   "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 4,
-  "oldest_minutes": 145.7
+  "count": 3,
+  "oldest_minutes": 139.4
  },
  "open_unheld": [
   "a-command-starts-few-gits",
@@ -91,7 +90,7 @@
    "cards": [
     "commit-in-seconds"
    ],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.3,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -156,7 +155,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 259.4,
+   "last_sign_minutes_ago": 259.5,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -169,7 +168,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1.6,
+   "last_sign_minutes_ago": 1.7,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -195,7 +194,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 194.2,
+   "last_sign_minutes_ago": 194.3,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -254,7 +253,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.4,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -313,6 +312,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797181932.3,
- "written_at": "2026-12-13 17:12:12 UTC"
+ "written": 1797181934.5,
+ "written_at": "2026-12-13 17:12:14 UTC"
 }
