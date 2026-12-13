@@ -6,7 +6,7 @@ import os, re, sys
 
 from p8lib.gitio import Args, ENTRY, commit_at, git, git_out, identity_of, tree_of
 from p8lib.record import event, events
-from p8lib.settings import setting
+from p8lib.settings import setting, verify_mode
 from p8lib.sync import has_origin, sync
 from p8lib.jurisdiction import changed_paths
 from p8lib.delivery.cheap import TOOL_FIRST, cheap_findings
@@ -115,7 +115,7 @@ def owed(agent: str, commit: str) -> None:
     """Run what a delivery owes before it leaves: under verify.mode strict the commit already passed everything, and
     otherwise the tests of what the delivered commits touched and of the modules that use them, less what passed on
     the same content. A failure delivers nothing."""
-    if setting("verify.mode") == "strict":
+    if verify_mode() == "strict":
         return
     v = verified(agent, commit, tier="delivery")
     if v.failure:

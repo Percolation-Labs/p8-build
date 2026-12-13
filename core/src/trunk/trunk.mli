@@ -45,6 +45,10 @@ val find : Project.t -> broke:bool -> ready:(unit -> string option) -> gate:(str
     and exits 0 when they pass, 125 when they cannot run there at all. [ready ()] says why the gate can run at no
     commit whatever, and is asked before any worktree is made. Both are used only when [broke] is true. *)
 
+val good_ref : Project.t -> string
+(** The branch that holds a project's last clean trunk: [p8-good] for the project at the top of its repository,
+    [p8-good-<name>] for a project in a folder of it, so two projects in one repository never move each other's. *)
+
 val mark : Project.t -> Jx.t -> (string, string) Stdlib.result
 (** Record a build in Git: add its event as one commit on the branch [p8-builds], and move [p8-good] to the
     built commit when the build did not break. Refuses an event whose commit is not the head. Pushes nothing. *)

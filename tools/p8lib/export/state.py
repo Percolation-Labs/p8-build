@@ -7,7 +7,7 @@ import json, time
 from p8lib.gitio import Args, Json, PROJECT, git, schematic, tip
 from p8lib.record import Card, Event, FOLLOW, all_cards, events, state_path
 from p8lib.record.needs import Need, needs
-from p8lib.settings import cores, setting
+from p8lib.settings import cores, setting, watch_line
 from p8lib.claim.flags import flags, limit, queued_behind
 from p8lib.claim.founding import founding_ahead
 from p8lib.claim.signs import worked_here
@@ -188,6 +188,6 @@ def cmd_status(a: Args) -> None:
     working, blocked, finished or stopped, the open cards nobody has, the unclaimed needs, every fault line, the trunk
     and its last build. The same JSON is kept on the board as one file, written in the commit of every event."""
     s = state()
-    print(json.dumps(s, sort_keys=True, indent=1) if a.json else "\n".join(lines(s)))
+    print(json.dumps(s, sort_keys=True, indent=1) if a.json else "\n".join(lines(s) + [watch_line(time.time())]))
 
 FOLLOW[state_path()] = written  # the board keeps this file in step by itself: nobody writes it and no command has to remember it
