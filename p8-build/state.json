@@ -4,9 +4,9 @@
    "agent": "Dee",
    "card": "dynamics-are-claims",
    "claimed": 1797167033.714,
-   "last_sign_minutes_ago": 2.3,
+   "last_sign_minutes_ago": 2.4,
    "machine": 0.0,
-   "minutes_in_hand": 2.5,
+   "minutes_in_hand": 2.6,
    "minutes_left": null,
    "module": "dynamics",
    "note": "reading core: git, stages, stage",
@@ -18,15 +18,15 @@
    "surface": [
     "dynamics"
    ],
-   "worked": 2.5
+   "worked": 2.6
   },
   {
    "agent": "Kai",
    "card": "edges-have-kinds",
    "claimed": 1797166247.053,
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "machine": 1.9,
-   "minutes_in_hand": 15.6,
+   "minutes_in_hand": 15.7,
    "minutes_left": null,
    "module": "process",
    "note": "global types built: own IDL + OCaml generator; 181/181 board cards and 886/888 events round-trip byte for byte; checking caps",
@@ -42,15 +42,15 @@
     "contracts",
     "types"
    ],
-   "worked": 13.7
+   "worked": 13.8
   },
   {
    "agent": "Ash",
    "card": "luck-with-a-watchdog",
    "claimed": 1797167129.084,
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "machine": 0.0,
-   "minutes_in_hand": 0.9,
+   "minutes_in_hand": 1.0,
    "minutes_left": null,
    "module": "tool-settings",
    "note": "reading trunk records; commit-in-seconds acceptance measuring in a private clone",
@@ -64,7 +64,7 @@
     "trunk",
     "ci"
    ],
-   "worked": 0.9
+   "worked": 1.0
   },
   {
    "agent": "Pax",
@@ -90,9 +90,9 @@
    "agent": "Lin",
    "card": "working-renews-the-lease",
    "claimed": 1797167153.098,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "machine": 0.0,
-   "minutes_in_hand": 0.5,
+   "minutes_in_hand": 0.6,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "claimed; extending into tool-cli, tool-heliograph, cli",
@@ -108,13 +108,13 @@
     "tool-heliograph",
     "cli"
    ],
-   "worked": 0.5
+   "worked": 0.6
   },
   {
    "agent": "Gil",
    "card": "git-speaks-types",
    "machine": 8.0,
-   "minutes_ago": 0.6,
+   "minutes_ago": 0.7,
    "minutes_in_hand": 39.2,
    "staffed": 0.7,
    "state": "finished",
@@ -147,10 +147,9 @@
   "fault line: 1 need on core/src/registry/registry.ml, in the module registry, which nobody holds, unclaimed for 41 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/registry/registry.ml --agent <you>",
   "fault line: 1 need on core/src/schematic/schematic.ml, in the module schematic, which nobody holds, unclaimed for 41 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/schematic/schematic.ml --agent <you>",
   "fault line: 1 need on core/src/site/site.ml, held by Pax on card surfaces-can-be-played, unclaimed for 41 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/site/site.ml --agent <you>",
-  "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 41 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stage/stage.ml --agent <you>",
-  "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 41 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
+  "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 42 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stage/stage.ml --agent <you>",
+  "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 42 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
   "fault line: 1 need on core/src/test/test.ml, in the module test, which nobody holds, unclaimed for 41 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/test/test.ml --agent <you>",
-  "fault line: 1 need on core/src/trunk/trunk.ml, held by Ash on card luck-with-a-watchdog, unclaimed for 41 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, which nobody holds, unclaimed for 41 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/watch/watch.ml --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, held by Kai on card edges-have-kinds, unclaimed for 21 minutes, past the 10 of flow.card_minutes. Asked by Nell. Take it: p8 take docs/hosts/github.md --agent <you>",
   "fault line: 1 need on skills/coordinator.md, in the module skills, which nobody holds, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take skills/coordinator.md --agent <you>",
@@ -171,8 +170,8 @@
   "fault line: 7 agents are working and this machine can serve 2. Every wall-clock figure is 7/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 54,
-  "oldest_minutes": 882.4
+  "count": 52,
+  "oldest_minutes": 882.5
  },
  "open_unheld": [
   "reading-output-means-handling-failure"
@@ -187,7 +186,7 @@
    "cards": [
     "luck-with-a-watchdog"
    ],
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -200,7 +199,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2.3,
+   "last_sign_minutes_ago": 2.4,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -213,7 +212,7 @@
    "cards": [
     "git-speaks-types"
    ],
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -226,7 +225,7 @@
    "cards": [
     "edges-have-kinds"
    ],
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -239,7 +238,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -252,7 +251,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 13.4,
+   "last_sign_minutes_ago": 13.5,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -289,7 +288,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -302,7 +301,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 7.5,
+   "last_sign_minutes_ago": 7.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -324,6 +323,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797167185.6,
- "written_at": "2026-12-13 13:06:25 UTC"
+ "written": 1797167189.9,
+ "written_at": "2026-12-13 13:06:29 UTC"
 }
