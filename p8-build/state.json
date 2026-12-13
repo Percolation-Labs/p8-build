@@ -4,9 +4,9 @@
    "agent": "Wren",
    "card": "an-open-starts-from-the-trunk",
    "claimed": 1797190872.945,
-   "last_sign_minutes_ago": 7.0,
+   "last_sign_minutes_ago": 7.1,
    "machine": 0.0,
-   "minutes_in_hand": 23.9,
+   "minutes_in_hand": 24.0,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -20,7 +20,7 @@
     "tool-sync",
     "cli"
    ],
-   "worked": 23.9
+   "worked": 24.0
   },
   {
    "agent": "Wren",
@@ -28,7 +28,7 @@
    "claimed": 1797191672.535,
    "last_sign_minutes_ago": 0.2,
    "machine": 0.0,
-   "minutes_in_hand": 10.6,
+   "minutes_in_hand": 10.7,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "at work: p8 drop",
@@ -41,7 +41,7 @@
     "tool-claim",
     "tool-sync"
    ],
-   "worked": 10.6
+   "worked": 10.7
   },
   {
    "agent": "Wren",
@@ -66,13 +66,13 @@
     "scenario",
     "tool-jurisdiction"
    ],
-   "worked": 24.7
+   "worked": 24.8
   },
   {
    "agent": "Quin",
    "card": "nightly-scenarios",
    "machine": 0.0,
-   "minutes_ago": 0.1,
+   "minutes_ago": 0.2,
    "minutes_in_hand": 16.5,
    "staffed": 0.1,
    "state": "finished",
@@ -94,7 +94,7 @@
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card an-open-starts-from-the-trunk (Wren) works, unclaimed for 150 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 116 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, leased by Wren on card derived-files-are-never-held, unclaimed for 29 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
-  "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 162 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
+  "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 163 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 162 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Wren) works, unclaimed for 65 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 116 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
@@ -132,7 +132,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 381.4,
+   "last_sign_minutes_ago": 381.5,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -156,7 +156,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 405.6,
+   "last_sign_minutes_ago": 405.7,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -182,7 +182,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 432.1,
+   "last_sign_minutes_ago": 432.2,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -247,7 +247,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 408.2,
+   "last_sign_minutes_ago": 408.3,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -321,7 +321,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 93.7,
+   "last_sign_minutes_ago": 93.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -332,7 +332,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 28.7,
+   "last_sign_minutes_ago": 28.8,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -345,7 +345,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 332.4,
+   "last_sign_minutes_ago": 332.5,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -358,7 +358,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 343.1,
+   "last_sign_minutes_ago": 343.2,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -402,6 +402,6 @@
  "working": [
   "Wren"
  ],
- "written": 1797192309.7,
- "written_at": "2026-12-13 20:05:09 UTC"
+ "written": 1797192312.4,
+ "written_at": "2026-12-13 20:05:12 UTC"
 }
