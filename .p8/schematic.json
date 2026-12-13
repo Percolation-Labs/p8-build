@@ -2201,15 +2201,6 @@
    "accept": "p8b scenarios runs any scenario of the catalogue on today's tool and writes its metrics; the baseline table of all 27 is in the ADR from a real run; the core set S1 S2 S4 S5 S11 S13 runs on every trunk build in under two minutes; each invariant is seen to fail on a deliberately broken run"
   },
   {
-   "id": "a-landing-moves-the-trunk-only-to-verified-content",
-   "module": "tool-delivery",
-   "title": "a landing moves the trunk only to content that was verified and recorded: it fast-forwards a verified commit, or re-verifies the merged result and records it before main moves",
-   "surface": [
-    "tool-delivery"
-   ],
-   "accept": "S3 and S22 in p8b scenarios (Quin's harness) hold the invariant that every trunk commit is recorded, where today a landing replays a commit as a three-way merge whose content was never verified or recorded; a planted unverified merge is refused or re-verified and recorded, quoted"
-  },
-  {
    "id": "commits-verify-in-parallel",
    "module": "tool-delivery",
    "title": "commits verify in parallel (ADR M7): the trunk lock is held only to move the trunk, not for a whole clean-copy verification, so a commit waits on no other commit's tests",
@@ -2217,6 +2208,15 @@
     "tool-delivery"
    ],
    "accept": "two commits by different agents made within a minute each wait less than 10 s for the trunk lock, quoted with the waited figure; today e29ce60 waited 364 s while 9af8c5f (Vale) and 467f5da (Ivo) verified under the lock and were both taken back"
+  },
+  {
+   "id": "a-replay-owes-both-sides",
+   "module": "tool-delivery",
+   "title": "a replay's verification owes what either side changed since the old merge-base, so two changes that pass alone and fail together are refused at the landing",
+   "surface": [
+    "tool-delivery"
+   ],
+   "accept": "S14 in Quin's harness under verify.mode surface refuses the broken merge with 0 escapes, quoted"
   }
  ]
 }
