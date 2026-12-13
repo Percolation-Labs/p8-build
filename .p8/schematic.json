@@ -275,6 +275,30 @@
    "files": []
   },
   {
+   "id": "lease",
+   "name": "Lease",
+   "layer": "domain",
+   "tier": null,
+   "prefix": "LSE",
+   "homes": [
+    "core/src/lease",
+    "core/test/lease"
+   ],
+   "files": []
+  },
+  {
+   "id": "board",
+   "name": "Board",
+   "layer": "utility",
+   "tier": null,
+   "prefix": "BRD",
+   "homes": [
+    "core/src/board",
+    "core/test/board"
+   ],
+   "files": []
+  },
+  {
    "id": "decisions",
    "name": "Decisions",
    "layer": "domain",
@@ -905,6 +929,34 @@
   [
    "cli",
    "watch"
+  ],
+  [
+   "lease",
+   "jx"
+  ],
+  [
+   "lease",
+   "git"
+  ],
+  [
+   "board",
+   "git"
+  ],
+  [
+   "board",
+   "proc"
+  ],
+  [
+   "board",
+   "jx"
+  ],
+  [
+   "cli",
+   "lease"
+  ],
+  [
+   "cli",
+   "board"
   ]
  ],
  "cards": [
