@@ -36,9 +36,9 @@
    "agent": "Wren",
    "card": "an-open-starts-from-the-trunk",
    "claimed": 1797190872.945,
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "machine": 0.0,
-   "minutes_in_hand": 4.5,
+   "minutes_in_hand": 4.6,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "TXN-18 story red without/green with; running S21 x3 under heavy.lock",
@@ -52,7 +52,7 @@
     "tool-sync",
     "cli"
    ],
-   "worked": 4.5
+   "worked": 4.6
   },
   {
    "agent": "Lux",
@@ -118,7 +118,7 @@
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 143 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 46 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 96 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 75 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 76 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 130 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 151 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 96 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
@@ -152,7 +152,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 362.0,
+   "last_sign_minutes_ago": 362.1,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -163,7 +163,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 143.2,
+   "last_sign_minutes_ago": 143.3,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -176,7 +176,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 386.2,
+   "last_sign_minutes_ago": 386.3,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -189,7 +189,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 378.6,
+   "last_sign_minutes_ago": 378.7,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -215,7 +215,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 412.7,
+   "last_sign_minutes_ago": 412.8,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -228,7 +228,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 213.7,
+   "last_sign_minutes_ago": 213.8,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -280,7 +280,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 388.8,
+   "last_sign_minutes_ago": 388.9,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -330,7 +330,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 337.5,
+   "last_sign_minutes_ago": 337.6,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -341,7 +341,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 152.6,
+   "last_sign_minutes_ago": 152.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -365,7 +365,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 9.3,
+   "last_sign_minutes_ago": 9.4,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -405,7 +405,7 @@
     "an-open-starts-from-the-trunk",
     "derived-files-are-never-held"
    ],
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -418,7 +418,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 305.1,
+   "last_sign_minutes_ago": 305.2,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -428,8 +428,8 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "4b1c53dcb6da1fb43483ea13f5cb4ae0f38fc1c1",
-  "subject": "tool-delivery: a derived file is never leased, and a landing can rebuild it from its sources"
+  "commit": "f8e69895a2882f35c8131c19b0b8786472433cee",
+  "subject": "core: the README says how agents are measured in scenarios: the sets, the clock, the metrics and the five invariants"
  },
  "working": [
   "Lux",
@@ -437,6 +437,6 @@
   "Vale",
   "Wren"
  ],
- "written": 1797191144.3,
- "written_at": "2026-12-13 19:45:44 UTC"
+ "written": 1797191146.8,
+ "written_at": "2026-12-13 19:45:46 UTC"
 }
