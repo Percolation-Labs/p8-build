@@ -65,8 +65,8 @@ let card_at (dir : string) ~(project : string) (card : string) : ((string * Jx.t
   match found with None -> Ok None | Some hash -> Result.map (fun j -> Some (hash, j)) (json_at dir hash)
 
 (* The one place a board that cannot be read reads as no card, because core/src/cli takes an option (need n-bfca4b). *)
-let read_card (dir : string) ~(project : string) (card : string) : (string * Jx.t) option =
-  match card_at dir ~project card with Ok found -> found | Error _ -> None
+let read_card (dir : string) ~(project : string) (card : string) : ((string * Jx.t) option, string) result =
+  card_at dir ~project card
 
 (* The compare-and-swap of a claim: the guard holds only while the card is the blob it was read from. *)
 let write_card ?(guard : string option -> bool = fun _ -> true) (dir : string) ~(project : string) ~(card : string)
@@ -125,8 +125,6 @@ let latest_flashes (dir : string) ~(project : string) : (flash list, string) res
 let flash_json (f : flash) : Jx.t =
   `Assoc [ ("agent", `String f.agent); ("card", `String f.card); ("note", `String f.note); ("of", `Int f.of_); ("step", `Int f.step); ("t", `Float f.t) ]
 
-(* The one place a signal branch that cannot be read reads as no flashes, because core/src/cli takes a list (need
-   n-bfca4b). *)
-let flashes (dir : string) ~(project : string) : Jx.t list =
-  match latest_flashes dir ~project with Ok all -> List.map flash_json all | Error _ -> []
+let flashes (dir : string) ~(project : string) : (Jx.t list, string) result =
+  Result.map (List.map flash_json) (latest_flashes dir ~project)
 let sync : string -> (string list, string) result = Board_sync.sync

@@ -44,7 +44,7 @@ let guard_tests a =
     List.exists (fun c -> Jx.str c "id" <> id && Jx.str_opt c "status" = Some "doing") (ok (Board.cards_at a ~project:"shop" tip))
   in
   let claim id =
-    let blob = fst (Option.get (Board.read_card a ~project:"shop" id)) in
+    let blob = fst (Option.get (ok (Board.read_card a ~project:"shop" id))) in
     let mine = `Assoc [ ("id", `String id); ("owner", `String id); ("status", `String "doing"); ("surface", surface) ] in
     match Unix.fork () with
     | 0 ->
@@ -63,7 +63,7 @@ let guard_tests a =
 let race_tests a =
   let card = `Assoc [ ("id", `String "c"); ("status", `String "open") ] in
   ignore (ok (Board.write_card a ~project:"shop" ~card:"c" ~blob:None card (note "p8" "card c opened")));
-  let blob = fst (Option.get (Board.read_card a ~project:"shop" "c")) in
+  let blob = fst (Option.get (ok (Board.read_card a ~project:"shop" "c"))) in
   let claim who =
     match Unix.fork () with
     | 0 ->
@@ -74,7 +74,7 @@ let race_tests a =
   in
   let pids = List.map claim [ "Ida"; "Joe" ] in
   let wins = List.filter (fun pid -> snd (Unix.waitpid [] pid) = Unix.WEXITED 0) pids in
-  let owner = Jx.str (snd (Option.get (Board.read_card a ~project:"shop" "c"))) "owner" in
+  let owner = Jx.str (snd (Option.get (ok (Board.read_card a ~project:"shop" "c")))) "owner" in
   check "BRD-3 of two writers racing on one card read from the same blob, exactly one wins and the card is its"
     (List.length wins = 1 && (owner = "Ida" || owner = "Joe"))
 
@@ -112,7 +112,7 @@ let failure_tests top =
 let sync_tests origin a b =
   ignore (ok (Board.sync a));
   ignore (ok (Board.sync b));
-  let blob = fst (Option.get (Board.read_card b ~project:"shop" "c")) in
+  let blob = fst (Option.get (ok (Board.read_card b ~project:"shop" "c"))) in
   let take dir who = ok (Board.write_card dir ~project:"shop" ~card:"c" ~blob:(Some blob) (`Assoc [ ("owner", `String who) ]) (note who (who ^ " took c"))) in
   let first = take a "Ann" and second = take b "Bob" in
   ignore (ok (Board.record b ~project:"shop" (note "Bob" "Bob was here")));
