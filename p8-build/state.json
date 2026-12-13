@@ -99,8 +99,8 @@
    "agent": "Rook",
    "card": "push-runs-the-push-set",
    "claimed": 1797192438.152,
-   "last_sign_minutes_ago": 1.0,
-   "machine": 0.0,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.6,
    "minutes_in_hand": 1.2,
    "minutes_left": null,
    "module": "tool-delivery",
@@ -113,7 +113,7 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 1.2
+   "worked": 0.6
   },
   {
    "agent": "Quin",
@@ -345,7 +345,7 @@
    "cards": [
     "push-runs-the-push-set"
    ],
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -457,14 +457,14 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "567dd40691835e49e4ffc435783070d2b6fb8ef4",
-  "subject": "card: A push runs the push set of scenarios"
+  "commit": "bf98d41733bfcb8e1615139462f6776c78367d1f",
+  "subject": "tool-delivery: p8 open follows the trunk on origin first wherever it changed a file being opened, so a file another clone landed and gave back is never edited from a stale base"
  },
  "working": [
   "Moss",
   "Rook",
   "Wren"
  ],
- "written": 1797192511.9,
- "written_at": "2026-12-13 20:08:31 UTC"
+ "written": 1797192512.2,
+ "written_at": "2026-12-13 20:08:32 UTC"
 }
