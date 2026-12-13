@@ -38,13 +38,13 @@ let card_facts (events : Git.event list) =
   List.map
     (fun (card, mine) ->
       let on kind = List.filter (fun (e : Git.event) -> e.kind = kind) mine in
-      let claim = first (on "claim") and finish = first (List.rev (on "done")) in
+      let claim = first (on Git.Claim) and finish = first (List.rev (on Git.Done)) in
       let t e = Option.map (fun (e : Git.event) -> e.t) e in
       let secs = match (t claim, t finish) with Some a, Some b -> Some (Float.round ((b -. a) *. 1000.) /. 1000.) | _ -> None in
       `Assoc
         [ ("fact", `String "card"); ("card", `String card); ("agent", opt_str (Option.bind claim (fun e -> e.agent)));
           ("claimed", opt_num (t claim)); ("done", opt_num (t finish)); ("secs", opt_num secs);
-          ("commits", `Int (List.length (on "commit"))) ])
+          ("commits", `Int (List.length (on Git.Commit))) ])
     (by_card events)
 
 let run_facts (events : Git.event list) =
@@ -52,8 +52,8 @@ let run_facts (events : Git.event list) =
     (fun (e : Git.event) ->
       let keep name keys = Some (`Assoc ([ ("fact", `String name); ("t", num e.t) ] @ List.map (fun k -> (k, Jx.field e.json k)) keys)) in
       match e.kind with
-      | "test" -> keep "test_run" [ "agent"; "module"; "rc"; "secs" ]
-      | "check" -> keep "check_run" [ "violations" ]
+      | Git.Test -> keep "test_run" [ "agent"; "module"; "rc"; "secs" ]
+      | Git.Check -> keep "check_run" [ "violations" ]
       | _ -> None)
     events
 

@@ -27,7 +27,7 @@ let last_heard (seen : seen) ~(holder : string) ~(card : string) : float option 
 
 let closable (seen : seen) (card : string) : bool =
   List.mem card seen.carried
-  && List.exists (fun (e : Git.event) -> e.kind = "verified" && e.card = Some card) seen.events
+  && List.exists (fun (e : Git.event) -> e.kind = Git.Verified && e.card = Some card) seen.events
 
 (* The minutes left on a hold's lease: [Some (Some m)] while it runs, [Some None] when it has not started to run
    because its holder was never heard from on that card, [None] once it has run out. A sign that lies ahead of [now],

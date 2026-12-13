@@ -127,7 +127,7 @@ let first_paragraph text =
 (* The founding is on the record as a message of kind accepted, which names its card. The founding ends at the last
    commit of that card on the trunk: the brief is the README there, and its decisions are the ones made up to there. *)
 let founding_of root ~project ~status trunk =
-  let accepted = List.find_opt (fun (e : Git.event) -> e.kind = "accepted") (Git.events root ~project) in
+  let accepted = List.find_opt (fun (e : Git.event) -> e.kind = Git.Accepted) (Git.events root ~project) in
   let of_card card (c : Git.commit) = List.mem ("Card: " ^ card) (List.map String.trim (String.split_on_char '\n' c.message)) in
   match accepted with
   | None -> None
