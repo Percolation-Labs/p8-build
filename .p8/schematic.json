@@ -1874,6 +1874,11 @@
    "from": "scenario",
    "to": "type Event",
    "does": "read"
+  },
+  {
+   "from": "tool-gitio",
+   "to": "env P8_CLOCK",
+   "does": "read"
   }
  ],
  "cards": [

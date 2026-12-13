@@ -4,7 +4,7 @@ from __future__ import annotations
 import hashlib, inspect, json, os, sys, time
 from typing import Callable
 
-from p8lib.gitio import BOARD, Json, OBJECTS, P8DIR, PROJECT, ZERO, blob_at, git, is_ancestor, line_from, new_commit, tip
+from p8lib.gitio import BOARD, Json, OBJECTS, P8DIR, PROJECT, ZERO, blob_at, git, is_ancestor, line_from, new_commit, now, tip
 from p8lib.types import codec
 from p8lib.types.card import Card as BoardCard
 from p8lib.types.event import Event as BoardEvent, EventBody
@@ -83,14 +83,14 @@ def typed(kind: str, fields: dict[str, Json]) -> BoardEvent:
     """One event as the global type Event reads it. A kind with no case, or a field the case does not have or types
     otherwise, stops the tool before anything is written."""
     try:
-        return codec.decode(BoardEvent, {**fields, "t": round(time.time(), 3), "kind": kind, "project": PROJECT})
+        return codec.decode(BoardEvent, {**fields, "t": round(now(), 3), "kind": kind, "project": PROJECT})
     except ValueError as e:
         sys.exit("p8: the event %s cannot go on the record: %s. An event is a case of the type Event of core/types/event.types." % (kind, e))
 
 def publish(body: EventBody, _files: dict[str, str] | None = None, _guard: Callable[[str | None], bool] | None = None) -> bool:
     """Add one event to the board, with any card files it changes. guard(tip) may refuse. Returns False if refused.
     The event is the global type Event and is written only as that type writes it."""
-    ev = BoardEvent(round(time.time(), 3), PROJECT, body)
+    ev = BoardEvent(round(now(), 3), PROJECT, body)
     return written(codec.encode(ev), codec.line(ev), _files or {}, _guard)
 
 def record(kind: str, _files: dict[str, str] | None = None, _guard: Callable[[str | None], bool] | None = None, **fields: Json) -> bool:

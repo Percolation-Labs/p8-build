@@ -4,7 +4,7 @@ from __future__ import annotations
 import json, os, sys, time
 from dataclasses import fields
 
-from p8lib.gitio import Args, Json, PROJECT, ZERO, git, identity, new_tree, tip
+from p8lib.gitio import Args, Json, PROJECT, ZERO, git, identity, new_tree, now, tip
 from p8lib.record import events, held_card, publish, typed
 from p8lib.types import codec
 from p8lib.types.event import Event as BoardEvent, EventProgress
@@ -50,7 +50,7 @@ def signals() -> dict[str, Json]:
 def flash_text(agent: str, card: str, step: int, of: int, note: str) -> str:
     """One flash as the global type Flash writes it. A flash the type refuses stops the tool before it is pushed."""
     try:
-        return codec.line(codec.decode(Flash, {"t": round(time.time(), 1), "agent": agent, "card": card, "step": step, "of": of, "note": note})) + "\n"
+        return codec.line(codec.decode(Flash, {"t": round(now(), 1), "agent": agent, "card": card, "step": step, "of": of, "note": note})) + "\n"
     except ValueError as e:
         sys.exit("p8: the flash cannot go on the signal: %s. A flash is the type Flash of core/types/flash.types." % e)
 
