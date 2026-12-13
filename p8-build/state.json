@@ -11,7 +11,7 @@
    "module": "tool-sync",
    "note": "Rook's regression first: GIT-10 red since e2f64ca (landed() log on every event); fixing in gitio",
    "of": 5,
-   "reason": "its need on .p8/schematic.json is unanswered",
+   "reason": "its need on tools/p8lib/claim/recording.py is unanswered",
    "staffed": 0.2,
    "state": "blocked",
    "step": 2,
@@ -25,7 +25,7 @@
    "agent": "Yan",
    "card": "installed-p8-claims",
    "machine": 2.1,
-   "minutes_ago": 5.9,
+   "minutes_ago": 6.0,
    "minutes_in_hand": 15.7,
    "staffed": 14.0,
    "state": "finished",
@@ -71,7 +71,7 @@
   "fault line: 2 needs on core/src/schematic/schematic.mli, in the module schematic, which nobody holds, unclaimed for 90 minutes, past the 10 of flow.card_minutes. Asked by Dee, Pax. Take it: p8 take core/src/schematic/schematic.mli --agent <you>",
   "fault line: 2 needs on core/src/site/site.ml, in the module site, which nobody holds, unclaimed for 141 minutes, past the 10 of flow.card_minutes. Asked by Kai, Vee. Take it: p8 take core/src/site/site.ml --agent <you>",
   "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 142 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stage/stage.ml --agent <you>",
-  "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 141 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
+  "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 142 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
   "fault line: 1 need on core/src/test/test.ml, in the module test, which nobody holds, unclaimed for 141 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/test/test.ml --agent <you>",
   "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 89 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on core/src/types, in the module core, which nobody holds, unclaimed for 89 minutes, past the 10 of flow.card_minutes. Asked by Pax. Take it: p8 take core/src/types --agent <you>",
@@ -100,8 +100,8 @@
   "fault line: 2 needs on tools/p8lib/sync/__init__.py, held by Bex on card a-command-starts-few-gits, unclaimed for 935 minutes, past the 10 of flow.card_minutes. Asked by Vera, Vik. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 76,
-  "oldest_minutes": 982.4
+  "count": 77,
+  "oldest_minutes": 982.5
  },
  "open_unheld": [
   "a-card-can-release-a-module",
@@ -122,7 +122,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 62.7,
+   "last_sign_minutes_ago": 62.8,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -136,7 +136,7 @@
     "a-command-starts-few-gits"
    ],
    "last_sign_minutes_ago": 0.0,
-   "reason": "its need on .p8/schematic.json is unanswered",
+   "reason": "its need on tools/p8lib/claim/recording.py is unanswered",
    "role": null,
    "started": null,
    "state": "blocked"
@@ -148,7 +148,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 86.9,
+   "last_sign_minutes_ago": 87.0,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -161,7 +161,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 79.3,
+   "last_sign_minutes_ago": 79.4,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -174,7 +174,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 113.4,
+   "last_sign_minutes_ago": 113.5,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -200,7 +200,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 89.5,
+   "last_sign_minutes_ago": 89.6,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -237,7 +237,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 38.2,
+   "last_sign_minutes_ago": 38.3,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -289,7 +289,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 5.8,
+   "last_sign_minutes_ago": 5.9,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -305,6 +305,6 @@
  "working": [
   "Rook"
  ],
- "written": 1797173186.2,
- "written_at": "2026-12-13 14:46:26 UTC"
+ "written": 1797173189.1,
+ "written_at": "2026-12-13 14:46:29 UTC"
 }
