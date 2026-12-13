@@ -4,9 +4,9 @@
    "agent": "Tess",
    "card": "board-reads-as-types",
    "claimed": 1797164340.436,
-   "last_sign_minutes_ago": 1.6,
+   "last_sign_minutes_ago": 1.7,
    "machine": 0.0,
-   "minutes_in_hand": 6.1,
+   "minutes_in_hand": 6.2,
    "minutes_left": null,
    "module": "board",
    "note": "took Sol's two board bugs; fixing first",
@@ -18,7 +18,7 @@
    "surface": [
     "board"
    ],
-   "worked": 6.1
+   "worked": 6.2
   },
   {
    "agent": "Vee",
@@ -26,27 +26,27 @@
    "claimed": 1797164416.735,
    "last_sign_minutes_ago": 0.0,
    "machine": 1.0,
-   "minutes_in_hand": 4.8,
+   "minutes_in_hand": 4.9,
    "minutes_left": null,
    "module": "skills",
    "note": "pack committed 0058744; recording audit needs on core/src modules",
    "of": 3,
-   "reason": "its need on core/src/site/site.ml is unanswered",
+   "reason": "its need on tools/p8lib/check/caps.py is unanswered",
    "staffed": 2.0,
    "state": "blocked",
    "step": 2,
    "surface": [
     "skills"
    ],
-   "worked": 3.8
+   "worked": 3.9
   },
   {
    "agent": "Uri",
    "card": "put-asks-the-lease",
    "claimed": 1797164600.253,
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "machine": 0.0,
-   "minutes_in_hand": 1.7,
+   "minutes_in_hand": 1.8,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "read Sol's commit and put; plan: put asks p8 extend for each module it lacks, open stops refusing those",
@@ -59,13 +59,13 @@
     "tool-delivery",
     "cli"
    ],
-   "worked": 1.7
+   "worked": 1.8
   },
   {
    "agent": "Ines",
    "card": "silence-is-a-state",
    "machine": 1.6,
-   "minutes_ago": 6.9,
+   "minutes_ago": 7.0,
    "minutes_in_hand": 5.6,
    "staffed": 6.4,
    "state": "finished",
@@ -75,7 +75,7 @@
    "agent": "Sol",
    "card": "claim-and-extend-through-the-core",
    "machine": 2.5,
-   "minutes_ago": 3.8,
+   "minutes_ago": 3.9,
    "minutes_in_hand": 18.4,
    "staffed": 0.7,
    "state": "finished",
@@ -85,7 +85,7 @@
    "agent": "Toby",
    "card": "the-guides-say-announce-yourself",
    "machine": 0.7,
-   "minutes_ago": 5.0,
+   "minutes_ago": 5.1,
    "minutes_in_hand": 1.5,
    "staffed": 0.0,
    "state": "finished",
@@ -103,7 +103,7 @@
   "fault line: the card where-the-macos-minutes-go is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 836 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 805 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 83 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 84 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 786 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take core/README.md --agent <you>",
   "fault line: 1 need on skills/coordinator.md, held by Vee on card ocaml-standards, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take skills/coordinator.md --agent <you>",
@@ -116,12 +116,12 @@
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Uri on card put-asks-the-lease, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Uri on card put-asks-the-lease, unclaimed for 81 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Uri on card put-asks-the-lease, unclaimed for 830 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 804 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 805 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 794 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 38,
-  "oldest_minutes": 841.1
+  "count": 39,
+  "oldest_minutes": 841.2
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -145,6 +145,6 @@
   "Tess",
   "Uri"
  ],
- "written": 1797164705.2,
- "written_at": "2026-12-13 12:25:05 UTC"
+ "written": 1797164711.0,
+ "written_at": "2026-12-13 12:25:10 UTC"
 }
