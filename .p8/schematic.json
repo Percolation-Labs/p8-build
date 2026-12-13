@@ -537,6 +537,31 @@
     "core/test/dynamics"
    ],
    "files": []
+  },
+  {
+   "id": "clock",
+   "name": "Clock",
+   "layer": "aspect",
+   "tier": null,
+   "prefix": "CLK",
+   "homes": [
+    "core/src/clock",
+    "core/test/clock"
+   ],
+   "files": []
+  },
+  {
+   "id": "scenario",
+   "name": "Scenarios",
+   "layer": "composition",
+   "tier": null,
+   "prefix": "SCN",
+   "homes": [
+    "core/src/scenario",
+    "core/test/scenario",
+    "core/scenarios"
+   ],
+   "files": []
   }
  ],
  "arrows": [
@@ -1031,6 +1056,30 @@
   [
    "dynamics",
    "project"
+  ],
+  [
+   "scenario",
+   "proc"
+  ],
+  [
+   "scenario",
+   "jx"
+  ],
+  [
+   "scenario",
+   "registry"
+  ],
+  [
+   "scenario",
+   "stage"
+  ],
+  [
+   "scenario",
+   "clock"
+  ],
+  [
+   "scenario",
+   "project"
   ]
  ],
  "things": [
@@ -1203,6 +1252,16 @@
    "id": "command p8 state-file",
    "owner": "tool-export",
    "about": "the one writer of the board's state.json, which p8b runs for every board commit it makes"
+  },
+  {
+   "id": "env P8_CLOCK",
+   "owner": "clock",
+   "about": "a file holding the virtual now, in seconds since the epoch: when set, every reading of the time by p8 and p8b is that file's, so a run can jump over idle time"
+  },
+  {
+   "id": "file scenario",
+   "owner": "scenario",
+   "about": "core/scenarios/<id>.scn: the agents of one scenario, what each does and when, and what must hold at the end"
   }
  ],
  "edges": [
@@ -1769,6 +1828,51 @@
   {
    "from": "trunk",
    "to": "ref p8-now",
+   "does": "read"
+  },
+  {
+   "from": "clock",
+   "to": "env P8_CLOCK",
+   "does": "read"
+  },
+  {
+   "from": "scenario",
+   "to": "env P8_CLOCK",
+   "does": "write"
+  },
+  {
+   "from": "scenario",
+   "to": "command p8b",
+   "does": "run"
+  },
+  {
+   "from": "scenario",
+   "to": "file scenario",
+   "does": "read"
+  },
+  {
+   "from": "scenario",
+   "to": "ref p8-board",
+   "does": "read"
+  },
+  {
+   "from": "scenario",
+   "to": "ref main",
+   "does": "write"
+  },
+  {
+   "from": "scenario",
+   "to": "file config.json",
+   "does": "write"
+  },
+  {
+   "from": "scenario",
+   "to": "file schematic.json",
+   "does": "write"
+  },
+  {
+   "from": "scenario",
+   "to": "type Event",
    "does": "read"
   }
  ],
