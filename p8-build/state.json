@@ -4,9 +4,9 @@
    "agent": "Mona",
    "card": "a-clause-names-its-test",
    "claimed": 1797159403.758,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 1.1,
+   "minutes_in_hand": 1.2,
    "minutes_left": null,
    "module": "tool-clauses",
    "note": null,
@@ -19,7 +19,28 @@
     "tool-clauses",
     "tool-claim"
    ],
-   "worked": 1.1
+   "worked": 1.2
+  },
+  {
+   "agent": "Lars",
+   "card": "a-dead-connection-is-given-up",
+   "claimed": 1797159474.883,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "tool-sync",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.8,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "tool-sync",
+    "tool-gitio"
+   ],
+   "worked": 0.0
   },
   {
    "agent": "Kit",
@@ -27,7 +48,7 @@
    "claimed": 1797159367.581,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 1.7,
+   "minutes_in_hand": 1.8,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -39,15 +60,15 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 1.7
+   "worked": 1.8
   },
   {
    "agent": "Joss",
    "card": "one-count-of-the-founding-cards",
    "claimed": 1797116085.121,
-   "last_sign_minutes_ago": 297.6,
+   "last_sign_minutes_ago": 297.7,
    "machine": 223.7,
-   "minutes_in_hand": 723.1,
+   "minutes_in_hand": 723.2,
    "minutes_left": null,
    "module": "ci",
    "note": "patches for all four tool cards are written and tested in a clone; waiting for tool-stories, held by Vera",
@@ -61,7 +82,7 @@
     "tool",
     "tool-stories"
    ],
-   "worked": 499.4
+   "worked": 499.5
   },
   {
    "agent": "coord",
@@ -86,7 +107,6 @@
  ],
  "faults": [
   "fault line: the card one-count-of-the-founding-cards has been in the hands of Joss for 723 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card a-dead-connection-is-given-up is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -107,16 +127,15 @@
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Kit on card a-refusal-says-whose-fault, unclaimed for 865 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Kit on card a-refusal-says-whose-fault, unclaimed for 742 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 717 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 871 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Lars on card a-dead-connection-is-given-up, unclaimed for 871 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 948 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 956 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
+  "fault line: 2 needs on tools/p8lib/sync/__init__.py, held by Lars on card a-dead-connection-is-given-up, unclaimed for 956 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 34,
-  "oldest_minutes": 1151.7
+  "oldest_minutes": 1151.8
  },
  "open_unheld": [
-  "a-dead-connection-is-given-up",
   "a-default-matches-its-skill",
   "card-seven-says-after",
   "init-in-a-folder-with-work-in-it",
@@ -140,8 +159,9 @@
   "subject": "card: a fetch or a push whose connection died is given up, and the command goes on with the local board"
  },
  "working": [
+  "Lars",
   "coord"
  ],
- "written": 1797159472.0,
- "written_at": "2026-12-13 10:57:51 UTC"
+ "written": 1797159474.9,
+ "written_at": "2026-12-13 10:57:54 UTC"
 }
