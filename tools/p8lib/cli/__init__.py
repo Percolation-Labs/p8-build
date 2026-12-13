@@ -148,10 +148,27 @@ def parser() -> argparse.ArgumentParser:
         sp.set_defaults(fn=fn)
     return p
 
+def lists_of(commands: list[Command]) -> dict[str, str]:
+    """Each command that takes a list of words (a positional of nargs '*'), with the name of that list."""
+    return {name: arg for name, _, options in commands for arg, kw in options if arg[0] != "-" and kw.get("nargs") == "*"}
+
+def words_left(p: argparse.ArgumentParser, a: argparse.Namespace, left: list[str]) -> argparse.Namespace:
+    """The words of a command's list (a positional of nargs '*') wherever they stand among its options. Before 3.13,
+    argparse (3.12.3, Ubuntu 24.04's) gives that list its empty value as soon as an option follows the first word, so
+    `p8 say note --agent Ada --to Bob words` left its words over as unrecognized. Words left over that are not options
+    are the list's, as 3.13 reads them. Anything else left over is refused, as parse_args refuses it."""
+    dest = lists_of(board_commands() + bus_commands() + trunk_commands()).get(a.cmd)
+    if left and dest and not any(w.startswith("-") for w in left):
+        setattr(a, dest, getattr(a, dest) + left)
+    elif left:
+        p.error("unrecognized arguments: %s" % " ".join(left))
+    return a
+
 def run(argv: list[str]) -> None:
     """Parse the command line and run the command it names."""
     cut = argv.index("--") if "--" in argv else len(argv)  # what follows -- is a command for p8 try, word for word
-    a = parser().parse_args(argv[:cut])
+    p = parser()
+    a = words_left(p, *p.parse_known_args(argv[:cut]))
     a.command = argv[cut + 1:]
     before = tip()
     try:
