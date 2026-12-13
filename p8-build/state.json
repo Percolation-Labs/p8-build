@@ -4,7 +4,7 @@
    "agent": "Dee",
    "card": "dynamics-are-claims",
    "claimed": 1797167033.714,
-   "last_sign_minutes_ago": 1.6,
+   "last_sign_minutes_ago": 1.7,
    "machine": 0.0,
    "minutes_in_hand": 10.3,
    "minutes_left": null,
@@ -26,12 +26,12 @@
    "claimed": 1797166247.053,
    "last_sign_minutes_ago": 0.0,
    "machine": 1.9,
-   "minutes_in_hand": 23.4,
+   "minutes_in_hand": 23.5,
    "minutes_left": null,
    "module": "process",
    "note": "p8 check names undrawn crossings (ref, file, setting, env, command, bad edges); p8-build redrawn: 31 things, 99 edges; committing",
    "of": 6,
-   "reason": "its need on tools/p8lib/export/__init__.py is unanswered",
+   "reason": "its need on tools/p8lib/jurisdiction/__init__.py is unanswered",
    "staffed": 0.6,
    "state": "blocked",
    "step": 5,
@@ -42,7 +42,7 @@
     "contracts",
     "types"
    ],
-   "worked": 21.5
+   "worked": 21.6
   },
   {
    "agent": "Ash",
@@ -50,7 +50,7 @@
    "claimed": 1797167129.084,
    "last_sign_minutes_ago": 1.9,
    "machine": 0.0,
-   "minutes_in_hand": 8.7,
+   "minutes_in_hand": 8.8,
    "minutes_left": null,
    "module": "tool-settings",
    "note": "watchdog, per-project good ref, tool build on the trunk and a fix to the memory key written; running core tests and the suite",
@@ -66,7 +66,7 @@
     "tool-delivery",
     "tool-export"
    ],
-   "worked": 8.7
+   "worked": 8.8
   },
   {
    "agent": "Pax",
@@ -74,7 +74,7 @@
    "claimed": 1797167181.951,
    "last_sign_minutes_ago": 3.4,
    "machine": 0.0,
-   "minutes_in_hand": 7.8,
+   "minutes_in_hand": 7.9,
    "minutes_left": null,
    "module": "site",
    "note": "committed e2108fb, 51bb64d; running the acceptance: p8b build, Chromium replay of 13 Dec",
@@ -86,15 +86,15 @@
    "surface": [
     "site"
    ],
-   "worked": 7.8
+   "worked": 7.9
   },
   {
    "agent": "Lin",
    "card": "working-renews-the-lease",
    "claimed": 1797167153.098,
-   "last_sign_minutes_ago": 3.6,
+   "last_sign_minutes_ago": 3.7,
    "machine": 0.0,
-   "minutes_in_hand": 8.3,
+   "minutes_in_hand": 8.4,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "stories pass in the view; full suite, then put and commit",
@@ -110,13 +110,13 @@
     "tool-heliograph",
     "cli"
    ],
-   "worked": 8.3
+   "worked": 8.4
   },
   {
    "agent": "Gil",
    "card": "git-speaks-types",
    "machine": 8.0,
-   "minutes_ago": 8.4,
+   "minutes_ago": 8.5,
    "minutes_in_hand": 39.2,
    "staffed": 0.7,
    "state": "finished",
@@ -165,7 +165,7 @@
   "fault line: 1 need on tools/p8lib/check/__init__.py, held by Kai on card edges-have-kinds, unclaimed for 846 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Lin on card working-renews-the-lease, unclaimed for 27 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Lin on card working-renews-the-lease, unclaimed for 840 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/cli/__init__.py, held by Lin on card working-renews-the-lease, unclaimed for 857 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/cli/__init__.py, held by Lin on card working-renews-the-lease, unclaimed for 858 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Ash on card luck-with-a-watchdog, unclaimed for 64 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Ash on card luck-with-a-watchdog, unclaimed for 130 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Ash on card luck-with-a-watchdog, unclaimed for 879 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
@@ -175,8 +175,8 @@
   "fault line: 6 agents are working and this machine can serve 2. Every wall-clock figure is 6/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 55,
-  "oldest_minutes": 890.1
+  "count": 56,
+  "oldest_minutes": 890.2
  },
  "open_unheld": [
   "reading-output-means-handling-failure"
@@ -204,7 +204,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1.6,
+   "last_sign_minutes_ago": 1.7,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -231,7 +231,7 @@
     "edges-have-kinds"
    ],
    "last_sign_minutes_ago": 0.0,
-   "reason": "its need on tools/p8lib/export/__init__.py is unanswered",
+   "reason": "its need on tools/p8lib/jurisdiction/__init__.py is unanswered",
    "role": null,
    "started": null,
    "state": "blocked"
@@ -243,7 +243,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 3.6,
+   "last_sign_minutes_ago": 3.7,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -269,7 +269,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 21.4,
+   "last_sign_minutes_ago": 21.5,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -306,7 +306,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 6.1,
+   "last_sign_minutes_ago": 6.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -327,6 +327,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797167650.5,
- "written_at": "2026-12-13 13:14:10 UTC"
+ "written": 1797167654.7,
+ "written_at": "2026-12-13 13:14:14 UTC"
 }
