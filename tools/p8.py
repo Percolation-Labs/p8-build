@@ -42,6 +42,21 @@ def _refuse_old_python() -> None:
                  "one first: PATH=\"<the folder that holds it>:$PATH\"" % (
                      ".".join(map(str, sys.version_info[:3])), sys.executable, ".".join(map(str, NEEDS))))
 
+REPOSITORY = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_PREFIX", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY")
+
+def _given_project() -> None:
+    """p8 <command> -C DIR runs the command in DIR, as git -C does. The folder given decides the repository: the
+    variables by which a shell points Git elsewhere, as git bisect run hands its own GIT_DIR to what it runs, are
+    cleared for this process and every process it starts, so Git answers for that folder and for nothing else."""
+    if len(sys.argv) < 4 or sys.argv[2] != "-C":
+        return
+    if not os.path.isdir(sys.argv[3]):
+        sys.exit("p8: -C %s is not a folder" % sys.argv[3])
+    os.chdir(sys.argv[3])
+    del sys.argv[2:4]
+    for name in REPOSITORY:
+        os.environ.pop(name, None)
+
 def _the_tool() -> None:
     """Run the tool. Importing it finds the project and stops if there is none: then a bare p8 or a call for
     help is answered with what can be done from here, and any other command is told how to get a project."""
@@ -66,6 +81,7 @@ def main() -> None:
         import p8_init
         p8_init.main(sys.argv[2:])
         sys.exit(0)
+    _given_project()
     _the_tool()
 
 if __name__ == "__main__":

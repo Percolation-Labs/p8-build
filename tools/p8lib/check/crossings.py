@@ -7,18 +7,25 @@ module names is its own business. Order and time cannot be seen in code, so they
 """
 from __future__ import annotations
 
+import ast
+
 from p8lib.gitio import Json
 from p8lib.jurisdiction import owners
 from p8lib.settings import PARAMS
 from p8lib.check.mentions import REF, Mention, mentions
+from p8lib.check.verbs import writes
 
 KINDS = ("type", "ref", "file", "setting", "env", "command")
 DOES = ("read", "write", "run")
 
-def declared(s: Json) -> tuple[dict[str, str], set[tuple[str, str]]]:
-    """Each drawn thing with its owner, and each (module, thing) an edge joins."""
+def declared(s: Json) -> tuple[dict[str, str], dict[tuple[str, str], set[str]]]:
+    """Each drawn thing with its owner, and each (module, thing) an edge joins with what its edges say it does."""
     things = {t["id"]: t["owner"] for t in s.get("things", [])}
-    return things, {(e["from"], e["to"]) for e in s.get("edges", []) if "does" in e}
+    edges: dict[tuple[str, str], set[str]] = {}
+    for e in s.get("edges", []):
+        if "does" in e:
+            edges.setdefault((e["from"], e["to"]), set()).add(e["does"])
+    return things, edges
 
 def drawing_problems(s: Json) -> list[str]:
     """Things and edges that name what is not drawn, or say what an edge cannot."""
@@ -68,6 +75,26 @@ def open_text(root: str, rel: str) -> str:
     with open("%s/%s" % (root, rel), encoding="utf-8") as f:
         return f.read()
 
+def written(root: str, files: list[str], s: Json) -> set[tuple[str, str]]:
+    """Each (module, file thing) the module's Python code writes."""
+    out: set[tuple[str, str]] = set()
+    for f in [f for f in files if f.endswith(".py") and not a_test(f)]:
+        mod = owners(f, s["modules"])
+        try:
+            names = writes(ast.parse(open_text(root, f))) if len(mod) == 1 else set()
+        except SyntaxError:
+            names = set()  # the check of syntax says so on its own
+        out |= {(mod[0], "file " + n) for n in names}
+    return out
+
+def verb_problems(root: str, files: list[str], s: Json) -> list[str]:
+    """Every module whose code writes a thing another module owns while its edges to it only read or run it."""
+    things, edges = declared(s)
+    return [".p8/schematic.json: the module %s writes %s, which %s owns, and its edge says it does %s. Draw it as "
+            "{\"from\": \"%s\", \"to\": \"%s\", \"does\": \"write\"}" % (mod, thing, things[thing], " and ".join(sorted(edges[(mod, thing)])), mod, thing)
+            for mod, thing in sorted(written(root, files, s))
+            if thing in things and things[thing] != mod and (mod, thing) in edges and "write" not in edges[(mod, thing)]]
+
 def safe_mentions(root: str, rel: str, commands: list[str], refs: set[str]) -> set[Mention]:
     """What a file names, or nothing when it does not parse: the check of syntax says so on its own."""
     try:
@@ -89,4 +116,4 @@ def crossing_problems(root: str, files: list[str], s: Json) -> list[str]:
             if mod != owner and (mod, thing) not in edges:
                 bad.append("%s: the module %s touches %s, which %s owns, with no edge. Draw {\"from\": \"%s\", \"to\": \"%s\", "
                            "\"does\": \"read|write|run\"}" % (by[mod][0], mod, thing, owner, mod, thing))
-    return bad
+    return bad + verb_problems(root, files, s)
