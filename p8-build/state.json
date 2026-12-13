@@ -4,7 +4,7 @@
    "agent": "Vale",
    "card": "a-lease-holds-files",
    "claimed": 1797182571.409,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 11.3,
    "minutes_in_hand": 57.2,
    "minutes_left": null,
@@ -31,12 +31,32 @@
    "worked": 45.9
   },
   {
+   "agent": "Lux",
+   "card": "a-replay-owes-both-sides",
+   "claimed": 1797186005.857,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "tool-delivery",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.0,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "tool-delivery"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "Quin",
    "card": "agents-are-measured-in-scenarios",
    "claimed": 1797182900.988,
    "last_sign_minutes_ago": 7.5,
    "machine": 2.1,
-   "minutes_in_hand": 51.7,
+   "minutes_in_hand": 51.8,
    "minutes_left": null,
    "module": "test",
    "note": "invariants seen to fail (57d06b6); running the baseline of all 27 on trunk",
@@ -56,17 +76,7 @@
     "tool-export",
     "tool-settings"
    ],
-   "worked": 49.6
-  },
-  {
-   "agent": "Lux",
-   "card": "a-landing-moves-the-trunk-only-to-verified-content",
-   "machine": 2.0,
-   "minutes_ago": 1.0,
-   "minutes_in_hand": 10.2,
-   "staffed": 0.1,
-   "state": "finished",
-   "worked": 8.2
+   "worked": 49.7
   }
  ],
  "faults": [
@@ -88,11 +98,11 @@
   "fault line: 1 need on tools/p8lib/claim/recording.py, held by Vale on card a-lease-holds-files, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Vale on card a-lease-holds-files, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/surface.py, held by Vale on card a-lease-holds-files, unclaimed for 34 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, held by Vale on card a-lease-holds-files, unclaimed for 38 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, held by Vale on card a-lease-holds-files, unclaimed for 39 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, held by Vale on card a-lease-holds-files, unclaimed for 41 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Quin on card agents-are-measured-in-scenarios, unclaimed for 32 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, held by Vale on card a-lease-holds-files, unclaimed for 57 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 18,
@@ -115,7 +125,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 276.3,
+   "last_sign_minutes_ago": 276.4,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -139,7 +149,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 300.5,
+   "last_sign_minutes_ago": 300.6,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -163,13 +173,13 @@
    "aliases": [],
    "at": null,
    "cards": [
-    "a-landing-moves-the-trunk-only-to-verified-content"
+    "a-replay-owes-both-sides"
    ],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "finished"
+   "state": "working"
   },
   {
    "agent": "Milo",
@@ -178,7 +188,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 327.0,
+   "last_sign_minutes_ago": 327.1,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -243,7 +253,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 303.1,
+   "last_sign_minutes_ago": 303.2,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -293,7 +303,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 251.8,
+   "last_sign_minutes_ago": 251.9,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -304,7 +314,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 66.9,
+   "last_sign_minutes_ago": 67.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -330,7 +340,7 @@
    "cards": [
     "a-lease-holds-files"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -356,7 +366,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 238.0,
+   "last_sign_minutes_ago": 238.1,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -369,7 +379,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 219.4,
+   "last_sign_minutes_ago": 219.5,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -383,11 +393,12 @@
   "subject": "card: a replay's verification owes what either side changed since the old merge-base, so two changes that pass alone and fail together are refused at the landing"
  },
  "working": [
+  "Lux",
   "Quin",
   "Rook",
   "Toby",
   "Vale"
  ],
- "written": 1797186003.4,
- "written_at": "2026-12-13 18:20:03 UTC"
+ "written": 1797186006.0,
+ "written_at": "2026-12-13 18:20:06 UTC"
 }
