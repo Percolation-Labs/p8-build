@@ -4,7 +4,7 @@
    "agent": "Sage",
    "card": "an-ocaml-commit-is-tested-at-commit",
    "claimed": 1797203618.806,
-   "last_sign_minutes_ago": 4.4,
+   "last_sign_minutes_ago": 4.5,
    "machine": 0.0,
    "minutes_in_hand": 34.5,
    "minutes_left": null,
@@ -43,7 +43,8 @@
     "tool-claim",
     "tool-delivery",
     "tool-record",
-    "tool-settings"
+    "tool-settings",
+    "tool-sync"
    ],
    "worked": 5.0
   },
@@ -51,7 +52,7 @@
    "agent": "Tove",
    "card": "contract-deltas-with-stubs",
    "machine": 7.2,
-   "minutes_ago": 7.5,
+   "minutes_ago": 7.6,
    "minutes_in_hand": 34.1,
    "staffed": 226.7,
    "state": "finished",
@@ -99,14 +100,14 @@
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card an-ocaml-commit-is-tested-at-commit (Sage) works, unclaimed for 362 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card an-ocaml-commit-is-tested-at-commit (Sage) works, unclaimed for 367 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 369 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, leased by Ula on card stories-load-the-tool-once, unclaimed for 360 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, leased by Ula on card stories-load-the-tool-once, unclaimed for 361 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 67 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 385 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
   "fault line: verifying the trunk takes 114s of processor time, past the 90 of testing.local_budget_secs. Cut a card to make the tests faster."
  ],
  "needs_unclaimed": {
   "count": 37,
-  "oldest_minutes": 393.5
+  "oldest_minutes": 393.6
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -146,7 +147,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 385.6,
+   "last_sign_minutes_ago": 385.7,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -172,7 +173,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 621.0,
+   "last_sign_minutes_ago": 621.1,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -198,7 +199,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 456.1,
+   "last_sign_minutes_ago": 456.2,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -211,7 +212,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 655.3,
+   "last_sign_minutes_ago": 655.4,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -237,7 +238,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 397.5,
+   "last_sign_minutes_ago": 397.6,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -300,7 +301,7 @@
    "cards": [
     "an-ocaml-commit-is-tested-at-commit"
    ],
-   "last_sign_minutes_ago": 4.4,
+   "last_sign_minutes_ago": 4.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -350,7 +351,7 @@
    "cards": [
     "contract-deltas-with-stubs"
    ],
-   "last_sign_minutes_ago": 7.3,
+   "last_sign_minutes_ago": 7.4,
    "reason": null,
    "role": null,
    "started": null,
@@ -430,6 +431,6 @@
   "Sage",
   "Ula"
  ],
- "written": 1797205686.8,
- "written_at": "2026-12-13 23:48:06 UTC"
+ "written": 1797205689.5,
+ "written_at": "2026-12-13 23:48:09 UTC"
 }
