@@ -4,7 +4,7 @@
    "agent": "Vale",
    "card": "a-lease-holds-files",
    "claimed": 1797182571.409,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
    "minutes_in_hand": 8.1,
    "minutes_left": null,
@@ -32,7 +32,7 @@
    "claimed": 1797182900.988,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 2.6,
+   "minutes_in_hand": 2.7,
    "minutes_left": null,
    "module": "test",
    "note": "ADR committed 5e87240; building the clock seam",
@@ -49,9 +49,10 @@
     "tool-gitio",
     "tool-record",
     "tool-heliograph",
-    "tool-export"
+    "tool-export",
+    "tool-settings"
    ],
-   "worked": 2.6
+   "worked": 2.7
   },
   {
    "agent": "Nix",
@@ -59,7 +60,7 @@
    "claimed": 1797182683.896,
    "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 6.2,
+   "minutes_in_hand": 6.3,
    "minutes_left": null,
    "module": "tool-check",
    "note": "stories P8-18/19/20 fail on trunk; fix written: judged-nothing guard, p8 check -C clears GIT_DIR, verbs.py judges Python writes",
@@ -73,13 +74,13 @@
     "tool",
     "tool-stories"
    ],
-   "worked": 6.2
+   "worked": 6.3
   },
   {
    "agent": "Toby",
    "card": "batching-starts-on-merges",
    "machine": 0.0,
-   "minutes_ago": 7.9,
+   "minutes_ago": 8.0,
    "minutes_in_hand": 0.5,
    "staffed": 17.9,
    "state": "finished",
@@ -116,7 +117,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 227.2,
+   "last_sign_minutes_ago": 227.3,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -140,7 +141,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 251.4,
+   "last_sign_minutes_ago": 251.5,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -166,7 +167,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 277.9,
+   "last_sign_minutes_ago": 278.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -231,7 +232,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 254.0,
+   "last_sign_minutes_ago": 254.1,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -268,7 +269,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 16.0,
+   "last_sign_minutes_ago": 16.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -281,7 +282,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 202.7,
+   "last_sign_minutes_ago": 202.8,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -292,7 +293,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 17.8,
+   "last_sign_minutes_ago": 17.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -318,7 +319,7 @@
    "cards": [
     "a-lease-holds-files"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -331,7 +332,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 178.2,
+   "last_sign_minutes_ago": 178.3,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -344,7 +345,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 188.9,
+   "last_sign_minutes_ago": 189.0,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -357,7 +358,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 170.3,
+   "last_sign_minutes_ago": 170.4,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -379,6 +380,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797183057.4,
- "written_at": "2026-12-13 17:30:57 UTC"
+ "written": 1797183060.2,
+ "written_at": "2026-12-13 17:31:00 UTC"
 }
