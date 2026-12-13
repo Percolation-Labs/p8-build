@@ -1,0 +1,11 @@
+{
+ "accept": "p8b watch for a coordinator prints one line for an open card with no holder past flow.card_minutes, with no message sent, prints it once and not again after a restart, says nothing to a listener who is not the coordinator, and stays quiet for a card queued behind another",
+ "id": "an-idle-card-wakes-the-coordinator",
+ "module": "watch",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "watch"
+ ],
+ "title": "an open card nobody took past flow.card_minutes wakes the listening coordinator, once"
+}
