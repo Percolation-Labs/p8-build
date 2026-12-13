@@ -6,28 +6,28 @@
    "claimed": 1797198217.265,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 0.0,
+   "minutes_in_hand": 0.1,
    "minutes_left": null,
    "module": "tool-delivery",
-   "note": null,
-   "of": null,
+   "note": "at work: p8 open",
+   "of": 0,
    "reason": null,
    "staffed": 0.1,
    "state": "working",
-   "step": null,
+   "step": 0,
    "surface": [
     "tool-delivery",
     "tool-claim"
    ],
-   "worked": 0.0
+   "worked": 0.1
   },
   {
    "agent": "Juno",
    "card": "contract-deltas-with-stubs",
    "claimed": 1797198014.393,
-   "last_sign_minutes_ago": 2.0,
+   "last_sign_minutes_ago": 2.1,
    "machine": 0.0,
-   "minutes_in_hand": 3.4,
+   "minutes_in_hand": 3.5,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "settle claim branch, p8b who --contract, SCN-3: gate then commit",
@@ -43,7 +43,7 @@
     "cli",
     "scenario"
    ],
-   "worked": 3.4
+   "worked": 3.5
   }
  ],
  "faults": [
@@ -62,7 +62,7 @@
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/config.json, in the module process, which nobody holds, unclaimed for 211 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
-  "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 186 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 187 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, leased by Juno on card contract-deltas-with-stubs, unclaimed for 248 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card contract-deltas-with-stubs (Juno) works, unclaimed for 214 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 91 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
@@ -74,12 +74,12 @@
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 214 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 193 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 248 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 61 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/committing.py, leased by Iris on card a-card-keeps-to-its-own-puts, unclaimed for 62 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 59 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 269 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 214 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 214 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 211 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, leased by Iris on card a-card-keeps-to-its-own-puts, unclaimed for 211 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 238 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 242 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 244 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
@@ -117,7 +117,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 479.9,
+   "last_sign_minutes_ago": 480.0,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -128,7 +128,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 261.1,
+   "last_sign_minutes_ago": 261.2,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -141,7 +141,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 504.1,
+   "last_sign_minutes_ago": 504.2,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -167,7 +167,7 @@
    "cards": [
     "contract-deltas-with-stubs"
    ],
-   "last_sign_minutes_ago": 2.0,
+   "last_sign_minutes_ago": 2.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -180,7 +180,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 496.5,
+   "last_sign_minutes_ago": 496.6,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -193,7 +193,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 530.6,
+   "last_sign_minutes_ago": 530.7,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -206,7 +206,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 331.6,
+   "last_sign_minutes_ago": 331.7,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -258,7 +258,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 506.7,
+   "last_sign_minutes_ago": 506.8,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -295,7 +295,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 91.3,
+   "last_sign_minutes_ago": 91.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -308,7 +308,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 455.4,
+   "last_sign_minutes_ago": 455.5,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -319,7 +319,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 270.5,
+   "last_sign_minutes_ago": 270.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -343,7 +343,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 127.2,
+   "last_sign_minutes_ago": 127.3,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -382,7 +382,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 423.0,
+   "last_sign_minutes_ago": 423.1,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -399,6 +399,6 @@
   "Iris",
   "Juno"
  ],
- "written": 1797198217.4,
- "written_at": "2026-12-13 21:43:37 UTC"
+ "written": 1797198221.5,
+ "written_at": "2026-12-13 21:43:41 UTC"
 }
