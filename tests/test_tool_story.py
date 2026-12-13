@@ -171,8 +171,11 @@ def test_imports_follow_declared_homes_and_explicit_files(tmp_path):
     p8(root, "check")
 
 
-def test_composition_and_design_interfaces_keep_runtime_dependencies(tmp_path):
-    """CHK-24: composition wires declared modules; design-owned interfaces keep runtime dependencies; arrow ends exist."""
+def test_composition_and_design_interfaces_keep_runtime_dependencies(tmp_path, monkeypatch):
+    """CHK-24: composition wires declared modules; design-owned interfaces keep runtime dependencies; arrow ends exist.
+    With P8-18: a check that judged no file of the project fails and says so, never passes.
+    With P8-19: p8 check -C <project> judges the project's own files whatever GIT_DIR the shell carries.
+    With P8-20: an edge is judged by its verb, so a module that writes a thing another module owns needs a write edge."""
     root = designed(tmp_path, "store,orders")
     schematic(root, lambda s: s.update(arrows=[["app", "store"], ["orders", "store"]]))
     with open(os.path.join(root, "demo", "app.py"), "w") as f:
@@ -184,3 +187,22 @@ def test_composition_and_design_interfaces_keep_runtime_dependencies(tmp_path):
     assert "no arrow app -> store" in p8(root, "check", ok=False)
     schematic(root, lambda s: s.update(arrows=[["app", "store"], ["orders", "store"], ["phantom", "store"]]))
     assert "arrow phantom -> store names undeclared module phantom" in p8(root, "check", ok=False)
+    schematic(root, lambda s: s.update(arrows=[["app", "store"], ["orders", "store"]]))
+    with open(os.path.join(root, "stray.py"), "w") as f:
+        f.write("x = 1\n")
+    git(str(tmp_path), "init", "-q", "other")
+    monkeypatch.setenv("GIT_DIR", str(tmp_path / "other" / ".git"))  # as git bisect run hands it to the command it runs
+    blind = run(os.path.join(root, "demo"), "check")  # P8-18: Git answers for the other repository and lists no file here
+    given = run(str(tmp_path), "check", "-C", root)  # P8-19
+    monkeypatch.delenv("GIT_DIR")
+    assert blind.returncode == 1 and "p8 check judged no file of the project" in blind.stdout and "GIT_DIR" in blind.stdout
+    assert given.returncode == 1 and "stray.py: in no module" in given.stdout, given.stdout + given.stderr
+    os.remove(os.path.join(root, "stray.py"))
+    os.makedirs(os.path.join(root, "demo", "orders", "_impl"))
+    with open(os.path.join(root, "demo", "orders", "_impl", "__init__.py"), "w") as f:
+        f.write('LEDGER = "ledger.json"\n\n\ndef keep(rows: str) -> None:\n    with open(LEDGER, "w") as f:\n        f.write(rows)\n')
+    ledger = {"id": "file ledger.json", "owner": "store", "about": "the rows store keeps"}
+    schematic(root, lambda s: s.update(things=[ledger], edges=[{"from": "orders", "to": "file ledger.json", "does": "read"}]))
+    assert "the module orders writes file ledger.json" in p8(root, "check", ok=False)  # P8-20: drawn as a read
+    schematic(root, lambda s: s["edges"][0].update(does="write"))
+    p8(root, "check")
