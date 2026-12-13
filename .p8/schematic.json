@@ -1063,14 +1063,13 @@
    ]
   },
   {
-   "id": "lease-and-board-are-drawn",
-   "module": "process",
-   "title": "the core draws a lease module and a board module, and their two contracts are published as .mli files",
+   "id": "lease-is-one-rule",
+   "module": "lease",
+   "title": "the lease module decides every ask for a module: an expired lease is handed over at once, a silent holder's finished card is closed, and a refusal says when the lease runs out",
    "surface": [
-    "process",
-    "core"
+    "lease"
    ],
-   "accept": "p8 check passes with modules lease and board drawn, each with its home and arrows, and dune build --root core builds lease.mli and board.mli with stub .ml files that the builders of each side can code against"
+   "accept": "dune test --root core proves the three rules on the board as it stood on 13 Dec: Joss silent five hours on a committed, verified card holding ci, tool and tool-stories, Mona asking to extend into tool-stories, verdict Taken_over with Closed; a holder heard from a minute ago is Refused with the minutes left; a holder never heard from is Refused with none"
   }
  ]
 }
