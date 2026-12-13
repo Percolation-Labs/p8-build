@@ -32,30 +32,10 @@
    "worked": 74.6
   },
   {
-   "agent": "Lux",
-   "card": "a-push-runs-the-core-stages",
-   "claimed": 1797187018.959,
-   "last_sign_minutes_ago": 9.3,
-   "machine": 0.7,
-   "minutes_in_hand": 13.1,
-   "minutes_left": null,
-   "module": "tool-delivery",
-   "note": "at work: p8 open",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.1,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "tool-delivery"
-   ],
-   "worked": 12.5
-  },
-  {
    "agent": "Quin",
    "card": "agents-are-measured-in-scenarios",
    "claimed": 1797182900.988,
-   "last_sign_minutes_ago": 19.5,
+   "last_sign_minutes_ago": 19.6,
    "machine": 2.1,
    "minutes_in_hand": 81.8,
    "minutes_left": null,
@@ -84,7 +64,7 @@
    "card": "commits-verify-in-parallel",
    "claimed": 1797186241.288,
    "last_sign_minutes_ago": 13.5,
-   "machine": 0.7,
+   "machine": 1.7,
    "minutes_in_hand": 26.1,
    "minutes_left": null,
    "module": "tool-delivery",
@@ -98,12 +78,11 @@
     "tool-delivery",
     "tool-claim"
    ],
-   "worked": 25.4
+   "worked": 24.4
   }
  ],
  "faults": [
   "fault line: the card a-lease-holds-files has been in the hands of Vale for 87 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card a-push-runs-the-core-stages has been in the hands of Lux for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card agents-are-measured-in-scenarios has been in the hands of Quin for 81 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card commits-verify-in-parallel has been in the hands of Lux for 26 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -129,8 +108,7 @@
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card a-lease-holds-files (Vale) works, unclaimed for 69 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, where card a-lease-holds-files (Vale) works, unclaimed for 71 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 62 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, where card a-lease-holds-files (Vale) works, unclaimed for 87 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: 3 agents are working and this machine can serve 2. Every wall-clock figure is 3/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, where card a-lease-holds-files (Vale) works, unclaimed for 87 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 21,
@@ -201,14 +179,13 @@
    "aliases": [],
    "at": null,
    "cards": [
-    "a-push-runs-the-core-stages",
     "commits-verify-in-parallel"
    ],
-   "last_sign_minutes_ago": 9.3,
-   "reason": null,
+   "last_sign_minutes_ago": 13.5,
+   "reason": "its need on .p8/schematic.json is unanswered",
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "blocked"
   },
   {
    "agent": "Milo",
@@ -269,7 +246,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 99.5,
+   "last_sign_minutes_ago": 99.6,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -295,7 +272,7 @@
    "cards": [
     "agents-are-measured-in-scenarios"
    ],
-   "last_sign_minutes_ago": 19.5,
+   "last_sign_minutes_ago": 19.6,
    "reason": "its need on .p8/config.json is unanswered",
    "role": "builder",
    "started": 1797182714.635,
@@ -422,10 +399,9 @@
   "subject": "tool-claim: who, need and claim say who holds a file as the lease does, never by module, and a flash keeps its millisecond"
  },
  "working": [
-  "Lux",
   "Toby",
   "Vale"
  ],
- "written": 1797187806.8,
- "written_at": "2026-12-13 18:50:06 UTC"
+ "written": 1797187807.1,
+ "written_at": "2026-12-13 18:50:07 UTC"
 }
