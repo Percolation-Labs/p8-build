@@ -33,6 +33,24 @@ let cli_tests () =
   check "REG-14 detail is raw only for a stage whose entry names the flag, and only with it"
     (Cli.raw hello (given "hello" [ "print" ]) && not (Cli.raw hello (given "hello" [])) && not (Cli.raw slow (given "slow" [ "print" ])))
 
+(* CLI-3: a refusal says when each running lease runs out, so nobody asks in a loop. *)
+let refusal_tests () =
+  let seen = { Lease.events = []; flashes = [ `Assoc [ ("agent", `String "Ada"); ("card", `String "store"); ("t", `Float 0.) ] ]; worked = []; carried = [] } in
+  let hold = { Lease.module_ = "store"; card = "store"; holder = "Ada" } in
+  let said = Asking.refusal seen ~now:600. (hold, Some 14.2) in
+  check "CLI-3 a refusal names the holder, when it was last heard from, and the minutes and time its lease runs out"
+    (has "occupied: the module store is held by Ada on card store, last heard from 10 minutes ago." said
+    && has "Its lease runs out in 15 minutes, at 00:24 UTC" said);
+  check "CLI-3 a lease whose holder was never heard from has not started to run"
+    (has "not yet heard from on that card" (Asking.refusal { seen with flashes = [] } ~now:600. (hold, None)));
+  check "an ask reads its card, its module and who asks, and refuses an extension without a reason"
+    (Asking.parse [ "extend"; "orders"; "store"; "--agent"; "Bram"; "--why"; "w"; "--worked"; "store=5" ]
+     = Ok (".", { Asking.card = "orders"; agent = "Bram"; module_ = Some "store"; why = "w"; worked = [ ("store", 5.) ] })
+    && Result.is_error (Asking.parse [ "extend"; "orders"; "store"; "--agent"; "Bram" ]));
+  check "flow.lease_minutes is read, 25 when it is not a positive whole number"
+    (Asking.term (`Assoc [ ("flow", `Assoc [ ("lease_minutes", `Int 1) ]) ]) = 1 && Asking.term (`Assoc []) = 25)
+
 let () =
   cli_tests ();
+  refusal_tests ();
   finish ()
