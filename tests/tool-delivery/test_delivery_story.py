@@ -23,7 +23,8 @@ def test_settings_are_enforced(tmp_path):
     assert "Consequences" in run(a, *pr, adr(tmp_path, "")).stderr  # a section left empty
     assert "not been verified" in run(a, *pr, adr(tmp_path)).stderr
     assert "verified in" in p8(a, "verify")
-    assert "pushed pr/more" in p8(a, *pr, adr(tmp_path))
+    out = p8(a, *pr, adr(tmp_path))
+    assert "pushed pr/more" in out and "/compare/" not in out and "git checkout -B landing origin/pr/more" in out  # BLD-14: a bare origin has no page
     # BLD-12: a commit over the budget answers for what it adds. Inside it, over it like the trunk, much slower than the trunk, and nothing to compare with
     ask = ("import sys; sys.path.insert(0, %r); from p8lib.delivery.budget import weighed as w; "
            "print(w(59, 60, lambda: 1 / 0)); print(*w(65, 60, lambda: 61.0)); print(*w(90, 60, lambda: 61.0)); print(*w(65, 60, lambda: None))" % os.path.dirname(P8))
@@ -35,10 +36,12 @@ def test_settings_are_enforced(tmp_path):
     ask = ("import sys; sys.path.insert(0, %r); import p8lib.delivery as d, p8lib.delivery.budget as b; b.reference = lambda: 1.3; "
            "d.clean_copy_verdict = lambda head: d.Verdict(None, '', 118.0, '', 90); "
            "judged = lambda secs: print(d.in_budget(d.Verdict(None, '', secs, '', 90), 'HEAD', 1.3).failure); "
-           "b.keep_cost(b.Cost(91.0, 1.0, 1.0)); judged(124.0); judged(161.0); b.keep_cost(b.Cost(91.0)); judged(124.0); b.keep_cost(b.Cost(91.0)); judged(161.0)" % os.path.dirname(P8))
+           "b.keep_cost(b.Cost(91.0, 1.0, 1.0)); judged(124.0); judged(161.0); b.keep_cost(b.Cost(91.0)); judged(124.0); b.keep_cost(b.Cost(91.0)); judged(161.0); "
+           "print(*{d.next_step(u, 'pr/x') for u in ('git@github.com:o/r.git', 'https://github.com/o/r', 'ssh://git@github.com/o/r.git')})" % os.path.dirname(P8))
     said = [l for l in subprocess.run([sys.executable, "-c", ask], cwd=a, capture_output=True, text=True, env=ENV).stdout.splitlines() if "not refused" not in l]
     assert said[0] == "None" and "took 124s" in said[1] and "it took 95s" in said[1] and "itself took 161s" in said[1]
     assert said[2] == "None" and "Before this commit it took 118s" in said[3]  # the parent is run again, beside the same work
+    assert said[4] == "open: https://github.com/o/r/compare/main...pr/x?expand=1"
     p8(a, "set", "testing.local_budget_secs", "0", ok=False)  # a budget is a positive whole number
     p8(a, "set", "testing.mode", "sometimes", ok=False)  # not one of the choices
     assert 'testing.mode = "after-interfaces"' in p8(a, "settings")  # a refused value never reached the file

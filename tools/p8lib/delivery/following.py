@@ -7,7 +7,7 @@ from p8lib.gitio import Args, PREFIX, TOP, commit_at, git, identity_of, is_ances
 from p8lib.record import event
 from p8lib.sync import has_origin
 from p8lib.delivery.drawing import PATH, cards_kept
-from p8lib.delivery.landing import Arrival, hashes, land, landing
+from p8lib.delivery.landing import Arrival, hashes, land, landing, trunk_still
 from p8lib.delivery.scratch import SCRATCH, cards, ledger
 from p8lib.delivery.tidying import tidied
 
@@ -107,6 +107,7 @@ def say_landed() -> None:
 def cmd_follow(a: Args) -> None:
     """Bring the workspace in step with main on origin, on any machine. Local commits that origin does not have yet
     are replayed on top, and every file the trunk changed is put into the shared folder in one step, all or nothing.
+    It waits for a commit that is being verified, so the commit that was verified is the one that stays.
     It never writes a file some card has open or one with uncommitted work. It first gives up the view checkout and
     the scratch space of every card that has ended, because being in step is also holding nothing that ended. It
     ends by naming the pr/* branches on origin that main now holds in full."""
@@ -114,9 +115,10 @@ def cmd_follow(a: Args) -> None:
     if not has_origin():
         sys.exit("p8: no origin to follow")
     git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")
-    mine, theirs = commit_at("HEAD"), commit_at("refs/remotes/origin/main")
-    if mine == theirs or is_ancestor(theirs, mine):
-        print("main already holds everything on origin")
-    else:
-        follow_main(mine, theirs)
+    with trunk_still("the coordinator", "follow"):  # HEAD is read inside, so it is never a commit that is taken back meanwhile
+        mine, theirs = commit_at("HEAD"), commit_at("refs/remotes/origin/main")
+        if mine == theirs or is_ancestor(theirs, mine):
+            print("main already holds everything on origin")
+        else:
+            follow_main(mine, theirs)
     say_landed()

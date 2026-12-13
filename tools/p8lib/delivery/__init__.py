@@ -57,14 +57,22 @@ def decided(commit: str, title: str, body: str) -> str:
     message = with_decision(msg, "Decision: %s\n\n%s" % (title, body.strip()))
     return git("commit-tree", tree_of(commit), *parents, "-m", message, env=identity_of(commit)).stdout.strip()
 
+def next_step(origin: str, branch: str) -> str:
+    """What lands a pushed branch: the page that opens the pull request on GitHub, whose address for it is known, or
+    the plain Git steps that land it on any other origin. They need a checkout of their own, since agents work here."""
+    at = re.fullmatch(r"(?:https://(?:[^/@]+@)?|ssh://git@|git@)github\.com[:/](.+?)(?:\.git)?/?", origin)
+    if at:
+        return "open: https://github.com/%s/compare/main...%s?expand=1" % (at[1], branch)
+    return ("This origin has no page p8 knows for a pull request. Open one there if it has them, or land the branch with Git, in "
+            "another clone and never in this folder:\n    git fetch origin\n    git checkout -B landing origin/%s\n"
+            "    git rebase origin/main\n    git push origin HEAD:main\nThen p8 follow here." % branch)
+
 def deliver_branch(branch: str, commit: str) -> None:
     """Push one commit to origin as a branch, or make the branch locally when there is no origin."""
     if has_origin():
         git("push", "-q", "origin", "%s:refs/heads/%s" % (commit, branch))
-        url = git("remote", "get-url", "origin").stdout.strip()
-        url = url[:-4] if url.endswith(".git") else url
         print("pushed %s" % branch)
-        print("open: %s/compare/main...%s?expand=1" % (url, branch))
+        print(next_step(git("remote", "get-url", "origin").stdout.strip(), branch))
     else:
         git("update-ref", "refs/heads/" + branch, commit)
         print("no origin, so the branch %s was made locally" % branch)

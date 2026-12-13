@@ -70,6 +70,7 @@ def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
 def test_a_commit_takes_what_was_put_and_a_follow_lands_the_trunk(tmp_path):
     """TXN-3: a commit takes the files its card put, a take-back leaves nothing staged, and a file edited in place is a fault line no commit takes while edit.in_place is refuse.
     With TXN-5, p8 follow puts the trunk's files into the shared folder of any machine in one step and replays what was not delivered.
+    With TXN-13, it waits for a commit that is being verified.
     With LEASE-1, it first gives up the view checkout and the scratch space of every card that has ended, and touches nothing of a card in hand."""
     a, two = designed(tmp_path, "store,orders", origin=True), str(tmp_path / "two")
     impl, config = "demo/store/_impl/__init__.py", os.path.join(a, ".p8", "config.json")
@@ -122,7 +123,14 @@ def test_a_commit_takes_what_was_put_and_a_follow_lands_the_trunk(tmp_path):
     git(two, "commit", "-q", "-am", "readme: a line")
     with open(readme, "a") as f:
         f.write("not committed\n")
-    assert "1 local commits replayed on top. 1 files arrived" in p8(two, "follow") and passes(two)
+    held = ("import fcntl, os, time; os.makedirs('.git/p8', exist_ok=True); f = open('.git/p8/commit.lock', 'w'); fcntl.flock(f, fcntl.LOCK_EX); f.write('the commit of Ada'); f.flush(); "
+            "print('held', flush=True); time.sleep(1.5); open('verified', 'w').close()")
+    holder = subprocess.Popen([sys.executable, "-c", held], cwd=two, stdout=subprocess.PIPE, text=True)
+    assert holder.stdout and holder.stdout.readline() == "held\n"  # TXN-13: a commit is being verified, and may yet be taken back
+    out = p8(two, "follow")
+    assert "waiting for the commit of Ada" in out and os.path.exists(os.path.join(two, "verified")) and holder.wait() == 0
+    os.remove(os.path.join(two, "verified"))
+    assert "1 local commits replayed on top. 1 files arrived" in out and passes(two)
     assert status(two) == " M README.md\n" and os.path.exists(os.path.join(two, impl))  # uncommitted work the trunk does not touch stays
     os.remove(os.path.join(a, "README.md"))
     git(a, "commit", "-q", "-am", "readme leaves"); git(a, "push", "-q", "origin", "main")
