@@ -17,7 +17,17 @@ from p8lib.gitio import Json, P8DIR
 from p8lib.jurisdiction import owners
 
 COVERS = "# covers:"
-TRACES = os.path.join(P8DIR, "story-calls.json")  # each story's newest trace here. This machine's own
+def shared_p8dir() -> str:
+    """The tool's folder in the repository's own Git folder, also from a worktree such as the view p8 try runs in,
+    whose Git folder names the shared one in its commondir file. Read from the file, so no Git is started."""
+    git_dir = os.path.dirname(P8DIR)
+    try:
+        with open(os.path.join(git_dir, "commondir")) as f:
+            return os.path.join(os.path.normpath(os.path.join(git_dir, f.read().strip())), "p8")
+    except OSError:
+        return P8DIR
+
+TRACES = os.path.join(shared_p8dir(), "story-calls.json")  # each story's newest trace on this machine, for every worktree of it
 
 def covers(text: str) -> set[str]:
     """The modules a test file declares on its first line. None declared is an empty set."""
