@@ -4,9 +4,9 @@
    "agent": "Iris",
    "card": "a-card-keeps-to-its-own-puts",
    "claimed": 1797198217.265,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.2,
    "machine": 1.6,
-   "minutes_in_hand": 21.6,
+   "minutes_in_hand": 21.7,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "verifying a commit",
@@ -19,15 +19,15 @@
     "tool-delivery",
     "tool-claim"
    ],
-   "worked": 19.9
+   "worked": 20.1
   },
   {
    "agent": "Pell",
    "card": "contract-deltas-with-stubs",
    "claimed": 1797198534.628,
-   "last_sign_minutes_ago": 2.1,
+   "last_sign_minutes_ago": 2.3,
    "machine": 0.6,
-   "minutes_in_hand": 16.3,
+   "minutes_in_hand": 16.4,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "built: delta records, stub, breaking need, give, open refusal, hold; running S23 S25 in my clone",
@@ -45,7 +45,7 @@
     "tool-cli",
     "types"
    ],
-   "worked": 15.7
+   "worked": 15.8
   }
  ],
  "faults": [
@@ -70,12 +70,12 @@
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card contract-deltas-with-stubs (Pell) works, unclaimed for 24 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card contract-deltas-with-stubs (Pell) works, unclaimed for 270 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card contract-deltas-with-stubs (Pell) works, unclaimed for 236 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
-  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 112 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
+  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 113 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, where card contract-deltas-with-stubs (Pell) works, unclaimed for 149 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, where card contract-deltas-with-stubs (Pell) works, unclaimed for 114 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
-  "fault line: 1 need on core/types/card.types, in the module types, where card contract-deltas-with-stubs (Pell) works, unclaimed for 282 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
-  "fault line: 1 need on core/types/event.types, in the module types, where card contract-deltas-with-stubs (Pell) works, unclaimed for 282 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
-  "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 185 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
+  "fault line: 1 need on core/types/card.types, in the module types, where card contract-deltas-with-stubs (Pell) works, unclaimed for 283 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
+  "fault line: 1 need on core/types/event.types, in the module types, where card contract-deltas-with-stubs (Pell) works, unclaimed for 283 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
+  "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 186 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 236 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 215 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 270 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
@@ -94,7 +94,7 @@
  ],
  "needs_unclaimed": {
   "count": 35,
-  "oldest_minutes": 290.6
+  "oldest_minutes": 290.8
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -122,7 +122,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 501.5,
+   "last_sign_minutes_ago": 501.6,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -133,7 +133,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 282.7,
+   "last_sign_minutes_ago": 282.9,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -146,7 +146,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 525.7,
+   "last_sign_minutes_ago": 525.8,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -159,7 +159,7 @@
    "cards": [
     "a-card-keeps-to-its-own-puts"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.2,
    "reason": null,
    "role": null,
    "started": null,
@@ -172,7 +172,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 518.1,
+   "last_sign_minutes_ago": 518.3,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -185,7 +185,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 552.2,
+   "last_sign_minutes_ago": 552.3,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -198,7 +198,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 353.2,
+   "last_sign_minutes_ago": 353.3,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -211,7 +211,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 552.4,
+   "last_sign_minutes_ago": 552.6,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -224,7 +224,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 271.9,
+   "last_sign_minutes_ago": 272.1,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -237,7 +237,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 294.6,
+   "last_sign_minutes_ago": 294.8,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -250,7 +250,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 528.3,
+   "last_sign_minutes_ago": 528.4,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -263,7 +263,7 @@
    "cards": [
     "contract-deltas-with-stubs"
    ],
-   "last_sign_minutes_ago": 2.1,
+   "last_sign_minutes_ago": 2.3,
    "reason": null,
    "role": null,
    "started": null,
@@ -276,7 +276,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 120.0,
+   "last_sign_minutes_ago": 120.2,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -289,7 +289,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 487.2,
+   "last_sign_minutes_ago": 487.4,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -300,7 +300,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 12.7,
+   "last_sign_minutes_ago": 12.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -313,7 +313,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 477.0,
+   "last_sign_minutes_ago": 477.1,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -324,7 +324,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 292.1,
+   "last_sign_minutes_ago": 292.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -337,7 +337,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 41.4,
+   "last_sign_minutes_ago": 41.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -348,7 +348,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 148.8,
+   "last_sign_minutes_ago": 148.9,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -361,7 +361,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 452.4,
+   "last_sign_minutes_ago": 452.6,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -374,7 +374,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 463.1,
+   "last_sign_minutes_ago": 463.3,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -387,7 +387,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 444.6,
+   "last_sign_minutes_ago": 444.7,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -404,6 +404,6 @@
   "Iris",
   "Pell"
  ],
- "written": 1797199511.1,
- "written_at": "2026-12-13 22:05:11 UTC"
+ "written": 1797199521.2,
+ "written_at": "2026-12-13 22:05:21 UTC"
 }
