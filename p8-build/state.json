@@ -4,9 +4,9 @@
    "agent": "Tess",
    "card": "board-reads-as-types",
    "claimed": 1797164340.436,
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "machine": 3.7,
-   "minutes_in_hand": 24.4,
+   "minutes_in_hand": 24.5,
    "minutes_left": null,
    "module": "board",
    "note": "resumed after a stop at 12:37",
@@ -24,9 +24,9 @@
    "agent": "Cal",
    "card": "caps-judge-ocaml",
    "claimed": 1797164783.772,
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "machine": 0.0,
-   "minutes_in_hand": 17.0,
+   "minutes_in_hand": 17.1,
    "minutes_left": null,
    "module": "tool-check",
    "note": "resumed after a stop at 12:37",
@@ -38,15 +38,15 @@
    "surface": [
     "tool-check"
    ],
-   "worked": 17.0
+   "worked": 17.1
   },
   {
    "agent": "Gil",
    "card": "git-speaks-types",
    "claimed": 1797164797.342,
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "machine": 0.0,
-   "minutes_in_hand": 16.8,
+   "minutes_in_hand": 16.9,
    "minutes_left": null,
    "module": "git",
    "note": "resumed after a stop at 12:37",
@@ -64,7 +64,7 @@
     "site",
     "decisions"
    ],
-   "worked": 16.8
+   "worked": 16.9
   },
   {
    "agent": "Nell",
@@ -72,7 +72,7 @@
    "claimed": 1797165265.186,
    "last_sign_minutes_ago": 0.9,
    "machine": 0.0,
-   "minutes_in_hand": 9.0,
+   "minutes_in_hand": 9.1,
    "minutes_left": null,
    "module": "ci",
    "note": "release flow passes on a bare origin with a stub host; acceptance next",
@@ -84,7 +84,7 @@
    "surface": [
     "ci"
    ],
-   "worked": 9.0
+   "worked": 9.1
   },
   {
    "agent": "Uri",
@@ -92,7 +92,7 @@
    "claimed": 1797164600.253,
    "last_sign_minutes_ago": 0.5,
    "machine": 0.0,
-   "minutes_in_hand": 20.1,
+   "minutes_in_hand": 20.2,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "resumed after a stop at 12:37",
@@ -105,7 +105,7 @@
     "tool-delivery",
     "cli"
    ],
-   "worked": 20.1
+   "worked": 20.2
   },
   {
    "agent": "Milo",
@@ -113,7 +113,7 @@
    "claimed": 1797165373.585,
    "last_sign_minutes_ago": 1.9,
    "machine": 0.8,
-   "minutes_in_hand": 7.2,
+   "minutes_in_hand": 7.3,
    "minutes_left": null,
    "module": "tool-settings",
    "note": "default and seven stories changed in scratch; running them",
@@ -162,7 +162,7 @@
   "fault line: 1 need on core/src/schematic/schematic.ml, in the module schematic, which nobody holds, unclaimed for 18 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/schematic/schematic.ml --agent <you>",
   "fault line: 1 need on core/src/site/site.ml, held by Gil on card git-speaks-types, unclaimed for 18 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/site/site.ml --agent <you>",
   "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 19 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stage/stage.ml --agent <you>",
-  "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 18 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
+  "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 19 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
   "fault line: 1 need on core/src/test/test.ml, in the module test, which nobody holds, unclaimed for 18 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/test/test.ml --agent <you>",
   "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 18 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, held by Gil on card git-speaks-types, unclaimed for 18 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/watch/watch.ml --agent <you>",
@@ -182,7 +182,7 @@
  ],
  "needs_unclaimed": {
   "count": 42,
-  "oldest_minutes": 859.4
+  "oldest_minutes": 859.5
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -209,7 +209,7 @@
    "cards": [
     "caps-judge-ocaml"
    ],
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -222,7 +222,7 @@
    "cards": [
     "git-speaks-types"
    ],
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -233,7 +233,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": -0.0,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -283,7 +283,7 @@
    "cards": [
     "board-reads-as-types"
    ],
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -296,7 +296,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 11.3,
+   "last_sign_minutes_ago": 11.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -334,6 +334,6 @@
   "Toby",
   "Uri"
  ],
- "written": 1797165806.6,
- "written_at": "2026-12-13 12:43:26 UTC"
+ "written": 1797165809.3,
+ "written_at": "2026-12-13 12:43:29 UTC"
 }
