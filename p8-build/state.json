@@ -4,29 +4,29 @@
    "agent": "Dee",
    "card": "dynamics-are-claims",
    "claimed": 1797167033.714,
-   "last_sign_minutes_ago": 2.8,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 11.5,
+   "minutes_in_hand": 11.6,
    "minutes_left": null,
    "module": "dynamics",
    "note": "dynamics stage reads the history once: 0.03s cpu, 12 escapes on the real board; committing",
    "of": 6,
-   "reason": null,
+   "reason": "its need on core/types/event.types is unanswered",
    "staffed": 0.5,
-   "state": "working",
+   "state": "blocked",
    "step": 4,
    "surface": [
     "dynamics"
    ],
-   "worked": 11.5
+   "worked": 11.6
   },
   {
    "agent": "Kai",
    "card": "edges-have-kinds",
    "claimed": 1797166247.053,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 1.9,
-   "minutes_in_hand": 24.6,
+   "minutes_in_hand": 24.7,
    "minutes_left": null,
    "module": "process",
    "note": "p8 check names undrawn crossings (ref, file, setting, env, command, bad edges); p8-build redrawn: 31 things, 99 edges; committing",
@@ -42,7 +42,7 @@
     "contracts",
     "types"
    ],
-   "worked": 22.7
+   "worked": 22.8
   },
   {
    "agent": "Ash",
@@ -50,7 +50,7 @@
    "claimed": 1797167129.084,
    "last_sign_minutes_ago": 0.3,
    "machine": 0.0,
-   "minutes_in_hand": 9.9,
+   "minutes_in_hand": 10.0,
    "minutes_left": null,
    "module": "tool-settings",
    "note": "watchdog, per-project good ref, tool build on the trunk and a fix to the memory key written; running core tests and the suite",
@@ -66,13 +66,13 @@
     "tool-delivery",
     "tool-export"
    ],
-   "worked": 9.9
+   "worked": 10.0
   },
   {
    "agent": "Pax",
    "card": "surfaces-can-be-played",
    "claimed": 1797167181.951,
-   "last_sign_minutes_ago": 4.6,
+   "last_sign_minutes_ago": 4.7,
    "machine": 0.0,
    "minutes_in_hand": 9.1,
    "minutes_left": null,
@@ -94,7 +94,7 @@
    "claimed": 1797167153.098,
    "last_sign_minutes_ago": 0.5,
    "machine": 0.0,
-   "minutes_in_hand": 9.5,
+   "minutes_in_hand": 9.6,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "stories pass in the view; full suite, then put and commit",
@@ -110,13 +110,13 @@
     "tool-heliograph",
     "cli"
    ],
-   "worked": 9.5
+   "worked": 9.6
   },
   {
    "agent": "Gil",
    "card": "git-speaks-types",
    "machine": 8.0,
-   "minutes_ago": 9.6,
+   "minutes_ago": 9.7,
    "minutes_in_hand": 39.2,
    "staffed": 0.7,
    "state": "finished",
@@ -151,8 +151,8 @@
   "fault line: 1 need on core/src/registry/registry.ml, in the module registry, which nobody holds, unclaimed for 50 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/registry/registry.ml --agent <you>",
   "fault line: 1 need on core/src/schematic/schematic.ml, in the module schematic, which nobody holds, unclaimed for 50 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/schematic/schematic.ml --agent <you>",
   "fault line: 1 need on core/src/site/site.ml, held by Pax on card surfaces-can-be-played, unclaimed for 50 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/site/site.ml --agent <you>",
-  "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 50 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stage/stage.ml --agent <you>",
-  "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 50 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
+  "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stage/stage.ml --agent <you>",
+  "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
   "fault line: 1 need on core/src/test/test.ml, in the module test, which nobody holds, unclaimed for 50 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/test/test.ml --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, which nobody holds, unclaimed for 50 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/watch/watch.ml --agent <you>",
   "fault line: 1 need on docs/hosts/github.md, held by Kai on card edges-have-kinds, unclaimed for 30 minutes, past the 10 of flow.card_minutes. Asked by Nell. Take it: p8 take docs/hosts/github.md --agent <you>",
@@ -172,11 +172,11 @@
   "fault line: 1 need on tools/p8lib/export/state.py, held by Ash on card luck-with-a-watchdog, unclaimed for 855 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, held by Ash on card luck-with-a-watchdog, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by Lin. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 844 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: 7 agents are working and this machine can serve 2. Every wall-clock figure is 7/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 6 agents are working and this machine can serve 2. Every wall-clock figure is 6/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 66,
-  "oldest_minutes": 891.4
+  "count": 67,
+  "oldest_minutes": 891.5
  },
  "open_unheld": [
   "reading-output-means-handling-failure"
@@ -204,11 +204,11 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2.8,
-   "reason": null,
+   "last_sign_minutes_ago": 0.0,
+   "reason": "its need on core/types/event.types is unanswered",
    "role": "builder",
    "started": 1797167042.154,
-   "state": "working"
+   "state": "blocked"
   },
   {
    "agent": "Gil",
@@ -217,7 +217,7 @@
    "cards": [
     "git-speaks-types"
    ],
-   "last_sign_minutes_ago": 9.5,
+   "last_sign_minutes_ago": 9.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -230,7 +230,7 @@
    "cards": [
     "edges-have-kinds"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -256,7 +256,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 22.4,
+   "last_sign_minutes_ago": 22.5,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -282,7 +282,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 4.6,
+   "last_sign_minutes_ago": 4.7,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -293,7 +293,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 8.8,
+   "last_sign_minutes_ago": 8.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -321,13 +321,12 @@
  },
  "working": [
   "Ash",
-  "Dee",
   "Kai",
   "Lin",
   "Pax",
   "Rook",
   "Toby"
  ],
- "written": 1797167725.9,
- "written_at": "2026-12-13 13:15:25 UTC"
+ "written": 1797167729.1,
+ "written_at": "2026-12-13 13:15:29 UTC"
 }
