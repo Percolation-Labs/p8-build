@@ -107,7 +107,7 @@ r B p8 commit orders --agent Bob -m "orders: a note after the build" --leave-uno
 F() { (cd "$T/first" && "$@"); }
 F git add -A >/dev/null 2>&1; F git commit -qm "design: the schematic and the contracts of first" >/dev/null 2>&1
 [ -z "$(F git ls-files .p8/book .p8/site)" ] || no "the design commit of a new project took in the build's output, $(F git ls-files .p8/book .p8/site | wc -l) files under .p8/book and .p8/site that init's .gitignore does not name"
-F p8 claim store --agent Ann >/dev/null 2>&1; mkdir -p "$T/first/myapp/store/_impl"
+timed F p8 claim store --agent Ann; mkdir -p "$T/first/myapp/store/_impl"
 py "The store." "def build() -> int:" "    return 1" > "$T/first/myapp/store/_impl/__init__.py"
 r F p8b build; want "the second build of a new project fails"
 r F p8 commit store --agent Ann -m "store: build answers one" --clauses STO-0
@@ -116,7 +116,7 @@ line 10 "p8b build passes, the book is rebuilt from Git history, the page opens 
 
 # 11. A planted break is traced by the trunk build to the commit, the card and the agent.
 deliver B orders-note "orders keeps a note" Bob
-git clone -q "$T/origin.git" "$T/runner"; R p8 sync >/dev/null 2>&1          # the one build of the trunk, on its own machine
+git clone -q "$T/origin.git" "$T/runner"; timed R p8 sync          # the one build of the trunk, on its own machine
 r R p8b build; want "the trunk build fails before any break was planted"; r R p8b mark; want "p8b mark stopped"
 change() { python3 -c "import sys; p = sys.argv[1]; was = open(p).read(); open(p, 'w').write(was.replace(sys.argv[2], sys.argv[3]))" "$b/shop/orders/_impl/__init__.py" "$1" "$2"; }
 change "add(a, b)" "add(a, b) - 1"
@@ -124,8 +124,8 @@ r B p8 commit orders --agent Bob -m "orders: total takes one off" --no-verify --
 echo "# and a harmless line" >> "$b/shop/orders/_impl/__init__.py"
 r B p8 commit orders --agent Bob -m "orders: a harmless line" --no-verify --leave-unowned; want "the commit after the break was refused"
 r B p8 pr orders-break --title "ADR: orders takes one off" --body "$T/adr.md"; refused "p8 pr delivered work that was never verified"
-B git push -q origin HEAD:refs/heads/pr/orders-break >/dev/null 2>&1; land orders-break; B p8 follow >/dev/null 2>&1   # so the break is pushed by hand
-R git pull -q --ff-only >/dev/null 2>&1; R p8 sync >/dev/null 2>&1; r R p8b build; refused "the trunk build is green over a planted break"
+B git push -q origin HEAD:refs/heads/pr/orders-break >/dev/null 2>&1; land orders-break; timed B p8 follow   # so the break is pushed by hand
+R git pull -q --ff-only >/dev/null 2>&1; timed R p8 sync; r R p8b build; refused "the trunk build is green over a planted break"
 sha="$(R git log -1 --format=%H --grep "total takes one off" | cut -c1-8)"; o="$(echo "$o" | grep '^trunk')"
 has "broken by $sha" "the trunk build did not name the commit $sha: $o"; has "Card: orders" "the trace does not name the card"; has "Agent: Bob" "the trace does not name the agent"
 change "add(a, b) - 1" "add(a, b)"
@@ -169,4 +169,5 @@ line 13 "after 50 more commits by alternating agents local verification is insid
 line 14 "from the install to the first green build of a new project: ${first_secs}s"
 
 echo "acceptance: $((14 - failed)) of 14 pass against $src"
+wall="$began"; cpu=0; : > "$T/spent"; cost "all of it"
 [ "$failed" -eq 0 ]

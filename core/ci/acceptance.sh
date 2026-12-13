@@ -1,7 +1,8 @@
 #!/bin/bash
 # The acceptance of a release, carried out as a stranger would: a machine that has never seen this repository
 # installs once, runs init in an empty folder, and works with what it got. One line for each item: PASS, or
-# FAIL with what the user would have seen. A release is done only when every line says PASS.
+# FAIL with what the user would have seen. A release is done only when every line says PASS. Under each item
+# stands what it cost and which commands took the time.
 #
 #   acceptance.sh <package source> [--keep]
 #
@@ -29,9 +30,9 @@ a="$T/one/shop"; b="$T/two/shop"; host="$T/host"; failed=0; bad=""; o=""; rc=0
 
 # One item, its failures, and its line. `r` runs a command and keeps what it printed and how it ended.
 no() { bad="${bad:+$bad; }$1"; }
-line() { if [ -z "$bad" ]; then echo "PASS $1. $2"; else echo "FAIL $1. $2: $bad"; failed=$((failed + 1)); fi; bad=""; }
-r() { o="$("$@" 2>&1)"; rc=$?; }
-both() { A p8 sync >/dev/null 2>&1; B p8 sync >/dev/null 2>&1; A p8 sync >/dev/null 2>&1; }   # each machine shares its record and takes the other's
+line() { if [ -z "$bad" ]; then echo "PASS $1. $2"; else echo "FAIL $1. $2: $bad"; failed=$((failed + 1)); fi; bad=""; cost "$1"; }
+r() { note "$*"; { time { o="$("$@" 2>&1)"; rc=$?; }; } 2>> "$T/spent"; }
+both() { timed A p8 sync; timed B p8 sync; timed A p8 sync; }   # each machine shares its record and takes the other's
 A() { (cd "$a" && "$@"); }
 B() { (cd "$b" && "$@"); }
 said() { echo "$o" | grep -v '^ ' | tail -1; }                      # the last thing the tool told the user
@@ -42,6 +43,26 @@ now() { python3 -c 'import time; print(time.time())'; }
 sha256() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d" " -f1; else shasum -a 256 "$1" | cut -d" " -f1; fi; }
 since() { echo "$1 $(now)" | awk '{ printf "%.1f", $2 - $1 }'; }
 py() { printf '"""%s"""\n' "$1"; shift; printf '%s\n' "$@"; }      # a small Python file: its docstring, then its lines
+
+# What an item cost: everything since the item before. The shell clocks each command of `r` and `timed` itself and
+# adds up the processor time of all it started, so nothing more is run for a command and little for an item.
+TIMEFORMAT=%R; LC_NUMERIC=C; wall="$(now)"; began="$wall"; cpu=0
+note() { local first="${1%%$'\n'*}"; printf '%s\t' "${first:0:200}" >> "$T/spent"; }
+timed() { note "$*"; { time "$@" >/dev/null 2>&1; } 2>> "$T/spent"; }
+cost() {
+  times > "$T/times"; local t="$(now)" c="$(tail -1 "$T/times" | tr 'ms' '  ' | awk '{ print $1 * 60 + $2 + $3 * 60 + $4 }')"
+  echo "$wall $t $cpu $c" | awk '{ printf "     %s cost %.1fs, with %.1fs of processor time", item, $2 - $1, $4 - $3 }' item="$1"
+  awk -F '\t' "$by_command" "$T/spent" | sort -rn | awk -F '\t' -v all="$(echo "$wall $t" | awk '{ print $2 - $1 }')" \
+    'NR <= 3 { printf "%s %s", (NR > 1 ? "," : ":"), $2; all -= $1 } END { if (NR) printf ", the rest %.1fs", all; print "" }'
+  : > "$T/spent"; wall="$t"; cpu="$c"
+}
+# One line for each kind of command, such as p8 commit: its seconds, then what is shown.
+by_command='{ n = split($1, part, " && "); name = ""
+  for (i = 1; i <= n; i++) { sub(/^([ABFR]|sh -c) /, "", part[i]); split(part[i], w, " "); if (w[1] == "cd") continue
+    said = w[1]; if (said ~ /^p8b?$/) said = said " " w[2]; if (said == "env") said = "install.sh"
+    name = name (name == "" ? "" : " and ") said }
+  secs[name] += $2; runs[name]++ }
+  END { for (name in secs) if (secs[name] >= 0.05) printf "%.3f\t%s %.1fs%s\n", secs[name], name, secs[name], (runs[name] > 1 ? " in " runs[name] " runs" : "") }'
 
 # 1. Install with one command, checked against its sha256. A corrupted download installs nothing.
 T0="$(now)"
@@ -87,7 +108,7 @@ mkdir -p "$a"; r A p8 init . --package shop --modules store,orders,money; want "
 [ -f "$a/.p8/schematic.json" ] || no "no .p8/schematic.json"
 r A p8 board; for c in store orders money; do has "^$c  *open" "the board has no open card $c from the schematic"; done
 A git add -A >/dev/null 2>&1; A git commit -qm "design: the schematic, the contracts and the settings of shop" >/dev/null 2>&1
-design="$(A git rev-parse HEAD)"; holes=""; for f in $(A git ls-files); do A p8 who "$f" 2>&1 | grep -q ': module [a-z]' || holes="$holes $f"; done
+design="$(A git rev-parse HEAD)"; holes=""; for f in $(A git ls-files); do r A p8 who "$f"; echo "$o" | grep -q ': module [a-z]' || holes="$holes $f"; done
 [ -z "$holes" ] || no "files in no module:$holes"
 grep -v '"about"' "$a/.p8/schematic.json" | grep -q '[*]' && no "the schematic holds a pattern"
 r A p8 check; want "p8 check fails on a new project"
