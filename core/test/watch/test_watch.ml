@@ -54,6 +54,7 @@ let wake_tests () =
   ignore (Proc.run "rm" [ "-rf"; top ])
 
 let () =
+  Unix.putenv "P8_OFFLINE" ""; (* the release sets it, and the origin of these tests is a folder *)
   wanted_tests ();
   wake_tests ();
   finish ()
