@@ -18,15 +18,15 @@
    "surface": [
     "board"
    ],
-   "worked": 9.6
+   "worked": 9.7
   },
   {
    "agent": "Cal",
    "card": "caps-judge-ocaml",
    "claimed": 1797164783.772,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 4.3,
+   "minutes_in_hand": 4.4,
    "minutes_left": null,
    "module": "tool-check",
    "note": "acceptance carried out; committing",
@@ -38,15 +38,15 @@
    "surface": [
     "tool-check"
    ],
-   "worked": 4.3
+   "worked": 4.4
   },
   {
    "agent": "Gil",
    "card": "git-speaks-types",
    "claimed": 1797164797.342,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 4.0,
+   "minutes_in_hand": 4.1,
    "minutes_left": null,
    "module": "git",
    "note": "kind variant: git + callers lease, watch, book, db, site",
@@ -64,15 +64,15 @@
     "site",
     "decisions"
    ],
-   "worked": 4.0
+   "worked": 4.1
   },
   {
    "agent": "Toby",
    "card": "mac-acceptance",
    "claimed": 1797165022.559,
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.4,
    "machine": 0.0,
-   "minutes_in_hand": 0.3,
+   "minutes_in_hand": 0.4,
    "minutes_left": null,
    "module": "ci",
    "note": null,
@@ -84,15 +84,15 @@
    "surface": [
     "ci"
    ],
-   "worked": 0.3
+   "worked": 0.4
   },
   {
    "agent": "Uri",
    "card": "put-asks-the-lease",
    "claimed": 1797164600.253,
-   "last_sign_minutes_ago": 1.7,
+   "last_sign_minutes_ago": 1.8,
    "machine": 0.0,
-   "minutes_in_hand": 7.3,
+   "minutes_in_hand": 7.4,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "put asks p8 extend per missing module; open copies; story written, running it",
@@ -105,13 +105,13 @@
     "tool-delivery",
     "cli"
    ],
-   "worked": 7.3
+   "worked": 7.4
   },
   {
    "agent": "Sol",
    "card": "claim-and-extend-through-the-core",
    "machine": 2.5,
-   "minutes_ago": 9.4,
+   "minutes_ago": 9.5,
    "minutes_in_hand": 18.4,
    "staffed": 0.7,
    "state": "finished",
@@ -138,7 +138,7 @@
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 841 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 810 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 89 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 791 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
+  "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 792 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take core/README.md --agent <you>",
   "fault line: 1 need on skills/coordinator.md, in the module skills, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take skills/coordinator.md --agent <you>",
   "fault line: 2 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 810 minutes, past the 10 of flow.card_minutes. Asked by Joss, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
@@ -156,7 +156,7 @@
  ],
  "needs_unclaimed": {
   "count": 39,
-  "oldest_minutes": 846.6
+  "oldest_minutes": 846.7
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -175,7 +175,7 @@
    "cards": [
     "caps-judge-ocaml"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -188,7 +188,7 @@
    "cards": [
     "git-speaks-types"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -212,7 +212,7 @@
    "cards": [
     "claim-and-extend-through-the-core"
    ],
-   "last_sign_minutes_ago": 9.2,
+   "last_sign_minutes_ago": 9.3,
    "reason": null,
    "role": null,
    "started": null,
@@ -240,7 +240,7 @@
    "cards": [
     "mac-acceptance"
    ],
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -253,7 +253,7 @@
    "cards": [
     "put-asks-the-lease"
    ],
-   "last_sign_minutes_ago": 1.7,
+   "last_sign_minutes_ago": 1.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -287,6 +287,6 @@
   "Toby",
   "Uri"
  ],
- "written": 1797165040.2,
- "written_at": "2026-12-13 12:30:40 UTC"
+ "written": 1797165045.0,
+ "written_at": "2026-12-13 12:30:45 UTC"
 }
