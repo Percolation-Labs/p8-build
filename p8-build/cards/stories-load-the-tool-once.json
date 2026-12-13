@@ -1,5 +1,11 @@
 {
  "accept": "a tool-delivery commit's owed stories cost clearly less processor time, per file before and after quoted with the load; every story passes; p8b gate passes in a clean clone; commit verification under testing.local_budget_secs (90 s)",
+ "contract": [],
+ "files": [
+  "tests/story_kit.py",
+  "tools/p8lib/gitio/__init__.py",
+  "tools/p8lib/gitio/project.py"
+ ],
  "id": "stories-load-the-tool-once",
  "module": "tool-gitio",
  "owner": "Ula",
