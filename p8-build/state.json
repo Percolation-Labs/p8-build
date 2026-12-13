@@ -1,26 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Dee",
-   "card": "dynamics-are-claims",
-   "claimed": 1797167033.714,
-   "last_sign_minutes_ago": 1.8,
-   "machine": 1.7,
-   "minutes_in_hand": 15.5,
-   "minutes_left": null,
-   "module": "dynamics",
-   "note": "acceptance carried out on the real board and a planted history; closing",
-   "of": 6,
-   "reason": "its need on .p8/schematic.json is unanswered",
-   "staffed": 0.5,
-   "state": "working",
-   "step": 6,
-   "surface": [
-    "dynamics"
-   ],
-   "worked": 13.8
-  },
-  {
    "agent": "Ash",
    "card": "luck-with-a-watchdog",
    "claimed": 1797167129.084,
@@ -70,6 +50,16 @@
    "worked": 12.0
   },
   {
+   "agent": "Dee",
+   "card": "dynamics-are-claims",
+   "machine": 1.7,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 15.5,
+   "staffed": 0.5,
+   "state": "finished",
+   "worked": 13.8
+  },
+  {
    "agent": "Kai",
    "card": "edges-have-kinds",
    "machine": 2.5,
@@ -91,7 +81,6 @@
   }
  ],
  "faults": [
-  "fault line: the card dynamics-are-claims has been in the hands of Dee for 15 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card luck-with-a-watchdog has been in the hands of Ash for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card working-renews-the-lease has been in the hands of Lin for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -139,7 +128,7 @@
   "fault line: 1 need on tools/p8lib/export/state.py, held by Ash on card luck-with-a-watchdog, unclaimed for 859 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/settings/__init__.py, held by Ash on card luck-with-a-watchdog, unclaimed for 21 minutes, past the 10 of flow.card_minutes. Asked by Lin. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 848 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 69,
@@ -172,11 +161,11 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1.8,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Kai",
@@ -276,11 +265,10 @@
  },
  "working": [
   "Ash",
-  "Dee",
   "Lin",
   "Rook",
   "Toby"
  ],
- "written": 1797167962.2,
+ "written": 1797167962.4,
  "written_at": "2026-12-13 13:19:22 UTC"
 }
