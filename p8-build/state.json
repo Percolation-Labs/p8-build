@@ -4,9 +4,9 @@
    "agent": "Ash",
    "card": "commit-in-seconds",
    "claimed": 1797166490.677,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "machine": 0.0,
-   "minutes_in_hand": 2.4,
+   "minutes_in_hand": 2.5,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "running delivery and claim stories over scratch",
@@ -20,7 +20,7 @@
     "tool-settings",
     "tool-claim"
    ],
-   "worked": 2.4
+   "worked": 2.5
   },
   {
    "agent": "Kai",
@@ -49,9 +49,9 @@
    "agent": "Gil",
    "card": "git-speaks-types",
    "claimed": 1797164797.342,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 3.3,
-   "minutes_in_hand": 30.6,
+   "minutes_in_hand": 30.7,
    "minutes_left": null,
    "module": "git",
    "note": "Git slice committed (6f361af); taking Rook's asks n-bfca4b, n-e47133: Asking refuses on a failed board read and guards write_card",
@@ -71,13 +71,13 @@
     "cli",
     "board"
    ],
-   "worked": 27.3
+   "worked": 27.4
   },
   {
    "agent": "Cal",
    "card": "caps-judge-ocaml",
    "machine": 4.1,
-   "minutes_ago": 7.5,
+   "minutes_ago": 7.6,
    "minutes_in_hand": 23.3,
    "staffed": 0.5,
    "state": "finished",
@@ -87,7 +87,7 @@
    "agent": "Milo",
    "card": "refuse-is-the-default",
    "machine": 2.0,
-   "minutes_ago": 4.3,
+   "minutes_ago": 4.4,
    "minutes_in_hand": 16.7,
    "staffed": null,
    "state": "finished",
@@ -107,7 +107,7 @@
    "agent": "Tess",
    "card": "board-reads-as-types",
    "machine": 7.4,
-   "minutes_ago": 3.9,
+   "minutes_ago": 4.0,
    "minutes_in_hand": 34.3,
    "staffed": 0.7,
    "state": "finished",
@@ -117,7 +117,7 @@
    "agent": "Toby",
    "card": "the-acceptance-puts-its-files",
    "machine": 1.0,
-   "minutes_ago": 0.8,
+   "minutes_ago": 0.9,
    "minutes_in_hand": 2.7,
    "staffed": 0.1,
    "state": "finished",
@@ -173,7 +173,7 @@
  ],
  "needs_unclaimed": {
   "count": 48,
-  "oldest_minutes": 873.2
+  "oldest_minutes": 873.3
  },
  "open_unheld": [
   "reading-output-means-handling-failure"
@@ -188,7 +188,7 @@
    "cards": [
     "commit-in-seconds"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "reason": "its need on .github/workflows/p8-build.yml is unanswered",
    "role": "builder",
    "started": 1797165744.509,
@@ -201,7 +201,7 @@
    "cards": [
     "caps-judge-ocaml"
    ],
-   "last_sign_minutes_ago": 7.5,
+   "last_sign_minutes_ago": 7.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -214,7 +214,7 @@
    "cards": [
     "git-speaks-types"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -251,7 +251,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 4.2,
+   "last_sign_minutes_ago": 4.3,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -275,7 +275,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 3.0,
+   "last_sign_minutes_ago": 3.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -288,7 +288,7 @@
    "cards": [
     "board-reads-as-types"
    ],
-   "last_sign_minutes_ago": 3.9,
+   "last_sign_minutes_ago": 4.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -301,7 +301,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -321,6 +321,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797166635.1,
- "written_at": "2026-12-13 12:57:15 UTC"
+ "written": 1797166638.0,
+ "written_at": "2026-12-13 12:57:18 UTC"
 }
