@@ -1,0 +1,11 @@
+{
+ "accept": "with GIT_DIR pointing elsewhere, p8 check -C <project> judges the project's files; a check over no file fails naming that; drawing tool-settings -> file schematic.json as read while it writes fails the check",
+ "id": "p8-check-fails-what-it-did-not-judge",
+ "module": "tool-check",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "tool-check"
+ ],
+ "title": "p8 check never passes what it did not judge: a check that judged no file fails and says so, it ignores an ambient GIT_DIR when given -C, and an edge is judged by its verb, so a module that writes a thing needs a write edge"
+}
