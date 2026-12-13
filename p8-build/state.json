@@ -6,7 +6,7 @@
    "claimed": 1797203618.806,
    "last_sign_minutes_ago": 5.0,
    "machine": 0.0,
-   "minutes_in_hand": 8.5,
+   "minutes_in_hand": 8.6,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "probe: planted OCaml test refused, planted dynamics-stage fault refused, passing core commit says 224 dune tests + stages. Clean-clone gate next",
@@ -18,7 +18,7 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 8.5
+   "worked": 8.6
   },
   {
    "agent": "Tove",
@@ -26,7 +26,7 @@
    "claimed": 1797203191.698,
    "last_sign_minutes_ago": 0.0,
    "machine": 5.1,
-   "minutes_in_hand": 15.6,
+   "minutes_in_hand": 15.7,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "gate of the wake fix in a clean clone, under heavy lock",
@@ -73,7 +73,7 @@
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 189 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, where card contract-deltas-with-stubs (Tove) works, unclaimed for 226 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, leased by Tove on card contract-deltas-with-stubs, unclaimed for 191 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
-  "fault line: 1 need on core/types/card.types, in the module types, where card contract-deltas-with-stubs (Tove) works, unclaimed for 359 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
+  "fault line: 1 need on core/types/card.types, in the module types, where card contract-deltas-with-stubs (Tove) works, unclaimed for 360 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, where card contract-deltas-with-stubs (Tove) works, unclaimed for 359 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card contract-deltas-with-stubs (Tove) works, unclaimed for 262 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 313 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
@@ -125,7 +125,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 578.4,
+   "last_sign_minutes_ago": 578.5,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -277,7 +277,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 89.7,
+   "last_sign_minutes_ago": 89.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -364,7 +364,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 529.4,
+   "last_sign_minutes_ago": 529.5,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -377,7 +377,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 540.1,
+   "last_sign_minutes_ago": 540.2,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -407,6 +407,6 @@
   "Sage",
   "Tove"
  ],
- "written": 1797204130.6,
- "written_at": "2026-12-13 23:22:10 UTC"
+ "written": 1797204132.5,
+ "written_at": "2026-12-13 23:22:12 UTC"
 }
