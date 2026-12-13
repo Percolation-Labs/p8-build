@@ -4,7 +4,7 @@
    "agent": "Vale",
    "card": "a-lease-holds-files",
    "claimed": 1797182571.409,
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "machine": 1.3,
    "minutes_in_hand": 30.5,
    "minutes_left": null,
@@ -48,7 +48,7 @@
     "skills",
     "ci"
    ],
-   "worked": 0.4
+   "worked": 0.5
   },
   {
    "agent": "Quin",
@@ -84,7 +84,7 @@
    "claimed": 1797184304.443,
    "last_sign_minutes_ago": 0.1,
    "machine": 3.3,
-   "minutes_in_hand": 1.6,
+   "minutes_in_hand": 1.7,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "claimed; opening tracing.py, jurisdiction, gitio",
@@ -142,7 +142,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 249.6,
+   "last_sign_minutes_ago": 249.7,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -166,7 +166,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 273.8,
+   "last_sign_minutes_ago": 273.9,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -218,7 +218,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 300.3,
+   "last_sign_minutes_ago": 300.4,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -283,7 +283,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 276.4,
+   "last_sign_minutes_ago": 276.5,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -344,7 +344,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 40.2,
+   "last_sign_minutes_ago": 40.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -370,7 +370,7 @@
    "cards": [
     "a-lease-holds-files"
    ],
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -396,7 +396,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 211.3,
+   "last_sign_minutes_ago": 211.4,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -419,8 +419,8 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "b6888d01e3504c00da56de07790cb3b21a4eb6f0",
-  "subject": "lease: an agent holds the files it has open and the contracts it was cut with, not whole modules"
+  "commit": "c1a0d14fffc43124205bb6782a899d126291739b",
+  "subject": "tool-delivery: a push owes its users' stories only when the change moved a module's face, owes the core's own tests once for each core, and refuses a workflow change off the tip of main"
  },
  "working": [
   "Ivo",
@@ -430,6 +430,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797184401.6,
- "written_at": "2026-12-13 17:53:21 UTC"
+ "written": 1797184403.6,
+ "written_at": "2026-12-13 17:53:23 UTC"
 }
