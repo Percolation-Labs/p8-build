@@ -1,7 +1,7 @@
 """The story of flags: the board itself says what waits on someone, so no flag depends on a person remembering it."""
 import os, runpy, subprocess, sys
 
-from story_kit import ENV, P8, designed, git, p8, schematic
+from story_kit import ENV, P8, designed, git, more, p8, put, schematic
 
 LATER = ("import sys, time; sys.path.insert(0, %r); from p8lib.record import all_cards; from p8lib.record.needs import needs; "
          "from p8lib.claim.flags import flags; print('\\n'.join(flags(all_cards(), needs(), time.time() + 1800)))" % os.path.dirname(P8))
@@ -34,17 +34,13 @@ def test_the_board_raises_every_flag_itself(tmp_path):
     later = subprocess.run([sys.executable, "-c", LATER], cwd=a, capture_output=True, text=True, env=ENV).stdout.splitlines()
     assert len(later) == 4 and not any("tests/api/__init__.py" in l for l in later)
     p8(a, "extend", "store", "contracts", "--agent", "Ada", "--why", "an order gets a total")
-    for path in ("demo/orders/interface.py", "demo/store/interface.py"):
-        with open(os.path.join(a, path), "a") as f:
-            f.write("# changed\n")
+    put(a, "store", "Ada", {**more(a, "demo/orders/interface.py", "# changed\n"), **more(a, "demo/store/interface.py", "# changed\n")})
     out = p8(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "orders: an order has a total")
     # JOIN-2: neither orders nor the api that uses it is built, so there is nothing to join and no card nobody could close
     assert "no join card yet, because these are not built: api, orders." in out and "join-orders" not in p8(a, "board")
     p8(a, "claim", "orders", "--agent", "Dov")
     for module, who in (("orders", "Dov"), ("api", "Bram")):
-        os.makedirs(os.path.join(a, "demo", module, "_impl"))
-        with open(os.path.join(a, "demo", module, "_impl", "__init__.py"), "w") as f:
-            f.write("def build() -> object:\n    return object()\n")
+        put(a, module, who, {"demo/%s/_impl/__init__.py" % module: "def build() -> object:\n    return object()\n"})
         out = p8(a, "commit", module, "--agent", who, "--no-verify", "--leave-unowned", "-m", module + ": built")
         assert ("opened card join-orders" in out) == (module == "api"), out  # the commit that built the last of them
     # a commit that changes a contract other modules use finds the card for the module that wires them, or opens it
@@ -52,8 +48,7 @@ def test_the_board_raises_every_flag_itself(tmp_path):
     board = p8(a, "board")
     assert "The app wires a contract to its users: orders is used by api" in board  # store's contract has no user, so it joins nothing
     assert "fault line: the card join-orders is open and in nobody's hands." in board
-    with open(os.path.join(a, "demo/orders/interface.py"), "a") as f:
-        f.write("# changed again\n")
+    put(a, "store", "Ada", more(a, "demo/orders/interface.py", "# changed again\n"))
     out = p8(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "orders: the total is in pence")
     assert "The join app is on card join-orders, open, so put an agent on it." in out and "join-orders-2" not in p8(a, "board")
     # the seven founding cards and a building card: all open, then with the first in hand, then with the first done

@@ -1,7 +1,7 @@
 """The story of the whole tool: a new developer starts a project and an agent can work in it."""
 import ast, json, os, re, shutil, subprocess, sys
 
-from story_kit import ENV, P8, designed, git, p8, run, schematic, status
+from story_kit import ENV, P8, designed, git, p8, put, run, schematic, status
 
 
 def settings_written(root: str) -> dict[str, str]:
@@ -31,12 +31,9 @@ def test_a_new_project_is_ready_for_an_agent(tmp_path):
     p8(root, "claim", "store", "--agent", "Ada")
     assert "occupied by Ada" in p8(root, "claim", "store", "--agent", "Bram", ok=False)
     p8(root, "done", "store", "--agent", "Ada", ok=False)  # nothing built yet, so the card stays open
-    impl = os.path.join(root, "demo", "store", "_impl")
-    os.makedirs(impl)
-    with open(os.path.join(impl, "__init__.py"), "w") as f:
-        f.write("def build() -> object:\n    return object()\n")
     with open(os.path.join(root, "demo", "orders", "interface.py"), "a") as f:
         f.write("# an edit outside the box\n")
+    put(root, "store", "Ada", {"demo/store/_impl/__init__.py": "def build() -> object:\n    return object()\n"})
     p8(root, "commit", "store", "--agent", "Ada", "-m", "store: build", "--leave-unowned")
     p8(root, "done", "store", "--agent", "Ada")
     assert "1 files committed by agents, 0 outside their box" in p8(root, "audit")

@@ -1,7 +1,7 @@
 """Stories of needs: read by file, taken by one taker, one at a time or all at once, and closed by the line that answers them."""
 import json, os, subprocess, sys
 
-from story_kit import ENV, P8, designed, p8, run
+from story_kit import ENV, P8, designed, more, p8, put, run
 
 FILE = "demo/orders/interface.py"
 
@@ -39,8 +39,7 @@ def said(everything: str, why: str) -> str:
 
 def answer(a: str, agent: str, message: str) -> None:
     """A commit on the card that changes the file the needs are about and carries the lines that answer them."""
-    with open(os.path.join(a, FILE), "a") as f:
-        f.write("# changed\n")
+    put(a, "needs-contracts", agent, more(a, FILE, "# changed\n"))
     p8(a, "commit", "needs-contracts", "--agent", agent, "--no-verify", "-m", message)
 
 
