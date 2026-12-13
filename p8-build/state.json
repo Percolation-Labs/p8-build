@@ -4,9 +4,9 @@
    "agent": "Kai",
    "card": "edges-have-kinds",
    "claimed": 1797166247.053,
-   "last_sign_minutes_ago": 1.7,
+   "last_sign_minutes_ago": 1.8,
    "machine": 0.0,
-   "minutes_in_hand": 2.8,
+   "minutes_in_hand": 2.9,
    "minutes_left": null,
    "module": "process",
    "note": "reading: schematic shape, check, board shapes; plan: edges with kinds, global types, declared crossings, check",
@@ -20,15 +20,15 @@
     "tool-check",
     "pack"
    ],
-   "worked": 2.8
+   "worked": 2.9
   },
   {
    "agent": "Gil",
    "card": "git-speaks-types",
    "claimed": 1797164797.342,
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "machine": 2.1,
-   "minutes_in_hand": 27.0,
+   "minutes_in_hand": 27.1,
    "minutes_left": null,
    "module": "git",
    "note": "reads return results; db, book and site fail with Git's error; GIT-6 and DB-2 pass; putting",
@@ -50,6 +50,26 @@
    "worked": 24.9
   },
   {
+   "agent": "Toby",
+   "card": "the-acceptance-puts-its-files",
+   "claimed": 1797166420.881,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "ci",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.1,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "ci"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "Cal",
    "card": "caps-judge-ocaml",
    "machine": 4.1,
@@ -63,7 +83,7 @@
    "agent": "Milo",
    "card": "refuse-is-the-default",
    "machine": 2.0,
-   "minutes_ago": 0.7,
+   "minutes_ago": 0.8,
    "minutes_in_hand": 16.7,
    "staffed": 1025.9,
    "state": "finished",
@@ -93,7 +113,7 @@
    "agent": "Uri",
    "card": "put-asks-the-lease",
    "machine": 0.9,
-   "minutes_ago": 7.2,
+   "minutes_ago": 7.3,
    "minutes_in_hand": 23.1,
    "staffed": 0.3,
    "state": "finished",
@@ -103,14 +123,12 @@
  "faults": [
   "fault line: the card git-speaks-types has been in the hands of Gil for 27 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card commit-in-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card luck-with-a-watchdog is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card the-acceptance-puts-its-files is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 1267 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 864 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/rules.json, held by Kai on card edges-have-kinds, unclaimed for 1162 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 4 needs on .p8/schematic.json, held by Kai on card edges-have-kinds, unclaimed for 1068 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Kit, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on README.md, held by Kai on card edges-have-kinds, unclaimed for 814 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
+  "fault line: 1 need on README.md, held by Kai on card edges-have-kinds, unclaimed for 815 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 38 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take core/README.md --agent <you>",
   "fault line: 2 needs on core/packs/python/pack.py, held by Kai on card edges-have-kinds, unclaimed for 23 minutes, past the 10 of flow.card_minutes. Asked by Cal. Take it: p8 take core/packs/python/pack.py --agent <you>",
   "fault line: 1 need on core/src/board/board.mli, in the module core, which nobody holds, unclaimed for 19 minutes, past the 10 of flow.card_minutes. Asked by Lin. Take it: p8 take core/src/board/board.mli --agent <you>",
@@ -121,7 +139,7 @@
   "fault line: 1 need on core/src/contract/contract.ml, in the module contract, which nobody holds, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/contract/contract.ml --agent <you>",
   "fault line: 1 need on core/src/db/db.ml, held by Gil on card git-speaks-types, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/db/db.ml --agent <you>",
   "fault line: 1 need on core/src/decisions/decisions.ml, held by Gil on card git-speaks-types, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/decisions/decisions.ml --agent <you>",
-  "fault line: 1 need on core/src/faults/faults.ml, in the module faults, which nobody holds, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/faults/faults.ml --agent <you>",
+  "fault line: 1 need on core/src/faults/faults.ml, in the module faults, which nobody holds, unclaimed for 29 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/faults/faults.ml --agent <you>",
   "fault line: 1 need on core/src/jx/jx.ml, in the module jx, which nobody holds, unclaimed for 29 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/jx/jx.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module core, which nobody holds, unclaimed for 29 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/pack/pack.ml, held by Kai on card edges-have-kinds, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/pack/pack.ml --agent <you>",
@@ -155,9 +173,7 @@
  },
  "open_unheld": [
   "commit-in-seconds",
-  "luck-with-a-watchdog",
-  "reading-output-means-handling-failure",
-  "the-acceptance-puts-its-files"
+  "reading-output-means-handling-failure"
  ],
  "processors": 10,
  "project": "p8-build",
@@ -193,7 +209,7 @@
    "cards": [
     "git-speaks-types"
    ],
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -206,7 +222,7 @@
    "cards": [
     "edges-have-kinds"
    ],
-   "last_sign_minutes_ago": 1.7,
+   "last_sign_minutes_ago": 1.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -217,7 +233,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2.0,
+   "last_sign_minutes_ago": 2.1,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -230,7 +246,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 0.6,
+   "last_sign_minutes_ago": 0.7,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -254,7 +270,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 3.4,
+   "last_sign_minutes_ago": 3.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -279,7 +295,9 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [],
+   "cards": [
+    "the-acceptance-puts-its-files"
+   ],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
@@ -314,6 +332,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797166417.8,
- "written_at": "2026-12-13 12:53:37 UTC"
+ "written": 1797166420.9,
+ "written_at": "2026-12-13 12:53:40 UTC"
 }
