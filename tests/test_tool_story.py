@@ -1,5 +1,5 @@
 """The story of the whole tool: a new developer starts a project and an agent can work in it."""
-import os, subprocess, sys
+import os, re, subprocess, sys
 
 from story_kit import ENV, P8, designed, git, p8, run, schematic, status
 
@@ -27,9 +27,12 @@ def test_a_new_project_is_ready_for_an_agent(tmp_path):
 
 
 def test_a_project_from_a_name_alone_is_founded_by_its_cards(tmp_path):
-    """FND-3: p8 init --modules adds the modules at the fourth card and not before, so the card finds its work and can be closed."""
+    """FND-3: p8 init --modules adds the modules at the fourth card and not before, so the card finds its work and can be closed.
+    With FND-10: no sentence a newcomer reads counts the founding cards."""
     root = os.path.join(str(tmp_path), "a")
-    p8(str(tmp_path), "init", root)
+    said = p8(str(tmp_path), "init", root)
+    shown = said + p8(root, "init", "--help") + open(os.path.join(os.path.dirname(os.path.dirname(P8)), "core", "ci", "install.sh")).read()
+    assert "founding cards" in shown and not re.search(r"\b(six|seven|\d+)\s+founding", shown)  # FND-10: the board is the one place that counts them
     early = run(root, "init", ".", "--modules", "store,orders")
     assert early.returncode == 1 and "p8 claim 4-schematic --agent <you>" in early.stderr and status(root) == ""
     p8(root, "claim", "4-schematic", "--agent", "Ada")
