@@ -57,23 +57,11 @@
   {
    "agent": "Nix",
    "card": "p8-check-fails-what-it-did-not-judge",
-   "claimed": 1797182683.896,
-   "last_sign_minutes_ago": 0.0,
    "machine": 0.6,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 8.4,
-   "minutes_left": null,
-   "module": "tool-check",
-   "note": "405c2d7 verified; installed tool: blind check fails naming GIT_DIR, check -C judges the project, tool-settings edge drawn as read fails",
-   "of": 5,
-   "reason": null,
    "staffed": 14.3,
-   "state": "working",
-   "step": 5,
-   "surface": [
-    "tool-check",
-    "tool",
-    "tool-stories"
-   ],
+   "state": "finished",
    "worked": 7.8
   }
  ],
@@ -88,7 +76,7 @@
   "fault line: 1 need on core/types/event.types, held by Vale on card a-lease-holds-files, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, held by Vale on card a-lease-holds-files, unclaimed for 18 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, held by Vale on card a-lease-holds-files, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: 7 agents are working and this machine can serve 2. Every wall-clock figure is 7/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 6 agents are working and this machine can serve 2. Every wall-clock figure is 6/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 4,
@@ -204,7 +192,7 @@
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Oak",
@@ -367,13 +355,12 @@
  },
  "working": [
   "Cleo",
-  "Nix",
   "Quin",
   "Rook",
   "Tia",
   "Toby",
   "Vale"
  ],
- "written": 1797183189.6,
+ "written": 1797183189.8,
  "written_at": "2026-12-13 17:33:09 UTC"
 }
