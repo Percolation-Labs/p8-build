@@ -2,25 +2,31 @@
  "agents": [
   {
    "agent": "Toby",
-   "card": "a-trace-asks-git-for-its-verdict",
-   "machine": 0.8,
-   "minutes_ago": 0.0,
-   "minutes_in_hand": 2.6,
+   "card": "release-0-0-10",
+   "claimed": 1797162755.375,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "ci",
+   "note": null,
+   "of": null,
+   "reason": null,
    "staffed": 0.0,
-   "state": "finished",
-   "worked": 1.8
+   "state": "working",
+   "step": null,
+   "surface": [
+    "ci"
+   ],
+   "worked": 0.0
   }
  ],
  "faults": [
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card install-without-a-version is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card mac-acceptance is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card release-0-0-10 is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-board-has-a-cap is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card where-the-macos-minutes-go is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 1206 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 803 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/rules.json, in the module process, which nobody holds, unclaimed for 1101 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
@@ -39,7 +45,7 @@
   "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 797 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 772 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 926 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 1002 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 1003 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 1011 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
@@ -52,7 +58,6 @@
   "mac-acceptance",
   "reading-output-means-handling-failure",
   "refuse-is-the-default",
-  "release-0-0-10",
   "the-board-has-a-cap",
   "the-tool-judges-its-own-modules",
   "where-the-macos-minutes-go"
@@ -65,7 +70,9 @@
   "commit": "9c401fc0d30fefc276f0b260d4c149617d816e38",
   "subject": "card: the release of 0.0.10, with a trace that names the break on Git 2.56"
  },
- "working": [],
- "written": 1797162752.4,
- "written_at": "2026-12-13 11:52:32 UTC"
+ "working": [
+  "Toby"
+ ],
+ "written": 1797162755.4,
+ "written_at": "2026-12-13 11:52:35 UTC"
 }
