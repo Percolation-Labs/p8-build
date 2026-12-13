@@ -180,8 +180,8 @@ and written p a ~tries = function
   | Ok false -> attempt p a ~tries:(tries - 1)
   | Error e -> prerr_endline ("p8b: " ^ e); 1
 
-(* After the write and a sync, another device may have claimed the card first: then this claim was dropped. A lease
-   another clone was granted first is asked for again on the board the sync brought, so the one refusal names that
+(* After the write and a sync, another device may have claimed the card first: then this claim was dropped. A claim or a
+   lease another clone was granted first is asked for again on the board the sync brought, so the one refusal names that
    holder and when its lease runs out, and is queued for, as a refusal before any write is. *)
 and settle (p : Project.t) a ~tries =
   let ground = Ground.sync p ~state_by:a.state_by in
@@ -197,7 +197,9 @@ and settle (p : Project.t) a ~tries =
       match Option.bind card (fun (_, (c : Card_types.card)) -> c.owner) with
       | Some o when o = a.agent -> print_endline (said a); 0
       | Some o -> occupied p a o
-      | None -> print_endline (sprintf "dropped: another clone claimed a contract of %s first, and origin's board keeps that claim. Nothing was taken." a.card); 3)
+      | None ->
+          print_endline (sprintf "dropped: another clone claimed a contract of %s first, and origin's board keeps that claim. Asked again on that board:" a.card);
+          attempt p a ~tries:(tries - 1))
 
 let run p a =
   let ground = Ground.sync p ~state_by:a.state_by in

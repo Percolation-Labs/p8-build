@@ -40,7 +40,7 @@ let usage entries =
         command ("mark", "record the last build here in Git: one commit on p8-builds, and p8-good moves if it was clean");
         command ("watch", "wait for messages on the board to the names given by --for, print each, and leave a receipt") ]
     @ List.map command Asking.usage
-    @ [ command ("who", "who <path>...: who holds each file, as the lease decides an open of it, one line of JSON each");
+    @ [ command ("who", "who <path>... [--contract M]...: who holds each file and each module's contract, as the lease decides an open of it, one line of JSON each");
         "";
         "options:"; "  --project DIR     " ^ snd project_option ]
     @ List.map (fun (n, (value, help)) -> option (n, value, help)) (watch_options @ beat_options @ options entries)
@@ -165,13 +165,14 @@ let ask args =
   | Ok (project, a) -> Asking.run project a
   | Error e -> prerr_endline ("p8b: " ^ e); 2
 
-(* Who holds files reads its own words, paths and the project, which no stage declares. *)
+(* Who holds files and contracts reads its own words, paths, [--contract M] and the project, which no stage declares. *)
 let who args =
-  let rec go dir paths = function
-    | "--project" :: d :: rest -> go d paths rest
+  let rec go dir things = function
+    | "--project" :: d :: rest -> go d things rest
+    | "--contract" :: m :: rest -> go dir (Lease.Contract m :: things) rest
     | a :: _ when String.length a > 1 && a.[0] = '-' -> Error ("unknown or incomplete option " ^ a)
-    | a :: rest -> go dir (a :: paths) rest
-    | [] -> if paths = [] then Error "say which files: p8b who <path>..." else Ok (dir, List.rev paths)
+    | a :: rest -> go dir (Lease.File a :: things) rest
+    | [] -> if things = [] then Error "say which files or contracts: p8b who <path>... --contract <module>..." else Ok (dir, List.rev things)
   in
   match Result.bind (go "." [] args) (fun (dir, paths) -> Result.map (fun p -> (p, paths)) (Project.load dir)) with
   | Ok (project, paths) -> Who.run project paths

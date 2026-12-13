@@ -24,7 +24,7 @@ let () =
     (match Scenario.parse "scenario S1 x\nmodules a\nat 0 Ada fly\n" with Error e -> has "line 3" e | Ok _ -> false);
   check "SCN-1: a text used before it is written is refused"
     (Result.is_error (Scenario.parse "scenario S1 x\nmodules a\nat 0 Ada write c1 p t9\n"));
-  check "SCN-1: a derived line names the file and the whole command that rebuilds it"
+  check "SCN-3: a derived line names the file and the whole command that rebuilds it"
     (match Scenario.parse "scenario S8 x\nmodules gen\nderived demo/gen/t.py python3 -c 'x y'\nat 0 Ada claim c1\n" with
      | Ok s -> s.derived = [ { Scenario.path = "demo/gen/t.py"; command = "python3 -c 'x y'" } ]
      | Error _ -> false)
