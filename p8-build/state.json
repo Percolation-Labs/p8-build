@@ -6,7 +6,7 @@
    "claimed": 1797191672.535,
    "last_sign_minutes_ago": 0.8,
    "machine": 0.0,
-   "minutes_in_hand": 50.0,
+   "minutes_in_hand": 50.1,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "edits re-applied on M6; running claim/state stories",
@@ -19,17 +19,30 @@
     "tool-claim",
     "tool-sync"
    ],
-   "worked": 50.0
+   "worked": 50.1
   },
   {
    "agent": "Moss",
-   "card": "a-quiet-holder-is-stopped",
-   "machine": 1.8,
-   "minutes_ago": 0.2,
-   "minutes_in_hand": 39.2,
-   "staffed": 15.5,
-   "state": "finished",
-   "worked": 37.3
+   "card": "events-wake-waiters",
+   "claimed": 1797194678.655,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "tool-claim",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.1,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "tool-claim",
+    "tool-cli",
+    "cli",
+    "scenario"
+   ],
+   "worked": 0.0
   }
  ],
  "faults": [
@@ -45,11 +58,11 @@
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/config.json, in the module process, which nobody holds, unclaimed for 152 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 127 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on core/src/cli/asking.ml, in the module cli, which nobody holds, unclaimed for 189 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
+  "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card events-wake-waiters (Moss) works, unclaimed for 189 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 155 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 32 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
-  "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, which nobody holds, unclaimed for 68 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
-  "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, which nobody holds, unclaimed for 34 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
+  "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, where card events-wake-waiters (Moss) works, unclaimed for 68 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
+  "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, where card events-wake-waiters (Moss) works, unclaimed for 34 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 202 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 202 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, leased by Wren on card cut-queues-on-contract-overlap, unclaimed for 105 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
@@ -68,7 +81,7 @@
  ],
  "needs_unclaimed": {
   "count": 32,
-  "oldest_minutes": 210.0
+  "oldest_minutes": 210.1
  },
  "open_unheld": [
   "every-machine-check-is-seen-to-fail",
@@ -91,7 +104,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 420.8,
+   "last_sign_minutes_ago": 420.9,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -102,7 +115,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 202.1,
+   "last_sign_minutes_ago": 202.2,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -152,13 +165,13 @@
    "aliases": [],
    "at": null,
    "cards": [
-    "a-quiet-holder-is-stopped"
+    "events-wake-waiters"
    ],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "finished"
+   "state": "working"
   },
   {
    "agent": "Ned",
@@ -180,7 +193,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 471.8,
+   "last_sign_minutes_ago": 471.9,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -193,7 +206,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 191.3,
+   "last_sign_minutes_ago": 191.4,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -206,7 +219,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 214.0,
+   "last_sign_minutes_ago": 214.1,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -232,7 +245,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 39.4,
+   "last_sign_minutes_ago": 39.5,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -245,7 +258,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 406.6,
+   "last_sign_minutes_ago": 406.7,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -256,7 +269,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 32.2,
+   "last_sign_minutes_ago": 32.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -293,7 +306,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 133.1,
+   "last_sign_minutes_ago": 133.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -317,7 +330,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 371.8,
+   "last_sign_minutes_ago": 371.9,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -330,7 +343,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 382.5,
+   "last_sign_minutes_ago": 382.6,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -369,7 +382,9 @@
   "commit": "df00704f57fe2390d8a964da8cd7e93dbdf72f92",
   "subject": "card: waits are events (ADR M9): p8 wait <card> <file|card> wakes when the thing frees, in the order the waiters were refused, by one cheap watch of the board ref (git ls-remote), never by polling until expiry; a refused open or claim offers it"
  },
- "working": [],
- "written": 1797194674.4,
- "written_at": "2026-12-13 20:44:34 UTC"
+ "working": [
+  "Moss"
+ ],
+ "written": 1797194678.8,
+ "written_at": "2026-12-13 20:44:38 UTC"
 }
