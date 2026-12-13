@@ -119,6 +119,10 @@ def read(root: str, *path: str) -> str:
     return open(p).read() if os.path.exists(p) else ""
 
 
+# Whether pytest is installed for an interpreter, asked without importing it: finding it costs a tenth of loading it.
+FINDS_PYTEST = "import importlib.util, sys; sys.exit(importlib.util.find_spec('pytest') is None)"
+
+
 def missing_on_this_machine(carried: bool) -> list[str]:
     """What the first build would fail on, said now: the philosophy the package should carry, and pytest in the
     python3 that verify.commands and the build run the project's tests with."""
@@ -127,7 +131,7 @@ def missing_on_this_machine(carried: bool) -> list[str]:
         out.append("p8 init: this copy of p8 does not carry the philosophy of P8 Build. .p8/contracts/philosophy.md says so and is not signed off.")
     if not shutil.which("python3"):
         out.append("p8 init: there is no python3 on your PATH. p8 commit and p8b build run this project's tests with it.")
-    elif subprocess.run(["python3", "-c", "import pytest"], capture_output=True).returncode:
+    elif subprocess.run(["python3", "-c", FINDS_PYTEST], capture_output=True).returncode:
         out.append("p8 init: the python3 on your PATH (%s) has no pytest. p8 commit and p8b build run this project's tests with it "
                    "and will fail until it is there. Install it: python3 -m pip install pytest" % shutil.which("python3"))
     return out

@@ -1,5 +1,5 @@
 """What every story of the tool starts from: a scratch project, the tool run inside it, and Git as the designer."""
-import atexit, contextlib, io, json, os, runpy, shutil, subprocess, sys, tempfile
+import atexit, contextlib, inspect, io, json, os, runpy, shutil, subprocess, sys, tempfile
 from typing import Callable
 
 P8 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "p8.py")
@@ -8,6 +8,7 @@ os.environ.update(GIT_CONFIG_COUNT="2", GIT_CONFIG_KEY_0="user.name", GIT_CONFIG
                   GIT_CONFIG_VALUE_1="design@p8.local")
 ENV = {k: v for k, v in os.environ.items() if k != "P8_OFFLINE"}  # the stories need a board that syncs
 PREPARED: dict[tuple[str, bool], str] = {}  # the prepared project of each kind, by its modules and whether it has an origin
+KEPT = {"p8lib", "p8lib.types", "p8lib.types.codec", "p8lib.types.card", "p8lib.types.event", "p8lib.types.flash"}  # kept between runs, see stale
 ADR = "## Context\nc\n## Decision\nd\n## Consequences\n%s\n## Alternatives rejected\nf\n"
 
 
@@ -16,8 +17,7 @@ def run(cwd: str, *args: str) -> "subprocess.CompletedProcess[str]":
     from a fresh import of the tool each time, because starting Python was most of what a story cost. Whatever the
     tool starts itself, the clean copy of a commit and the push hook, is still a process of its own."""
     was, out, err, code = (os.getcwd(), sys.argv, sys.path[:], dict(os.environ), sys.dont_write_bytecode), io.StringIO(), io.StringIO(), 0
-    for name in [m for m in sys.modules if m.split(".")[0] in ("p8lib", "p8_init")]:
-        del sys.modules[name]  # the tool finds its project as it is imported, so every run imports it again
+    forget()
     os.chdir(cwd); sys.argv = [P8, *args]; os.environ.pop("P8_OFFLINE", None)
     sys.dont_write_bytecode = False  # as when the tool is its own process: compiled once, then read back on every import
     try:
@@ -30,6 +30,34 @@ def run(cwd: str, *args: str) -> "subprocess.CompletedProcess[str]":
         os.chdir(was[0]); sys.argv, sys.path[:], sys.dont_write_bytecode = was[1], was[2], was[4]
         os.environ.clear(); os.environ.update(was[3])
     return subprocess.CompletedProcess([P8, *args], code, out.getvalue(), err.getvalue())
+
+
+def stale(name: str) -> bool:
+    """Whether a module of the tool must be imported again for the next run: every module that finds the project as
+    it is imported, or imports one that does. The generated types under p8lib.types import nothing of the tool and
+    hold no state, so a run is the same with them kept, and creating their dataclasses again was a third of a run."""
+    if name.split(".")[0] not in ("p8lib", "p8_init"):
+        return False
+    return name not in KEPT or any(stale(m) for m in tool_imports(sys.modules[name]))
+
+
+def tool_imports(module: object) -> set[str]:
+    """The modules of the tool a module took names from: what its globals were defined in. A package's own
+    submodules are its children, not what it imports."""
+    me = getattr(module, "__name__", "")
+    found = {getattr(v, "__name__", "") if inspect.ismodule(v) else getattr(v, "__module__", "") for v in vars(module).values()}
+    return {m for m in found if isinstance(m, str) and m.split(".")[0] in ("p8lib", "p8_init") and m in sys.modules
+            and m != me and not m.startswith(me + ".")}
+
+
+def forget() -> None:
+    """Take out of the interpreter every module of the tool a run must import again, and its name from its package,
+    so the next run imports it as a process of its own would."""
+    for name in [m for m in sys.modules if stale(m)]:
+        del sys.modules[name]
+        parent, _, child = name.rpartition(".")
+        if parent in sys.modules and getattr(sys.modules[parent], child, None) is not None:
+            delattr(sys.modules[parent], child)
 
 
 def p8(cwd: str, *args: str, ok: bool = True) -> str:
