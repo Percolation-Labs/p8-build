@@ -833,6 +833,14 @@
    "cli"
   ],
   [
+   "tool-stories",
+   "lease"
+  ],
+  [
+   "tool-stories",
+   "board"
+  ],
+  [
    "tool-record",
    "tool-gitio"
   ],
@@ -907,6 +915,18 @@
   [
    "tool-claim",
    "tool-heliograph"
+  ],
+  [
+   "tool-claim",
+   "cli"
+  ],
+  [
+   "tool-claim",
+   "lease"
+  ],
+  [
+   "tool-claim",
+   "board"
   ],
   [
    "tool-delivery",
@@ -1059,6 +1079,26 @@
   [
    "pack",
    "tool-jurisdiction"
+  ],
+  [
+   "dynamics",
+   "git"
+  ],
+  [
+   "dynamics",
+   "jx"
+  ],
+  [
+   "dynamics",
+   "registry"
+  ],
+  [
+   "dynamics",
+   "stage"
+  ],
+  [
+   "dynamics",
+   "project"
   ]
  ],
  "things": [
@@ -1216,6 +1256,11 @@
    "id": "setting verify.on_commit",
    "owner": "tool-settings",
    "about": "read from .p8/config.json, its default and choices kept by tool-settings"
+  },
+  {
+   "id": "command p8 state-file",
+   "owner": "tool-export",
+   "about": "the one writer of the board's state.json, which p8b runs for every board commit it makes"
   }
  ],
  "edges": [
@@ -1738,6 +1783,16 @@
    "from": "tool-delivery",
    "to": "command p8b",
    "does": "write"
+  },
+  {
+   "from": "dynamics",
+   "to": "ref p8-board",
+   "does": "read"
+  },
+  {
+   "from": "cli",
+   "to": "command p8 state-file",
+   "does": "run"
   }
  ],
  "cards": [
