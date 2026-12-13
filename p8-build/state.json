@@ -11,7 +11,7 @@
    "module": "tool-claim",
    "note": "claimed; Lease gains File and Contract leases in scratch; types change needed (need filed on card.types, event.types)",
    "of": 6,
-   "reason": "the module types is held by Nix",
+   "reason": null,
    "staffed": 17.9,
    "state": "working",
    "step": 1,
@@ -26,23 +26,11 @@
   {
    "agent": "Nix",
    "card": "founding-in-one-step-never-crashes",
-   "claimed": 1797182059.784,
-   "last_sign_minutes_ago": 0.0,
    "machine": 0.5,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 10.2,
-   "minutes_left": null,
-   "module": "tool",
-   "note": "95ddbf8 verified; installed tool founded a fresh git folder with p8 init . --accept Tester, no traceback, and recorded the acceptance after modules",
-   "of": 5,
-   "reason": null,
    "staffed": 4.1,
-   "state": "working",
-   "step": 5,
-   "surface": [
-    "tool",
-    "types",
-    "tool-stories"
-   ],
+   "state": "finished",
    "worked": 9.7
   },
   {
@@ -57,15 +45,16 @@
   }
  ],
  "faults": [
-  "fault line: the card founding-in-one-step-never-crashes has been in the hands of Nix for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-command-starts-few-gits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card every-machine-check-is-seen-to-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card p8-check-fails-what-it-did-not-judge is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card settings-are-one-global-type is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 6 agents are working and this machine can serve 2. Every wall-clock figure is 6/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 4,
@@ -73,8 +62,10 @@
  },
  "open_unheld": [
   "a-command-starts-few-gits",
+  "every-machine-check-is-seen-to-fail",
   "p8-check-fails-what-it-did-not-judge",
   "reading-output-means-handling-failure",
+  "settings-are-one-global-type",
   "the-replay-fits-a-phone",
   "the-tool-judges-its-own-modules",
   "the-trunk-stage-takes-seconds",
@@ -183,7 +174,7 @@
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Oak",
@@ -333,12 +324,11 @@
  },
  "working": [
   "Cleo",
-  "Nix",
   "Rook",
   "Tia",
   "Toby",
   "Vale"
  ],
- "written": 1797182672.3,
+ "written": 1797182672.4,
  "written_at": "2026-12-13 17:24:32 UTC"
 }
