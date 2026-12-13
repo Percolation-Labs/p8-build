@@ -25,14 +25,15 @@ has "Ada at" "Ada's need is not listed"; has "Bob at" "Bob's need from the other
 r A p8 take shop/money/interface.py --agent Dex; want "p8 take stopped"
 r A p8 extend "$card" project --agent Dex --why "the arrows from store and from orders to money"; want "Dex could not take the schematic to draw the arrows"
 py "Contract for Money. The design stage writes this file. Agents read it and never change it." "from typing import Protocol" "" "" \
-  "class Money(Protocol):" '    """Sums of amounts, for every module that needs one."""' "" "    def add(self, a: int, b: int) -> int:" '        """The sum of two amounts."""' "        ..." > "$a/shop/money/interface.py"
-py "A fake Money, written from the contract." "class FakeMoney:" '    """Adds in memory."""' "" "    def add(self, a: int, b: int) -> int:" '        """The sum of two amounts."""' "        return a + b" > "$a/fakes/money.py"
-python3 - "$a/.p8/schematic.json" <<'ARROWS'
+  "class Money(Protocol):" '    """Sums of amounts, for every module that needs one."""' "" "    def add(self, a: int, b: int) -> int:" '        """The sum of two amounts."""' "        ..." > "$(copy A "$card" Dex shop/money/interface.py)"
+py "A fake Money, written from the contract." "class FakeMoney:" '    """Adds in memory."""' "" "    def add(self, a: int, b: int) -> int:" '        """The sum of two amounts."""' "        return a + b" > "$(copy A "$card" Dex fakes/money.py)"
+python3 - "$(copy A "$card" Dex .p8/schematic.json)" <<'ARROWS'
 import json, sys
 s = json.load(open(sys.argv[1]))
 s["arrows"] += [["store", "money"], ["orders", "money"]]
 json.dump(s, open(sys.argv[1], "w"), indent=2)
 ARROWS
+put A "$card" Dex
 r A p8 commit "$card" --agent Dex -m "contracts: money adds two amounts, for store and for orders
 
 One operation serves both needs. Store and orders may import the interface of money.
@@ -48,14 +49,15 @@ follow B "the second machine cannot follow the contract that landed on main"
 both; r B p8 needs --all
 [ "$(echo "$o" | grep -c answered)" = 3 ] || no "Bob's machine does not show his needs as answered after the contract landed ($(echo "$o" | grep -c answered) of 3)"
 py "The store." "from shop.money.interface import Money" "" "" "class Store:" '    """Counts its items through money."""' "" "    def __init__(self, money: Money) -> None:" "        self._money = money" "" \
-  "    def count(self) -> int:" '        """How many items are held."""' "        return self._money.add(1, 1)" "" "" "def build(money: Money) -> Store:" '    """The store, given the money it adds with."""' "    return Store(money)" > "$a/shop/store/_impl/__init__.py"
-py "Tests of the store." "from fakes.money import FakeMoney" "from tests.util import real" "" "" "def test_store_counts_through_money() -> None:" '    """STO-1: count answers the number of items held."""' '    assert real("store")(FakeMoney()).count() == 2' > "$a/tests/store/test_store.py"
+  "    def count(self) -> int:" '        """How many items are held."""' "        return self._money.add(1, 1)" "" "" "def build(money: Money) -> Store:" '    """The store, given the money it adds with."""' "    return Store(money)" > "$(copy A store Ada shop/store/_impl/__init__.py)"
+py "Tests of the store." "from fakes.money import FakeMoney" "from tests.util import real" "" "" "def test_store_counts_through_money() -> None:" '    """STO-1: count answers the number of items held."""' '    assert real("store")(FakeMoney()).count() == 2' > "$(copy A store Ada tests/store/test_store.py)"
+put A store Ada
 r A p8 commit store --agent Ada -m "store: count adds through money" --clauses STO-1; want "Ada's commit against the contract was refused"
 r A p8 test store --agent Ada; want "store does not pass against the money contract"; has "passed" "store's tests did not run"
-mkdir -p "$b/shop/orders/_impl"
 py "Orders." "from shop.money.interface import Money" "" "" "class Orders:" '    """Totals through money."""' "" "    def __init__(self, money: Money) -> None:" "        self._money = money" "" \
-  "    def total(self, a: int, b: int) -> int:" '        """The sum of two amounts."""' "        return self._money.add(a, b)" "" "" "def build(money: Money) -> Orders:" '    """Orders, given the money it adds with."""' "    return Orders(money)" > "$b/shop/orders/_impl/__init__.py"
-py "Tests of orders." "from fakes.money import FakeMoney" "from tests.util import real" "" "" "def test_orders_total_through_money() -> None:" '    """ORD-1: total answers the sum of two amounts, through money."""' '    assert real("orders")(FakeMoney()).total(2, 3) == 5' > "$b/tests/orders/test_orders.py"
+  "    def total(self, a: int, b: int) -> int:" '        """The sum of two amounts."""' "        return self._money.add(a, b)" "" "" "def build(money: Money) -> Orders:" '    """Orders, given the money it adds with."""' "    return Orders(money)" > "$(copy B orders Bob shop/orders/_impl/__init__.py)"
+py "Tests of orders." "from fakes.money import FakeMoney" "from tests.util import real" "" "" "def test_orders_total_through_money() -> None:" '    """ORD-1: total answers the sum of two amounts, through money."""' '    assert real("orders")(FakeMoney()).total(2, 3) == 5' > "$(copy B orders Bob tests/orders/test_orders.py)"
+put B orders Bob
 r B p8 commit orders --agent Bob -m "orders: total adds through money" --clauses ORD-1; want "Bob's commit against the contract was refused"
 r B p8 test orders --agent Bob; want "orders does not pass against the money contract"; has "passed" "orders' tests did not run"
 line 8 "two agents need one utility, a holder publishes one contract that answers both, and both pass against it"
@@ -101,14 +103,14 @@ r node "$T/page.js" "$b/.p8/site/index.html"
 has "title=shop " "the page does not open on this project: $o"; has " errors=0" "the page has console errors: $o"
 has " boxes=$modules " "the page draws $(echo "$o" | sed -n 's/.* boxes=\([0-9]*\) .*/\1/p') modules and the schematic has $modules"
 has " cards=$cards " "the page shows $(echo "$o" | sed -n 's/.* cards=\([0-9]*\) .*/\1/p') cards and the board has $cards"
-echo "# built once" >> "$b/shop/orders/_impl/__init__.py"
+echo "# built once" >> "$(copy B orders Bob shop/orders/_impl/__init__.py)"; put B orders Bob
 r B p8 commit orders --agent Bob -m "orders: a note after the build" --leave-unowned; want "Bob's commit after the build was refused"
 # The same in the new project of item 14, where the build ran before anything else and nobody holds the settings.
 F() { (cd "$T/first" && "$@"); }
 F git add -A >/dev/null 2>&1; F git commit -qm "design: the schematic and the contracts of first" >/dev/null 2>&1
 [ -z "$(F git ls-files .p8/book .p8/site)" ] || no "the design commit of a new project took in the build's output, $(F git ls-files .p8/book .p8/site | wc -l) files under .p8/book and .p8/site that init's .gitignore does not name"
-timed F p8 claim store --agent Ann; mkdir -p "$T/first/myapp/store/_impl"
-py "The store." "def build() -> int:" "    return 1" > "$T/first/myapp/store/_impl/__init__.py"
+timed F p8 claim store --agent Ann
+py "The store." "def build() -> int:" "    return 1" > "$(copy F store Ann myapp/store/_impl/__init__.py)"; put F store Ann
 r F p8b build; want "the second build of a new project fails"
 r F p8 commit store --agent Ann -m "store: build answers one" --clauses STO-0
 want "after p8b build a plain p8 commit in a new project is refused over the build's own output ($(echo "$o" | head -1))"
@@ -118,10 +120,10 @@ line 10 "p8b build passes, the book is rebuilt from Git history, the page opens 
 deliver B orders-note "orders keeps a note" Bob
 git clone -q "$T/origin.git" "$T/runner"; timed R p8 sync          # the one build of the trunk, on its own machine
 r R p8b build; want "the trunk build fails before any break was planted"; r R p8b mark; want "p8b mark stopped"
-change() { python3 -c "import sys; p = sys.argv[1]; was = open(p).read(); open(p, 'w').write(was.replace(sys.argv[2], sys.argv[3]))" "$b/shop/orders/_impl/__init__.py" "$1" "$2"; }
+change() { python3 -c "import sys; p = sys.argv[1]; was = open(p).read(); open(p, 'w').write(was.replace(sys.argv[2], sys.argv[3]))" "$(copy B orders Bob shop/orders/_impl/__init__.py)" "$1" "$2"; put B orders Bob; }
 change "add(a, b)" "add(a, b) - 1"
 r B p8 commit orders --agent Bob -m "orders: total takes one off" --no-verify --leave-unowned; want "the break could not be planted"
-echo "# and a harmless line" >> "$b/shop/orders/_impl/__init__.py"
+echo "# and a harmless line" >> "$(copy B orders Bob shop/orders/_impl/__init__.py)"; put B orders Bob
 r B p8 commit orders --agent Bob -m "orders: a harmless line" --no-verify --leave-unowned; want "the commit after the break was refused"
 r B p8 pr orders-break --title "ADR: orders takes one off" --body "$T/adr.md"; refused "p8 pr delivered work that was never verified"
 B git push -q origin HEAD:refs/heads/pr/orders-break >/dev/null 2>&1; land orders-break; timed B p8 follow   # so the break is pushed by hand
@@ -137,10 +139,11 @@ line 11 "a planted break is traced by the trunk build to the commit, the card an
 # 12. Caps and rules hold from the first commit: a seventh gating test on a surface and a file over the line cap are refused by the check.
 # over <file> <what it is>: the agent commits it through the tool. The commit must not stand, and both checks must refuse it.
 over() {
-  head="$(B git rev-parse HEAD)"; r B p8 commit orders --agent Bob -m "orders: $2" --leave-unowned
+  head="$(B git rev-parse HEAD)"; B p8 open orders "$1" --agent Bob >/dev/null 2>&1   # as it stands, so only the cap can refuse it
+  r B p8 commit orders --agent Bob -m "orders: $2" --leave-unowned
   [ "$head" = "$(B git rev-parse HEAD)" ] || no "p8 commit kept $2"
   r B p8 check; refused "p8 check passes $2"; r B p8b check; refused "p8b check, the gate of the build, passes $2"
-  rm -f "$b/$1"; B git reset -q
+  B p8 drop orders "$1" --agent Bob >/dev/null 2>&1; rm -f "$b/$1"; B git reset -q
   [ "$head" = "$(B git rev-parse HEAD)" ] || B p8 commit orders --agent Bob -m "orders: without $2" --leave-unowned >/dev/null 2>&1
 }
 { echo '"""Seven gating tests on one surface."""'; for i in 1 2 3 4 5 6 7; do printf '\n\ndef test_gate_%s() -> None:\n    """ORD-1: gate %s."""\n    assert True\n' "$i" "$i"; done; } > "$b/tests/orders/test_gates.py"
@@ -151,11 +154,11 @@ line 12 "a seventh gating test on a surface and a file over the line cap are bot
 
 # 13. Aging: after 50 further small commits by alternating agents, local verification is still inside the 60 second budget.
 r B p8 claim money --agent Eve; want "Eve could not claim money"
-mkdir -p "$b/shop/money/_impl"; py "Notes of money." > "$b/shop/money/_impl/notes.py"; py "Notes of orders." > "$b/shop/orders/_impl/notes.py"
+py "Notes of money." > "$(copy B money Eve shop/money/_impl/notes.py)"; py "Notes of orders." > "$(copy B orders Bob shop/orders/_impl/notes.py)"
 refusals=0; first=""; last=""
 for i in $(seq 1 50); do
   if [ $((i % 2)) -eq 1 ]; then who=Bob; mod=orders; else who=Eve; mod=money; fi
-  echo "NOTE_$i: int = $i" >> "$b/shop/$mod/_impl/notes.py"; t="$(now)"
+  echo "NOTE_$i: int = $i" >> "$(copy B "$mod" "$who" "shop/$mod/_impl/notes.py")"; put B "$mod" "$who"; t="$(now)"
   r B p8 commit "$mod" --agent "$who" -m "$mod: note $i is kept" --leave-unowned; [ "$rc" -eq 0 ] || { refusals=$((refusals + 1)); why="$(said)"; }
   [ "$i" -eq 1 ] && first="$(ms "$t" "$(now)")"; [ "$i" -eq 50 ] && last="$(ms "$t" "$(now)")"
 done
