@@ -1016,24 +1016,6 @@
    ]
   },
   {
-   "id": "lease-is-one-rule",
-   "module": "lease",
-   "title": "the lease module decides every ask for a module: an expired lease is handed over at once, a silent holder's finished card is closed, and a refusal says when the lease runs out",
-   "surface": [
-    "lease"
-   ],
-   "accept": "dune test --root core proves the three rules on the board as it stood on 13 Dec: Joss silent five hours on a committed, verified card holding ci, tool and tool-stories, Mona asking to extend into tool-stories, verdict Taken_over with Closed; a holder heard from a minute ago is Refused with the minutes left; a holder never heard from is Refused with none"
-  },
-  {
-   "id": "board-written-from-ocaml",
-   "module": "board",
-   "title": "the core writes to the board as Python does: one event per commit, a card changed only by compare-and-swap, and sync with origin",
-   "surface": [
-    "board"
-   ],
-   "accept": "in a scratch repository with a bare origin and two clones, an event written by Board.record in one clone and an event written by ./p8 in the other both reach origin after sync, ./p8 board reads both, two writers racing write_card on one card produce exactly one winner, and no working file, index or checkout is touched"
-  },
-  {
    "id": "claim-and-extend-through-the-core",
    "module": "cli",
    "title": "p8 claim and p8 extend ask the core for the lease decision and the board write, so a quiet holder gives up what it held on either path",
@@ -1042,6 +1024,15 @@
     "tool-claim"
    ],
    "accept": "two clones of a scratch project with a bare origin: agent A claims a card holding module m, commits and is recorded verified, then is silent past flow.lease_minutes; agent B on the other clone runs p8 extend into m and is granted at once with no second ask, A's card shows done on both clones after sync, and a refusal while A is still heard from prints the minutes until A's lease runs out"
+  },
+  {
+   "id": "ocaml-standards",
+   "module": "skills",
+   "title": "the OCaml pack says in a few strong rules how core code is written, and every core module is judged against them",
+   "surface": [
+    "skills"
+   ],
+   "accept": "skills/packs/ocaml.md holds the rules, skills/code-quality.md points to it, and every core module that breaks a rule has a need recorded on it naming the rule and the place, so the coordinator can cut the fixes"
   }
  ]
 }
