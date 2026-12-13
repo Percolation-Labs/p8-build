@@ -16,7 +16,8 @@
    "state": "working",
    "step": null,
    "surface": [
-    "tool-delivery"
+    "tool-delivery",
+    "tool-claim"
    ],
    "worked": 0.0
   },
@@ -24,7 +25,7 @@
    "agent": "Joss",
    "card": "card-seven-says-after",
    "claimed": 1797160061.608,
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.3,
    "machine": 0.0,
    "minutes_in_hand": 0.5,
    "minutes_left": null,
@@ -45,7 +46,7 @@
    "agent": "coord",
    "card": "the-manifesto-owns-what-ends-and-what-proves",
    "claimed": 1797159280.325,
-   "last_sign_minutes_ago": 11.1,
+   "last_sign_minutes_ago": 11.2,
    "machine": 1.4,
    "minutes_in_hand": 13.5,
    "minutes_left": null,
@@ -59,7 +60,7 @@
    "surface": [
     "contracts"
    ],
-   "worked": 12.0
+   "worked": 12.1
   },
   {
    "agent": "Lars",
@@ -90,10 +91,9 @@
   "fault line: the card mac-acceptance is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card the-board-has-a-cap is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card where-the-macos-minutes-go is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 5 needs on no named file, in no module, unclaimed for 1161 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
+  "fault line: 5 needs on no named file, in no module, unclaimed for 1162 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/contracts/philosophy.md, held by coord on card the-manifesto-owns-what-ends-and-what-proves, unclaimed for 759 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/rules.json, in the module process, which nobody holds, unclaimed for 1057 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 3 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 963 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
@@ -102,9 +102,9 @@
   "fault line: 1 need on tools/p8_founding.py, held by Joss on card card-seven-says-after, unclaimed for 764 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 1 need on tools/p8_init.py, held by Joss on card card-seven-says-after, unclaimed for 731 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 720 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 970 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 714 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 731 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Kit on card a-refusal-says-whose-fault, unclaimed for 970 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Kit on card a-refusal-says-whose-fault, unclaimed for 714 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 732 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Kit on card a-refusal-says-whose-fault, unclaimed for 875 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Kit on card a-refusal-says-whose-fault, unclaimed for 753 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 728 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
@@ -139,6 +139,6 @@
   "Joss",
   "Kit"
  ],
- "written": 1797160088.9,
- "written_at": "2026-12-13 11:08:08 UTC"
+ "written": 1797160091.4,
+ "written_at": "2026-12-13 11:08:11 UTC"
 }

@@ -1,5 +1,8 @@
 {
  "accept": "an agent whose commit meets a red trunk is told so and not blamed (49, 50, 52, 75)",
+ "extended": [
+  "tool-claim"
+ ],
  "handed_back": {
   "by": "Kit",
   "held_by": "Kit",
@@ -14,7 +17,8 @@
  "owner": "Kit",
  "status": "doing",
  "surface": [
-  "tool-delivery"
+  "tool-delivery",
+  "tool-claim"
  ],
  "title": "p8 commit says when the trunk was already red, records its verification on its own card and prints only what matters"
 }
