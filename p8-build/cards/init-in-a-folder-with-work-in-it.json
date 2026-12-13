@@ -1,11 +1,15 @@
 {
  "accept": "A person runs p8 init in a folder that already holds their work and their files and nested repositories stay out of the project's history",
+ "extended": [
+  "tool-stories"
+ ],
  "id": "init-in-a-folder-with-work-in-it",
  "module": "tool",
  "owner": "Joss",
  "status": "doing",
  "surface": [
-  "tool"
+  "tool",
+  "tool-stories"
  ],
  "title": "p8 init never takes files it did not write into the first commit"
 }
