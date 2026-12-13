@@ -1,10 +1,11 @@
 """What a change can break: the tests a commit or a delivery owes, read from the schematic, and the results that
 already stand on the same content, so nothing is run twice on what it already passed on.
 
-A test sits in a module's home. A change can break the tests of the modules it touches, and the tests of the modules
-one arrow away that use them, a story among them when its module is drawn with an arrow to what it runs. Under
+A test sits in a module's home, and a story says on its first line the modules whose clauses it proves (# covers:
+..., p8lib.check.stories), which the trace of its runs holds it to. A change owes the tests of the modules it
+touches and the stories that declare them, and at a delivery those of the modules one arrow away that use them. Under
 verify.mode surface a commit owes the first, so it takes seconds, and a delivery owes both; lucky owes less and strict
-owes every command of verify.commands. What a test ran on is itself, the files beside and above it that are not tests, and every file of the modules reachable by the arrows from its own module and from the module of the
+owes every command of verify.commands. What a test ran on is itself, the files beside and above it that are not tests, and every file of the modules reachable by the arrows from its own module, from the modules it declares and from the module of the
 tool's entry. Same content, same result: it is not run again. The trunk build runs everything and is the net.
 """
 from __future__ import annotations
@@ -12,7 +13,8 @@ from __future__ import annotations
 import hashlib, json, os
 from dataclasses import dataclass
 
-from p8lib.gitio import ENTRY, Json, P8DIR, TOP, git, local, tip
+from p8lib.gitio import ENTRY, Json, OBJECTS, P8DIR, TOP, git, local, tip
+from p8lib.check.stories import covers
 from p8lib.jurisdiction import owners, schematic_at
 from p8lib.delivery.core import CORE
 
@@ -88,26 +90,36 @@ def entry_module(module_of: dict[str, str]) -> str | None:
     """The module that holds the tool's entry, which every story runs through. None when the tool is not here."""
     return module_of.get(local(os.path.relpath(os.path.realpath(ENTRY), TOP).replace(os.sep, "/")) or "")
 
-def owes(test: str, module: str, reach: set[str], moved: set[str], files: dict[str, str]) -> bool:
-    """Whether a test is owed: its module is reached, or the change touched the test or what it loads with it."""
-    return (module in reach or bool(moved & {test, *support_of(test, files)}))
+def owes(test: str, module: str, reach: set[str], moved: set[str], files: dict[str, str], declared: set[str]) -> bool:
+    """Whether a test is owed: its module or one it declares is reached, or the change touched the test or what it
+    loads with it."""
+    return module in reach or bool(declared & reach) or bool(moved & {test, *support_of(test, files)})
 
-def plan_for(reach: set[str], moved: set[str], files: dict[str, str], s: Json, known: dict[str, str]) -> Plan:
-    """Pure: the tests of the modules reached and of the files moved, split into those to run and those that passed
-    already on the content they would run on now."""
+def plan_for(reach: set[str], moved: set[str], files: dict[str, str], s: Json, known: dict[str, str], declared: dict[str, set[str]]) -> Plan:
+    """Pure: the tests of the modules reached, the stories that declare them and the tests of the files moved, split
+    into those to run and those that passed already on the content they would run on now. declared is what each
+    story's first line names."""
     mods, arrows = s.get("modules", []), s.get("arrows", [])
     module_of = owner_of(list(files), mods)
     homes = {p: m for p in files if is_test(p) for m in [home_of(p, mods)] if m}
-    tests = sorted(p for p, m in homes.items() if owes(p, m, reach, moved, files))
+    tests = sorted(p for p, m in homes.items() if owes(p, m, reach, moved, files, declared.get(p, set())))
     entry = {e for e in [entry_module(module_of)] if e}
-    keys = {t: key_of(t, files, module_of, reach_of(arrows, {homes[t], module_of.get(t, homes[t])} | entry)) for t in tests}
+    keys = {t: key_of(t, files, module_of, reach_of(arrows, {homes[t], module_of.get(t, homes[t])} | entry | declared.get(t, set()))) for t in tests}
     return Plan([t for t in tests if keys[t] not in known], [t for t in tests if keys[t] in known], keys, sorted(reach))
 
-def decide(mode: str, tier: str, changed: list[str], files: dict[str, str], s: Json, known: dict[str, str]) -> Plan:
+def decide(mode: str, tier: str, changed: list[str], files: dict[str, str], s: Json, known: dict[str, str], declared: dict[str, set[str]]) -> Plan:
     """Pure: the plan for a change, given the files of the commit with their content names, the paths the change
-    touched, the schematic it was made under and the keys tests already passed on."""
+    touched, the schematic it was made under, the keys tests already passed on and what each story declares."""
     reach = owed(mode, tier, set(owner_of(changed, s.get("modules", [])).values()), s.get("arrows", []))
-    return plan_for(reach, set() if (mode, tier) == ("lucky", "commit") else set(changed), files, s, known)
+    return plan_for(reach, set() if (mode, tier) == ("lucky", "commit") else set(changed), files, s, known, declared)
+
+def declared_in(files: dict[str, str]) -> dict[str, set[str]]:
+    """What each test file of a commit declares on its first line, read from the objects by their content names."""
+    out: dict[str, set[str]] = {}
+    for test in (p for p in files if is_test(p)):
+        found = OBJECTS.read(files[test])
+        out[test] = covers(found[2].decode(errors="replace")) if found else set()
+    return out
 
 def files_at(commit: str) -> dict[str, str]:
     """Every file of the project a commit holds, as a path from the project root, with the name of its content."""
@@ -154,7 +166,8 @@ def base_of(tier: str, head: str) -> str | None:
 
 def planned(mode: str, tier: str, head: str) -> Plan:
     """The plan for one commit at one tier, read from Git: what it touched, under the schematic it was made with."""
-    return decide(mode, tier, changed_between(base_of(tier, head), head), files_at(head), schematic_at(head) or {}, passed_here())
+    files = files_at(head)
+    return decide(mode, tier, changed_between(base_of(tier, head), head), files, schematic_at(head) or {}, passed_here(), declared_in(files))
 
 def told(plan: Plan, summary: str) -> str:
     """What a run says once it is planned: how many tests ran and what they said, how many stood already, and for
@@ -164,7 +177,10 @@ def told(plan: Plan, summary: str) -> str:
 
 def standing(module: str, head: str) -> str | None:
     """What the tests of one module said when they last passed here, on exactly the content they would run on at
-    this commit. None when one of them would run again, or the module has no tests of its own."""
-    known = passed_here()
-    plan = plan_for({module}, set(), files_at(head), schematic_at(head) or {}, known)
-    return known[plan.keys[plan.known[0]]] if plan.known and not plan.tests else None
+    this commit. None when one of them would run again, or the module has no tests of its own. A story elsewhere
+    that declares the module is not one of its tests."""
+    known, files, s = passed_here(), files_at(head), schematic_at(head) or {}
+    plan = plan_for({module}, set(), files, s, known, declared_in(files))
+    own = [t for t in plan.known + plan.tests if home_of(t, s.get("modules", [])) == module]
+    kept = [t for t in own if t in plan.known]
+    return known[plan.keys[kept[0]]] if kept and kept == own else None
