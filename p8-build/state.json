@@ -27,7 +27,7 @@
    "claimed": 1797198534.628,
    "last_sign_minutes_ago": 0.8,
    "machine": 0.6,
-   "minutes_in_hand": 9.6,
+   "minutes_in_hand": 9.7,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "baseline S5 S6 S21 S23-S27 on 02b02df under heavy lock",
@@ -45,7 +45,7 @@
     "tool-cli",
     "types"
    ],
-   "worked": 9.0
+   "worked": 9.1
   }
  ],
  "faults": [
@@ -64,7 +64,7 @@
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 1 need on .p8/config.json, in the module process, which nobody holds, unclaimed for 225 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
+  "fault line: 1 need on .p8/config.json, in the module process, which nobody holds, unclaimed for 226 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 201 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card contract-deltas-with-stubs (Pell) works, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card contract-deltas-with-stubs (Pell) works, unclaimed for 263 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
@@ -133,7 +133,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 276.0,
+   "last_sign_minutes_ago": 276.1,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -172,7 +172,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 511.4,
+   "last_sign_minutes_ago": 511.5,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -198,7 +198,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 346.5,
+   "last_sign_minutes_ago": 346.6,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -313,7 +313,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 470.3,
+   "last_sign_minutes_ago": 470.4,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -324,7 +324,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 285.4,
+   "last_sign_minutes_ago": 285.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -387,7 +387,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 437.9,
+   "last_sign_minutes_ago": 438.0,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -405,6 +405,6 @@
   "Pell",
   "Rook"
  ],
- "written": 1797199111.6,
- "written_at": "2026-12-13 21:58:31 UTC"
+ "written": 1797199113.7,
+ "written_at": "2026-12-13 21:58:33 UTC"
 }
