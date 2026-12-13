@@ -977,12 +977,17 @@
    "accept": "the site stage of a project with 320 cards takes about a second and not 18 (38)"
   },
   {
-   "id": "the-readme-names-what-the-schematic-holds",
+   "id": "a-message-wakes-its-coordinator",
    "module": "process",
-   "title": "the README says which cards the schematic holds",
+   "title": "a message written to the board from any machine wakes the coordinator it is for",
    "surface": [
-    "process"
-   ]
+    "process",
+    "core",
+    "cli",
+    "git",
+    "skills"
+   ],
+   "accept": "a message written to origin from another clone is printed by p8b watch within its interval, a receipt for it is on the board, and one written while nothing listened is handed over at the next start"
   }
  ]
 }
