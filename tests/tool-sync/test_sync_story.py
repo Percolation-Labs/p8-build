@@ -1,3 +1,4 @@
+# covers: tool-sync, tool-gitio
 """Story of the sync module: one board shared through origin."""
 import socket, subprocess, sys
 

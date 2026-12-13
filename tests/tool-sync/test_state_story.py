@@ -1,3 +1,4 @@
+# covers: tool-sync, tool-export, tool-record
 """Stories of the state file: the whole live state of a project in one file on the board, read with one fetch."""
 import json, os, subprocess, sys
 
@@ -44,7 +45,8 @@ def test_one_fetch_reads_who_is_working(tmp_path):
 
 def test_an_agent_is_working_blocked_or_a_fault(tmp_path):
     """STATE-2: the holder of a card reads as working, as blocked on what it named, or as a fault line when nothing was
-    heard from it. Events made apart on two machines both survive a sync, and a card with fields missing still reads."""
+    heard from it. Events made apart on two machines both survive a sync, and a card with its optional fields missing and
+    no module in its surface, as a card from before surfaces is kept, still reads."""
     a, origin, b = designed(tmp_path, "store,orders", origin=True), str(tmp_path / "origin.git"), str(tmp_path / "b")
     p8(a, "sync")
     git(str(tmp_path), "clone", "-q", origin, b)
@@ -53,7 +55,7 @@ def test_an_agent_is_working_blocked_or_a_fault(tmp_path):
         assert subprocess.run([sys.executable, P8, "claim", card, "--agent", who], cwd=where, env=dict(ENV, P8_OFFLINE="1"), capture_output=True).returncode == 0
     p8(a, "sync")
     assert "dropped" not in p8(b, "sync")
-    blob = subprocess.run(["git", "hash-object", "-w", "--stdin"], cwd=b, input='{"status": "doing", "owner": "Old"}\n', capture_output=True, text=True).stdout.strip()
+    blob = subprocess.run(["git", "hash-object", "-w", "--stdin"], cwd=b, input='{"id": "old", "module": "store", "owner": "Old", "status": "doing", "surface": [], "title": "a card from before"}\n', capture_output=True, text=True).stdout.strip()
     idx = str(tmp_path / "idx")
     out(b, "read-tree", "p8-board", GIT_INDEX_FILE=idx); out(b, "update-index", "--add", "--cacheinfo", "100644,%s,a/cards/old.json" % blob, GIT_INDEX_FILE=idx)
     old = out(b, "-c", "user.name=x", "-c", "user.email=x@x", "commit-tree", out(b, "write-tree", GIT_INDEX_FILE=idx), "-p", "p8-board", "-m", "a card from before")
