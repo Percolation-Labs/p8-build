@@ -4,7 +4,7 @@
    "agent": "Vik",
    "card": "delivery-stories-cost-less",
    "claimed": 1797171519.55,
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 1.1,
    "machine": 0.6,
    "minutes_in_hand": 3.3,
    "minutes_left": null,
@@ -24,7 +24,7 @@
    "agent": "Wes",
    "card": "the-record-comes-first",
    "machine": 0.7,
-   "minutes_ago": 0.2,
+   "minutes_ago": 0.3,
    "minutes_in_hand": 12.7,
    "staffed": 0.4,
    "state": "finished",
@@ -84,7 +84,7 @@
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 908 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, which nobody holds, unclaimed for 37 minutes, past the 10 of flow.card_minutes. Asked by Sky. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 925 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/__init__.py, held by Vik on card delivery-stories-cost-less, unclaimed for 131 minutes, past the 10 of flow.card_minutes. Asked by Kai, Rook, Sky. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/__init__.py, held by Vik on card delivery-stories-cost-less, unclaimed for 132 minutes, past the 10 of flow.card_minutes. Asked by Kai, Rook, Sky. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Vik on card delivery-stories-cost-less, unclaimed for 197 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Vik on card delivery-stories-cost-less, unclaimed for 946 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 67 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
@@ -96,7 +96,7 @@
  ],
  "needs_unclaimed": {
   "count": 72,
-  "oldest_minutes": 957.9
+  "oldest_minutes": 958.0
  },
  "open_unheld": [
   "installed-p8-claims",
@@ -115,7 +115,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 38.2,
+   "last_sign_minutes_ago": 38.3,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -128,7 +128,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 62.4,
+   "last_sign_minutes_ago": 62.5,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -141,7 +141,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 54.8,
+   "last_sign_minutes_ago": 54.9,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -154,7 +154,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 88.9,
+   "last_sign_minutes_ago": 89.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -180,7 +180,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 65.0,
+   "last_sign_minutes_ago": 65.1,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -217,7 +217,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 13.7,
+   "last_sign_minutes_ago": 13.8,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -243,7 +243,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 1.1,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -267,7 +267,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 9.1,
+   "last_sign_minutes_ago": 9.2,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -286,6 +286,6 @@
   "Vik",
   "Yan"
  ],
- "written": 1797171716.2,
- "written_at": "2026-12-13 14:21:56 UTC"
+ "written": 1797171719.3,
+ "written_at": "2026-12-13 14:21:59 UTC"
 }
