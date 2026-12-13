@@ -1,8 +1,9 @@
-(** Waits beside the repository for messages on the board and hands each over as it arrives.
+(** Waits beside the repository for messages on the board and hands each over as it arrives. Who answers to
+    [coordinator] is also told of an open card that nobody took in time.
 
     A message is a commit on [p8-board], so anyone who can push to origin can write one, from any machine. This asks
-    origin where the board is, which is one small question, and fetches only when it moved. It keeps nothing in
-    memory between two looks: the last commit it handed over is a ref of this clone. *)
+    origin where the board is, which is one small question, and fetches only when it moved. What has to
+    outlast it is two refs of this clone: the last commit it handed over, and the idle cards it told of. *)
 
 type t
 
@@ -18,10 +19,19 @@ val wanted : string list -> Git.event -> bool
 val line : Git.event -> string
 (** Pure. A message on one line, whatever its text holds. *)
 
-val look : t -> (string -> unit) -> (int, string) result
+val idle : drawn:string list -> Jx.t list -> string list
+(** Pure. Which cards of a board wait for an agent, as the fault lines of [p8 board] count them: open, with no module
+    that a card in play holds, and not a founding card whose turn has not come. [drawn] is the cards of the schematic
+    in order, which says what the founding cards are. *)
+
+val look : ?now:float -> t -> (string -> unit) -> (int, string) result
 (** Hand over, through the function given, every message since the last look, the oldest first, and answer each with a
     receipt on the board. How many there were. The first look of a name that never listened here only marks the place
-    to start from. A message counts as handed over once the function returned, so one that was cut off comes again. *)
+    to start from. A message counts as handed over once the function returned, so one that was cut off comes again.
+
+    After the messages, who answers to [coordinator] gets one line for each idle card that has been open for longer
+    than [flow.card_minutes] at [now], also at the first look and when the board did not move. A card is told of once
+    for each time it became open, whoever starts the listener again, and telling writes nothing to the board. *)
 
 val run : t -> every:float -> once:bool -> int
 (** Look until stopped, every so many seconds, and print what comes: the exit code. With [once] it ends after the
