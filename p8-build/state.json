@@ -31,22 +31,22 @@
     "process",
     "scenario"
    ],
-   "worked": 36.7
+   "worked": 36.8
   },
   {
    "agent": "Wren",
    "card": "cut-queues-on-contract-overlap",
    "claimed": 1797191672.535,
-   "last_sign_minutes_ago": 1.4,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
    "minutes_in_hand": 49.1,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "edits re-applied on M6; running claim/state stories",
    "of": 4,
-   "reason": "its need on tools/p8lib/delivery/scratch.py is unanswered",
+   "reason": "the contract of tool-claim is held by Moss",
    "staffed": 0.1,
-   "state": "working",
+   "state": "blocked",
    "step": 3,
    "surface": [
     "tool-claim",
@@ -63,7 +63,7 @@
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/config.json, in the module process, where card a-quiet-holder-is-stopped (Moss) works, unclaimed for 151 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
-  "fault line: 1 need on .p8/schematic.json, in the module process, where card a-quiet-holder-is-stopped (Moss) works, unclaimed for 126 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/schematic.json, in the module process, where card a-quiet-holder-is-stopped (Moss) works, unclaimed for 127 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card a-quiet-holder-is-stopped (Moss) works, unclaimed for 188 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card a-quiet-holder-is-stopped (Moss) works, unclaimed for 154 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 31 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
@@ -117,7 +117,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 201.1,
+   "last_sign_minutes_ago": 201.2,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -130,7 +130,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 444.1,
+   "last_sign_minutes_ago": 444.2,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -143,7 +143,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 436.5,
+   "last_sign_minutes_ago": 436.6,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -156,7 +156,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 470.6,
+   "last_sign_minutes_ago": 470.7,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -182,7 +182,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 271.6,
+   "last_sign_minutes_ago": 271.7,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -234,7 +234,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 446.7,
+   "last_sign_minutes_ago": 446.8,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -284,7 +284,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 395.4,
+   "last_sign_minutes_ago": 395.5,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -295,7 +295,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 210.5,
+   "last_sign_minutes_ago": 210.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -319,7 +319,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 67.2,
+   "last_sign_minutes_ago": 67.3,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -358,11 +358,11 @@
    "cards": [
     "cut-queues-on-contract-overlap"
    ],
-   "last_sign_minutes_ago": 1.4,
-   "reason": null,
+   "last_sign_minutes_ago": 0.0,
+   "reason": "the contract of tool-claim is held by Moss",
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "blocked"
   },
   {
    "agent": "Yan",
@@ -371,7 +371,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 363.0,
+   "last_sign_minutes_ago": 363.1,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -385,9 +385,8 @@
   "subject": "card: liveness (ADR M6): a holder quiet past flow.quiet_minutes (10) is stopped and its leases free; every p8 command is a sign, p8 commit, verify, pr and follow beat every 45 s while they run, as does a p8b stage given --agent and --card, and a long think is covered by a declared step"
  },
  "working": [
-  "Moss",
-  "Wren"
+  "Moss"
  ],
- "written": 1797194618.0,
- "written_at": "2026-12-13 20:43:37 UTC"
+ "written": 1797194620.2,
+ "written_at": "2026-12-13 20:43:40 UTC"
 }
