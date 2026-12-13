@@ -1089,6 +1089,15 @@
     "git"
    ],
    "accept": "every caller of Git in core builds and its tests pass unchanged in behaviour; Vee's need on core/src/git/git.ml is answered; a log that Git fails to read is reported as an error by the stage that asked, shown by a test that points a stage at a broken repository"
+  },
+  {
+   "id": "caps-judge-ocaml",
+   "module": "tool-check",
+   "title": "p8 check measures OCaml functions against the 40-line and 10-branch caps, as it does Python's",
+   "surface": [
+    "tool-check"
+   ],
+   "accept": "a scratch OCaml function of 41 lines, and one of 11 branches, are each named by p8 check with file and function; the core as it stands passes or every breach is named"
   }
  ]
 }
