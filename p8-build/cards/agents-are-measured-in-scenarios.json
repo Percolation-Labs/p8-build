@@ -1,7 +1,9 @@
 {
  "accept": "p8b scenarios runs any scenario of the catalogue on today's tool and writes its metrics; the baseline table of all 27 is in the ADR from a real run; the core set S1 S2 S4 S5 S11 S13 runs on every trunk build in under two minutes; each invariant is seen to fail on a deliberately broken run",
  "contract": [
-  "scenario"
+  "scenario",
+  "tool-gitio",
+  "tool-sync"
  ],
  "extended": [
   "clock",
