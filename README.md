@@ -78,7 +78,7 @@ The acceptance story for P8 Build itself runs from the top: `python3 -m pytest t
 
 ## A project
 
-- `.p8/schematic.json` is the source. It names the package, the modules, the arrows between them and the cards still to be done. Finished cards are on the board, `p8 board --all`, and in the book.
+- `.p8/schematic.json` is the source. It names the package, the modules, the arrows between them and the cards still to be done. Beside the arrows it draws the rest of the topology: `things`, each shared thing with the one module that owns it (`{"id": "ref p8-board", "owner": "board"}`), and `edges`, a module that reads, writes or runs a thing (`{"from": "tool-record", "to": "ref p8-board", "does": "write"}`) or hands another module a value of a global type (`{"from": "tool-record", "to": "board", "carries": "type Card"}`). An arrow is still a plain import. Finished cards are on the board, `p8 board --all`, and in the book.
 - `.p8/config.json` sets the testing mode and the cap on tests for each surface.
 - `<package>/<module>/interface.py` is a contract. `<package>/<module>/_impl/` is a box that one agent builds.
 - `fakes/` holds in-memory fakes written from the contracts.

@@ -1,7 +1,7 @@
 {
  "name": "p8-build",
  "package": "tools",
- "about": "The schematic of P8 Build itself. NO PATTERNS. Every tracked file belongs to exactly one module, by an exact rule: the module lists the file by its full path, or the file sits under one of the module's home folders, deepest folder first. A card names the modules it works on and its box is those modules. No wildcard is written anywhere.",
+ "about": "The schematic of P8 Build itself. NO PATTERNS. Every tracked file belongs to exactly one module, by an exact rule: the module lists the file by its full path, or the file sits under one of the module's home folders, deepest folder first. A card names the modules it works on and its box is those modules. No wildcard is written anywhere. The topology is three lists. arrows: [from, to], a module that imports or runs the code of another. things: every shared thing that crosses a module's boundary, each with exactly one owner module, named by what it is and its name: type, ref, file, setting, env or command (\"ref p8-board\", \"type Event\"). edges: {from, to, does} for a module that reads, writes or runs a thing, and {from, to, carries} for a flow, where one module hands another a value of a global type. A global type is defined once, in the types module, and every side uses code generated from it. Culture (style, format, toolchain) is not drawn: the manifesto imposes it. Dynamics (order, lifecycles, leases, timeouts) are claims about this topology checked against the board's trace.",
  "status": "draft, not signed off",
  "modules": [
   {
@@ -511,6 +511,32 @@
     "tests"
    ],
    "files": []
+  },
+  {
+   "id": "types",
+   "name": "Types",
+   "layer": "utility",
+   "tier": null,
+   "prefix": "TYP",
+   "homes": [
+    "core/types",
+    "core/src/types",
+    "core/test/types",
+    "tools/p8lib/types"
+   ],
+   "files": []
+  },
+  {
+   "id": "dynamics",
+   "name": "Dynamics",
+   "layer": "domain",
+   "tier": null,
+   "prefix": "DYN",
+   "homes": [
+    "core/src/dynamics",
+    "core/test/dynamics"
+   ],
+   "files": []
   }
  ],
  "arrows": [
@@ -958,6 +984,25 @@
    "cli",
    "board"
   ]
+ ],
+ "things": [
+  {
+   "id": "type Card",
+   "owner": "types",
+   "about": "one card as the board keeps it, one file per card on p8-board"
+  },
+  {
+   "id": "type Event",
+   "owner": "types",
+   "about": "one message on the board, one commit per message on p8-board, in order"
+  }
+ ],
+ "edges": [
+  {
+   "from": "dynamics",
+   "to": "type Event",
+   "does": "read"
+  }
  ],
  "cards": [
   {
