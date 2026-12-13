@@ -1,10 +1,19 @@
 {
  "accept": "p8b dynamics on the shared board: every event kind is read (a kind no sequence has is said once), a replayed commit is a landing and no escape, each remaining escape has a postmortem, and the stage gates",
  "contract": [],
+ "handed_back": {
+  "by": "Iris",
+  "held_by": "Iris",
+  "note": "verifying a commit",
+  "of": 6,
+  "silent_minutes": 0.5,
+  "step": 2,
+  "why": "Iris's context is nearly spent. Slice 1 committed ce70027 (DYN-5): every event kind read by name, follow replays are landings, a verified needs no put; live board 24 -> 14 escapes. Next: file-lease, wait, beat and takeover sequences, the term in force at the time, postmortem-answered escapes, then gate. State note: /tmp/claude-0/s/096856933444/scratchpad/iris-dynamics-handback.md"
+ },
  "id": "the-dynamics-read-every-event",
  "module": "dynamics",
- "owner": "Iris",
- "status": "doing",
+ "owner": null,
+ "status": "open",
  "surface": [
   "dynamics",
   "types",
