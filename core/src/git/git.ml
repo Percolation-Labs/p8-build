@@ -35,6 +35,14 @@ let one_line dir args =
 
 let toplevel dir = one_line dir [ "rev-parse"; "--show-toplevel" ]
 let git_dir dir = one_line dir [ "rev-parse"; "--absolute-git-dir" ]
+
+type place = { top : string; git_dir : string }
+
+let place dir =
+  let* both = one_line dir [ "rev-parse"; "--show-toplevel"; "--absolute-git-dir" ] in
+  match String.split_on_char '\n' both with
+  | [ top; git_dir ] -> Ok { top; git_dir }
+  | _ -> Error ("git rev-parse --show-toplevel --absolute-git-dir in " ^ dir ^ " gave not two lines: " ^ both)
 let head dir = Result.to_option (one_line dir [ "rev-parse"; "--short"; "HEAD" ])
 let log_format = "--format=%H%x1f%an%x1f%at%x1f%B%x1e"
 
@@ -174,4 +182,5 @@ let read_events ?(branch = "p8-board") dir ~project =
   let* found = lookup_ref dir branch in
   match found with None -> Ok [] | Some r -> Result.map (events_of ~project) (log dir r)
 
+let events_at dir ~project tip = Result.map (events_of ~project) (log dir tip)
 let events_since dir ~project ~since rev = Result.map (events_of ~project) (log dir (since ^ ".." ^ rev))

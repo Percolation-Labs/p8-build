@@ -59,6 +59,12 @@ val toplevel : string -> (string, string) result
 val git_dir : string -> (string, string) result
 (** The absolute git dir of the repository holding the given folder. *)
 
+type place = { top : string; git_dir : string }
+(** Where the repository holding a folder is: its top folder and its absolute Git folder. *)
+
+val place : string -> (place, string) result
+(** Both of {!toplevel} and {!git_dir} from one start of Git. *)
+
 val head : string -> string option
 (** Short hash of HEAD. *)
 
@@ -109,6 +115,11 @@ val read_events : ?branch:string -> string -> project:string -> (event list, str
 (** Events for one project on a branch that holds one event per commit, oldest first. The branch is the
     board, [p8-board], unless another is named. Empty when the branch does not exist; an error when Git cannot say
     whether it does, or cannot read its history. A commit whose body is not an event is not one of them. *)
+
+val events_at : string -> project:string -> string -> (event list, string) result
+(** [events_at dir ~project tip]: the events of the commit [tip] and all before it, oldest first, as {!read_events}
+    reads a branch; for a caller that already read the tip, so no Git is started to look the branch up. An error
+    when Git cannot read the history. *)
 
 val events_since : string -> project:string -> since:string -> string -> (event list, string) result
 (** [events_since dir ~project ~since rev]: the events [rev] has and [since] has not, oldest first. An error when Git

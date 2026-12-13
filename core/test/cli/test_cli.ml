@@ -52,7 +52,48 @@ let refusal_tests () =
   check "flow.lease_minutes is read, 25 when it is not a positive whole number"
     (Asking.term (`Assoc [ ("flow", `Assoc [ ("lease_minutes", `Int 1) ]) ]) = 1 && Asking.term (`Assoc []) = 25)
 
+(* A project in a scratch repository with one open card, its origin at [url]: the folder. *)
+let project_at url =
+  let root = Filename.temp_file "p8b-ground" "" in
+  Sys.remove root;
+  Proc.mkdir_p (Filename.concat root ".p8");
+  Proc.write_file (Filename.concat root ".p8/schematic.json") schematic_text;
+  let git args = ignore (Proc.run "git" ([ "-C"; root; "-c"; "user.name=t"; "-c"; "user.email=t@t" ] @ args)) in
+  List.iter git [ [ "init"; "-q" ]; [ "add"; "-A" ]; [ "commit"; "-q"; "-m"; "design" ]; [ "remote"; "add"; "origin"; url ] ];
+  let card : Card_types.card =
+    { id = "stock"; module_ = "stock"; title = "Build stock"; accept = None; owner = None; status = Open; surface = [ "stock" ]; extended = None;
+      handed_back = None; closed_by = None; opened_for = None; resumed = None; waits_on = None; waits_why = None; box = None; do_ = None;
+      rule = None; no_commit = None }
+  in
+  let opened = { Board.author = "p8"; body = Event_types.Note { agent = "p8"; text = ""; to_ = None; card = None }; say = "stock opened" } in
+  ignore (Board.write_card root ~project:"shop" ~blob:None card opened);
+  root
+
+(* What a claim prints, from a child whose standard output is a file, with its exit status. *)
+let claimed root =
+  let out = Filename.temp_file "p8b-said" "" in
+  match Unix.fork () with
+  | 0 ->
+      Unix.dup2 (Unix.openfile out [ Unix.O_WRONLY ] 0) Unix.stdout;
+      let code = match Project.load root with Ok p -> Asking.run p (Result.get_ok (Asking.parse [ "claim"; "stock"; "--agent"; "Ida" ]) |> snd) | Error _ -> 9 in
+      flush stdout;
+      Unix._exit code
+  | pid ->
+      let status = snd (Unix.waitpid [] pid) in
+      (status, Proc.read_file out)
+
+let ground_tests () =
+  Unix.putenv "P8_OFFLINE" "";
+  let origin = Filename.temp_file "p8b-origin" "" in
+  Sys.remove origin;
+  ignore (Proc.run "git" [ "init"; "-q"; "--bare"; origin ]);
+  let lost, alone = claimed (project_at (origin ^ "-nowhere")) and reached, shared = claimed (project_at origin) in
+  check "CLI-4 a lease decided on a board that missed origin says so in its verdict, and one decided on origin's says nothing of it"
+    (lost = Unix.WEXITED 0 && has "claimed stock." alone && has "decided on this clone's board alone" alone && has "could not reach origin" alone
+    && reached = Unix.WEXITED 0 && has "claimed stock." shared && not (has "board alone" shared) && not (has "not yet on origin" shared))
+
 let () =
   cli_tests ();
   refusal_tests ();
+  ground_tests ();
   finish ()
