@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import re
 
-from p8lib.gitio import ZERO
+from p8lib.gitio import ZERO, git
+from p8lib.delivery.tracing import trace
 from p8lib.delivery.verifying import Verdict, clean_copy_verdict
 
 NAMED = re.compile(r"^(?:FAILED|ERROR) (\S+)", re.M)  # how pytest names a test that did not pass, in its last lines
@@ -24,6 +25,19 @@ def compared(was: Verdict, v: Verdict) -> str:
         return "fails too, and these fail only with yours: " + ", ".join(sorted(now - before))
     return "fails the same way, so your work is not what broke it"
 
+def traced(tests: list[str]) -> None:
+    """Trace the red trunk to the commit that broke these tests, from the trunk origin last showed, and record it as
+    a break found here, which the watchdog counts as an escape. A trace that names nobody says why and records
+    nothing; it never stops the refusal it is part of."""
+    good = git("rev-parse", "-q", "--verify", "refs/remotes/origin/main", check=False).stdout.strip()
+    if not tests or not good:
+        return
+    print("p8: tracing the red trunk to the commit that broke %s" % ", ".join(tests), flush=True)
+    try:
+        trace(good, " ".join(sorted({t.split("::")[0] for t in tests})))
+    except SystemExit as e:
+        print(e.code if isinstance(e.code, str) else "p8: the trace named no commit")
+
 def red_before(before: str, v: Verdict) -> list[str]:
     """What an agent is told when the commit under its own does not pass either, and nothing when it does. The trunk
     is tested only here, after a failure, so a commit that passes pays nothing for the question. The commit is refused
@@ -33,6 +47,7 @@ def red_before(before: str, v: Verdict) -> list[str]:
     was = clean_copy_verdict(before, v.tests)  # the same tests, so the two runs are compared like for like
     if was.failure is None:
         return []
+    traced(sorted(failures(was) or []))
     return ["p8: the trunk was already red. Its last commit before yours, %s, %s." % (before[:7], compared(was, v)),
             "p8: yours is still not kept, because while the trunk is red no run can tell a fault in it from the one already there. "
             "p8 find-break names the commit that broke the trunk and its card. Once that is mended, commit again."]

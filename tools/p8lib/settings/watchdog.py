@@ -59,6 +59,12 @@ def builds() -> list[Build]:
                 seen[(b.commit, b.t)] = b
     return sorted(seen.values(), key=lambda b: b.t)
 
+def local_breaks(ev: list[Event]) -> list[Build]:
+    """The breaks traced on a machine, by p8 find-break or by a commit taken back on a red trunk, as builds that
+    broke: an escape found locally counts as one the trunk build found, so the watch is never blind while nothing
+    reaches main."""
+    return [Build("local", float(e["t"]), True, e.get("commit"), e.get("card"), None) for e in ev if e["kind"] == "break_found"]
+
 def escaped(b: Build, modes: dict[str, str]) -> bool:
     """Pure: whether a build is an escape: it broke, it named the first bad commit, and that commit was verified
     under a mode that ran less than everything. modes holds the mode of each verified commit, by its short hash."""
@@ -94,7 +100,8 @@ def seen(configured: str, escapes_max: int, window_hours: int, red_minutes: int,
     """Read the trunk builds and the board, and record nothing: what p8 status shows."""
     ev, trunk = events(), builds()
     modes = {e.get("commit", "")[:8]: e.get("mode", "strict") for e in ev if e["kind"] == "verified"}
-    found = list({b.first_bad: b for b in reversed(trunk) if escaped(b, modes)}.values())  # one escape for each commit, at its first build
+    breaks = sorted(trunk + local_breaks(ev), key=lambda b: b.t)
+    found = list({b.first_bad: b for b in reversed(breaks) if escaped(b, modes)}.values())  # one escape for each commit, at its first sighting
     named = {e.get("commit") for e in ev if e["kind"] == "escape"}
     window = [b for b in found if now - b.t <= window_hours * 3600]
     red = red_since(trunk)
@@ -126,7 +133,7 @@ def told(w: Watch, configured: str, escapes_max: int, window_hours: int, now: fl
 def cause(escapes: int, escapes_max: int, window_hours: int, red: float | None, red_minutes: int, now: float) -> str | None:
     """Pure: why luck stopped paying, or None while it pays."""
     if escapes >= escapes_max:
-        return "%d escapes in %d hours, at the limit of %d: the trunk build caught what the cheaper tier passed" % (escapes, window_hours, escapes_max)
+        return "%d escapes in %d hours, at the limit of %d: a trunk build or a trace on a machine caught what the cheaper tier passed" % (escapes, window_hours, escapes_max)
     if red is not None and now - red > red_minutes * 60:
         return "the trunk has been red for %d minutes, past the limit of %d" % ((now - red) // 60, red_minutes)
     return None
@@ -137,8 +144,8 @@ def stepped_since(ev: list[Event], t: float) -> bool:
 
 def record_escape(b: Build) -> None:
     """Name an escape on the board, with its commit, card and agent, and open a need on the schematic for it."""
-    event("escape", agent="watchdog", commit=b.first_bad, card=b.card, culprit=b.agent, build=b.commit[:8])
+    event("escape", agent="watchdog", commit=b.first_bad or "", card=b.card, culprit=b.agent, build=b.commit[:8])
     event("need", agent="watchdog", path=SCHEMATIC, card=None, holder=None,
-          why="escape: the trunk build traced a break to %s (card %s, agent %s), which passed a cheaper tier of verify.mode. "
+          why="escape: %s traced a break to %s (card %s, agent %s), which passed a cheaper tier of verify.mode. "
               "The surface the schematic declares for that change missed a test it can break: draw the arrow it lacks."
-              % ((b.first_bad or "")[:8], b.card, b.agent))
+              % ("this machine" if b.commit == "local" else "the trunk build", (b.first_bad or "")[:8], b.card, b.agent))
