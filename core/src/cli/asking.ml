@@ -1,4 +1,4 @@
-type ask = { card : string; agent : string; module_ : string option; why : string; worked : (string * float) list }
+type ask = { card : string; agent : string; module_ : string option; why : string; worked : (string * float) list; state_by : string option }
 
 let ( let* ) = Result.bind
 let sprintf = Printf.sprintf
@@ -8,7 +8,7 @@ let usage =
     ("extend", "extend <card> <module> --agent A --why W: grow a card you hold by one module, once the lease decides") ]
 
 let split args =
-  let named = [ "--agent"; "--why"; "--worked"; "--project" ] in
+  let named = [ "--agent"; "--why"; "--worked"; "--project"; "--state-by" ] in
   let rec go opts pos = function
     | [] -> Ok (opts, List.rev pos)
     | k :: v :: rest when List.mem k named -> go ((String.sub k 2 (String.length k - 2), v) :: opts) pos rest
@@ -27,7 +27,8 @@ let parse args =
   let* opts, pos = split args in
   let get k = Option.value (List.assoc_opt k opts) ~default:"" in
   let* worked = worked (get "worked") in
-  let ask card module_ = { card; agent = get "agent"; module_; why = get "why"; worked } in
+  let state_by = List.assoc_opt "state-by" opts in
+  let ask card module_ = { card; agent = get "agent"; module_; why = get "why"; worked; state_by } in
   let* a =
     match pos with
     | [ "claim"; card ] -> Ok (ask card None)
@@ -88,6 +89,16 @@ let set k v = function `Assoc kv -> `Assoc (List.remove_assoc k kv @ [ (k, v) ])
 let drop k = function `Assoc kv -> `Assoc (List.remove_assoc k kv) | j -> j
 let strings l = `List (List.map (fun s -> `String s) l)
 let message (a : ask) ?(card = a.card) kind fields say = { Board.kind; agent = Some a.agent; card = Some card; fields; say }
+(* The state file every board commit carries, written by the tool that asked, its one writer: [<tool> state-file]. *)
+let state_file (tool : string) ~parent ~files ~event =
+  let changed = List.map (fun (path, blob) -> path ^ "=" ^ blob) files in
+  let args = ("state-file" :: Option.fold ~none:[] ~some:(fun c -> [ "--parent"; c ]) parent) @ ("--changed" :: changed) in
+  let r = Proc.run ~stdin:event tool args in
+  if r.code = 0 then Ok r.out else Error (sprintf "%s state-file could not write the board's state.json: %s" tool (String.trim r.err))
+
+let follow (p : Project.t) (a : ask) =
+  Option.fold a.state_by ~none:[] ~some:(fun tool -> [ { Board.path = p.schematic.name ^ "/state.json"; write = state_file tool } ])
+
 let warn = function Ok _ -> () | Error e -> prerr_endline ("p8b: " ^ e)
 
 let sync (p : Project.t) =
@@ -127,7 +138,7 @@ let hand_over (p : Project.t) a seen ~now ~term ((h : Lease.hold), outcome) =
             ( set "status" (`String "done") (set "closed_by" (`Assoc record) c), "done",
               sprintf "%s closed %s for %s, whose work is in" a.agent h.card h.holder, sprintf "closed %s for %s: %s" h.card h.holder why )
       in
-      let* wrote = Board.write_card p.repo ~project ~card:h.card ~blob:(Some blob) data (message a ~card:h.card kind record say) in
+      let* wrote = Board.write_card ~follow:(follow p a) p.repo ~project ~card:h.card ~blob:(Some blob) data (message a ~card:h.card kind record say) in
       if wrote then print_endline line;
       Ok wrote
   | Ok _ -> Ok true
@@ -138,7 +149,7 @@ let hand_all p a seen ~now ~term taken =
   List.fold_left (fun acc x -> match acc with Ok true -> hand_over p a seen ~now ~term x | stop -> stop) (Ok true) (List.fold_left once [] taken)
 
 let occupied (p : Project.t) a holder =
-  warn (Board.record p.repo ~project:p.schematic.name (message a "occupied" [ ("holder", `String holder) ] (sprintf "%s found %s already on %s" a.agent holder a.card)));
+  warn (Board.record ~follow:(follow p a) p.repo ~project:p.schematic.name (message a "occupied" [ ("holder", `String holder) ] (sprintf "%s found %s already on %s" a.agent holder a.card)));
   print_endline (sprintf "occupied by %s. Delegate to them or take other work." holder);
   3
 
@@ -151,7 +162,7 @@ let refuse (p : Project.t) a seen ~now held =
         message a "extend" [ ("module", `String m); ("why", `String a.why); ("granted", `Bool false); ("other", `String h.card); ("holder", `String h.holder) ]
           (sprintf "%s asked to extend %s into the module %s, granted: False" a.agent a.card m)
   in
-  warn (Board.record p.repo ~project:p.schematic.name m);
+  warn (Board.record ~follow:(follow p a) p.repo ~project:p.schematic.name m);
   sync p;
   List.iter (fun x -> print_endline (refusal seen ~now x)) held;
   print_endline (sprintf "nothing was taken. Ask for what you need in it: p8 need <path> --agent %s --why \"...\"" a.agent);
@@ -195,7 +206,7 @@ let grant (p : Project.t) a (blob, c) ~wanted ~now =
   in
   let unread = ref None in
   let guard = free_at p a ~wanted ~unread in
-  let* wrote = Board.write_card ~guard p.repo ~project:p.schematic.name ~card:a.card ~blob:(Some blob) (granted a c ~now) (message a kind fields say) in
+  let* wrote = Board.write_card ~guard ~follow:(follow p a) p.repo ~project:p.schematic.name ~card:a.card ~blob:(Some blob) (granted a c ~now) (message a kind fields say) in
   match !unread with Some e -> Error ("could not read the board's tip to grant on it: " ^ e) | None -> Ok wrote
 
 (* After the write and a sync, another device may have claimed the card first: then this claim was dropped. *)

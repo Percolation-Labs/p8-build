@@ -7,9 +7,9 @@
     [git update-ref], so no working file, index or checkout takes part, and its author and committer are the event's
     agent, or [p8] when it has none.
 
-    [<project>/state.json] is left as the parent commit holds it. Python rewrites it from the whole board in every
-    commit it makes, so the next Python event brings it in step; until then it may lag an event written here, and
-    [p8 status] never reads it. {!sync} carries it no more than Python does. *)
+    A file that follows the board, [<project>/state.json], is rewritten in the commit of every event by the
+    {!follower} a writer is given, as tools/p8lib/record writes it in each of its commits, so every board commit
+    carries a current one. A file no follower names is left as the parent commit holds it. *)
 
 type message = {
   kind : string;
@@ -22,14 +22,22 @@ type message = {
 type file = { path : string; contents : string }
 (** A file an event changes: its path on the board, from the top of the repository, and what it holds after. *)
 
+type follower = {
+  path : string;  (** the file on the board, from the top of the repository *)
+  write : parent:string option -> files:(string * string) list -> event:string -> (string, string) result;
+      (** what the file holds after an event: given the commit the event is made on (none for the first), the files
+          it changes as path and blob, and the event as its one line of JSON *)
+}
+(** A file the board keeps in step by itself: rewritten in the commit of every event, from that commit's parent. *)
+
 val card_path : project:string -> string -> string
 (** [card_path ~project card] is [<project>/cards/<card>.json], where the board keeps a card. *)
 
 val record :
-  ?files:file list -> ?guard:(string option -> bool) -> string -> project:string -> message ->
+  ?files:file list -> ?guard:(string option -> bool) -> ?follow:follower list -> string -> project:string -> message ->
   (bool, string) result
 (** [record dir ~project m] adds one event to the board of the repository holding [dir], at the time it is written,
-    with the files it changes. [guard] is asked about the tip the commit would go
+    with the files it changes and each file of [follow] as it leaves the board. [guard] is asked about the tip the commit would go
     on, none when there is no board yet, and may refuse. When another writer moves the tip first, it starts again from
     the new tip and asks [guard] again, so a guard always holds over the tip the event lands on. [Ok true] when the
     event was written, [Ok false] when [guard] refused, and an error when Git failed or the board kept moving. *)
@@ -40,7 +48,8 @@ val read_card : string -> project:string -> string -> ((string * Jx.t) option, s
     so an unreadable card is never taken for one that is not there. *)
 
 val write_card :
-  ?guard:(string option -> bool) -> string -> project:string -> card:string -> blob:string option -> Jx.t -> message ->
+  ?guard:(string option -> bool) -> ?follow:follower list -> string -> project:string -> card:string -> blob:string option ->
+  Jx.t -> message ->
   (bool, string) result
 (** [write_card dir ~project ~card ~blob data m]: the card becomes [data], in the commit of the event [m], which names
     the card, only if the card is still the blob [blob] it was read from, none for a card the board does not have

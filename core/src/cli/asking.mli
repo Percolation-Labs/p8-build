@@ -13,11 +13,14 @@ type ask = {
   worked : (string * float) list;
       (** by card, when its scratch space last changed on this machine, as the Python tool measures it; empty when
           p8b is run alone, which then hears a holder by its events and flashes only, as another machine does *)
+  state_by : string option;
+      (** the tool that writes the board's state.json, run as [<tool> state-file] for every board commit this ask makes
+          so each carries a current one; none when p8b is run alone, which leaves state.json as its parent holds it *)
 }
 
 val parse : string list -> (string * ask, string) result
 (** Pure. Reads [claim <card> --agent A] or [extend <card> <module> --agent A --why W], each with
-    [--worked <card>=<seconds>,...] and [--project DIR], into the project folder and the ask. *)
+    [--worked <card>=<seconds>,...], [--state-by TOOL] and [--project DIR], into the project folder and the ask. *)
 
 val usage : (string * string) list
 (** Pure. Each of the two commands with one line of help. *)
