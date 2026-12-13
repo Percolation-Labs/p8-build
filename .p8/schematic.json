@@ -1813,6 +1813,16 @@
    "from": "cli",
    "to": "command p8 state-file",
    "does": "run"
+  },
+  {
+   "from": "trunk",
+   "to": "ref p8-board",
+   "does": "read"
+  },
+  {
+   "from": "trunk",
+   "to": "ref p8-now",
+   "does": "read"
   }
  ],
  "cards": [
