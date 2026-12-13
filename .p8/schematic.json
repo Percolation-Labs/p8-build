@@ -1063,15 +1063,6 @@
    ]
   },
   {
-   "id": "ocaml-standards",
-   "module": "skills",
-   "title": "the OCaml pack says in a few strong rules how core code is written, and every core module is judged against them",
-   "surface": [
-    "skills"
-   ],
-   "accept": "skills/packs/ocaml.md holds the rules, skills/code-quality.md points to it, and every core module that breaks a rule has a need recorded on it naming the rule and the place, so the coordinator can cut the fixes"
-  },
-  {
    "id": "board-reads-as-types",
    "module": "board",
    "title": "the board writer reads as types: changes are named, Git plumbing is a thin shell, the tree edit is pure and flashes are parsed once",
@@ -1089,6 +1080,15 @@
     "cli"
    ],
    "accept": "two clones, flow.lease_minutes 1: agent A holds module m and goes silent; agent B, whose card already holds a file it put under m's neighbour, runs p8 put on a file in m and gets the module on that one ask, with A's card closed or handed back as Lease decides"
+  },
+  {
+   "id": "git-speaks-types",
+   "module": "git",
+   "title": "the Git module hands out types, not strings and loose JSON: an event's kind is a variant, a failed read is an error and never an empty history",
+   "surface": [
+    "git"
+   ],
+   "accept": "every caller of Git in core builds and its tests pass unchanged in behaviour; Vee's need on core/src/git/git.ml is answered; a log that Git fails to read is reported as an error by the stage that asked, shown by a test that points a stage at a broken repository"
   }
  ]
 }
