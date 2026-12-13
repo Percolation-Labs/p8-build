@@ -153,23 +153,6 @@ let said (a : ask) =
   | Lease ts -> sprintf "leased %s to %s." (String.concat ", " (List.map thing_words ts)) a.card
   | Release { files; _ } -> sprintf "released %s from %s." (String.concat ", " files) a.card
 
-(* After the write and a sync, another device may have claimed the card first: then this claim was dropped. *)
-let settle (p : Project.t) a =
-  let ground = Ground.sync p ~state_by:a.state_by in
-  Ground.written_on ground;
-  match (a.want, Board.read_card p.repo ~project:p.schematic.name a.card) with
-  | _, Error e -> prerr_endline ("p8b: the ask was written, but the board could not be read back to confirm it: " ^ e); 1
-  | Lease ts, Ok (Some (_, c)) when not (kept a c) ->
-      let what = String.concat ", " (List.map thing_words ts) in
-      print_endline (sprintf "dropped: another clone was granted %s first, and origin's board keeps that grant. Nothing was taken; p8 who says who holds it." what);
-      3
-  | (Extend _ | Lease _ | Release _), Ok _ -> print_endline (said a); 0
-  | Claim, Ok card -> (
-      match Option.bind card (fun (_, (c : Card_types.card)) -> c.owner) with
-      | Some o when o = a.agent -> print_endline (said a); 0
-      | Some o -> occupied p a o
-      | None -> print_endline (sprintf "dropped: another clone claimed a contract of %s first, and origin's board keeps that claim. Nothing was taken." a.card); 3)
-
 let rec attempt (p : Project.t) a ~tries =
   if tries = 0 then (prerr_endline "p8b: could not ask, the board kept changing"; 1)
   else
@@ -193,9 +176,28 @@ and decide p a (blob, c) ~tries =
           written p a ~tries (Result.bind (hand_all p a seen ~now ~term taken) then_grant))
 
 and written p a ~tries = function
-  | Ok true -> settle p a
+  | Ok true -> settle p a ~tries
   | Ok false -> attempt p a ~tries:(tries - 1)
   | Error e -> prerr_endline ("p8b: " ^ e); 1
+
+(* After the write and a sync, another device may have claimed the card first: then this claim was dropped. A lease
+   another clone was granted first is asked for again on the board the sync brought, so the one refusal names that
+   holder and when its lease runs out, and is queued for, as a refusal before any write is. *)
+and settle (p : Project.t) a ~tries =
+  let ground = Ground.sync p ~state_by:a.state_by in
+  Ground.written_on ground;
+  match (a.want, Board.read_card p.repo ~project:p.schematic.name a.card) with
+  | _, Error e -> prerr_endline ("p8b: the ask was written, but the board could not be read back to confirm it: " ^ e); 1
+  | Lease ts, Ok (Some (_, c)) when not (kept a c) ->
+      let what = String.concat ", " (List.map thing_words ts) in
+      print_endline (sprintf "dropped: another clone was granted %s first, and origin's board keeps that grant. Asked again on that board:" what);
+      attempt p a ~tries:(tries - 1)
+  | (Extend _ | Lease _ | Release _), Ok _ -> print_endline (said a); 0
+  | Claim, Ok card -> (
+      match Option.bind card (fun (_, (c : Card_types.card)) -> c.owner) with
+      | Some o when o = a.agent -> print_endline (said a); 0
+      | Some o -> occupied p a o
+      | None -> print_endline (sprintf "dropped: another clone claimed a contract of %s first, and origin's board keeps that claim. Nothing was taken." a.card); 3)
 
 let run p a =
   let ground = Ground.sync p ~state_by:a.state_by in
