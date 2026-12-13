@@ -10,8 +10,9 @@ the skills, the philosophy of P8 Build, one contract stub and one box for each m
 The contracts are stubs. The design stage fills them in before any agent claims a card.
 """
 import argparse, json, os, re, shlex, shutil, subprocess, sys
+from typing import NamedTuple, Optional
 
-from p8_founding import accept, founding_cards, is_founding
+from p8_founding import accept, founding_cards, is_founding, missing_on_this_machine
 from p8_templates import CONTRACT_TEST, IGNORED, INTERFACE, NO_PHILOSOPHY, OURS, PROJECT_TEST, README, UTIL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -66,9 +67,19 @@ def usable(package: str, mods: list[str]) -> None:
         sys.exit("p8 init: a module is listed twice")
 
 
-def arguments(argv: list[str]) -> tuple[str, str, list[str], bool]:
-    """The folder, the package, the modules asked for and whether they are added to a project started from a name
-    alone. Stops on a name that cannot be used and on a project that already has its modules."""
+class Asked(NamedTuple):
+    """What p8 init was asked to do: the folder, the package, the modules, whether they are added to a project started
+    from a name alone, and the name of whoever accepts the founding (empty to show it only), or None when nobody asked."""
+    root: str
+    package: str
+    mods: list[str]
+    adding: bool
+    accepting: Optional[str]
+
+
+def arguments(argv: list[str]) -> Asked:
+    """What was asked. Stops on a name that cannot be used and on a project that already has its modules. --accept on
+    a project shows or accepts its founding; on a folder with no project yet, init founds it first, in the same step."""
     ap = argparse.ArgumentParser(prog="p8 init", description="Make a project. With DIR alone its board opens with the founding cards, "
                                  "and the modules are added at the card 4-schematic with: p8 init DIR --modules a,b,c")
     ap.add_argument("dir")
@@ -77,11 +88,12 @@ def arguments(argv: list[str]) -> tuple[str, str, list[str], bool]:
     ap.add_argument("--accept", nargs="?", const="", metavar="NAME", help="show what the founding holds, and with a name record that this person accepts it")
     a = ap.parse_args(argv)
     root = os.path.abspath(a.dir)
-    if a.accept is not None:
+    founded = os.path.exists(os.path.join(root, ".p8", "schematic.json"))
+    if a.accept is not None and founded:
         accept(root, a.accept, os.path.join(HERE, "p8.py"))
         sys.exit(0)
     mods = [m.strip() for m in a.modules.split(",") if m.strip()]
-    adding = os.path.exists(os.path.join(root, ".p8"))
+    adding = founded
     if adding:
         with open(os.path.join(root, ".p8", "schematic.json")) as f:
             was = json.load(f)
@@ -89,7 +101,7 @@ def arguments(argv: list[str]) -> tuple[str, str, list[str], bool]:
             sys.exit("p8 init: %s is already a project" % root)
     package: str = was["package"] if adding else a.package or re.sub(r"[^a-z0-9_]", "_", os.path.basename(root).lower())
     usable(package, mods)
-    return root, package, mods, adding
+    return Asked(root, package, mods, adding, a.accept)
 
 
 ABOUT = ("This file is the source. Boxes are modules, arrows are allowed dependencies. Nothing may import across a missing arrow. "
@@ -255,22 +267,8 @@ def start_board(root: str, founding: bool, package: str, before: set[str]) -> No
               "git add %s && git commit" % " ".join([".p8"] + [shlex.quote(f) for f in wrote if not f.startswith(".p8/")]))
 
 
-def missing_on_this_machine(carried: bool) -> list[str]:
-    """What the first build would fail on, said now: the philosophy the package should carry, and pytest in the
-    python3 that verify.commands and the build run the project's tests with."""
-    out: list[str] = []
-    if not carried:
-        out.append("p8 init: this copy of p8 does not carry the philosophy of P8 Build. .p8/contracts/philosophy.md says so and is not signed off.")
-    if not shutil.which("python3"):
-        out.append("p8 init: there is no python3 on your PATH. p8 commit and p8b build run this project's tests with it.")
-    elif subprocess.run(["python3", "-c", "import pytest"], capture_output=True).returncode:
-        out.append("p8 init: the python3 on your PATH (%s) has no pytest. p8 commit and p8b build run this project's tests with it "
-                   "and will fail until it is there. Install it: python3 -m pip install pytest" % shutil.which("python3"))
-    return out
-
-
 def main(argv: list[str]) -> None:
-    root, package, mods, adding = arguments(argv)
+    root, package, mods, adding, accepting = arguments(argv)
     pre = prefixes(mods)
     if adding:
         refuse_unclaimed(root)
@@ -293,6 +291,9 @@ def main(argv: list[str]) -> None:
         print("      The claim prints what the card says: what to do, its rule and what closes it.")
     for line in missing_on_this_machine(carried):
         print(line)
+    if accepting is not None:
+        print()
+        accept(root, accepting, os.path.join(HERE, "p8.py"))
 
 
 if __name__ == "__main__":

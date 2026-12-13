@@ -2,7 +2,7 @@
 interfaces, the person's acceptance, first cards. Each card says what to do and what closes it, so nobody has to
 be told how to use the system. The acceptance of each is that the next becomes possible. The sixth is the one
 place where work stops for a person: no later card is claimed before the founding is accepted by name."""
-import json, os, re, subprocess, sys, time
+import json, os, re, shutil, subprocess, sys, time
 
 Card = dict[str, object]
 
@@ -119,6 +119,20 @@ def read(root: str, *path: str) -> str:
     return open(p).read() if os.path.exists(p) else ""
 
 
+def missing_on_this_machine(carried: bool) -> list[str]:
+    """What the first build would fail on, said now: the philosophy the package should carry, and pytest in the
+    python3 that verify.commands and the build run the project's tests with."""
+    out: list[str] = []
+    if not carried:
+        out.append("p8 init: this copy of p8 does not carry the philosophy of P8 Build. .p8/contracts/philosophy.md says so and is not signed off.")
+    if not shutil.which("python3"):
+        out.append("p8 init: there is no python3 on your PATH. p8 commit and p8b build run this project's tests with it.")
+    elif subprocess.run(["python3", "-c", "import pytest"], capture_output=True).returncode:
+        out.append("p8 init: the python3 on your PATH (%s) has no pytest. p8 commit and p8b build run this project's tests with it "
+                   "and will fail until it is there. Install it: python3 -m pip install pytest" % shutil.which("python3"))
+    return out
+
+
 def soft_screen(root: str) -> list[str]:
     """The settings that differ from our defaults, the project's beliefs and refusals, and its language."""
     from p8lib.settings import defaults
@@ -132,10 +146,23 @@ def soft_screen(root: str) -> list[str]:
             + ["", "Language (.p8/contracts/language.md)"] + ["  " + l for l in words])
 
 
+def schematic(root: str) -> dict[str, object]:
+    """The project's schematic, read once where it enters. A folder with no schematic, or one that is not JSON, stops
+    with a sentence that says what to do, never a traceback: unlike the README, the schematic is never optional."""
+    path = os.path.join(root, ".p8", "schematic.json")
+    if not os.path.exists(path):
+        sys.exit("p8 init: %s holds no project, so there is no founding to show. Found it first: p8 init %s" % (root, root))
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except json.JSONDecodeError as e:
+        sys.exit("p8 init: %s is not JSON (%s). Mend it before the founding can be shown." % (path, e))
+
+
 def screen(root: str) -> list[str]:
     """What the person accepts, in one screen: the brief, the settings that differ from our defaults, the beliefs and
     refusals, the language, the modules and arrows, and the operations of each interface."""
-    s = json.loads(read(root, ".p8", "schematic.json"))
+    s = schematic(root)
     paras = [p for p in read(root, "README.md").split("\n\n") if p.strip() and not p.startswith("#")]
     built = [m["id"] for m in s["modules"] if m["layer"] not in ("group", "composition")]
     faces = ["  %s: %s" % (m, "; ".join(o.rstrip(":") for o in re.findall(r"^    def (\w+\(.*)$", read(root, s["package"], m, "interface.py"), re.M))
@@ -155,12 +182,16 @@ def accept(root: str, name: str, tool: str) -> None:
         print("\nTo accept it: p8 init . --accept \"<your name>\"")
         return
     path = os.path.join(root, ".p8", "schematic.json")
-    s = json.loads(read(root, ".p8", "schematic.json"))
+    s = schematic(root)
     if len(s["modules"]) <= 3:
-        sys.exit("p8 init: there are no modules yet, so there is nothing to accept. The cards 4-schematic and 5-interfaces come first.")
+        sys.exit("p8 init: there are no modules yet, so there is nothing to accept. The founding cards before 6-acceptance come first: "
+                 "p8 board lists them, starting with p8 claim 1-brief --agent <you>.")
     s["status"] = "Signed off by %s on %s" % (name, time.strftime("%Y-%m-%d"))
+    said = subprocess.run([sys.executable, tool, "say", "accepted", "--agent", name, "--card", "6-acceptance",
+                           "--text", "%s accepts the founding of %s" % (name, s["name"])], cwd=root, capture_output=True, text=True)
+    if said.returncode:  # the record is asked first, so a schematic never says signed off when the record does not
+        sys.exit("p8 init: the acceptance could not be put on the record, so the founding is not signed off. The record said: %s"
+                 % (said.stderr.strip() or said.stdout.strip() or "nothing"))
     from p8lib.delivery.written import put_file  # read here, since the tool finds its project from the current folder
     put_file(path, (json.dumps(s, indent=2) + "\n").encode())
-    subprocess.run([sys.executable, tool, "say", "accepted", "--agent", name, "--card", "6-acceptance",
-                    "--text", "%s accepts the founding of %s" % (name, s["name"])], cwd=root, check=True, capture_output=True)
     print("\n%s. It is on the record. Commit it: p8 commit 6-acceptance --agent <you> -m \"project: %s accepts the founding\"" % (s["status"], name))
