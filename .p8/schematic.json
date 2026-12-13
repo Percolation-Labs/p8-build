@@ -1033,6 +1033,15 @@
     "skills"
    ],
    "accept": "skills/packs/ocaml.md holds the rules, skills/code-quality.md points to it, and every core module that breaks a rule has a need recorded on it naming the rule and the place, so the coordinator can cut the fixes"
+  },
+  {
+   "id": "board-reads-as-types",
+   "module": "board",
+   "title": "the board writer reads as types: changes are named, Git plumbing is a thin shell, the tree edit is pure and flashes are parsed once",
+   "surface": [
+    "board"
+   ],
+   "accept": "behaviour is unchanged: Pia's acceptance (two clones, OCaml and Python events both reach origin, one winner of ten racing claims, card bytes equal to Python's) passes again, quoted; no magic hash, no tuple of anonymous strings and no loose JSON crosses a function boundary in core/src/board"
   }
  ]
 }
