@@ -6,7 +6,7 @@
    "claimed": 1797172454.21,
    "last_sign_minutes_ago": 21.4,
    "machine": 0.4,
-   "minutes_in_hand": 61.7,
+   "minutes_in_hand": 61.8,
    "minutes_left": null,
    "module": "tool-sync",
    "note": "built, not closed: halving of the transaction story needs the core's claim and the state's per-event flags (needs recorded)",
@@ -25,7 +25,7 @@
    "agent": "Kip",
    "card": "p8b-claims-cheaply",
    "claimed": 1797174934.608,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.3,
    "minutes_in_hand": 20.4,
    "minutes_left": null,
@@ -50,7 +50,7 @@
    "claimed": 1797174930.061,
    "last_sign_minutes_ago": 1.4,
    "machine": 1.4,
-   "minutes_in_hand": 20.4,
+   "minutes_in_hand": 20.5,
    "minutes_left": null,
    "module": "process",
    "note": "ground kept by HEAD and index; running the stories",
@@ -68,7 +68,7 @@
     "tool-jurisdiction",
     "tool-claim"
    ],
-   "worked": 19.0
+   "worked": 19.1
   },
   {
    "agent": "Moe",
@@ -99,7 +99,7 @@
   "fault line: 1 need on core/src/board/board.mli, held by Kip on card p8b-claims-cheaply, unclaimed for 181 minutes, past the 10 of flow.card_minutes. Asked by Lin. Take it: p8 take core/src/board/board.mli --agent <you>",
   "fault line: 1 need on core/src/book/book.ml, in the module book, which nobody holds, unclaimed for 191 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/book/book.ml --agent <you>",
   "fault line: 1 need on core/src/clause/clause.ml, in the module clause, which nobody holds, unclaimed for 191 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/clause/clause.ml --agent <you>",
-  "fault line: 1 need on core/src/cli/cli.ml, held by Kip on card p8b-claims-cheaply, unclaimed for 190 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/cli/cli.ml --agent <you>",
+  "fault line: 1 need on core/src/cli/cli.ml, held by Kip on card p8b-claims-cheaply, unclaimed for 191 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/cli/cli.ml --agent <you>",
   "fault line: 2 needs on core/src/contract/contract.ml, in the module contract, which nobody holds, unclaimed for 191 minutes, past the 10 of flow.card_minutes. Asked by Kai, Vee. Take it: p8 take core/src/contract/contract.ml --agent <you>",
   "fault line: 1 need on core/src/db/db.ml, in the module db, which nobody holds, unclaimed for 191 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/db/db.ml --agent <you>",
   "fault line: 1 need on core/src/decisions/decisions.ml, in the module decisions, which nobody holds, unclaimed for 191 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/decisions/decisions.ml --agent <you>",
@@ -147,7 +147,7 @@
  ],
  "needs_unclaimed": {
   "count": 71,
-  "oldest_minutes": 1031.9
+  "oldest_minutes": 1032.0
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -163,7 +163,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 112.2,
+   "last_sign_minutes_ago": 112.3,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -189,7 +189,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 136.4,
+   "last_sign_minutes_ago": 136.5,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -202,7 +202,7 @@
    "cards": [
     "p8b-claims-cheaply"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": "its need on tools/p8lib/export/state.py is unanswered",
    "role": null,
    "started": null,
@@ -215,7 +215,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 128.8,
+   "last_sign_minutes_ago": 128.9,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -228,7 +228,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 162.9,
+   "last_sign_minutes_ago": 163.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -267,7 +267,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 139.0,
+   "last_sign_minutes_ago": 139.1,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -280,7 +280,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 98.0,
+   "last_sign_minutes_ago": 98.1,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -317,7 +317,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 87.7,
+   "last_sign_minutes_ago": 87.8,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -343,7 +343,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 63.2,
+   "last_sign_minutes_ago": 63.3,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -356,7 +356,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 73.9,
+   "last_sign_minutes_ago": 74.0,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -369,7 +369,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 55.3,
+   "last_sign_minutes_ago": 55.4,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -387,6 +387,6 @@
   "Rue",
   "Toby"
  ],
- "written": 1797176156.8,
- "written_at": "2026-12-13 15:35:56 UTC"
+ "written": 1797176160.8,
+ "written_at": "2026-12-13 15:36:00 UTC"
 }
