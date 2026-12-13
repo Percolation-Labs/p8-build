@@ -1,26 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Vik",
-   "card": "delivery-stories-cost-less",
-   "claimed": 1797171519.55,
-   "last_sign_minutes_ago": 0.7,
-   "machine": 2.9,
-   "minutes_in_hand": 13.8,
-   "minutes_left": null,
-   "module": "tool-delivery",
-   "note": "measured before/after; closing",
-   "of": 4,
-   "reason": null,
-   "staffed": 0.1,
-   "state": "working",
-   "step": 4,
-   "surface": [
-    "tool-delivery"
-   ],
-   "worked": 10.9
-  },
-  {
    "agent": "Yan",
    "card": "installed-p8-claims",
    "claimed": 1797171888.569,
@@ -31,9 +11,9 @@
    "module": "tool-claim",
    "note": "C ready and proven in a scratch repo; waiting on tool-delivery (Vik); proving the refusal meanwhile",
    "of": 6,
-   "reason": "the module tool-delivery is held by Vik",
+   "reason": "its need on tools/p8lib/delivery/verifying.py is unanswered",
    "staffed": 14.0,
-   "state": "blocked",
+   "state": "working",
    "step": 3,
    "surface": [
     "tool-claim",
@@ -43,6 +23,16 @@
     "tool-cli"
    ],
    "worked": 7.0
+  },
+  {
+   "agent": "Vik",
+   "card": "delivery-stories-cost-less",
+   "machine": 2.9,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 13.8,
+   "staffed": 0.1,
+   "state": "finished",
+   "worked": 10.9
   },
   {
    "agent": "Zed",
@@ -56,7 +46,6 @@
   }
  ],
  "faults": [
-  "fault line: the card delivery-stories-cost-less has been in the hands of Vik for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -107,9 +96,9 @@
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Yan on card installed-p8-claims, unclaimed for 918 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, held by Yan on card installed-p8-claims, unclaimed for 48 minutes, past the 10 of flow.card_minutes. Asked by Sky. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/cli/__init__.py, held by Yan on card installed-p8-claims, unclaimed for 936 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/__init__.py, held by Vik on card delivery-stories-cost-less, unclaimed for 142 minutes, past the 10 of flow.card_minutes. Asked by Kai, Rook, Sky. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Vik on card delivery-stories-cost-less, unclaimed for 208 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/following.py, held by Vik on card delivery-stories-cost-less, unclaimed for 957 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 142 minutes, past the 10 of flow.card_minutes. Asked by Kai, Rook, Sky. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/drawing.py, in the module tool-delivery, which nobody holds, unclaimed for 208 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 957 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 78 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 932 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 78 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
@@ -225,7 +214,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 6.9,
+   "last_sign_minutes_ago": 7.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -264,11 +253,11 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Wes",
@@ -291,10 +280,10 @@
     "installed-p8-claims"
    ],
    "last_sign_minutes_ago": 0.6,
-   "reason": "the module tool-delivery is held by Vik",
+   "reason": null,
    "role": "builder",
    "started": 1797171077.34,
-   "state": "blocked"
+   "state": "working"
   },
   {
    "agent": "Zed",
@@ -319,8 +308,8 @@
  "working": [
   "Rook",
   "Toby",
-  "Vik"
+  "Yan"
  ],
- "written": 1797172349.3,
+ "written": 1797172349.5,
  "written_at": "2026-12-13 14:32:29 UTC"
 }
