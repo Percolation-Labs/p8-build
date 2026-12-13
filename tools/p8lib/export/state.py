@@ -30,17 +30,30 @@ def ago(t: float | None, now: float) -> float | None:
     """The minutes from a time on the record to now."""
     return round((now - t) / 60, 1) if t else None
 
+def held_by(doing: dict[str, Card], agent: str, column: str, thing: str) -> str | None:
+    """Who holds a file or a contract on a card in hand, by the card's column for it, when that is not the agent."""
+    return next((c.get("owner") for c in doing.values() if thing in (c.get(column) or []) and c.get("owner") != agent), None)
+
+def refused(e: Event, agent: str, doing: dict[str, Card]) -> str | None:
+    """What a refused open or put still waits on: the file or contract it asked for, while another card holds it."""
+    if e.get("kind") != "occupied" or e.get("agent") != agent:
+        return None
+    path, module = e.get("path"), e.get("module")
+    holder = held_by(doing, agent, "files", str(path)) if path else held_by(doing, agent, "contract", str(module)) if module else None
+    if not holder:
+        return None
+    return "the file %s is held by %s" % (path, holder) if path else "the contract of %s is held by %s" % (module, holder)
+
 def reasons(agent: str, since: float, ev: list[Event], found: list[Need], doing: dict[str, Card]) -> list[tuple[float, str]]:
     """What an agent asked for since it took its card and still waits on: each need it recorded that no commit
-    has answered, and each module it was refused that another card still holds."""
+    has answered, and each file or contract it was refused that another card still holds. An extension is never
+    refused: a module is where a card may work, and only its files and its contract are held. A refusal before the
+    agent's latest granted lease no longer blocks it: it went on with other work."""
     out = [(n.t, "its need on %s is unanswered" % (n.path or "no named file")) for n in found
            if n.agent == agent and n.t >= since and n.answered_in is None]
-    for e in ev:
-        held = e.get("kind") == "extend" and not e.get("granted") and e.get("agent") == agent and float(e.get("t") or 0) >= since
-        holder = next((c.get("owner") for c in doing.values() if e.get("module") in c.get("surface", []) and c.get("owner") != agent), None)
-        if held and holder:
-            out.append((float(e["t"]), "the module %s is held by %s" % (e.get("module"), holder)))
-    return sorted(out)
+    moved = max([float(e.get("t") or 0) for e in ev if e.get("kind") == "lease" and e.get("agent") == agent] + [since])
+    waits = [(float(e["t"]), refused(e, agent, doing)) for e in ev if float(e.get("t") or 0) >= moved]
+    return sorted(out + [(t, r) for t, r in waits if r])
 
 def last_sign(mine: list[Event], waits: list[tuple[float, str]], flash: Json, here: float | None) -> float | None:
     """When an agent was last heard from on its card: its newest event there, the newest thing it asked for,
