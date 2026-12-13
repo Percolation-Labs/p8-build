@@ -4,9 +4,9 @@
    "agent": "Wren",
    "card": "cut-queues-on-contract-overlap",
    "claimed": 1797191672.535,
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 1.0,
    "machine": 0.0,
-   "minutes_in_hand": 50.1,
+   "minutes_in_hand": 50.2,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "edits re-applied on M6; running claim/state stories",
@@ -19,7 +19,7 @@
     "tool-claim",
     "tool-sync"
    ],
-   "worked": 50.1
+   "worked": 50.2
   },
   {
    "agent": "Moss",
@@ -27,22 +27,22 @@
    "claimed": 1797194678.655,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 0.0,
+   "minutes_in_hand": 0.1,
    "minutes_left": null,
    "module": "tool-claim",
-   "note": null,
-   "of": null,
+   "note": "M9: reading how asks reach p8b",
+   "of": 5,
    "reason": null,
    "staffed": 0.1,
    "state": "working",
-   "step": null,
+   "step": 1,
    "surface": [
     "tool-claim",
     "tool-cli",
     "cli",
     "scenario"
    ],
-   "worked": 0.0
+   "worked": 0.1
   }
  ],
  "faults": [
@@ -57,7 +57,7 @@
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/config.json, in the module process, which nobody holds, unclaimed for 152 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
-  "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 127 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 128 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card events-wake-waiters (Moss) works, unclaimed for 189 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 155 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 32 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
@@ -67,7 +67,7 @@
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 202 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, leased by Wren on card cut-queues-on-contract-overlap, unclaimed for 105 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 155 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/__init__.py, leased by Wren on card cut-queues-on-contract-overlap, unclaimed for 134 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/__init__.py, leased by Wren on card cut-queues-on-contract-overlap, unclaimed for 135 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Wren) works, unclaimed for 189 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Wren) works, unclaimed for 210 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card cut-queues-on-contract-overlap (Wren) works, unclaimed for 155 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
@@ -81,7 +81,7 @@
  ],
  "needs_unclaimed": {
   "count": 32,
-  "oldest_minutes": 210.1
+  "oldest_minutes": 210.2
  },
  "open_unheld": [
   "every-machine-check-is-seen-to-fail",
@@ -104,7 +104,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 420.9,
+   "last_sign_minutes_ago": 421.0,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -115,7 +115,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 202.2,
+   "last_sign_minutes_ago": 202.3,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -128,7 +128,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 445.1,
+   "last_sign_minutes_ago": 445.3,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -141,7 +141,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 437.5,
+   "last_sign_minutes_ago": 437.7,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -154,7 +154,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 471.6,
+   "last_sign_minutes_ago": 471.7,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -180,7 +180,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 272.6,
+   "last_sign_minutes_ago": 272.8,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -193,7 +193,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 471.9,
+   "last_sign_minutes_ago": 472.0,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -206,7 +206,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 191.4,
+   "last_sign_minutes_ago": 191.5,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -219,7 +219,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 214.1,
+   "last_sign_minutes_ago": 214.2,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -232,7 +232,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 447.7,
+   "last_sign_minutes_ago": 447.8,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -245,7 +245,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 39.5,
+   "last_sign_minutes_ago": 39.6,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -258,7 +258,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 406.7,
+   "last_sign_minutes_ago": 406.8,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -269,7 +269,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 32.3,
+   "last_sign_minutes_ago": 32.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -282,7 +282,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 396.4,
+   "last_sign_minutes_ago": 396.6,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -293,7 +293,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 211.5,
+   "last_sign_minutes_ago": 211.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -306,7 +306,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 133.2,
+   "last_sign_minutes_ago": 133.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -317,7 +317,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 68.2,
+   "last_sign_minutes_ago": 68.4,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -330,7 +330,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 371.9,
+   "last_sign_minutes_ago": 372.0,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -343,7 +343,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 382.6,
+   "last_sign_minutes_ago": 382.7,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -356,7 +356,7 @@
    "cards": [
     "cut-queues-on-contract-overlap"
    ],
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 1.0,
    "reason": "its need on tools/p8lib/claim/holding.py is unanswered",
    "role": null,
    "started": null,
@@ -369,7 +369,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 364.0,
+   "last_sign_minutes_ago": 364.2,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -385,6 +385,6 @@
  "working": [
   "Moss"
  ],
- "written": 1797194678.8,
- "written_at": "2026-12-13 20:44:38 UTC"
+ "written": 1797194685.9,
+ "written_at": "2026-12-13 20:44:45 UTC"
 }
