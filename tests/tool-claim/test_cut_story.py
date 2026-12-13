@@ -1,12 +1,55 @@
 """The story of cutting: a card reaches the schematic and the board in one step, and an honest board says what waits."""
 import json, os, subprocess
 
-from story_kit import designed, more, p8, put, run, status
+from story_kit import designed, head, more, p8, put, run, status
+
+
+def cut(a: str, card: str) -> "subprocess.CompletedProcess[str]":
+    """A cut of one more card for the store, whatever became of it."""
+    return run(a, "cut", card, "--module", "store", "--title", "One more", "--surface", "store", "--agent", "Cora")
+
+
+def refused(a: str, card: str) -> str:
+    """What a cut at a cap is told, after seeing that it drew nothing, committed nothing and wrote nothing on the board."""
+    def stands() -> list[str]:
+        return [head(a), status(a), subprocess.run(["git", "rev-parse", "p8-board"], cwd=a, capture_output=True, text=True).stdout]
+    was, r = stands(), cut(a, card)
+    assert r.returncode == 1 and "Nothing was cut" in r.stderr and stands() == was, r.stdout + r.stderr
+    return r.stderr
+
+
+def does(a: str, said: str, start: str) -> str:
+    """Run the first command of a batch that starts so, exactly as the refusal printed it."""
+    line = next(l for l in said.splitlines() if l.startswith("  " + start)).split("   (")[0]
+    return p8(a, *line.split()[1:])
+
+
+def capped(a: str) -> None:
+    """CUT-7: three cards are open, two of them on the store. Each cap refuses with its count and its batch, the batch's
+    own commands make room, and a take puts needs on a new card even with the board at both caps."""
+    p8(a, "set", "flow.max_open_cards", "3")
+    said = refused(a, "one-more")
+    assert "the board has 3 open cards and flow.max_open_cards is 3." in said and "the 2 in the module store" in said
+    assert said.index("p8 claim store-totals") < said.index("p8 claim store-rows") and "orders-notes" not in said  # oldest first, and only the batch
+    p8(a, "park", "store-totals", "--why", "covered by store-rows")  # a parked card is not open
+    assert cut(a, "one-more").returncode == 0
+    p8(a, "set", "flow.max_open_needs", "3")
+    for path in ("demo/orders/interface.py", "tests/orders/__init__.py", "demo/store/interface.py"):  # the contracts module owns the first and last
+        p8(a, "need", path, "--agent", "Ada", "--why", "a word on " + path)
+    said = refused(a, "two-more")
+    assert "the board has 3 open cards" in said and "the board has 3 open needs and flow.max_open_needs is 3." in said and "the 2 in the module contracts" in said
+    assert "opened card needs-contracts" in does(a, said, "p8 take demo/orders/interface.py")  # at both caps
+    assert "attached to card needs-contracts" in does(a, said, "p8 take demo/store/interface.py")  # two needs, one card
+    said = refused(a, "two-more")
+    assert "open needs" not in said and "the board has 4 open cards" in said
+    p8(a, "set", "flow.max_open_cards", "5")
+    assert cut(a, "two-more").returncode == 0
 
 
 def test_a_card_is_cut_in_one_step_and_the_board_says_what_waits(tmp_path):
     """CUT-1: p8 cut draws a card in the schematic, commits that one change and opens the card on the board, whatever else is uncommitted.
-    With CUT-5, the cards that are done leave the drawing with the next cut, and nothing that reads a card loses it."""
+    With CUT-5, the cards that are done leave the drawing with the next cut, and nothing that reads a card loses it.
+    With CUT-7, a board at its cap on open cards or needs takes no new card, names the batch to deal with first, and opens again by dealing with it."""
     a = designed(tmp_path, "store,orders")
     p8(a, "claim", "store", "--agent", "Ada")
     put(a, "store", "Ada", more(a, "tests/store/__init__.py", "# Ada's work, not committed\n"))
@@ -40,3 +83,4 @@ def test_a_card_is_cut_in_one_step_and_the_board_says_what_waits(tmp_path):
     assert "out of the drawing: store.\n" in subprocess.run(["git", "log", "-1", "--format=%B"], cwd=a, capture_output=True, text=True).stdout
     assert "the card store exists" in run(a, "cut", "store", "--module", "store", "--title", "t", "--surface", "store", "--agent", "Cora").stderr
     assert "0 outside their box" in p8(a, "audit") and "claimed orders" in p8(a, "claim", "orders", "--agent", "Bram")
+    capped(a)

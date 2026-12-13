@@ -9,6 +9,7 @@ from p8lib.sync import sync
 from p8lib.delivery.drawing import PATH, with_card
 from p8lib.delivery.landing import landing, trunk_still
 from p8lib.delivery.written import put_change
+from p8lib.claim.capping import refuse_at_cap
 from p8lib.claim.founding import founding
 from p8lib.claim.holding import held_elsewhere
 
@@ -58,9 +59,11 @@ def refuse_undrawn(a: Args, surface: list[str]) -> None:
 def cmd_cut(a: Args) -> None:
     """Cut a card in one step: draw it in the schematic, commit that one change with the subject card: <title>, and
     open it on the board. The cards that are done leave the drawing in the same commit, all but the founding cards. Nothing is edited by hand and nothing is left uncommitted, so no other commit meets it. It
-    refuses a module that is not drawn. A card whose module a card in play holds is cut all the same and is queued behind it."""
+    refuses a module that is not drawn, and any card while the board is at flow.max_open_cards or flow.max_open_needs: it then names the
+    batch to answer first, and p8 take, which no cap stops, still puts needs on a card. A card whose module a card in play holds is cut all the same and is queued behind it."""
     surface = [m for m in a.surface.split(",") if m]
     refuse_undrawn(a, surface)
+    refuse_at_cap(a.agent)
     card: Card = {"id": a.card, "module": a.module, "title": a.title, "surface": surface, **({"accept": a.accept} if a.accept else {})}
     commit = draw(card, a.after, a.agent)
     if not write_card(a.card, {**card, "status": "open", "owner": None}, None, "open", agent=a.agent):
