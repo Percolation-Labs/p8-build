@@ -2,13 +2,25 @@
  "agents": [
   {
    "agent": "coord2",
-   "card": "a-message-wakes-its-coordinator",
-   "machine": 0.7,
-   "minutes_ago": 0.4,
-   "minutes_in_hand": 2.8,
+   "card": "the-supervisor-is-always-heard",
+   "claimed": 1797161101.958,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "watch",
+   "note": null,
+   "of": null,
+   "reason": null,
    "staffed": 0.1,
-   "state": "finished",
-   "worked": 2.1
+   "state": "working",
+   "step": null,
+   "surface": [
+    "watch",
+    "core",
+    "skills"
+   ],
+   "worked": 0.0
   }
  ],
  "faults": [
@@ -18,7 +30,6 @@
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-board-has-a-cap is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card the-supervisor-is-always-heard is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card where-the-macos-minutes-go is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 1178 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
@@ -28,7 +39,7 @@
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 726 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
   "fault line: 3 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 916 minutes, past the 10 of flow.card_minutes. Asked by Joss, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tests/tool-claim/test_claim_story.py, in the module tool-claim, which nobody holds, unclaimed for 23 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tests/tool-claim/test_claim_story.py --agent <you>",
-  "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 780 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
+  "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 781 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 1 need on tools/p8_init.py, in the module tool, which nobody holds, unclaimed for 748 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 737 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 4 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 987 minutes, past the 10 of flow.card_minutes. Asked by Fay, Kit, Nia, supervisor. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
@@ -44,7 +55,7 @@
  ],
  "needs_unclaimed": {
   "count": 35,
-  "oldest_minutes": 1178.8
+  "oldest_minutes": 1178.9
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -53,7 +64,6 @@
   "reading-output-means-handling-failure",
   "refuse-is-the-default",
   "the-board-has-a-cap",
-  "the-supervisor-is-always-heard",
   "the-tool-judges-its-own-modules",
   "where-the-macos-minutes-go"
  ],
@@ -65,7 +75,9 @@
   "commit": "3f585aec8e1a827c19451e262def3f05374e585f",
   "subject": "card: what the supervisor writes reaches the coordinator, whoever it is addressed to"
  },
- "working": [],
- "written": 1797161098.7,
- "written_at": "2026-12-13 11:24:58 UTC"
+ "working": [
+  "coord2"
+ ],
+ "written": 1797161102.0,
+ "written_at": "2026-12-13 11:25:01 UTC"
 }
