@@ -4,9 +4,9 @@
    "agent": "Mona",
    "card": "a-clause-names-its-test",
    "claimed": 1797159403.758,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 1.1,
    "machine": 1.2,
-   "minutes_in_hand": 5.1,
+   "minutes_in_hand": 6.2,
    "minutes_left": null,
    "module": "tool-clauses",
    "note": "drafted and green; last run, then commit",
@@ -22,15 +22,15 @@
     "ci",
     "process"
    ],
-   "worked": 3.9
+   "worked": 5.0
   },
   {
    "agent": "Lars",
    "card": "a-dead-connection-is-given-up",
    "claimed": 1797159474.883,
-   "last_sign_minutes_ago": 0.8,
-   "machine": 0.0,
-   "minutes_in_hand": 3.9,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.7,
+   "minutes_in_hand": 5.0,
    "minutes_left": null,
    "module": "tool-sync",
    "note": null,
@@ -43,15 +43,15 @@
     "tool-sync",
     "tool-gitio"
    ],
-   "worked": 3.9
+   "worked": 4.3
   },
   {
    "agent": "Kit",
    "card": "put-judges-the-caps",
    "claimed": 1797159550.269,
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 1.8,
    "machine": 0.0,
-   "minutes_in_hand": 2.7,
+   "minutes_in_hand": 3.7,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
@@ -64,15 +64,15 @@
     "tool-delivery",
     "tool-check"
    ],
-   "worked": 2.7
+   "worked": 3.7
   },
   {
    "agent": "Joss",
    "card": "the-launcher-refuses-an-old-python",
    "claimed": 1797159556.629,
-   "last_sign_minutes_ago": 2.5,
+   "last_sign_minutes_ago": 3.5,
    "machine": 0.0,
-   "minutes_in_hand": 2.6,
+   "minutes_in_hand": 3.6,
    "minutes_left": null,
    "module": "tool",
    "note": null,
@@ -84,15 +84,15 @@
    "surface": [
     "tool"
    ],
-   "worked": 2.6
+   "worked": 3.6
   },
   {
    "agent": "coord",
    "card": "the-manifesto-owns-what-ends-and-what-proves",
    "claimed": 1797159280.325,
-   "last_sign_minutes_ago": 4.8,
+   "last_sign_minutes_ago": 5.9,
    "machine": 1.4,
-   "minutes_in_hand": 7.2,
+   "minutes_in_hand": 8.2,
    "minutes_left": null,
    "module": "contracts",
    "note": null,
@@ -104,35 +104,35 @@
    "surface": [
     "contracts"
    ],
-   "worked": 5.7
+   "worked": 6.8
   }
  ],
  "faults": [
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 5 needs on no named file, in no module, unclaimed for 1155 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, held by coord on card the-manifesto-owns-what-ends-and-what-proves, unclaimed for 752 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/rules.json, held by Mona on card a-clause-names-its-test, unclaimed for 1051 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 3 needs on .p8/schematic.json, held by Mona on card a-clause-names-its-test, unclaimed for 956 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on README.md, held by Mona on card a-clause-names-its-test, unclaimed for 703 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
-  "fault line: 3 needs on tests/test_tool_story.py, held by Mona on card a-clause-names-its-test, unclaimed for 892 minutes, past the 10 of flow.card_minutes. Asked by Joss, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
-  "fault line: 1 need on tools/p8_founding.py, held by Joss on card the-launcher-refuses-an-old-python, unclaimed for 757 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
-  "fault line: 1 need on tools/p8_init.py, held by Joss on card the-launcher-refuses-an-old-python, unclaimed for 725 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/check/__init__.py, held by Kit on card put-judges-the-caps, unclaimed for 713 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Mona on card a-clause-names-its-test, unclaimed for 964 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Mona on card a-clause-names-its-test, unclaimed for 707 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 725 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Kit on card put-judges-the-caps, unclaimed for 869 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/following.py, held by Kit on card put-judges-the-caps, unclaimed for 746 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 721 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Lars on card a-dead-connection-is-given-up, unclaimed for 875 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 952 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/sync/__init__.py, held by Lars on card a-dead-connection-is-given-up, unclaimed for 960 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
+  "fault line: 5 needs on no named file, in no module, unclaimed for 1156 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
+  "fault line: 1 need on .p8/contracts/philosophy.md, held by coord on card the-manifesto-owns-what-ends-and-what-proves, unclaimed for 753 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 2 needs on .p8/rules.json, held by Mona on card a-clause-names-its-test, unclaimed for 1052 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 3 needs on .p8/schematic.json, held by Mona on card a-clause-names-its-test, unclaimed for 957 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on README.md, held by Mona on card a-clause-names-its-test, unclaimed for 704 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
+  "fault line: 3 needs on tests/test_tool_story.py, held by Mona on card a-clause-names-its-test, unclaimed for 894 minutes, past the 10 of flow.card_minutes. Asked by Joss, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
+  "fault line: 1 need on tools/p8_founding.py, held by Joss on card the-launcher-refuses-an-old-python, unclaimed for 758 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
+  "fault line: 1 need on tools/p8_init.py, held by Joss on card the-launcher-refuses-an-old-python, unclaimed for 726 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/check/__init__.py, held by Kit on card put-judges-the-caps, unclaimed for 715 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Mona on card a-clause-names-its-test, unclaimed for 965 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Mona on card a-clause-names-its-test, unclaimed for 709 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 726 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Kit on card put-judges-the-caps, unclaimed for 870 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/following.py, held by Kit on card put-judges-the-caps, unclaimed for 747 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 722 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, held by Lars on card a-dead-connection-is-given-up, unclaimed for 876 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 953 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/sync/__init__.py, held by Lars on card a-dead-connection-is-given-up, unclaimed for 961 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 33,
-  "oldest_minutes": 1155.7
+  "oldest_minutes": 1156.8
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -153,8 +153,8 @@
  "serves": 10,
  "trunk": {
   "build": null,
-  "commit": "1d19ab0cb149a9f18a7f3301f8dbecdc1d6bb585",
-  "subject": "tool-clauses: a clause that no test names is shown as one, and p8 done says which ones its card added"
+  "commit": "a65b885914050084f16f0c54b4382e39a1503751",
+  "subject": "tool-gitio: a fetch or a push whose connection died is given up, and the command goes on with the local board"
  },
  "working": [
   "Joss",
@@ -162,6 +162,6 @@
   "Mona",
   "coord"
  ],
- "written": 1797159710.9,
- "written_at": "2026-12-13 11:01:50 UTC"
+ "written": 1797159774.6,
+ "written_at": "2026-12-13 11:02:54 UTC"
 }
