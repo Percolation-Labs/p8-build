@@ -45,31 +45,23 @@
   {
    "agent": "Mona",
    "card": "the-first-join-waits",
-   "claimed": 1797125002.104,
-   "last_sign_minutes_ago": 27.6,
    "machine": 419.9,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 568.7,
-   "minutes_left": null,
-   "module": "tool-claim",
-   "note": null,
-   "of": null,
-   "reason": null,
    "staffed": 151.7,
-   "state": "silent",
-   "step": null,
-   "surface": [
-    "tool-claim"
-   ],
+   "state": "finished",
    "worked": 148.8
   }
  ],
  "faults": [
   "fault line: the card one-count-of-the-founding-cards has been in the hands of Joss for 717 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-budget-is-really-load-proof has been in the hands of Kit for 699 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card the-first-join-waits has been in the hands of Mona for 568 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card a-clause-names-its-test is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-default-matches-its-skill is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card the-board-folds-what-is-finished is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card the-schematic-holds-open-cards is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-site-reads-the-facts-once is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 1145 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
@@ -82,8 +74,8 @@
   "fault line: 1 need on tools/p8_founding.py, held by Joss on card one-count-of-the-founding-cards, unclaimed for 748 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 1 need on tools/p8_init.py, held by Joss on card one-count-of-the-founding-cards, unclaimed for 715 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 704 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Mona on card the-first-join-waits, unclaimed for 954 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Mona on card the-first-join-waits, unclaimed for 698 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 954 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 698 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 715 minutes, past the 10 of flow.card_minutes. Asked by Kit, Mona. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Kit on card the-budget-is-really-load-proof, unclaimed for 859 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Kit on card the-budget-is-really-load-proof, unclaimed for 736 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
@@ -91,8 +83,7 @@
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 865 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 942 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 950 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: the card the-budget-is-really-load-proof is in the hands of Kit, with no sign from Kit for 150 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on.",
-  "fault line: the card the-first-join-waits is in the hands of Mona, with no sign from Mona for 27 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on."
+  "fault line: the card the-budget-is-really-load-proof is in the hands of Kit, with no sign from Kit for 150 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on."
  ],
  "needs_unclaimed": {
   "count": 34,
@@ -126,6 +117,6 @@
   "subject": "tool-delivery: the cost of a verification is stated for the machine at rest, so another agent's work refuses nobody"
  },
  "working": [],
- "written": 1797159123.6,
+ "written": 1797159123.7,
  "written_at": "2026-12-13 10:52:03 UTC"
 }
