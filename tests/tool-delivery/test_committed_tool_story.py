@@ -10,13 +10,13 @@ def test_a_commit_is_judged_by_the_committed_tool(tmp_path):
     """BLD-7: one agent's uncommitted, stricter check fails nobody's commit, and once committed it judges itself."""
     a = designed(tmp_path, "store")
     tools = os.path.join(a, "tools")
-    shutil.copytree(os.path.dirname(P8), tools, ignore=shutil.ignore_patterns("__pycache__", ".mypy_cache"))
+    shutil.copytree(os.path.dirname(P8), tools, ignore=shutil.ignore_patterns(".mypy_cache"))  # its bytecode too, which the project ignores
     schematic(a, lambda s: (next(m for m in s["modules"] if m["id"] == "project")["homes"].append("tools"),
                             s["cards"].append({"id": "tool", "module": "project", "title": "A stricter check", "surface": ["project"]})))
     git(a, "add", "-A"); git(a, "commit", "-q", "-m", "the tool lives in the project")
 
     def own(*args: str) -> "subprocess.CompletedProcess[str]":  # the project's own tool, as an agent in it runs it
-        return subprocess.run([sys.executable, "-B", os.path.join(tools, "p8.py"), *args], cwd=a, capture_output=True, text=True, env=ENV)
+        return subprocess.run([sys.executable, os.path.join(tools, "p8.py"), *args], cwd=a, capture_output=True, text=True, env=ENV)
 
     own("init-board"); own("claim", "store", "--agent", "Ada"); own("claim", "tool", "--agent", "Bo")
     check = os.path.join(tools, "p8lib", "check", "__init__.py")
