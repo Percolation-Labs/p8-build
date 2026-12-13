@@ -90,6 +90,12 @@ def test_a_commit_that_fails_from_a_clean_copy_is_taken_back(tmp_path):
     assert p8(a, "who", "demo/app.py") == "demo/app.py: module app, no card in hand\n"
     assert "demo/app.py is in the module app, which nobody holds." in p8(a, "need", "demo/app.py", "--agent", "Ada", "--why", "a second word")
     p8(a, "cut", "more", "--module", "app", "--title", "More", "--surface", "app", "--agent", "Cy")
+    # TST-5: p8 test runs the folder the schematic gives a module, and p8 done takes the same one
+    os.makedirs(os.path.join(a, "tests", "acceptance"))
+    with open(os.path.join(a, "tests", "acceptance", "test_words.py"), "w") as f:
+        f.write("def test_words() -> None:\n    assert True\n")
+    assert "1 passed" in p8(a, "test", "app", "--agent", "Cy")
+    assert "no module nowhere in the schematic" in run(a, "test", "nowhere", "--agent", "Cy").stderr
     p8(a, "park", "more", "--why", "later"); p8(a, "claim", "more", "--agent", "Cy")  # a parked card is not done, so it is taken up again
     with open(os.path.join(a, "demo", "app.py"), "a") as f:
         f.write("MORE = True\n")

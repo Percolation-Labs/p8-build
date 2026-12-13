@@ -15,7 +15,7 @@ TURNS = ("import sys; sys.path.insert(0, %r); from p8lib.gitio import schematic;
 def test_the_board_raises_every_flag_itself(tmp_path):
     """FLAG-2: p8 board and p8 status print a fault line for every card in hand past flow.card_minutes, every need unclaimed past them and every open
     card nobody has, except a founding card whose turn has not come: of the founding cards only the first that is not done can be one.
-    With JOIN-1, merged here because both catch work that waits with nobody on it: a changed contract opens the card of the join."""
+    With JOIN-2, merged here because both catch work that waits with nobody on it: a changed contract opens the card of the join, once what it joins is built."""
     a = designed(tmp_path, "store,orders,api")
     schematic(a, lambda s: s["arrows"].append(["api", "orders"]))
     git(a, "commit", "-q", "-am", "the api uses orders")
@@ -33,15 +33,24 @@ def test_the_board_raises_every_flag_itself(tmp_path):
     p8(a, "take", "tests/api/__init__.py", "--agent", "Bram")  # a need that was taken is no longer a flag
     later = subprocess.run([sys.executable, "-c", LATER], cwd=a, capture_output=True, text=True, env=ENV).stdout.splitlines()
     assert len(later) == 4 and not any("tests/api/__init__.py" in l for l in later)
-    # JOIN-1: a commit that changes a contract other modules use opens a card for the module that builds them
     p8(a, "extend", "store", "contracts", "--agent", "Ada", "--why", "an order gets a total")
     for path in ("demo/orders/interface.py", "demo/store/interface.py"):
         with open(os.path.join(a, path), "a") as f:
             f.write("# changed\n")
     out = p8(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "orders: an order has a total")
-    assert "opened card join-orders: the contract of orders changed and the join app builds what uses it. Put an agent on it: p8 claim join-orders --agent <agent>" in out
+    # JOIN-2: neither orders nor the api that uses it is built, so there is nothing to join and no card nobody could close
+    assert "no join card yet, because these are not built: api, orders." in out and "join-orders" not in p8(a, "board")
+    p8(a, "claim", "orders", "--agent", "Dov")
+    for module, who in (("orders", "Dov"), ("api", "Bram")):
+        os.makedirs(os.path.join(a, "demo", module, "_impl"))
+        with open(os.path.join(a, "demo", module, "_impl", "__init__.py"), "w") as f:
+            f.write("def build() -> object:\n    return object()\n")
+        out = p8(a, "commit", module, "--agent", who, "--no-verify", "--leave-unowned", "-m", module + ": built")
+        assert ("opened card join-orders" in out) == (module == "api"), out  # the commit that built the last of them
+    # a commit that changes a contract other modules use finds the card for the module that wires them, or opens it
+    assert "opened card join-orders: orders and what uses it are built, and the join app wires them. Put an agent on it: p8 claim join-orders --agent <agent>" in out
     board = p8(a, "board")
-    assert "The app builds the users of a changed contract: orders is used by api" in board  # store's contract has no user, so it joins nothing
+    assert "The app wires a contract to its users: orders is used by api" in board  # store's contract has no user, so it joins nothing
     assert "fault line: the card join-orders is open and in nobody's hands." in board
     with open(os.path.join(a, "demo/orders/interface.py"), "a") as f:
         f.write("# changed again\n")
