@@ -4,9 +4,9 @@
    "agent": "coord2",
    "card": "a-message-wakes-its-coordinator",
    "claimed": 1797160903.416,
-   "last_sign_minutes_ago": -0.0,
-   "machine": 0.0,
-   "minutes_in_hand": 1.6,
+   "last_sign_minutes_ago": 0.1,
+   "machine": 0.7,
+   "minutes_in_hand": 2.8,
    "minutes_left": null,
    "module": "process",
    "note": null,
@@ -22,17 +22,7 @@
     "git",
     "skills"
    ],
-   "worked": 1.6
-  },
-  {
-   "agent": "Kit",
-   "card": "a-refusal-says-whose-fault",
-   "machine": 1.2,
-   "minutes_ago": 9.6,
-   "minutes_in_hand": 5.5,
-   "staffed": 736.7,
-   "state": "finished",
-   "worked": 4.3
+   "worked": 2.1
   }
  ],
  "faults": [
@@ -42,30 +32,30 @@
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card where-the-macos-minutes-go is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 5 needs on no named file, in no module, unclaimed for 1177 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 774 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/rules.json, held by coord2 on card a-message-wakes-its-coordinator, unclaimed for 1072 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 4 needs on .p8/schematic.json, held by coord2 on card a-message-wakes-its-coordinator, unclaimed for 978 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Kit, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on README.md, held by coord2 on card a-message-wakes-its-coordinator, unclaimed for 724 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
-  "fault line: 3 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 914 minutes, past the 10 of flow.card_minutes. Asked by Joss, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
-  "fault line: 1 need on tests/tool-claim/test_claim_story.py, in the module tool-claim, which nobody holds, unclaimed for 22 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tests/tool-claim/test_claim_story.py --agent <you>",
-  "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 779 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
-  "fault line: 1 need on tools/p8_init.py, in the module tool, which nobody holds, unclaimed for 747 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 735 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 4 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 985 minutes, past the 10 of flow.card_minutes. Asked by Fay, Kit, Nia, supervisor. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 729 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 747 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 891 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/drawing.py, in the module tool-delivery, which nobody holds, unclaimed for 19 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 768 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 743 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 896 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 973 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 982 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
+  "fault line: 5 needs on no named file, in no module, unclaimed for 1178 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
+  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 775 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 2 needs on .p8/rules.json, held by coord2 on card a-message-wakes-its-coordinator, unclaimed for 1073 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 4 needs on .p8/schematic.json, held by coord2 on card a-message-wakes-its-coordinator, unclaimed for 979 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Kit, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on README.md, held by coord2 on card a-message-wakes-its-coordinator, unclaimed for 725 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
+  "fault line: 3 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 915 minutes, past the 10 of flow.card_minutes. Asked by Joss, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
+  "fault line: 1 need on tests/tool-claim/test_claim_story.py, in the module tool-claim, which nobody holds, unclaimed for 23 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tests/tool-claim/test_claim_story.py --agent <you>",
+  "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 780 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
+  "fault line: 1 need on tools/p8_init.py, in the module tool, which nobody holds, unclaimed for 748 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 736 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
+  "fault line: 4 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 986 minutes, past the 10 of flow.card_minutes. Asked by Fay, Kit, Nia, supervisor. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 730 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 748 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 892 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/drawing.py, in the module tool-delivery, which nobody holds, unclaimed for 20 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 769 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 744 minutes, past the 10 of flow.card_minutes. Asked by Pim. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 898 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/settings/__init__.py, in the module tool-settings, which nobody holds, unclaimed for 974 minutes, past the 10 of flow.card_minutes. Asked by Fay, coord. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 983 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 35,
-  "oldest_minutes": 1177.2
+  "oldest_minutes": 1178.4
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -82,12 +72,12 @@
  "serves": 10,
  "trunk": {
   "build": null,
-  "commit": "f485b22764f36e1a3f9175e5d406103f4a79d17a",
-  "subject": "card: a message written to the board from any machine wakes the coordinator it is for"
+  "commit": "c08a47a69733b43dc8244ddfe2dbd7bd07b9b969",
+  "subject": "watch: a message written to the board from any machine wakes the coordinator it is for"
  },
  "working": [
   "coord2"
  ],
- "written": 1797160998.3,
- "written_at": "2026-12-13 11:23:18 UTC"
+ "written": 1797161072.8,
+ "written_at": "2026-12-13 11:24:32 UTC"
 }
