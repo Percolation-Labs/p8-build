@@ -137,6 +137,15 @@ def ask_contracts(a: Args, book: dict[str, Open]) -> None:
         print("this put changes the contract of %s, so it asks for the contract lease." % ", ".join(mods))
         lease(a, [], mods)
 
+def ask_files(a: Args, book: dict[str, Open]) -> None:
+    """Before a put, ask for the file lease of each changed file the card has no lease on: a copy opened by a p8 from
+    before leases were per file has none, and another card may have opened the file since. A refusal names the holder
+    and ends the put with status 3, nothing put."""
+    from p8lib.claim.asking import lease, who
+    mine = hashes(list(book), space(a.card))
+    held = who([p for p in book if mine[p] != book[p].base and not derived_of(p)])
+    lease(a, [p for p, f in held.items() if f.get("card") != a.card])
+
 def refuse(a: Args, lines: list[str], what: str) -> None:
     """Say why nothing was done, record it and end with status 4."""
     for line in lines:
@@ -261,6 +270,7 @@ def cmd_put(a: Args) -> None:
     _, card = held_card(a.card, a.agent)
     book = ledger(a.card)
     card = ask_lease(a, card, book)
+    ask_files(a, book)
     ask_contracts(a, book)
     with landing():
         mine, shared = hashes(list(book), space(a.card)), hashes(list(book))
