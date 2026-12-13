@@ -4,9 +4,9 @@
    "agent": "Vale",
    "card": "a-lease-holds-files",
    "claimed": 1797182571.409,
-   "last_sign_minutes_ago": 1.4,
+   "last_sign_minutes_ago": 1.5,
    "machine": 0.0,
-   "minutes_in_hand": 12.0,
+   "minutes_in_hand": 12.1,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "Python side: open leases via p8b, commit/drop release, put asks contract lease on a broken signature, jurisdiction holds files; updating stories",
@@ -24,7 +24,7 @@
     "board",
     "tool-jurisdiction"
    ],
-   "worked": 12.0
+   "worked": 12.1
   },
   {
    "agent": "Quin",
@@ -32,14 +32,14 @@
    "claimed": 1797182900.988,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 6.5,
+   "minutes_in_hand": 6.6,
    "minutes_left": null,
    "module": "test",
    "note": "ADR committed 5e87240; building the clock seam",
    "of": 7,
    "reason": "its need on tools/p8lib/claim/asking.py is unanswered",
    "staffed": 0.1,
-   "state": "blocked",
+   "state": "working",
    "step": 2,
    "surface": [
     "test",
@@ -52,13 +52,13 @@
     "tool-export",
     "tool-settings"
    ],
-   "worked": 6.5
+   "worked": 6.6
   },
   {
    "agent": "Nix",
    "card": "p8-check-fails-what-it-did-not-judge",
    "machine": 0.6,
-   "minutes_ago": 1.7,
+   "minutes_ago": 1.8,
    "minutes_in_hand": 8.4,
    "staffed": 14.3,
    "state": "finished",
@@ -76,11 +76,11 @@
   "fault line: 1 need on core/types/event.types, held by Vale on card a-lease-holds-files, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, held by Vale on card a-lease-holds-files, unclaimed for 20 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, held by Vale on card a-lease-holds-files, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 6 agents are working and this machine can serve 2. Every wall-clock figure is 6/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 6,
-  "oldest_minutes": 20.3
+  "oldest_minutes": 20.4
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -175,7 +175,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 282.1,
+   "last_sign_minutes_ago": 282.2,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -188,7 +188,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1.6,
+   "last_sign_minutes_ago": 1.7,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -201,7 +201,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 24.3,
+   "last_sign_minutes_ago": 24.4,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -228,10 +228,10 @@
     "agents-are-measured-in-scenarios"
    ],
    "last_sign_minutes_ago": 0.0,
-   "reason": "its need on tools/p8lib/claim/asking.py is unanswered",
+   "reason": null,
    "role": "builder",
    "started": 1797182714.635,
-   "state": "blocked"
+   "state": "working"
   },
   {
    "agent": "Rho",
@@ -240,7 +240,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 216.9,
+   "last_sign_minutes_ago": 217.0,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -288,7 +288,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 8.3,
+   "last_sign_minutes_ago": 8.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -301,7 +301,7 @@
    "cards": [
     "a-lease-holds-files"
    ],
-   "last_sign_minutes_ago": 1.4,
+   "last_sign_minutes_ago": 1.5,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -314,7 +314,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 182.1,
+   "last_sign_minutes_ago": 182.2,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -355,11 +355,12 @@
  },
  "working": [
   "Cleo",
+  "Quin",
   "Rook",
   "Tia",
   "Toby",
   "Vale"
  ],
- "written": 1797183293.7,
- "written_at": "2026-12-13 17:34:53 UTC"
+ "written": 1797183296.7,
+ "written_at": "2026-12-13 17:34:56 UTC"
 }
