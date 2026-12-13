@@ -6,7 +6,7 @@
    "claimed": 1797160061.608,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 0.0,
+   "minutes_in_hand": 0.1,
    "minutes_left": null,
    "module": "tool",
    "note": null,
@@ -19,15 +19,15 @@
     "tool",
     "tool-stories"
    ],
-   "worked": 0.0
+   "worked": 0.1
   },
   {
    "agent": "coord",
    "card": "the-manifesto-owns-what-ends-and-what-proves",
    "claimed": 1797159280.325,
-   "last_sign_minutes_ago": 10.7,
+   "last_sign_minutes_ago": 10.8,
    "machine": 1.4,
-   "minutes_in_hand": 13.1,
+   "minutes_in_hand": 13.2,
    "minutes_left": null,
    "module": "contracts",
    "note": null,
@@ -39,15 +39,15 @@
    "surface": [
     "contracts"
    ],
-   "worked": 11.6
+   "worked": 11.7
   },
   {
    "agent": "Lars",
    "card": "the-schematic-holds-open-cards",
    "claimed": 1797159827.755,
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.4,
    "machine": 1.4,
-   "minutes_in_hand": 3.9,
+   "minutes_in_hand": 4.0,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "ready and tested; waits for tool-delivery (drawing.py and the follow story)",
@@ -64,13 +64,13 @@
     "site",
     "tool-delivery"
    ],
-   "worked": 2.6
+   "worked": 2.7
   },
   {
    "agent": "Kit",
    "card": "put-judges-the-caps",
    "machine": 2.9,
-   "minutes_ago": 3.1,
+   "minutes_ago": 3.2,
    "minutes_in_hand": 5.5,
    "staffed": 727.6,
    "state": "finished",
@@ -80,7 +80,7 @@
    "agent": "Mona",
    "card": "a-clause-names-its-test",
    "machine": 2.3,
-   "minutes_ago": 4.8,
+   "minutes_ago": 4.9,
    "minutes_in_hand": 6.2,
    "staffed": 725.0,
    "state": "finished",
@@ -105,7 +105,7 @@
   "fault line: 1 need on tools/p8_founding.py, held by Joss on card card-seven-says-after, unclaimed for 763 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 1 need on tools/p8_init.py, held by Joss on card card-seven-says-after, unclaimed for 731 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 719 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Lars on card the-schematic-holds-open-cards, unclaimed for 969 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, held by Lars on card the-schematic-holds-open-cards, unclaimed for 970 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Lars on card the-schematic-holds-open-cards, unclaimed for 713 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 731 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Lars on card the-schematic-holds-open-cards, unclaimed for 875 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
@@ -118,7 +118,7 @@
  ],
  "needs_unclaimed": {
   "count": 35,
-  "oldest_minutes": 1161.6
+  "oldest_minutes": 1161.7
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -143,6 +143,6 @@
   "Joss",
   "Lars"
  ],
- "written": 1797160064.5,
- "written_at": "2026-12-13 11:07:44 UTC"
+ "written": 1797160070.5,
+ "written_at": "2026-12-13 11:07:50 UTC"
 }
