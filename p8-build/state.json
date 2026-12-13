@@ -21,7 +21,7 @@
     "tool-claim",
     "ci"
    ],
-   "worked": 4.0
+   "worked": 4.1
   },
   {
    "agent": "Oak",
@@ -47,12 +47,11 @@
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, held by Cleo on card commit-in-seconds, unclaimed for 139 minutes, past the 10 of flow.card_minutes. Asked by Bex. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 96 minutes, past the 10 of flow.card_minutes. Asked by Kip. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: verifying the trunk takes 102s of processor time, past the 90 of testing.local_budget_secs. Cut a card to make the tests faster.",
   "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 3,
+  "count": 2,
   "oldest_minutes": 139.4
  },
  "open_unheld": [
@@ -77,7 +76,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 208.5,
+   "last_sign_minutes_ago": 208.6,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -103,7 +102,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 232.7,
+   "last_sign_minutes_ago": 232.8,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -116,7 +115,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 225.1,
+   "last_sign_minutes_ago": 225.2,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -129,7 +128,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 259.2,
+   "last_sign_minutes_ago": 259.3,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -142,7 +141,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 60.2,
+   "last_sign_minutes_ago": 60.3,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -181,7 +180,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 235.3,
+   "last_sign_minutes_ago": 235.4,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -218,7 +217,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 184.0,
+   "last_sign_minutes_ago": 184.1,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -292,7 +291,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 151.6,
+   "last_sign_minutes_ago": 151.7,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -312,6 +311,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797181934.5,
- "written_at": "2026-12-13 17:12:14 UTC"
+ "written": 1797181936.7,
+ "written_at": "2026-12-13 17:12:16 UTC"
 }
