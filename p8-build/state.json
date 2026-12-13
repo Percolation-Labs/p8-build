@@ -4,16 +4,16 @@
    "agent": "Cleo",
    "card": "commit-in-seconds",
    "claimed": 1797181533.785,
-   "last_sign_minutes_ago": 1.3,
+   "last_sign_minutes_ago": 0.0,
    "machine": 2.6,
-   "minutes_in_hand": 8.9,
+   "minutes_in_hand": 9.0,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "trunk verified (b594226 answered); guard text said once (Bex n-c20cf0) as the real tool-delivery commit to time",
    "of": 5,
-   "reason": null,
+   "reason": "its need on tools/p8lib/claim/parking.py is unanswered",
    "staffed": 265.5,
-   "state": "working",
+   "state": "blocked",
    "step": 3,
    "surface": [
     "tool-delivery",
@@ -21,15 +21,15 @@
     "tool-claim",
     "ci"
    ],
-   "worked": 6.3
+   "worked": 6.4
   },
   {
    "agent": "Nix",
    "card": "founding-in-one-step-never-crashes",
    "claimed": 1797182059.784,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 0.1,
+   "minutes_in_hand": 0.2,
    "minutes_left": null,
    "module": "tool",
    "note": null,
@@ -41,13 +41,13 @@
    "surface": [
     "tool"
    ],
-   "worked": 0.1
+   "worked": 0.2
   },
   {
    "agent": "Oak",
    "card": "core-reads-every-card-as-a-card",
    "machine": 3.5,
-   "minutes_ago": 4.5,
+   "minutes_ago": 4.6,
    "minutes_in_hand": 22.8,
    "staffed": 172.1,
    "state": "finished",
@@ -65,11 +65,11 @@
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: verifying the trunk takes 102s of processor time, past the 90 of testing.local_budget_secs. Cut a card to make the tests faster.",
-  "fault line: 6 agents are working and this machine can serve 2. Every wall-clock figure is 6/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 0,
-  "oldest_minutes": null
+  "count": 1,
+  "oldest_minutes": 0.0
  },
  "open_unheld": [
   "a-command-starts-few-gits",
@@ -91,7 +91,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 210.7,
+   "last_sign_minutes_ago": 210.8,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -104,11 +104,11 @@
    "cards": [
     "commit-in-seconds"
    ],
-   "last_sign_minutes_ago": 1.3,
-   "reason": null,
+   "last_sign_minutes_ago": 0.0,
+   "reason": "its need on tools/p8lib/claim/parking.py is unanswered",
    "role": "builder",
    "started": 1797181292.01,
-   "state": "working"
+   "state": "blocked"
   },
   {
    "agent": "Dee",
@@ -117,7 +117,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 234.9,
+   "last_sign_minutes_ago": 235.1,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -130,7 +130,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 227.4,
+   "last_sign_minutes_ago": 227.5,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -143,7 +143,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 261.4,
+   "last_sign_minutes_ago": 261.6,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -156,7 +156,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 62.5,
+   "last_sign_minutes_ago": 62.6,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -169,7 +169,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 261.7,
+   "last_sign_minutes_ago": 261.8,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -182,7 +182,7 @@
    "cards": [
     "founding-in-one-step-never-crashes"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -195,7 +195,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 3.9,
+   "last_sign_minutes_ago": 4.0,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -208,7 +208,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 237.5,
+   "last_sign_minutes_ago": 237.6,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -221,7 +221,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 196.5,
+   "last_sign_minutes_ago": 196.6,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -232,7 +232,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 9.5,
+   "last_sign_minutes_ago": 9.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -245,7 +245,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 186.2,
+   "last_sign_minutes_ago": 186.4,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -256,7 +256,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1.3,
+   "last_sign_minutes_ago": 1.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -269,7 +269,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 9.5,
+   "last_sign_minutes_ago": 9.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -280,7 +280,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2.6,
+   "last_sign_minutes_ago": 2.7,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -293,7 +293,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 161.7,
+   "last_sign_minutes_ago": 161.8,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -306,7 +306,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 172.4,
+   "last_sign_minutes_ago": 172.5,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -319,7 +319,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 153.8,
+   "last_sign_minutes_ago": 154.0,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -333,13 +333,12 @@
   "subject": "card: a card draws an edge from its own module without holding the whole schematic, so no card waits on whoever holds process for one or two edges"
  },
  "working": [
-  "Cleo",
   "Nix",
   "Rook",
   "Tia",
   "Toby",
   "Vale"
  ],
- "written": 1797182067.4,
- "written_at": "2026-12-13 17:14:27 UTC"
+ "written": 1797182074.1,
+ "written_at": "2026-12-13 17:14:34 UTC"
 }
