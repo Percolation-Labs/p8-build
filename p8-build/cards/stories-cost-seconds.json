@@ -3,10 +3,19 @@
  "contract": [
   "tool-claim"
  ],
+ "handed_back": {
+  "by": "Juno",
+  "held_by": "Juno",
+  "note": "verifying a commit",
+  "of": 3,
+  "silent_minutes": 0.2,
+  "step": 1,
+  "why": "Juno did only Rook's urgent part: 278f841 splits tests/tool-claim/test_claim_story.py (21.6 s, past the 20 s story budget) into test_claim_story.py 4.7 s and test_commit_story.py 13.7 s, verified. The card's own acceptance (a tool-delivery commit verifies in under 10 s) is not started."
+ },
  "id": "stories-cost-seconds",
  "module": "tool-delivery",
- "owner": "Juno",
- "status": "doing",
+ "owner": null,
+ "status": "open",
  "surface": [
   "tool-delivery",
   "tool-claim"
