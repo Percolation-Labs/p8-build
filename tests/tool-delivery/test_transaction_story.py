@@ -31,6 +31,7 @@ def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
     """TXN-1: an agent edits in its card's scratch space, and p8 put brings every finished file into the shared folder in one step.
     With TXN-16, only the one holder of a file puts it: p8 open asks the lease for the file before it copies anything, so a file
     another card has open is refused at open, and a shared file that changed since it was opened stops the put. With LEASE-5, that ask hands over a silent holder's module on another clone.
+    With TXN-17, a drop gives a put file back to the trunk's version and keeps the dropper's copy aside.
     With TXN-11, a file a p8 command wrote counts as put, and with TXN-12, a commit prints the p8 open line for the files it closed."""
     a = designed(tmp_path, "store,orders")
     impl, words, theirs = "demo/store/_impl/__init__.py", "demo/store/_impl/words.py", "demo/orders/_impl/__init__.py"
@@ -50,6 +51,11 @@ def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
     assert not os.path.exists(os.path.join(a, ".git", "p8", "scratch", "store", theirs))  # refused whole: nothing was copied
     assert "put 2 files into the shared folder in one step" in p8(a, "put", "store", "--agent", "Ada")
     assert passes(a) and not [f for f in os.listdir(os.path.join(a, "demo", "store", "_impl")) if ".p8-" in f]
+    extra = "demo/store/_impl/extra.py"  # TXN-17: a dropped put goes back to the trunk's version, and the copy is kept aside
+    p8(a, "open", "store", extra, "--agent", "Ada"); scratch(a, "store", extra, "EXTRA = 1\n"); p8(a, "put", "store", "--agent", "Ada")
+    out = p8(a, "drop", "store", extra, "--agent", "Ada")
+    assert "the trunk's version is back in the shared folder" in out and not os.path.exists(os.path.join(a, extra))  # the trunk has no such file
+    assert open(os.path.join(a, ".git", "p8", "scratch", "store.dropped", extra)).read() == "EXTRA = 1\n" and "nobody has it open" in p8(a, "who", extra)
     scratch(a, "store", words, 'WORDS: list[str] = ["finished", "again"]\n')
     with open(os.path.join(a, words), "a") as f:
         f.write("# somebody edited the shared file in place\n")

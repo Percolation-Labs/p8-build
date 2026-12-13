@@ -1,7 +1,7 @@
 """The scratch space of a card: where its files are edited, and the one step that puts them in the shared folder."""
 from __future__ import annotations
 
-import json, os, shutil, sys, time
+import json, os, shutil, subprocess, sys, time
 from dataclasses import asdict, dataclass
 
 from p8lib.gitio import Args, P8DIR, PROJECT, ROOT, git, tip
@@ -178,20 +178,44 @@ def cmd_open(a: Args) -> None:
     print("Edit there. Run it over everyone's finished files: p8 try %s --agent %s -- <command>" % (a.card, a.agent))
     print("Put it in the shared folder in one step: p8 put %s --agent %s" % (a.card, a.agent))
 
+def trunk_version(path: str) -> Arrival:
+    """A file as the last commit of the trunk holds it, or its removal when the trunk has none."""
+    r = subprocess.run(["git", "cat-file", "-p", "HEAD:" + path], cwd=ROOT, capture_output=True)
+    mode = git("ls-tree", "HEAD", "--", path, check=False).stdout.split(" ")[0]
+    return Arrival(path, r.stdout if r.returncode == 0 else None, 0o755 if mode == "100755" else 0o644)
+
+def set_aside(card: str, path: str) -> str | None:
+    """Move a dropped file's copy out of the card's scratch space into <card>.dropped beside it, where it is kept and
+    holds no lease. The place it went, or None when there was no copy."""
+    full = os.path.join(space(card), path)
+    if not os.path.lexists(full):
+        return None
+    aside = os.path.join(space(card) + ".dropped", path)
+    os.makedirs(os.path.dirname(aside), exist_ok=True)
+    os.replace(full, aside)
+    return aside
+
 def cmd_drop(a: Args) -> None:
-    """Close open files of a card without putting them. Their copies leave the scratch space and the shared folder
-    is not touched: it keeps what the card last put there."""
+    """Close open files of a card without putting them, and give their leases back. A file the card put and did not
+    commit goes back in the shared folder to the trunk's version, so no one's commit takes what nobody holds; the
+    card's own copy is kept in <card>.dropped beside its scratch space."""
     held_card(a.card, a.agent)
-    book = ledger(a.card)
-    for p in [os.path.normpath(p) for p in a.paths]:
-        if book.pop(p, None) is None:
-            sys.exit("p8: %s is not open on card %s. Nothing was dropped." % (p, a.card))
-        if os.path.lexists(os.path.join(space(a.card), p)):
-            os.unlink(os.path.join(space(a.card), p))
-        print("dropped  %s" % p)
+    book, paths = ledger(a.card), [os.path.normpath(p) for p in a.paths]
+    missing = [p for p in paths if p not in book]
+    if missing:
+        sys.exit("p8: %s is not open on card %s. Nothing was dropped." % (missing[0], a.card))
+    undone = [p for p in paths if book[p].put is not None]
+    if undone:
+        with landing():
+            land([trunk_version(p) for p in undone])
+    for p in paths:
+        book.pop(p)
+        aside = set_aside(a.card, p)
+        print("dropped  %s%s%s" % (p, ", the trunk's version is back in the shared folder" if p in undone else "",
+                                   ", your copy kept at %s" % aside if aside else ""))
     keep(a.card, book)
     from p8lib.claim.asking import release as give_back
-    give_back(a, [os.path.normpath(p) for p in a.paths], "dropped")
+    give_back(a, paths, "dropped")
 
 def arrivals(card: str, moving: list[str]) -> list[Arrival]:
     """The files a put carries, read from the scratch space. A file deleted there leaves the shared folder."""
