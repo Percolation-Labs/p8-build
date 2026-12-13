@@ -89,23 +89,34 @@ class Objects:
             at = end + 21
         return out
 
-    def changed(self, tree: str | None, files: dict[str, str]) -> str:
-        """The tree with these files put in it, each a path and its blob. A folder no file lies in is not read.
-        A tree that cannot be read stops the tool: written as an empty one, it would lose everything it holds."""
+    def changed(self, tree: str | None, files: dict[str, str | None]) -> str:
+        """The tree with these files put in it, each a path and its blob, or taken out of it where the blob is None. A
+        folder no file lies in is not read, and one left with nothing in it goes. A tree that cannot be read stops the
+        tool: written as an empty one, it would lose everything it holds."""
+        return self.write("tree", in_order(self.held_after(tree, files)))
+
+    def held_after(self, tree: str | None, files: dict[str, str | None]) -> Entries:
+        """What a tree holds directly once these files are put in it or taken out."""
         if tree and self.read(tree) is None:
             sys.exit("p8: the tree %s cannot be read, so nothing was written" % tree)
         held = self.entries(tree) if tree else {}
-        inside: dict[str, dict[str, str]] = {}
+        inside: dict[str, dict[str, str | None]] = {}
         for path, sha in files.items():
             top, _, rest = path.partition("/")
             if rest:
                 inside.setdefault(top, {})[rest] = sha
+            elif sha is None:
+                held.pop(top, None)
             else:
                 held[top] = ("100644", sha)
         for top, under in inside.items():
             had = held.get(top)
-            held[top] = (FOLDER, self.changed(had[1] if had and had[0] == FOLDER else None, under))
-        return self.write("tree", in_order(held))
+            below = self.held_after(had[1] if had and had[0] == FOLDER else None, under)
+            if below:
+                held[top] = (FOLDER, self.write("tree", in_order(below)))
+            else:
+                held.pop(top, None)
+        return held
 
     def head_line(self) -> tuple[int, str] | None:
         """HEAD's hash and subject as HEAD_LINE prints them, or None where Git must say it: no commit yet, a message in

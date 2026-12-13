@@ -59,9 +59,10 @@ def fetch_signal() -> None:
     if has_origin():
         fetched()
 
-def unmoved_files(commit: str, onto: str) -> dict[str, str] | None:
-    """The files one board event changes, or None if any of them is no longer what the event started from."""
-    files: dict[str, str] = {}
+def unmoved_files(commit: str, onto: str) -> dict[str, str | None] | None:
+    """The files one board event changes, each with its new blob or None where the event took it away (a lease given
+    back), or None for the whole event if any of them is no longer what the event started from."""
+    files: dict[str, str | None] = {}
     lost = False
     for line in git("diff-tree", "-r", "--no-commit-id", "--root", commit).stdout.splitlines():
         meta, path = line.split("\t")
@@ -70,7 +71,7 @@ def unmoved_files(commit: str, onto: str) -> dict[str, str] | None:
         before, after = meta.split()[2], meta.split()[3]
         if (blob_at(onto, path) or ZERO) != before:
             lost = True
-        files[path] = after
+        files[path] = None if set(after) == {"0"} else after  # Git's diff names a file taken away by a hash of zeros
     return None if lost else files
 
 def replay(mine: str, theirs: str, dropped: list[str]) -> str:

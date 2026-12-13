@@ -274,11 +274,12 @@ def identity_of(commit: str) -> dict[str, str]:
     who, mail, when = git("log", "-1", "--format=%an|%ae|%at", commit).stdout.strip().split("|")
     return identity(who, mail, when)
 
-def new_tree(base: str | None, files: dict[str, str]) -> str:
-    """The tree of base with these files changed. No index takes part, and no file of the folder."""
+def new_tree(base: str | None, files: dict[str, str | None]) -> str:
+    """The tree of base with these files changed, a file whose blob is None taken out. No index takes part, and no
+    file of the folder."""
     return OBJECTS.changed(tree_of(base) if base else None, files)
 
-def new_commit(parent: str | None, files: dict[str, str], message: str, who: str = "p8", when: int | None = None) -> str:
+def new_commit(parent: str | None, files: dict[str, str | None], message: str, who: str = "p8", when: int | None = None) -> str:
     """Make a commit on top of parent with these files changed. Touches no working file and no shared index."""
     args = ["commit-tree", new_tree(parent, files), "-m", message] + (["-p", parent] if parent else [])
     return git(*args, env=identity(who, when=str(when) if when else None)).stdout.strip()
