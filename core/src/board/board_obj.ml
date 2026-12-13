@@ -32,7 +32,7 @@ let entries dir tree =
   match tree with
   | None -> Ok []
   | Some t ->
-      let* out = answer dir [ "ls-tree"; "-z"; t ] in
+      let* out = answer dir [ "ls-tree"; "--full-tree"; "-z"; t ] in
       Ok (List.filter_map entry (String.split_on_char '\000' out))
 
 let split path =
