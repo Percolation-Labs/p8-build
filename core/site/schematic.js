@@ -126,6 +126,7 @@ function draw() {
   root.addEventListener("click", function () { picked = null; mark(); });
   host.replaceChildren(root);
   mark();
+  lightReplay();
 }
 
 // The box in play is the one under the pointer, else the one tapped. Its arrows out are "uses", its arrows in are "used by".
