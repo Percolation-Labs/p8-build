@@ -1,0 +1,11 @@
+{
+ "id": "a-put-asks-for-the-lease-it-lacks",
+ "module": "tool-delivery",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "tool-delivery",
+  "ci"
+ ],
+ "title": "p8 put asks for the file lease of a copy opened before leases were per file, so an upgrade with open work never gives one file to two cards; the version is 0.0.15"
+}
