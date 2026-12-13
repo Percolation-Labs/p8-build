@@ -16,7 +16,8 @@
    "state": "working",
    "step": null,
    "surface": [
-    "tool"
+    "tool",
+    "tool-stories"
    ],
    "worked": 0.0
   },
@@ -26,7 +27,7 @@
    "claimed": 1797159280.325,
    "last_sign_minutes_ago": 10.7,
    "machine": 1.4,
-   "minutes_in_hand": 13.0,
+   "minutes_in_hand": 13.1,
    "minutes_left": null,
    "module": "contracts",
    "note": null,
@@ -44,7 +45,7 @@
    "agent": "Lars",
    "card": "the-schematic-holds-open-cards",
    "claimed": 1797159827.755,
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.3,
    "machine": 1.4,
    "minutes_in_hand": 3.9,
    "minutes_left": null,
@@ -63,13 +64,13 @@
     "site",
     "tool-delivery"
    ],
-   "worked": 2.5
+   "worked": 2.6
   },
   {
    "agent": "Kit",
    "card": "put-judges-the-caps",
    "machine": 2.9,
-   "minutes_ago": 3.0,
+   "minutes_ago": 3.1,
    "minutes_in_hand": 5.5,
    "staffed": 727.6,
    "state": "finished",
@@ -79,7 +80,7 @@
    "agent": "Mona",
    "card": "a-clause-names-its-test",
    "machine": 2.3,
-   "minutes_ago": 4.7,
+   "minutes_ago": 4.8,
    "minutes_in_hand": 6.2,
    "staffed": 725.0,
    "state": "finished",
@@ -97,10 +98,10 @@
   "fault line: the card where-the-macos-minutes-go is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 1161 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/contracts/philosophy.md, held by coord on card the-manifesto-owns-what-ends-and-what-proves, unclaimed for 758 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/rules.json, in the module process, which nobody holds, unclaimed for 1056 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 2 needs on .p8/rules.json, in the module process, which nobody holds, unclaimed for 1057 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 3 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 962 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 709 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
-  "fault line: 3 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 898 minutes, past the 10 of flow.card_minutes. Asked by Joss, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
+  "fault line: 3 needs on tests/test_tool_story.py, held by Joss on card card-seven-says-after, unclaimed for 898 minutes, past the 10 of flow.card_minutes. Asked by Joss, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 1 need on tools/p8_founding.py, held by Joss on card card-seven-says-after, unclaimed for 763 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
   "fault line: 1 need on tools/p8_init.py, held by Joss on card card-seven-says-after, unclaimed for 731 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 719 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
@@ -117,7 +118,7 @@
  ],
  "needs_unclaimed": {
   "count": 35,
-  "oldest_minutes": 1161.5
+  "oldest_minutes": 1161.6
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -142,6 +143,6 @@
   "Joss",
   "Lars"
  ],
- "written": 1797160061.6,
- "written_at": "2026-12-13 11:07:41 UTC"
+ "written": 1797160064.5,
+ "written_at": "2026-12-13 11:07:44 UTC"
 }
