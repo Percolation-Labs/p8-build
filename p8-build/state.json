@@ -6,7 +6,7 @@
    "claimed": 1797203618.806,
    "last_sign_minutes_ago": 4.3,
    "machine": 0.0,
-   "minutes_in_hand": 34.3,
+   "minutes_in_hand": 34.4,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "verifying a commit",
@@ -18,7 +18,7 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 34.3
+   "worked": 34.4
   },
   {
    "agent": "Ula",
@@ -40,7 +40,8 @@
     "tool-stories",
     "tool",
     "tool-check",
-    "tool-claim"
+    "tool-claim",
+    "tool-delivery"
    ],
    "worked": 4.9
   },
@@ -91,7 +92,7 @@
   "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, where card stories-load-the-tool-once (Ula) works, unclaimed for 184 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card stories-load-the-tool-once (Ula) works, unclaimed for 393 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card stories-load-the-tool-once (Ula) works, unclaimed for 338 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card an-ocaml-commit-is-tested-at-commit (Sage) works, unclaimed for 338 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card an-ocaml-commit-is-tested-at-commit (Sage) works, unclaimed for 339 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card an-ocaml-commit-is-tested-at-commit (Sage) works, unclaimed for 335 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card an-ocaml-commit-is-tested-at-commit (Sage) works, unclaimed for 362 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card an-ocaml-commit-is-tested-at-commit (Sage) works, unclaimed for 366 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
@@ -103,7 +104,7 @@
  ],
  "needs_unclaimed": {
   "count": 37,
-  "oldest_minutes": 393.4
+  "oldest_minutes": 393.5
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -208,7 +209,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 655.2,
+   "last_sign_minutes_ago": 655.3,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -221,7 +222,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 374.7,
+   "last_sign_minutes_ago": 374.8,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -234,7 +235,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 397.4,
+   "last_sign_minutes_ago": 397.5,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -260,7 +261,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 222.8,
+   "last_sign_minutes_ago": 222.9,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -273,7 +274,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 590.0,
+   "last_sign_minutes_ago": 590.1,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -334,7 +335,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 144.2,
+   "last_sign_minutes_ago": 144.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -347,7 +348,7 @@
    "cards": [
     "contract-deltas-with-stubs"
    ],
-   "last_sign_minutes_ago": 7.2,
+   "last_sign_minutes_ago": 7.3,
    "reason": null,
    "role": null,
    "started": null,
@@ -384,7 +385,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 555.2,
+   "last_sign_minutes_ago": 555.3,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -397,7 +398,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 565.9,
+   "last_sign_minutes_ago": 566.0,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -427,6 +428,6 @@
   "Sage",
   "Ula"
  ],
- "written": 1797205679.2,
- "written_at": "2026-12-13 23:47:59 UTC"
+ "written": 1797205681.8,
+ "written_at": "2026-12-13 23:48:01 UTC"
 }
