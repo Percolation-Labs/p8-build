@@ -4,7 +4,7 @@
    "agent": "Sage",
    "card": "an-ocaml-commit-is-tested-at-commit",
    "claimed": 1797203618.806,
-   "last_sign_minutes_ago": 2.6,
+   "last_sign_minutes_ago": 2.7,
    "machine": 0.0,
    "minutes_in_hand": 32.7,
    "minutes_left": null,
@@ -26,7 +26,7 @@
    "claimed": 1797205386.864,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 3.2,
+   "minutes_in_hand": 3.3,
    "minutes_left": null,
    "module": "tool-gitio",
    "note": "baseline: processor seconds per story file in a clean clone of ffe77d6, under the heavy lock",
@@ -40,13 +40,13 @@
     "tool-stories",
     "tool"
    ],
-   "worked": 3.2
+   "worked": 3.3
   },
   {
    "agent": "Tove",
    "card": "contract-deltas-with-stubs",
    "machine": 7.2,
-   "minutes_ago": 5.7,
+   "minutes_ago": 5.8,
    "minutes_in_hand": 34.1,
    "staffed": 226.7,
    "state": "finished",
@@ -75,7 +75,7 @@
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 125 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, which nobody holds, unclaimed for 371 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 337 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
-  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 213 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
+  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 214 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, which nobody holds, unclaimed for 250 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, which nobody holds, unclaimed for 215 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 384 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
@@ -101,7 +101,7 @@
  ],
  "needs_unclaimed": {
   "count": 37,
-  "oldest_minutes": 391.7
+  "oldest_minutes": 391.8
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -130,7 +130,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 602.6,
+   "last_sign_minutes_ago": 602.7,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -141,7 +141,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 383.8,
+   "last_sign_minutes_ago": 383.9,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -154,7 +154,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 626.8,
+   "last_sign_minutes_ago": 626.9,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -167,7 +167,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 619.2,
+   "last_sign_minutes_ago": 619.3,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -180,7 +180,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 653.3,
+   "last_sign_minutes_ago": 653.4,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -193,7 +193,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 454.3,
+   "last_sign_minutes_ago": 454.4,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -206,7 +206,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 653.5,
+   "last_sign_minutes_ago": 653.6,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -232,7 +232,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 395.7,
+   "last_sign_minutes_ago": 395.8,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -245,7 +245,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 629.4,
+   "last_sign_minutes_ago": 629.5,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -282,7 +282,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 113.9,
+   "last_sign_minutes_ago": 114.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -295,7 +295,7 @@
    "cards": [
     "an-ocaml-commit-is-tested-at-commit"
    ],
-   "last_sign_minutes_ago": 2.6,
+   "last_sign_minutes_ago": 2.7,
    "reason": null,
    "role": null,
    "started": null,
@@ -308,7 +308,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 578.1,
+   "last_sign_minutes_ago": 578.2,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -319,7 +319,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 393.2,
+   "last_sign_minutes_ago": 393.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -345,7 +345,7 @@
    "cards": [
     "contract-deltas-with-stubs"
    ],
-   "last_sign_minutes_ago": 5.5,
+   "last_sign_minutes_ago": 5.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -369,7 +369,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 249.9,
+   "last_sign_minutes_ago": 250.0,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -395,7 +395,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 564.3,
+   "last_sign_minutes_ago": 564.4,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -408,7 +408,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 545.7,
+   "last_sign_minutes_ago": 545.8,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -425,6 +425,6 @@
   "Sage",
   "Ula"
  ],
- "written": 1797205578.9,
- "written_at": "2026-12-13 23:46:18 UTC"
+ "written": 1797205583.5,
+ "written_at": "2026-12-13 23:46:23 UTC"
 }
