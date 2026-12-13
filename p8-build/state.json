@@ -6,7 +6,7 @@
    "claimed": 1797172454.21,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.4,
-   "minutes_in_hand": 40.2,
+   "minutes_in_hand": 40.3,
    "minutes_left": null,
    "module": "tool-sync",
    "note": "c9ded2e in; running the whole story suite with p8b first on PATH",
@@ -25,7 +25,7 @@
    "agent": "Moe",
    "card": "a-commit-is-matched-by-hash",
    "claimed": 1797174567.365,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
    "minutes_in_hand": 5.0,
    "minutes_left": null,
@@ -77,7 +77,7 @@
   "fault line: 2 needs on core/src/schematic/schematic.mli, in the module schematic, which nobody holds, unclaimed for 118 minutes, past the 10 of flow.card_minutes. Asked by Dee, Pax. Take it: p8 take core/src/schematic/schematic.mli --agent <you>",
   "fault line: 2 needs on core/src/site/site.ml, in the module site, which nobody holds, unclaimed for 169 minutes, past the 10 of flow.card_minutes. Asked by Kai, Vee. Take it: p8 take core/src/site/site.ml --agent <you>",
   "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 170 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stage/stage.ml --agent <you>",
-  "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 169 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
+  "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 170 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
   "fault line: 1 need on core/src/test/test.ml, in the module test, which nobody holds, unclaimed for 169 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/test/test.ml --agent <you>",
   "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 117 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
   "fault line: 1 need on core/src/types, in the module core, which nobody holds, unclaimed for 117 minutes, past the 10 of flow.card_minutes. Asked by Pax. Take it: p8 take core/src/types --agent <you>",
@@ -94,7 +94,7 @@
   "fault line: 3 needs on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 966 minutes, past the 10 of flow.card_minutes. Asked by Noa, Rook, Vik. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Moe on card a-commit-is-matched-by-hash, unclaimed for 960 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, held by Moe on card a-commit-is-matched-by-hash, unclaimed for 90 minutes, past the 10 of flow.card_minutes. Asked by Sky. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/recording.py, held by Moe on card a-commit-is-matched-by-hash, unclaimed for 27 minutes, past the 10 of flow.card_minutes. Asked by Bex. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/recording.py, held by Moe on card a-commit-is-matched-by-hash, unclaimed for 28 minutes, past the 10 of flow.card_minutes. Asked by Bex. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 978 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 4 needs on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 184 minutes, past the 10 of flow.card_minutes. Asked by Bex, Kai, Rook, Sky. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, in the module tool-delivery, which nobody holds, unclaimed for 250 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
@@ -109,7 +109,7 @@
  ],
  "needs_unclaimed": {
   "count": 80,
-  "oldest_minutes": 1010.4
+  "oldest_minutes": 1010.5
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -126,7 +126,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 90.7,
+   "last_sign_minutes_ago": 90.8,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -178,7 +178,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 141.4,
+   "last_sign_minutes_ago": 141.5,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -191,7 +191,7 @@
    "cards": [
     "a-commit-is-matched-by-hash"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -217,7 +217,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 117.5,
+   "last_sign_minutes_ago": 117.6,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -241,7 +241,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 5.0,
+   "last_sign_minutes_ago": 5.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -293,7 +293,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 52.4,
+   "last_sign_minutes_ago": 52.5,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -324,6 +324,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797174868.0,
- "written_at": "2026-12-13 15:14:27 UTC"
+ "written": 1797174869.9,
+ "written_at": "2026-12-13 15:14:29 UTC"
 }
