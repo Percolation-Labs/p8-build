@@ -4,7 +4,7 @@
    "agent": "Toby",
    "card": "release-0-0-9",
    "machine": 0.7,
-   "minutes_ago": 5.4,
+   "minutes_ago": 5.5,
    "minutes_in_hand": 1.4,
    "staffed": 0.1,
    "state": "finished",
@@ -29,6 +29,7 @@
   "fault line: the card refuse-is-the-default is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-board-has-a-cap is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card the-watch-tests-run-offline is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card where-the-macos-minutes-go is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 1190 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 787 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
@@ -63,6 +64,7 @@
   "refuse-is-the-default",
   "the-board-has-a-cap",
   "the-tool-judges-its-own-modules",
+  "the-watch-tests-run-offline",
   "where-the-macos-minutes-go"
  ],
  "processors": 10,
@@ -70,10 +72,10 @@
  "serves": 10,
  "trunk": {
   "build": null,
-  "commit": "a487ae3b6e4a60d4d4d0663fedbcd9295aa14a8a",
-  "subject": "ci: the release of 0.0.9 carries p8b watch, so a message wakes a coordinator on a machine with no OCaml"
+  "commit": "1120107e63dd110271d74537b3db29599323e412",
+  "subject": "card: the tests of the watcher pass where P8_OFFLINE is set, as the release sets it"
  },
  "working": [],
- "written": 1797161796.2,
- "written_at": "2026-12-13 11:36:36 UTC"
+ "written": 1797161800.3,
+ "written_at": "2026-12-13 11:36:40 UTC"
 }
