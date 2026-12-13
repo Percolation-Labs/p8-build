@@ -81,12 +81,10 @@ def search(run: Callable[..., Done], script: str, head: str, good: str) -> None:
     """Bisect between the two commits this has already tested, and report only what it can prove."""
     run("bisect", "start", head, good)
     done = run("bisect", "run", script)
-    out = done.stdout + "\n" + done.stderr  # which stream Git writes its report to is not the same on every platform
     left = skipped_commits(run("bisect", "log").stdout)
-    first = [l for l in out.splitlines() if "is the first bad commit" in l]
-    if not first:
-        sys.exit(undecided(out, left, good))
-    culprit(first[0].split()[0])
+    if done.returncode:  # 0 only when the first bad commit was found. The words of the report change between versions of Git
+        sys.exit(undecided(done.stdout + "\n" + done.stderr, left, good))
+    culprit(run("rev-parse", "refs/bisect/bad").stdout.strip())
     if left:
         print("%s in the range could not be tested and took no part in the search." % counted(left))
 

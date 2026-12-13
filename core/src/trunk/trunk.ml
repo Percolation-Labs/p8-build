@@ -27,21 +27,10 @@ let trailers message =
   let last prefix = List.fold_left (fun acc l -> match after ~prefix l with Some v -> Some v | None -> acc) None lines in
   (last "Card: ", last "Agent: ")
 
-let first_bad output =
-  let marker = " is the first bad commit" in
-  List.find_map
-    (fun l ->
-      let n = String.length l and m = String.length marker in
-      if n > m && String.sub l (n - m) m = marker then Some (String.sub l 0 (n - m)) else None)
-    (String.split_on_char '\n' output)
-
-(* Bisect leaves its answer in a ref, refs/bisect/bad, which is data. Its report is prose, and which stream that
-   prose goes to is up to the version: Git 2.43 on Linux writes it to standard output and 2.56.1 on macOS to
-   standard error. The ref is asked first and the words are read only if the ref is not there. The ref answers
-   only once the report says a first bad commit was found: while the search is undecided it still points at the
-   earliest commit known to be bad, which is the head itself at the start. *)
-let bad_commit dir (ran : Proc.result) =
-  match Git.resolve dir "refs/bisect/bad" with Some sha -> Some sha | None -> first_bad (ran.out ^ "\n" ^ ran.err)
+(* Git bisect run ends with 0 only when it found the first bad commit, and then refs/bisect/bad holds it. While
+   the search is undecided the code is not 0 and the ref still points at the earliest commit known to be bad. The
+   words of the report are never read: Git 2.56 changed them, and they go to another stream on another version. *)
+let bad_commit dir (ran : Proc.result) = if ran.code = 0 then Git.resolve dir "refs/bisect/bad" else None
 
 let short s = if String.length s > 8 then String.sub s 0 8 else s
 let shorts l = String.concat " " (List.map short l)
@@ -132,19 +121,16 @@ let ends work command ~good =
                (Printf.sprintf "the gate already fails at %s, the commit marked good, so the break is at or before it"
                   (short good))))
 
-(* Bisect between the two ends and report only what it proved. The ref is read only once Git's report says a first
-   bad commit was found: with a skip in play refs/bisect/bad still points at the earliest commit known to be bad,
-   so on its own it is no proof. [TRK-1] *)
+(* Bisect between the two ends and report only what it proved. [TRK-1] *)
 let search (p : Project.t) work command ~head ~good =
   ignore (Git.git work [ "bisect"; "start"; head; good ]);
   let ran = Git.git work ([ "bisect"; "run" ] @ command) in
-  let left = skipped_commits (Git.git work [ "bisect"; "log" ]).out in
-  let said = ran.out ^ "\n" ^ ran.err in
-  if first_bad said = None then if left = [] then Lost (last_line said) else Undecided left
-  else
-    match bad_commit work ran with
-    | Some sha -> ( match culprit p.repo sha with Some c -> Found c | None -> Unreadable sha)
-    | None -> Lost (last_line said)
+  match bad_commit work ran with
+  | Some sha -> ( match culprit p.repo sha with Some c -> Found c | None -> Unreadable sha)
+  | None -> (
+      match skipped_commits (Git.git work [ "bisect"; "log" ]).out with
+      | [] -> Lost (last_line (ran.out ^ "\n" ^ ran.err))
+      | left -> Undecided left)
 
 (* Bisect in a spare worktree, so no file of the shared directory is touched. *)
 let bisect (p : Project.t) ~head ~good ~gate =

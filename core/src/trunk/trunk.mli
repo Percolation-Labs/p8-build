@@ -26,16 +26,10 @@ type result = { head : string; good : string option; covered : int option; broke
 val trailers : string -> string option * string option
 (** Pure. The [Card:] and [Agent:] trailers of a commit message. *)
 
-val first_bad : string -> string option
-(** Pure. The hash in the line of bisect's report that ends [is the first bad commit], wherever that line was
-    found. It is also how the trace asks whether bisect decided at all. *)
-
 val bad_commit : string -> Proc.result -> string option
-(** The first bad commit after a bisect in the worktree at the given folder. It is read from the ref Git leaves,
-    [refs/bisect/bad], so the answer does not depend on which stream the version of Git chose for its report: 2.43
-    on Linux writes it to standard output, 2.56.1 on macOS to standard error. Both streams of the given result are
-    then read with {!first_bad}, for a Git that leaves no such ref. Asked only once the report says a first bad
-    commit was found: until then the ref points at the earliest commit known to be bad, which is the head. *)
+(** The first bad commit after [git bisect run] ended with the given result in the worktree at the given folder.
+    The exit code says whether the search decided, and the ref Git leaves, [refs/bisect/bad], says which commit.
+    The report is prose that changes between versions of Git, so it is not read. *)
 
 val culprit : string -> string -> culprit option
 (** The commit a bisect named, with the subject and the trailers of its message. None when Git in the given folder
