@@ -37,7 +37,7 @@
    "module": "test",
    "note": "ADR committed 5e87240; building the clock seam",
    "of": 7,
-   "reason": "its need on core/src/cli/asking.ml is unanswered",
+   "reason": "its need on tools/p8lib/claim/asking.py is unanswered",
    "staffed": 0.1,
    "state": "blocked",
    "step": 2,
@@ -66,7 +66,7 @@
   }
  ],
  "faults": [
-  "fault line: the card a-lease-holds-files has been in the hands of Vale for 11 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card a-lease-holds-files has been in the hands of Vale for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -79,7 +79,7 @@
   "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 5,
+  "count": 6,
   "oldest_minutes": 20.3
  },
  "open_unheld": [
@@ -99,7 +99,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 231.1,
+   "last_sign_minutes_ago": 231.2,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -123,7 +123,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 255.3,
+   "last_sign_minutes_ago": 255.4,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -136,7 +136,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 247.7,
+   "last_sign_minutes_ago": 247.8,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -149,7 +149,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 281.8,
+   "last_sign_minutes_ago": 281.9,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -162,7 +162,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 82.8,
+   "last_sign_minutes_ago": 82.9,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -214,7 +214,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 257.9,
+   "last_sign_minutes_ago": 258.0,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -228,7 +228,7 @@
     "agents-are-measured-in-scenarios"
    ],
    "last_sign_minutes_ago": 0.0,
-   "reason": "its need on core/src/cli/asking.ml is unanswered",
+   "reason": "its need on tools/p8lib/claim/asking.py is unanswered",
    "role": "builder",
    "started": 1797182714.635,
    "state": "blocked"
@@ -251,7 +251,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 19.9,
+   "last_sign_minutes_ago": 20.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -264,7 +264,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 206.6,
+   "last_sign_minutes_ago": 206.7,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -275,7 +275,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 21.7,
+   "last_sign_minutes_ago": 21.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -327,7 +327,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 192.8,
+   "last_sign_minutes_ago": 192.9,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -340,7 +340,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 174.2,
+   "last_sign_minutes_ago": 174.3,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -360,6 +360,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797183290.8,
- "written_at": "2026-12-13 17:34:50 UTC"
+ "written": 1797183293.7,
+ "written_at": "2026-12-13 17:34:53 UTC"
 }
