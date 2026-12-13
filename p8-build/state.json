@@ -35,7 +35,7 @@
    "agent": "Lux",
    "card": "commits-verify-side-by-side",
    "claimed": 1797189590.687,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": -0.0,
    "machine": 0.0,
    "minutes_in_hand": 1.4,
    "minutes_left": null,
@@ -75,7 +75,7 @@
   "fault line: 1 need on .p8/schematic.json, in the module process, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 44 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, which nobody holds, unclaimed for 106 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 72 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
-  "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 118 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
+  "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 119 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 118 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 21 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 72 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
@@ -93,7 +93,7 @@
  ],
  "needs_unclaimed": {
   "count": 23,
-  "oldest_minutes": 126.6
+  "oldest_minutes": 126.7
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -162,7 +162,7 @@
    "cards": [
     "commits-verify-side-by-side"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": -0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -201,7 +201,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 388.4,
+   "last_sign_minutes_ago": 388.5,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -214,7 +214,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 107.9,
+   "last_sign_minutes_ago": 108.0,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -227,7 +227,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 130.6,
+   "last_sign_minutes_ago": 130.7,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -266,7 +266,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 323.2,
+   "last_sign_minutes_ago": 323.3,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -277,7 +277,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 31.0,
+   "last_sign_minutes_ago": 31.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -314,7 +314,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 49.7,
+   "last_sign_minutes_ago": 49.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -340,7 +340,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 288.4,
+   "last_sign_minutes_ago": 288.5,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -383,6 +383,6 @@
   "Lux",
   "Quin"
  ],
- "written": 1797189672.1,
- "written_at": "2026-12-13 19:21:12 UTC"
+ "written": 1797189674.1,
+ "written_at": "2026-12-13 19:21:14 UTC"
 }
