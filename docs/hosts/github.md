@@ -54,14 +54,14 @@ Plain Git half: the branch holds plain files. Check it out and open `index.html`
 
 ## 7. Release
 
-Change the one line in the file `VERSION` on main. `.github/workflows/p8-release.yml` then builds `p8b` for macOS arm64 and Linux x86_64, packs each with the Python tool, the pack and the skills, pushes the tag `v<version>`, makes a release that holds the two tarballs, `install.sh` and `SHA256SUMS`, and writes the new version and sums into `Formula/p8.rb`. That one change is rebased on the tip of main as the branch `pr/release-<version>` and pushed to main with plain Git. The run opens no pull request. Nothing runs on a pull request, and nothing runs when origin already has the tag.
+Change the one line in the file `VERSION` on main. `.github/workflows/p8-release.yml` then builds `p8b` for macOS arm64 and Linux x86_64, packs each with the Python tool, the pack and the skills, pushes the tag `v<version>` and makes a release that holds the two tarballs, `install.sh` and `SHA256SUMS`. Then it installs the published package on each platform and carries out the acceptance. Only when every platform passed does it push the tag `accepted/v<version>`, write the new version and sums into `Formula/p8.rb`, and install once more with no version named, as a stranger would. The change to the formula is rebased on the tip of main as the branch `pr/release-<version>` and pushed to main with plain Git. The run opens no pull request. Nothing runs on a pull request, and nothing runs when origin already has the tag.
 
 - Settings, Branches, the rules on `main`: let the workflow push to `main` if the formula should land by itself. If the rules refuse the push, the release is still out, its notes say which version brew installs, and the formula waits on `pr/release-<version>` until a person merges that branch by rebase.
-- A version 0.0.x is published as a pre-release. `sh install.sh` with no version finds the newest release, pre-releases included, and names it. `--version <version>` installs another.
-- The formula moves only when the release holds a package for every platform.
+- A version 0.0.x is published as a pre-release. `sh install.sh` with no version finds the newest accepted release by that tag, with plain Git, and names it. `--version <version>` installs another.
+- A release that was not accepted stays published, its notes say what failed on which platform, and neither brew nor `install.sh` offers it. When the cause was outside the package, run the failed jobs again.
 - With Homebrew: `brew tap percolation-labs/p8 https://github.com/Percolation-Labs/p8-build`, then `brew install p8`.
 
-Plain Git half: `core/ci/setup.sh`, then `core/ci/release.sh pack <out>` and `core/ci/release.sh sums <out>`, then `git tag v<version>`. Serve the folder `<out>` from anywhere. `core/ci/install.sh` reads it from the address in `P8_RELEASE_URL`, checks the sha256 and places it under `~/.local`.
+Plain Git half: `core/ci/setup.sh`, then `core/ci/release.sh pack <out>` and `core/ci/release.sh sums <out>`, then `git tag v<version>`. Carry out `core/ci/acceptance.sh <out>` on each platform and, when it passes, `git tag accepted/v<version>`. Serve the folder `<out>` from anywhere. `core/ci/install.sh` reads it from the address in `P8_RELEASE_URL`, checks the sha256 and places it under `~/.local`.
 
 ## Other hosts
 
