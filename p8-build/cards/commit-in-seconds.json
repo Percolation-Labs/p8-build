@@ -5,18 +5,18 @@
   "ci"
  ],
  "handed_back": {
-  "by": "Ash",
-  "held_by": "Ash",
-  "note": "running delivery and claim stories over scratch",
-  "of": 6,
+  "by": "Cleo",
+  "held_by": "Cleo",
+  "note": "tool-delivery commit 9019333: verify 37.8 s processor (5 stories), command 52.7 s; 10 s not met; handing back",
+  "of": 5,
   "silent_minutes": 0.0,
-  "step": 3,
-  "why": "work committed in 9673a1c; handed back so Lin can take tool-claim at once. Ash re-claims it to carry out the acceptance and close it"
+  "step": 4,
+  "why": "acceptance not met: a commit to tool-delivery (9019333) verified in 37.8 s processor (5 story files owed by covers lines), the command 52.7 s, against 10 s; b594226 now answered by verify e0d43ca6. What is left is making stories cost seconds (stories-cost-seconds) or owing fewer of them; released so Lux (tool-delivery, tool-settings) and Vale (tool-claim) can go on"
  },
  "id": "commit-in-seconds",
  "module": "tool-delivery",
- "owner": "Cleo",
- "status": "doing",
+ "owner": null,
+ "status": "open",
  "surface": [
   "tool-delivery",
   "tool-settings",

@@ -1,35 +1,12 @@
 {
  "agents": [
   {
-   "agent": "Cleo",
-   "card": "commit-in-seconds",
-   "claimed": 1797181533.785,
-   "last_sign_minutes_ago": 0.1,
-   "machine": 3.3,
-   "minutes_in_hand": 9.4,
-   "minutes_left": null,
-   "module": "tool-delivery",
-   "note": "trunk verified (b594226 answered); guard text said once (Bex n-c20cf0) as the real tool-delivery commit to time",
-   "of": 5,
-   "reason": "its need on tools/p8lib/claim/parking.py is unanswered",
-   "staffed": 265.5,
-   "state": "working",
-   "step": 3,
-   "surface": [
-    "tool-delivery",
-    "tool-settings",
-    "tool-claim",
-    "ci"
-   ],
-   "worked": 6.1
-  },
-  {
    "agent": "Nix",
    "card": "founding-in-one-step-never-crashes",
    "claimed": 1797182059.784,
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "machine": 0.0,
-   "minutes_in_hand": 0.6,
+   "minutes_in_hand": 0.7,
    "minutes_left": null,
    "module": "tool",
    "note": null,
@@ -41,13 +18,13 @@
    "surface": [
     "tool"
    ],
-   "worked": 0.6
+   "worked": 0.7
   },
   {
    "agent": "Oak",
    "card": "core-reads-every-card-as-a-card",
    "machine": 3.5,
-   "minutes_ago": 4.9,
+   "minutes_ago": 5.1,
    "minutes_in_hand": 22.8,
    "staffed": 172.1,
    "state": "finished",
@@ -56,10 +33,20 @@
  ],
  "faults": [
   "fault line: 2 files of the module tool-gitio were edited in place in the shared folder and never put: tools/p8lib/gitio/__init__.py, tools/p8lib/gitio/objects.py. Nobody holds it.",
+  "fault line: the card a-clause-id-is-never-reused is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-command-starts-few-gits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card a-lease-holds-files is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card a-need-closes-on-the-commit-that-answered-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card a-push-in-under-a-minute is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card batching-starts-on-merges is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card commit-in-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card every-machine-check-is-seen-to-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card hot-files-shrink is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card p8-check-fails-what-it-did-not-judge is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card settings-are-one-global-type is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card shared-files-merge-by-entry is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card stories-cost-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -68,13 +55,23 @@
  ],
  "needs_unclaimed": {
   "count": 1,
-  "oldest_minutes": 0.3
+  "oldest_minutes": 0.5
  },
  "open_unheld": [
+  "a-clause-id-is-never-reused",
   "a-command-starts-few-gits",
+  "a-lease-holds-files",
+  "a-need-closes-on-the-commit-that-answered-it",
+  "a-push-in-under-a-minute",
+  "batching-starts-on-merges",
+  "commit-in-seconds",
   "every-machine-check-is-seen-to-fail",
+  "hot-files-shrink",
   "p8-check-fails-what-it-did-not-judge",
   "reading-output-means-handling-failure",
+  "settings-are-one-global-type",
+  "shared-files-merge-by-entry",
+  "stories-cost-seconds",
   "the-replay-fits-a-phone",
   "the-tool-judges-its-own-modules",
   "the-trunk-stage-takes-seconds",
@@ -90,7 +87,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 211.2,
+   "last_sign_minutes_ago": 211.3,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -100,10 +97,8 @@
    "agent": "Cleo",
    "aliases": [],
    "at": "cloud",
-   "cards": [
-    "commit-in-seconds"
-   ],
-   "last_sign_minutes_ago": 0.1,
+   "cards": [],
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -116,7 +111,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 235.4,
+   "last_sign_minutes_ago": 235.5,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -129,7 +124,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 227.8,
+   "last_sign_minutes_ago": 227.9,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -142,7 +137,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 261.9,
+   "last_sign_minutes_ago": 262.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -155,7 +150,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 62.9,
+   "last_sign_minutes_ago": 63.0,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -168,7 +163,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 262.1,
+   "last_sign_minutes_ago": 262.3,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -181,7 +176,7 @@
    "cards": [
     "founding-in-one-step-never-crashes"
    ],
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -194,7 +189,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 4.3,
+   "last_sign_minutes_ago": 4.5,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -207,7 +202,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 238.0,
+   "last_sign_minutes_ago": 238.1,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -220,7 +215,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 197.0,
+   "last_sign_minutes_ago": 197.1,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -231,7 +226,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -244,7 +239,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 186.7,
+   "last_sign_minutes_ago": 186.8,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -255,7 +250,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1.8,
+   "last_sign_minutes_ago": 1.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -268,7 +263,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 10.0,
+   "last_sign_minutes_ago": 10.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -279,7 +274,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 3.1,
+   "last_sign_minutes_ago": 3.2,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -292,7 +287,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 162.2,
+   "last_sign_minutes_ago": 162.3,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -305,7 +300,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 172.9,
+   "last_sign_minutes_ago": 173.0,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -318,7 +313,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 154.3,
+   "last_sign_minutes_ago": 154.4,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -339,6 +334,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797182094.9,
- "written_at": "2026-12-13 17:14:54 UTC"
+ "written": 1797182102.1,
+ "written_at": "2026-12-13 17:15:02 UTC"
 }
