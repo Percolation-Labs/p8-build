@@ -31,9 +31,9 @@
    "agent": "Wren",
    "card": "an-open-starts-from-the-trunk",
    "claimed": 1797190872.945,
-   "last_sign_minutes_ago": 2.7,
+   "last_sign_minutes_ago": 2.8,
    "machine": 0.0,
-   "minutes_in_hand": 9.6,
+   "minutes_in_hand": 9.7,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "TXN-18 story red without/green with; running S21 x3 under heavy.lock",
@@ -47,7 +47,7 @@
     "tool-sync",
     "cli"
    ],
-   "worked": 9.6
+   "worked": 9.7
   },
   {
    "agent": "Wren",
@@ -80,7 +80,7 @@
    "claimed": 1797191311.086,
    "last_sign_minutes_ago": 2.1,
    "machine": 0.0,
-   "minutes_in_hand": 2.3,
+   "minutes_in_hand": 2.4,
    "minutes_left": null,
    "module": "ci",
    "note": "workflow written; judging it and dry-running its command",
@@ -92,7 +92,7 @@
    "surface": [
     "ci"
    ],
-   "worked": 2.3
+   "worked": 2.4
   }
  ],
  "faults": [
@@ -102,7 +102,7 @@
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 1 need on .github/workflows/p8-scenarios.yml, leased by Quin on card nightly-scenarios, unclaimed for 102 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .github/workflows/p8-scenarios.yml --agent <you>",
+  "fault line: 1 need on .github/workflows/p8-scenarios.yml, leased by Quin on card nightly-scenarios, unclaimed for 103 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .github/workflows/p8-scenarios.yml --agent <you>",
   "fault line: 1 need on .p8/config.json, in the module process, which nobody holds, unclaimed for 98 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 74 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, leased by Lux on card a-quiet-holder-is-stopped, unclaimed for 136 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
@@ -113,7 +113,7 @@
   "fault line: 1 need on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card a-quiet-holder-is-stopped (Lux) works, unclaimed for 51 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 101 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, leased by Lux on card a-quiet-holder-is-stopped, unclaimed for 81 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-quiet-holder-is-stopped (Lux) works, unclaimed for 135 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-quiet-holder-is-stopped (Lux) works, unclaimed for 136 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, leased by Lux on card a-quiet-holder-is-stopped, unclaimed for 156 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card a-quiet-holder-is-stopped (Lux) works, unclaimed for 101 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/following.py, leased by Wren on card derived-files-are-never-held, unclaimed for 101 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
@@ -146,7 +146,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 367.1,
+   "last_sign_minutes_ago": 367.2,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -170,7 +170,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 391.3,
+   "last_sign_minutes_ago": 391.4,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -209,7 +209,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 417.8,
+   "last_sign_minutes_ago": 417.9,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -274,7 +274,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 393.9,
+   "last_sign_minutes_ago": 394.0,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -359,7 +359,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 14.4,
+   "last_sign_minutes_ago": 14.5,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -385,7 +385,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 328.8,
+   "last_sign_minutes_ago": 328.9,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -399,7 +399,7 @@
     "an-open-starts-from-the-trunk",
     "derived-files-are-never-held"
    ],
-   "last_sign_minutes_ago": 2.7,
+   "last_sign_minutes_ago": 2.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -431,6 +431,6 @@
   "Vale",
   "Wren"
  ],
- "written": 1797191451.7,
- "written_at": "2026-12-13 19:50:51 UTC"
+ "written": 1797191453.8,
+ "written_at": "2026-12-13 19:50:53 UTC"
 }
