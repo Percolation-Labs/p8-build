@@ -4,7 +4,7 @@
    "agent": "Tess",
    "card": "board-reads-as-types",
    "claimed": 1797164340.436,
-   "last_sign_minutes_ago": 8.5,
+   "last_sign_minutes_ago": 8.6,
    "machine": 3.7,
    "minutes_in_hand": 23.4,
    "minutes_left": null,
@@ -26,7 +26,7 @@
    "claimed": 1797164783.772,
    "last_sign_minutes_ago": 9.3,
    "machine": 0.0,
-   "minutes_in_hand": 16.0,
+   "minutes_in_hand": 16.1,
    "minutes_left": null,
    "module": "tool-check",
    "note": "acceptance carried out; committing",
@@ -38,13 +38,13 @@
    "surface": [
     "tool-check"
    ],
-   "worked": 16.0
+   "worked": 16.1
   },
   {
    "agent": "Gil",
    "card": "git-speaks-types",
    "claimed": 1797164797.342,
-   "last_sign_minutes_ago": 9.0,
+   "last_sign_minutes_ago": 9.1,
    "machine": 0.0,
    "minutes_in_hand": 15.8,
    "minutes_left": null,
@@ -130,7 +130,7 @@
     "skills",
     "tool"
    ],
-   "worked": 5.4
+   "worked": 5.5
   }
  ],
  "faults": [
@@ -161,7 +161,7 @@
   "fault line: 1 need on core/src/registry/registry.ml, in the module registry, which nobody holds, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/registry/registry.ml --agent <you>",
   "fault line: 1 need on core/src/schematic/schematic.ml, in the module schematic, which nobody holds, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/schematic/schematic.ml --agent <you>",
   "fault line: 1 need on core/src/site/site.ml, held by Gil on card git-speaks-types, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/site/site.ml --agent <you>",
-  "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stage/stage.ml --agent <you>",
+  "fault line: 1 need on core/src/stage/stage.ml, in the module stage, which nobody holds, unclaimed for 18 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stage/stage.ml --agent <you>",
   "fault line: 1 need on core/src/stages/stages.ml, in the module stages, which nobody holds, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/stages/stages.ml --agent <you>",
   "fault line: 1 need on core/src/test/test.ml, in the module test, which nobody holds, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/test/test.ml --agent <you>",
   "fault line: 1 need on core/src/trunk/trunk.ml, in the module trunk, which nobody holds, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/trunk/trunk.ml --agent <you>",
@@ -223,7 +223,7 @@
    "cards": [
     "git-speaks-types"
    ],
-   "last_sign_minutes_ago": 9.0,
+   "last_sign_minutes_ago": 9.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -260,7 +260,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1.6,
+   "last_sign_minutes_ago": 1.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -273,7 +273,7 @@
    "cards": [
     "board-reads-as-types"
    ],
-   "last_sign_minutes_ago": 8.5,
+   "last_sign_minutes_ago": 8.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -323,6 +323,6 @@
   "Toby",
   "Uri"
  ],
- "written": 1797165744.5,
- "written_at": "2026-12-13 12:42:24 UTC"
+ "written": 1797165747.1,
+ "written_at": "2026-12-13 12:42:27 UTC"
 }
