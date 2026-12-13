@@ -7,6 +7,5 @@ let load dir =
   let* root = Option.to_result ~none:("no .p8/schematic.json at or above " ^ dir) (Schematic.find_root dir) in
   let* schematic, config = Schematic.load root in
   let not_git _ = root ^ " is not inside a git repository" in
-  let* repo = Result.map_error not_git (Git.toplevel root) in
-  let* git_dir = Result.map_error not_git (Git.git_dir root) in
-  Ok { root; repo; git_dir; schematic; config }
+  let* place = Result.map_error not_git (Git.place root) in
+  Ok { root; repo = place.top; git_dir = place.git_dir; schematic; config }
