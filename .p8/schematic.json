@@ -263,6 +263,18 @@
    "files": []
   },
   {
+   "id": "watch",
+   "name": "Watch",
+   "layer": "domain",
+   "tier": null,
+   "prefix": "WCH",
+   "homes": [
+    "core/src/watch",
+    "core/test/watch"
+   ],
+   "files": []
+  },
+  {
    "id": "decisions",
    "name": "Decisions",
    "layer": "domain",
@@ -881,6 +893,18 @@
   [
    "tool-cli",
    "tool-export"
+  ],
+  [
+   "watch",
+   "git"
+  ],
+  [
+   "watch",
+   "project"
+  ],
+  [
+   "cli",
+   "watch"
   ]
  ],
  "cards": [

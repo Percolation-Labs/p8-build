@@ -2,6 +2,13 @@
 
 The coordinator is an agent. It builds nothing. It reads the record, cuts cards, puts agents on them, delivers and reports. Nothing in the process may depend on the coordinator noticing something. The coordinator works a loop, and the tool puts every flag in front of it.
 
+## Listen first
+
+- The first thing you do is listen, and you listen until you hand over: run `p8b watch --for <you>,coordinator --once` as a background command, one that tells you when it ends. Start it with `exec` where a shell runs it for you, so it ends with you.
+- It ends when a message reaches the board for you, from any machine, and prints it. Act on it, answer on the bus with `p8 say note --agent <you> --to <sender> --text "..."`, and start the command again at once. What came in between is handed over at the next start.
+- The sender sees a receipt on the board that the message arrived. Only your answer says what you did about it.
+- Never end your turn or go idle without it running. If it cannot run, say so to the supervisor, because messages then wait until you look.
+
 ## A flag is a need
 
 - Anything that is wrong, missing or unclear is recorded with `p8 need <file> --why "..."`. This holds for agents and for the coordinator. A flag that is only said in a report has not been raised.

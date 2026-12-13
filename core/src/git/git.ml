@@ -109,10 +109,12 @@ let body_of message =
   | Some i -> String.sub message (i + 1) (String.length message - i - 1)
   | None -> ""
 
+let events_of ~project commits =
+  List.filter_map (fun c -> event_of_body (body_of c.message)) commits |> List.filter (fun e -> Jx.str_opt e.json "project" = Some project)
+
 let events ?(branch = "p8-board") dir ~project =
-  match find_ref dir branch with
-  | None -> []
-  | Some r ->
-      log dir r
-      |> List.filter_map (fun c -> event_of_body (body_of c.message))
-      |> List.filter (fun e -> Jx.str_opt e.json "project" = Some project)
+  match find_ref dir branch with None -> [] | Some r -> events_of ~project (log dir r)
+
+let events_since dir ~project ~since rev =
+  let r = git dir [ "log"; "--reverse"; log_format; since ^ ".." ^ rev ] in
+  if r.code = 0 then Ok (events_of ~project (parse_log r.out)) else Error (String.trim r.err)
