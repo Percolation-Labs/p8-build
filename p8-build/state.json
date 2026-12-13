@@ -24,7 +24,7 @@
    "agent": "Vale",
    "card": "a-lease-holds-files",
    "claimed": 1797182571.409,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 8.0,
    "minutes_in_hand": 49.5,
    "minutes_left": null,
@@ -76,13 +76,13 @@
     "tool-export",
     "tool-settings"
    ],
-   "worked": 41.9
+   "worked": 42.0
   },
   {
    "agent": "Ivo",
    "card": "commit-in-seconds",
    "claimed": 1797184304.443,
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.0,
    "machine": 3.3,
    "minutes_in_hand": 20.6,
    "minutes_left": null,
@@ -103,13 +103,13 @@
     "tool-sync",
     "tool"
    ],
-   "worked": 17.3
+   "worked": 17.4
   }
  ],
  "faults": [
   "fault line: 1 files of the module tool-sync were edited in place in the shared folder and never put: tests/tool-sync/test_state_story.py. Its holder Vale opens them as they stand: p8 open a-lease-holds-files <path>.",
   "fault line: the card a-lease-holds-files has been in the hands of Vale for 49 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card agents-are-measured-in-scenarios has been in the hands of Quin for 43 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card agents-are-measured-in-scenarios has been in the hands of Quin for 44 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card commit-in-seconds has been in the hands of Ivo for 20 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -160,7 +160,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 49.8,
+   "last_sign_minutes_ago": 49.9,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -186,7 +186,7 @@
    "cards": [
     "commit-in-seconds"
    ],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -199,7 +199,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 285.2,
+   "last_sign_minutes_ago": 285.3,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -238,7 +238,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 120.3,
+   "last_sign_minutes_ago": 120.4,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -377,7 +377,7 @@
    "cards": [
     "a-lease-holds-files"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -437,6 +437,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797185540.3,
- "written_at": "2026-12-13 18:12:20 UTC"
+ "written": 1797185541.5,
+ "written_at": "2026-12-13 18:12:21 UTC"
 }
