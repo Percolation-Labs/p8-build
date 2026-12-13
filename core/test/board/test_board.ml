@@ -18,38 +18,43 @@ let scratch () =
   List.iter (fun d -> run d [ "init"; "-q" ] |> ignore; run d [ "remote"; "add"; "origin"; origin ] |> ignore) [ a; b ];
   (top, origin, a, b)
 
-let note ?card ?(fields = []) agent say : Board.message = { kind = "note"; agent = Some agent; card; fields; say }
+let note ?(text = "") agent say : Board.message =
+  { author = agent; body = Event_types.Note { agent; text; to_ = None; card = None }; say }
+
+(* A card of the global type, as the tools write one. *)
+let card ?owner ?(status = Card_types.Open) ?(surface = [ "m" ]) id : Card_types.card =
+  { id; module_ = "m"; title = id; accept = None; owner; status; surface; extended = None; handed_back = None; closed_by = None;
+    opened_for = None; resumed = None; waits_on = None; waits_why = None; box = None; do_ = None; rule = None;
+    no_commit = None }
 let ok r = match r with Ok v -> v | Error e -> failwith e
 
 let shape_tests a =
-  let m = note "Ida" "Ida: café" ~fields:[ ("text", `String "café \"x\""); ("n", `Float 2.5); ("to", `String "all") ] in
+  let m = { Board.author = "Ida"; say = "Ida: café"; body = Event_types.Note { agent = "Ida"; text = "café \"x\""; to_ = Some "all"; card = None } } in
   ignore (ok (Board.record a ~project:"shop" m));
   let raw = (Proc.run "git" [ "-C"; a; "cat-file"; "commit"; "refs/heads/p8-board" ]).out in
   let body = List.nth (String.split_on_char '\n' (run a [ "log"; "-1"; "--format=%B"; "p8-board" ])) 2 in
-  let e = Result.get_ok (Git.parse_event body) in
+  let typed = Result.bind (Jx.parse body) Event_types.event_of_json in
   check "BRD-1 an event is one commit whose subject is <project>: <words> and whose body is one line of sorted JSON"
     (run a [ "log"; "-1"; "--format=%s|%an|%ae|%cn"; "p8-board" ] = "shop: Ida: café|Ida|Ida@p8.local|Ida"
     && has "\n\nshop: Ida: café\n\n" raw && has (body ^ "\n") raw
-    && has {|{"agent": "Ida", "kind": "note", "n": 2.5, "project": "shop", "t": |} body
+    && has {|{"agent": "Ida", "kind": "note", "project": "shop", "t": |} body
     && has {|"text": "caf\u00e9 \"x\"", "to": "all"}|} body
-    && e.kind = Git.Note && Jx.str e.json "project" = "shop")
+    && Result.map (fun e -> Board_json.line (Event_types.event_to_json e)) typed = Ok body)
 
 (* Two cards with one module in their surface are claimed at the same moment, each guarded over the tip it lands on. *)
 let guard_tests a =
-  let surface = `List [ `String "m" ] in
-  let opened id = `Assoc [ ("id", `String id); ("status", `String "open"); ("surface", surface) ] in
-  List.iter (fun id -> ignore (ok (Board.write_card a ~project:"shop" ~card:id ~blob:None (opened id) (note "p8" (id ^ " opened"))))) [ "x"; "y" ];
+  List.iter (fun id -> ignore (ok (Board.write_card a ~project:"shop" ~blob:None (card id) (note "p8" (id ^ " opened"))))) [ "x"; "y" ];
   let before = run a [ "rev-parse"; "p8-board" ] in
   let held_elsewhere id tip =
     List.exists (fun c -> Jx.str c "id" <> id && Jx.str_opt c "status" = Some "doing") (ok (Board.cards_at a ~project:"shop" tip))
   in
   let claim id =
     let blob = fst (Option.get (ok (Board.read_card a ~project:"shop" id))) in
-    let mine = `Assoc [ ("id", `String id); ("owner", `String id); ("status", `String "doing"); ("surface", surface) ] in
+    let mine = card id ~owner:id ~status:Doing in
     match Unix.fork () with
     | 0 ->
         let guard tip = not (held_elsewhere id tip) in
-        let won = Board.write_card ~guard a ~project:"shop" ~card:id ~blob:(Some blob) mine (note id (id ^ " claimed")) in
+        let won = Board.write_card ~guard a ~project:"shop" ~blob:(Some blob) mine (note id (id ^ " claimed")) in
         Unix._exit (match won with Ok true -> 0 | Ok false -> 1 | Error _ -> 2)
     | pid -> pid
   in
@@ -61,22 +66,21 @@ let guard_tests a =
 
 (* Two processes read the same card and race to write it: the compare-and-swap lets exactly one through. *)
 let race_tests a =
-  let card = `Assoc [ ("id", `String "c"); ("status", `String "open") ] in
-  ignore (ok (Board.write_card a ~project:"shop" ~card:"c" ~blob:None card (note "p8" "card c opened")));
+  ignore (ok (Board.write_card a ~project:"shop" ~blob:None (card "c") (note "p8" "card c opened")));
   let blob = fst (Option.get (ok (Board.read_card a ~project:"shop" "c"))) in
   let claim who =
     match Unix.fork () with
     | 0 ->
-        let mine = `Assoc [ ("id", `String "c"); ("owner", `String who); ("status", `String "doing") ] in
-        let won = Board.write_card a ~project:"shop" ~card:"c" ~blob:(Some blob) mine (note who (who ^ " claimed c")) in
+        let mine = card "c" ~owner:who ~status:Doing in
+        let won = Board.write_card a ~project:"shop" ~blob:(Some blob) mine (note who (who ^ " claimed c")) in
         Unix._exit (if won = Ok true then 0 else 1)
     | pid -> pid
   in
   let pids = List.map claim [ "Ida"; "Joe" ] in
   let wins = List.filter (fun pid -> snd (Unix.waitpid [] pid) = Unix.WEXITED 0) pids in
-  let owner = Jx.str (snd (Option.get (ok (Board.read_card a ~project:"shop" "c")))) "owner" in
+  let owner = (snd (Option.get (ok (Board.read_card a ~project:"shop" "c")))).owner in
   check "BRD-3 of two writers racing on one card read from the same blob, exactly one wins and the card is its"
-    (List.length wins = 1 && (owner = "Ida" || owner = "Joe"))
+    (List.length wins = 1 && (owner = Some "Ida" || owner = Some "Joe"))
 
 (* A nested project writes from its own folder: Git answers there with paths cut to that folder unless told otherwise. *)
 let state_tests a =
@@ -113,7 +117,7 @@ let sync_tests origin a b =
   ignore (ok (Board.sync a));
   ignore (ok (Board.sync b));
   let blob = fst (Option.get (ok (Board.read_card b ~project:"shop" "c"))) in
-  let take dir who = ok (Board.write_card dir ~project:"shop" ~card:"c" ~blob:(Some blob) (`Assoc [ ("owner", `String who) ]) (note who (who ^ " took c"))) in
+  let take dir who = ok (Board.write_card dir ~project:"shop" ~blob:(Some blob) (card "c" ~owner:who) (note who (who ^ " took c"))) in
   let first = take a "Ann" and second = take b "Bob" in
   ignore (ok (Board.record b ~project:"shop" (note "Bob" "Bob was here")));
   ignore (ok (Board.sync a));
