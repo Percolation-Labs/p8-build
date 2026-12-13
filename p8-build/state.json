@@ -64,7 +64,7 @@
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/config.json, in the module process, which nobody holds, unclaimed for 199 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 175 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on core/src/cli/asking.ml, leased by Iris on card events-wake-waiters, unclaimed for 237 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
+  "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card events-wake-waiters (Iris) works, unclaimed for 237 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 203 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 80 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, where card events-wake-waiters (Iris) works, unclaimed for 116 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
@@ -118,7 +118,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 468.6,
+   "last_sign_minutes_ago": 468.7,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -129,7 +129,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 249.8,
+   "last_sign_minutes_ago": 249.9,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -142,7 +142,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 492.8,
+   "last_sign_minutes_ago": 492.9,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -181,7 +181,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 485.2,
+   "last_sign_minutes_ago": 485.3,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -194,7 +194,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 519.3,
+   "last_sign_minutes_ago": 519.4,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -207,7 +207,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 320.3,
+   "last_sign_minutes_ago": 320.4,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -259,7 +259,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 495.4,
+   "last_sign_minutes_ago": 495.5,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -296,7 +296,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 80.0,
+   "last_sign_minutes_ago": 80.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -309,7 +309,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 444.1,
+   "last_sign_minutes_ago": 444.2,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -320,7 +320,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 259.2,
+   "last_sign_minutes_ago": 259.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -344,7 +344,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 115.9,
+   "last_sign_minutes_ago": 116.0,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -383,7 +383,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 411.7,
+   "last_sign_minutes_ago": 411.8,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -393,14 +393,14 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "0fcd93536511719ae76a1fd83489e74a9e12c5a4",
-  "subject": "tool-claim: a card is queued only behind a card in play holding a contract it was cut with, never behind a shared module"
+  "commit": "6f84d5d12f5ec5c1425a07d4d79c2b168dec73ea",
+  "subject": "cli: a lease lost on the board's compare-and-swap is asked for again on the board the sync brought, so the second asker is refused once, naming the first holder and when its lease runs out"
  },
  "working": [
   "Iris",
   "Juno",
   "Toby"
  ],
- "written": 1797197540.6,
- "written_at": "2026-12-13 21:32:20 UTC"
+ "written": 1797197543.0,
+ "written_at": "2026-12-13 21:32:23 UTC"
 }
