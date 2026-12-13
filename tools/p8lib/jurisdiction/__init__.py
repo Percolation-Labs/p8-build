@@ -37,6 +37,12 @@ def module_of_path(path: str) -> str | None:
     found = owners(path, schematic()["modules"])
     return found[0] if found and nested_in(path) is None else None
 
+def derived_of(path: str) -> str | None:
+    """The command that rebuilds a derived file, as its module's entry declares it under derived, run at the project's
+    root. None for a file that is written by hand. A derived file is never leased: a landing rebuilds it."""
+    found = [m.get("derived", {}).get(path) for m in schematic()["modules"] if isinstance(m.get("derived"), dict)]
+    return next((str(c) for c in found if c), None)
+
 def declares_jurisdiction(s: Json) -> bool:
     """Whether the schematic says which module owns which file. One that does not still uses pattern boxes."""
     return any(m.get("files") or m.get("homes") for m in s["modules"])
