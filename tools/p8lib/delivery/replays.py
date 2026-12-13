@@ -20,17 +20,18 @@ def said(commit: str, key: str) -> str | None:
     out = git("log", "-1", "--format=%(trailers:key=" + key + ",valueonly,separator=%x2C)", commit).stdout.strip()
     return out.split(",")[0].strip() or None
 
-def vouched(later: list[str], made: list[str]) -> None:
+def vouched(later: list[str], made: list[str], since: str) -> None:
     """Refuse to move the trunk to replayed content that fails verification, and record the verification of the
     replayed head for every card a replayed commit belongs to, so each closes on what the trunk holds. A tree that
-    passed before stands without a run."""
+    passed before stands without a run. since is the old merge-base: a merge can break what either side changed, so
+    both sides' changes are owed, never the replayed commits' alone."""
     head, cards = made[-1], sorted({c for c in (said(o, "Card") for o in later) if c})
     passed = [e for e in events() if e["kind"] == "verified" and e.get("tree") == tree_of(head)]
     if passed:
         summary, secs = "the replayed content passed before, as %s" % passed[-1]["commit"], 0.0
     else:
         print("the follow replayed %d local commits on the trunk as new content; verifying it before the trunk moves" % len(made), flush=True)
-        v = verified("p8", head, cards[-1] if cards else None, tier="delivery")
+        v = verified("p8", head, cards[-1] if cards else None, tier="delivery", since=since)
         if v.failure:
             print(v.detail)
             sys.exit(v.failure + ". The replayed commits are not what was verified, so nothing was moved. Fix the work "

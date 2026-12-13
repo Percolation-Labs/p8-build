@@ -175,7 +175,7 @@ def in_budget(v: Verdict, head: str, before: float | None) -> Verdict:
         refused += " Both figures are for this machine at rest. The run itself took %.0fs, because the machine was busy." % v.secs
     return replace(v, failure=refused, secs=secs)
 
-def verified(agent: str, head: str, card: str | None = None, tier: str = "commit") -> Verdict:
+def verified(agent: str, head: str, card: str | None = None, tier: str = "commit", since: str | None = None) -> Verdict:
     """The verdict on one commit: what a clean copy of exactly that commit said. The judgements that need no build
     are made before this, by each command at its own cheapest point, so nothing here is spent on work a cap or a
     boundary has already answered. [PHIL-22] Under verify.mode strict the copy runs every command of
@@ -183,7 +183,7 @@ def verified(agent: str, head: str, card: str | None = None, tier: str = "commit
     here on the same content, and a pass is remembered. A commit that passes is recorded as verified, with the card
     it is a commit of, or the one its agent holds when no card is named, so the processor seconds this run spent are read off that card and not matched by a name and a window."""
     mode = verify_mode()  # the setting, or the stricter mode the watchdog stepped to
-    plan = None if mode == "strict" else planned(mode, tier, head)
+    plan = None if mode == "strict" else planned(mode, tier, head, since)
     before = before_run(setting("testing.local_budget_secs"))  # taken first, so it is measured on either side of the run
     v = in_budget(clean_copy_verdict(head, None if plan is None else plan.tests), head, before)
     if v.calls:
