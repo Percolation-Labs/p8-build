@@ -6,7 +6,7 @@
    "claimed": 1797203618.806,
    "last_sign_minutes_ago": 4.4,
    "machine": 0.0,
-   "minutes_in_hand": 34.4,
+   "minutes_in_hand": 34.5,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "verifying a commit",
@@ -18,7 +18,7 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 34.4
+   "worked": 34.5
   },
   {
    "agent": "Ula",
@@ -42,7 +42,8 @@
     "tool-check",
     "tool-claim",
     "tool-delivery",
-    "tool-record"
+    "tool-record",
+    "tool-settings"
    ],
    "worked": 5.0
   },
@@ -80,7 +81,7 @@
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, which nobody holds, unclaimed for 373 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 339 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 215 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
-  "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, which nobody holds, unclaimed for 251 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
+  "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, which nobody holds, unclaimed for 252 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, which nobody holds, unclaimed for 217 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 385 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 385 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
@@ -92,7 +93,7 @@
   "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, where card stories-load-the-tool-once (Ula) works, unclaimed for 186 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, where card stories-load-the-tool-once (Ula) works, unclaimed for 184 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card stories-load-the-tool-once (Ula) works, unclaimed for 393 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card stories-load-the-tool-once (Ula) works, unclaimed for 338 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card stories-load-the-tool-once (Ula) works, unclaimed for 339 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card an-ocaml-commit-is-tested-at-commit (Sage) works, unclaimed for 339 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card an-ocaml-commit-is-tested-at-commit (Sage) works, unclaimed for 335 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card an-ocaml-commit-is-tested-at-commit (Sage) works, unclaimed for 362 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
@@ -134,7 +135,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 604.3,
+   "last_sign_minutes_ago": 604.4,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -223,7 +224,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 374.8,
+   "last_sign_minutes_ago": 374.9,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -262,7 +263,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 222.9,
+   "last_sign_minutes_ago": 223.0,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -275,7 +276,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 590.1,
+   "last_sign_minutes_ago": 590.2,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -286,7 +287,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 115.6,
+   "last_sign_minutes_ago": 115.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -336,7 +337,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 144.3,
+   "last_sign_minutes_ago": 144.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -386,7 +387,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 555.3,
+   "last_sign_minutes_ago": 555.4,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -399,7 +400,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 566.0,
+   "last_sign_minutes_ago": 566.1,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -429,6 +430,6 @@
   "Sage",
   "Ula"
  ],
- "written": 1797205684.3,
- "written_at": "2026-12-13 23:48:04 UTC"
+ "written": 1797205686.8,
+ "written_at": "2026-12-13 23:48:06 UTC"
 }
