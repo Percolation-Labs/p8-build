@@ -11,10 +11,19 @@
   "tools/p8lib/claim/working.py",
   "tools/p8lib/cli/__init__.py"
  ],
+ "handed_back": {
+  "by": "Moss",
+  "held_by": "Moss",
+  "note": "M9 built and green; commit refused on a budget baseline fault, need recorded; retrying once the trunk moves",
+  "of": 5,
+  "silent_minutes": 0.7,
+  "step": 4,
+  "why": "Moss's context is nearly spent. M9 is built, put and proven (S21 632->67 s, S4 601->~70 s, invariants hold, WAIT-1 story passes) but not committed: refused on the budget baseline. Rook asked first to fix that baseline at the root in tools/p8lib/delivery/budget.py and verifying.py (reference = kept per-file costs of the same owed tests, parent run only for unseen files; refusal names the story that grew). Full state note and design: /tmp/claude-0/s/096856933444/scratchpad/moss-m9-handback.md"
+ },
  "id": "events-wake-waiters",
  "module": "tool-claim",
- "owner": "Moss",
- "status": "doing",
+ "owner": null,
+ "status": "open",
  "surface": [
   "tool-claim",
   "tool-cli",
