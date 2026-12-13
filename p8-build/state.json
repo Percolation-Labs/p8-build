@@ -28,7 +28,7 @@
    "agent": "Lars",
    "card": "a-dead-connection-is-given-up",
    "claimed": 1797159474.883,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
    "minutes_in_hand": 3.2,
    "minutes_left": null,
@@ -49,14 +49,14 @@
    "agent": "Kit",
    "card": "put-judges-the-caps",
    "claimed": 1797159550.269,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": -0.0,
    "machine": 0.0,
-   "minutes_in_hand": 1.9,
+   "minutes_in_hand": 2.0,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": null,
    "of": null,
-   "reason": "its need on tests/tool-claim/test_claim_story.py is unanswered",
+   "reason": "its need on .p8/schematic.json is unanswered",
    "staffed": 727.6,
    "state": "blocked",
    "step": null,
@@ -64,13 +64,13 @@
     "tool-delivery",
     "tool-check"
    ],
-   "worked": 1.9
+   "worked": 2.0
   },
   {
    "agent": "Joss",
    "card": "the-launcher-refuses-an-old-python",
    "claimed": 1797159556.629,
-   "last_sign_minutes_ago": 1.7,
+   "last_sign_minutes_ago": 1.8,
    "machine": 0.0,
    "minutes_in_hand": 1.8,
    "minutes_left": null,
@@ -92,7 +92,7 @@
    "claimed": 1797159280.325,
    "last_sign_minutes_ago": 4.1,
    "machine": 1.4,
-   "minutes_in_hand": 6.4,
+   "minutes_in_hand": 6.5,
    "minutes_left": null,
    "module": "contracts",
    "note": null,
@@ -131,8 +131,8 @@
   "fault line: 2 needs on tools/p8lib/sync/__init__.py, held by Lars on card a-dead-connection-is-given-up, unclaimed for 959 minutes, past the 10 of flow.card_minutes. Asked by Cy, Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 32,
-  "oldest_minutes": 1154.9
+  "count": 33,
+  "oldest_minutes": 1155.0
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -162,6 +162,6 @@
   "Mona",
   "coord"
  ],
- "written": 1797159665.2,
- "written_at": "2026-12-13 11:01:05 UTC"
+ "written": 1797159667.4,
+ "written_at": "2026-12-13 11:01:07 UTC"
 }
