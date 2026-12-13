@@ -6,7 +6,7 @@
    "claimed": 1797167033.714,
    "last_sign_minutes_ago": 1.1,
    "machine": 0.0,
-   "minutes_in_hand": 14.8,
+   "minutes_in_hand": 14.9,
    "minutes_left": null,
    "module": "dynamics",
    "note": "acceptance carried out on the real board and a planted history; closing",
@@ -18,15 +18,15 @@
    "surface": [
     "dynamics"
    ],
-   "worked": 14.8
+   "worked": 14.9
   },
   {
    "agent": "Ash",
    "card": "luck-with-a-watchdog",
    "claimed": 1797167129.084,
-   "last_sign_minutes_ago": 2.2,
+   "last_sign_minutes_ago": 2.3,
    "machine": 0.0,
-   "minutes_in_hand": 13.2,
+   "minutes_in_hand": 13.3,
    "minutes_left": null,
    "module": "tool-settings",
    "note": "watchdog, per-project good ref, tool build on the trunk and a fix to the memory key written; running core tests and the suite",
@@ -42,15 +42,15 @@
     "tool-delivery",
     "tool-export"
    ],
-   "worked": 13.2
+   "worked": 13.3
   },
   {
    "agent": "Lin",
    "card": "working-renews-the-lease",
    "claimed": 1797167153.098,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 1.5,
-   "minutes_in_hand": 12.8,
+   "minutes_in_hand": 12.9,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "committed 394a70b, e4b8ba8; acceptance by hand with the committed tool",
@@ -66,13 +66,13 @@
     "tool-heliograph",
     "cli"
    ],
-   "worked": 11.3
+   "worked": 11.4
   },
   {
    "agent": "Kai",
    "card": "edges-have-kinds",
    "machine": 2.5,
-   "minutes_ago": 2.1,
+   "minutes_ago": 2.2,
    "minutes_in_hand": 25.8,
    "staffed": 0.6,
    "state": "finished",
@@ -82,7 +82,7 @@
    "agent": "Pax",
    "card": "surfaces-can-be-played",
    "machine": 0.0,
-   "minutes_ago": 1.9,
+   "minutes_ago": 2.0,
    "minutes_in_hand": 10.4,
    "staffed": 7.9,
    "state": "finished",
@@ -108,12 +108,12 @@
   "fault line: 1 need on core/src/clause/clause.ml, in the module clause, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/clause/clause.ml --agent <you>",
   "fault line: 1 need on core/src/cli/cli.ml, held by Lin on card working-renews-the-lease, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/cli/cli.ml --agent <you>",
   "fault line: 1 need on core/src/contract/contract.ml, in the module contract, which nobody holds, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/contract/contract.ml --agent <you>",
-  "fault line: 1 need on core/src/db/db.ml, in the module db, which nobody holds, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/db/db.ml --agent <you>",
+  "fault line: 1 need on core/src/db/db.ml, in the module db, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/db/db.ml --agent <you>",
   "fault line: 1 need on core/src/decisions/decisions.ml, in the module decisions, which nobody holds, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/decisions/decisions.ml --agent <you>",
   "fault line: 1 need on core/src/faults/faults.ml, in the module faults, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/faults/faults.ml --agent <you>",
   "fault line: 1 need on core/src/jx/jx.ml, in the module jx, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/jx/jx.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, held by Lin on card working-renews-the-lease, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/lease/lease.ml --agent <you>",
-  "fault line: 1 need on core/src/pack/pack.ml, in the module pack, which nobody holds, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/pack/pack.ml --agent <you>",
+  "fault line: 1 need on core/src/pack/pack.ml, in the module pack, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/pack/pack.ml --agent <you>",
   "fault line: 1 need on core/src/proc/proc.ml, in the module proc, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/proc/proc.ml --agent <you>",
   "fault line: 1 need on core/src/registry/registry.ml, in the module registry, which nobody holds, unclaimed for 54 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/registry/registry.ml --agent <you>",
   "fault line: 1 need on core/src/schematic/schematic.ml, in the module schematic, which nobody holds, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/schematic/schematic.ml --agent <you>",
@@ -141,7 +141,7 @@
   "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 69,
+  "count": 68,
   "oldest_minutes": 894.7
  },
  "open_unheld": [
@@ -158,7 +158,7 @@
    "cards": [
     "luck-with-a-watchdog"
    ],
-   "last_sign_minutes_ago": 2.2,
+   "last_sign_minutes_ago": 2.3,
    "reason": "its need on .p8/schematic.json is unanswered",
    "role": "builder",
    "started": 1797165744.509,
@@ -184,7 +184,7 @@
    "cards": [
     "edges-have-kinds"
    ],
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 1.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -197,7 +197,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -223,7 +223,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 25.9,
+   "last_sign_minutes_ago": 26.0,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -260,7 +260,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 10.6,
+   "last_sign_minutes_ago": 10.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -279,6 +279,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797167921.9,
- "written_at": "2026-12-13 13:18:41 UTC"
+ "written": 1797167925.7,
+ "written_at": "2026-12-13 13:18:45 UTC"
 }
