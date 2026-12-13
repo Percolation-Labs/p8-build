@@ -1,9 +1,18 @@
 {
  "accept": "strace-counted process starts per command (claim, put, commit with --no-verify, say, board) before and after, quoted; each command fetches origin at most once; board pushes start no pre-push hook Python and no git maintenance; the transaction story's 949 starts fall by at least half; every story still passes with p8b on the PATH",
+ "handed_back": {
+  "by": "Rook",
+  "held_by": "Bex",
+  "note": "built, not closed: halving of the transaction story needs the core's claim and the state's per-event flags (needs recorded)",
+  "of": 5,
+  "silent_minutes": 52.3,
+  "step": 5,
+  "why": "Bex finished its session at 14:5x with the card built, not closed: the remaining halving depended on the core claim and the state's per-event reads, which Kip (p8b-claims-cheaply) and Rue (stories-owe-what-they-read) have since delivered in #114. Handed back so the acceptance can be re-measured on main"
+ },
  "id": "a-command-starts-few-gits",
  "module": "tool-sync",
- "owner": "Bex",
- "status": "doing",
+ "owner": null,
+ "status": "open",
  "surface": [
   "tool-sync",
   "tool-gitio"
