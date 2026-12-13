@@ -11,36 +11,15 @@
    "module": "tool-delivery",
    "note": null,
    "of": null,
-   "reason": "the module tool is held by Joss",
+   "reason": null,
    "staffed": 736.7,
-   "state": "blocked",
+   "state": "working",
    "step": null,
    "surface": [
     "tool-delivery",
     "tool-claim"
    ],
    "worked": 1.0
-  },
-  {
-   "agent": "Joss",
-   "card": "card-seven-says-after",
-   "claimed": 1797160061.608,
-   "last_sign_minutes_ago": 0.0,
-   "machine": 0.8,
-   "minutes_in_hand": 1.4,
-   "minutes_left": null,
-   "module": "tool",
-   "note": null,
-   "of": null,
-   "reason": null,
-   "staffed": 735.8,
-   "state": "working",
-   "step": null,
-   "surface": [
-    "tool",
-    "tool-stories"
-   ],
-   "worked": 0.6
   },
   {
    "agent": "coord",
@@ -61,6 +40,16 @@
     "contracts"
    ],
    "worked": 13.0
+  },
+  {
+   "agent": "Joss",
+   "card": "card-seven-says-after",
+   "machine": 0.8,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 1.4,
+   "staffed": 735.8,
+   "state": "finished",
+   "worked": 0.6
   },
   {
    "agent": "Lars",
@@ -98,9 +87,9 @@
   "fault line: 2 needs on .p8/rules.json, in the module process, which nobody holds, unclaimed for 1058 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 3 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 963 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 710 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
-  "fault line: 3 needs on tests/test_tool_story.py, held by Joss on card card-seven-says-after, unclaimed for 900 minutes, past the 10 of flow.card_minutes. Asked by Joss, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
-  "fault line: 1 need on tools/p8_founding.py, held by Joss on card card-seven-says-after, unclaimed for 765 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
-  "fault line: 1 need on tools/p8_init.py, held by Joss on card card-seven-says-after, unclaimed for 732 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
+  "fault line: 3 needs on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 900 minutes, past the 10 of flow.card_minutes. Asked by Joss, Nia, Pim. Take it: p8 take tests/test_tool_story.py --agent <you>",
+  "fault line: 1 need on tools/p8_founding.py, in the module tool, which nobody holds, unclaimed for 765 minutes, past the 10 of flow.card_minutes. Asked by coord. Take it: p8 take tools/p8_founding.py --agent <you>",
+  "fault line: 1 need on tools/p8_init.py, in the module tool, which nobody holds, unclaimed for 732 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8_init.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 721 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/claim/__init__.py, held by Kit on card a-refusal-says-whose-fault, unclaimed for 971 minutes, past the 10 of flow.card_minutes. Asked by Fay, Kit, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, held by Kit on card a-refusal-says-whose-fault, unclaimed for 715 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
@@ -136,8 +125,8 @@
   "subject": "tool: the card 7-first-cards says how to cut a card that waits for another"
  },
  "working": [
-  "Joss"
+  "Kit"
  ],
- "written": 1797160146.7,
+ "written": 1797160146.8,
  "written_at": "2026-12-13 11:09:06 UTC"
 }
