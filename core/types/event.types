@@ -40,7 +40,8 @@ tagged Event by kind
   case take
     agent : string
     card : string
-    path : string
+    # The file whose needs were taken, null for a need taken by its id that names no file.
+    path : string nullable
     needs : int
     opened : bool
   case occupied

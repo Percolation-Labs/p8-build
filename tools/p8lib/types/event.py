@@ -45,7 +45,8 @@ class EventNeed:
 class EventTake:
     agent: str = need("agent", STR)
     card: str = need("card", STR)
-    path: str = need("path", STR)
+    # The file whose needs were taken, null for a need taken by its id that names no file.
+    path: str | None = nullable("path", STR)
     needs: int = need("needs", INT)
     opened: bool = need("opened", BOOL)
 

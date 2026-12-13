@@ -94,13 +94,12 @@ def publish(body: EventBody, _files: dict[str, str] | None = None, _guard: Calla
     return written(codec.encode(ev), codec.line(ev), _files or {}, _guard)
 
 def record(kind: str, _files: dict[str, str] | None = None, _guard: Callable[[str | None], bool] | None = None, **fields: Json) -> bool:
-    """Add one event given by its kind and fields. Returns False if refused. Until the last writer of an event the
-    type refuses has moved (a words-only need planted by the needs story), the fields are written as given."""
-    rec: Event = {"t": round(time.time(), 3), "kind": kind, "project": PROJECT, **fields}
-    return written(rec, json.dumps(rec, sort_keys=True), _files or {}, _guard)
+    """Add one event given by its kind and fields, read through the global type Event first. Returns False if refused."""
+    return publish(typed(kind, fields).body, _files, _guard)
 
 def written(rec: Event, line: str, files: dict[str, str], guard: Callable[[str | None], bool] | None) -> bool:
-    """Put one event, written as line, on the board with the files it changes, every card among them through the type Card."""
+    """Put one event, written as line by the type Event, on the board with the files it changes, every card among them
+    through the type Card."""
     try:
         subject = SAY.get(str(rec["kind"]), str(rec["kind"])).format(**rec)
     except KeyError:

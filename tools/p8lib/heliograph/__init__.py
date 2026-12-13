@@ -5,7 +5,7 @@ import json, os, sys, time
 from dataclasses import fields
 
 from p8lib.gitio import Args, Json, PROJECT, ZERO, git, identity, new_tree, tip
-from p8lib.record import events, held_card, publish, record, typed
+from p8lib.record import events, held_card, publish, typed
 from p8lib.types import codec
 from p8lib.types.event import Event as BoardEvent, EventProgress
 from p8lib.types.flash import Flash
@@ -68,15 +68,12 @@ def signal(agent: str, card: str, step: int, of: int, note: str) -> None:
             return
         time.sleep(0.02)
 
-def cases() -> dict[str, set[str]]:
-    """Every case of the type Event, with the fields of each."""
-    found: dict[str, type] = next(f.metadata["cases"] for f in fields(BoardEvent) if "cases" in f.metadata)
-    return {kind: {f.metadata["json"] for f in fields(case)} for kind, case in found.items()}
-
 def sayable() -> dict[str, set[str]]:
     """The kinds p8 say can put on the record, with the fields of each: every case of the type Event that is words
     from an agent, an agent and a text. Every other kind is written by the command that does what it records."""
-    return {kind: names for kind, names in cases().items() if {"agent", "text"} <= names}
+    cases: dict[str, type] = next(f.metadata["cases"] for f in fields(BoardEvent) if "cases" in f.metadata)
+    named = {kind: {f.metadata["json"] for f in fields(case)} for kind, case in cases.items()}
+    return {kind: names for kind, names in named.items() if {"agent", "text"} <= names}
 
 def said(a: Args, names: set[str]) -> dict[str, Json]:
     """The fields of one message: each word name=value whose name is a field of its kind, and the text, given with
@@ -96,13 +93,10 @@ def cmd_say(a: Args) -> None:
     """Publish one message on Heliograph, the message bus, on its record channel: a kind of words from an agent
     (note, steer, seen, finding, roster, verification, postmortem), its text given with --text or as words, and the
     fields of its kind as name=value. It is one commit on the bus branch."""
-    kinds, known = sayable(), cases()
-    if a.kind not in known:
+    kinds = sayable()
+    if a.kind not in kinds:
         sys.exit("p8: no kind %r on the bus. p8 say takes one of: %s" % (a.kind, ", ".join(sorted(kinds))))
-    if a.kind in kinds:
-        publish(typed(a.kind, said(a, kinds[a.kind])).body)
-    else:  # until the needs story plants its words-only need another way, a kind of the record is still written as given
-        record(a.kind, **said(a, known[a.kind]))
+    publish(typed(a.kind, said(a, kinds[a.kind])).body)
     sync()
     print("said")
 
