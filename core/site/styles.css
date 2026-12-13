@@ -117,3 +117,17 @@ details[open] > summary { margin-bottom: 8px; }
 .more { grid-column: 1 / -1; justify-self: start; font: inherit; color: var(--ink); background: var(--panel);
   border: 1px solid var(--soft); border-radius: 6px; padding: 8px 16px; margin-top: 12px; min-height: 44px; cursor: pointer; }
 .more:focus-visible { outline: 3px solid var(--pick); }
+/* Replay: the modules of the step in play are lit, the rest fade, and its asks are dashed lines over the arrows. */
+.replay { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 4px; }
+.replay select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--soft); border-radius: 6px; padding: 8px; margin: 4px 0; width: 100%; min-height: 44px; }
+.step-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.step-bar .more { margin-top: 6px; }
+.more:disabled { opacity: 0.4; cursor: default; }
+.step-now { border-left: 4px solid var(--pick); padding: 6px 10px; margin: 10px 0; background: var(--bg); }
+.steps { padding-left: 24px; } .steps li { cursor: pointer; } .steps li.now-step { font-weight: 600; color: var(--pick); }
+svg.replaying .box .face { opacity: 0.3; }
+svg.replaying .box.lit .face { opacity: 1; }
+svg .box.lit .face rect { stroke: var(--pick); stroke-width: 3.5; stroke-dasharray: none; }
+svg .ask { fill: none; stroke: var(--bad); stroke-width: 3; stroke-dasharray: 7 5; }
+svg .ask.granted { stroke: var(--good); }
+svg #asks .head { fill: var(--ink); opacity: 1; }

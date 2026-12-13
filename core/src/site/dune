@@ -11,6 +11,8 @@
   ../../site/progress.js
   ../../site/now.js
   ../../site/sections.js
+  ../../site/replay.js
+  ../../site/edges.js
   ../../site/main.js)
  (action
   (with-stdout-to
@@ -27,5 +29,7 @@
     (progn (echo "(\"progress.js\", {sitepage|") (cat ../../site/progress.js) (echo "|sitepage});\n"))
     (progn (echo "(\"now.js\", {sitepage|") (cat ../../site/now.js) (echo "|sitepage});\n"))
     (progn (echo "(\"sections.js\", {sitepage|") (cat ../../site/sections.js) (echo "|sitepage});\n"))
+    (progn (echo "(\"replay.js\", {sitepage|") (cat ../../site/replay.js) (echo "|sitepage});\n"))
+    (progn (echo "(\"edges.js\", {sitepage|") (cat ../../site/edges.js) (echo "|sitepage});\n"))
     (progn (echo "(\"main.js\", {sitepage|") (cat ../../site/main.js) (echo "|sitepage});\n"))
     (echo "]\n")))))
