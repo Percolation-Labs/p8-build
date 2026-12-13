@@ -1,13 +1,16 @@
 """Verifying: one commit checked and tested in a clean copy of exactly itself, and what that run cost."""
 from __future__ import annotations
 
-import json, os, subprocess, sys, tempfile
+import json, os, shlex, subprocess, sys, tempfile
 from dataclasses import asdict, dataclass, replace
 
 from p8lib.gitio import ENTRY, PREFIX, ROOT, TOP, git, tree_of
 from p8lib.record import event, held_now
 from p8lib.settings import setting
 from p8lib.delivery.budget import Cost, after_run, before_run, cost_here, keep_cost, weighed
+from p8lib.delivery.surface import planned, remember, told
+
+OWED = "P8_OWED"  # the tests a clean copy owes, as a JSON list, when verify.mode is not strict
 
 @dataclass(frozen=True)
 class Verdict:
@@ -17,13 +20,22 @@ class Verdict:
     secs: float
     summary: str
     budget: float = 0.0  # the setting in that clean copy, for whoever weighs the seconds. A copy that names none is not weighed
+    tests: list[str] | None = None  # the tests the run owed, or None when it ran every command of verify.commands
 
-def run_commands(where: str, env: dict[str, str]) -> Verdict:
-    """Run every command of verify.commands in a clean copy. The first that fails ends it. What they cost in total is
+def owed_commands(where: str, owed: str | None) -> list[str]:
+    """What a clean copy runs: every command of verify.commands, or pytest on the tests the change owes when the
+    caller named them. None owed runs nothing, and the schematic check has still judged the copy."""
+    if owed is None:
+        return setting("verify.commands", where)
+    tests = json.loads(owed)
+    return ["%s -B -m pytest -q -p no:cacheprovider %s" % (shlex.quote(sys.executable), " ".join(map(shlex.quote, tests)))] if tests else []
+
+def run_commands(where: str, env: dict[str, str], commands: list[str]) -> Verdict:
+    """Run every command in a clean copy. The first that fails ends it. What they cost in total is
     reported with the budget and weighed by the caller, who knows what the trunk cost before. The time is the processor time the commands used, so a machine busy with other agents' work fails nobody."""
     budget = setting("testing.local_budget_secs", where)  # the settings are read from the clean copy too
     secs, summary = 0.0, ""
-    for cmd in setting("verify.commands", where):
+    for cmd in commands:
         t0 = os.times()
         r = subprocess.run(cmd, shell=True, cwd=where, capture_output=True, text=True, env=env)
         t1 = os.times()
@@ -41,7 +53,8 @@ def judge() -> None:
     if chk.returncode:
         v = Verdict("p8: the schematic check fails on the committed work, so this is not verified", chk.stdout.strip() or chk.stderr.strip(), 0.0, "")
     else:
-        v = run_commands(ROOT, dict(os.environ))
+        owed = os.environ.pop(OWED, None)  # taken out, so no p8 that the tests run inherits this copy's list
+        v = run_commands(ROOT, dict(os.environ), owed_commands(ROOT, owed))
     print(json.dumps(asdict(v)))
 
 JUDGE = "import sys; sys.path.insert(0, sys.argv[1]); from p8lib.delivery import judge; judge()"
@@ -56,18 +69,19 @@ def tool_for(work: str) -> str:
     own = os.path.join(work, os.path.relpath(tools, TOP))
     return own if os.path.isdir(os.path.join(own, "p8lib")) else tools  # a commit that holds no tool has none to offer
 
-def clean_copy_verdict(head: str) -> Verdict:
+def clean_copy_verdict(head: str, tests: list[str] | None = None) -> Verdict:
     """Check and test one commit in a spare checkout of exactly that commit, judged by that checkout's own tool.
-    No working file takes part, and neither does the working folder's tool when the tool is in the repository."""
+    No working file takes part, and neither does the working folder's tool when the tool is in the repository.
+    tests are the ones the change owes, or None for every command of verify.commands."""
     work = tempfile.mkdtemp(prefix="p8-verify-")
     os.rmdir(work)
     git("worktree", "add", "-q", "--detach", work, head)
     where = os.path.join(work, PREFIX) if PREFIX else work
-    env = dict(os.environ, P8_NO_RECORD="1", P8_OFFLINE="1")
+    env = dict(os.environ, P8_NO_RECORD="1", P8_OFFLINE="1", **({} if tests is None else {OWED: json.dumps(tests)}))
     try:
         r = subprocess.run([sys.executable, "-B", "-c", JUDGE, tool_for(os.path.realpath(work))], cwd=where, capture_output=True, text=True, env=env)
         try:
-            return Verdict(**json.loads((r.stdout.strip().splitlines() or [""])[-1]))
+            return replace(Verdict(**json.loads((r.stdout.strip().splitlines() or [""])[-1])), tests=tests)
         except (ValueError, TypeError):
             return Verdict("p8: the committed tool could not judge the committed work, so this is not verified", r.stderr.strip() or r.stdout.strip(), 0.0, "")
     finally:
@@ -100,13 +114,21 @@ def in_budget(v: Verdict, head: str, before: float | None) -> Verdict:
         refused += " Both figures are for this machine at rest. The run itself took %.0fs, because the machine was busy." % v.secs
     return replace(v, failure=refused, secs=secs)
 
-def verified(agent: str, head: str, card: str | None = None) -> Verdict:
+def verified(agent: str, head: str, card: str | None = None, tier: str = "commit") -> Verdict:
     """The verdict on one commit: what a clean copy of exactly that commit said. The judgements that need no build
     are made before this, by each command at its own cheapest point, so nothing here is spent on work a cap or a
-    boundary has already answered. [PHIL-22] A commit that passes is recorded as verified, with the card
+    boundary has already answered. [PHIL-22] Under verify.mode strict the copy runs every command of
+    verify.commands. Otherwise it runs the tests this tier owes for what the change touched, less those that passed
+    here on the same content, and a pass is remembered. A commit that passes is recorded as verified, with the card
     it is a commit of, or the one its agent holds when no card is named, so the processor seconds this run spent are read off that card and not matched by a name and a window."""
+    mode = setting("verify.mode")
+    plan = None if mode == "strict" else planned(mode, tier, head)
     before = before_run(setting("testing.local_budget_secs"))  # taken first, so it is measured on either side of the run
-    v = in_budget(clean_copy_verdict(head), head, before)
+    v = in_budget(clean_copy_verdict(head, None if plan is None else plan.tests), head, before)
+    if plan is not None:
+        v = replace(v, summary=told(plan, v.summary))
+        if v.failure is None:
+            remember(plan, v.summary)
     if v.failure is None:
-        event("verified", agent=agent, card=card or held_now(agent), tree=tree_of(head), commit=head[:8], secs=v.secs, summary=v.summary)
+        event("verified", agent=agent, card=card or held_now(agent), tree=tree_of(head), commit=head[:8], secs=v.secs, summary=v.summary, mode=mode)
     return v

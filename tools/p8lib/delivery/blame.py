@@ -30,7 +30,7 @@ def red_before(before: str, v: Verdict) -> list[str]:
     all the same: while the trunk is red, no run can tell a fault in the work from the one that is already there."""
     if before == ZERO or v.budget:  # a run that is weighed has passed, and is refused for its time alone
         return []
-    was = clean_copy_verdict(before)
+    was = clean_copy_verdict(before, v.tests)  # the same tests, so the two runs are compared like for like
     if was.failure is None:
         return []
     return ["p8: the trunk was already red. Its last commit before yours, %s, %s." % (before[:7], compared(was, v)),

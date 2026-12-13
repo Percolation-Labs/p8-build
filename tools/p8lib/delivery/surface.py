@@ -1,0 +1,165 @@
+"""What a change can break: the tests a commit or a delivery owes, read from the schematic, and the results that
+already stand on the same content, so nothing is run twice on what it already passed on.
+
+A test sits in a module's home. A change can break the tests of the modules it touches, and the tests of the modules
+one arrow away that use them. A commit owes the first, a delivery both, under verify.mode surface; lucky owes less
+and strict owes every command of verify.commands. What a test ran on is itself, the files beside and above it that
+are not tests, and every file of the modules reachable by the arrows from its own module and from the module of the
+tool's entry. Same content, same result: it is not run again. The trunk build runs everything and is the net.
+"""
+from __future__ import annotations
+
+import hashlib, json, os
+from dataclasses import dataclass
+
+from p8lib.gitio import ENTRY, Json, P8DIR, TOP, git, local, tip
+from p8lib.jurisdiction import owners, schematic_at
+
+PASSED = os.path.join(P8DIR, "verify-passed.json")  # the content each test passed on here. This machine's own
+
+@dataclass(frozen=True)
+class Plan:
+    """What one verification owes. tests are run. known passed already on the content they would run on now.
+    keys name that content for each test of either. reach is the modules whose tests the change owes."""
+    tests: list[str]
+    known: list[str]
+    keys: dict[str, str]
+    reach: list[str]
+
+def is_test(path: str) -> bool:
+    """Whether a file is a test that pytest collects by its name."""
+    name = path.rsplit("/", 1)[-1]
+    return name.startswith("test_") and name.endswith(".py")
+
+def folder_of(path: str) -> str:
+    """The folder a file sits in, from the project root. Empty at the root."""
+    return path.rsplit("/", 1)[0] if "/" in path else ""
+
+def users_of(arrows: list[list[str]], modules: set[str]) -> set[str]:
+    """The modules with an arrow into any of these: the ones that use them."""
+    return {a for a, b in arrows if b in modules}
+
+def reach_of(arrows: list[list[str]], start: set[str]) -> set[str]:
+    """Every module these reach by the arrows, themselves included."""
+    seen, todo = set(start), list(start)
+    while todo:
+        here = todo.pop()
+        for a, b in arrows:
+            if a == here and b not in seen:
+                seen.add(b)
+                todo.append(b)
+    return seen
+
+def owed(mode: str, tier: str, touched: set[str], arrows: list[list[str]]) -> set[str]:
+    """The modules whose tests a change owes. surface: a commit owes its own modules' tests, a delivery those and
+    the tests of every module one arrow away that uses them. lucky: a commit owes none, a delivery its own modules'.
+    A test whose own file or support the change touched is owed whatever its module, except at a lucky commit."""
+    if mode == "lucky":
+        return set() if tier == "commit" else set(touched)
+    return set(touched) if tier == "commit" else touched | users_of(arrows, touched)
+
+def support_of(test: str, files: dict[str, str]) -> list[str]:
+    """The files beside and above a test, below the project root, that are not tests: what pytest loads with it."""
+    folder = folder_of(test)
+    above = {folder[:i] for i in range(1, len(folder) + 1) if i == len(folder) or folder[i] == "/"}
+    return [p for p in files if folder_of(p) in above and not is_test(p)]
+
+def key_of(test: str, files: dict[str, str], module_of: dict[str, str], reach: set[str]) -> str:
+    """The name of what a test runs on: itself, what is beside and above it, and every file of the modules it reaches."""
+    mine = sorted({test, *support_of(test, files)} | {p for p, m in module_of.items() if m in reach})
+    return hashlib.sha1("".join("%s %s\n" % (p, files[p]) for p in mine).encode()).hexdigest()
+
+def owner_of(paths: list[str], mods: list[Json]) -> dict[str, str]:
+    """Each path that belongs to a module, with that module."""
+    return {p: found[0] for p in paths for found in [owners(p, mods)] if found}
+
+def home_of(path: str, mods: list[Json]) -> str | None:
+    """The module whose home folder holds a file, the deepest home winning. A test is that module's test even where
+    another module lists the file itself, as the contracts module lists the contract tests it guards."""
+    under = [(len(h), m["id"]) for m in mods for h in m.get("homes", []) if path.startswith(h + "/")]
+    return max(under)[1] if under else None
+
+def entry_module(module_of: dict[str, str]) -> str | None:
+    """The module that holds the tool's entry, which every story runs through. None when the tool is not here."""
+    return module_of.get(local(os.path.relpath(os.path.realpath(ENTRY), TOP).replace(os.sep, "/")) or "")
+
+def owes(test: str, module: str, reach: set[str], moved: set[str], files: dict[str, str]) -> bool:
+    """Whether a test is owed: its module is reached, or the change touched the test or what it loads with it."""
+    return (module in reach or bool(moved & {test, *support_of(test, files)}))
+
+def plan_for(reach: set[str], moved: set[str], files: dict[str, str], s: Json, known: dict[str, str]) -> Plan:
+    """Pure: the tests of the modules reached and of the files moved, split into those to run and those that passed
+    already on the content they would run on now."""
+    mods, arrows = s.get("modules", []), s.get("arrows", [])
+    module_of = owner_of(list(files), mods)
+    homes = {p: m for p in files if is_test(p) for m in [home_of(p, mods)] if m}
+    tests = sorted(p for p, m in homes.items() if owes(p, m, reach, moved, files))
+    entry = {e for e in [entry_module(module_of)] if e}
+    keys = {t: key_of(t, files, module_of, reach_of(arrows, {homes[t], module_of.get(t, homes[t])} | entry)) for t in tests}
+    return Plan([t for t in tests if keys[t] not in known], [t for t in tests if keys[t] in known], keys, sorted(reach))
+
+def decide(mode: str, tier: str, changed: list[str], files: dict[str, str], s: Json, known: dict[str, str]) -> Plan:
+    """Pure: the plan for a change, given the files of the commit with their content names, the paths the change
+    touched, the schematic it was made under and the keys tests already passed on."""
+    reach = owed(mode, tier, set(owner_of(changed, s.get("modules", [])).values()), s.get("arrows", []))
+    return plan_for(reach, set() if (mode, tier) == ("lucky", "commit") else set(changed), files, s, known)
+
+def files_at(commit: str) -> dict[str, str]:
+    """Every file of the project a commit holds, as a path from the project root, with the name of its content."""
+    out: dict[str, str] = {}
+    for row in git("ls-tree", "-r", "--full-tree", commit).stdout.splitlines():
+        meta, path = row.split("\t", 1)
+        mine = local(path)
+        if mine is not None:
+            out[mine] = meta.split()[2]
+    return out
+
+def changed_between(base: str | None, head: str) -> list[str]:
+    """The paths a change touched, from the project root: from base to head, or head alone without a base."""
+    span = [base, head] if base else ["--root", head]
+    out = git("diff-tree", "-r", "--no-commit-id", "--name-only", *span).stdout.splitlines()
+    return [p for p in (local(f) for f in out) if p]
+
+def passed_here() -> dict[str, str]:
+    """The content keys tests have passed on, on this machine, each with what the run said."""
+    try:
+        with open(PASSED) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+def remember(plan: Plan, summary: str) -> None:
+    """Keep the keys of the tests a run passed, so the same content is not tested again here."""
+    known = passed_here()
+    known.update({plan.keys[t]: summary for t in plan.tests})
+    with open(PASSED + ".new", "w") as f:
+        json.dump(known, f)
+    os.replace(PASSED + ".new", PASSED)
+
+MAIN = "refs/remotes/origin/main"  # what a delivery is measured from: the trunk as origin last showed it
+
+def base_of(tier: str, head: str) -> str | None:
+    """Where the change starts: a commit's parent, or for a delivery the point where it leaves origin's main. None
+    when there is nothing before it, and then every file counts as touched."""
+    if tier == "delivery" and not tip(MAIN):
+        return None
+    if tier == "delivery":
+        return git("merge-base", MAIN, head, check=False).stdout.strip() or None
+    return git("rev-parse", "-q", "--verify", head + "^", check=False).stdout.strip() or None
+
+def planned(mode: str, tier: str, head: str) -> Plan:
+    """The plan for one commit at one tier, read from Git: what it touched, under the schematic it was made with."""
+    return decide(mode, tier, changed_between(base_of(tier, head), head), files_at(head), schematic_at(head) or {}, passed_here())
+
+def told(plan: Plan, summary: str) -> str:
+    """What a run says once it is planned: how many tests ran and what they said, how many stood already, and for
+    which modules."""
+    ran = "%d test files run%s" % (len(plan.tests), ": " + summary if summary else "")
+    return "%s, %d passed before on the same content, owed by %s" % (ran, len(plan.known), ", ".join(plan.reach) or "no module")
+
+def standing(module: str, head: str) -> str | None:
+    """What the tests of one module said when they last passed here, on exactly the content they would run on at
+    this commit. None when one of them would run again, or the module has no tests of its own."""
+    known = passed_here()
+    plan = plan_for({module}, set(), files_at(head), schematic_at(head) or {}, known)
+    return known[plan.keys[plan.known[0]]] if plan.known and not plan.tests else None

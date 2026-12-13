@@ -7,6 +7,7 @@ from typing import Callable
 from p8lib.gitio import PREFIX, ROOT, commit_at, git, schematic, tree_of
 from p8lib.record import events
 from p8lib.clauses import clauses, untested
+from p8lib.delivery.surface import standing
 
 ALL = ["tests"]                  # what judges a module with no tests of its own
 
@@ -26,14 +27,17 @@ def run_tests(targets: list[str], where: str = ROOT) -> tuple[int, float, str]:
     return r.returncode, round(time.time() - t0, 2), (r.stdout + r.stderr)
 
 def verified_already(module: str) -> str | None:
-    """What the verification of the trunk as it stands printed last, when it settles a module with no tests of its own.
-    Such a module is judged by all the project's tests, which is what p8 commit has just run on the same tree, so a
-    second run could only say it again. A run that skipped a test or ran none settles nothing."""
+    """What already settles a module's tests on the trunk as it stands, so p8 done does not run them again. A module
+    with tests of its own is settled when each of them passed here on exactly the content it would run on now. One
+    with none is judged by everything p8 commit verified on the same tree: every test under verify.mode strict, what
+    the change owed otherwise. A run that skipped a test settles nothing, and under strict neither does one that ran none."""
     if tests_of(module, lambda home: bool(git("ls-tree", "HEAD", home).stdout.strip())) != ALL:
-        return None
+        return standing(module, commit_at("HEAD"))
     tree = tree_of(commit_at("HEAD"))
-    said = next((e.get("summary", "") for e in reversed(events()) if e["kind"] == "verified" and e.get("tree") == tree), "")
-    return said if "passed" in said and "skipped" not in said else None
+    last = next((e for e in reversed(events()) if e["kind"] == "verified" and e.get("tree") == tree), {})
+    said = last.get("summary", "")
+    owed = last.get("mode") in ("surface", "lucky")
+    return said if (owed or "passed" in said) and "skipped" not in said else None
 
 def say_untested(card: str) -> None:
     """Name the clauses a card's commits added that no test names. It is information: a builder finds rules worth
