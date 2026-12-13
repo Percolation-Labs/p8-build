@@ -149,3 +149,13 @@ front_door() {
   [ "$got" = "$wanted" ] || die "release $1 is accepted, but its install.sh with no version named put $got in the prefix, not $wanted"
   echo "front door: an install with no version named gives $got"
 }
+
+# A commit's package tried on this machine before anyone installs it: packed from HEAD and summed into <out>, then
+# carried out by acceptance.sh, or by the quick smoke.sh a push owes when the second word is smoke. Neither may
+# find a p8 the machine had before, so every folder of PATH that holds p8 or p8b is left out for it.
+try_here() {
+  out="$1"; script="acceptance.sh"; [ "${2:-}" != smoke ] || script="smoke.sh"
+  { pack "$out" && sums "$out"; } >/dev/null || die "HEAD could not be packed into $out"
+  PATH="$(printf '%s' "$PATH" | tr ':' '\n' | while IFS= read -r d; do [ -x "$d/p8" ] || [ -x "$d/p8b" ] || echo "$d"; done | paste -sd: -)" \
+    bash "$here/$script" "$out"
+}
