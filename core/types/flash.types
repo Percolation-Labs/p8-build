@@ -1,0 +1,13 @@
+# The signal: what an agent flashes on the branch p8-now, one file an agent, <project>/<agent>.json, overwritten.
+# Defined once, here. core/types/p8types generates the OCaml (core/src/types) and the Python
+# (tools/p8lib/types/flash.py) from this file, and no side writes this shape by hand.
+
+# Where an agent is on its card, as step K of N with a few words. The newest flash of an agent on a card renews the
+# lease its card holds.
+record Flash
+  t : float
+  agent : string
+  card : string
+  step : int
+  of : int
+  note : string
