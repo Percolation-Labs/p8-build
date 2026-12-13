@@ -4,9 +4,9 @@
    "agent": "Dee",
    "card": "dynamics-are-claims",
    "claimed": 1797167033.714,
-   "last_sign_minutes_ago": 1.7,
+   "last_sign_minutes_ago": 1.8,
    "machine": 0.0,
-   "minutes_in_hand": 10.4,
+   "minutes_in_hand": 10.5,
    "minutes_left": null,
    "module": "dynamics",
    "note": "dynamics stage reads the history once: 0.03s cpu, 12 escapes on the real board; committing",
@@ -18,7 +18,7 @@
    "surface": [
     "dynamics"
    ],
-   "worked": 10.4
+   "worked": 10.5
   },
   {
    "agent": "Kai",
@@ -26,12 +26,12 @@
    "claimed": 1797166247.053,
    "last_sign_minutes_ago": 0.0,
    "machine": 1.9,
-   "minutes_in_hand": 23.5,
+   "minutes_in_hand": 23.6,
    "minutes_left": null,
    "module": "process",
    "note": "p8 check names undrawn crossings (ref, file, setting, env, command, bad edges); p8-build redrawn: 31 things, 99 edges; committing",
    "of": 6,
-   "reason": "its need on tools/p8lib/settings/__init__.py is unanswered",
+   "reason": "its need on core/src/board/board.ml is unanswered",
    "staffed": 0.6,
    "state": "blocked",
    "step": 5,
@@ -42,15 +42,15 @@
     "contracts",
     "types"
    ],
-   "worked": 21.6
+   "worked": 21.7
   },
   {
    "agent": "Ash",
    "card": "luck-with-a-watchdog",
    "claimed": 1797167129.084,
-   "last_sign_minutes_ago": 2.0,
+   "last_sign_minutes_ago": 2.1,
    "machine": 0.0,
-   "minutes_in_hand": 8.8,
+   "minutes_in_hand": 8.9,
    "minutes_left": null,
    "module": "tool-settings",
    "note": "watchdog, per-project good ref, tool build on the trunk and a fix to the memory key written; running core tests and the suite",
@@ -66,7 +66,7 @@
     "tool-delivery",
     "tool-export"
    ],
-   "worked": 8.8
+   "worked": 8.9
   },
   {
    "agent": "Pax",
@@ -74,7 +74,7 @@
    "claimed": 1797167181.951,
    "last_sign_minutes_ago": 3.5,
    "machine": 0.0,
-   "minutes_in_hand": 7.9,
+   "minutes_in_hand": 8.0,
    "minutes_left": null,
    "module": "site",
    "note": "committed e2108fb, 51bb64d; running the acceptance: p8b build, Chromium replay of 13 Dec",
@@ -86,7 +86,7 @@
    "surface": [
     "site"
    ],
-   "worked": 7.9
+   "worked": 8.0
   },
   {
    "agent": "Lin",
@@ -94,7 +94,7 @@
    "claimed": 1797167153.098,
    "last_sign_minutes_ago": 3.8,
    "machine": 0.0,
-   "minutes_in_hand": 8.4,
+   "minutes_in_hand": 8.5,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "stories pass in the view; full suite, then put and commit",
@@ -110,13 +110,13 @@
     "tool-heliograph",
     "cli"
    ],
-   "worked": 8.4
+   "worked": 8.5
   },
   {
    "agent": "Gil",
    "card": "git-speaks-types",
    "machine": 8.0,
-   "minutes_ago": 8.5,
+   "minutes_ago": 8.6,
    "minutes_in_hand": 39.2,
    "staffed": 0.7,
    "state": "finished",
@@ -144,7 +144,7 @@
   "fault line: 1 need on core/src/db/db.ml, in the module db, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/db/db.ml --agent <you>",
   "fault line: 1 need on core/src/decisions/decisions.ml, in the module decisions, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/decisions/decisions.ml --agent <you>",
   "fault line: 1 need on core/src/faults/faults.ml, in the module faults, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/faults/faults.ml --agent <you>",
-  "fault line: 1 need on core/src/jx/jx.ml, in the module jx, which nobody holds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/jx/jx.ml --agent <you>",
+  "fault line: 1 need on core/src/jx/jx.ml, in the module jx, which nobody holds, unclaimed for 50 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/jx/jx.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, held by Lin on card working-renews-the-lease, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/pack/pack.ml, held by Kai on card edges-have-kinds, unclaimed for 49 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/pack/pack.ml --agent <you>",
   "fault line: 1 need on core/src/proc/proc.ml, in the module proc, which nobody holds, unclaimed for 50 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/proc/proc.ml --agent <you>",
@@ -175,7 +175,7 @@
   "fault line: 6 agents are working and this machine can serve 2. Every wall-clock figure is 6/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
-  "count": 57,
+  "count": 58,
   "oldest_minutes": 890.3
  },
  "open_unheld": [
@@ -191,7 +191,7 @@
    "cards": [
     "luck-with-a-watchdog"
    ],
-   "last_sign_minutes_ago": 2.0,
+   "last_sign_minutes_ago": 2.1,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -204,7 +204,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1.7,
+   "last_sign_minutes_ago": 1.8,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -217,7 +217,7 @@
    "cards": [
     "git-speaks-types"
    ],
-   "last_sign_minutes_ago": 8.4,
+   "last_sign_minutes_ago": 8.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -231,7 +231,7 @@
     "edges-have-kinds"
    ],
    "last_sign_minutes_ago": 0.0,
-   "reason": "its need on tools/p8lib/settings/__init__.py is unanswered",
+   "reason": "its need on core/src/board/board.ml is unanswered",
    "role": null,
    "started": null,
    "state": "blocked"
@@ -269,7 +269,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 21.5,
+   "last_sign_minutes_ago": 21.6,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -293,7 +293,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 7.7,
+   "last_sign_minutes_ago": 7.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -306,7 +306,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 6.2,
+   "last_sign_minutes_ago": 6.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -327,6 +327,6 @@
   "Rook",
   "Toby"
  ],
- "written": 1797167658.1,
- "written_at": "2026-12-13 13:14:18 UTC"
+ "written": 1797167661.5,
+ "written_at": "2026-12-13 13:14:21 UTC"
 }
