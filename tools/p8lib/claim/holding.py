@@ -7,7 +7,7 @@ from p8lib.gitio import Args, Json, blob_at, git
 from p8lib.record import Card, all_cards, card_path, record
 from p8lib.settings import raw_config
 from p8lib.jurisdiction import Hold, lost_to, module_of_path, overlaps
-from p8lib.claim.signs import silent_minutes
+from p8lib.claim.signs import declared_step, silent_minutes
 
 def held_elsewhere(cid: str, modules: list[str], cards: dict[str, Card]) -> list[Hold]:
     """The modules among these that a card in play other than this one already has, each with who holds it."""
@@ -19,11 +19,23 @@ def lease_term() -> int:
     found: object = raw_config().get("flow", {}).get("lease_minutes", 25)
     return found if isinstance(found, int) and found > 0 else 25
 
+def step_cap() -> int:
+    """The longest a declared step holds a lease, in minutes from when it was declared: flow.step_cap_minutes, four
+    times flow.lease_minutes when the project does not set it."""
+    found: object = raw_config().get("flow", {}).get("step_cap_minutes")
+    return found if isinstance(found, int) and found > 0 else 4 * lease_term()
+
+def stepping(h: Hold, now: float) -> bool:
+    """Whether the holder is inside a step it declared on that card, which holds the lease up to step_cap."""
+    step = declared_step(h.holder, h.card)
+    return step is not None and now < step[0] + 60 * min(step[1], step_cap())
+
 def expired(h: Hold, now: float) -> bool:
-    """Whether a lease may be taken: its holder has been silent on that card past flow.lease_minutes. A card being
-    worked on in its scratch space on this machine, or flashing, is never expired however long it has been in hand."""
+    """Whether a lease may be taken: its holder has been silent on that card past flow.lease_minutes, and the last
+    step it declared there has passed. A card being worked on, by any command on it or a flash, is never expired
+    however long it has been in hand."""
     quiet = silent_minutes(h.holder, h.card, now)
-    return quiet is not None and quiet > lease_term()
+    return quiet is not None and quiet > lease_term() and not stepping(h, now)
 
 def refuse_done(a: Args, c: Card) -> None:
     """Refuse the claim of a card that is done, whoever closed it, and say how to go on. What others waited on and was

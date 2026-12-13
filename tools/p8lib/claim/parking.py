@@ -1,14 +1,14 @@
 """A card nobody works on now: parked on the roadmap, or waiting on other cards in its holder's name."""
 from __future__ import annotations
 
-import sys
+import sys, time
 
 from p8lib.gitio import Args, Json
 from p8lib.record import Card, all_cards, events, read_card, write_card
 from p8lib.sync import sync
 from p8lib.delivery.scratch import ledger, space
 from p8lib.claim.flags import limit
-from p8lib.claim.holding import expired, lease_term
+from p8lib.claim.holding import expired, lease_term, stepping
 from p8lib.claim.signs import silent_minutes
 from p8lib.jurisdiction import Hold
 
@@ -80,6 +80,17 @@ def say_what_stays_open(card: str) -> None:
         print("%d file(s) stay open in its scratch space for whoever takes it next: %s. They hold nobody's module now."
               % (len(still), ", ".join(still)))
 
+def refuse_while_heard(a: Args, holder: str, sign: Json) -> None:
+    """Refuse a hand-back by anyone but the holder while the holder is still heard from: inside a step it declared
+    and has not finished, within flow.step_cap_minutes, or with a sign inside flow.card_minutes."""
+    if stepping(Hold("", a.card, holder, 0.0), time.time()):
+        sys.exit("p8: %s holds %s and declared a step on it that has not passed. A declared step holds the card to its end, "
+                 "within flow.step_cap_minutes: p8 claim of one of its modules says when it runs out." % (holder, a.card))
+    if sign.get("state") != "silent" and (sign.get("last_sign_minutes_ago") or 0) <= limit():
+        sys.exit("p8: %s holds %s and gave a sign %s minutes ago, inside the %d of flow.card_minutes. A card is handed back by its "
+                 "holder, or by anyone once its holder has gone silent past that: p8 status measures it." % (
+                     holder, a.card, sign.get("last_sign_minutes_ago"), limit()))
+
 def hand_back(a: Args, sign: Json) -> None:
     """Give a card back to the board: open, with no holder, and its modules free for the next agent. Its holder may do
     it at any time, and anyone may once that holder has given no sign past flow.card_minutes, which p8 status measures.
@@ -90,10 +101,8 @@ def hand_back(a: Args, sign: Json) -> None:
     holder = c.get("owner")
     if c.get("status") != "doing" or not holder:
         sys.exit("p8: nobody holds %s, so there is nothing to hand back. It is %s." % (a.card, c.get("status")))
-    if a.agent != holder and sign.get("state") != "silent" and (sign.get("last_sign_minutes_ago") or 0) <= limit():
-        sys.exit("p8: %s holds %s and gave a sign %s minutes ago, inside the %d of flow.card_minutes. A card is handed back by its "
-                 "holder, or by anyone once its holder has gone silent past that: p8 status measures it." % (
-                     holder, a.card, sign.get("last_sign_minutes_ago"), limit()))
+    if a.agent != holder:
+        refuse_while_heard(a, holder, sign)
     back = {"held_by": holder, "by": a.agent, "why": a.why, "silent_minutes": sign.get("last_sign_minutes_ago"),
             "step": sign.get("step"), "of": sign.get("of"), "note": sign.get("note")}
     c[BACK], c["status"], c["owner"] = back, "open", None

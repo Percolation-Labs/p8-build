@@ -81,7 +81,12 @@ def cmd_hear(a: Args) -> None:
         print("%s %-9s %-9s %s %s" % (stamp, e["kind"], e.get("agent") or "-", e.get("text") or "", json.dumps(rest, sort_keys=True) if rest else ""))
 
 def cmd_progress(a: Args) -> None:
-    """An agent says how far along a card is: which step of how many, and a few words. The board shows it as a bar."""
+    """An agent says how far along a card is: which step of how many, and a few words. The board shows it as a bar.
+    With --minutes it declares how long the step will take: that goes on the record, so every machine reads it, and
+    the card's lease runs at least until those minutes have passed, within flow.step_cap_minutes."""
     held_card(a.card, a.agent)
     signal(a.agent, card=a.card, step=a.step, of=a.of, note=a.note)
     print("flashed: %d of %d" % (a.step, a.of))
+    if a.minutes is not None and a.minutes > 0:
+        event("progress", agent=a.agent, card=a.card, step=a.step, of=a.of, note=a.note, minutes=a.minutes)
+        print("declared: the lease on %s runs until this step of %d minutes has passed, however quiet you are, up to flow.step_cap_minutes" % (a.card, a.minutes))
