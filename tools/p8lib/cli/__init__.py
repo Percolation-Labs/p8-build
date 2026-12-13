@@ -10,8 +10,8 @@ from p8lib.sync import cmd_sync, sync
 from p8lib.clauses import cmd_clauses
 from p8lib.check import cmd_check
 from p8lib.claim import (
-    cmd_audit, cmd_board, cmd_claim, cmd_commit, cmd_decide, cmd_delta, cmd_done, cmd_extend, cmd_init_board, cmd_need,
-    cmd_test, cmd_who)
+    cmd_audit, cmd_claim, cmd_commit, cmd_decide, cmd_delta, cmd_done, cmd_extend, cmd_need, cmd_test, cmd_who)
+from p8lib.claim.board import cmd_board, cmd_init_board
 from p8lib.claim.cutting import cmd_cut
 from p8lib.claim.parking import cmd_park, cmd_roadmap, hand_back
 from p8lib.claim.taking import cmd_needs, cmd_take
@@ -40,7 +40,7 @@ def board_commands() -> list[Command]:
     """The board: cards, boxes and what agents do on them."""
     return [
         ("init-board", cmd_init_board, []),
-        ("board", cmd_board, []),
+        ("board", cmd_board, [("--all", {"action": "store_true"})]),
         ("cut", cmd_cut, [("card", {}), A, ("--module", {"required": True}), ("--title", {"required": True}), ("--surface", {"required": True}), ("--accept", {"default": None}), ("--after", {"default": None})]),
         ("hand-back", cmd_hand_back, [("card", {}), A, ("--why", {"required": True})]),
         ("park", cmd_park, [("card", {}), ("--why", {"required": True}), ("--on", {"default": None}), ("--agent", {"default": None})]),
