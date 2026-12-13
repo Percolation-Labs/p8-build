@@ -1,6 +1,8 @@
 {
  "accept": "two commits by different agents made within a minute each wait less than 10 s for the trunk lock, quoted with the waited figure; today e29ce60 waited 364 s while 9af8c5f (Vale) and 467f5da (Ivo) verified under the lock and were both taken back",
- "contract": [],
+ "contract": [
+  "tool-delivery"
+ ],
  "files": [
   "tools/p8lib/delivery/following.py",
   "tools/p8lib/delivery/overlap.py",
