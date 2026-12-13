@@ -88,9 +88,11 @@ let survives (f : F.t) ((w : A.write), blob) =
 let last_writes blobs =
   List.filter (fun ((w : A.write), _) -> not (List.exists (fun ((v : A.write), _) -> v.by = w.by && v.path = w.path && v.at > w.at) blobs)) blobs
 
-let lost f blobs =
+(* A derived file is rebuilt from its sources at every landing, so what an agent wrote in it was never its work to keep. *)
+let lost (s : Scenario.t) f blobs =
+  let kept = List.filter (fun ((w : A.write), _) -> not (List.exists (fun (d : Scenario.derived) -> d.path = w.path) s.derived)) (last_writes blobs) in
   invariant "no lost work"
-    (List.filter_map (fun ((w : A.write), b) -> if survives f (w, b) then None else Some (Printf.sprintf "%s's %s on %s" w.by w.path w.card)) (last_writes blobs))
+    (List.filter_map (fun ((w : A.write), b) -> if survives f (w, b) then None else Some (Printf.sprintf "%s's %s on %s" w.by w.path w.card)) kept)
 
 (* An agent acts from its first step until it stops, is killed, or its last step ends. *)
 let acting (run : R.t) name at =
@@ -134,7 +136,7 @@ let stale (run : R.t) (f : F.t) =
   in
   invariant "no stale decision" (List.filter_map lost_write run.entries)
 
-let invariants run f blobs = [ one_holder f; recorded f; lost f blobs; stolen run f; stale run f ]
+let invariants s run f blobs = [ one_holder f; recorded f; lost s f blobs; stolen run f; stale run f ]
 
 (* What a command that succeeded still said was wrong: the tool's own lines, which start "p8:". *)
 let warned (e : R.entry) =
@@ -177,7 +179,7 @@ let escapes (f : F.t) = match f.build with Green -> 0 | Red [] -> 1 | Red ls -> 
 
 let judge (s : Scenario.t) (run : R.t) (f : F.t) ~blobs ~cpu =
   let agents = List.map (agent run f) run.agents in
-  let invariants = invariants run f blobs in
+  let invariants = invariants s run f blobs in
   let count n = List.length (List.concat_map (fun (i : invariant) -> if i.name = n then i.detail else []) invariants) in
   let last_land = List.fold_left (fun m (a : A.t) -> match a.landed with t :: _ -> Float.max m t | [] -> m) run.start run.agents in
   { id = s.id; title = s.title; clock = s.clock; real_seconds = run.real_seconds; cpu_seconds = cpu; scenario_seconds = run.finish -. run.start; timed_out = run.timed_out;

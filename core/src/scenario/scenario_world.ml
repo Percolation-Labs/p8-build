@@ -60,13 +60,34 @@ let settings (s : Scenario.t) json =
   in
   List.fold_left one (set_path json [ "delivery"; "pull_requests" ] (`Bool false)) s.settings
 
+(* The module whose home holds a path: demo/<module>/... *)
+let owner path = match String.split_on_char '/' path with _ :: m :: _ :: _ -> Some m | _ -> None
+
+(* Each derived file in the entry of the module whose home holds it, with the command that rebuilds it. *)
+let derive (s : Scenario.t) json =
+  let entry (m : Yojson.Safe.t) =
+    let mine id = List.filter (fun (d : Scenario.derived) -> owner d.path = Some id) s.derived in
+    match m with
+    | `Assoc kv -> (
+        match List.assoc_opt "id" kv with
+        | Some (`String id) -> (
+            match mine id with
+            | [] -> m
+            | ds -> `Assoc (kv @ [ ("derived", `Assoc (List.map (fun (d : Scenario.derived) -> (d.path, `String d.command)) ds)) ]))
+        | Some _ | None -> m)
+    | other -> other
+  in
+  match json with
+  | `Assoc kv -> `Assoc (List.map (fun (k, v) -> match (k, v) with "modules", `List ms -> (k, `List (List.map entry ms)) | _ -> (k, v)) kv)
+  | other -> other
+
 let drawing (s : Scenario.t) json =
   let card (c : Scenario.card) =
     `Assoc [ ("id", `String c.id); ("module", `String (List.hd c.surface)); ("title", `String c.id);
              ("surface", `List (List.map (fun m -> `String m) c.surface)) ]
   in
   let arrows = List.map (fun (a, b) -> `List [ `String a; `String b ]) s.arrows in
-  set_path (set_path json [ "cards" ] (`List (List.map card s.cards))) [ "arrows" ] (`List arrows)
+  derive s (set_path (set_path json [ "cards" ] (`List (List.map card s.cards))) [ "arrows" ] (`List arrows))
 
 (* Every module starts built, so a card that changes one closes on its contract tests; a scenario's own file wins. *)
 let built (s : Scenario.t) =

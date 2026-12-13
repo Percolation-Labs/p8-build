@@ -4,6 +4,7 @@ modules store,orders,billing,gen
 card c-store store,gen
 card c-orders orders,gen
 card c-billing billing,gen
+derived demo/gen/_impl/types.py python3 -c "import pathlib;n=[m for m in ('billing','orders','store') if 'return \"' in pathlib.Path('demo/'+m+'/_impl/__init__.py').read_text()];pathlib.Path('demo/gen/_impl/types.py').write_text('TYPES = '+repr(n)+chr(10))"
 text gen0
 TYPES = []
 end
@@ -50,8 +51,12 @@ at 123 Cy put c-billing
 at 124 Cy commit c-billing
 at 125 Cy land
 at 126 Cy done c-billing
+text gen-all
+TYPES = ['billing', 'orders', 'store']
+end
 expect landed Ada 1
 expect landed Bo 1
 expect landed Cy 1
 expect never-refused Bo
 expect never-refused Cy
+expect trunk-holds demo/gen/_impl/types.py gen-all

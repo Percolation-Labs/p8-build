@@ -6,6 +6,7 @@ import os, subprocess, sys
 from p8lib.gitio import Args, PREFIX, TOP, commit_at, git, identity_of, is_ancestor, new_tree
 from p8lib.record import event
 from p8lib.sync import has_origin
+from p8lib.delivery.derived import derived, rebuilt
 from p8lib.delivery.drawing import PATH, cards_kept
 from p8lib.delivery.landing import Arrival, hashes, land, landing, trunk_still
 from p8lib.delivery.replays import recorded, vouched
@@ -20,17 +21,21 @@ def waiting(mine: str, theirs: str) -> list[str]:
 def replayed_on(onto: str, later: list[str]) -> list[str]:
     """Each waiting commit made again on top of the trunk, in Git alone, with no working file touched, in order. Where
     one and the trunk changed the same lines, two finished files disagree: nothing moves and the files are named.
-    Cards that both drew in the schematic are no disagreement, and all of them are kept."""
+    Cards that both drew in the schematic are no disagreement, and all of them are kept. A derived file the commit
+    changed is no disagreement either: it is rebuilt by its command from the replayed tree."""
     new, made = onto, []
     for c in later:
         r = git("merge-tree", "--write-tree", "--name-only", "--merge-base", c + "^", new, c, check=False)
         out = r.stdout.split("\n\n")[0].splitlines()
-        both = cards_kept(c, new) if r.returncode and set(out[1:]) == {PREFIX + PATH} else None
+        rebuild = derived(git("diff-tree", "-r", "--name-only", "--no-commit-id", c + "^", c).stdout.split())
+        clash = set(out[1:]) - set(rebuild)  # a derived file never disagrees: it is rebuilt from its sources
+        both = cards_kept(c, new) if r.returncode and clash == {PREFIX + PATH} else None
         if both:
             out = [new_tree(out[0], {PREFIX + PATH: both})]
-        elif r.returncode:
+        if r.returncode and clash and not both:
             sys.exit("p8: nothing was moved. The local commit %s and main on origin both changed %s. Two finished files "
                      "disagree, so a contract is missing a line. Fix it there, then follow." % (c[:8], ", ".join(out[1:]) or "the same file"))
+        out = [rebuilt(out[0], rebuild)] if rebuild else out
         msg = git("log", "-1", "--format=%B", c).stdout
         new = git("commit-tree", out[0], "-p", new, "-m", msg, env=identity_of(c)).stdout.strip()
         made.append(new)
