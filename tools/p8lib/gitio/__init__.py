@@ -5,8 +5,9 @@ import argparse, json, os, re, shutil, subprocess, sys, time
 from typing import Any
 
 from p8lib.gitio.answers import made, told
+from p8lib.gitio.keeping import keepable, kept
 from p8lib.gitio.objects import Objects
-from p8lib.gitio.reach import DEAD, NETWORK, OWN, channels_only, limit_http, over_ssh, ssh_with_limit
+from p8lib.gitio.reach import DEAD, NETWORK, OWN, channels_only, limit_http, origin_in, over_ssh, ssh_with_limit
 
 Json = Any                      # a value read from JSON: the schematic, the settings, a card or an event
 
@@ -54,7 +55,7 @@ def project_root() -> str:
             sys.exit("p8: no .p8/schematic.json here or above. Run p8 from inside a project.")
         d = up
 
-WHERE = git_out("rev-parse", "--show-toplevel", "--absolute-git-dir", "--git-path", "objects", "--git-path", "hooks/pre-push").split("\n")  # all in one start of Git
+WHERE = git_out("rev-parse", "--show-toplevel", "--absolute-git-dir", "--git-path", "objects", "--git-path", "hooks/pre-push", "--git-path", "config").split("\n")  # all in one start of Git
 
 TOP = os.path.realpath(WHERE[0])
 
@@ -71,6 +72,8 @@ OBJECTS = Objects(ROOT, os.path.abspath(WHERE[2]))  # what this command reads an
 ENTRY = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "p8.py")  # the script a person runs: the hook and the clean-copy check call it again
 
 ZERO = "0" * 40
+
+CONFIG = os.path.abspath(WHERE[4])  # the repository's own config file, which a worktree shares
 
 HOOK = os.path.abspath(WHERE[3])  # where Git looks for the push hook, core.hooksPath followed
 
@@ -120,7 +123,8 @@ def asked(a: tuple[str, ...], inp: str | None, env: dict[str, str] | None) -> Do
 def ssh_limits() -> dict[str, str]:
     """What the environment of a Git command needs so that ssh gives up a silent host. Nothing when origin is not
     reached through ssh, or a person chose a program of their own for it."""
-    if os.environ.get("GIT_SSH") or not over_ssh(git("remote", "get-url", "origin", check=False).stdout.strip()):
+    url = origin_configured() or git("remote", "get-url", "origin", check=False).stdout.strip()
+    if os.environ.get("GIT_SSH") or not over_ssh(url):
         return {}
     chosen = os.environ.get("GIT_SSH_COMMAND") or asked(("config", "core.sshCommand"), None, None).stdout
     command = ssh_with_limit(chosen)
@@ -137,6 +141,15 @@ def guard_cannot_refuse(a: tuple[str, ...]) -> bool:
             return f.read() == GUARD % ENTRY
     except OSError:
         return False
+
+def origin_configured() -> str | None:
+    """The address the repository's config file gives origin, read with no start of Git. None is not an answer, since
+    a remote can come from another file: the caller asks Git then."""
+    try:
+        with open(CONFIG) as f:
+            return origin_in(f.read())
+    except (OSError, UnicodeDecodeError):
+        return None
 
 def reached(a: tuple[str, ...]) -> Done:
     """One Git command that talks to origin, started with no housekeeping after it and no hook that cannot apply.
@@ -159,6 +172,9 @@ def answered(a: tuple[str, ...], inp: str) -> Done:
         return Done(a, 0, OBJECTS.write("blob", inp.encode()) + "\n", "")
     if a[0] in NETWORK:
         return reached(a)
+    head = OBJECTS.read("HEAD") if keepable(a) and not inp else None
+    if head:
+        return kept(P8DIR, ROOT, head[0], a, lambda: asked(a, inp, None))
     known = told(OBJECTS, a)
     r = Done(a, *known, "") if known else asked(a, inp, None)
     if lasting(a) and (r.returncode == 0 or a[0] == "remote"):
