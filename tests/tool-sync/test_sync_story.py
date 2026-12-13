@@ -58,3 +58,22 @@ def test_two_devices_share_one_board(tmp_path):
     git(a, "commit", "-q", "--allow-empty", "-m", "straight to main")
     refused = subprocess.run(["git", "push", "origin", "HEAD:refs/heads/main"], cwd=a, capture_output=True, text=True)
     assert refused.returncode != 0 and "pull_requests" in refused.stderr
+
+
+def test_a_replayed_release_takes_the_lease_away(tmp_path):
+    """STORY-3: with SYNC-4, an event that gave a file lease back and is replayed on a board that moved meanwhile takes the
+    lease file out of origin's board, and every object of the board can still be read."""
+    a, origin, b = designed(tmp_path, "store,orders", origin=True), str(tmp_path / "origin.git"), str(tmp_path / "b")
+    p8(a, "sync")
+    git(str(tmp_path), "clone", "-q", origin, b)
+    p8(a, "claim", "store", "--agent", "Ada")
+    p8(a, "open", "store", "demo/store/_impl/__init__.py", "--agent", "Ada")
+    p8(b, "say", "note", "--agent", "Bram", "--text", "origin moves")
+    r = subprocess.run([sys.executable, P8, "drop", "store", "demo/store/_impl/__init__.py", "--agent", "Ada"], cwd=a,
+                       env=dict(ENV, P8_OFFLINE="1"), capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    p8(a, "sync")  # the release is replayed on top of Bram's note
+    whole = subprocess.run(["git", "rev-list", "--objects", "p8-board"], cwd=origin, capture_output=True, text=True)
+    assert whole.returncode == 0, whole.stderr
+    held = subprocess.run(["git", "ls-tree", "-r", "--name-only", "p8-board"], cwd=origin, capture_output=True, text=True).stdout
+    assert "leases/files/demo/store" not in held, held
