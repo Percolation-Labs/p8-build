@@ -4,9 +4,9 @@
    "agent": "Cleo",
    "card": "commit-in-seconds",
    "claimed": 1797181533.785,
-   "last_sign_minutes_ago": 1.2,
+   "last_sign_minutes_ago": 1.3,
    "machine": 2.6,
-   "minutes_in_hand": 8.8,
+   "minutes_in_hand": 8.9,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "trunk verified (b594226 answered); guard text said once (Bex n-c20cf0) as the real tool-delivery commit to time",
@@ -21,15 +21,15 @@
     "tool-claim",
     "ci"
    ],
-   "worked": 6.1
+   "worked": 6.2
   },
   {
    "agent": "Nix",
    "card": "founding-in-one-step-never-crashes",
    "claimed": 1797182059.784,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 0.0,
+   "minutes_in_hand": 0.1,
    "minutes_left": null,
    "module": "tool",
    "note": null,
@@ -41,7 +41,7 @@
    "surface": [
     "tool"
    ],
-   "worked": 0.0
+   "worked": 0.1
   },
   {
    "agent": "Oak",
@@ -91,7 +91,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 210.6,
+   "last_sign_minutes_ago": 210.7,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -104,7 +104,7 @@
    "cards": [
     "commit-in-seconds"
    ],
-   "last_sign_minutes_ago": 1.2,
+   "last_sign_minutes_ago": 1.3,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -117,7 +117,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 234.8,
+   "last_sign_minutes_ago": 234.9,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -130,7 +130,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 227.2,
+   "last_sign_minutes_ago": 227.3,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -143,7 +143,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 261.3,
+   "last_sign_minutes_ago": 261.4,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -156,7 +156,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 62.3,
+   "last_sign_minutes_ago": 62.4,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -178,14 +178,14 @@
   {
    "agent": "Nix",
    "aliases": [],
-   "at": null,
+   "at": "cloud",
    "cards": [
     "founding-in-one-step-never-crashes"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
-   "role": null,
-   "started": null,
+   "role": "builder",
+   "started": 1797182065.285,
    "state": "working"
   },
   {
@@ -195,7 +195,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 3.8,
+   "last_sign_minutes_ago": 3.9,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -208,7 +208,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 237.4,
+   "last_sign_minutes_ago": 237.5,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -221,7 +221,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 196.4,
+   "last_sign_minutes_ago": 196.5,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -232,7 +232,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 9.4,
+   "last_sign_minutes_ago": 9.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -245,7 +245,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 186.1,
+   "last_sign_minutes_ago": 186.2,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -256,7 +256,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1.2,
+   "last_sign_minutes_ago": 1.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -269,7 +269,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 9.4,
+   "last_sign_minutes_ago": 9.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -280,7 +280,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2.5,
+   "last_sign_minutes_ago": 2.6,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -293,7 +293,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 161.6,
+   "last_sign_minutes_ago": 161.7,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -306,7 +306,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 172.3,
+   "last_sign_minutes_ago": 172.4,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -319,7 +319,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 153.7,
+   "last_sign_minutes_ago": 153.8,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -340,6 +340,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797182060.0,
- "written_at": "2026-12-13 17:14:19 UTC"
+ "written": 1797182065.3,
+ "written_at": "2026-12-13 17:14:25 UTC"
 }
