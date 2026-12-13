@@ -1,4 +1,4 @@
-type ask = { card : string; agent : string; module_ : string option; why : string; worked : (string * float) list; state_by : string option }
+type ask = { card : string; agent : string; module_ : string option; why : string; worked : (string * float) list; state_by : string list }
 
 let ( let* ) = Result.bind
 let sprintf = Printf.sprintf
@@ -27,7 +27,7 @@ let parse args =
   let* opts, pos = split args in
   let get k = Option.value (List.assoc_opt k opts) ~default:"" in
   let* worked = worked (get "worked") in
-  let state_by = List.assoc_opt "state-by" opts in
+  let state_by = List.rev (List.filter_map (fun (k, v) -> if k = "state-by" then Some v else None) opts) in
   let ask card module_ = { card; agent = get "agent"; module_; why = get "why"; worked; state_by } in
   let* a =
     match pos with
@@ -86,15 +86,19 @@ let read_board (p : Project.t) worked =
   Ok ({ Lease.events; flashes; worked; carried }, Lease.holds cards)
 
 let message (a : ask) body say = { Board.author = a.agent; body; say }
-(* The state file every board commit carries, written by the tool that asked, its one writer: [<tool> state-file]. *)
-let state_file (tool : string) ~parent ~files ~event =
+(* The state file every board commit carries, written by the tool that asked, its one writer: [<tool> state-file].
+   The tool is the command it named, word for word, such as its interpreter and its p8.py. *)
+let state_file (tool : string) (words : string list) ~parent ~files ~event =
   let changed = List.map (fun (path, blob) -> path ^ "=" ^ blob) files in
   let args = ("state-file" :: Option.fold ~none:[] ~some:(fun c -> [ "--parent"; c ]) parent) @ ("--changed" :: changed) in
-  let r = Proc.run ~stdin:event tool args in
-  if r.code = 0 then Ok r.out else Error (sprintf "%s state-file could not write the board's state.json: %s" tool (String.trim r.err))
+  let r = Proc.run ~stdin:event tool (words @ args) in
+  let named = String.concat " " (tool :: words) in
+  if r.code = 0 then Ok r.out else Error (sprintf "%s state-file could not write the board's state.json: %s" named (String.trim r.err))
 
 let follow (p : Project.t) (a : ask) =
-  Option.fold a.state_by ~none:[] ~some:(fun tool -> [ { Board.path = p.schematic.name ^ "/state.json"; write = state_file tool } ])
+  match a.state_by with
+  | [] -> []
+  | tool :: words -> [ { Board.path = p.schematic.name ^ "/state.json"; write = state_file tool words } ]
 
 let warn = function Ok _ -> () | Error e -> prerr_endline ("p8b: " ^ e)
 

@@ -44,8 +44,10 @@ let refusal_tests () =
   check "CLI-3 a lease whose holder was never heard from has not started to run"
     (has "not yet heard from on that card" (Asking.refusal { seen with flashes = [] } ~now:600. (hold, None)));
   check "an ask reads its card, its module and who asks, and refuses an extension without a reason"
-    (Asking.parse [ "extend"; "orders"; "store"; "--agent"; "Bram"; "--why"; "w"; "--worked"; "store=5" ]
-     = Ok (".", { Asking.card = "orders"; agent = "Bram"; module_ = Some "store"; why = "w"; worked = [ ("store", 5.) ]; state_by = None })
+    (Asking.parse [ "extend"; "orders"; "store"; "--agent"; "Bram"; "--why"; "w"; "--worked"; "store=5";
+                    "--state-by"; "/usr/bin/python3"; "--state-by"; "/opt/p8/tools/p8.py" ]
+     = Ok (".", { Asking.card = "orders"; agent = "Bram"; module_ = Some "store"; why = "w"; worked = [ ("store", 5.) ];
+                  state_by = [ "/usr/bin/python3"; "/opt/p8/tools/p8.py" ] })
     && Result.is_error (Asking.parse [ "extend"; "orders"; "store"; "--agent"; "Bram" ]));
   check "flow.lease_minutes is read, 25 when it is not a positive whole number"
     (Asking.term (`Assoc [ ("flow", `Assoc [ ("lease_minutes", `Int 1) ]) ]) = 1 && Asking.term (`Assoc []) = 25)
