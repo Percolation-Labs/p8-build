@@ -1786,12 +1786,14 @@
    "accept": "p8 say with an unknown kind is refused with the known kinds listed, p8 say note --to X 'text' given positionally works, and every event, card and flash the Python tool writes round-trips through the generated types; quote the counts on p8-build's board"
   },
   {
-   "id": "verify-runs-the-core",
+   "id": "stories-cost-seconds",
    "module": "tool-delivery",
-   "title": "verification runs the stories with the core the user runs: the clean copy has p8b built from its own core, kept by the content of core/",
+   "title": "the tool-delivery and tool-claim stories prove the same things in a fraction of the processor time, so a commit to either module verifies in seconds",
    "surface": [
-    "tool-delivery"
-   ]
+    "tool-delivery",
+    "tool-claim"
+   ],
+   "accept": "a commit touching tool-delivery verifies in under 10 s of processor time on a quiet machine (Ash measured 41-43 s); every assertion of every story kept; process starts per story counted before and after and quoted"
   }
  ]
 }
