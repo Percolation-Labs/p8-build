@@ -1,6 +1,9 @@
 {
  "accept": "S11, S12, S15, S19 in Quin's harness under the heavy lock with every invariant holding, S11's leases freed within about 2 minutes of virtual time, quoted with the load average",
  "contract": [],
+ "extended": [
+  "tool-export"
+ ],
  "files": [
   "core/src/cli/asking.ml",
   "core/src/cli/asking_words.ml",
@@ -26,7 +29,8 @@
   "tool-settings",
   "tool-heliograph",
   "dynamics",
-  "site"
+  "site",
+  "tool-export"
  ],
  "title": "liveness (ADR M6): a holder quiet past flow.quiet_minutes (2) is stopped, its file and contract leases free and its put files kept under its card; a long command beats on p8-now and a declared step keeps a slow live agent's lease"
 }
