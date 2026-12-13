@@ -4,7 +4,7 @@
    "agent": "Tess",
    "card": "board-reads-as-types",
    "claimed": 1797164340.436,
-   "last_sign_minutes_ago": 3.0,
+   "last_sign_minutes_ago": 3.1,
    "machine": 3.7,
    "minutes_in_hand": 17.9,
    "minutes_left": null,
@@ -26,7 +26,7 @@
    "claimed": 1797164783.772,
    "last_sign_minutes_ago": 3.8,
    "machine": 0.0,
-   "minutes_in_hand": 10.5,
+   "minutes_in_hand": 10.6,
    "minutes_left": null,
    "module": "tool-check",
    "note": "acceptance carried out; committing",
@@ -38,13 +38,13 @@
    "surface": [
     "tool-check"
    ],
-   "worked": 10.5
+   "worked": 10.6
   },
   {
    "agent": "Gil",
    "card": "git-speaks-types",
    "claimed": 1797164797.342,
-   "last_sign_minutes_ago": 3.5,
+   "last_sign_minutes_ago": 3.6,
    "machine": 0.0,
    "minutes_in_hand": 10.3,
    "minutes_left": null,
@@ -84,7 +84,7 @@
    "surface": [
     "ci"
    ],
-   "worked": -0.4
+   "worked": -0.3
   },
   {
    "agent": "Uri",
@@ -125,7 +125,8 @@
    "surface": [
     "tool-settings",
     "tool-stories",
-    "tool-claim"
+    "tool-claim",
+    "tool-heliograph"
    ],
    "worked": 0.7
   },
@@ -148,12 +149,12 @@
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 1250 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 847 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 848 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/rules.json, in the module process, which nobody holds, unclaimed for 1146 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 4 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 1051 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Kit, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on README.md, in the module process, which nobody holds, unclaimed for 798 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take README.md --agent <you>",
   "fault line: 1 need on core/README.md, in the module core, which nobody holds, unclaimed for 22 minutes, past the 10 of flow.card_minutes. Asked by Oren. Take it: p8 take core/README.md --agent <you>",
-  "fault line: 1 need on core/src/book/book.ml, held by Gil on card git-speaks-types, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/book/book.ml --agent <you>",
+  "fault line: 1 need on core/src/book/book.ml, held by Gil on card git-speaks-types, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/book/book.ml --agent <you>",
   "fault line: 1 need on core/src/clause/clause.ml, in the module clause, which nobody holds, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/clause/clause.ml --agent <you>",
   "fault line: 1 need on core/src/cli/cli.ml, held by Uri on card put-asks-the-lease, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/cli/cli.ml --agent <you>",
   "fault line: 1 need on core/src/contract/contract.ml, in the module contract, which nobody holds, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/contract/contract.ml --agent <you>",
@@ -219,7 +220,7 @@
    "cards": [
     "git-speaks-types"
    ],
-   "last_sign_minutes_ago": 3.5,
+   "last_sign_minutes_ago": 3.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -269,7 +270,7 @@
    "cards": [
     "board-reads-as-types"
    ],
-   "last_sign_minutes_ago": 3.0,
+   "last_sign_minutes_ago": 3.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -318,6 +319,6 @@
   "Toby",
   "Uri"
  ],
- "written": 1797165415.1,
- "written_at": "2026-12-13 12:36:55 UTC"
+ "written": 1797165417.3,
+ "written_at": "2026-12-13 12:36:57 UTC"
 }
