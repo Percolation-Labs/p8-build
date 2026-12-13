@@ -1,3 +1,4 @@
+# covers: tool-claim
 """The story of cutting: a card reaches the schematic and the board in one step, and an honest board says what waits."""
 import json, os, subprocess
 

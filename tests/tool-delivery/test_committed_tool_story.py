@@ -1,3 +1,4 @@
+# covers: tool-delivery
 """Story of the delivery module: a clean copy is judged by the tool that is committed, never the shared folder's."""
 import os, shutil, subprocess, sys
 

@@ -1,3 +1,4 @@
+# covers: tool-stories, tool, tool-check, tool-claim, tool-clauses, tool-delivery, tool-gitio, tool-record, tool-settings
 """The story of the whole tool: a new developer starts a project and an agent can work in it."""
 import ast, json, os, re, shutil, subprocess, sys
 

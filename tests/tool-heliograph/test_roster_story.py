@@ -1,3 +1,4 @@
+# covers: tool-heliograph
 """Story of the roster: every agent says who it is and where it runs, on every machine, and a rename is no new agent."""
 import getpass, socket, subprocess
 

@@ -1,3 +1,4 @@
+# covers: tool-claim, cli
 """The story of one holder: a module is in one card's hands, the one escape when its holder stops, a nested project is
 its own, and a card closes on a commit."""
 import os, subprocess, sys

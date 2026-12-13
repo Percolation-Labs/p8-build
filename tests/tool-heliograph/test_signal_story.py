@@ -1,3 +1,4 @@
+# covers: tool-heliograph, cli
 """Story of the heliograph module: the signal channel is shared by every project of a repository."""
 import json, os, subprocess
 

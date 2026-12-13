@@ -1,3 +1,4 @@
+# covers: tool-jurisdiction, tool, tool-delivery
 """Story of the jurisdiction module: every file has one module, by a path or a folder and never a pattern."""
 import os
 

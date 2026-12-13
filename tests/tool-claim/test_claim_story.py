@@ -1,3 +1,4 @@
+# covers: tool-claim, tool, tool-clauses
 """Stories of the claim module: a box, how it grows, and what a commit takes from it."""
 import os, subprocess, sys
 

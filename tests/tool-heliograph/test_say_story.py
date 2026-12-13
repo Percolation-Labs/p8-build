@@ -1,3 +1,4 @@
+# covers: tool-heliograph
 """Story of p8 say: the bus takes words of a kind the board's Event type names, and refuses every other kind."""
 import subprocess
 

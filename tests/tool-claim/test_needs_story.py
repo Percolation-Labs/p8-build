@@ -1,3 +1,4 @@
+# covers: tool-claim, tool-record
 """Stories of needs: read by file, taken by one taker, one at a time or all at once, and closed by the line that answers them."""
 import json, os, subprocess, sys, time
 
