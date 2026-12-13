@@ -24,7 +24,7 @@
    "agent": "Vale",
    "card": "a-lease-holds-files",
    "claimed": 1797182571.409,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 8.0,
    "minutes_in_hand": 48.1,
    "minutes_left": null,
@@ -102,7 +102,7 @@
     "tool-sync",
     "tool"
    ],
-   "worked": 15.9
+   "worked": 16.0
   }
  ],
  "faults": [
@@ -147,7 +147,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 267.2,
+   "last_sign_minutes_ago": 267.3,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -171,7 +171,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 291.4,
+   "last_sign_minutes_ago": 291.5,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -197,7 +197,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 283.8,
+   "last_sign_minutes_ago": 283.9,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -223,7 +223,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 317.9,
+   "last_sign_minutes_ago": 318.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -236,7 +236,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 118.9,
+   "last_sign_minutes_ago": 119.0,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -288,7 +288,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 294.0,
+   "last_sign_minutes_ago": 294.1,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -338,7 +338,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 242.7,
+   "last_sign_minutes_ago": 242.8,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -349,7 +349,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 57.8,
+   "last_sign_minutes_ago": 57.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -375,7 +375,7 @@
    "cards": [
     "a-lease-holds-files"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -414,7 +414,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 210.3,
+   "last_sign_minutes_ago": 210.4,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -424,8 +424,8 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "a24bd93139eaa99c06efe661bb0e6c7e362f2357",
-  "subject": "card: commits verify in parallel (ADR M7): the trunk lock is held only to move the trunk, not for a whole clean-copy verification, so a commit waits on no other commit's tests"
+  "commit": "57d06b663e0c374c790ef42614489fab5d571581",
+  "subject": "scenario: the lease scenarios run on the virtual clock with the real 25-minute lease, and every invariant is seen to fail on a run broken on purpose"
  },
  "working": [
   "Ivo",
@@ -435,6 +435,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797185456.8,
- "written_at": "2026-12-13 18:10:56 UTC"
+ "written": 1797185459.0,
+ "written_at": "2026-12-13 18:10:59 UTC"
 }
