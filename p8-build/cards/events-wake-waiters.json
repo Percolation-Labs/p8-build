@@ -1,0 +1,14 @@
+{
+ "accept": "S21's second agent wakes within seconds of the first one's release, not 634 s, in p8b scenarios with every invariant holding; a story shows p8 wait waking on a release from another clone and keeping the order of two waiters",
+ "id": "events-wake-waiters",
+ "module": "tool-claim",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "tool-claim",
+  "tool-cli",
+  "cli",
+  "scenario"
+ ],
+ "title": "waits are events (ADR M9): p8 wait <card> <file|card> wakes when the thing frees, in the order the waiters were refused, by one cheap watch of the board ref (git ls-remote), never by polling until expiry; a refused open or claim offers it"
+}
