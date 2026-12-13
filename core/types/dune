@@ -1,0 +1,4 @@
+; p8types: the generator of the global types. It reads a .types file and writes the OCaml and the Python of every
+; type it defines, so each type is written once and every side uses the same definition.
+(executable
+ (name p8types))
