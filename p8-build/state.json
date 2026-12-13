@@ -4,7 +4,7 @@
    "agent": "Iris",
    "card": "a-card-keeps-to-its-own-puts",
    "claimed": 1797198217.265,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
    "minutes_in_hand": 14.1,
    "minutes_left": null,
@@ -42,7 +42,8 @@
     "lease",
     "cli",
     "scenario",
-    "tool-cli"
+    "tool-cli",
+    "types"
    ],
    "worked": 8.2
   }
@@ -71,8 +72,8 @@
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 105 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, where card contract-deltas-with-stubs (Pell) works, unclaimed for 141 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, where card contract-deltas-with-stubs (Pell) works, unclaimed for 107 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
-  "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 275 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
-  "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 275 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
+  "fault line: 1 need on core/types/card.types, in the module types, where card contract-deltas-with-stubs (Pell) works, unclaimed for 275 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
+  "fault line: 1 need on core/types/event.types, in the module types, where card contract-deltas-with-stubs (Pell) works, unclaimed for 275 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 178 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 228 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card a-card-keeps-to-its-own-puts (Iris) works, unclaimed for 207 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
@@ -93,7 +94,7 @@
  ],
  "needs_unclaimed": {
   "count": 35,
-  "oldest_minutes": 283.1
+  "oldest_minutes": 283.2
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -132,7 +133,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 275.2,
+   "last_sign_minutes_ago": 275.3,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -158,7 +159,7 @@
    "cards": [
     "a-card-keeps-to-its-own-puts"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -210,7 +211,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 544.9,
+   "last_sign_minutes_ago": 545.0,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -223,7 +224,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 264.4,
+   "last_sign_minutes_ago": 264.5,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -236,7 +237,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 287.1,
+   "last_sign_minutes_ago": 287.2,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -275,7 +276,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 112.5,
+   "last_sign_minutes_ago": 112.6,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -288,7 +289,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 479.7,
+   "last_sign_minutes_ago": 479.8,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -336,7 +337,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 33.9,
+   "last_sign_minutes_ago": 34.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -360,7 +361,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 444.9,
+   "last_sign_minutes_ago": 445.0,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -404,6 +405,6 @@
   "Pell",
   "Rook"
  ],
- "written": 1797199062.0,
- "written_at": "2026-12-13 21:57:41 UTC"
+ "written": 1797199064.9,
+ "written_at": "2026-12-13 21:57:44 UTC"
 }
