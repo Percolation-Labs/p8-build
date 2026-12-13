@@ -1,12 +1,13 @@
 """Verifying: one commit checked and tested in a clean copy of exactly itself, and what that run cost."""
 from __future__ import annotations
 
-import io, json, os, shlex, subprocess, sys, tempfile
+import io, json, os, shlex, shutil, subprocess, sys, tempfile
 from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import asdict, dataclass, replace
 
-from p8lib.gitio import Args, ENTRY, PREFIX, ROOT, TOP, git, tree_of
+from p8lib.gitio import Args, ENTRY, Json, PREFIX, ROOT, TOP, git, schematic, tree_of
 from p8lib.check import cmd_check
+from p8lib.check.stories import keep, problems, traced
 from p8lib.record import event, held_now
 from p8lib.settings import setting, verify_mode
 from p8lib.delivery.budget import Cost, after_run, before_run, cost_here, keep_cost, weighed
@@ -24,6 +25,7 @@ class Verdict:
     summary: str
     budget: float = 0.0  # the setting in that clean copy, for whoever weighs the seconds. A copy that names none is not weighed
     tests: list[str] | None = None  # the tests the run owed, or None when it ran every command of verify.commands
+    calls: dict[str, Json] | None = None  # what each test file the run traced called, by p8lib.check.stories.traced
 
 def owed_commands(where: str, owed: str | None) -> list[str]:
     """What a clean copy runs: every command of verify.commands, or pytest on the tests the change owes when the
@@ -61,6 +63,36 @@ def checked() -> tuple[int, str, str]:
         err.write("" if isinstance(stop.code, int) or stop.code is None else "%s\n" % stop.code)
     return code, out.getvalue(), err.getvalue()
 
+TRACER = "p8_calls"  # the plugin beside the tool's entry that traces what each test file calls
+
+def tracing(env: dict[str, str], out: str) -> dict[str, str]:
+    """The environment of the commands, asking pytest to trace into out when this tool carries the tracer."""
+    tools = os.path.dirname(os.path.realpath(ENTRY))
+    if not os.path.isfile(os.path.join(tools, TRACER + ".py")):
+        return env
+    path = [p for p in [tools, env.get("PYTHONPATH")] if p]
+    plugins = [p for p in [env.get("PYTEST_PLUGINS"), TRACER] if p]
+    return dict(env, PYTHONPATH=os.pathsep.join(path), PYTEST_PLUGINS=",".join(plugins), P8_CALLS_OUT=out)
+
+def judged_calls(v: Verdict, out: str) -> Verdict:
+    """The verdict with what each test file called, and failed when a story declares a module it never called
+    into: the surface would owe it to a change it cannot prove."""
+    try:
+        with open(out) as f:
+            raw = json.load(f)
+    except (OSError, ValueError):
+        return v
+    texts = {}
+    for test in raw:
+        with open(os.path.join(ROOT, test)) as f:
+            texts[test] = f.read()
+    s = schematic()
+    calls = traced(raw, texts, s)
+    bad = problems(calls, texts, s)
+    if bad and v.failure is None:
+        return replace(v, failure="p8: a story declares a module it never calls into, so this is not verified", detail="\n".join(bad), calls=calls)
+    return replace(v, calls=calls)
+
 def judge() -> None:
     """Run inside a clean copy, by the tool that judges it: the schematic check, then every command of
     verify.commands. The verdict is the last line printed, as JSON. Settings and rules are this copy's own."""
@@ -69,7 +101,9 @@ def judge() -> None:
         v = Verdict("p8: the schematic check fails on the committed work, so this is not verified", said.strip() or warned.strip(), 0.0, "")
     else:
         owed = os.environ.pop(OWED, None)  # taken out, so no p8 that the tests run inherits this copy's list
-        v = run_commands(ROOT, dict(os.environ), owed_commands(ROOT, owed))
+        out = os.path.join(tempfile.mkdtemp(prefix="p8-calls-"), "calls.json")
+        v = judged_calls(run_commands(ROOT, tracing(dict(os.environ), out), owed_commands(ROOT, owed)), out)
+        shutil.rmtree(os.path.dirname(out), ignore_errors=True)
     print(json.dumps(asdict(v)))
 
 JUDGE = "import sys; sys.path.insert(0, sys.argv[1]); from p8lib.delivery import judge; judge()"
@@ -144,6 +178,8 @@ def verified(agent: str, head: str, card: str | None = None, tier: str = "commit
     plan = None if mode == "strict" else planned(mode, tier, head)
     before = before_run(setting("testing.local_budget_secs"))  # taken first, so it is measured on either side of the run
     v = in_budget(clean_copy_verdict(head, None if plan is None else plan.tests), head, before)
+    if v.calls:
+        keep(v.calls, head)
     if plan is not None:
         v = replace(v, summary=told(plan, v.summary))
         if v.failure is None:
