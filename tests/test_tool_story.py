@@ -30,7 +30,8 @@ def test_a_project_from_a_name_alone_is_founded_by_its_cards(tmp_path, monkeypat
     """FND-3: p8 init --modules adds the modules at the fourth card and not before, so the card finds its work and can be closed.
     With FND-10: no sentence a newcomer reads counts the founding cards.
     With INIT-7: an old Python is refused before anything is written.
-    With INIT-6: work that was in the folder before stays out of the first commit."""
+    With INIT-6: work that was in the folder before stays out of the first commit.
+    With FND-11: the last card says how to cut one that waits."""
     root = os.path.join(str(tmp_path), "a")
     ast.parse(open(P8).read(), feature_version=(3, 7))
     with monkeypatch.context() as old:
@@ -58,7 +59,8 @@ def test_a_project_from_a_name_alone_is_founded_by_its_cards(tmp_path, monkeypat
     schematic(root, lambda s: s.update(status="Signed off by Ada"))
     git(root, "add", "-A"); git(root, "commit", "-q", "-m", "design")
     p8(root, "hand-back", "4-schematic", "--agent", "Ada", "--why", "drawn")
-    assert "p8 cut <card>" in p8(root, "claim", "7-first-cards", "--agent", "Ada")
+    last = p8(root, "claim", "7-first-cards", "--agent", "Ada")
+    assert "p8 cut <card>" in last and "--after <other>" in last and "p8 park <card> --on <other>" in last  # FND-11
     p8(root, "cut", "shelf", "--module", "store", "--title", "A shelf", "--surface", "store", "--agent", "Ada")
     p8(root, "done", "7-first-cards", "--agent", "Ada")  # FND-8: the cuts are its work, and no other commit is asked for
     assert status(root) == ""
