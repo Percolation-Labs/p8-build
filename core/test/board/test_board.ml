@@ -41,7 +41,7 @@ let guard_tests a =
   List.iter (fun id -> ignore (ok (Board.write_card a ~project:"shop" ~card:id ~blob:None (opened id) (note "p8" (id ^ " opened"))))) [ "x"; "y" ];
   let before = run a [ "rev-parse"; "p8-board" ] in
   let held_elsewhere id tip =
-    List.exists (fun c -> Jx.str c "id" <> id && Jx.str_opt c "status" = Some "doing") (Board.cards_at a ~project:"shop" tip)
+    List.exists (fun c -> Jx.str c "id" <> id && Jx.str_opt c "status" = Some "doing") (ok (Board.cards_at a ~project:"shop" tip))
   in
   let claim id =
     let blob = fst (Option.get (Board.read_card a ~project:"shop" id)) in
@@ -54,7 +54,7 @@ let guard_tests a =
     | pid -> pid
   in
   let codes = List.map (fun pid -> snd (Unix.waitpid [] pid)) (List.map claim [ "x"; "y" ]) in
-  let doing = List.filter (fun c -> Jx.str_opt c "status" = Some "doing") (Board.cards_at a ~project:"shop" (Some (run a [ "rev-parse"; "p8-board" ]))) in
+  let doing = List.filter (fun c -> Jx.str_opt c "status" = Some "doing") (ok (Board.cards_at a ~project:"shop" (Some (run a [ "rev-parse"; "p8-board" ])))) in
   check "BRD-7 a write is guarded over the tip it lands on: of two cards taking one module at once one wins, and the refused one writes nothing"
     (List.sort compare codes = [ Unix.WEXITED 0; Unix.WEXITED 1 ] && List.length doing = 1
     && run a [ "rev-list"; "--count"; before ^ "..p8-board" ] = "1")
@@ -80,7 +80,7 @@ let race_tests a =
 
 (* A nested project writes from its own folder: Git answers there with paths cut to that folder unless told otherwise. *)
 let state_tests a =
-  ignore (ok (Board.record ~files:[ ("shop/state.json", "{\"cards\": 7}\n") ] a ~project:"shop" (note "p8" "state")));
+  ignore (ok (Board.record ~files:[ { Board.path = "shop/state.json"; contents = "{\"cards\": 7}\n" } ] a ~project:"shop" (note "p8" "state")));
   let state = run a [ "rev-parse"; "p8-board:shop/state.json" ] and card = run a [ "rev-parse"; "p8-board:shop/cards/c.json" ] in
   Proc.mkdir_p (a ^ "/shop/sub");
   ignore (ok (Board.record (a ^ "/shop/sub") ~project:"sub" (note "Ida" "after")));
@@ -100,6 +100,14 @@ let edit_tests () =
   check "BRD-8 a tree edit puts and removes the files it names in a folder, keeps every other entry, and hands each folder a change reaches its old tree and the changes inside it"
     (l.entries = [ file "a.md" "m"; file "z.json" "2" ]
     && List.map folder l.folders = [ ("b", None, [ "inner" ]); ("cards", Some "t", [ "c.json"; "d.json" ]) ])
+
+(* A folder that is no repository: every read fails, and failing must not look like a board nobody holds. *)
+let failure_tests top =
+  let gone = top ^ "/no-repository" in
+  let failed r = match r with Error _ -> true | Ok _ -> false in
+  check "BRD-9 a board Git cannot read is an error, never an empty board: cards, flashes and a write each say what failed"
+    (failed (Board.cards_at gone ~project:"shop" (Some "p8-board")) && failed (Board.latest_flashes gone ~project:"shop")
+    && failed (Board.record gone ~project:"shop" (note "Ida" "lost")))
 
 let sync_tests origin a b =
   ignore (ok (Board.sync a));
@@ -123,6 +131,7 @@ let () =
   race_tests a;
   edit_tests ();
   state_tests a;
+  failure_tests top;
   sync_tests origin a b;
   ignore (Proc.run "rm" [ "-rf"; top ]);
   finish ()
