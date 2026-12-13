@@ -25,7 +25,7 @@
     "tool-jurisdiction",
     "watch"
    ],
-   "worked": 32.7
+   "worked": 32.8
   },
   {
    "agent": "Lux",
@@ -48,7 +48,7 @@
     "skills",
     "ci"
    ],
-   "worked": 3.8
+   "worked": 3.9
   },
   {
    "agent": "Quin",
@@ -84,7 +84,7 @@
    "claimed": 1797184304.443,
    "last_sign_minutes_ago": 0.0,
    "machine": 3.3,
-   "minutes_in_hand": 5.8,
+   "minutes_in_hand": 5.9,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "putting: tracing probe, VFY-6 (p8b stories owed by core), VFY-7 story budget",
@@ -99,7 +99,8 @@
     "tool-claim",
     "ci",
     "process",
-    "skills"
+    "skills",
+    "tool-sync"
    ],
    "worked": 2.6
   }
@@ -117,7 +118,7 @@
   "fault line: 1 need on core/types/card.types, held by Vale on card a-lease-holds-files, unclaimed for 35 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, held by Vale on card a-lease-holds-files, unclaimed for 35 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, held by Vale on card a-lease-holds-files, unclaimed for 22 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/parking.py, held by Vale on card a-lease-holds-files, unclaimed for 42 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/parking.py, held by Vale on card a-lease-holds-files, unclaimed for 43 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/surface.py, held by Ivo on card commit-in-seconds, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, held by Ivo on card commit-in-seconds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, held by Quin on card agents-are-measured-in-scenarios, unclaimed for 18 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
@@ -146,7 +147,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 253.8,
+   "last_sign_minutes_ago": 253.9,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -222,7 +223,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 304.5,
+   "last_sign_minutes_ago": 304.6,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -287,7 +288,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 280.6,
+   "last_sign_minutes_ago": 280.7,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -400,7 +401,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 215.5,
+   "last_sign_minutes_ago": 215.6,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -434,6 +435,6 @@
   "Toby",
   "Vale"
  ],
- "written": 1797184653.9,
- "written_at": "2026-12-13 17:57:33 UTC"
+ "written": 1797184655.9,
+ "written_at": "2026-12-13 17:57:35 UTC"
 }
