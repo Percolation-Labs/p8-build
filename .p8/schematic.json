@@ -2023,18 +2023,6 @@
    "accept": "testing.delivery_budget_secs (default 120) is declared and stated in skills/settings.md; p8 verify and p8 pr are weighed against it and p8 commit against testing.local_budget_secs; a delivery of 100 s passes and one of 130 s is refused, shown in a scratch project"
   },
   {
-   "id": "a-lease-holds-files",
-   "module": "tool-claim",
-   "title": "an agent holds the files it has open, not the whole module: p8 open takes a file lease, put or commit gives it back, and only a module's contract files are held for the module",
-   "surface": [
-    "tool-claim",
-    "lease",
-    "cli",
-    "tool-delivery"
-   ],
-   "accept": "two agents on two cards in one module edit disjoint files at the same time and both commit, on two clones; the second to open a file another agent has open is refused with who holds it and when the lease runs out; a contract file (interface or .mli, and the schematic's own entry for the module) is held exclusively, so a contract change still has one holder; the stale-holder rules (silence, declared step, hand-back keeping copies) apply to file leases; the dynamics lease sequence still fits"
-  },
-  {
    "id": "shared-files-merge-by-entry",
    "module": "ci",
    "title": "Shared files merge by entry, not by file",
@@ -2191,16 +2179,6 @@
    "accept": "The board's refused claims give a ranked list of hot files by total waiting time, shown by p8 status. A file past flow.hot_file_lines lines, or one that more than flow.hot_file_cards cards touched in seven days, gets a warning on commit naming the split to make. Derived files (state.json, generated types) are never leased; they are rebuilt from source. Carried out on today's board history: the list names the schematic, settings and the build workflow, with their real waiting times."
   },
   {
-   "id": "agents-are-measured-in-scenarios",
-   "module": "test",
-   "title": "agents are measured in scenarios: a harness runs scripted agents on their own clones against the real tool, and a catalogue of 27 scenarios sets the baseline every mechanism must move",
-   "surface": [
-    "test",
-    "process"
-   ],
-   "accept": "p8b scenarios runs any scenario of the catalogue on today's tool and writes its metrics; the baseline table of all 27 is in the ADR from a real run; the core set S1 S2 S4 S5 S11 S13 runs on every trunk build in under two minutes; each invariant is seen to fail on a deliberately broken run"
-  },
-  {
    "id": "derived-files-are-never-held",
    "module": "tool-delivery",
    "title": "a derived file (state.json, generated types) is never leased: it is declared with how it is rebuilt, and a landing rebuilds it instead of calling two versions a conflict",
@@ -2211,16 +2189,6 @@
     "cli"
    ],
    "accept": "S8 passes in p8b scenarios with every invariant: three agents each regenerate one derived file in one module and all three land with no refusal and no block"
-  },
-  {
-   "id": "commits-verify-side-by-side",
-   "module": "tool-delivery",
-   "title": "commits verify side by side (ADR M7): a commit verifies outside the trunk lock and holds it only to move the trunk, re-verifying on the new tip only when what landed meets it; a landing does the same, and the record is written before the trunk moves",
-   "surface": [
-    "tool-delivery",
-    "tool-claim"
-   ],
-   "accept": "S13 eight of eight with each wait under 10 s; S14 still refused; S3 and S22 still land; a real commit by Lux that does not queue behind another agent's verify, quoted with its waited figure"
   },
   {
    "id": "contract-deltas-with-stubs",
@@ -2244,6 +2212,15 @@
     "cli"
    ],
    "accept": "S21's second agent, granted the file after the first landed and released it, lands its change without a conflict at land"
+  },
+  {
+   "id": "nightly-scenarios",
+   "module": "ci",
+   "title": "the whole scenario catalogue runs nightly and on every release, and its metrics are kept as an artifact",
+   "surface": [
+    "ci"
+   ],
+   "accept": "the workflow p8-scenarios runs p8b scenarios --set all on a schedule, on a push of VERSION and by hand, and keeps the metrics; its command runs as is on a laptop"
   }
  ]
 }
