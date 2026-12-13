@@ -4,11 +4,12 @@
 State lives in Git. Clauses are lines in commit messages on the trunk. The board is the branch p8-board:
 one file per card and one commit per event, so any clone on any device sees the same board.
 
-This file is the entry point. The tool itself is the modules under p8lib, one folder each.
+This file is the entry point. The tool itself is the modules under p8lib, one folder each. It must parse on every
+python3, however old, because it is what tells a person that theirs is too old for the rest.
 """
-from __future__ import annotations
-
 import json, os, subprocess, sys
+
+NEEDS = (3, 10)  # the oldest Python the modules under p8lib import on
 
 def _pre_push() -> None:
     """Called by Git before a push, from the top of the repository. Each line on stdin is: local ref, local sha,
@@ -34,6 +35,13 @@ This folder is not inside a P8 Build project, so only init can run here. It make
 the settings, the rules, the skills, the contracts and the board. DIR may be an empty folder outside any Git
 repository. Run p8 --help again inside the project to see every command."""
 
+def _refuse_old_python() -> None:
+    """Stop on a Python the tool cannot be imported on, before any of it is, so no command leaves half its work."""
+    if sys.version_info < NEEDS:
+        sys.exit("p8: this is Python %s (%s) and p8 needs %s or newer. p8 runs with the first python3 on your PATH, so put a newer "
+                 "one first: PATH=\"<the folder that holds it>:$PATH\"" % (
+                     ".".join(map(str, sys.version_info[:3])), sys.executable, ".".join(map(str, NEEDS))))
+
 def _the_tool() -> None:
     """Run the tool. Importing it finds the project and stops if there is none: then a bare p8 or a call for
     help is answered with what can be done from here, and any other command is told how to get a project."""
@@ -48,10 +56,12 @@ def _the_tool() -> None:
 
 def main() -> None:
     """Run the command the command line names. The push hook and init run before a project is looked for,
-    because the hook is called from the top of a repository and init is what makes a project."""
+    because the hook is called from the top of a repository and init is what makes a project. The hook needs nothing
+    of the tool, so it answers a push on any python3. Everything else needs a Python the tool runs on."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     if len(sys.argv) > 1 and sys.argv[1] == "pre-push":
         _pre_push()
+    _refuse_old_python()
     if len(sys.argv) > 1 and sys.argv[1] == "init":
         import p8_init
         p8_init.main(sys.argv[2:])
