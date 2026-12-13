@@ -6,7 +6,7 @@
    "claimed": 1797198534.628,
    "last_sign_minutes_ago": 0.0,
    "machine": 1.3,
-   "minutes_in_hand": 32.2,
+   "minutes_in_hand": 32.3,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "verifying a commit",
@@ -24,15 +24,15 @@
     "tool-cli",
     "types"
    ],
-   "worked": 30.9
+   "worked": 31.0
   },
   {
    "agent": "Rhea",
    "card": "the-dynamics-read-every-event",
    "claimed": 1797200398.382,
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 1.1,
    "machine": 1.0,
-   "minutes_in_hand": 1.1,
+   "minutes_in_hand": 1.2,
    "minutes_left": null,
    "module": "dynamics",
    "note": "took over from Iris; reading the 14 escapes and the event types",
@@ -46,7 +46,7 @@
     "types",
     "tool-delivery"
    ],
-   "worked": 0.1
+   "worked": 0.2
   }
  ],
  "faults": [
@@ -73,7 +73,7 @@
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card contract-deltas-with-stubs (Pell) works, unclaimed for 286 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card contract-deltas-with-stubs (Pell) works, unclaimed for 252 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 128 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
-  "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, where card contract-deltas-with-stubs (Pell) works, unclaimed for 164 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
+  "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, where card contract-deltas-with-stubs (Pell) works, unclaimed for 165 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, where card contract-deltas-with-stubs (Pell) works, unclaimed for 130 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, where card contract-deltas-with-stubs (Pell) works, unclaimed for 298 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, where card contract-deltas-with-stubs (Pell) works, unclaimed for 298 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
@@ -85,18 +85,18 @@
   "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, where card contract-deltas-with-stubs (Pell) works, unclaimed for 99 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, where card contract-deltas-with-stubs (Pell) works, unclaimed for 97 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card contract-deltas-with-stubs (Pell) works, unclaimed for 306 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card contract-deltas-with-stubs (Pell) works, unclaimed for 251 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card contract-deltas-with-stubs (Pell) works, unclaimed for 252 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card contract-deltas-with-stubs (Pell) works, unclaimed for 252 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card contract-deltas-with-stubs (Pell) works, unclaimed for 248 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card contract-deltas-with-stubs (Pell) works, unclaimed for 275 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card contract-deltas-with-stubs (Pell) works, unclaimed for 280 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 282 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 273 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 274 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 298 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 36,
-  "oldest_minutes": 306.5
+  "oldest_minutes": 306.6
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -126,7 +126,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 517.3,
+   "last_sign_minutes_ago": 517.5,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -137,7 +137,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 298.6,
+   "last_sign_minutes_ago": 298.7,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -150,7 +150,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 541.6,
+   "last_sign_minutes_ago": 541.7,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -163,7 +163,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 534.0,
+   "last_sign_minutes_ago": 534.1,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -176,7 +176,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 568.1,
+   "last_sign_minutes_ago": 568.2,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -189,7 +189,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 369.1,
+   "last_sign_minutes_ago": 369.2,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -202,7 +202,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 568.3,
+   "last_sign_minutes_ago": 568.4,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -215,7 +215,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 287.8,
+   "last_sign_minutes_ago": 287.9,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -228,7 +228,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 310.5,
+   "last_sign_minutes_ago": 310.6,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -241,7 +241,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 544.2,
+   "last_sign_minutes_ago": 544.3,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -267,7 +267,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 135.9,
+   "last_sign_minutes_ago": 136.0,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -280,7 +280,7 @@
    "cards": [
     "the-dynamics-read-every-event"
    ],
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 1.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -293,7 +293,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 503.1,
+   "last_sign_minutes_ago": 503.2,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -304,7 +304,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 28.6,
+   "last_sign_minutes_ago": 28.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -317,7 +317,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 492.9,
+   "last_sign_minutes_ago": 493.0,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -328,7 +328,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 308.0,
+   "last_sign_minutes_ago": 308.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -341,7 +341,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 57.3,
+   "last_sign_minutes_ago": 57.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -352,7 +352,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 164.7,
+   "last_sign_minutes_ago": 164.8,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -365,7 +365,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 468.3,
+   "last_sign_minutes_ago": 468.4,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -378,7 +378,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 479.0,
+   "last_sign_minutes_ago": 479.1,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -391,7 +391,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 460.5,
+   "last_sign_minutes_ago": 460.6,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -408,6 +408,6 @@
   "Pell",
   "Rhea"
  ],
- "written": 1797200464.5,
- "written_at": "2026-12-13 22:21:04 UTC"
+ "written": 1797200470.9,
+ "written_at": "2026-12-13 22:21:10 UTC"
 }
