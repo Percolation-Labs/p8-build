@@ -2236,6 +2236,15 @@
     "site"
    ],
    "accept": "S11, S12, S15, S19 in Quin's harness under the heavy lock with every invariant holding, S11's leases freed within about 2 minutes of virtual time, quoted with the load average"
+  },
+  {
+   "id": "a-backlog-is-not-a-slow-change",
+   "module": "tool-delivery",
+   "title": "a delivery is not refused for the sum of its backlog's tests: testing.local_budget_secs judges a commit's own owed tests, and the per-story budget judges every run",
+   "surface": [
+    "tool-delivery"
+   ],
+   "accept": "a delivery of several commits, each inside its budget, passes; a commit that adds a slow story is refused, naming the story"
   }
  ]
 }
