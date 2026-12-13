@@ -32,7 +32,7 @@ let history_of (events : Git.event list) =
   let fact = Hashtbl.create 64 and progress = Hashtbl.create 64 in
   let put tbl id v = match id with Some id -> Hashtbl.replace tbl id v | None -> () in
   List.iter (fun f -> put fact (Jx.str_opt f "card") f) (facts_of "card" all);
-  List.iter (fun (e : Git.event) -> if e.kind = "progress" then put progress e.card e) events;
+  List.iter (fun (e : Git.event) -> if e.kind = Git.Progress then put progress e.card e) events;
   { fact; progress; test_runs = facts_of "test_run" all }
 
 let clause_json (c : Clause.t) = `Assoc [ ("id", str c.id); ("text", str c.text); ("commit", str c.commit) ]
@@ -97,7 +97,7 @@ let card_json i h (c : Schematic.card) =
       ("progress", progress_json h c.card_id) ]
 
 let test_runs_json i module_id =
-  let runs = List.filter (fun (e : Git.event) -> e.kind = "test" && Jx.str_opt e.json "module" = Some module_id) i.events in
+  let runs = List.filter (fun (e : Git.event) -> e.kind = Git.Test && Jx.str_opt e.json "module" = Some module_id) i.events in
   let last key = match List.rev runs with e :: _ -> Jx.field e.json key | [] -> `Null in
   `Assoc [ ("runs", `Int (List.length runs)); ("last_secs", last "secs"); ("last_rc", last "rc") ]
 
@@ -134,15 +134,16 @@ let agents_json i =
     let kind k = `Int (count (fun (e : Git.event) -> e.kind = k) mine) in
     let last = List.fold_left (fun acc (e : Git.event) -> max acc e.t) 0. mine in
     `Assoc
-      [ ("agent", str a); ("trunk_commits", `Int (count (fun (c : Git.commit) -> c.author = a) i.trunk)); ("claims", kind "claim");
-        ("closed", kind "done"); ("test_runs", kind "test"); ("events", `Int (List.length mine));
+      [ ("agent", str a); ("trunk_commits", `Int (count (fun (c : Git.commit) -> c.author = a) i.trunk)); ("claims", kind Git.Claim);
+        ("closed", kind Git.Done); ("test_runs", kind Git.Test); ("events", `Int (List.length mine));
         ("last_seen", if mine = [] then `Null else `Float last) ]
   in
   `List (List.map agent (List.sort_uniq compare named))
 
 let events_json i h =
-  let kinds = List.sort_uniq compare (List.map (fun (e : Git.event) -> e.kind) i.events) in
-  let by_kind = List.map (fun k -> (k, `Int (count (fun (e : Git.event) -> e.kind = k) i.events))) kinds in
+  let name (e : Git.event) = Git.kind_name e.kind in
+  let kinds = List.sort_uniq compare (List.map name i.events) in
+  let by_kind = List.map (fun k -> (k, `Int (count (fun e -> name e = k) i.events))) kinds in
   `Assoc
     [ ("count", `Int (List.length i.events)); ("by_kind", `Assoc by_kind);
       ("test_runs", `List h.test_runs) ]

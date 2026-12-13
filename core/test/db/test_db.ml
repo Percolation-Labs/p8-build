@@ -3,7 +3,7 @@ open P8core
 open Support
 
 let db_tests () =
-  let ev body = Option.get (Git.event_of_body body) in
+  let ev body = Result.get_ok (Git.parse_event body) in
   let facts =
     Db.facts ()
       ~trunk:[ { Git.sha = "a"; author = "Stock"; time = 10.; message = "" }; { Git.sha = "b"; author = "Stock"; time = 30.; message = "" } ]

@@ -6,10 +6,22 @@ let git_tests () =
   let log = "abc\x1fStock\x1f100\x1fstock: one\n\nClause: STK-1: one\n\x1e\ndef\x1fp8\x1f200\x1fshop: x\n\n{\"kind\": \"claim\", \"t\": 1.5, \"agent\": \"Stock\", \"card\": \"stock\", \"project\": \"shop\"}\n\x1e\n" in
   let commits = Git.parse_log log in
   check "a log is split into commits" (List.map (fun (c : Git.commit) -> (c.sha, c.author, c.time)) commits = [ ("abc", "Stock", 100.); ("def", "p8", 200.) ]);
-  (match Git.event_of_body "{\"kind\": \"claim\", \"t\": 1.5, \"agent\": \"Stock\", \"card\": \"stock\"}\n" with
-  | Some e -> check "a board event is read from a commit body" (e.kind = "claim" && e.t = 1.5 && e.agent = Some "Stock" && e.card = Some "stock")
-  | None -> check "a board event is read from a commit body" false);
-  check "a body that is not an event is skipped" (Git.event_of_body "just words" = None && Git.event_of_body "{broken" = None)
+  (match Git.parse_event "{\"kind\": \"claim\", \"t\": 1.5, \"agent\": \"Stock\", \"card\": \"stock\"}\n" with
+  | Ok e -> check "a board event is read from a commit body" (e.kind = Git.Claim && e.t = 1.5 && e.agent = Some "Stock" && e.card = Some "stock")
+  | Error m -> check ("a board event is read from a commit body: " ^ m) false);
+  let refused body = Result.is_error (Git.parse_event body) in
+  check "a body that is not an event, or an event with no kind or no time, is refused"
+    (refused "just words" && refused "{broken" && refused {|{"t": 1}|} && refused {|{"kind": "claim"}|})
+
+let kind_tests () =
+  let kinds = [ Git.Claim; Done; Commit; Need; Take; Occupied; Test; Check; Unowned_dirty; Open; Setting; Pr; Break_found;
+                Follow; Decision; Note; Steer; Progress; Parked; Handed_back; Taken_back; Extend; Rebox; Verified; Retro;
+                Put; Put_refused; In_place; Accepted; Seen; Other "roster" ] in
+  let kind word = Result.map (fun (e : Git.event) -> e.kind) (Git.parse_event (Printf.sprintf {|{"kind": "%s", "t": 1}|} word)) in
+  check "GIT-5 an event's kind is one of the kinds the board records, and a kind the core does not know is kept with its word"
+    (kind "put_refused" = Ok Git.Put_refused && kind "roster" = Ok (Git.Other "roster")
+    && List.sort compare Git.kinds = List.sort compare (List.filter (fun k -> k <> Git.Other "roster") kinds)
+    && List.for_all (fun k -> Git.kind_of_string (Git.kind_name k) = k) kinds)
 
 let tracked_tests () =
   let roots = Git.roots_of_listing ".p8/schematic.json\nexamples/shop/.p8/schematic.json\nexamples/shop/schematic.json\n\n" in
@@ -31,6 +43,7 @@ let file_at_tests () =
 
 let () =
   git_tests ();
+  kind_tests ();
   batch_tests ();
   file_at_tests ();
   tracked_tests ();

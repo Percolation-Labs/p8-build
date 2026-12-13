@@ -2,18 +2,18 @@
 open P8core
 open Support
 
-let event text = Option.get (Git.event_of_body text)
+let event text = Result.get_ok (Git.parse_event text)
 
 let wanted_tests () =
   let for_ names text = Watch.wanted names (event text) in
   check "WCH-1 a message is for a name it was sent to, or for all, and never for the one who wrote it"
-    (for_ [ "ida"; "coordinator" ] {|{"kind":"steer","agent":"sup","to":"coordinator"}|} && for_ [ "ida" ] {|{"kind":"note","agent":"sup","to":"all"}|}
-    && not (for_ [ "ida" ] {|{"kind":"note","agent":"sup","to":"joe"}|} || for_ [ "ida" ] {|{"kind":"claim","agent":"sup"}|} || for_ [ "ida" ] {|{"kind":"note","agent":"ida","to":"all"}|}));
-  let sup = {|{"kind":"note","agent":"supervisor","to":"Toby"}|} and loose = {|{"kind":"note","agent":"joe"}|} in
+    (for_ [ "ida"; "coordinator" ] {|{"t":0,"kind":"steer","agent":"sup","to":"coordinator"}|} && for_ [ "ida" ] {|{"t":0,"kind":"note","agent":"sup","to":"all"}|}
+    && not (for_ [ "ida" ] {|{"t":0,"kind":"note","agent":"sup","to":"joe"}|} || for_ [ "ida" ] {|{"t":0,"kind":"claim","agent":"sup"}|} || for_ [ "ida" ] {|{"t":0,"kind":"note","agent":"ida","to":"all"}|}));
+  let sup = {|{"t":0,"kind":"note","agent":"supervisor","to":"Toby"}|} and loose = {|{"t":0,"kind":"note","agent":"joe"}|} in
   check "WCH-6 the coordinator gets what the supervisor writes to any name, and a note sent to nobody, and no other listener does"
     (for_ [ "ida"; "coordinator" ] sup && for_ [ "ida"; "coordinator" ] loose && not (for_ [ "ida" ] sup || for_ [ "ida" ] loose)
-    && not (for_ [ "ida"; "coordinator" ] {|{"kind":"claim","agent":"joe"}|}));
-  check "WCH-2 a receipt wakes nobody, so two listeners never answer each other" (not (for_ [ "ida" ] {|{"kind":"seen","agent":"joe","to":"ida"}|}));
+    && not (for_ [ "ida"; "coordinator" ] {|{"t":0,"kind":"claim","agent":"joe"}|}));
+  check "WCH-2 a receipt wakes nobody, so two listeners never answer each other" (not (for_ [ "ida" ] {|{"t":0,"kind":"seen","agent":"joe","to":"ida"}|}));
   check "a message is one line whatever its text holds"
     (Watch.line (event {|{"t":3661,"kind":"note","agent":"sup","to":"ida","card":"c","text":"one\ntwo\u001b"}|}) = "01:01:01 note from sup to ida on c: one two ")
 
