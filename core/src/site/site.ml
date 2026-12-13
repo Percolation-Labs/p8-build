@@ -234,22 +234,30 @@ let stated root ~project =
 
 let kept file = if Sys.file_exists file then Result.to_option (Jx.parse (Proc.read_file file)) else None
 
+let ( let* ) = Result.bind
+
+(* What the site shows, every read of Git done once; the first read that fails is the stage's error. *)
+let inputs_of (p : Project.t) earlier =
+  let name = p.schematic.name in
+  let* board = Git.read_board_cards p.root ~project:name in
+  let* events = Git.read_events p.root ~project:name in
+  let* trunk = Git.trunk p.root in
+  let* clauses = Git.clauses p.root in
+  let* trunk_builds = Git.read_events ~branch:"p8-builds" p.root ~project:name in
+  Ok
+    { generated = now_utc (); commit = Git.head p.root; schematic = p.schematic; config = p.config; board; events; trunk;
+      clauses; stages = earlier; faults = Option.map Faults.of_json (kept (Db.faults_path ~git_dir:p.git_dir ~project:name));
+      trunk_builds; last_trunk = kept (Db.trunk_path ~git_dir:p.git_dir ~project:name); flashed = flashed p.root ~project:name;
+      stated = stated p.root ~project:name }
+
 let stage (c : Registry.context) earlier =
   let p = c.project in
-  let name = p.schematic.name in
-  let j =
-    data
-      { generated = now_utc (); commit = Git.head p.root; schematic = p.schematic; config = p.config;
-        board = Git.board_cards p.root ~project:name; events = Git.events p.root ~project:name; trunk = Git.trunk p.root;
-        clauses = Git.clauses p.root; stages = earlier;
-        faults = Option.map Faults.of_json (kept (Db.faults_path ~git_dir:p.git_dir ~project:name));
-        trunk_builds = Git.events ~branch:"p8-builds" p.root ~project:name;
-        last_trunk = kept (Db.trunk_path ~git_dir:p.git_dir ~project:name); flashed = flashed p.root ~project:name;
-        stated = stated p.root ~project:name }
-  in
-  let dir = Option.value (c.option "site-dir") ~default:(List.fold_left Filename.concat p.root [ ".p8"; "site" ]) in
-  write ~dir j;
-  Stage.pass (Printf.sprintf "%d files in %s" (List.length files) dir)
+  match inputs_of p earlier with
+  | Error e -> Stage.fail ("could not read the history: " ^ e)
+  | Ok i ->
+      let dir = Option.value (c.option "site-dir") ~default:(List.fold_left Filename.concat p.root [ ".p8"; "site" ]) in
+      write ~dir (data i);
+      Stage.pass (Printf.sprintf "%d files in %s" (List.length files) dir)
 
 (* The site shows what every other stage found, so it follows them all. *)
 let () =

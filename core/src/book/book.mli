@@ -33,8 +33,8 @@ val founding_chapter : ?founding:founding -> Decisions.t list -> chapter
 val first_paragraph : string -> string
 (** Pure. The first paragraph of a README that is not a heading, on one line. *)
 
-val founding_of : string -> project:string -> status:string -> Git.commit list -> founding option
-(** The founding of the project at a folder, read from Git: the first message of kind [accepted] on the board, the
+val founding_of : string -> events:Git.event list -> status:string -> Git.commit list -> founding option
+(** The founding of the project at a folder: the first message of kind [accepted] among the board's [events], the
     last commit of the trunk (given oldest first) that carries the card that message names, the README at that
     commit and the decisions up to it. None when the record holds no acceptance, or no commit of that card. *)
 
@@ -52,9 +52,9 @@ val own_clauses : name:string -> Decisions.project list -> (string * string list
     what {!Git.touched} gives: a commit's full hash and its files. The clause's commit is found by its short hash;
     when it is not in the list the rule is asked without paths. The result is the [own] of {!chapters}. *)
 
-val projects : string -> Decisions.project list
+val projects : string -> (Decisions.project list, string) result
 (** The projects tracked in the repository at the given folder ({!Git.project_roots}), each read from its own
-    schematic. A project whose schematic does not load is left out. *)
+    schematic. A project whose schematic does not load is left out. An error when Git cannot list them. *)
 
 val write : dir:string -> chapter list -> unit
 (** Replace the chapters in [dir]. Creates the folder if needed. *)

@@ -126,8 +126,8 @@ let first_paragraph text =
 
 (* The founding is on the record as a message of kind accepted, which names its card. The founding ends at the last
    commit of that card on the trunk: the brief is the README there, and its decisions are the ones made up to there. *)
-let founding_of root ~project ~status trunk =
-  let accepted = List.find_opt (fun (e : Git.event) -> e.kind = Git.Accepted) (Git.events root ~project) in
+let founding_of root ~(events : Git.event list) ~status trunk =
+  let accepted = List.find_opt (fun (e : Git.event) -> e.kind = Git.Accepted) events in
   let of_card card (c : Git.commit) = List.mem ("Card: " ^ card) (List.map String.trim (String.split_on_char '\n' c.message)) in
   match accepted with
   | None -> None
@@ -154,24 +154,35 @@ let projects repo =
     | Ok (s, _) -> Some { Decisions.name = s.name; root; prefixes = List.map (fun (m : Schematic.module_) -> m.prefix) s.modules }
     | Error _ -> None
   in
-  List.filter_map project (Git.project_roots repo)
+  Result.map (List.filter_map project) (Git.project_roots repo)
+
+let ( let* ) = Result.bind
+
+(* What the book is compiled from, every read of Git done once; the first read that fails is the stage's error. *)
+let compiled (p : Project.t) =
+  let name = p.schematic.name in
+  let* projects = projects p.repo in
+  let* touched = Git.touched p.repo in
+  let* trunk = Git.trunk p.root in
+  let* events = Git.read_events p.root ~project:name in
+  let* cards = Git.read_board_cards p.root ~project:name in
+  let* clauses = Git.clauses p.root in
+  let founding = founding_of p.root ~events ~status:p.schematic.status trunk in
+  let first = [ founding_chapter ?founding (Decisions.of_commits trunk) ] in
+  let schematic = { p.schematic with cards = p.schematic.cards @ Schematic.finished p.schematic cards } in
+  let own = own_clauses ~name projects touched in
+  Ok (chapters ?head:(Git.head p.root) ~first ~more:[ decisions_chapter trunk ] ~own schematic clauses)
 
 let stage (c : Registry.context) _ =
   let p = c.project in
-  let own = own_clauses ~name:p.schematic.name (projects p.repo) (Git.touched p.repo) in
-  let trunk = Git.trunk p.root in
-  let founding = founding_of p.root ~project:p.schematic.name ~status:p.schematic.status trunk in
-  let first = [ founding_chapter ?founding (Decisions.of_commits trunk) ] in
-  let finished = Schematic.finished p.schematic (Git.board_cards p.root ~project:p.schematic.name) in
-  let schematic = { p.schematic with cards = p.schematic.cards @ finished } in
-  let chapters = chapters ?head:(Git.head p.root) ~first ~more:[ decisions_chapter trunk ] ~own schematic (Git.clauses p.root) in
-  let n = List.length chapters in
-  if c.flag "print" then Stage.pass ~detail:(List.map (fun ch -> ch.body) chapters) (Printf.sprintf "%d chapters" n)
-  else begin
-    let dir = Option.value (c.option "book-dir") ~default:(List.fold_left Filename.concat p.root [ ".p8"; "book" ]) in
-    write ~dir chapters;
-    Stage.pass (Printf.sprintf "%d chapters" n)
-  end
+  match compiled p with
+  | Error e -> Stage.fail ("could not read the history: " ^ e)
+  | Ok chapters when c.flag "print" ->
+      Stage.pass ~detail:(List.map (fun ch -> ch.body) chapters) (Printf.sprintf "%d chapters" (List.length chapters))
+  | Ok chapters ->
+      let dir = Option.value (c.option "book-dir") ~default:(List.fold_left Filename.concat p.root [ ".p8"; "book" ]) in
+      write ~dir chapters;
+      Stage.pass (Printf.sprintf "%d chapters" (List.length chapters))
 
 (* The book needs nothing from the trunk stage. It names it so the build keeps the order it has always printed. *)
 let () =
