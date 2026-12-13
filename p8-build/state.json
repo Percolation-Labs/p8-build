@@ -6,7 +6,7 @@
    "claimed": 1797203618.806,
    "last_sign_minutes_ago": 4.5,
    "machine": 0.0,
-   "minutes_in_hand": 34.5,
+   "minutes_in_hand": 34.6,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "verifying a commit",
@@ -18,7 +18,7 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 34.5
+   "worked": 34.6
   },
   {
    "agent": "Ula",
@@ -26,7 +26,7 @@
    "claimed": 1797205386.864,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 5.0,
+   "minutes_in_hand": 5.1,
    "minutes_left": null,
    "module": "tool-gitio",
    "note": "gitio finds the project per command (here/begin), p8.py begins each command; checking before commit 1",
@@ -44,9 +44,10 @@
     "tool-delivery",
     "tool-record",
     "tool-settings",
-    "tool-sync"
+    "tool-sync",
+    "tool-heliograph"
    ],
-   "worked": 5.0
+   "worked": 5.1
   },
   {
    "agent": "Tove",
@@ -101,7 +102,7 @@
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card an-ocaml-commit-is-tested-at-commit (Sage) works, unclaimed for 367 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 369 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, leased by Ula on card stories-load-the-tool-once, unclaimed for 361 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 67 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, where card stories-load-the-tool-once (Ula) works, unclaimed for 67 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 385 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
   "fault line: verifying the trunk takes 114s of processor time, past the 90 of testing.local_budget_secs. Cut a card to make the tests faster."
  ],
@@ -136,7 +137,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 604.4,
+   "last_sign_minutes_ago": 604.5,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -160,7 +161,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 628.6,
+   "last_sign_minutes_ago": 628.7,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -186,7 +187,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 655.1,
+   "last_sign_minutes_ago": 655.2,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -251,7 +252,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 631.2,
+   "last_sign_minutes_ago": 631.3,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -288,7 +289,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 115.7,
+   "last_sign_minutes_ago": 115.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -314,7 +315,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 579.9,
+   "last_sign_minutes_ago": 580.0,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -325,7 +326,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 395.0,
+   "last_sign_minutes_ago": 395.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -375,7 +376,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 251.7,
+   "last_sign_minutes_ago": 251.8,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -401,7 +402,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 566.1,
+   "last_sign_minutes_ago": 566.2,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -414,7 +415,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 547.5,
+   "last_sign_minutes_ago": 547.6,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -431,6 +432,6 @@
   "Sage",
   "Ula"
  ],
- "written": 1797205689.5,
- "written_at": "2026-12-13 23:48:09 UTC"
+ "written": 1797205692.0,
+ "written_at": "2026-12-13 23:48:11 UTC"
 }
