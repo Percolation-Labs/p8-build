@@ -100,9 +100,19 @@ def take_in(mine: str | None, theirs: str, dropped: list[str]) -> bool:
 
 MOVED = ("fetch first", "non-fast-forward", "stale info", "cannot lock ref")  # origin's board moved first, or is moving now
 
+def whole(mine: str) -> None:
+    """Stop before a push unless every object the board built here names can be read, so a bad tree never leaves the
+    machine. Only what origin's board lacks is walked."""
+    theirs = tip(REMOTE)
+    r = git("rev-list", "--objects", "--missing=error", mine, *(["--not", theirs] if theirs else []), check=False)
+    if r.returncode:
+        sys.exit("p8: the board this clone built is not whole, so nothing was pushed: %s"
+                 % (r.stderr.strip().splitlines() or ["git gave no reason"])[-1])
+
 def push_board(mine: str) -> bool:
-    """Push the board. True only once origin's board holds it; False when origin moved first, so the caller fetches
-    again. Any other refusal stops the command, saying what is left on this clone's board alone."""
+    """Push the board, once it is whole. True only once origin's board holds it; False when origin moved first, so
+    the caller fetches again. Any other refusal stops the command, saying what is left on this clone's board alone."""
+    whole(mine)
     p = git("push", "-q", "origin", BOARD + ":" + BOARD, check=False)
     if p.returncode == 0:
         if tip(REMOTE) != mine:  # Git moves it itself where origin's branches are fetched to refs/remotes/origin

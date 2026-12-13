@@ -62,7 +62,8 @@ def test_two_devices_share_one_board(tmp_path):
 
 def test_a_replayed_release_takes_the_lease_away(tmp_path):
     """STORY-3: with SYNC-4, an event that gave a file lease back and is replayed on a board that moved meanwhile takes the
-    lease file out of origin's board, and every object of the board can still be read."""
+    lease file out of origin's board, and every object of the board can still be read, on origin and in the clone. A
+    board this clone built that is not whole is never pushed."""
     a, origin, b = designed(tmp_path, "store,orders", origin=True), str(tmp_path / "origin.git"), str(tmp_path / "b")
     p8(a, "sync")
     git(str(tmp_path), "clone", "-q", origin, b)
@@ -73,7 +74,15 @@ def test_a_replayed_release_takes_the_lease_away(tmp_path):
                        env=dict(ENV, P8_OFFLINE="1"), capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
     p8(a, "sync")  # the release is replayed on top of Bram's note
-    whole = subprocess.run(["git", "rev-list", "--objects", "p8-board"], cwd=origin, capture_output=True, text=True)
-    assert whole.returncode == 0, whole.stderr
+    for where in (origin, a):  # origin's board and the clone's both read whole
+        whole = subprocess.run(["git", "fsck", "--connectivity-only", "--no-dangling"], cwd=where, capture_output=True, text=True)
+        assert whole.returncode == 0, whole.stdout + whole.stderr
     held = subprocess.run(["git", "ls-tree", "-r", "--name-only", "p8-board"], cwd=origin, capture_output=True, text=True).stdout
     assert "leases/files/demo/store" not in held, held
+    tree = subprocess.run(["git", "mktree", "--missing"], cwd=a, input="100644 blob %s\tx.json\n" % ("0" * 40), capture_output=True, text=True).stdout.strip()
+    bad = subprocess.run(["git", "commit-tree", tree, "-p", "p8-board", "-m", "a tree naming no blob"], cwd=a, capture_output=True, text=True,
+                         env=dict(ENV, GIT_AUTHOR_NAME="x", GIT_AUTHOR_EMAIL="x@x", GIT_COMMITTER_NAME="x", GIT_COMMITTER_EMAIL="x@x")).stdout.strip()
+    git(a, "update-ref", "refs/heads/p8-board", bad)
+    r = subprocess.run([sys.executable, P8, "sync"], cwd=a, env=ENV, capture_output=True, text=True)
+    assert r.returncode != 0 and "not whole, so nothing was pushed" in r.stderr, r.stdout + r.stderr  # SYNC-4: a bad tree never leaves the machine
+    assert bad not in subprocess.run(["git", "rev-parse", "p8-board"], cwd=origin, capture_output=True, text=True).stdout
