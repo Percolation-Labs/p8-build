@@ -1,27 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Cleo",
-   "card": "a-command-starts-few-gits",
-   "claimed": 1797182112.89,
-   "last_sign_minutes_ago": 0.0,
-   "machine": 0.4,
-   "minutes_in_hand": 7.2,
-   "minutes_left": null,
-   "module": "tool-sync",
-   "note": "trunk gitio restored; transaction story 839 starts by program (tx-T): transport of a local origin 323 (sh 63, rev-list 51, upload-pack 35, fetch 33, pack-objects 31, unpack-objects 30, for-each-ref 28, push 26, receive-pack 26), jurisdiction status+ls-files 103, delivery hash-object 57; tool-sync already fetches once and pushes once per command with no hook and no tool-started maintenance",
-   "of": 5,
-   "reason": "its need on tools/p8lib/jurisdiction/__init__.py is unanswered",
-   "staffed": 161.2,
-   "state": "blocked",
-   "step": 3,
-   "surface": [
-    "tool-sync",
-    "tool-gitio"
-   ],
-   "worked": 6.8
-  },
-  {
    "agent": "Nix",
    "card": "founding-in-one-step-never-crashes",
    "claimed": 1797182059.784,
@@ -46,6 +25,7 @@
  ],
  "faults": [
   "fault line: the card a-clause-id-is-never-reused is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card a-command-starts-few-gits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-lease-holds-files is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-need-closes-on-the-commit-that-answered-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-push-in-under-a-minute is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -60,7 +40,7 @@
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 6 agents are working and this machine can serve 2. Every wall-clock figure is 6/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 4,
@@ -68,6 +48,7 @@
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
+  "a-command-starts-few-gits",
   "a-lease-holds-files",
   "a-need-closes-on-the-commit-that-answered-it",
   "a-push-in-under-a-minute",
@@ -103,14 +84,12 @@
    "agent": "Cleo",
    "aliases": [],
    "at": "cloud",
-   "cards": [
-    "a-command-starts-few-gits"
-   ],
+   "cards": [],
    "last_sign_minutes_ago": 0.0,
-   "reason": "its need on tools/p8lib/jurisdiction/__init__.py is unanswered",
+   "reason": null,
    "role": "builder",
    "started": 1797181292.01,
-   "state": "blocked"
+   "state": "working"
   },
   {
    "agent": "Dee",
@@ -158,7 +137,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 70.4,
+   "last_sign_minutes_ago": 70.5,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -247,7 +226,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 194.2,
+   "last_sign_minutes_ago": 194.3,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -335,12 +314,13 @@
   "subject": "tool-delivery: p8 pr of a repository that ships a release runs the install smoke of its packed release, in seconds, and the full packed acceptance is the trunk build's"
  },
  "working": [
+  "Cleo",
   "Nix",
   "Rook",
   "Tia",
   "Toby",
   "Vale"
  ],
- "written": 1797182547.2,
+ "written": 1797182547.5,
  "written_at": "2026-12-13 17:22:27 UTC"
 }
