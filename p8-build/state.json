@@ -4,9 +4,9 @@
    "agent": "Moss",
    "card": "a-quiet-holder-is-stopped",
    "claimed": 1797192315.724,
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.4,
    "machine": 0.0,
-   "minutes_in_hand": 23.0,
+   "minutes_in_hand": 23.2,
    "minutes_left": null,
    "module": "lease",
    "note": "commit blocked: holding.py and claim/__init__.py leased by Wren; asked on the bus",
@@ -30,7 +30,7 @@
     "tool-cli",
     "process"
    ],
-   "worked": 23.0
+   "worked": 23.2
   },
   {
    "agent": "Wren",
@@ -38,24 +38,24 @@
    "claimed": 1797191672.535,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 33.7,
+   "minutes_in_hand": 33.9,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "waiting on Moss's M6 story files; code and other stories pass",
    "of": 4,
-   "reason": "its need on core/test/scenario/test_scenario.ml is unanswered",
+   "reason": "its need on tools/p8lib/delivery/scratch.py is unanswered",
    "staffed": 0.1,
-   "state": "working",
+   "state": "blocked",
    "step": 3,
    "surface": [
     "tool-claim",
     "tool-sync"
    ],
-   "worked": 33.7
+   "worked": 33.9
   }
  ],
  "faults": [
-  "fault line: the card a-quiet-holder-is-stopped has been in the hands of Moss for 22 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card a-quiet-holder-is-stopped has been in the hands of Moss for 23 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card cut-queues-on-contract-overlap has been in the hands of Wren for 33 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -65,12 +65,12 @@
   "fault line: 1 need on .p8/schematic.json, leased by Moss on card a-quiet-holder-is-stopped, unclaimed for 111 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, leased by Moss on card a-quiet-holder-is-stopped, unclaimed for 173 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, where card a-quiet-holder-is-stopped (Moss) works, unclaimed for 139 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
-  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
+  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, which nobody holds, unclaimed for 52 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, which nobody holds, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 186 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
-  "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 185 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
-  "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, leased by Moss on card a-quiet-holder-is-stopped, unclaimed for 88 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
+  "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 186 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
+  "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, leased by Moss on card a-quiet-holder-is-stopped, unclaimed for 89 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 139 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, where card a-quiet-holder-is-stopped (Moss) works, unclaimed for 118 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-quiet-holder-is-stopped (Moss) works, unclaimed for 173 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
@@ -82,12 +82,11 @@
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card a-quiet-holder-is-stopped (Moss) works, unclaimed for 167 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, where card a-quiet-holder-is-stopped (Moss) works, unclaimed for 169 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 161 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 185 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: 3 agents are working and this machine can serve 2. Every wall-clock figure is 3/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 185 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 28,
-  "oldest_minutes": 193.7
+  "count": 29,
+  "oldest_minutes": 193.9
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -105,7 +104,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 404.5,
+   "last_sign_minutes_ago": 404.7,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -116,7 +115,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 185.7,
+   "last_sign_minutes_ago": 185.9,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -129,7 +128,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 428.7,
+   "last_sign_minutes_ago": 428.9,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -142,7 +141,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 421.1,
+   "last_sign_minutes_ago": 421.3,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -155,7 +154,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 455.2,
+   "last_sign_minutes_ago": 455.4,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -168,7 +167,7 @@
    "cards": [
     "a-quiet-holder-is-stopped"
    ],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.4,
    "reason": null,
    "role": null,
    "started": null,
@@ -181,7 +180,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 256.2,
+   "last_sign_minutes_ago": 256.4,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -194,7 +193,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 455.5,
+   "last_sign_minutes_ago": 455.6,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -207,7 +206,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 175.0,
+   "last_sign_minutes_ago": 175.2,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -220,7 +219,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 197.7,
+   "last_sign_minutes_ago": 197.9,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -233,7 +232,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 431.3,
+   "last_sign_minutes_ago": 431.5,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -246,7 +245,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 23.1,
+   "last_sign_minutes_ago": 23.3,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -259,7 +258,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 390.3,
+   "last_sign_minutes_ago": 390.5,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -270,7 +269,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 15.9,
+   "last_sign_minutes_ago": 16.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -283,7 +282,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 380.0,
+   "last_sign_minutes_ago": 380.2,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -294,7 +293,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 195.1,
+   "last_sign_minutes_ago": 195.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -307,7 +306,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 116.8,
+   "last_sign_minutes_ago": 117.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -318,7 +317,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 51.8,
+   "last_sign_minutes_ago": 52.0,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -331,7 +330,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 355.5,
+   "last_sign_minutes_ago": 355.7,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -344,7 +343,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 366.2,
+   "last_sign_minutes_ago": 366.4,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -358,10 +357,10 @@
     "cut-queues-on-contract-overlap"
    ],
    "last_sign_minutes_ago": 0.0,
-   "reason": null,
+   "reason": "its need on tools/p8lib/delivery/scratch.py is unanswered",
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "blocked"
   },
   {
    "agent": "Yan",
@@ -370,7 +369,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 347.6,
+   "last_sign_minutes_ago": 347.8,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -385,9 +384,8 @@
  },
  "working": [
   "Moss",
-  "Rook",
-  "Wren"
+  "Rook"
  ],
- "written": 1797193694.5,
- "written_at": "2026-12-13 20:28:14 UTC"
+ "written": 1797193705.2,
+ "written_at": "2026-12-13 20:28:25 UTC"
 }
