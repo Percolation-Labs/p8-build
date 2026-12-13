@@ -6,7 +6,7 @@
    "claimed": 1797201149.423,
    "last_sign_minutes_ago": 1.9,
    "machine": 0.0,
-   "minutes_in_hand": 5.6,
+   "minutes_in_hand": 5.7,
    "minutes_left": null,
    "module": "types",
    "note": "check and gate the split",
@@ -18,7 +18,7 @@
    "surface": [
     "types"
    ],
-   "worked": 5.6
+   "worked": 5.7
   },
   {
    "agent": "Rhea",
@@ -26,7 +26,7 @@
    "claimed": 1797200398.382,
    "last_sign_minutes_ago": 0.0,
    "machine": 1.2,
-   "minutes_in_hand": 18.1,
+   "minutes_in_hand": 18.2,
    "minutes_left": null,
    "module": "dynamics",
    "note": "slice 3: postmortem names the escape it answers; explained escapes do not fail; stage gates",
@@ -68,7 +68,7 @@
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, which nobody holds, unclaimed for 303 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 269 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 145 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
-  "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, which nobody holds, unclaimed for 181 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
+  "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, which nobody holds, unclaimed for 182 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, which nobody holds, unclaimed for 147 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, where card generated-types-split-by-group (Zoe) works, unclaimed for 315 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, leased by Zoe on card generated-types-split-by-group, unclaimed for 315 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
@@ -86,12 +86,12 @@
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card the-dynamics-read-every-event (Rhea) works, unclaimed for 292 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card the-dynamics-read-every-event (Rhea) works, unclaimed for 297 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 299 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 290 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 291 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 315 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 36,
-  "oldest_minutes": 323.5
+  "oldest_minutes": 323.6
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -132,7 +132,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 315.6,
+   "last_sign_minutes_ago": 315.7,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -145,7 +145,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 558.6,
+   "last_sign_minutes_ago": 558.7,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -158,7 +158,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 551.0,
+   "last_sign_minutes_ago": 551.1,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -184,7 +184,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 386.1,
+   "last_sign_minutes_ago": 386.2,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -197,7 +197,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 585.3,
+   "last_sign_minutes_ago": 585.4,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -223,7 +223,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 327.5,
+   "last_sign_minutes_ago": 327.6,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -299,7 +299,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 509.9,
+   "last_sign_minutes_ago": 510.0,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -310,7 +310,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 325.0,
+   "last_sign_minutes_ago": 325.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -334,7 +334,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 181.7,
+   "last_sign_minutes_ago": 181.8,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -373,7 +373,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 477.5,
+   "last_sign_minutes_ago": 477.6,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -403,6 +403,6 @@
   "Rhea",
   "Zoe"
  ],
- "written": 1797201486.7,
- "written_at": "2026-12-13 22:38:06 UTC"
+ "written": 1797201490.0,
+ "written_at": "2026-12-13 22:38:09 UTC"
 }
