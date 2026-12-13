@@ -1,0 +1,11 @@
+{
+ "accept": "a planted failing OCaml test is refused at p8 commit and the commit taken back; a passing core commit's summary names the dune tests and the stages it ran",
+ "id": "an-ocaml-commit-is-tested-at-commit",
+ "module": "tool-delivery",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "tool-delivery"
+ ],
+ "title": "p8 commit of a change to the core runs the core's dune tests and its cheap gating stages on the clean copy and says so in its summary, so no OCaml change reaches the trunk untested"
+}
