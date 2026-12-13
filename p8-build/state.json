@@ -35,7 +35,7 @@
    "agent": "Lux",
    "card": "commits-verify-side-by-side",
    "claimed": 1797189590.687,
-   "last_sign_minutes_ago": 9.5,
+   "last_sign_minutes_ago": 9.6,
    "machine": 1.5,
    "minutes_in_hand": 18.4,
    "minutes_left": null,
@@ -92,7 +92,7 @@
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card derived-files-are-never-held (Wren) works, unclaimed for 123 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 89 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 136 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
-  "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 135 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
+  "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 136 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 38 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 89 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/__init__.py, in the module tool-claim, where card agents-are-measured-in-scenarios (Quin) works, unclaimed for 68 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
@@ -110,7 +110,7 @@
  ],
  "needs_unclaimed": {
   "count": 25,
-  "oldest_minutes": 143.6
+  "oldest_minutes": 143.7
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -140,7 +140,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 135.7,
+   "last_sign_minutes_ago": 135.8,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -166,7 +166,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 371.1,
+   "last_sign_minutes_ago": 371.2,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -179,7 +179,7 @@
    "cards": [
     "commits-verify-side-by-side"
    ],
-   "last_sign_minutes_ago": 9.5,
+   "last_sign_minutes_ago": 9.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -205,7 +205,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 206.2,
+   "last_sign_minutes_ago": 206.3,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -218,7 +218,7 @@
    "cards": [
     "where-the-macos-minutes-go"
    ],
-   "last_sign_minutes_ago": 405.4,
+   "last_sign_minutes_ago": 405.5,
    "reason": null,
    "role": "builder",
    "started": 1797165132.387,
@@ -294,7 +294,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 48.0,
+   "last_sign_minutes_ago": 48.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -307,7 +307,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 330.0,
+   "last_sign_minutes_ago": 330.1,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -318,7 +318,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 145.1,
+   "last_sign_minutes_ago": 145.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -394,7 +394,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 297.6,
+   "last_sign_minutes_ago": 297.7,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -413,6 +413,6 @@
   "Vale",
   "Wren"
  ],
- "written": 1797190693.1,
- "written_at": "2026-12-13 19:38:13 UTC"
+ "written": 1797190695.6,
+ "written_at": "2026-12-13 19:38:15 UTC"
 }
