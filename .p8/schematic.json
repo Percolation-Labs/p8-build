@@ -2013,17 +2013,6 @@
    "accept": "testing.delivery_budget_secs (default 120) is declared and stated in skills/settings.md; p8 verify and p8 pr are weighed against it and p8 commit against testing.local_budget_secs; a delivery of 100 s passes and one of 130 s is refused, shown in a scratch project"
   },
   {
-   "id": "a-push-in-under-a-minute",
-   "module": "tool-delivery",
-   "title": "a push (p8 verify, p8 pr) takes under a minute on the clock, relying on the surface and on the trunk to catch the rest",
-   "surface": [
-    "tool-delivery",
-    "tool-settings",
-    "skills"
-   ],
-   "accept": "on this machine, p8 pr of a change to one tool module and of a change to the core each takes under 60 s wall clock, quoted with what ran; the full packed acceptance runs on the trunk build and before a release, not on a push; a push runs a quick install smoke (pack, install to a temporary prefix, one claim) that fails on the two faults Toby found today (state writer by repository path; p8 say on 3.12 argument order, or whichever of them the smoke can reach), shown by planting each; what moved from push to trunk is stated in the clause, in the supervisor's words"
-  },
-  {
    "id": "a-lease-holds-files",
    "module": "tool-claim",
    "title": "an agent holds the files it has open, not the whole module: p8 open takes a file lease, put or commit gives it back, and only a module's contract files are held for the module",
@@ -2202,13 +2191,13 @@
    "accept": "p8b scenarios runs any scenario of the catalogue on today's tool and writes its metrics; the baseline table of all 27 is in the ADR from a real run; the core set S1 S2 S4 S5 S11 S13 runs on every trunk build in under two minutes; each invariant is seen to fail on a deliberately broken run"
   },
   {
-   "id": "stories-run-the-tool-cheaply",
-   "module": "tool-stories",
-   "title": "the stories run the tool in-process without creating its generated types again on every run, and the founding asks whether pytest is there without importing it, so a tool-delivery commit's owed stories cost seconds less",
+   "id": "a-landing-moves-the-trunk-only-to-verified-content",
+   "module": "tool-delivery",
+   "title": "a landing moves the trunk only to content that was verified and recorded: it fast-forwards a verified commit, or re-verifies the merged result and records it before main moves",
    "surface": [
-    "tool-stories",
-    "tool"
-   ]
+    "tool-delivery"
+   ],
+   "accept": "S3 and S22 in p8b scenarios (Quin's harness) hold the invariant that every trunk commit is recorded, where today a landing replays a commit as a three-way merge whose content was never verified or recorded; a planted unverified merge is refused or re-verified and recorded, quoted"
   }
  ]
 }
