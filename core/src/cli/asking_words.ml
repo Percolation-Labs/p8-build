@@ -41,6 +41,13 @@ let refusal seen ~now ((h : Lease.hold), left) =
   sprintf "occupied: %s is held by %s on card %s, %s.%s %s %s" (thing_words h.thing) h.holder h.card (ago seen ~now h)
     (stepped seen ~now h) (rule h.thing) (runs ~now left)
 
+let waited_for ((h : Lease.hold), _) = match h.thing with Lease.File p -> p | Lease.Contract _ -> h.card
+
+let wait_offer (a : ask) held =
+  match List.sort_uniq compare (List.map waited_for held) with
+  | [] -> None
+  | things -> Some (sprintf "Or wait, woken as soon as it frees, in the order asked: p8 wait %s %s --agent %s" a.card (String.concat " " things) a.agent)
+
 let back (a : ask) (seen : Lease.seen) ~now ~term (h : Lease.hold) outcome : Card_types.handback =
   let quiet = Option.map (fun t -> (now -. t) /. 60.) (Lease.last_heard seen ~holder:h.holder ~card:h.card) in
   let flash = List.find_opt (fun (f : Flash_types.flash) -> f.agent = h.holder && f.card = h.card) seen.flashes in

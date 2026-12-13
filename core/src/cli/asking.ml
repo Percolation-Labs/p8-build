@@ -108,6 +108,7 @@ let refuse (p : Project.t) a seen ~now held =
   List.iter (fun x -> print_endline (refusal seen ~now x)) held;
   Ground.written_on ground;
   print_endline (sprintf "nothing was taken. Ask for what you need in it: p8 need <path> --agent %s --why \"...\"" a.agent);
+  Option.iter print_endline (Asking_words.wait_offer a held);
   3
 
 let held_by (c : Card_types.card) = match c.status with Doing -> c.owner | Open | Waiting | Done | Parked -> None

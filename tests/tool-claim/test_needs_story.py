@@ -1,10 +1,12 @@
 # covers: tool-claim, tool-record
-"""Stories of needs: read by file, taken by one taker, one at a time or all at once, and closed by the line that answers them."""
+"""Stories of needs: read by file, taken by one taker, one at a time or all at once, and closed by the line that answers them.
+And the other answer to a refusal, a wait (ADR M9): woken on the release, in the order refused."""
 import json, os, subprocess, sys, time
 
-from story_kit import ENV, P8, designed, more, p8, put, run
+from story_kit import ENV, P8, designed, git, more, p8, put, run
 
 FILE = "demo/orders/interface.py"
+HELD = "demo/store/_impl/__init__.py"
 
 
 def words_only(a: str, text: str) -> None:
@@ -102,7 +104,8 @@ def unfiled(a: str, b: str) -> None:
 
 def test_needs_on_a_file_are_taken_once_and_closed_by_an_answer(tmp_path):
     """NEED-1: every need on a file is taken in one step by exactly one taker, and a card is opened for the owning module nobody holds.
-    Merged with NEED-2 through NEED-5: each follows a need from asked to answered, including one with no file."""
+    Merged with NEED-2 through NEED-5: each follows a need from asked to answered, including one with no file, and
+    with WAIT-2, the other answer to a refusal."""
     a, b = asked(tmp_path)
     listed = p8(b, "needs")
     assert "%s: module contracts, nobody holds it" % FILE in listed and "(no file named): in no module" in listed
@@ -125,3 +128,33 @@ def test_needs_on_a_file_are_taken_once_and_closed_by_an_answer(tmp_path):
     apart(a)
     assert "[needs 4, answered 3]" in p8(a, "board")
     unfiled(a, b)
+    a_waiter_wakes_on_the_release(tmp_path)
+
+
+def a_waiter_wakes_on_the_release(tmp_path) -> None:
+    """WAIT-2, part of the first needs story, since a wait is the other answer to a refusal: a refused open offers p8 wait; p8 wait wakes within seconds of the holder's release on another clone,
+    watching origin's board ref, while a later waiter is told who was refused first."""
+    a = designed(os.path.join(str(tmp_path), "w"), "store,orders,api", origin=True)
+    p8(a, "init-board")
+    p8(a, "claim", "store", "--agent", "Ada"); p8(a, "open", "store", HELD, "--agent", "Ada")
+    b, c = (os.path.join(str(tmp_path), "w", n) for n in ("b", "c"))
+    for clone in (b, c):
+        git(os.path.dirname(clone), "clone", "-q", "origin.git", clone)
+    p8(b, "claim", "orders", "--agent", "Bram"); p8(c, "claim", "api", "--agent", "Cy")
+    refused = run(b, "open", "orders", HELD, "--agent", "Bram")
+    assert refused.returncode == 3 and "Or wait, woken as soon as it frees, in the order asked: p8 wait orders %s --agent Bram" % HELD in refused.stdout
+    assert run(c, "open", "api", HELD, "--agent", "Cy").returncode == 3  # Cy is refused after Bram
+    looked = run(b, "wait", "orders", HELD, "--agent", "Bram", "--look")
+    assert looked.returncode == 3 and "%s is held by Ada on card store" % HELD in looked.stdout
+    waiting = subprocess.Popen([sys.executable, P8, "wait", "orders", HELD, "--agent", "Bram", "--every", "0.5"],
+                               cwd=b, env=ENV, stdout=subprocess.PIPE, text=True)
+    time.sleep(1)
+    p8(a, "drop", "store", HELD, "--agent", "Ada")  # the release, on another clone
+    released = time.time()
+    out, _ = waiting.communicate(timeout=60)
+    assert waiting.returncode == 0 and out.startswith("free: %s" % HELD)
+    assert time.time() - released < 15  # woken by the board moving, not by the end of Ada's lease
+    cy = run(c, "wait", "api", HELD, "--agent", "Cy", "--look")  # free now, but Bram was refused it first
+    assert cy.returncode == 3 and "%s is free, and Bram was refused it first" % HELD in cy.stdout
+    p8(b, "open", "orders", HELD, "--agent", "Bram")
+    assert "held by Bram on card orders" in run(c, "wait", "api", HELD, "--agent", "Cy", "--look").stdout
