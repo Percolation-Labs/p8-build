@@ -8,7 +8,8 @@ from story_kit import ENV, P8, designed, git, p8
 
 def test_two_devices_share_one_board(tmp_path):
     """STORY-3: two clones see the same board through origin, and a card claimed on both goes to one of them.
-    With SYNC-1, a command whose connection to origin died gives it up once, goes on with the local board, and the next sync sends what it made.
+    With SYNC-3, a command whose write origin does not take (a dead connection, a hook that declines) gives origin up once, exits non-zero naming
+    the events only this clone's board holds, and the next command that reaches origin delivers them.
     With SYNC-2, a command fetches origin once, and its push of the board runs no push hook of p8's and no maintenance, while the guard still holds main."""
     a, origin, b = designed(tmp_path, "store,orders", origin=True), str(tmp_path / "origin.git"), str(tmp_path / "b")
     p8(a, "sync")
@@ -19,7 +20,7 @@ def test_two_devices_share_one_board(tmp_path):
         r = subprocess.run([sys.executable, P8, "claim", "store", "--agent", who], cwd=where, env=offline, capture_output=True, text=True)
         assert r.returncode == 0, r.stdout + r.stderr
     p8(a, "sync")
-    assert "dropped" in p8(b, "sync")  # the second claim to reach origin loses and is told so
+    assert "dropped" in p8(b, "sync", ok=False)  # the second claim to reach origin loses, is told so, and the sync fails
     board = p8(b, "board")
     assert "Ada" in board and "Bram" not in board
     assert "occupied by Ada" in p8(b, "claim", "store", "--agent", "Bram", ok=False)
@@ -29,14 +30,22 @@ def test_two_devices_share_one_board(tmp_path):
         git(a, "remote", "set-url", "origin", "http://127.0.0.1:%d/origin.git" % dead.getsockname()[1])
         r = subprocess.run([sys.executable, P8, "need", "demo/orders/interface.py", "--agent", "Ada", "--why", "a count of rows"], cwd=a,
                            env=dict(ENV, GIT_HTTP_LOW_SPEED_TIME="1"), capture_output=True, text=True, timeout=20)
-        assert r.returncode == 0 and "could not reach origin, working on the local board" in r.stdout, r.stdout + r.stderr
+        assert r.returncode != 0 and "Only this clone's board holds" in r.stderr and "demo/orders/interface.py" in r.stderr, r.stdout + r.stderr
+        assert "logged" not in r.stdout  # a write origin does not hold is never reported as done
         dead.settimeout(0.2)
         dead.accept()[0].close()
         with pytest.raises(TimeoutError):
             dead.accept()  # what else the command would ask origin did not wait again
     git(a, "remote", "set-url", "origin", origin)
-    p8(a, "sync")
+    hook = tmp_path / "origin.git" / "hooks" / "pre-receive"
+    hook.write_text("#!/bin/sh\nexit 1\n")
+    hook.chmod(0o755)
+    r = subprocess.run([sys.executable, P8, "say", "note", "--agent", "Ada", "--text", "declined"], cwd=a, env=ENV, capture_output=True, text=True)
+    assert r.returncode != 0 and "origin did not take the board's push" in r.stderr and "declined" in r.stderr, r.stdout + r.stderr
+    hook.unlink()
+    p8(a, "sync")  # the next command delivers what was left on this clone's board, oldest first
     assert "a count of rows" in p8(b, "needs")
+    assert "declined" in p8(b, "hear", "--last", "3")
     p8(a, "guard")
     trace = tmp_path / "starts"
     r = subprocess.run([sys.executable, P8, "say", "note", "--agent", "Ada", "--text", "one fetch"], cwd=a, env=dict(ENV, GIT_TRACE=str(trace)),
