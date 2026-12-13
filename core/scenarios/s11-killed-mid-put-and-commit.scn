@@ -1,6 +1,6 @@
 # S11: an agent killed mid-put, another mid-commit. Liveness (M6): their leases free in minutes, and the put files are kept, not orphaned.
 scenario S11 an agent killed mid-put and one mid-commit
-core
+tier push
 modules store,orders
 card c-a store
 card c-b orders

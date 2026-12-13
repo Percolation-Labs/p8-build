@@ -1,6 +1,6 @@
 # S13: eight agents commit in the same minute. Parallel verify (M7): no queue behind one verify.
 scenario S13 eight agents commit in the same minute
-core
+tier trunk
 modules m0,m1,m2,m3,m4,m5,m6,m7
 card c-0 m0
 text v0

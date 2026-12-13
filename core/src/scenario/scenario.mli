@@ -6,7 +6,7 @@
 
     {v
     scenario S1 two agents, disjoint modules
-    core
+    tier push
     modules store,orders
     card c-store store
     text store-v1
@@ -59,6 +59,11 @@ type expectation =
   | Refused_at_most of { agent : string; times : int }
   | Blocked_at_most of { agent : string; seconds : float }
 
+type tier =
+  | Push  (** run before every push, in parallel and on virtual time: the cheapest scenarios that guard the most *)
+  | Trunk  (** run by every trunk build, with the push tier *)
+  | Nightly  (** run nightly and for every release only, with the others; a scenario that names no tier *)
+
 type clock =
   | Virtual  (** the run keeps a virtual now in P8_CLOCK and jumps over idle time *)
   | Real
@@ -68,7 +73,7 @@ type clock =
 type t = {
   id : string;
   title : string;
-  core : bool;  (** one of the core set that every trunk build runs *)
+  tier : tier;  (** where it runs: before a push, on the trunk, or nightly *)
   clock : clock;
   modules : string list;  (** the modules of the scratch project *)
   arrows : (string * string) list;

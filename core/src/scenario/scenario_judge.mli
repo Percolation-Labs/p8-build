@@ -37,6 +37,7 @@ type t = {
   title : string;
   clock : Scenario.clock;
   real_seconds : float;
+  cpu_seconds : float;  (** processor seconds of the whole scenario: founding, run, facts, and every command it started *)
   scenario_seconds : float;
   timed_out : bool;
   agents : agent list;
@@ -49,8 +50,8 @@ type t = {
   expectations : (string * bool) list;  (** each expectation of the scenario, and whether it was met *)
 }
 
-val judge : Scenario.t -> Scenario_run.t -> Scenario_facts.t -> blobs:(Scenario_agent.write * string) list -> t
-(** [blobs] gives each write the blob name of its text. *)
+val judge : Scenario.t -> Scenario_run.t -> Scenario_facts.t -> blobs:(Scenario_agent.write * string) list -> cpu:float -> t
+(** [blobs] gives each write the blob name of its text; [cpu] is the processor seconds the scenario cost. *)
 
 val failed : t -> string list
 (** The invariants that did not hold, each with its first detail. *)

@@ -26,6 +26,7 @@ type t = {
   title : string;
   clock : Scenario.clock;
   real_seconds : float;
+  cpu_seconds : float;
   scenario_seconds : float;
   timed_out : bool;
   agents : agent list;
@@ -174,12 +175,12 @@ let orphaned (run : R.t) (f : F.t) =
 
 let escapes (f : F.t) = match f.build with Green -> 0 | Red [] -> 1 | Red ls -> List.length ls
 
-let judge (s : Scenario.t) (run : R.t) (f : F.t) ~blobs =
+let judge (s : Scenario.t) (run : R.t) (f : F.t) ~blobs ~cpu =
   let agents = List.map (agent run f) run.agents in
   let invariants = invariants run f blobs in
   let count n = List.length (List.concat_map (fun (i : invariant) -> if i.name = n then i.detail else []) invariants) in
   let last_land = List.fold_left (fun m (a : A.t) -> match a.landed with t :: _ -> Float.max m t | [] -> m) run.start run.agents in
-  { id = s.id; title = s.title; clock = s.clock; real_seconds = run.real_seconds; scenario_seconds = run.finish -. run.start; timed_out = run.timed_out;
+  { id = s.id; title = s.title; clock = s.clock; real_seconds = run.real_seconds; cpu_seconds = cpu; scenario_seconds = run.finish -. run.start; timed_out = run.timed_out;
     agents; escapes = escapes f; first_named = (if escapes f > 0 then Some (f.built_at -. last_land) else None); orphaned = orphaned run f;
     lost = count "no lost work"; stolen = count "no stolen live lease"; invariants;
     expectations = List.map (fun e -> (Scenario.expectation_text e, met agents f e)) s.expects }
@@ -197,15 +198,15 @@ let agent_json (a : agent) =
 
 let to_json t =
   `Assoc [ ("scenario", `String t.id); ("title", `String t.title); ("clock", `String (match t.clock with Virtual -> "virtual" | Real -> "real"));
-           ("real_s", num t.real_seconds); ("scenario_s", num t.scenario_seconds); ("timed_out", `Bool t.timed_out);
+           ("real_s", num t.real_seconds); ("cpu_s", num t.cpu_seconds); ("scenario_s", num t.scenario_seconds); ("timed_out", `Bool t.timed_out);
            ("agents", `List (List.map agent_json t.agents)); ("escapes", `Int t.escapes); ("first_named_s", num_opt t.first_named);
            ("orphaned_files", `Int t.orphaned); ("lost_work", `Int t.lost); ("stolen_live_leases", `Int t.stolen);
            ("invariants", `List (List.map (fun (i : invariant) -> `Assoc [ ("name", `String i.name); ("held", `Bool i.held); ("detail", `List (List.map (fun d -> `String d) i.detail)) ]) t.invariants));
            ("expectations", `List (List.map (fun (e, m) -> `Assoc [ ("expect", `String e); ("met", `Bool m) ]) t.expectations)) ]
 
 let header =
-  "| # | scenario | to land (s, max) | blocked (s) | idle (s) | refusals | landed | escapes | orphaned | lost | stolen | board rounds (mean/max) | invariants | target met | real s |\n"
-  ^ "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"
+  "| # | scenario | to land (s, max) | blocked (s) | idle (s) | refusals | landed | escapes | orphaned | lost | stolen | board rounds (mean/max) | invariants | target met | real s | cpu s |\n"
+  ^ "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"
 
 let row t =
   let sum f = List.fold_left (fun m a -> m +. f a) 0. t.agents and isum f = List.fold_left (fun m a -> m + f a) 0 t.agents in
@@ -213,6 +214,6 @@ let row t =
   let met = List.length (List.filter snd t.expectations) in
   let writes = isum (fun a -> a.board_writes) and worst = List.fold_left (fun m a -> max m a.rounds_max) 0 t.agents in
   let mean = if writes = 0 then 0. else sum (fun a -> a.rounds_mean *. float a.board_writes) /. float writes in
-  Printf.sprintf "| %s | %s | %.0f | %.0f | %.0f | %d | %d | %d | %d | %d | %d | %.1f/%d | %s | %d/%d | %.1f |" t.id t.title to_land (sum (fun a -> a.blocked))
+  Printf.sprintf "| %s | %s | %.0f | %.0f | %.0f | %d | %d | %d | %d | %d | %d | %.1f/%d | %s | %d/%d | %.1f | %.1f |" t.id t.title to_land (sum (fun a -> a.blocked))
     (sum (fun a -> a.idle)) (isum (fun a -> a.refusals)) (isum (fun a -> a.landed)) t.escapes t.orphaned t.lost t.stolen mean worst
-    (match failed t with [] -> "hold" | fs -> "FAIL " ^ String.concat "; " fs) met (List.length t.expectations) t.real_seconds
+    (match failed t with [] -> "hold" | fs -> "FAIL " ^ String.concat "; " fs) met (List.length t.expectations) t.real_seconds t.cpu_seconds

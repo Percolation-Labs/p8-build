@@ -1,6 +1,6 @@
 # S1: two agents on disjoint modules. The base case: nobody waits.
 scenario S1 two agents, disjoint modules
-core
+tier push
 modules store,orders
 card c-store store
 card c-orders orders

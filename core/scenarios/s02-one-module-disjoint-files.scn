@@ -1,7 +1,7 @@
 # S2: two agents in one module, on disjoint files. File leases (M1) should let both work at once.
 # Today a card holds its whole module, so the second claim is refused until the first card is done.
 scenario S2 one module, disjoint files
-core
+tier push
 modules store
 card c-a store
 card c-b store

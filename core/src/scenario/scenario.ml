@@ -32,12 +32,13 @@ type expectation =
   | Refused_at_most of { agent : string; times : int }
   | Blocked_at_most of { agent : string; seconds : float }
 
+type tier = Push | Trunk | Nightly
 type clock = Virtual | Real
 
 type t = {
   id : string;
   title : string;
-  core : bool;
+  tier : tier;
   clock : clock;
   modules : string list;
   arrows : (string * string) list;
@@ -123,12 +124,13 @@ let expectation texts n = function
 
 let commas w = List.filter (( <> ) "") (String.split_on_char ',' w)
 
-let empty = { id = ""; title = ""; core = false; clock = Virtual; modules = []; arrows = []; settings = []; cards = []; files = []; steps = []; expects = [] }
+let empty = { id = ""; title = ""; tier = Nightly; clock = Virtual; modules = []; arrows = []; settings = []; cards = []; files = []; steps = []; expects = [] }
 
 (* One line of the header, added to what was read so far. Lists are kept newest first. *)
 let header texts s n = function
   | "scenario" :: id :: title -> Ok { s with id; title = String.concat " " title }
-  | [ "core" ] -> Ok { s with core = true }
+  | [ "tier"; "push" ] -> Ok { s with tier = Push }
+  | [ "tier"; "trunk" ] -> Ok { s with tier = Trunk }
   | [ "clock"; "real" ] -> Ok { s with clock = Real }
   | [ "modules"; ms ] -> Ok { s with modules = commas ms }
   | [ "arrow"; a; b ] -> Ok { s with arrows = (a, b) :: s.arrows }
