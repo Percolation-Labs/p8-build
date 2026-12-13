@@ -67,26 +67,6 @@
    "worked": 18.3
   },
   {
-   "agent": "Nell",
-   "card": "install-without-a-version",
-   "claimed": 1797165265.186,
-   "last_sign_minutes_ago": 0.0,
-   "machine": 3.6,
-   "minutes_in_hand": 10.5,
-   "minutes_left": null,
-   "module": "ci",
-   "note": "release flow passes on a bare origin with a stub host; acceptance next",
-   "of": 5,
-   "reason": "its need on docs/hosts/github.md is unanswered",
-   "staffed": 1050.6,
-   "state": "blocked",
-   "step": 3,
-   "surface": [
-    "ci"
-   ],
-   "worked": 6.9
-  },
-  {
    "agent": "Uri",
    "card": "put-asks-the-lease",
    "claimed": 1797164600.253,
@@ -131,16 +111,26 @@
     "tool"
    ],
    "worked": 7.9
+  },
+  {
+   "agent": "Nell",
+   "card": "install-without-a-version",
+   "machine": 3.6,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 10.5,
+   "staffed": 1050.6,
+   "state": "finished",
+   "worked": 6.9
   }
  ],
  "faults": [
   "fault line: the card board-reads-as-types has been in the hands of Tess for 25 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card caps-judge-ocaml has been in the hands of Cal for 18 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card git-speaks-types has been in the hands of Gil for 18 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card install-without-a-version has been in the hands of Nell for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card put-asks-the-lease has been in the hands of Uri for 21 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card where-the-macos-minutes-go is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 1258 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 855 minutes, past the 10 of flow.card_minutes. Asked by Tam. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/rules.json, in the module process, which nobody holds, unclaimed for 1154 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pim. Take it: p8 take .p8/rules.json --agent <you>",
@@ -191,7 +181,8 @@
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
-  "the-tool-judges-its-own-modules"
+  "the-tool-judges-its-own-modules",
+  "where-the-macos-minutes-go"
  ],
  "processors": 10,
  "project": "p8-build",
@@ -265,10 +256,10 @@
     "install-without-a-version"
    ],
    "last_sign_minutes_ago": 0.0,
-   "reason": "its need on docs/hosts/github.md is unanswered",
+   "reason": null,
    "role": "builder",
    "started": 1797165132.387,
-   "state": "blocked"
+   "state": "finished"
   },
   {
    "agent": "Rook",
@@ -337,6 +328,6 @@
   "Toby",
   "Uri"
  ],
- "written": 1797165894.5,
+ "written": 1797165894.6,
  "written_at": "2026-12-13 12:44:54 UTC"
 }
