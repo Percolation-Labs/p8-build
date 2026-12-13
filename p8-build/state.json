@@ -18,7 +18,7 @@
    "surface": [
     "board"
    ],
-   "worked": 11.1
+   "worked": 11.2
   },
   {
    "agent": "Cal",
@@ -46,7 +46,7 @@
    "claimed": 1797164797.342,
    "last_sign_minutes_ago": 2.2,
    "machine": 0.0,
-   "minutes_in_hand": 5.5,
+   "minutes_in_hand": 5.6,
    "minutes_left": null,
    "module": "git",
    "note": "kind variant: git + callers lease, watch, book, db, site",
@@ -64,7 +64,7 @@
     "site",
     "decisions"
    ],
-   "worked": 5.5
+   "worked": 5.6
   },
   {
    "agent": "Uri",
@@ -72,7 +72,7 @@
    "claimed": 1797164600.253,
    "last_sign_minutes_ago": 1.3,
    "machine": 0.0,
-   "minutes_in_hand": 8.8,
+   "minutes_in_hand": 8.9,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "stories pass with and without the core; acceptance by hand running, waiting out Ada's one-minute lease",
@@ -85,13 +85,13 @@
     "tool-delivery",
     "cli"
    ],
-   "worked": 8.8
+   "worked": 8.9
   },
   {
    "agent": "Toby",
    "card": "mac-acceptance",
    "machine": 2.4,
-   "minutes_ago": 0.6,
+   "minutes_ago": 0.7,
    "minutes_in_hand": 1.2,
    "staffed": 1137.7,
    "state": "finished",
@@ -130,7 +130,7 @@
   "fault line: 1 need on tools/p8lib/check/__init__.py, held by Cal on card caps-judge-ocaml, unclaimed for 804 minutes, past the 10 of flow.card_minutes. Asked by Noa. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 1054 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 798 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 815 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/cli/__init__.py, in the module tool-cli, which nobody holds, unclaimed for 816 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take tools/p8lib/cli/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/__init__.py, held by Uri on card put-asks-the-lease, unclaimed for 959 minutes, past the 10 of flow.card_minutes. Asked by Rook, trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/drawing.py, held by Uri on card put-asks-the-lease, unclaimed for 88 minutes, past the 10 of flow.card_minutes. Asked by Lars. Take it: p8 take tools/p8lib/delivery/drawing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, held by Uri on card put-asks-the-lease, unclaimed for 837 minutes, past the 10 of flow.card_minutes. Asked by quality. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
@@ -141,7 +141,7 @@
  ],
  "needs_unclaimed": {
   "count": 56,
-  "oldest_minutes": 1246.0
+  "oldest_minutes": 1246.1
  },
  "open_unheld": [
   "a-default-matches-its-skill",
@@ -186,10 +186,21 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": -0.0,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
+   "state": "working"
+  },
+  {
+   "agent": "Nell",
+   "aliases": [],
+   "at": "local",
+   "cards": [],
+   "last_sign_minutes_ago": -0.0,
+   "reason": null,
+   "role": "builder",
+   "started": 1797165132.387,
    "state": "working"
   },
   {
@@ -197,7 +208,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -223,7 +234,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -266,11 +277,12 @@
   "Cal",
   "Gil",
   "Milo",
+  "Nell",
   "Rook",
   "Tess",
   "Toby",
   "Uri"
  ],
- "written": 1797165129.9,
- "written_at": "2026-12-13 12:32:09 UTC"
+ "written": 1797165132.4,
+ "written_at": "2026-12-13 12:32:12 UTC"
 }
