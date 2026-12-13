@@ -63,7 +63,7 @@
   "fault line: 1 need on core/src/board/board.mli, in the module board, which nobody holds, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Lin. Take it: p8 take core/src/board/board.mli --agent <you>",
   "fault line: 1 need on core/src/book/book.ml, in the module book, which nobody holds, unclaimed for 63 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/book/book.ml --agent <you>",
   "fault line: 1 need on core/src/clause/clause.ml, in the module clause, which nobody holds, unclaimed for 63 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/clause/clause.ml --agent <you>",
-  "fault line: 1 need on core/src/cli/cli.ml, in the module cli, which nobody holds, unclaimed for 62 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/cli/cli.ml --agent <you>",
+  "fault line: 1 need on core/src/cli/cli.ml, in the module cli, which nobody holds, unclaimed for 63 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/cli/cli.ml --agent <you>",
   "fault line: 2 needs on core/src/contract/contract.ml, in the module contract, which nobody holds, unclaimed for 63 minutes, past the 10 of flow.card_minutes. Asked by Kai, Vee. Take it: p8 take core/src/contract/contract.ml --agent <you>",
   "fault line: 1 need on core/src/db/db.ml, in the module db, which nobody holds, unclaimed for 63 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/db/db.ml --agent <you>",
   "fault line: 1 need on core/src/decisions/decisions.ml, in the module decisions, which nobody holds, unclaimed for 63 minutes, past the 10 of flow.card_minutes. Asked by Vee. Take it: p8 take core/src/decisions/decisions.ml --agent <you>",
@@ -104,11 +104,11 @@
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by Kai. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/settings/__init__.py, held by Ash on card luck-with-a-watchdog, unclaimed for 30 minutes, past the 10 of flow.card_minutes. Asked by Kai, Lin. Take it: p8 take tools/p8lib/settings/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 857 minutes, past the 10 of flow.card_minutes. Asked by Vera. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: 4 agents are working and this machine can serve 2. Every wall-clock figure is 4/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 70,
-  "oldest_minutes": 903.9
+  "oldest_minutes": 904.0
  },
  "open_unheld": [
   "core-writes-the-global-types",
@@ -198,6 +198,17 @@
    "state": "finished"
   },
   {
+   "agent": "Rho",
+   "aliases": [],
+   "at": "cloud",
+   "cards": [],
+   "last_sign_minutes_ago": 0.0,
+   "reason": null,
+   "role": "builder",
+   "started": 1797168480.399,
+   "state": "working"
+  },
+  {
    "agent": "Rook",
    "aliases": [],
    "at": "cloud",
@@ -241,10 +252,11 @@
  },
  "working": [
   "Ash",
+  "Rho",
   "Rook",
   "Sky",
   "Toby"
  ],
- "written": 1797168478.4,
- "written_at": "2026-12-13 13:27:58 UTC"
+ "written": 1797168480.4,
+ "written_at": "2026-12-13 13:28:00 UTC"
 }
