@@ -104,7 +104,8 @@ def quiet_on_another_clone(tmp_path) -> None:
     """LEASE-4, part of the one-holder story: an extend asks for a module through the same decision as a claim, so a
     holder silent past flow.lease_minutes gives it up to an extend on another clone at once, and a holder still heard
     from keeps it. Where the core came with the tool it also closes the silent card whose work is in (CLI-2) and says
-    when a running lease runs out (CLI-3)."""
+    when a running lease runs out (CLI-3). With LEASE-7, the holder whose card was taken is told so on its next command
+    on that card, and to whom."""
     a = designed(os.path.join(str(tmp_path), "two"), "store,orders,api", origin=True)
     p8(a, "set", "flow.lease_minutes", "1")
     git(a, "commit", "-q", "-am", "a lease of one minute"); git(a, "push", "-q", "--no-verify", "origin", "main")
@@ -127,3 +128,5 @@ def quiet_on_another_clone(tmp_path) -> None:
     p8(a, "sync")
     for clone in (a, b):
         assert ("store              done   Ada" if core else "store              open   -") in p8(clone, "board", "--all")
+    r = run(a, "try", "store", "--agent", "Ada", "--", "true")  # Ada comes back to the card it no longer holds
+    assert r.returncode == 3 and "p8: your card store was" in r.stdout and "for Bram: " in r.stdout and "no copy to lose" in r.stdout

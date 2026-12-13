@@ -15,6 +15,7 @@ from p8lib.claim.board import cmd_board, cmd_init_board
 from p8lib.claim.cutting import cmd_cut
 from p8lib.claim.parking import cmd_park, cmd_roadmap, hand_back
 from p8lib.claim.taking import cmd_needs, cmd_take
+from p8lib.claim.working import at_work
 from p8lib.delivery import cmd_find_break, cmd_guard, cmd_pr, cmd_verify
 from p8lib.delivery.following import cmd_follow
 from p8lib.delivery.scratch import cmd_drop, cmd_open, cmd_put
@@ -83,7 +84,7 @@ def bus_commands() -> list[Command]:
     return [
         ("say", cmd_say, [("kind", {}), A, ("--text", {"default": ""}), ("--to", {"default": None}), ("--card", {"default": None}), ("fields", {"nargs": "*"})]),
         ("hear", cmd_hear, [("--kind", {"default": None}), ("--to", {"default": None}), ("--last", {"type": int, "default": 20})]),
-        ("progress", cmd_progress, [("card", {}), A, ("--step", {"type": int, "required": True}), ("--of", {"type": int, "required": True}), ("--note", {"default": ""})]),
+        ("progress", cmd_progress, [("card", {}), A, ("--step", {"type": int, "required": True}), ("--of", {"type": int, "required": True}), ("--note", {"default": ""}), ("--minutes", {"type": int, "default": None})]),
         ("roster", cmd_roster, [("--agent", {"default": None}), ("--role", {"choices": ROLES, "default": None}), ("--at", {"default": None}), ("--was", {"default": None})]),
     ]
 
@@ -119,6 +120,7 @@ def main() -> None:
     a.command = argv[cut + 1:]
     before = tip()
     try:
+        at_work(a)  # every command on a card is a sign of its holder, and tells one whose card was taken
         a.fn(a)
     finally:
         if tip() not in (before, tip(REMOTE)):  # the command left an event origin lacks: it is pushed here, whatever the
