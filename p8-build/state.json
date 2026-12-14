@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Toby",
-   "card": "a-put-keeps-the-mode",
-   "claimed": 1797288158.811,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.0,
-   "last_words": "Toby: if p8 stopped in the container with Invalid argument on .git/p8/tool/trunk, run the command again. p8c.sh now runs the tool of the shared folder until Kit has taken that symlink out, so a put of tools/ acts on everybody again for a while: put only what starts.",
-   "machine": 1.4,
-   "minutes_in_hand": 4.1,
-   "minutes_left": null,
-   "module": "tool-delivery",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.1,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "tool-delivery"
-   ],
-   "worked": 2.7
-  },
-  {
    "agent": "Nim",
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
@@ -75,7 +53,7 @@
    "last_sign_minutes_ago": 0.7,
    "last_words": null,
    "machine": 0.0,
-   "minutes_in_hand": 2.1,
+   "minutes_in_hand": 2.2,
    "minutes_left": null,
    "module": "site",
    "note": "",
@@ -95,7 +73,7 @@
     "skills",
     "tool"
    ],
-   "worked": 2.1
+   "worked": 2.2
   },
   {
    "agent": "Remy",
@@ -105,7 +83,7 @@
    "last_sign_minutes_ago": 0.9,
    "last_words": "step 3 of 5, core judges all of p8 check, tested on three projects; waiting for four files Milo2 holds, running the suite meanwhile",
    "machine": 0.0,
-   "minutes_in_hand": 2.0,
+   "minutes_in_hand": 2.1,
    "minutes_left": null,
    "module": "contract",
    "note": "core judges all of p8 check, tested on three projects; waiting for four files Milo2 holds, running the suite meanwhile",
@@ -121,7 +99,7 @@
     "core",
     "process"
    ],
-   "worked": 2.0
+   "worked": 2.1
   },
   {
    "agent": "Milo2",
@@ -171,6 +149,16 @@
     "tool-gitio"
    ],
    "worked": 0.6
+  },
+  {
+   "agent": "Toby",
+   "card": "a-put-keeps-the-mode",
+   "machine": 1.4,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 4.1,
+   "staffed": 0.1,
+   "state": "finished",
+   "worked": 2.7
   }
  ],
  "faults": [
@@ -180,7 +168,7 @@
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1505 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, where card no-build-plants-faults (Milo2) works, unclaimed for 1594 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, which nobody holds, unclaimed for 142 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
-  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card a-put-keeps-the-mode (Toby) works, unclaimed for 1316 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
+  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1316 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 1717 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 1477 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 3108 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
@@ -188,9 +176,9 @@
   "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, which nobody holds, unclaimed for 1565 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 170 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, which nobody holds, unclaimed for 1717 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, where card a-put-keeps-the-mode (Toby) works, unclaimed for 174 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card a-put-keeps-the-mode (Toby) works, unclaimed for 1578 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card a-put-keeps-the-mode (Toby) works, unclaimed for 1652 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, which nobody holds, unclaimed for 174 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1578 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1652 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, leased by Kit on card the-trunks-tool-needs-no-link, unclaimed for 1739 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1446 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1764 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
@@ -237,7 +225,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2007.2,
+   "last_sign_minutes_ago": 2007.3,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -276,7 +264,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2033.7,
+   "last_sign_minutes_ago": 2033.8,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -379,7 +367,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2009.8,
+   "last_sign_minutes_ago": 2009.9,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -465,9 +453,7 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [
-    "a-put-keeps-the-mode"
-   ],
+   "cards": [],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
@@ -543,6 +529,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797288405.8,
- "written_at": "2026-12-14 22:46:45 UTC"
+ "written": 1797288406.4,
+ "written_at": "2026-12-14 22:46:46 UTC"
 }
