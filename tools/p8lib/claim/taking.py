@@ -141,6 +141,16 @@ def held_by_me(a: Args, free: list[Need]) -> bool:
     now = taken_on(a.path)[1]
     return all(now.get(n.key, {}).get("by") == a.agent for n in free)
 
+def said_of(a: Args, free: list[Need]) -> dict[str, Json]:
+    """What the record says of a take that attaches its needs to no card. The event take names a card, and a p8 up to
+    0.0.19 reads no board that holds one without, so this is a note, as a closed need is: to the agent that asked, when
+    it is one. Who took what stands in the file of the needs either way."""
+    asked = sorted({n.agent for n in free})
+    words = "; ".join("%s (%s)" % (n.id, n.why if len(n.why) <= 100 else n.why[:97] + "...") for n in free)
+    to = {"to": asked[0]} if len(asked) == 1 else {}
+    return {"text": "took %s on %s, asked by %s, with no card: an Answers line in a commit of %s closes it" % (
+        words, a.path or NO_PATH, ", ".join(asked), a.agent), **to}
+
 def put(a: Args, sha: str | None, held: Taken, free: list[Need], cid: str | None, opened: Card | None) -> bool:
     """Write the take on the board with the card it opens, as one message. It loses if the needs on this path were
     taken meanwhile or the card was opened meanwhile."""
@@ -150,6 +160,8 @@ def put(a: Args, sha: str | None, held: Taken, free: list[Need], cid: str | None
     if opened and new:
         files[new] = blob(opened)
     unmoved: Callable[[str | None], bool] = lambda t: blob_at(t, needs_file(a.path)) == sha and (new is None or blob_at(t, new) is None)
+    if cid is None:
+        return record("note", _files=files, _guard=unmoved, agent=a.agent, **said_of(a, free))
     return record("take", _files=files, _guard=unmoved, agent=a.agent, path=a.path, card=cid, needs=len(free), opened=bool(opened))
 
 def requested(a: Args) -> list[Need]:
