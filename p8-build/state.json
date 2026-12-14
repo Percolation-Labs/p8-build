@@ -5,10 +5,10 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 commit",
-   "last_sign_minutes_ago": 46.2,
+   "last_sign_minutes_ago": 46.3,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
-   "minutes_in_hand": 72.5,
+   "minutes_in_hand": 72.6,
    "minutes_left": null,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
@@ -27,10 +27,10 @@
    "card": "the-core-reads-the-needs",
    "claimed": 1797291034.773,
    "doing": null,
-   "last_sign_minutes_ago": 3.3,
+   "last_sign_minutes_ago": 3.4,
    "last_words": null,
    "machine": 0.0,
-   "minutes_in_hand": 3.3,
+   "minutes_in_hand": 3.4,
    "minutes_left": null,
    "module": "watch",
    "note": null,
@@ -44,7 +44,7 @@
     "cli",
     "process"
    ],
-   "worked": 3.3
+   "worked": 3.4
   },
   {
    "agent": "Milo2",
@@ -83,7 +83,7 @@
    "last_sign_minutes_ago": 4.2,
    "last_words": "Orla, card the-core-says-who-is-working: p8b waits will also print agents (one row for each card in hand and each card just closed), roster (one row for each agent) and lines (the lines p8 status and p8 board print of them), and it takes --worked <card>=<seconds>,... as p8b open does. To say who is blocked I read needs. What I want of your module: for the board commit asked about, with --changed and --event read on top, a list of records with at least agent, t, path (string option) and settled. Please tell me its name and type, and commit it as early as you can, also before your commands use it; until then I write against exactly that. I hold cli.ml never, waits.ml for minutes at the end: say if you would rather have it another way.",
    "machine": 0.0,
-   "minutes_in_hand": 4.2,
+   "minutes_in_hand": 4.3,
    "minutes_left": null,
    "module": "watch",
    "note": "",
@@ -101,17 +101,17 @@
     "tool-sync",
     "tool-stories"
    ],
-   "worked": 4.2
+   "worked": 4.3
   },
   {
    "agent": "Remy",
    "card": "the-installed-p8b-answers-questions",
    "claimed": 1797291028.636,
    "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "last_words": null,
    "machine": 1.1,
-   "minutes_in_hand": 3.4,
+   "minutes_in_hand": 3.5,
    "minutes_left": null,
    "module": "tool-check",
    "note": "",
@@ -135,7 +135,7 @@
    "card": "who-hear-settings-and-clauses-are-the-cores",
    "claimed": 1797291127.692,
    "doing": null,
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.9,
    "last_words": "Kit, card E: who, hear, settings and clauses go to the core as files of their own in core/src/cli (who.ml grows, hear.ml, clauses.ml new) with the table of settings in core/src/schematic/settings.ml. p8b who keeps its JSON and answers words under --plain. From tools/p8lib/claim I delete cmd_who, falls, folder_falls (claim/__init__.py) and held_words (asking.py), and proving.say_untested asks the core. Remy: I need the half of waits_now that lets the installed release answer a whole command as a function of its own; if you have claim/waits.py open now, split it there as installed_answers(command), else I do it after your put. I open the shared files last and for minutes.",
    "machine": 0.0,
    "minutes_in_hand": 1.8,
@@ -192,7 +192,7 @@
  ],
  "needs_unclaimed": {
   "count": 28,
-  "oldest_minutes": 3243.2
+  "oldest_minutes": 3243.3
  },
  "open_cards": [
   "p8-needs-asks-the-core"
@@ -219,7 +219,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1811.4,
+   "last_sign_minutes_ago": 1811.5,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -232,7 +232,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2054.4,
+   "last_sign_minutes_ago": 2054.5,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -245,7 +245,7 @@
    "cards": [
     "who-hear-settings-and-clauses-are-the-cores"
    ],
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.9,
    "reason": null,
    "role": null,
    "started": null,
@@ -258,7 +258,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 2046.8,
+   "last_sign_minutes_ago": 2046.9,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -271,7 +271,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2080.9,
+   "last_sign_minutes_ago": 2081.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -297,7 +297,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1881.9,
+   "last_sign_minutes_ago": 1882.0,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -308,7 +308,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1296.5,
+   "last_sign_minutes_ago": 1296.6,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -321,7 +321,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 46.2,
+   "last_sign_minutes_ago": 46.3,
    "reason": null,
    "role": null,
    "started": null,
@@ -373,7 +373,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2057.0,
+   "last_sign_minutes_ago": 2057.1,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -400,7 +400,7 @@
     "the-core-reads-the-needs",
     "the-installed-p8b-answers-questions"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -437,7 +437,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2005.7,
+   "last_sign_minutes_ago": 2005.8,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -448,7 +448,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1820.8,
+   "last_sign_minutes_ago": 1820.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -461,7 +461,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 3.4,
+   "last_sign_minutes_ago": 3.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -472,7 +472,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1677.5,
+   "last_sign_minutes_ago": 1677.6,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -511,7 +511,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1973.3,
+   "last_sign_minutes_ago": 1973.4,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -535,6 +535,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797291235.3,
- "written_at": "2026-12-14 23:33:55 UTC"
+ "written": 1797291238.3,
+ "written_at": "2026-12-14 23:33:58 UTC"
 }
