@@ -56,7 +56,7 @@
    "card": "the-core-says-who-is-working",
    "claimed": 1797290982.176,
    "doing": "p8 open",
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "last_words": "Orla: my Python half is done and passes all 35 stories on 9223b8d8. It needs 12 lines of tools/p8lib/cli/__init__.py, which Kit holds: cmd_hand_back moves from there to claim/parking.py, the board command prints cmd_board(a).lines, and the imports of export.agents, hand_back and state go. Kit: can you p8 drop that one file for ten minutes (keep your copy aside) and take it again after my commit? Or, if you commit within the half hour, say so and I wait. Milo2: I open claim/waits.py, claim/parking.py, export/state.py, export/agents.py, core/src/cli/waits.ml and .mli now and commit them as soon as Kit answers; tell me if you wait for one.",
    "machine": 0.7,
    "minutes_in_hand": 27.7,
@@ -82,38 +82,11 @@
   {
    "agent": "Kit",
    "card": "who-hear-settings-and-clauses-are-the-cores",
-   "claimed": 1797291127.692,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.2,
-   "last_words": "step 4 of 5, put and commit",
    "machine": 1.0,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 25.3,
-   "minutes_left": null,
-   "module": "cli",
-   "note": "put and commit",
-   "of": 5,
-   "reason": null,
    "staffed": 0.0,
-   "state": "working",
-   "step": 4,
-   "surface": [
-    "cli",
-    "schematic",
-    "clause",
-    "contract",
-    "pack",
-    "tool-cli",
-    "tool-claim",
-    "tool-check",
-    "tool-clauses",
-    "tool-settings",
-    "tool-heliograph",
-    "tool-stories",
-    "process",
-    "tool-export",
-    "tool",
-    "tool-delivery"
-   ],
+   "state": "finished",
    "worked": 24.3
   },
   {
@@ -132,7 +105,6 @@
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 96 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-core-reads-the-shared-folder has been in the hands of Milo2 for 26 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-core-says-who-is-working has been in the hands of Orla for 27 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card who-hear-settings-and-clauses-are-the-cores has been in the hands of Kit for 25 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 72 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, in the module process, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 3172 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1576 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
@@ -195,11 +167,11 @@
    "cards": [
     "who-hear-settings-and-clauses-are-the-cores"
    ],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Lin",
@@ -310,7 +282,7 @@
    "cards": [
     "the-core-says-who-is-working"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -478,9 +450,8 @@
   "subject": "cli: the core answers who, hear, settings and clauses"
  },
  "working": [
-  "Kit",
   "Orla"
  ],
- "written": 1797292645.9,
- "written_at": "2026-12-14 23:57:25 UTC"
+ "written": 1797292646.7,
+ "written_at": "2026-12-14 23:57:26 UTC"
 }
