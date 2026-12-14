@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import io, json, os, shlex, shutil, subprocess, sys, tempfile
 from contextlib import redirect_stderr, redirect_stdout
-from dataclasses import asdict, dataclass, replace
+from dataclasses import asdict, dataclass, fields, replace
 
 from p8lib.gitio import Args, ENTRY, Json, PREFIX, ROOT, TOP, git, schematic, tree_of
 from p8lib.check import cmd_check
@@ -27,6 +27,12 @@ class Verdict:
     tests: list[str] | None = None  # the tests the run owed, or None when it ran every command of verify.commands
     calls: dict[str, Json] | None = None  # what each test file the run traced called, by p8lib.check.stories.traced
     costs: dict[str, float] | None = None  # the processor seconds each test file cost, as traced, or None where the run was not traced
+
+def verdict_of(line: str) -> Verdict:
+    """The verdict a clean copy printed, by that copy's own tool. It may be newer than this one, as when a follow judges
+    commits replayed on a trunk that changed the tool: a field this one does not know is passed over."""
+    said = json.loads(line)
+    return Verdict(**{k: said[k] for k in (f.name for f in fields(Verdict)) if k in said})
 
 def owed_commands(where: str, owed: str | None) -> list[str]:
     """What a clean copy runs: every command of verify.commands, or pytest on the tests the change owes when the
@@ -143,7 +149,7 @@ def clean_copy_verdict(head: str, tests: list[str] | None = None) -> Verdict:
             return Verdict(why.split("\n", 1)[0], why, secs, "", tests=tests)
         r = subprocess.run([sys.executable, "-B", "-c", JUDGE, tool_for(os.path.realpath(work))], cwd=where, capture_output=True, text=True, env=env)
         try:
-            v = Verdict(**json.loads((r.stdout.strip().splitlines() or [""])[-1]))
+            v = verdict_of((r.stdout.strip().splitlines() or [""])[-1])
             return replace(v, tests=tests, secs=round(v.secs + secs, 2))
         except (ValueError, TypeError):
             return Verdict("p8: the committed tool could not judge the committed work, so this is not verified", r.stderr.strip() or r.stdout.strip(), 0.0, "")

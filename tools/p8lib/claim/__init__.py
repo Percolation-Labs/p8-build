@@ -112,20 +112,23 @@ def cmd_extend(a: Args) -> None:
         print("  " + line)
 
 def cmd_who(a: Args) -> None:
-    """Where a path falls: its module, the card in someone's hands that works in it, and who holds the file, as the
+    """Where each path falls: its module, the card in someone's hands that works in it, and who holds the file, as the
     one lease decision would answer an open of it."""
-    cid, owner = owner_of(a.path, all_cards())
-    answer = who([a.path]).get(a.path)
+    answers, cards = who(a.paths), all_cards()
+    for path in a.paths:
+        print(falls(path, cards, answers.get(path)))
+
+def falls(path: str, cards: dict[str, Card], answer: dict[str, object] | None) -> str:
+    """Where one path falls, in one line."""
+    cid, owner = owner_of(path, cards)
     works = "where card %s (%s) works" % (cid, owner) if cid else "where no card in hand works"
-    held = "%s, %s" % (works, held_words(answer)) if answer else works
-    if nested_in(a.path):
-        print("%s: inside the nested project %s. Its own modules and cards hold it, and no card of this project can. Run p8 from that folder." % (a.path, nested_in(a.path)))
-    elif not declares_jurisdiction(schematic()):
-        print("%s is in the box of card %s, held by %s" % (a.path, cid, owner) if cid else "%s is in no box. It belongs to the design stage." % a.path)
-    elif module_of_path(a.path) is None:
-        print("%s: a hole in the schematic. It belongs to no module, so nobody can commit it. Record it with p8 need .p8/schematic.json" % a.path)
-    else:
-        print("%s: module %s, %s" % (a.path, module_of_path(a.path), held))
+    if nested_in(path):
+        return "%s: inside the nested project %s. Its own modules and cards hold it, and no card of this project can. Run p8 from that folder." % (path, nested_in(path))
+    if not declares_jurisdiction(schematic()):
+        return "%s is in the box of card %s, held by %s" % (path, cid, owner) if cid else "%s is in no box. It belongs to the design stage." % path
+    if module_of_path(path) is None:
+        return "%s: a hole in the schematic. It belongs to no module, so nobody can commit it. Record it with p8 need .p8/schematic.json" % path
+    return "%s: module %s, %s" % (path, module_of_path(path), "%s, %s" % (works, held_words(answer)) if answer else works)
 
 def cmd_need(a: Args) -> None:
     """Record that the work needs something outside the box. The file is not edited."""
