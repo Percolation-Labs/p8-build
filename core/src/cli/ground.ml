@@ -4,9 +4,9 @@ let sprintf = Printf.sprintf
 (* The board as one ask sees it. The trunk's Card lines are read under the project's own folder, as p8 done reads them. *)
 let carried (p : Project.t) =
   let args = [ "log"; "--format=%(trailers:key=Card,valueonly)"; "--"; "." ] in
-  let r = Git.git p.root args in
-  if r.code <> 0 then Error (sprintf "git %s in %s failed: %s" (String.concat " " args) p.root (String.trim r.err))
-  else Ok (List.sort_uniq compare (List.filter (( <> ) "") (List.map String.trim (String.split_on_char '\n' r.out))))
+  match Git.git p.root args with
+  | Error (f : Proc.failure) -> Error (sprintf "git %s in %s failed: %s" (String.concat " " args) p.root (String.trim f.printed.Proc.err))
+  | Ok printed -> Ok (List.sort_uniq compare (List.filter (( <> ) "") (List.map String.trim (String.split_on_char '\n' printed.Proc.out))))
 
 (* The board's events from its tip as the reader sees it: this clone's board, else origin's as last fetched. *)
 let board_events (p : Project.t) =

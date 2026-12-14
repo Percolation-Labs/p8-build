@@ -51,19 +51,22 @@ let findings said =
 
 let last_line s = match List.rev (String.split_on_char '\n' (String.trim s)) with l :: _ when l <> "" -> l | _ -> "no output"
 
-let judge found (r : Proc.result) =
-  match (r.code, findings (r.err ^ "\n" ^ r.out)) with
-  | 0, _ -> Sound (List.map fst found)
-  | _, [] -> Unchecked ("git fsck: " ^ last_line (r.err ^ "\n" ^ r.out))
-  | _, bad -> Corrupt bad
+(* git fsck ends badly exactly when it has something to say, so what a failed fsck printed is read on purpose here:
+   its findings are the answer, and an fsck that failed with no finding in it checked nothing. *)
+let judge found (fsck : (Proc.output, Proc.failure) result) =
+  match fsck with
+  | Ok _ -> Sound (List.map fst found)
+  | Error (f : Proc.failure) -> (
+      let said = f.printed.Proc.err ^ "\n" ^ f.printed.Proc.out in
+      match findings said with [] -> Unchecked ("git fsck: " ^ last_line said) | bad -> Corrupt bad)
 
 let check dir =
-  let listed = Git.git dir ("for-each-ref" :: "--format=%(objectname) %(refname)" :: refs) in
-  if listed.code <> 0 then Unchecked ("git for-each-ref: " ^ last_line listed.err)
-  else
-    match tips listed.out with
-    | [] -> No_board
-    | found -> judge found (Git.git dir ([ "fsck"; "--no-progress"; "--no-dangling"; "--no-reflogs" ] @ List.map snd found))
+  match Git.git dir ("for-each-ref" :: "--format=%(objectname) %(refname)" :: refs) with
+  | Error (f : Proc.failure) -> Unchecked ("git for-each-ref: " ^ last_line f.printed.Proc.err)
+  | Ok listed -> (
+      match tips listed.Proc.out with
+      | [] -> No_board
+      | found -> judge found (Git.git dir ([ "fsck"; "--no-progress"; "--no-dangling"; "--no-reflogs" ] @ List.map snd found)))
 
 let short_ref r =
   let strip s p =
