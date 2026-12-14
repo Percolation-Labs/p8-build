@@ -23,35 +23,6 @@
    "worked": 32.9
   },
   {
-   "agent": "Milo2",
-   "card": "no-build-writes-a-file-of-facts",
-   "claimed": 1797288771.851,
-   "doing": "p8 open",
-   "last_sign_minutes_ago": 0.0,
-   "last_words": null,
-   "machine": 0.7,
-   "minutes_in_hand": 1.6,
-   "minutes_left": null,
-   "module": "site",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.1,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "site",
-    "db",
-    "trunk",
-    "cli",
-    "core",
-    "ci",
-    "contracts",
-    "process"
-   ],
-   "worked": 1.0
-  },
-  {
    "agent": "Orla",
    "card": "nothing-is-left-of-the-removed-commands",
    "claimed": 1797288438.22,
@@ -129,6 +100,16 @@
    "worked": 8.4
   },
   {
+   "agent": "Milo2",
+   "card": "no-build-writes-a-file-of-facts",
+   "machine": 0.7,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 1.7,
+   "staffed": 0.1,
+   "state": "finished",
+   "worked": 1.0
+  },
+  {
    "agent": "Toby",
    "card": "a-put-keeps-the-mode",
    "machine": 1.4,
@@ -141,10 +122,10 @@
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 33 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 1 need on .p8/rules.json, in the module process, where card no-build-writes-a-file-of-facts (Milo2) works, unclaimed for 3203 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 5 needs on .p8/schematic.json, in the module process, where card no-build-writes-a-file-of-facts (Milo2) works, unclaimed for 3109 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, in the module process, where card nothing-is-left-of-the-removed-commands (Orla) works, unclaimed for 3203 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 5 needs on .p8/schematic.json, in the module process, where card nothing-is-left-of-the-removed-commands (Orla) works, unclaimed for 3109 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1513 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
-  "fault line: 1 need on core/src/scenario, in the module core, where card no-build-writes-a-file-of-facts (Milo2) works, unclaimed for 1602 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
+  "fault line: 1 need on core/src/scenario, in the module core, where card nothing-is-left-of-the-removed-commands (Orla) works, unclaimed for 1602 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, where card nothing-is-left-of-the-removed-commands (Orla) works, unclaimed for 150 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, leased by Orla on card nothing-is-left-of-the-removed-commands, unclaimed for 1324 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 1725 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
@@ -259,7 +240,7 @@
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Ned",
@@ -357,7 +338,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1609.3,
+   "last_sign_minutes_ago": 1609.4,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -500,12 +481,11 @@
  },
  "working": [
   "Kit",
-  "Milo2",
   "Nim",
   "Orla",
   "Remy",
   "Toby"
  ],
- "written": 1797288870.6,
+ "written": 1797288870.9,
  "written_at": "2026-12-14 22:54:30 UTC"
 }
