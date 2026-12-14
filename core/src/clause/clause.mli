@@ -15,6 +15,9 @@ val of_commits : (string * string) list -> state
 val prefix : string -> string
 (** ["STK-2"] is ["STK"]. An id with no dash is its own prefix. *)
 
+val named_in : string -> string list
+(** Every clause id a text names, as a test does that guards one: [HOLD-8] in ["With HOLD-8, ..."]. *)
+
 val is_story : t -> bool
 (** An acceptance story: the prefix is STORY or ACC. *)
 

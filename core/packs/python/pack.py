@@ -93,7 +93,7 @@ def environment(node: ast.AST) -> list[str]:
 
 
 def file_facts(root: str, package: str, path: str) -> dict[str, object]:
-    fact: dict[str, object] = {"path": path, "unparsed": None, "imports": [], "tests": 0, "functions": [], "literals": [], "env": []}
+    fact: dict[str, object] = {"path": path, "unparsed": None, "imports": [], "tests": 0, "functions": [], "literals": [], "env": [], "said": ""}
     try:
         with open(os.path.join(root, path), "rb") as f:
             tree = ast.parse(f.read())
@@ -101,7 +101,8 @@ def file_facts(root: str, package: str, path: str) -> dict[str, object]:
         return {**fact, "unparsed": getattr(e, "msg", str(e))}
     functions = sorted((n for n in ast.walk(tree) if isinstance(n, FUNCTIONS)), key=lambda f: (f.lineno, f.col_offset))
     return {**fact, "imports": imports(tree, root, package), "tests": tests(path, tree), "functions": [function(f) for f in functions],
-            "literals": literals(tree), "env": [e for n in ast.walk(tree) for e in environment(n)]}
+            "literals": literals(tree), "env": [e for n in ast.walk(tree) for e in environment(n)],
+            "said": "\n".join(ast.get_docstring(f) or "" for f in functions).encode("utf-8", "replace").decode()}
 
 
 def facts(req: dict) -> dict:

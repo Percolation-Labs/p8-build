@@ -53,8 +53,8 @@ def finds_its_core(a: str) -> None:
     with open(shared, "wb") as f:
         f.write(b"\x7fELF for another machine")
     os.chmod(shared, 0o755)
-    alone = launched(a, "who", GITIO)
-    assert alone.returncode == 0 and "has it open" not in alone.stdout, alone.stderr
+    alone = launched(a, "who", GITIO, P8_HANDED_ON="1")  # as if no release of p8 were installed here
+    assert alone.returncode == 1 and alone.stdout == "" and "dune build --root core" in alone.stderr
     mine = [b for b in (os.path.join(HOME, "core", "bin", "p8b"), os.path.join(HOME, "core", "_build", "install", "default", "bin", "p8b")) if os.path.isfile(b)]
     shutil.copy2(mine[0], kept)
     asked = launched(a, "who", GITIO)
@@ -95,12 +95,12 @@ def test_a_broken_put_of_the_tool_stops_nobody_else(tmp_path):
     git(a, "commit", "-q", "-m", "past every check", "--", GITIO)
     b = os.path.join(str(tmp_path), "b")
     git(a, "clone", "-q", a, b)
-    started = [subprocess.Popen([os.path.join(b, "p8"), "settings"], cwd=b, env=ENV, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) for _ in range(4)]
+    started = [subprocess.Popen([os.path.join(b, "p8"), "roadmap"], cwd=b, env=ENV, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) for _ in range(4)]
     assert [s.wait() for s in started] == [0] * 4  # all at once, while there is no copy yet
     for clone in (a, b):  # the one ran a copy that started, the other never ran any
-        r = launched(clone, "settings")
+        r = launched(clone, "roadmap")
         assert r.returncode == 0 and "does not start" in r.stderr and "P8_TOOL=<commit>" in r.stderr, r.stderr
-    older = launched(b, "settings", P8_TOOL="HEAD~1")
+    older = launched(b, "roadmap", P8_TOOL="HEAD~1")
     assert older.returncode == 0 and not older.stderr, older.stderr
     git(b, "revert", "--no-edit", "HEAD")
     home = os.path.join(b, ".git", "p8", "tool")
@@ -111,7 +111,7 @@ def test_a_broken_put_of_the_tool_stops_nobody_else(tmp_path):
     os.utime(trunk, (1, 1), follow_symlinks=False)
     with open(hook, "w") as f:
         f.write(moved.replace(os.path.realpath(a), os.path.realpath(b)).replace("tool/p8.py", "tool/trunk/tools/p8.py"))
-    assert launched(b, "settings").stderr == ""
+    assert launched(b, "roadmap").stderr == ""
     with open(hook) as f:
         assert '"%s"' % os.path.realpath(onward) in f.read()
     assert not [n for n in os.listdir(home) if os.path.islink(os.path.join(home, n))]  # TOOL-19
@@ -120,10 +120,10 @@ def test_a_broken_put_of_the_tool_stops_nobody_else(tmp_path):
     for at in (line, line[:30], ""):  # whole, and as a container can read a file the Mac replaces
         with open(os.path.join(home, "at"), "w") as f:
             f.write(at)
-        through = subprocess.run([sys.executable, onward, "settings"], cwd=b, capture_output=True, text=True, env=ENV)
+        through = subprocess.run([sys.executable, onward, "roadmap"], cwd=b, capture_output=True, text=True, env=ENV)
         assert through.returncode == 0, through.stderr  # where a hook and p8b call the tool
-        assert launched(b, "settings").returncode == 0
+        assert launched(b, "roadmap").returncode == 0
 
     os.unlink(os.path.join(b, ".p8", "config.json")); os.mkdir(os.path.join(b, ".p8", "config.json"))  # an error nobody foresaw
-    lost = launched(b, "settings")
+    lost = launched(b, "set", "flow.agents", "3")
     assert lost.returncode != 0 and "Traceback" in lost.stderr and "P8_TOOL=<commit> ./p8" in lost.stderr

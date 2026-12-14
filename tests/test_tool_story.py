@@ -129,17 +129,27 @@ def test_a_project_from_a_name_alone_is_founded_by_its_cards(tmp_path, monkeypat
 
 def test_the_clauses_of_one_module_are_read_on_their_own(tmp_path):
     """LIST-1: p8 clauses with a module or a prefix prints only its clauses and the count for them, and an unknown name is refused with the names there are.
-    With LIST-2, a clause that no test names is marked as one and counted."""
+    With LIST-2, a clause that no test names is marked as one and counted.
+    CORE-42: p8 settings, which the core prints, and p8 set, which is the tool's, know each setting by one default and one list of choices."""
     root = designed(tmp_path, "store,orders")
     git(root, "commit", "--allow-empty", "-m", "design\n\nClause: STO-1: a row is read back\nClause: STO-2: rows are sorted\nClause: ORD-1: stock is reserved\nSupersedes: STO-2")
     with open(os.path.join(root, "tests", "orders", "test_orders.py"), "w") as f:
-        f.write('def test_orders() -> None:\n    """ORD-1: stock is reserved."""\n')
+        f.write('# STO-1 is named here and tested nowhere\ndef test_orders() -> None:\n    """ORD-1: stock is reserved."""\n')
     assert p8(root, "clauses") == "ORD-1   stock is reserved\nSTO-1   a row is read back  [no test names it]\n2 live, 1 superseded, 1 named by no test\n"
     only = "STO-1   a row is read back  [no test names it]\n1 live, 1 superseded in STO, 1 named by no test\n"
     assert p8(root, "clauses", "STO") == p8(root, "clauses", "store") == only
     unknown = run(root, "clauses", "stock")
     assert unknown.returncode == 1 and unknown.stdout == ""
     assert "named stock" in unknown.stderr and "ORD, PRJ, STO" in unknown.stderr and "orders, project, store" in unknown.stderr
+    config, listed = os.path.join(root, ".p8", "config.json"), p8(root, "settings")  # p8 init wrote every default of the tool
+    os.remove(config)
+    assert p8(root, "settings") == listed  # and these are the core's
+    for key in re.findall(r"^(\S+) = ", listed, re.M):
+        group, name = key.split(".")
+        with open(config, "w") as f:
+            json.dump({group: {name: [1]}}, f)  # no setting may be this
+        shown, put_in = run(root, "settings"), run(root, "set", key, "[1]")
+        assert shown.returncode == put_in.returncode == 1 and shown.stderr.split(" must be ")[1] == put_in.stderr.split(" must be ")[1], key
 
 
 def test_the_real_git_is_found_past_the_stand_in(tmp_path, monkeypatch):

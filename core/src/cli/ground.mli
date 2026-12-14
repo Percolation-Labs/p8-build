@@ -8,6 +8,9 @@ val read_board : Project.t -> (string * float) list -> (Lease.seen * Lease.hold 
     them cannot be read, so a board Git cannot read is never taken for one on which nobody holds anything or every
     holder is silent. *)
 
+val board_events : Project.t -> (Git.event list, string) result
+(** Every event of the project on the board, oldest first: this clone's board, else origin's as last fetched. *)
+
 type ground = On_origin | Local_only of string  (** what origin, or Git about it, said *)
 (** Where an ask stands: on origin's board as the sync left it, or on this clone's alone. *)
 

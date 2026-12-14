@@ -37,6 +37,17 @@ let compare_id a b =
   | 0 -> ( match (number a, number b) with Some x, Some y when x <> y -> compare x y | _ -> compare a b)
   | c -> c
 
+(* An id is a word of capitals and digits, a dash and a number, with no letter, digit or underscore against either end. *)
+let named_in text =
+  let word c = match c with 'A' .. 'Z' | 'a' .. 'z' | '0' .. '9' | '_' | '-' -> c | _ -> ' ' in
+  let digits s = s <> "" && String.for_all (fun c -> c >= '0' && c <= '9') s in
+  let capitals s = s <> "" && s.[0] >= 'A' && s.[0] <= 'Z' && String.for_all (fun c -> (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')) s in
+  let rec ids = function
+    | a :: (b :: _ as rest) -> if capitals a && digits b then (a ^ "-" ^ b) :: ids rest else ids rest
+    | _ -> []
+  in
+  List.concat_map (fun w -> ids (String.split_on_char '-' w)) (String.split_on_char ' ' (String.map word text))
+
 let is_story c = match prefix c.id with "STORY" | "ACC" -> true | _ -> false
 
 let short sha = if String.length sha > 8 then String.sub sha 0 8 else sha

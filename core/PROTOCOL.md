@@ -73,7 +73,8 @@ What is true of the files it is given, with no judgement. The pack reports. The 
       {"line": 41, "name": "reserve", "untyped": [], "return_typed": true, "lines": 12, "branches": 3}
     ],
     "literals": [[7, "refs/heads/shop-log"]],
-    "env": ["SHOP_MODE"]}
+    "env": ["SHOP_MODE"],
+    "said": "Take stock out of the store."}
  ]}
 ```
 
@@ -85,6 +86,7 @@ What is true of the files it is given, with no judgement. The pack reports. The 
 - `functions` has one entry for each function or method, in the order of the source: `untyped` names the parameters that carry no type (empty when all do; a receiver such as `self` is not a parameter), `return_typed` says whether the return is typed, `lines` is the length from the first line of the definition to the last, and `branches` counts the places where control can go more than one way.
 - `literals` has every string literal with its line. Comments and docstrings are none.
 - `env` names the environment variables the file reads or sets by a literal name.
+- `said` is the docstrings of its functions as one text: a clause that a test names there is a tested one. A language that has no docstrings leaves it out, and the whole file is read for it.
 
 The core reads the rest itself: the list of files, the lines of every text file, and the project's OCaml sources, whose types are the compiler's to judge. `core/src/contract/contract.mli` lists the rules it judges with.
 

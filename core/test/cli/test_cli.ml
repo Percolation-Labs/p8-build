@@ -66,6 +66,21 @@ let refusal_tests () =
   check "flow.quiet_minutes is read, 10 when it is not a positive whole number"
     (Asking.term (`Assoc [ ("flow", `Assoc [ ("quiet_minutes", `Int 1) ]) ]) = 1 && Asking.term (`Assoc []) = 10)
 
+(* CORE-40: what the commands that only read say, and which words are theirs. *)
+let telling_tests () =
+  let event text = match Git.parse_event text with Ok e -> e | Error e -> failwith e in
+  check "CORE-40 a message is its time, its kind, who said it, its text and the rest as JSON in the order of its keys"
+    (Telling.message (event {|{"t": 3661.9, "kind": "note", "project": "shop", "agent": "Ada", "text": "a shelf", "to": "Bo", "card": "caf\u00e9"}|})
+     = {|01:01:01 note      Ada       a shelf {"card": "caf\u00e9", "to": "Bo"}|}
+    && Telling.message (event {|{"t": 0, "kind": "odd", "project": "shop"}|}) = "00:00:00 odd       -          ");
+  check "CORE-40 who is told in words only when it is asked for them, so an older tool still reads its JSON"
+    (List.map Telling.knows [ [ "hear" ]; [ "who"; "--plain"; "a" ]; [ "who"; "a" ]; [ "build" ]; [] ] = [ true; true; false; false; false ]);
+  let hold = { Lease.thing = Lease.File "a.ml"; card = "store"; holder = "Ada"; by = Lease.In_hand } in
+  check "CORE-40 who holds a file is told with when its lease runs out"
+    (List.map (Who.held_words ~now:600.) [ Who.Free; Who.Held { hold; left = Some 15. }; Who.Held { hold; left = None }; Who.Lapsed hold ]
+     = [ "nobody has it open"; "leased by Ada on card store until 00:25 UTC"; "leased by Ada on card store, its lease not yet started";
+         "leased by Ada on card store, whose lease ran out: the next open takes it" ])
+
 (* A project in a scratch repository with one open card, its origin at [url]: the folder. *)
 let project_at url =
   let root = Filename.temp_file "p8b-ground" "" in
@@ -126,5 +141,6 @@ let () =
   cli_tests ();
   version_tests ();
   refusal_tests ();
+  telling_tests ();
   ground_tests ();
   finish ()

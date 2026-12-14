@@ -24,6 +24,8 @@ let clause_tests () =
     (List.exists (fun (c : Clause.t) -> c.id = "STK-1" && c.text = "one, said again" && c.commit = "cccccccc") st.live);
   let again = Clause.of_commits [ ("a", "Clause: X-1: old\nSupersedes: X-1"); ("b", "Clause: X-1: new") ] in
   check "an id can be introduced again after it was superseded" (ids again.live = [ "X-1" ] && ids again.dead = [ "X-1" ]);
+  check "CORE-40 a text names an id that stands on its own, whatever is around it, and no part of a longer word"
+    (Clause.named_in "With HOLD-8, (P8-25: the rest) x_STK-1 STK-2a stk-3 A-1-2 UTF-8\nSTO-10." = [ "HOLD-8"; "P8-25"; "A-1"; "UTF-8"; "STO-10" ]);
   check "stories are STORY and ACC" (ids (List.filter Clause.is_story st.live) = [ "STORY-1" ] && Clause.prefix "ACC-12" = "ACC")
 
 let () =

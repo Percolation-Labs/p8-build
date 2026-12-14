@@ -1,4 +1,4 @@
-"""Heliograph: say and hear on the record channel, and flashes on the signal channel that are not kept."""
+"""Heliograph: say on the record channel, which the core reads for p8 hear, and flashes on the signal channel that are not kept."""
 from __future__ import annotations
 
 import json, os, subprocess, sys, threading, time
@@ -7,7 +7,7 @@ from typing import Iterator
 from dataclasses import fields
 
 from p8lib.gitio import ENTRY, Args, Json, PROJECT, ZERO, git, identity, new_tree, now, tip
-from p8lib.record import events, held_card, publish, typed
+from p8lib.record import held_card, publish, typed
 from p8lib.types import codec
 from p8lib.types.event import Event as BoardEvent, EventProgress
 from p8lib.types.flash import Flash
@@ -140,18 +140,6 @@ def cmd_say(a: Args) -> None:
     publish(typed(a.kind, said(a, kinds[a.kind])).body)
     sync()
     print("said")
-
-def cmd_hear(a: Args) -> None:
-    """Read Heliograph's record channel: every message for this project, oldest first, narrowed by kind, by who it is for, or to the last few."""
-    ev = events()
-    if a.kind:
-        ev = [e for e in ev if e["kind"] in a.kind.split(",")]
-    if a.to:
-        ev = [e for e in ev if e.get("to") in (a.to, "all")]
-    for e in ev[-a.last:]:
-        rest = {k: v for k, v in e.items() if k not in ("t", "kind", "project", "agent", "text")}
-        stamp = time.strftime("%H:%M:%S", time.gmtime(e["t"]))
-        print("%s %-9s %-9s %s %s" % (stamp, e["kind"], e.get("agent") or "-", e.get("text") or "", json.dumps(rest, sort_keys=True) if rest else ""))
 
 def cmd_progress(a: Args) -> None:
     """An agent says how far along a card is: which step of how many, and a few words. The board shows it as a bar.
