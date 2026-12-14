@@ -1,36 +1,14 @@
 {
  "agents": [
   {
-   "agent": "Hale",
-   "card": "a-failed-replay-is-fixed-where-it-stopped",
-   "claimed": 1797283898.768,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.2,
-   "last_words": "step 1 of 3, a failed replay gets the same checkout as a conflict (issue 158)",
-   "machine": 1.0,
-   "minutes_in_hand": 7.2,
-   "minutes_left": null,
-   "module": "tool-delivery",
-   "note": "a failed replay gets the same checkout as a conflict (issue 158)",
-   "of": 3,
-   "reason": null,
-   "staffed": 0.1,
-   "state": "working",
-   "step": 1,
-   "surface": [
-    "tool-delivery"
-   ],
-   "worked": 6.2
-  },
-  {
    "agent": "Gwen",
    "card": "undelivered-work-wakes-the-coordinator",
    "claimed": 1797284296.716,
    "doing": "p8 open",
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "last_words": null,
    "machine": 0.0,
-   "minutes_in_hand": 0.5,
+   "minutes_in_hand": 0.6,
    "minutes_left": null,
    "module": "watch",
    "note": "",
@@ -45,7 +23,17 @@
     "tool-export",
     "skills"
    ],
-   "worked": 0.5
+   "worked": 0.6
+  },
+  {
+   "agent": "Hale",
+   "card": "a-failed-replay-is-fixed-where-it-stopped",
+   "machine": 1.0,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 7.2,
+   "staffed": 0.1,
+   "state": "finished",
+   "worked": 6.2
   }
  ],
  "faults": [
@@ -66,7 +54,7 @@
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1437 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1526 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, leased by Gwen on card undelivered-work-wakes-the-coordinator, unclaimed for 74 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
-  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card a-failed-replay-is-fixed-where-it-stopped (Hale) works, unclaimed for 1248 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
+  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1248 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 1649 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 1409 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card undelivered-work-wakes-the-coordinator (Gwen) works, unclaimed for 3041 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
@@ -74,16 +62,16 @@
   "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, where card undelivered-work-wakes-the-coordinator (Gwen) works, unclaimed for 1497 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card undelivered-work-wakes-the-coordinator (Gwen) works, unclaimed for 102 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card undelivered-work-wakes-the-coordinator (Gwen) works, unclaimed for 1649 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, where card a-failed-replay-is-fixed-where-it-stopped (Hale) works, unclaimed for 106 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card a-failed-replay-is-fixed-where-it-stopped (Hale) works, unclaimed for 1510 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card a-failed-replay-is-fixed-where-it-stopped (Hale) works, unclaimed for 1584 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, which nobody holds, unclaimed for 106 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1510 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1584 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 1671 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1378 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1696 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 26,
-  "oldest_minutes": 3128.1
+  "oldest_minutes": 3128.2
  },
  "open_cards": [
   "a-command-starts-few-gits",
@@ -134,7 +122,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1696.3,
+   "last_sign_minutes_ago": 1696.4,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -160,7 +148,7 @@
    "cards": [
     "undelivered-work-wakes-the-coordinator"
    ],
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -173,11 +161,11 @@
    "cards": [
     "a-failed-replay-is-fixed-where-it-stopped"
    ],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Lin",
@@ -186,7 +174,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1931.7,
+   "last_sign_minutes_ago": 1931.8,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -212,7 +200,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1766.8,
+   "last_sign_minutes_ago": 1766.9,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -404,9 +392,8 @@
   "subject": "tool-delivery: a replay that fails its verification without a conflict is fixed where the follow stopped"
  },
  "working": [
-  "Gwen",
-  "Hale"
+  "Gwen"
  ],
- "written": 1797284329.4,
- "written_at": "2026-12-14 21:38:49 UTC"
+ "written": 1797284331.5,
+ "written_at": "2026-12-14 21:38:51 UTC"
 }
