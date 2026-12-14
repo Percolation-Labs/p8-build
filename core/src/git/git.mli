@@ -48,10 +48,6 @@ val lookup_ref : string -> string -> (string option, string) result
 (** [lookup_ref dir "p8-good"] is [refs/heads/p8-good] if it exists, else [refs/remotes/origin/p8-good], else none;
     an error when Git cannot say whether either exists. *)
 
-val file_at : string -> rev:string -> path:string -> string option
-(** The contents of one file as a revision holds it, by its path relative to the folder asked in. None when the
-    revision or the path is not there. No stage builds a git command of its own for this. *)
-
 val resolve : string -> string -> (string option, string) result
 (** The full hash of the commit a revision names. None when nothing has that name; an error when the name is there and
     its commit cannot be read, or when Git cannot say. A full hash is always a name, so one whose commit is not in the
@@ -98,18 +94,6 @@ val roots_of_listing : string -> string list
 (** Pure. Reads a listing of paths, one to a line, and gives the folder of every project in it: each path that ends
     in [.p8/schematic.json] names one, by the folder that holds its [.p8]. Relative to the top of the listing, [""]
     for the root project, sorted, each once. *)
-
-val project_roots : string -> (string list, string) result
-(** The projects a repository tracks, as {!roots_of_listing} reads them from the tracked files under the given
-    folder. A schematic that is not tracked names no project. An error when Git cannot list the tracked files. *)
-
-val parse_touched : string -> (string * string list) list
-(** Pure. Reads the output of [git log --name-only --format=%x1e%H]: each commit's full hash with the files it
-    touched, in the order of the log. A commit that touched nothing has an empty list. *)
-
-val touched : string -> ((string * string list) list, string) result
-(** The files each commit reachable from HEAD touched, newest first, paths relative to the top of the repository.
-    Empty with no commit yet; an error when Git cannot read the history. *)
 
 val parse_batch : string -> string option list
 (** Pure. Reads the output of [git cat-file --batch]: one entry for each name the batch was asked about, in the

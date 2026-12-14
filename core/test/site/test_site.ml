@@ -62,6 +62,7 @@ let card_tests inputs =
   let worked = List.map ev
     [ {|{"kind":"claim","t":1.0,"agent":"Ana","card":"stock"}|}; {|{"kind":"claim","t":2.0,"agent":"Bo","card":"two"}|};
       {|{"kind":"commit","t":3.0,"agent":"Bo","card":"two"}|}; {|{"kind":"commit","t":4.0,"agent":"Ana","card":"stock"}|};
+      {|{"kind":"claim","t":4.5,"agent":"Cy","card":"two"}|};
       {|{"kind":"done","t":5.0,"agent":"Bo","card":"two"}|} ] in
   let two = Result.get_ok (Jx.parse {|{"id":"two","module":"store","status":"done"}|}) in
   check "SITE-46 interleaved cards keep their own claims, commits and finishes"

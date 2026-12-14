@@ -25,7 +25,7 @@ Done means the thing the user cares about has been seen to work in the real worl
 11. The trunk is built once, centrally. One build covers every merge since the last, and a break is traced to the commit, the card and the agent. [BLD-2, BLD-3, CORE-29]
 12. Local verification is the agent's job. Work is verified on the agent's machine, inside the budget, before it is delivered. [BLD-4, BLD-5, skills/testing.md]
 13. Agents merge their own pull requests as soon as they are pushed. [SUP-3]
-14. Git is the only record. Decisions, clauses, postmortems, the board and the messages between agents are commits. The book is rebuilt from history. [ADR-2, P8-4, BUS-4, CORE-11, PM-3]
+14. Git is the only record. Decisions, clauses, postmortems, the board and the messages between agents are commits. [ADR-2, P8-4, BUS-4, PM-3]
 15. A commit says what the system must now do. A pull request says what was decided. [skills/spec-commit.md, skills/adr-pull-request.md, SET-3]
 16. When something goes wrong we ask why five times. The last why is a contract, the schematic, a rule, a setting or the order of work. The root fix carries a check wherever a machine can make one. [PM-1, PM-2, PM-3]
 17. A rule that depends on someone remembering it has not been made yet. A rule moves from agent to machine as soon as its command can be written, and a finding that repeats becomes a check in the tool. [VER-4, VER-6, skills/verifier.md, skills/postmortem.md]

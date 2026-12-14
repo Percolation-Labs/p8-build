@@ -57,7 +57,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main        # the tip of the trunk when the job starts, not the commit that triggered it
-          fetch-depth: 0   # the book and the trace of a break need the whole history
+          fetch-depth: 0   # the clauses and the trace of a break need the whole history
 
       - name: Set up (build p8b, pytest, board branch)
         run: core/ci/setup.sh
@@ -112,15 +112,14 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome != 'skipped' }}
         run: core/ci/site.sh
 
-      - name: Keep the book, what the trunk stage found and the site
+      - name: Keep what the trunk stage found and the site
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p8-book-trunk-site
+          name: p8-trunk-site
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 3
           path: |
-            examples/shop/.p8/book/
             examples/shop/.p8/site/
             .git/p8/facts/

@@ -54,8 +54,6 @@ Right: the lease takes the world as an argument and decides.
 val ask : now:float -> term_minutes:int -> seen -> holds:hold list -> card:string -> modules:string list -> verdict
 ```
 
-Wrong: `Book.founding_of` reads the board's events and a README at a commit through Git in the same function that decides which commit closed the founding, so the decision cannot be tested without a repository.
-
 How it is judged: a reviewer looks for `Git.`, `Proc.`, `Unix.` or `Sys.` inside a function that also decides, and for a `.mli` value that is not marked pure but has no reason to touch the world.
 
 ## 4. Failure is a result

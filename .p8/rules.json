@@ -82,7 +82,7 @@
    "id": "R9b",
    "rule": "The tip of the trunk builds and passes from a clean checkout.",
    "judge": "machine",
-   "check": "W=$(mktemp -d -u) && git worktree add -q --detach $W HEAD && (cd $W/core && dune build 2>/dev/null && cd ../examples/shop && P8_OFFLINE=1 P8_NO_RECORD=1 ../../core/_build/default/bin/main.exe build --book-dir $W/b --site-dir $W/s | tail -1 | grep -c PASS); git worktree remove --force $W",
+   "check": "W=$(mktemp -d -u) && git worktree add -q --detach $W HEAD && (cd $W/core && dune build 2>/dev/null && cd ../examples/shop && P8_OFFLINE=1 P8_NO_RECORD=1 ../../core/_build/default/bin/main.exe build --site-dir $W/s | tail -1 | grep -c PASS); git worktree remove --force $W",
    "expect": "1"
   },
   {
