@@ -5,9 +5,11 @@ import os, re, sys
 
 from p8lib.gitio import Args, P8DIR, ZERO, git, identity, tip, tree_of
 from p8lib.record import Card, event, held_card
+from p8lib.clauses import in_order, reused
 from p8lib.delivery.blame import red_before
 from p8lib.delivery.finished import closed, put_only, returned
 from p8lib.delivery.landing import trunk_still
+from p8lib.delivery.stale import TRUNK
 from p8lib.delivery.verifying import Verdict, verified
 from p8lib.delivery.overlap import met
 from p8lib.jurisdiction import Change, delta, in_box, schematic_at
@@ -79,13 +81,25 @@ def built(mine: list[str], msg: str, agent: str, before: str) -> str:
         if os.path.exists(index):
             os.remove(index)
 
+def refuse_reused(a: Args) -> None:
+    """Refuse a message that gives a clause an id already spent, before anything is read of the folder or built. A
+    later line with the same id replaces the text of the clause for every reader, and nobody is told."""
+    found = reused(a.message, TRUNK)
+    if found:
+        sys.exit("%s\np8: nothing was committed, because a clause id is never reused. Your files are as you left them. Change the message and commit again." % "\n".join(found))
+
+def given_back(a: Args, new: str, before: str, mine: list[str], why: str, said: str) -> None:
+    """Stop a commit that was made and may not reach the trunk: the record says why, and its files are open again."""
+    event("taken_back", agent=a.agent, card=a.card, commit=new[:7], why=why)
+    returned(a.card, mine, before)
+    sys.exit(said)
+
 def moved_onto(a: Args, new: str, before: str, mine: list[str]) -> None:
     """Move the trunk onto a commit the record already names, and bring the shared index in step for its files. The
     trunk moves only from the tip the commit was made on, so a trunk that moved meanwhile takes nothing."""
     if git("update-ref", "-m", "p8 commit", "HEAD", new, before, check=False).returncode:
-        event("taken_back", agent=a.agent, card=a.card, commit=new[:7], why="the trunk moved while it was verified")
-        returned(a.card, mine, before)
-        sys.exit("p8: the trunk moved while %s was verified, so it was not moved onto it. Your files are as you left them. Commit again." % new[:7])
+        given_back(a, new, before, mine, "the trunk moved while it was verified",
+                   "p8: the trunk moved while %s was verified, so it was not moved onto it. Your files are as you left them. Commit again." % new[:7])
     git("reset", "-q", new, "--", *mine)
 
 def cmd_commit(a: Args) -> None:
@@ -96,9 +110,12 @@ def cmd_commit(a: Args) -> None:
     commit is made beside the trunk and checked from a clean copy of itself, unless verify.on_commit is false or
     --no-verify is given, with no lock held, so commits of different agents verify side by side. One that fails never
     reaches the trunk. One that passes is recorded on the board and only then becomes the trunk, with the trunk held
-    still only to move it. A commit that changes a contract other modules use opens the card of the join that builds
+    still only to move it. A Clause line whose id an earlier commit introduced is refused before any of this, unless
+    the message names that id in a Supersedes line. A commit that changes a contract other modules use opens the card of the join that builds
     them, once all of them are built."""
     _, card = held_card(a.card, a.agent)
+    refuse_reused(a)  # the message alone settles it, so it costs one read of the history and no verification
+    a.message = in_order(a.message)
     mine = taken(a, card)
     before = tip("HEAD") or ZERO
     new = built(mine, spec(a), a.agent, before)  # the trunk does not move until the record names what moves it
@@ -139,6 +156,10 @@ def rebased(a: Args, mine: list[str], before: str, new: str, now: str) -> tuple[
     """The trunk moved while the commit was verified: the commit made again on the new tip, and whether it must be
     verified again because what landed meets it. When it does not, the first verification stands, recorded for the
     new commit before the trunk moves."""
+    found = reused(a.message, TRUNK)  # what landed meanwhile may have introduced the same id
+    if found:
+        given_back(a, new, now, mine, "a clause id was introduced on the trunk while it was verified",
+                   "%s\np8: that landed while %s was verified, so %s was not moved onto the trunk. Your files are as you left them. Change the message and commit again." % ("\n".join(found), new[:7], new[:7]))
     moved = built(mine, spec(a), a.agent, now)
     where = met(before, new, now, schematic_at(now) or {}) if verifying(a) else []
     if where:

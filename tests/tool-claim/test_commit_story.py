@@ -1,16 +1,79 @@
 # covers: tool-claim, tool, tool-clauses
 """Stories of the claim module: how a commit reaches the trunk, verified and recorded, and what closes its card. Split
 from test_claim_story.py so each file stays well inside testing.story_budget_secs."""
-import os, subprocess, sys
+import json, os, subprocess, sys
 
 from story_kit import adr, git, head, more, p8, project, put, run
 
+STORE = "demo/store/_impl/__init__.py"
 
-def test_a_commit_reaches_the_trunk_only_verified_and_recorded(tmp_path):
+
+def ready(tmp_path, *messages: str) -> str:
+    """A project where Ada has put one file of the card store, over a trunk with these messages."""
+    a = project(tmp_path)
+    for m in messages:
+        git(a, "commit", "--allow-empty", "-q", "-m", m)
+    put(a, "store", "Ada", {STORE: "def build() -> object:\n    return object()\n"})
+    return a
+
+
+def commit(a: str, message: str) -> "subprocess.CompletedProcess[str]":
+    return run(a, "commit", "store", "--agent", "Ada", "-m", message)
+
+
+def spent(tmp_path, monkeypatch) -> None:
+    """COM-4: a Clause line whose id an earlier commit introduced is refused before anything is verified, with that commit and the next free id,
+    unless the message supersedes the id. COM-5: the Supersedes line is written above the clause it makes room for, so the new text is the live one."""
+    a = ready(tmp_path, "store: one\n\nClause: TRK-6: the old text\nClause: TRK-9: rows are sorted", "store: two\n\nSupersedes: TRK-9")
+    ran = os.path.join(str(tmp_path), "ran")
+    p8(a, "set", "verify.commands", json.dumps(["touch " + ran])); p8(a, "set", "verify.mode", '"strict"')
+    git(a, "commit", "-q", "-m", "settings", ".p8/config.json")
+    first = subprocess.run(["git", "log", "--format=%h", "--abbrev=8", "--grep=Clause: TRK-6"], cwd=a, capture_output=True, text=True).stdout.strip()
+    before, starts = head(a), str(tmp_path / "starts")
+    monkeypatch.setenv("GIT_TRACE", starts)
+    r = commit(a, "store: build\n\nClause: TRK-6: the new text\nClause: TRK-9: a retired id\nClause: STO-1: a row is read back")
+    monkeypatch.delenv("GIT_TRACE")
+    assert r.returncode == 1 and head(a) == before and not os.path.exists(ran), r.stdout + r.stderr
+    assert "TRK-6: the commit %s already introduced it: the old text" % first in r.stderr
+    assert "The next free id is TRK-10. If this text replaces that one, add the line: Supersedes: TRK-6" in r.stderr
+    assert "TRK-9: the commit %s already introduced it" % first in r.stderr and "The next free id is TRK-11." in r.stderr
+    assert "STO-1" not in r.stderr
+    with open(starts) as f:  # one read of the history, however many clauses there are
+        assert sum("--format=%H%n%B%n==END==" in l and "built-in: git log" in l for l in f) == 1
+    r = commit(a, "store: build\n\nClause: STO-1: a row is read back\nClause: STO-1: rows are sorted")
+    assert r.returncode == 1 and "STO-1: this message introduces it twice. The next free id is STO-2." in r.stderr and head(a) == before
+    r = commit(a, "store: build\n\nClause: TRK-6: the new text\nSupersedes: TRK-6")
+    assert r.returncode == 0 and os.path.exists(ran), r.stdout + r.stderr
+    assert "TRK-6   the new text" in p8(a, "clauses") and "the old text" not in p8(a, "clauses")
+
+
+def taken_back(tmp_path) -> None:
+    """COM-6: a commit that failed never introduced its clauses, so the same message is taken once the work is fixed, and
+    an id that reached the trunk while a commit was verified refuses that commit."""
+    a = ready(tmp_path)
+    p8(a, "set", "verify.mode", '"strict"'); p8(a, "set", "verify.commands", '["false"]')
+    git(a, "commit", "-q", "-m", "settings", ".p8/config.json")
+    said = "store: build\n\nClause: STO-1: a row is read back"
+    assert "was taken back" in commit(a, said).stdout
+    other = "cd %s && git commit -q --allow-empty -m 'store: theirs' -m 'Clause: STO-1: theirs'" % a
+    p8(a, "set", "verify.commands", json.dumps([other])); git(a, "commit", "-q", "-m", "settings", ".p8/config.json")
+    r = commit(a, said)
+    assert r.returncode == 1 and "already introduced it: theirs" in r.stderr and "that landed while" in r.stderr, r.stdout + r.stderr
+    assert subprocess.run(["git", "log", "-1", "--format=%s"], cwd=a, capture_output=True, text=True).stdout == "store: theirs\n"
+    p8(a, "set", "verify.commands", '["true"]'); git(a, "commit", "-q", "-m", "settings", ".p8/config.json")
+    assert commit(a, said.replace("STO-1", "STO-2")).returncode == 0
+    git(a, "update-ref", "refs/remotes/origin/main", "HEAD"); git(a, "reset", "-q", "--soft", "HEAD~1"); git(a, "reset", "-q")
+    r = commit(a, said.replace("STO-1", "STO-2"))  # origin's trunk, as last fetched, spends an id too
+    assert r.returncode == 1 and "The next free id is STO-3." in r.stderr
+
+
+def test_a_commit_reaches_the_trunk_only_verified_and_recorded(tmp_path, monkeypatch):
     """BLD-17: every commit made through the tool is made beside the trunk, built and tested from a clean copy of itself, recorded on
     the board and only then made the trunk, so one that fails never reaches it and one stopped at any point leaves no commit there that the record does not name.
     With what closes a card and what follows: DONE-2, a done card is not claimed again, BRD-5, the board folds it, TST-5, its tests
-    are the ones the schematic gives its module, and LIST-3, the clauses it added that no test names are said."""
+    are the ones the schematic gives its module, and LIST-3, the clauses it added that no test names are said.
+    With COM-4, COM-5 and COM-6, a clause id that was introduced once is not introduced again in silence."""
+    spent(tmp_path / "spent", monkeypatch); taken_back(tmp_path / "back")  # merged here: both stories catch a commit that may not reach the trunk
     a = project(tmp_path)
     impl = os.path.join(a, "demo", "store", "_impl", "__init__.py")
     body = 'import os\n\nWORDS = open(os.path.join(os.path.dirname(__file__), "..", "..", "words.txt")).read()\n\n\ndef build() -> object:\n    return object()\n'
