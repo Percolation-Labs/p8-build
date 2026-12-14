@@ -10,6 +10,8 @@ from p8lib.gitio import ROOT, tip
 from p8lib.check import BUILD_IT, core_says
 from p8lib.record import Event
 
+RELEASED = os.path.expanduser("~/.local/bin/p8")  # where core/ci/install.sh puts p8 unless it is told another place
+
 HANDED_ON = "P8_HANDED_ON"  # set for the p8 that was asked in this one's place, so none hands the question on again
 
 @dataclass
@@ -30,8 +32,9 @@ def waits(at: str | None, changed: dict[str, str] | None = None, added: Event | 
     return Waits(**json.loads(r.stdout))
 
 def installed(words: list[str], given: str = "") -> "subprocess.CompletedProcess[str] | None":
-    """What the p8 on this machine's PATH answers to the same command, or None when there is none or it was asked already."""
-    p8 = None if os.environ.get(HANDED_ON) else shutil.which("p8")
+    """What the p8 installed on this machine answers to the same command, or None when there is none or it was asked
+    already. An agent's PATH is often a short one, so it is also looked for where a release installs itself."""
+    p8 = None if os.environ.get(HANDED_ON) else shutil.which("p8") or shutil.which(RELEASED)
     return subprocess.run([p8, *words], cwd=ROOT, capture_output=True, text=True, input=given, env=dict(os.environ, **{HANDED_ON: "1"})) if p8 else None
 
 def waits_now(command: list[str]) -> Waits:
