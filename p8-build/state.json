@@ -4,7 +4,7 @@
    "agent": "Arlo",
    "card": "the-scratch-space-loses-nothing",
    "claimed": 1797276569.751,
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
    "minutes_in_hand": 1.8,
    "minutes_left": null,
@@ -69,7 +69,7 @@
   "fault line: 4 needs on tools/p8lib/claim/__init__.py, leased by Arlo on card the-scratch-space-loses-nothing, unclaimed for 2913 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia, Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, which nobody holds, unclaimed for 1556 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, which nobody holds, unclaimed for 1369 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, which nobody holds, unclaimed for 1367 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/holding.py, leased by Arlo on card the-scratch-space-loses-nothing, unclaimed for 1367 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, which nobody holds, unclaimed for 1576 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, which nobody holds, unclaimed for 1522 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, where card the-scratch-space-loses-nothing (Arlo) works, unclaimed for 2818 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
@@ -116,7 +116,7 @@
    "cards": [
     "the-scratch-space-loses-nothing"
    ],
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -129,7 +129,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1787.5,
+   "last_sign_minutes_ago": 1787.6,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -179,7 +179,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1838.2,
+   "last_sign_minutes_ago": 1838.3,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -242,7 +242,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1814.3,
+   "last_sign_minutes_ago": 1814.4,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -387,6 +387,6 @@
   "Arlo",
   "Toby"
  ],
- "written": 1797276676.0,
+ "written": 1797276676.7,
  "written_at": "2026-12-14 19:31:16 UTC"
 }
