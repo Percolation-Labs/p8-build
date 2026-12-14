@@ -39,7 +39,9 @@ def test_a_new_project_is_ready_for_an_agent(tmp_path):
     """STORY-1, STORY-2: after init, which never overwrites a project, an agent can claim a card, build inside its box, commit and close the card.
     SET-10: it starts with every setting at the default its settings skill states.
     SET-11: so a commit refuses a file edited in place, and takes the same file once it is put.
-    SET-12: verify.mode is what the project set, whatever an older p8 left on the board or in .p8/config.json, and p8 status still shows a red trunk."""
+    SET-12: verify.mode is what the project set, whatever an older p8 left on the board or in .p8/config.json, and p8 status still shows a red trunk.
+    TOOL-18: p8 export-board counts the files committed outside the box of the card their commit names.
+    P8-24: p8 decide records nothing and names p8 say note, and a decision an older p8 recorded still reads."""
     root = designed(tmp_path, "store,orders")
     an_older_board(root)
     assert settings_written(root) == settings_stated(root)  # SET-10: a setting the skill leaves out is a difference too
@@ -69,6 +71,8 @@ def test_a_new_project_is_ready_for_an_agent(tmp_path):
     said = p8(root, "status")
     assert "the last trunk build, of 0123abcd, failed" in said and "escape" not in said and "watchdog" not in said
     p8(root, "done", "store", "--agent", "Ada")
+    old = run(root, "decide", "--agent", "Ada", "--what", "a shelf is a list", "--why", "it is the simplest")
+    assert old.returncode == 1 and "p8 say note" in old.stderr and "a shelf is a list" in p8(root, "hear", "--kind", "decision")  # P8-24: the one an older p8 recorded still reads
     assert '"leaks": 0' in p8(root, "export-board")
     assert "demo/orders/interface.py" in status(root)
     git(root, "commit", "-q", "demo/orders/interface.py", "-m", "orders: by hand", "-m", "Card: store")

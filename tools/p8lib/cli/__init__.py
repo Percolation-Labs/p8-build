@@ -10,7 +10,7 @@ from p8lib.sync import cmd_sync, delivered, sync
 from p8lib.clauses import cmd_clauses
 from p8lib.check import cmd_check
 from p8lib.claim import (
-    cmd_claim, cmd_commit, cmd_decide, cmd_delta, cmd_done, cmd_extend, cmd_need, cmd_test, cmd_who)
+    cmd_claim, cmd_commit, cmd_delta, cmd_done, cmd_extend, cmd_need, cmd_test, cmd_who)
 from p8lib.claim.board import cmd_board, cmd_init_board
 from p8lib.claim.cutting import cmd_cut
 from p8lib.claim.parking import cmd_park, cmd_roadmap, hand_back
@@ -74,7 +74,6 @@ def board_commands() -> list[Command]:
         ("commit", cmd_commit, [("card", {}), A, ("-m", {"dest": "message", "required": True}), ("--clauses", {"default": ""}), ("--verify", {"action": argparse.BooleanOptionalAction, "default": None}), ("--leave-unowned", {"action": "store_true"})]),
         ("test", cmd_test, [("module", {}), A]),
         ("done", cmd_done, [("card", {}), A]),
-        ("decide", cmd_decide, [A, ("--what", {"required": True}), ("--why", {"required": True})]),
         ("sync", cmd_sync, []),
         ("status", cmd_status, [("--json", {"action": "store_true"})]),
         ("export-board", cmd_export_board, []),
@@ -170,6 +169,8 @@ def words_left(p: argparse.ArgumentParser, a: argparse.Namespace, left: list[str
 
 def run(argv: list[str]) -> None:
     """Parse the command line and run the command it names."""
+    if argv[:1] == ["decide"]:
+        sys.exit("p8: there is no command decide. Record a choice with: p8 say note --agent <you> --text \"<the choice, and why>\"")
     cut = argv.index("--") if "--" in argv else len(argv)  # what follows -- is a command for p8 try, word for word
     p = parser()
     a = words_left(p, *p.parse_known_args(argv[:cut]))
