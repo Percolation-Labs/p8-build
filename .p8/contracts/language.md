@@ -30,7 +30,6 @@ One word for one thing, in the page, the code, the skills and the commits. The m
 - **global type**: a type defined once in the types module, from which the code of every side is generated.
 - **crossing**: one place where code reaches a thing. A crossing with no edge is a hole in the topology.
 - **culture**: what the manifesto imposes on every module and the schematic does not draw: style, format, design language, words, toolchain and environment.
-- **dynamics**: claims of order and time over the topology, checked against the board's record.
 
 ### Cards and boxes
 

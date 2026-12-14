@@ -60,7 +60,7 @@ let work_tests () =
     && Jx.str (List.nth steps 3) "says" <> "" && Jx.str (List.nth steps 3) "agent" = "Mona")
 
 let edge_tests () =
-  let raw = card {|{"things":[{"id":"type Event","owner":"types"}],"edges":[{"from":"dynamics","to":"type Event","does":"read"},{"from":"a","to":"b","carries":"Card"},{"from":"a","to":"ref p8-board","does":"read"}]}|} in
+  let raw = card {|{"things":[{"id":"type Event","owner":"types"}],"edges":[{"from":"c","to":"type Event","does":"read"},{"from":"a","to":"b","carries":"Card"},{"from":"a","to":"ref p8-board","does":"read"}]}|} in
   let played = Result.get_ok (Played.of_schematic raw) in
   let types = match Played.json played with `List l -> List.map (fun e -> Jx.field e "type") l | _ -> [] in
   check "SITE-44 an edge names the global type it carries or the type thing it reaches, with no definition and no samples until the types module defines it"
