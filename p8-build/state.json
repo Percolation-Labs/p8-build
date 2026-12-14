@@ -23,7 +23,7 @@
     "watch",
     "core"
    ],
-   "worked": 19.1
+   "worked": 19.2
   },
   {
    "agent": "Gwen",
@@ -31,7 +31,7 @@
    "claimed": 1797279771.967,
    "last_sign_minutes_ago": 6.4,
    "machine": 0.0,
-   "minutes_in_hand": 11.6,
+   "minutes_in_hand": 11.7,
    "minutes_left": null,
    "module": "watch",
    "note": "Tool side done and tested in scratch, nothing put. Waits for Bly's watch.ml and test_watch.ml to land on main; my watch edits are kept and ready",
@@ -49,7 +49,7 @@
     "skills",
     "core"
    ],
-   "worked": 11.6
+   "worked": 11.7
   },
   {
    "agent": "Fenn",
@@ -82,7 +82,7 @@
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1373 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, where card both-results-reach-the-trunk (Bly) works, unclaimed for 1462 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, where card both-results-reach-the-trunk (Bly) works, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
-  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1183 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
+  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1184 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 1585 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 1345 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card one-answer-to-which-cards-wait (Gwen) works, unclaimed for 2976 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
@@ -253,7 +253,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1621.2,
+   "last_sign_minutes_ago": 1621.3,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -266,7 +266,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1643.9,
+   "last_sign_minutes_ago": 1644.0,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -292,7 +292,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1469.3,
+   "last_sign_minutes_ago": 1469.4,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -305,7 +305,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1836.5,
+   "last_sign_minutes_ago": 1836.6,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -377,7 +377,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1801.7,
+   "last_sign_minutes_ago": 1801.8,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -421,6 +421,6 @@
   "Gwen",
   "Toby"
  ],
- "written": 1797280470.1,
- "written_at": "2026-12-14 20:34:30 UTC"
+ "written": 1797280472.5,
+ "written_at": "2026-12-14 20:34:32 UTC"
 }
