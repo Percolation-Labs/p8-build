@@ -995,6 +995,10 @@
   ],
   [
    "watch",
+   "lease"
+  ],
+  [
+   "watch",
    "project"
   ],
   [
@@ -1184,6 +1188,11 @@
   },
   {
    "id": "setting flow.quiet_minutes",
+   "owner": "tool-settings",
+   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
+  },
+  {
+   "id": "setting flow.step_cap_minutes",
    "owner": "tool-settings",
    "about": "read from .p8/config.json, its default and choices kept by tool-settings"
   },
@@ -1515,6 +1524,11 @@
    "does": "read"
   },
   {
+   "from": "watch",
+   "to": "ref p8-now",
+   "does": "read"
+  },
+  {
    "from": "board",
    "to": "ref p8-now",
    "does": "read"
@@ -1687,6 +1701,16 @@
   {
    "from": "watch",
    "to": "setting flow.card_minutes",
+   "does": "read"
+  },
+  {
+   "from": "watch",
+   "to": "setting flow.quiet_minutes",
+   "does": "read"
+  },
+  {
+   "from": "watch",
+   "to": "setting flow.step_cap_minutes",
    "does": "read"
   },
   {
