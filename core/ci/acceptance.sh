@@ -164,7 +164,10 @@ r A p8 claim store --agent Ada; want "Ada could not claim store"
 r B p8 claim store --agent Bob; refused "Bob claimed store on the second machine while Ada holds it"; has "Ada" "the second claimer was not told that Ada holds store: $(said)"
 r B p8 claim orders --agent Bob; want "Bob could not claim orders"
 both
-[ "$(A p8 board 2>&1)" = "$(B p8 board 2>&1)" ] || no "the two machines show different boards"
+# The minutes a card is in hand run on between the two prints, so they are left out of the comparison and nothing else is.
+shown() { "$1" p8 board 2>&1 | sed -E 's/, [0-9.]+ minutes in hand,/, in hand,/'; }
+shown A > "$T/board-a"; shown B > "$T/board-b"
+apart="$(diff "$T/board-a" "$T/board-b")" || no "the two machines show different boards: $(echo "$apart" | grep '^[<>]' | head -4 | tr '\n' ' ')"
 r B p8 board; has "^store  *doing  *Ada" "the second machine does not show store with Ada"; has "^orders  *doing  *Bob" "the board does not show orders with Bob"
 line 4 "two machines claim cards, the second claimer of a card is told who holds it, and both boards agree"
 
