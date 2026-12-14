@@ -1,29 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Hale",
-   "card": "a-follow-takes-a-resolution",
-   "claimed": 1797283258.772,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": "step 1 of 4, reproducing the stuck clone in a story, then a resolution space for p8 follow",
-   "machine": 0.6,
-   "minutes_in_hand": 8.1,
-   "minutes_left": null,
-   "module": "tool-delivery",
-   "note": "reproducing the stuck clone in a story, then a resolution space for p8 follow",
-   "of": 4,
-   "reason": null,
-   "staffed": 0.1,
-   "state": "working",
-   "step": 1,
-   "surface": [
-    "tool-delivery",
-    "tool-cli"
-   ],
-   "worked": 7.5
-  },
-  {
    "agent": "Gwen",
    "card": "a-stopped-agent-is-quoted-in-its-own-words",
    "machine": 0.9,
@@ -32,6 +9,16 @@
    "staffed": 0.1,
    "state": "finished",
    "worked": 6.0
+  },
+  {
+   "agent": "Hale",
+   "card": "a-follow-takes-a-resolution",
+   "machine": 0.6,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 8.1,
+   "staffed": 0.1,
+   "state": "finished",
+   "worked": 7.5
   }
  ],
  "faults": [
@@ -52,7 +39,7 @@
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1428 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1516 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, which nobody holds, unclaimed for 64 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
-  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card a-follow-takes-a-resolution (Hale) works, unclaimed for 1238 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
+  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1238 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 1640 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 1400 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 3031 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
@@ -60,9 +47,9 @@
   "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, which nobody holds, unclaimed for 1487 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 92 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, which nobody holds, unclaimed for 1639 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, where card a-follow-takes-a-resolution (Hale) works, unclaimed for 96 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card a-follow-takes-a-resolution (Hale) works, unclaimed for 1500 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card a-follow-takes-a-resolution (Hale) works, unclaimed for 1574 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, which nobody holds, unclaimed for 96 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1500 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1574 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 1661 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1368 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1686 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
@@ -109,7 +96,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1905.3,
+   "last_sign_minutes_ago": 1905.4,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -159,11 +146,11 @@
    "cards": [
     "a-follow-takes-a-resolution"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Lin",
@@ -248,7 +235,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1932.1,
+   "last_sign_minutes_ago": 1932.2,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -322,7 +309,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 3.1,
+   "last_sign_minutes_ago": 3.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -390,9 +377,8 @@
   "subject": "tool-delivery: a local commit that disagrees with the trunk is resolved where the follow stopped, or passed over when the trunk holds it already"
  },
  "working": [
-  "Hale",
   "Toby"
  ],
- "written": 1797283744.2,
- "written_at": "2026-12-14 21:29:04 UTC"
+ "written": 1797283745.1,
+ "written_at": "2026-12-14 21:29:05 UTC"
 }
