@@ -14,7 +14,7 @@
    "agent": "Wren",
    "card": "reading-output-means-handling-failure",
    "machine": 2.0,
-   "minutes_ago": 2.1,
+   "minutes_ago": 2.2,
    "minutes_in_hand": 21.6,
    "staffed": 2816.6,
    "state": "finished",
@@ -44,7 +44,7 @@
   "fault line: 1 need on core/src/git/git.ml, in the module git, which nobody holds, unclaimed for 19 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/src/git/git.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 1549 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1425 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
-  "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, which nobody holds, unclaimed for 1461 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
+  "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, which nobody holds, unclaimed for 1462 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, which nobody holds, unclaimed for 1427 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 1595 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 1595 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
@@ -212,7 +212,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1607.5,
+   "last_sign_minutes_ago": 1607.6,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -238,7 +238,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1432.9,
+   "last_sign_minutes_ago": 1433.0,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -299,7 +299,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1.6,
+   "last_sign_minutes_ago": 1.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -349,7 +349,7 @@
    "cards": [
     "reading-output-means-handling-failure"
    ],
-   "last_sign_minutes_ago": 1.4,
+   "last_sign_minutes_ago": 1.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -378,6 +378,6 @@
  "working": [
   "Toby"
  ],
- "written": 1797278286.6,
- "written_at": "2026-12-14 19:58:06 UTC"
+ "written": 1797278288.5,
+ "written_at": "2026-12-14 19:58:08 UTC"
 }
