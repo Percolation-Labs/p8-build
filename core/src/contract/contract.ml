@@ -122,14 +122,15 @@ let message v = v.where ^ ": " ^ v.what
 let import_violations (s : Schematic.t) ~path ~from (i : import) =
   let v rule what = { rule; where = path; what } in
   let fake = if i.fake then [ v Fake (Printf.sprintf "imports a fake (%s)" i.name) ] else [] in
-  let aspect id = List.exists (fun (m : Schematic.module_) -> m.id = id && m.layer = "aspect") s.modules in
+  let layer id l = List.exists (fun (m : Schematic.module_) -> m.id = id && m.layer = l) s.modules in
+  let aspect id = layer id "aspect" in
   let crossing =
     match i.target with
     | None -> []
     | Some target when target = from -> []
     | Some target when (not (aspect target)) && not (List.mem (from, target) s.arrows) ->
         [ v Missing_arrow (Printf.sprintf "imports %s but the schematic has no arrow %s -> %s" i.name from target) ]
-    | Some target when not i.through_interface ->
+    | Some target when (not (layer from "composition")) && not i.through_interface ->
         [ v Behind_interface (Printf.sprintf "reaches behind the interface of %s (%s)" target i.name) ]
     | Some _ -> []
   in

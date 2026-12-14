@@ -439,7 +439,8 @@
    "tier": null,
    "prefix": "P8",
    "homes": [
-    "tools/p8lib/check"
+    "tools/p8lib/check",
+    "tests/tool-check"
    ],
    "files": []
   },
@@ -794,12 +795,28 @@
    "tool-cli"
   ],
   [
+   "tool",
+   "tool-record"
+  ],
+  [
+   "tool",
+   "tool-settings"
+  ],
+  [
+   "tool",
+   "tool-delivery"
+  ],
+  [
    "tool-stories",
    "tool"
   ],
   [
    "tool-record",
    "tool-gitio"
+  ],
+  [
+   "tool-record",
+   "types"
   ],
   [
    "tool-settings",
@@ -910,6 +927,10 @@
    "tool-check"
   ],
   [
+   "tool-delivery",
+   "tool-claim"
+  ],
+  [
    "tool-heliograph",
    "tool-gitio"
   ],
@@ -920,6 +941,10 @@
   [
    "tool-heliograph",
    "tool-sync"
+  ],
+  [
+   "tool-heliograph",
+   "types"
   ],
   [
    "tool-export",
@@ -952,6 +977,10 @@
   [
    "tool-export",
    "tool-delivery"
+  ],
+  [
+   "tool-export",
+   "tool-settings"
   ],
   [
    "tool-cli",

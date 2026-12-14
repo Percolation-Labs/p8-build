@@ -58,18 +58,6 @@ def source_files(root: str, package: str) -> list[str]:
     return sorted(found)
 
 
-def module_of(path: str, package: str) -> str | None:
-    parts = path.split("/")
-    return parts[1] if len(parts) > 2 and parts[0] == package else None
-
-
-def import_fact(name: str, package: str) -> dict[str, object]:
-    parts = name.split(".")
-    target = parts[1] if len(parts) > 1 and parts[0] == package else None
-    return {"name": name, "target": target, "interface": target is not None and name == "%s.%s.interface" % (package, target),
-            "fake": parts[0] == "fakes"}
-
-
 def imported_names(tree: ast.Module) -> list[str]:
     """Absolute imports in the order of the source. A relative import names no module the schematic draws."""
     found: list[tuple[int, int, str]] = []
@@ -91,15 +79,19 @@ def function_fact(path: str, f: FunctionNode) -> dict[str, object]:
             "branches": sum(isinstance(n, BRANCHES) for n in ast.walk(f))}
 
 
-def file_facts(root: str, path: str, package: str) -> tuple[dict[str, object], list[dict[str, object]]]:
-    """One file: what it is and imports, and its functions in the order of the source."""
-    fact: dict[str, object] = {"path": path, "module": module_of(path, package), "imports": [], "unparsed": None}
+def file_facts(root: str, path: str, s: dict) -> tuple[dict[str, object], list[dict[str, object]]]:
+    """One file: what it is and imports, and its functions in the order of the source. The module of the file and
+    the module each import lands in are asked of the tool, which reads them from the schematic's file ownership, so
+    the two checks cannot resolve one import two ways. The tool is imported here and not at the top of the pack,
+    because it reads its project from the working directory, which judged() sets."""
+    from p8lib.check.arrows import import_fact, module_of
+    fact: dict[str, object] = {"path": path, "module": module_of(path, s), "imports": [], "unparsed": None}
     try:
         with open(os.path.join(root, path)) as f:
             tree = ast.parse(f.read())
     except SyntaxError as e:
         return {**fact, "unparsed": e.msg}, []
-    fact["imports"] = [import_fact(name, package) for name in imported_names(tree)]
+    fact["imports"] = [import_fact(name, s) for name in imported_names(tree)]
     functions = [n for n in ast.walk(tree) if isinstance(n, FunctionNode)]
     return fact, [function_fact(path, f) for f in sorted(functions, key=lambda f: (f.lineno, f.col_offset))]
 
@@ -156,17 +148,37 @@ def text_facts(root: str, paths: list[str]) -> list[dict[str, object]]:
     return found
 
 
+def ocaml_function_facts(root: str, paths: list[str]) -> list[dict[str, object]]:
+    """Every top-level function of the judged OCaml files, as the tool reads them, so the core judges the caps on
+    length and branches over the same functions p8 check judges. OCaml types are the compiler's to judge, so every
+    function is reported as typed. Test files are left out, as a package's tests are."""
+    from p8lib.check.caps import ocaml_sources
+    from p8lib.check.ocaml import functions
+    found: list[dict[str, object]] = []
+    for path in ocaml_sources(paths):
+        with open(os.path.join(root, path), encoding="utf-8", errors="replace") as f:
+            found += [{"file": path, "line": fn.line, "name": fn.name, "untyped": [], "return_typed": True,
+                       "lines": fn.lines, "branches": fn.branches} for fn in functions(f.read())]
+    return found
+
+
+def source_order(fact: dict[str, object]) -> tuple[str, int]:
+    """Where a function fact sits: its file, then its line."""
+    path, line = fact["file"], fact["line"]
+    return (path if isinstance(path, str) else ""), (line if isinstance(line, int) else 0)
+
+
 def facts(req: dict) -> dict:
     root, package = req["project"]["root"], req["project"]["package"]
-    files, functions = [], []
-    for path in source_files(root, package):
-        fact, found = file_facts(root, path, package)
-        files.append(fact)
-        functions += found
     tool("p8.py")
-    found = judged(root)
+    found = judged(root)   # before any file fact: it puts the tool on the import path and chdirs to the project
+    files, functions = [], ocaml_function_facts(root, found["own"])
+    for path in source_files(root, package):
+        fact, py = file_facts(root, path, req["schematic"])
+        files.append(fact)
+        functions += py
     return {"ok": True, "paths": found["paths"], "files": files, "tests": test_facts(root, found["own"]),
-            "texts": text_facts(root, found["own"]), "functions": functions}
+            "texts": text_facts(root, found["own"]), "functions": sorted(functions, key=source_order)}
 
 
 def pytest(extra: list[str], root: str) -> subprocess.CompletedProcess:
