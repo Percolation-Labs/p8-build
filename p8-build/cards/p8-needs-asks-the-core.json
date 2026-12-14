@@ -1,6 +1,9 @@
 {
  "accept": "tools/p8lib/record/needs.py is gone, and p8 status names no need whose asker got the file or finished",
  "contract": [],
+ "extended": [
+  "skills"
+ ],
  "files": [
   ".p8/schematic.json",
   "core/src/cli/cli.ml",
@@ -30,7 +33,8 @@
   "tool-stories",
   "watch",
   "cli",
-  "process"
+  "process",
+  "skills"
  ],
  "title": "p8 needs and every command that reads needs ask the core, and the Python that read them goes"
 }
