@@ -6,7 +6,7 @@
    "claimed": 1797209482.31,
    "last_sign_minutes_ago": 751.8,
    "machine": 0.4,
-   "minutes_in_hand": 817.8,
+   "minutes_in_hand": 817.9,
    "minutes_left": null,
    "module": "tool-sync",
    "note": "built and measured in a clone, patch ready; blocked: shared folder unreadable (KeyError modules), tool-claim in Otto's card",
@@ -25,9 +25,9 @@
    "agent": "Otto",
    "card": "a-module-draws-its-own-edges",
    "claimed": 1797209589.959,
-   "last_sign_minutes_ago": 801.9,
+   "last_sign_minutes_ago": 802.0,
    "machine": 0.0,
-   "minutes_in_hand": 816.0,
+   "minutes_in_hand": 816.1,
    "minutes_left": null,
    "module": "process",
    "note": "put broke the trunk tool: it reads .p8/schematic.json whole",
@@ -45,7 +45,7 @@
     "schematic",
     "tool"
    ],
-   "worked": 816.0
+   "worked": 816.1
   },
   {
    "agent": "Toby",
@@ -53,7 +53,7 @@
    "claimed": 1797258533.366,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.1,
-   "minutes_in_hand": 0.3,
+   "minutes_in_hand": 0.4,
    "minutes_left": null,
    "module": "ci",
    "note": "at work: p8 open",
@@ -140,11 +140,11 @@
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card shared-files-merge-by-entry (Otto) works, unclaimed for 1248 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 1250 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/gitio/__init__.py, leased by Otto on card a-module-draws-its-own-edges, unclaimed for 2522 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 948 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 949 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, leased by Otto on card a-module-draws-its-own-edges, unclaimed for 1266 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, where card a-command-starts-few-gits (Nell) works, unclaimed for 2607 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
   "fault line: the card a-command-starts-few-gits is in the hands of Nell, with no sign from Nell for 751 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on.",
-  "fault line: the card a-module-draws-its-own-edges is in the hands of Otto, with no sign from Otto for 801 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on.",
+  "fault line: the card a-module-draws-its-own-edges is in the hands of Otto, with no sign from Otto for 802 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on.",
   "fault line: the card shared-files-merge-by-entry is in the hands of Otto, with no sign from Otto for 808 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on."
  ],
  "needs_unclaimed": {
@@ -278,7 +278,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1278.6,
+   "last_sign_minutes_ago": 1278.7,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -292,7 +292,7 @@
     "a-module-draws-its-own-edges",
     "shared-files-merge-by-entry"
    ],
-   "last_sign_minutes_ago": 801.9,
+   "last_sign_minutes_ago": 802.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -318,7 +318,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1104.0,
+   "last_sign_minutes_ago": 1104.1,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -451,6 +451,6 @@
  "working": [
   "Toby"
  ],
- "written": 1797258552.6,
- "written_at": "2026-12-14 14:29:12 UTC"
+ "written": 1797258554.5,
+ "written_at": "2026-12-14 14:29:14 UTC"
 }
