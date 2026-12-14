@@ -2221,6 +2221,18 @@
     "ci",
     "tool-stories"
    ]
+  },
+  {
+   "id": "the-version-is-told-anywhere",
+   "module": "cli",
+   "title": "p8b --version and p8 --version print the version anywhere, with no repository, no network and no board",
+   "surface": [
+    "cli",
+    "tool",
+    "tool-cli",
+    "tool-stories"
+   ],
+   "accept": "outside any repository, p8 --version and p8b --version both print the version the file VERSION beside the tool holds, and exit 0 (#133)"
   }
  ]
 }
