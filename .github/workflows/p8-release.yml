@@ -20,7 +20,7 @@ on:
 
 permissions:
   contents: write   # the two tags, the release, the branch pr/release-<version> and the push of it to main
-  actions: write    # the trunk build, which a push made with this token does not start, and reading this run's own jobs
+  actions: write    # the trunk build, which a push made with this token does not start
 
 concurrency:
   group: p8-release
@@ -188,9 +188,9 @@ jobs:
           overwrite: true   # a failed job that is run again leaves its new verdict in place of the old one
           retention-days: 3
 
-  # The run is red unless every platform's acceptance passed, and the release says what failed on which. An accept
-  # job that was given no runner leaves no verdict: release.sh asks the host for the jobs of this run and says that
-  # nothing was tried, and p8-release-again.yml tries it again. When all passed, origin marks it accepted, the notes lose what an earlier try said, and brew moves.
+  # A release is accepted or it is not. A skipped or cancelled accept job leaves no verdict, which is as bad as a
+  # failed one. The run is red unless every platform's acceptance passed, and the release says what failed on
+  # which. When all passed, origin marks it accepted, the notes lose what an earlier try said, and brew moves.
   accepted:
     needs: [plan, publish, accept]
     if: ${{ always() && (needs.publish.result != 'skipped' || (needs.plan.outputs.accepted == 'true' && github.event_name == 'workflow_dispatch')) }}
