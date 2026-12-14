@@ -1,5 +1,15 @@
 {
  "accept": "outside any repository, p8 --version and p8b --version both print the version the file VERSION beside the tool holds, and exit 0 (#133)",
+ "contract": [],
+ "files": [
+  "core/src/cli/cli.ml",
+  "core/src/cli/version.ml",
+  "core/src/cli/version.mli",
+  "core/test/cli/test_cli.ml",
+  "tests/test_tool_story.py",
+  "tools/p8.py",
+  "tools/p8lib/cli/__init__.py"
+ ],
  "id": "the-version-is-told-anywhere",
  "module": "cli",
  "owner": "Juno",
