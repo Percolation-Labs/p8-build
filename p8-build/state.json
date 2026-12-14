@@ -20,7 +20,7 @@
    "surface": [
     "scenario"
    ],
-   "worked": 76.4
+   "worked": 76.5
   },
   {
    "agent": "Remy",
@@ -51,10 +51,10 @@
    "card": "the-core-reads-the-shared-folder",
    "claimed": 1797291080.508,
    "doing": null,
-   "last_sign_minutes_ago": 4.9,
+   "last_sign_minutes_ago": 5.0,
    "last_words": "step 1 of 4, folder.ml and faults.ml are written and build; next they go on Remy's moment.ml and needs.ml, with a comparison of old and new lines",
    "machine": 0.0,
-   "minutes_in_hand": 6.7,
+   "minutes_in_hand": 6.8,
    "minutes_left": null,
    "module": "watch",
    "note": "folder.ml and faults.ml are written and build; next they go on Remy's moment.ml and needs.ml, with a comparison of old and new lines",
@@ -73,14 +73,14 @@
     "tool-stories",
     "process"
    ],
-   "worked": 6.7
+   "worked": 6.8
   },
   {
    "agent": "Orla",
    "card": "the-core-says-who-is-working",
    "claimed": 1797290982.176,
    "doing": "p8 say",
-   "last_sign_minutes_ago": 8.3,
+   "last_sign_minutes_ago": 8.4,
    "last_words": "Orla, card the-core-says-who-is-working: p8b waits will also print agents (one row for each card in hand and each card just closed), roster (one row for each agent) and lines (the lines p8 status and p8 board print of them), and it takes --worked <card>=<seconds>,... as p8b open does. To say who is blocked I read needs. What I want of your module: for the board commit asked about, with --changed and --event read on top, a list of records with at least agent, t, path (string option) and settled. Please tell me its name and type, and commit it as early as you can, also before your commands use it; until then I write against exactly that. I hold cli.ml never, waits.ml for minutes at the end: say if you would rather have it another way.",
    "machine": 0.0,
    "minutes_in_hand": 8.4,
@@ -258,7 +258,7 @@
    "cards": [
     "the-core-reads-the-shared-folder"
    ],
-   "last_sign_minutes_ago": 4.9,
+   "last_sign_minutes_ago": 5.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -334,7 +334,7 @@
    "cards": [
     "the-core-says-who-is-working"
    ],
-   "last_sign_minutes_ago": 8.3,
+   "last_sign_minutes_ago": 8.4,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -397,7 +397,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1545.6,
+   "last_sign_minutes_ago": 1545.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -471,7 +471,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1996.0,
+   "last_sign_minutes_ago": 1996.1,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -498,8 +498,8 @@
    "passed": true,
    "t": 1797289034.212332
   },
-  "commit": "a1b2128b214b08d5f8ec9a86f9716974106d042e",
-  "subject": "tool-check: a tool with no core asks the installed p8b what waits"
+  "commit": "f4329119be10d97c2c427a31c6ebb5fee1392280",
+  "subject": "watch: the needs of a board commit are judged in the core"
  },
  "working": [
   "Kit",
@@ -508,6 +508,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797291484.8,
- "written_at": "2026-12-14 23:38:04 UTC"
+ "written": 1797291486.2,
+ "written_at": "2026-12-14 23:38:06 UTC"
 }
