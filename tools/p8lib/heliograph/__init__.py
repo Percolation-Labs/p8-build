@@ -44,23 +44,45 @@ def latest_flashes(*commits: str | None) -> dict[str, str]:
                 best[path] = (flash.get("t", 0), sha)
     return {path: sha for path, (_, sha) in best.items()}
 
+def by_the_tool(note: str) -> bool:
+    """Whether a note is words a p8 up to 0.0.19 flashed by itself. Those flashes did not say who wrote them, so they are
+    known by their words. The list is closed: a flash written since says it in doing. watch_stopped.ml holds the same one,
+    and the story of a stopped agent holds the two to one answer."""
+    return note.startswith("at work: p8 ") or (note.startswith("p8b ") and note.endswith(" running")) or note in (
+        "verifying a commit", "delivering a pull request", "following the trunk", "waiting for what it was refused")
+
+def read_flash(text: str) -> Json:
+    """One flash as it is written since 0.0.20: the words of the tool in doing, and only those of the agent in note."""
+    flash: Json = json.loads(text)
+    return {**flash, "note": "", "doing": flash["note"]} if "doing" not in flash and by_the_tool(str(flash.get("note") or "")) else flash
+
+def own_words(flash: Json) -> tuple[float, str] | None:
+    """What the agent itself said in a flash read by signals, and when, or none when it said nothing."""
+    return (float(flash.get("said") or flash["t"]), str(flash["note"])) if flash.get("note") else None
+
 def signals() -> dict[str, Json]:
     """The latest flash from each agent of this project, whichever device it was made on, as of the last sync."""
     newest = latest_flashes(tip(SIGNAL_REMOTE), tip(NOW))
-    return {os.path.basename(p)[:-5]: json.loads(git("cat-file", "-p", sha).stdout) for p, sha in newest.items() if p.startswith(PROJECT + "/")}
+    return {os.path.basename(p)[:-5]: read_flash(git("cat-file", "-p", sha).stdout) for p, sha in newest.items() if p.startswith(PROJECT + "/")}
 
-def flash_text(agent: str, card: str, step: int, of: int, note: str) -> str:
+def flash_text(agent: str, card: str, step: int, of: int, note: str, **by_tool: Json) -> str:
     """One flash as the global type Flash writes it, at the millisecond as an event is, so the flash a command gives
     before its event never reads as a sign after it. A flash the type refuses stops the tool before it is pushed."""
     try:
-        return codec.line(codec.decode(Flash, {"t": round(now(), 3), "agent": agent, "card": card, "step": step, "of": of, "note": note})) + "\n"
+        return codec.line(codec.decode(Flash, {"t": round(now(), 3), "agent": agent, "card": card, "step": step, "of": of, "note": note, **by_tool})) + "\n"
     except ValueError as e:
         sys.exit("p8: the flash cannot go on the signal: %s. A flash is the type Flash of core/types/flash.types." % e)
 
-def signal(agent: str, card: str, step: int, of: int, note: str) -> None:
-    """Overwrite this agent's flash. The channel is rewritten as a single commit and pushed over what was there."""
+def signal(agent: str, card: str, step: int, of: int, note: str, doing: str | None = None) -> None:
+    """Overwrite this agent's flash. The channel is rewritten as a single commit and pushed over what was there. With
+    doing, the tool flashes by itself what a command does, and keeps what the agent last said on the card and when."""
     fetch_signal()
-    blob = git("hash-object", "-w", "--stdin", inp=flash_text(agent, card, step, of, note)).stdout.strip()
+    by_tool: dict[str, Json] = {}
+    if doing:
+        last = signals().get(agent, {})
+        words = own_words(last) if last.get("card") == card else None
+        note, by_tool = (words[1], {"doing": doing, "said": words[0]}) if words else ("", {"doing": doing})
+    blob = git("hash-object", "-w", "--stdin", inp=flash_text(agent, card, step, of, note, **by_tool)).stdout.strip()
     for _ in range(50):
         old = tip(NOW)
         files = {**latest_flashes(tip(SIGNAL_REMOTE), old), "%s/%s.json" % (PROJECT, agent): blob}
@@ -74,12 +96,12 @@ def signal(agent: str, card: str, step: int, of: int, note: str) -> None:
 BEAT_SECS = 45.0  # how often a long command flashes again, well inside the 10 minutes of flow.quiet_minutes
 
 @contextmanager
-def beating(agent: str, card: str, note: str) -> Iterator[None]:
+def beating(agent: str, card: str, doing: str) -> Iterator[None]:
     """Flash this agent's card again every BEAT_SECS while a long command runs, so a holder that is working never
-    counts as quiet. The flash keeps the step the agent last gave; each beat is a p8 progress of its own process."""
+    counts as quiet. The flash keeps the step and the words the agent last gave; each beat is a p8 progress of its own process."""
     said = flashes_at(tip(NOW)).get("%s/%s.json" % (PROJECT, agent), ("", {}))[1]
     step, of = (said["step"], said["of"]) if said.get("card") == card else (1, 1)
-    line = [sys.executable, ENTRY, "progress", card, "--agent", agent, "--step", str(step), "--of", str(of), "--note", note]
+    line = [sys.executable, ENTRY, "progress", card, "--agent", agent, "--step", str(step), "--of", str(of), "--doing", doing]
     done = threading.Event()
     beats = threading.Thread(target=lambda: [subprocess.run(line, capture_output=True) for _ in iter(lambda: done.wait(BEAT_SECS), True)], daemon=True)
     beats.start()
@@ -135,9 +157,10 @@ def cmd_hear(a: Args) -> None:
 def cmd_progress(a: Args) -> None:
     """An agent says how far along a card is: which step of how many, and a few words. The board shows it as a bar.
     With --minutes it declares how long the step will take: that goes on the record, so every machine reads it, and
-    the card's lease runs at least until those minutes have passed, within flow.step_cap_minutes."""
+    the card's lease runs at least until those minutes have passed, within flow.step_cap_minutes. --doing is for the
+    tool alone: what a long command of it does, flashed while it runs, with the words the agent last gave kept."""
     held_card(a.card, a.agent)
-    signal(a.agent, card=a.card, step=a.step, of=a.of, note=a.note)
+    signal(a.agent, card=a.card, step=a.step, of=a.of, note=a.note, doing=a.doing)
     print("flashed: %d of %d" % (a.step, a.of))
     if a.minutes is not None and a.minutes > 0:
         publish(EventProgress(a.agent, a.card, a.step, a.of, a.note, float(a.minutes)))

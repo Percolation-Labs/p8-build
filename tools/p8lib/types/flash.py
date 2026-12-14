@@ -16,4 +16,10 @@ class Flash:
     card: str = need("card", STR)
     step: int = need("step", INT)
     of: int = need("of", INT)
+    # What the agent itself said last on the card. Never words of the tool: those are doing.
     note: str = need("note", STR)
+    # What a command of the tool is doing, when the tool wrote this flash by itself to show that the agent is at work.
+    doing: str | None = optional("doing", STR)
+    # When the agent said the note, in a flash the tool wrote: the tool keeps the words and their time. Left out when
+    # the agent wrote the flash, and when it had said nothing.
+    said: float | None = optional("said", FLOAT)

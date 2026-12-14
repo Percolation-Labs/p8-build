@@ -35,7 +35,7 @@ let cli_tests () =
 
 (* CLI-3: a refusal says when each running lease runs out, so nobody asks in a loop. *)
 let refusal_tests () =
-  let seen = { Lease.events = []; flashes = [ { Flash_types.agent = "Ada"; card = "store"; t = 0.; step = 1; of_ = 2; note = "n" } ]; worked = []; carried = [] } in
+  let seen = { Lease.events = []; flashes = [ { Flash_types.agent = "Ada"; card = "store"; t = 0.; step = 1; of_ = 2; note = "n"; doing = None; said = None } ]; worked = []; carried = [] } in
   let hold = { Lease.thing = Lease.File "src/store/store.ml"; card = "store"; holder = "Ada"; by = Lease.In_hand } in
   let said = Asking.refusal seen ~now:600. (hold, Some 14.2) in
   check "CLI-3 a refusal names the holder, when it was last heard from, and the minutes and time its lease runs out"

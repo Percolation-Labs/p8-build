@@ -1,26 +1,43 @@
-(* until: when the holder counts as stopped if nothing more is heard from it. words: the last it said of its work. *)
-type hand = { card : string; holder : string; last : float; until : float; words : string option }
+(* until: when the holder counts as stopped if nothing more is heard from it. words: the last it said of its work.
+   commits: how many the record holds of the card, 0 while it has a file open, so that work goes on. *)
+type hand = { card : string; holder : string; last : float; until : float; words : string option; commits : int }
 
 let ( let* ) = Result.bind
 let sprintf = Printf.sprintf
 
 let at_step step of_ note = if of_ > 0 then sprintf "step %d of %d, %s" step of_ note else note
 
-(* What the tool flashes by itself for each command. It says that an agent was there and not what stood in its way. *)
-let by_itself note = List.exists (fun p -> String.starts_with ~prefix:p note) [ "at work: "; "verifying a commit" ]
+(* What a p8 up to 0.0.19 flashed by itself. Those flashes did not say who wrote them, so they are known by their words.
+   The list is closed: a flash written since says it in [doing]. The tool's heliograph holds the same one. *)
+let by_the_tool note =
+  String.starts_with ~prefix:"at work: p8 " note
+  || (String.starts_with ~prefix:"p8b " note && String.ends_with ~suffix:" running" note)
+  || List.mem note [ "verifying a commit"; "delivering a pull request"; "following the trunk"; "waiting for what it was refused" ]
 
+(* A need names the card of the file it asks for, and a note may name none: both are of this card since it was taken. *)
 let words (seen : Lease.seen) ~holder ~card =
+  let claimed since (e : Git.event) = if e.kind = Git.Claim && e.agent = Some holder && e.card = Some card then e.t else since in
+  let since = List.fold_left claimed infinity seen.events in
   let said (e : Git.event) =
     match Event_types.event_of_json e.json with
     | Ok { body = Progress p; _ } when p.agent = holder && p.card = card -> Some (e.t, at_step p.step p.of_ p.note)
-    | Ok { body = Need n; _ } when n.agent = holder && n.card = Some card -> Some (e.t, sprintf "it asked for %s: %s" n.path n.why)
+    | Ok { body = Note n; _ } when n.agent = holder && (n.card = Some card || (n.card = None && e.t >= since)) -> Some (e.t, n.text)
+    | Ok { body = Need n; _ } when n.agent = holder && (n.card = Some card || e.t >= since) -> Some (e.t, sprintf "it asked for %s: %s" n.path n.why)
     | _ -> None
   in
   let flashed (f : Flash_types.flash) =
-    if f.agent = holder && f.card = card && f.note <> "" && not (by_itself f.note) then Some (f.t, at_step f.step f.of_ f.note) else None
+    if f.agent <> holder || f.card <> card || f.note = "" || (f.doing = None && by_the_tool f.note) then None
+    else Some (Option.value f.said ~default:f.t, at_step f.step f.of_ f.note)
   in
-  let newest best (t, w) = match best with Some (b, _) when b > t -> best | _ -> Some (t, w) in
+  let newest best (t, w) = match best with Some (b, _) when b >= t -> best | _ -> Some (t, w) in
   List.filter_map said seen.events @ List.filter_map flashed seen.flashes |> List.fold_left newest None |> Option.map snd
+
+(* The commits the record holds of a card, without any that was taken back. A short hash grows with the history. *)
+let committed (events : Git.event list) card =
+  let of_kind kind = List.filter_map (fun (e : Git.event) -> if e.kind = kind && e.card = Some card then Jx.str_opt e.json "commit" else None) events in
+  let back = of_kind Git.Taken_back in
+  let same a b = String.starts_with ~prefix:a b || String.starts_with ~prefix:b a in
+  List.length (List.filter (fun sha -> not (List.exists (same sha) back)) (of_kind Git.Commit))
 
 let in_hand ~term ~cap (seen : Lease.seen) cards =
   let hand (c : Card_types.card) =
@@ -33,15 +50,18 @@ let in_hand ~term ~cap (seen : Lease.seen) cards =
           | None -> quiet
         in
         let heard = Lease.last_heard seen ~holder ~card:c.id in
-        Option.map (fun last -> { card = c.id; holder; last; until = until last; words = words seen ~holder ~card:c.id }) heard
+        Option.map (fun last -> { card = c.id; holder; last; until = until last; words = words seen ~holder ~card:c.id;
+            commits = (if Option.value c.files ~default:[] = [] then committed seen.events c.id else 0) }) heard
     | _ -> None
   in
   List.filter_map hand cards
 
-let line ~now h =
+let line ~landed ~now h =
   let said = match h.words with Some w -> "The last it said: " ^ w | None -> "It left no word why" in
-  sprintf "stopped: %s on the card %s, with no sign for %.0f minutes. %s. Wake it, or give the card to another and say why: p8 hand-back %s --agent <you> --why \"...\""
-    h.holder h.card (Float.trunc ((now -. h.last) /. 60.)) said h.card
+  let next =
+    if landed then sprintf "The work is finished: origin's trunk holds its commit, and the card waits to be closed, in a clone that followed the trunk: p8 done %s --agent %s" h.card h.holder
+    else sprintf "Wake it, or give the card to another and say why: p8 hand-back %s --agent <you> --why \"...\"" h.card in
+  sprintf "stopped: %s on the card %s, with no sign for %.0f minutes. %s. %s" h.holder h.card (Float.trunc ((now -. h.last) /. 60.)) said next
 
 (* When a scratch space last changed. A copy saved by an agent of this machine is a sign of it that no branch holds. *)
 let rec changed path =
@@ -66,3 +86,18 @@ let read (p : Project.t) ~at ~now cards =
     let space (c : Card_types.card) = (c.id, changed (String.concat "/" [ p.git_dir; "p8"; "scratch"; c.id ])) in
     let worked = List.filter (fun (_, t) -> t > 0. && t <= now) (List.map space cards) in
     Ok (in_hand ~term:(term p) ~cap:(flow p "step_cap_minutes" 100) { Lease.events; flashes; worked; carried = [] } cards)
+
+let trunk = "refs/remotes/origin/main"
+
+let landed (p : Project.t) hands =
+  let carried () =
+    match Git.read p.root [ "log"; "--full-history"; "--format=%B"; trunk; "--"; "." ] with
+    | Error _ -> []  (* no such trunk is known here, so nothing is said of it *)
+    | Ok log -> List.filter (String.starts_with ~prefix:"Card: ") (String.split_on_char '\n' log)
+  in
+  match List.filter (fun h -> h.commits > 0) hands with
+  | [] -> []
+  | owing ->
+      let lines = carried () in
+      let count h = List.length (List.filter (fun l -> String.trim l = "Card: " ^ h.card) lines) in
+      List.filter_map (fun h -> if count h >= h.commits then Some h.card else None) owing
