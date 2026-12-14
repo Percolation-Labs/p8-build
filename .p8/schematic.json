@@ -1022,14 +1022,6 @@
    "board"
   ],
   [
-   "pack",
-   "tool-check"
-  ],
-  [
-   "pack",
-   "tool-jurisdiction"
-  ],
-  [
    "scenario",
    "proc"
   ],
@@ -1056,6 +1048,18 @@
   [
    "scenario",
    "git"
+  ],
+  [
+   "contract",
+   "git"
+  ],
+  [
+   "contract",
+   "jx"
+  ],
+  [
+   "contract",
+   "proc"
   ]
  ],
  "things": [
@@ -1929,6 +1933,41 @@
   {
    "from": "tool-gitio",
    "to": "command p8b",
+   "does": "read"
+  },
+  {
+   "from": "contract",
+   "to": "env GIT_DIR",
+   "does": "read"
+  },
+  {
+   "from": "contract",
+   "to": "file config.json",
+   "does": "read"
+  },
+  {
+   "from": "contract",
+   "to": "setting quality.max_branches",
+   "does": "read"
+  },
+  {
+   "from": "contract",
+   "to": "setting quality.max_function_lines",
+   "does": "read"
+  },
+  {
+   "from": "contract",
+   "to": "setting testing.cap_per_surface",
+   "does": "read"
+  },
+  {
+   "from": "cli",
+   "to": "setting flow.step_cap_minutes",
+   "does": "read"
+  },
+  {
+   "from": "tool-claim",
+   "to": "setting flow.step_cap_minutes",
    "does": "read"
   }
  ],

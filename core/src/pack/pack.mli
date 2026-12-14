@@ -14,8 +14,8 @@ val installed : string -> t list
 val choose : ?name:string -> t list -> source_dir:string -> (t, string) result
 (** The pack with the given name. With no name, the first pack one of whose extensions occurs under [source_dir]. *)
 
-val request : verb:string -> root:string -> repo:string -> Schematic.t -> Schematic.config -> Jx.t
-(** Pure. The request body sent for every verb. *)
+val request : ?files:string list -> verb:string -> root:string -> repo:string -> Schematic.t -> Schematic.config -> Jx.t
+(** Pure. The request body sent for every verb, with the files the pack is to read when the verb is about files. *)
 
 val call : t -> verb:string -> Jx.t -> (Jx.t, string) result
 (** Run the pack for one verb. An exit code other than 0, output that is not JSON, or a response with an

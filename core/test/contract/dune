@@ -1,20 +1,5 @@
 ; The contract judgement's own tests, in their own folder so no shared test file is edited.
-(test
- (name test_contract)
- (modules test_contract)
+(tests
+ (names test_contract test_crossings)
+ (modules test_contract test_crossings)
  (libraries p8core yojson))
-
-; The cross-check: the core and tools/p8.py check give the same verdict on the shop, on a copy with every rule
-; broken, and on a copy where the broken files are not yet tracked. It fails the core's tests when they differ.
-(rule
- (alias runtest)
- (deps equivalence.sh plant.py core_check.exe (universe))
- (action
-  (system "repo=$(cd ../../../../.. && pwd); s=$(mktemp -d \"${TMPDIR:-/tmp}/p8-scratchpad-XXXXXX\"); P8_CORE_CHECK=$PWD/core_check.exe sh equivalence.sh \"$repo\" \"$s\" > \"$s/out\" 2>&1; rc=$?; grep -A1 '^==' \"$s/out\"; [ $rc = 0 ] || cat \"$s/out\"; rm -rf \"$s\"; exit $rc")))
-
-; Not a test: prints the core's verdict on one project, through Contract.check and the project's pack.
-; equivalence.sh runs it beside tools/p8.py check.
-(executable
- (name core_check)
- (modules core_check)
- (libraries p8core))

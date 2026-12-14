@@ -56,7 +56,7 @@ A message on Heliograph is a commit on `p8-board`, so it can be written from any
 
 | stage | gates | who does the work | what it does |
 |---|---|---|---|
-| `check` | yes | pack reports facts, core judges | The contract checks: no import across a missing arrow, no reaching behind an interface, the test cap for each module, the cap on the lines of every text file the tool's check judges, the quality limits for functions. |
+| `check` | yes | pack and core report facts, core judges | No file in no module, no import across a missing arrow, no reaching behind an interface, no crossing the schematic does not draw, the test cap for each module, the cap on the lines of every text file, the limits for functions, and no workflow the host will not load. |
 | `test` | yes | pack | Runs the project's tests. |
 | `trunk` | no | core | Counts the merges since the last clean trunk and, when a gate has failed, traces the break to a commit, a card and an agent. |
 | `book` | no | core | Regenerates the book from Git history into `<project>/.p8/book/`: an index, the founding (`01-founding.md`: the brief as `README.md` stood at the founding, who accepted it and in what words, and the decisions made up to there, or a note that there is no recorded founding), then, as `02` to `05`, the schematic, the live clauses grouped by prefix, the acceptance stories (clauses whose id starts with `STORY` or `ACC`) and the decisions, read from the `Decision:` blocks of commit messages. A repository can hold several projects in one history. The book of one holds only its own clauses: a clause belongs to the project whose schematic lists its prefix, else to the project that holds the files its commit touched, else to the root project. The Decisions chapter is the same in every book of a repository, because a decision names no project. |
@@ -220,7 +220,7 @@ Verified on a laptop, in a temporary repository with a bare repository as its or
         project/          one project on disk
         registry/         where stages announce themselves: build order, commands and options are read from it
         stages/           what stages share: asking the pack, keeping a result
-        contract/         the rules of the check, judged from facts a pack reports (pure but for one call)
+        contract/         the rules of the check, the facts it judges, and the OCaml sources read
         decisions/        decision blocks in commit messages, and which project a clause belongs to (pure)
         check/            the check stage
         test/             the test stage
@@ -248,12 +248,11 @@ Real, in OCaml:
 - Reading board events from the `p8-board` branch. The core only reads the board. The branches it writes are `p8-builds` and `p8-good`, and only through `p8b mark`. It uses the local branch, or `origin/p8-board` when there is no local one.
 - `book`, `db`, `site` and `trunk`, with the trace by bisect.
 - Running stages, timing them, gating, the exit code and the job summary.
-- The check. The pack reports plain facts about the code through its `facts` verb: each source file with its imports, each test file with its count of tests and each text file with its count of lines, over the files the tool's own check judges, and each function. `Contract` judges them against the schematic and the settings, so the arrow rule, the interface rule and the caps are written once for every language. The caps it judges, with what holds when a project sets nothing: six gating tests for a module, counted over every tracked test file in its homes (`testing.cap_per_surface`); 300 lines for any tracked text file, source or not, except the kinds `json` and `lock` (`quality.max_file_lines`, `quality.uncapped_kinds`); 40 lines and 10 branches for a function (`quality.max_function_lines`, `quality.max_branches`); typed parameters and returns (`quality.typed`). Facts that lack one of the four lists are refused, never judged as empty. `p8b check` writes nothing to the board. `core/test/contract/equivalence.sh` compares its verdict with `tools/p8.py check`.
+- The check. The core lists the project's files from Git and reads their lines and the OCaml sources itself. For every other language a pack reports plain facts about the files it is given, through its `facts` verb: imports, tests, functions, string literals and environment variables. `Contract` judges all of it against the schematic and the settings, so every rule is written once for every language. What holds when a project sets nothing: six gating tests for a module, counted over every test file in its homes; 300 lines for any text file, except the kinds `json` and `lock`; 40 lines and 10 branches for a function; typed parameters and returns. `p8b check --plain` prints one line for each problem and nothing else, which is what `p8 check` passes on, and `--caps-in DIR --only PATHS` judges the caps alone, on files that are not shared yet.
 
 Thin, to be replaced:
 
 - The Python pack hands `test` to pytest.
-- The pack still answers the retired `check` verb. No stage calls it any more.
 - There is no linter in the `test` stage.
 - The pack is found beside the executable. There is no installed layout yet.
 
