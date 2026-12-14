@@ -4,7 +4,7 @@
    "agent": "Ula",
    "card": "stories-load-the-tool-once",
    "claimed": 1797205386.864,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": -0.0,
    "machine": 2.2,
    "minutes_in_hand": 24.3,
    "minutes_left": null,
@@ -70,7 +70,7 @@
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card stories-load-the-tool-once (Ula) works, unclaimed for 358 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card stories-load-the-tool-once (Ula) works, unclaimed for 358 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card stories-load-the-tool-once (Ula) works, unclaimed for 354 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card stories-load-the-tool-once (Ula) works, unclaimed for 381 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card stories-load-the-tool-once (Ula) works, unclaimed for 382 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card stories-load-the-tool-once (Ula) works, unclaimed for 386 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, where card stories-load-the-tool-once (Ula) works, unclaimed for 388 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, leased by Ula on card stories-load-the-tool-once, unclaimed for 380 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
@@ -119,7 +119,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 404.9,
+   "last_sign_minutes_ago": 405.0,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -132,7 +132,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 647.9,
+   "last_sign_minutes_ago": 648.0,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -145,7 +145,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 640.3,
+   "last_sign_minutes_ago": 640.4,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -171,7 +171,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 475.4,
+   "last_sign_minutes_ago": 475.5,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -273,7 +273,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 599.2,
+   "last_sign_minutes_ago": 599.3,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -284,7 +284,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 414.3,
+   "last_sign_minutes_ago": 414.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -310,7 +310,7 @@
    "cards": [
     "stories-load-the-tool-once"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": -0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -321,7 +321,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 271.0,
+   "last_sign_minutes_ago": 271.1,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -360,7 +360,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 566.8,
+   "last_sign_minutes_ago": 566.9,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -376,6 +376,6 @@
  "working": [
   "Ula"
  ],
- "written": 1797206845.7,
- "written_at": "2026-12-14 00:07:25 UTC"
+ "written": 1797206847.8,
+ "written_at": "2026-12-14 00:07:27 UTC"
 }
