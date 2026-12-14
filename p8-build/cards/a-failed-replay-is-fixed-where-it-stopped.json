@@ -1,6 +1,8 @@
 {
  "accept": "Issue 158. In a story with two clones, a replay that fails its verification without a conflict prints the failure, lays what was replayed out in .git/p8/resolve, and names the same one next command, p8 follow. The fix lands verified in the last replayed commit, whose author and trailers stay. Another agent who follows is told who works on it, and the same failed content is not verified again for them. The story fails without the change.",
- "contract": [],
+ "contract": [
+  "tool-delivery"
+ ],
  "files": [
   "tests/tool-delivery/test_following_story.py",
   "tools/p8lib/delivery/following.py",
