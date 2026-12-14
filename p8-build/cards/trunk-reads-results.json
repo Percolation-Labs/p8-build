@@ -1,6 +1,9 @@
 {
  "accept": "pointed at a broken repository, p8b trunk fails with Git's error instead of reporting a clean trunk; on p8-build it reports as before; no caller of find_ref remains",
- "contract": [],
+ "contract": [
+  "git",
+  "trunk"
+ ],
  "extended": [
   "watch",
   "book",
