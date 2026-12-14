@@ -6,8 +6,13 @@ this file makes, once for each commit, in <git dir>/p8/tool:
 
   <commit>.<random>/   what p8 needs beside it, as the commit holds it, and MADE, which says of what it was made
   at                   the commit the trunk stood at, and the copy that stands for it
-  trunk                a link to that copy, for what must name one place for good, as the push hook does
+  p8.py                a script that runs that copy, for what must name one place for good, as the push hook does
   said                 what ./p8 says before every command, while the trunk's own tool does not start
+
+Nothing here is a symbolic link. One that a Mac replaces cannot be followed meanwhile by a container on the same
+folder, where a regular file can. Such a file can still be read cut short there when its length changed, so the line
+in at always has one length, and whoever cannot read it does without. The first p8 with copies kept a link named trunk. It is left as it is, so that
+a running container can go on through it, and goes with the old copies.
 
 The launcher reads this file from the commit and hands it to python3, so a put cannot break it either. It must parse
 on every python3, as p8.py does, and it uses nothing of the tool.
@@ -21,6 +26,16 @@ KEEP_SECS = 24 * 3600.0  # how long a copy stays once another took its place: a 
 BACK = 20  # how many commits of the tool are tried when the trunk's own does not start
 
 START = "import sys; sys.path.insert(0, sys.argv[1]); from p8lib.cli import parser; parser()"
+
+ONWARD = """import os, sys
+home = os.path.dirname(os.path.abspath(__file__))
+try:
+    names = open(os.path.join(home, "at")).read().split()[1:]
+except OSError:
+    names = []
+found = [n for n in names + os.listdir(home) if os.path.isfile(os.path.join(home, n, "MADE"))]
+os.execv(sys.executable, [sys.executable, os.path.join(home, found[0], "tools", "p8.py")] + sys.argv[1:])
+"""  # what p8.py in the folder of the copies holds
 
 
 def git(where: str, *args: str) -> str:
@@ -92,16 +107,24 @@ def current(where: str) -> str:
     return name if note(where, name) else ""
 
 
+def tried(where: str, commit: str) -> "tuple[str, str]":
+    """The copy of one commit and an empty word, or no copy and why its tool does not start. No such copy is left."""
+    name = made(where, commit)
+    why = fault(where, name)
+    if why:
+        shutil.rmtree(os.path.join(where, "p8", "tool", name), ignore_errors=True)
+    return ("", why) if why else (name, "")
+
+
 def that_starts(where: str, head: str, last: str) -> "tuple[str, str]":
     """The copy to run for a commit, and why it is not that commit's own: the last copy that started, or else the
     newest commit of the tool before it that does."""
-    name = made(where, head)
-    why = fault(where, name)
-    if not why or last:
-        return (last, why) if why else (name, "")
+    name, why = tried(where, head)
+    if name or last:
+        return name or last, why
     for commit in git(where, "log", "--format=%H", "-n", str(BACK + 1), head, "--", "tools").split():
-        older = made(where, commit) if commit != head and held(where, commit, ("tools/p8.py",)) else ""
-        if older and not fault(where, older):
+        older = tried(where, commit)[0] if commit != head and held(where, commit, ("tools/p8.py",)) else ""
+        if older:
             return older, why
     sys.exit("p8: the tool of %s does not start: %s" % (head[:8], why))
 
@@ -111,33 +134,37 @@ def stands(where: str, head: str, name: str, why: str) -> None:
     home, last = os.path.join(where, "p8", "tool"), current(where)
     if last and last != name:
         os.utime(os.path.join(home, last))  # from now on it is old
-    link = os.path.join(home, "trunk.%d" % os.getpid())
-    os.symlink(name, link)
-    os.replace(link, os.path.join(home, "trunk"))
     replaced(os.path.join(home, "said"), why and (
         "p8: the trunk's own tool, at %s, does not start: %s\n    This command runs the tool of %s, the last that did. Fix it on a card "
         "as anything else, and p8 moves on with the commit. P8_TOOL=<commit> runs the tool of another commit.\n" % (
             head[:8], why, str(note(where, name).get("commit"))[:8])))
+    if not os.path.exists(os.path.join(home, "p8.py")):
+        replaced(os.path.join(home, "p8.py"), ONWARD)  # once for good
     replaced(os.path.join(home, "at"), "%s %s\n" % (head, name))
     for other in os.listdir(home):
         path = os.path.join(home, other)
-        if os.path.isdir(path) and not os.path.islink(path) and other != name and time.time() - os.path.getmtime(path) > KEEP_SECS:
-            shutil.rmtree(path, ignore_errors=True)
+        try:
+            if other not in (name, "at", "said", "p8.py") and time.time() - os.lstat(path).st_mtime > KEEP_SECS:
+                os.unlink(path) if os.path.islink(path) else shutil.rmtree(path, ignore_errors=True)
+        except OSError:
+            pass  # another command took it away meanwhile
 
 
 def hook_moved(here: str, where: str) -> None:
-    """Point a push hook that p8 guard wrote for the tool in the shared folder at the trunk's copy, word for word as
-    p8 guard writes it now. The hook of anyone else is left alone."""
+    """Point a push hook that p8 guard wrote for the tool in the shared folder, or for the link there was, at the script
+    that runs the trunk's copy, word for word as p8 guard writes it now. The hook of anyone else is left alone."""
     hook = git(where, "rev-parse", "--git-path", "hooks/pre-push").strip()
-    old, new = os.path.join(os.path.realpath(os.path.join(here, "tools")), "p8.py"), os.path.join(os.path.realpath(where), "p8", "tool", "trunk", "tools", "p8.py")
+    home = os.path.join(os.path.realpath(where), "p8", "tool")
+    olds = [os.path.join(os.path.realpath(os.path.join(here, "tools")), "p8.py"), os.path.join(home, "trunk", "tools", "p8.py")]
     try:
         with open(hook) as f:
             text = f.read()
     except OSError:
         return
-    if text.startswith("#!/bin/sh\n# Installed by p8 guard.") and text.endswith('exec python3 "%s" pre-push "$@"\n' % old):
-        replaced(hook, text.replace(old, new))
-        os.chmod(hook, 0o755)
+    for old in olds:
+        if text.startswith("#!/bin/sh\n# Installed by p8 guard.") and text.endswith('exec python3 "%s" pre-push "$@"\n' % old):
+            replaced(hook, text.replace(old, os.path.join(home, "p8.py")))
+            os.chmod(hook, 0o755)
 
 
 def main(here: str, where: str, head: str, asked: str = "") -> None:

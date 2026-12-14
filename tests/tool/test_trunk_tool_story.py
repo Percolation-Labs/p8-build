@@ -63,7 +63,8 @@ def finds_its_core(a: str) -> None:
 
 def test_a_broken_put_of_the_tool_stops_nobody_else(tmp_path):
     """TOOL-13: ./p8 runs the trunk's tool from a copy of its own, and p8 try the card's. TOOL-14: in a fresh clone too.
-    TOOL-15: a tool that does not start is passed over, and the way out is named. TOOL-16: a put p8 could not read is refused."""
+    TOOL-15: a tool that does not start is passed over, and the way out is named. TOOL-16: a put p8 could not read is refused.
+    TOOL-19: no symbolic link takes part, and a clone that has the older link loses it and goes on."""
     a = self_hosted(tmp_path)
     hook = os.path.join(a, ".git", "hooks", "pre-push")
     with open(hook) as f:
@@ -87,7 +88,7 @@ def test_a_broken_put_of_the_tool_stops_nobody_else(tmp_path):
         assert tried.returncode != 0 and "SyntaxError" in tried.stderr, own
     with open(hook) as f:
         moved = f.read()
-    assert "/.git/p8/tool/trunk/tools/p8.py" in moved and launched(a, "guard").returncode == 0
+    assert "/.git/p8/tool/p8.py" in moved and launched(a, "guard").returncode == 0
     with open(hook) as f:
         assert f.read() == moved  # byte for byte what p8 guard writes, or the pushes of the board would run it
 
@@ -102,7 +103,26 @@ def test_a_broken_put_of_the_tool_stops_nobody_else(tmp_path):
     older = launched(b, "settings", P8_TOOL="HEAD~1")
     assert older.returncode == 0 and not older.stderr, older.stderr
     git(b, "revert", "--no-edit", "HEAD")
+    home = os.path.join(b, ".git", "p8", "tool")
+    trunk, onward, hook = os.path.join(home, "trunk"), os.path.join(home, "p8.py"), os.path.join(b, ".git", "hooks", "pre-push")
+    with open(os.path.join(home, "at")) as f:
+        name = f.read().split()[1]
+    os.symlink(name, trunk)  # as the first p8 with copies left it, and its hook
+    os.utime(trunk, (1, 1), follow_symlinks=False)
+    with open(hook, "w") as f:
+        f.write(moved.replace(os.path.realpath(a), os.path.realpath(b)).replace("tool/p8.py", "tool/trunk/tools/p8.py"))
     assert launched(b, "settings").stderr == ""
+    with open(hook) as f:
+        assert '"%s"' % os.path.realpath(onward) in f.read()
+    assert not [n for n in os.listdir(home) if os.path.islink(os.path.join(home, n))]  # TOOL-19
+    with open(os.path.join(home, "at")) as f:
+        line = f.read()
+    for at in (line, line[:30], ""):  # whole, and as a container can read a file the Mac replaces
+        with open(os.path.join(home, "at"), "w") as f:
+            f.write(at)
+        through = subprocess.run([sys.executable, onward, "settings"], cwd=b, capture_output=True, text=True, env=ENV)
+        assert through.returncode == 0, through.stderr  # where a hook and p8b call the tool
+        assert launched(b, "settings").returncode == 0
 
     os.unlink(os.path.join(b, ".p8", "config.json")); os.mkdir(os.path.join(b, ".p8", "config.json"))  # an error nobody foresaw
     lost = launched(b, "settings")

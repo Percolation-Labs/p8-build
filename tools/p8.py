@@ -9,7 +9,7 @@ python3, however old, because it is what tells a person that theirs is too old f
 """
 import json, os, subprocess, sys, traceback
 
-HERE = os.path.dirname(os.path.realpath(__file__))  # the real folder, so a link that moves on mixes no two tools
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 NEEDS = (3, 10)  # the oldest Python the modules under p8lib import on
 

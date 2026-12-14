@@ -85,7 +85,7 @@ OBJECTS = Objects(ROOT, os.path.abspath(WHERE[2]))  # what this command reads an
 
 RUNNING = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "p8.py")  # the script that runs now
 
-ENTRY = called_by(RUNNING)        # the path that calls this tool again, for good: the hook, p8b and the clean-copy check use it
+ENTRY = called_by(RUNNING)        # the path that calls this tool again: the hook, p8b and the clean-copy check use it
 
 SEAT = seat(RUNNING, P8DIR, TOP)  # where the tool's files lie in the repository, also when ./p8 runs the trunk's copy of them
 

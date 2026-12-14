@@ -6,7 +6,7 @@ P8 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "
 # The stories bring their own Git identity, over whatever the machine has or lacks: a runner has none, and p8 init commits as the person.
 os.environ.update(GIT_CONFIG_COUNT="2", GIT_CONFIG_KEY_0="user.name", GIT_CONFIG_VALUE_0="design", GIT_CONFIG_KEY_1="user.email",
                   GIT_CONFIG_VALUE_1="design@p8.local")
-ENV = {k: v for k, v in os.environ.items() if k != "P8_OFFLINE"}  # the stories need a board that syncs
+ENV = {k: v for k, v in os.environ.items() if k not in ("P8_OFFLINE", "P8_TOOL")}  # the stories need a board that syncs, and the tool they name themselves
 PREPARED: dict[tuple[str, bool], str] = {}  # the prepared project of each kind, by its modules and whether it has an origin
 KEPT = {"p8lib", "p8lib.types", "p8lib.types.codec", "p8lib.types.card", "p8lib.types.event", "p8lib.types.flash"}  # kept between runs, see stale
 ADR = "## Context\nc\n## Decision\nd\n## Consequences\n%s\n## Alternatives rejected\nf\n"
