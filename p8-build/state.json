@@ -8,7 +8,7 @@
    "last_sign_minutes_ago": 56.3,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
-   "minutes_in_hand": 82.6,
+   "minutes_in_hand": 82.7,
    "minutes_left": null,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
@@ -85,8 +85,8 @@
    "card": "the-core-says-who-is-working",
    "claimed": 1797290982.176,
    "doing": null,
-   "last_sign_minutes_ago": -0.0,
-   "last_words": "Orla: the core half is committed as a0d9794a, p8b waits --agents --worked C=T,..., with words kept until the Python no longer reads it. waits.ml, moment.ml and core/test/watch/dune are free (Milo2, for --faults too). My Python half waits for your card: waits.py, state.py and cli/__init__.py. Close it when it suits you; I am queued.",
+   "last_sign_minutes_ago": 0.0,
+   "last_words": "step 4 of 4, the core half is in as a0d9794a; the Python half waits for waits.py and state.py, which Remy holds",
    "machine": 0.7,
    "minutes_in_hand": 14.3,
    "minutes_left": null,
@@ -106,7 +106,7 @@
     "tool-sync",
     "tool-stories"
    ],
-   "worked": 13.6
+   "worked": 13.7
   },
   {
    "agent": "Kit",
@@ -330,7 +330,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1833.4,
+   "last_sign_minutes_ago": 1833.5,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -343,7 +343,7 @@
    "cards": [
     "the-core-says-who-is-working"
    ],
-   "last_sign_minutes_ago": -0.0,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -369,7 +369,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1658.8,
+   "last_sign_minutes_ago": 1658.9,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -443,7 +443,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 13.5,
+   "last_sign_minutes_ago": 13.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -515,6 +515,6 @@
   "Orla",
   "Remy"
  ],
- "written": 1797291840.7,
- "written_at": "2026-12-14 23:44:00 UTC"
+ "written": 1797291842.4,
+ "written_at": "2026-12-14 23:44:02 UTC"
 }
