@@ -42,4 +42,4 @@ What a contradiction looks like, from the case that made this rule: `skills/sett
 - One message per finding: `p8 say finding --agent <you> --text "<what you saw>" rule=<number> where=<commit, file or card>`.
 - A finding states what was observed and which rule it breaks. It does not propose a fix.
 - Finish with `p8 say verification --agent <you> --text "<n> rules checked, <m> findings" upto=<last commit checked>`.
-- Findings go to the retro. A finding that repeats becomes a check in the tool, so the rule no longer depends on anyone remembering it.
+- A finding that repeats becomes a check in the tool, so the rule no longer depends on anyone remembering it.

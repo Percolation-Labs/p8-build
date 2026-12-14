@@ -19,5 +19,5 @@ They live in `.p8/contracts/` as `philosophy.md`, `language.md` and `design/*.ht
 ## Ambiguity is a smell
 
 - If you had to choose between two readings, a contract or the philosophy is missing a line. That is a defect in the contracts and it is never accepted as normal.
-- You still decide and carry on. Record it with `p8 decide`, and say which contract should have answered it.
-- At the retro each recorded decision is closed by adding the missing line to a contract, the philosophy or a setting, so the next agent does not meet the same question.
+- You still decide and carry on. Record it with `p8 say note`, and say which contract should have answered it.
+- Each recorded decision is closed by adding the missing line to a contract, the philosophy or a setting, so the next agent does not meet the same question.

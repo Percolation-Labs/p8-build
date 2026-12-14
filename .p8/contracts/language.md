@@ -8,7 +8,7 @@ One word for one thing, in the page, the code, the skills and the commits. The m
 
 ### People and agents
 
-- **supervisor**: the person who signs off contracts, steers and holds the retro. The developer's only role.
+- **supervisor**: the person who signs off contracts and steers. The developer's only role.
 - **agent**: a worker that claims a card, builds inside its box and decides for itself.
 - **holder**: the agent that holds a card, and through it the modules of that card.
 - **verifier**: the one agent that changes no file and reports what it observes against the rules.
@@ -65,7 +65,7 @@ One word for one thing, in the page, the code, the skills and the commits. The m
 ### Commits and decisions
 
 - **spec commit**: a commit whose message says what the system must now do.
-- **decision**: a choice that shapes the system. It lives in Git as a block that starts with `Decision:` in the last commit of its pull request. A choice an agent records with `p8 decide` is also a decision, and is closed at the retro.
+- **decision**: a choice that shapes the system. It lives in Git as a block that starts with `Decision:` in the last commit of its pull request. A choice an agent records with `p8 say note` is also a decision, and is closed by a line in a contract, a setting or a clause.
 - **ADR**: the shape a pull request is written in: Context, Decision, Consequences, Alternatives rejected.
 - **pull request**: the delivery of work to the trunk, written as an ADR.
 - **trunk**: the one line of history every agent delivers to. The branch main on origin.
@@ -115,7 +115,6 @@ One word for one thing, in the page, the code, the skills and the commits. The m
 - **five whys**: asking why of each answer until the cause is a contract, the schematic, a rule, a setting or the order of work.
 - **root fix**: the change at the cause a postmortem ends at.
 - **symptom**: the place a fault showed up.
-- **retro**: the meeting between the supervisor and the agents, where decisions are confirmed or overturned and each is closed by a line in a contract, a setting or a clause.
 
 ## Words we do not use
 
@@ -151,17 +150,16 @@ Each entry is two or more words for one thing in the sources as they stand. The 
 4. workspace / working directory / shared folder. `skills/adr-pull-request.md` and `skills/testing.md` say workspace. `skills/working-in-a-box.md` says "working directory" and "the shared folder". `README.md` uses workspace and working directory.
 5. clean checkout / clean copy / spare checkout. `skills/postmortem.md` and `skills/working-in-a-box.md` say "clean copy". BLD-8 and R9b say "clean checkout". BLD-6 says "spare checkout".
 6. schematic / drawing. `skills/working-in-a-box.md` ("the drawing is wrong") and `README.md` ("a signed-off drawing").
-7. need / request. `skills/working-in-a-box.md` ("That request"), `skills/heliograph.md` ("requests"), `skills/supervision.md` ("requests outside a box"), SUP-2 and R16.
+7. need / request. `skills/working-in-a-box.md` ("That request"), `skills/heliograph.md` ("requests") and R16.
 8. supersede / retire. `skills/spec-commit.md` ("A later commit retires one with `Supersedes:`").
 9. core / builder / master builder. `skills/heliograph.md` ("the builder"), `README.md` ("the OCaml master builder"), P8-7 ("the builder").
 10. record / board / bus branch / event log. `skills/heliograph.md` calls the branch `p8-board` the record. `skills/working-in-a-box.md` says "the board is the branch `p8-board`". BUS-4 says "the bus branch". P8-4 says "the board and its event log".
 11. bus / Heliograph. Only `skills/heliograph.md` uses the name. `skills/postmortem.md`, `skills/verifier.md` and `skills/working-in-a-box.md` say "the bus".
 12. contract / interface. `skills/working-in-a-box.md` ("publish or change an interface", "one lean contract") and `skills/code-quality.md` use both for what a holder publishes.
-13. decision / ADR / description. `skills/adr-pull-request.md` uses all three for the text of a pull request. `skills/supervision.md` uses decision also for what `p8 decide` records.
+13. decision / ADR / description. `skills/adr-pull-request.md` uses all three for the text of a pull request. `skills/supervision.md` uses decision also for what an agent records with `p8 say note`.
 14. module / part. `skills/code-quality.md` ("What a part needs is passed in to `build`").
 15. the project's tests / the whole suite. `skills/testing.md` uses both. `skills/working-in-a-box.md` says "the whole suite".
-16. occupied / collision. `skills/supervision.md` and `skills/working-in-a-box.md` say a card is occupied. SUP-2 says collision.
-17. trace / find-break / bisect. `skills/testing.md` (`p8 find-break`), `skills/adr-pull-request.md` ("traced back"), BLD-3 and CORE-29.
-18. trunk / main. `README.md` and `skills/adr-pull-request.md` use "the trunk" and "main on origin" for the same branch.
-19. page / site. CORE-18 to CORE-22 and SITE-9 use both. This draft keeps both with separate meanings: the site is the output, the page is its one HTML file.
-20. hot fix. `skills/postmortem.md` uses the word once, in "Never a hot fix alone", as the name of the thing it refuses. It has no second word there, but it is on the list of words we do not use.
+16. trace / find-break / bisect. `skills/testing.md` (`p8 find-break`), `skills/adr-pull-request.md` ("traced back"), BLD-3 and CORE-29.
+17. trunk / main. `README.md` and `skills/adr-pull-request.md` use "the trunk" and "main on origin" for the same branch.
+18. page / site. CORE-18 to CORE-22 and SITE-9 use both. This draft keeps both with separate meanings: the site is the output, the page is its one HTML file.
+19. hot fix. `skills/postmortem.md` uses the word once, in "Never a hot fix alone", as the name of the thing it refuses. It has no second word there, but it is on the list of words we do not use.

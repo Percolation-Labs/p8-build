@@ -37,9 +37,9 @@
    "id": "R4",
    "rule": "No file left a box.",
    "judge": "machine",
-   "check": "p8 audit | tail -1 | grep -c ', 0 outside'",
-   "expect": "1",
-   "fails_when": "a commit carrying a Card trailer that touches a file outside that card's box: the last line of p8 audit says 1 outside."
+   "check": "p8 export-board | python3 -c \"import json,sys;print(json.load(sys.stdin)['measures']['leaks'])\"",
+   "expect": "0",
+   "fails_when": "a commit carrying a Card trailer that touches a file outside that card's box: the count of leaks is 1."
   },
   {
    "id": "R5",
@@ -107,7 +107,7 @@
    "id": "R15",
    "rule": "Each recorded decision names the contract that should have answered it, and that line is now in a contract.",
    "judge": "agent",
-   "how": "Read the decision messages on the bus since the last verification."
+   "how": "Read the notes on the bus since the last verification that record a choice."
   },
   {
    "id": "R16",
