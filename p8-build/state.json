@@ -29,7 +29,7 @@
    "doing": "verifying a commit",
    "last_sign_minutes_ago": 0.0,
    "last_words": "step 1 of 2, putting the last pieces, then README.md once Milo2 gives it back",
-   "machine": 4.3,
+   "machine": 5.3,
    "minutes_in_hand": 13.3,
    "minutes_left": null,
    "module": "tool-claim",
@@ -48,7 +48,7 @@
     "core",
     "watch"
    ],
-   "worked": 9.0
+   "worked": 8.0
   },
   {
    "agent": "Remy",
@@ -58,7 +58,7 @@
    "last_sign_minutes_ago": 2.8,
    "last_words": "it asked for tools/p8lib/delivery/verifying.py: its import of p8lib.check.stories and the kept traces go with the Python check; the rest of my card is ready",
    "machine": 0.0,
-   "minutes_in_hand": 5.1,
+   "minutes_in_hand": 5.2,
    "minutes_left": null,
    "module": "tool-check",
    "note": "rebased on the trunk, all stories running; then the files Orla and Milo2 hold",
@@ -75,7 +75,7 @@
     "tool-stories",
     "process"
    ],
-   "worked": 5.1
+   "worked": 5.2
   },
   {
    "agent": "Kit",
@@ -134,7 +134,8 @@
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card nothing-is-left-of-the-removed-commands (Orla) works, unclaimed for 1665 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, leased by Kit on card the-trunks-tool-needs-no-link, unclaimed for 1753 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1460 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, leased by Orla on card nothing-is-left-of-the-removed-commands, unclaimed for 1778 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
+  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, leased by Orla on card nothing-is-left-of-the-removed-commands, unclaimed for 1778 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
+  "fault line: verifying the trunk takes 102s of processor time, past the 90 of testing.local_budget_secs. Cut a card to make the tests faster."
  ],
  "needs_unclaimed": {
   "count": 28,
@@ -152,7 +153,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1996.8,
+   "last_sign_minutes_ago": 1996.9,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -367,7 +368,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1508.1,
+   "last_sign_minutes_ago": 1508.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -476,6 +477,6 @@
   "Orla",
   "Toby"
  ],
- "written": 1797289234.6,
- "written_at": "2026-12-14 23:00:34 UTC"
+ "written": 1797289235.3,
+ "written_at": "2026-12-14 23:00:35 UTC"
 }
