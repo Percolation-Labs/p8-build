@@ -23,20 +23,40 @@
    "worked": 0.0
   },
   {
+   "agent": "Wren",
+   "card": "reading-output-means-handling-failure",
+   "claimed": 1797276863.693,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "proc",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 2816.6,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "proc"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "Arlo",
    "card": "the-scratch-space-loses-nothing",
    "claimed": 1797276569.751,
-   "last_sign_minutes_ago": 2.4,
+   "last_sign_minutes_ago": 3.1,
    "machine": 0.0,
    "minutes_in_hand": 4.9,
    "minutes_left": null,
    "module": "tool-delivery",
-   "note": "at work: p8 open",
-   "of": 0,
+   "note": null,
+   "of": null,
    "reason": null,
    "staffed": 0.0,
    "state": "working",
-   "step": 0,
+   "step": null,
    "surface": [
     "tool-delivery"
    ],
@@ -48,7 +68,7 @@
    "claimed": 1797276805.154,
    "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 0.9,
+   "minutes_in_hand": 1.0,
    "minutes_left": null,
    "module": "trunk",
    "note": null,
@@ -64,13 +84,13 @@
     "book",
     "site"
    ],
-   "worked": 0.9
+   "worked": 1.0
   },
   {
    "agent": "Toby",
    "card": "a-merge-closes-its-issues",
    "machine": 0.2,
-   "minutes_ago": 2.7,
+   "minutes_ago": 2.8,
    "minutes_in_hand": 0.3,
    "staffed": 0.1,
    "state": "finished",
@@ -85,7 +105,6 @@
   "fault line: the card contract-stories-at-put is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card every-machine-check-is-seen-to-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card hot-files-shrink is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card settings-are-one-global-type is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card shared-files-merge-by-entry is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card stories-cost-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -124,7 +143,8 @@
   "fault line: 2 needs on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 2827 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1254 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1571 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 2913 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
+  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 2913 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
+  "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
   "count": 53,
@@ -138,7 +158,6 @@
   "contract-stories-at-put",
   "every-machine-check-is-seen-to-fail",
   "hot-files-shrink",
-  "reading-output-means-handling-failure",
   "settings-are-one-global-type",
   "shared-files-merge-by-entry",
   "stories-cost-seconds",
@@ -146,7 +165,7 @@
   "the-tool-judges-its-own-modules",
   "the-trunk-stage-takes-seconds"
  ],
- "processors": 10,
+ "processors": 2,
  "project": "p8-build",
  "roster": [
   {
@@ -156,7 +175,7 @@
    "cards": [
     "the-scratch-space-loses-nothing"
    ],
-   "last_sign_minutes_ago": 2.4,
+   "last_sign_minutes_ago": 3.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -169,7 +188,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1790.6,
+   "last_sign_minutes_ago": 1790.7,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -219,7 +238,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1814.8,
+   "last_sign_minutes_ago": 1814.9,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -245,7 +264,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1841.3,
+   "last_sign_minutes_ago": 1841.4,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -269,7 +288,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1056.9,
+   "last_sign_minutes_ago": 1057.0,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -308,7 +327,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1817.4,
+   "last_sign_minutes_ago": 1817.5,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -345,7 +364,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1301.9,
+   "last_sign_minutes_ago": 1302.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -393,7 +412,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1437.9,
+   "last_sign_minutes_ago": 1438.0,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -419,11 +438,24 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1752.3,
+   "last_sign_minutes_ago": 1752.4,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
    "state": "finished"
+  },
+  {
+   "agent": "Wren",
+   "aliases": [],
+   "at": null,
+   "cards": [
+    "reading-output-means-handling-failure"
+   ],
+   "last_sign_minutes_ago": 0.0,
+   "reason": null,
+   "role": null,
+   "started": null,
+   "state": "working"
   },
   {
    "agent": "Yan",
@@ -439,22 +471,19 @@
    "state": "finished"
   }
  ],
- "serves": 10,
+ "serves": 2,
  "trunk": {
-  "build": {
-   "commit": "efde054169baf0086a325040aefb89b45d793ae4",
-   "passed": true,
-   "t": 1797259921.957726
-  },
-  "commit": "661ae8d26d031dbb5b9c8732bb3eca984bde9e84",
-  "subject": "ci: a merged delivery closes its issues, and a release starts the whole catalogue"
+  "build": null,
+  "commit": "efde054169baf0086a325040aefb89b45d793ae4",
+  "subject": "ci: brew installs p8 0.0.17"
  },
  "working": [
   "Arlo",
   "Bryn",
   "Cato",
-  "Toby"
+  "Toby",
+  "Wren"
  ],
- "written": 1797276861.6,
- "written_at": "2026-12-14 19:34:21 UTC"
+ "written": 1797276863.7,
+ "written_at": "2026-12-14 19:34:23 UTC"
 }
