@@ -4,6 +4,8 @@ import json, os, shutil, subprocess, sys
 
 from story_kit import ENV, P8, clock, designed, git, p8
 
+BARE = os.pathsep.join(d for d in os.environ["PATH"].split(os.pathsep) if not os.path.exists(os.path.join(d, "p8")))  # no p8 of this machine
+
 
 def test_a_tool_with_no_core_asks_the_installed_release(tmp_path):
     """IDLE-2: p8 status, p8 board and the state file name the open cards that wait as p8b waits judges them.
@@ -12,12 +14,13 @@ def test_a_tool_with_no_core_asks_the_installed_release(tmp_path):
     leaves the state file as it was."""
     a, bare, home = designed(tmp_path, "store,orders"), tmp_path / "bare", tmp_path / "home"
     shutil.copytree(os.path.dirname(P8), bare / "tools", ignore=shutil.ignore_patterns("__pycache__"))  # a checkout in which nobody built the core
-    home.mkdir()
-    (home / "p8").write_text('#!/bin/sh\nexec "%s" "%s" "$@"\n' % (sys.executable, P8))
-    os.chmod(home / "p8", 0o755)
+    (home / ".local" / "bin").mkdir(parents=True)
+    (home / ".local" / "bin" / "p8").write_text('#!/bin/sh\nexec "%s" "%s" "$@"\n' % (sys.executable, P8))
+    os.chmod(home / ".local" / "bin" / "p8", 0o755)
 
-    def cored(*args: str, release: bool = True) -> "subprocess.CompletedProcess[str]":
-        env = {**ENV, "PATH": (str(home) + os.pathsep if release else "") + ENV.get("PATH", os.environ["PATH"]), "P8_CLOCK": os.environ["P8_CLOCK"]}
+    def cored(*args: str, release: bool = True, path: bool = True) -> "subprocess.CompletedProcess[str]":
+        env = {**ENV, "HOME": str(home if release else tmp_path),
+               "PATH": (str(home / ".local" / "bin") + os.pathsep if release and path else "") + BARE, "P8_CLOCK": os.environ["P8_CLOCK"]}
         return subprocess.run([sys.executable, str(bare / "tools" / "p8.py"), *args], cwd=a, capture_output=True, text=True, env=env)
 
     def kept() -> dict:
@@ -26,6 +29,7 @@ def test_a_tool_with_no_core_asks_the_installed_release(tmp_path):
     with clock(11):
         assert "fault line: the card orders is open and in nobody's hands." in p8(a, "board")
         ours, theirs = p8(a, "status"), cored("status")
+        assert cored("status", path=False).stdout.splitlines()[:-1] == ours.splitlines()[:-1]  # installed, and not on the PATH
         assert theirs.returncode == 0 and theirs.stdout.splitlines()[:-1] == ours.splitlines()[:-1] and "1 open cards with no agent: orders" in ours
         assert theirs.stderr == "p8: no p8b came with this tool that runs here, so the installed release answers\n"
         assert "the card orders is open and in nobody's hands" in cored("board").stdout
