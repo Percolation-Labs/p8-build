@@ -2025,16 +2025,6 @@
    "accept": "with p8-now unreadable (a broken ref in a scratch clone) and a live holder on module m, p8 extend into m is refused with the read error named, and no lease is taken; with both readable, the stale-holder acceptance of ea4a965 still passes; write_card is given the module guard"
   },
   {
-   "id": "trunk-reads-results",
-   "module": "trunk",
-   "title": "the trunk stage reads Git through results, so a ref or a log it cannot read fails the stage, and Git.find_ref, head and resolve are gone or return results",
-   "surface": [
-    "trunk",
-    "git"
-   ],
-   "accept": "pointed at a broken repository, p8b trunk fails with Git's error instead of reporting a clean trunk; on p8-build it reports as before; no caller of find_ref remains"
-  },
-  {
    "id": "stories-cost-seconds",
    "module": "tool-delivery",
    "title": "the tool-delivery and tool-claim stories prove the same things in a fraction of the processor time, so a commit to either module verifies in seconds",
@@ -2140,17 +2130,6 @@
    ]
   },
   {
-   "id": "a-need-closes-on-the-commit-that-answered-it",
-   "module": "tool-claim",
-   "title": "a need that an earlier commit already answered, or that went stale, can be closed by naming that commit or the reason, without a new commit of files",
-   "surface": [
-    "tool-claim",
-    "tool-record",
-    "tool-cli"
-   ],
-   "accept": "p8 needs lists none of the 23 needs taken onto this card; each shows answered in the commit named in Tia's take (p8 needs --all), and the refused ones show their reason"
-  },
-  {
    "id": "a-clause-id-is-never-reused",
    "module": "tool-clauses",
    "title": "p8 commit refuses a Clause line whose id an earlier commit already introduced, unless the same commit names it in Supersedes, so a clause's text is never silently replaced",
@@ -2232,20 +2211,14 @@
    "accept": "The board's refused claims give a ranked list of hot files by total waiting time, shown by p8 status. A file past flow.hot_file_lines lines, or one that more than flow.hot_file_cards cards touched in seven days, gets a warning on commit naming the split to make. Derived files (state.json, generated types) are never leased; they are rebuilt from source. Carried out on today's board history: the list names the schematic, settings and the build workflow, with their real waiting times."
   },
   {
-   "id": "the-scratch-space-loses-nothing",
-   "module": "tool-delivery",
-   "title": "p8 deletes nothing from a scratch space that the trunk does not hold",
+   "id": "edges-have-kinds-in-the-facts",
+   "module": "contract",
+   "title": "the facts carry the crossings, so p8b check names an undrawn crossing as p8 check does",
    "surface": [
-    "tool-delivery"
-   ]
-  },
-  {
-   "id": "a-merge-closes-its-issues",
-   "module": "ci",
-   "title": "a merged delivery closes the issues it names, and a release starts the whole scenario catalogue",
-   "surface": [
-    "ci"
-   ]
+    "contract",
+    "pack"
+   ],
+   "accept": "pointed at a project whose code reads a ref, a settings key, an env var or a command of another module with no edge drawn, p8b check names it in the same words p8 check does, and equivalence.sh plants one crossing of each kind and sees both verdicts agree"
   }
  ]
 }
