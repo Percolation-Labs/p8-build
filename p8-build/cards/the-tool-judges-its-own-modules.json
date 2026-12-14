@@ -1,7 +1,8 @@
 {
  "accept": "A person reaching past a module's interface inside tools/ is told so by p8 check, with the file and the missing arrow named, exactly as in their own project",
  "extended": [
-  "tool-check"
+  "tool-check",
+  "process"
  ],
  "id": "the-tool-judges-its-own-modules",
  "module": "pack",
@@ -9,7 +10,8 @@
  "status": "doing",
  "surface": [
   "pack",
-  "tool-check"
+  "tool-check",
+  "process"
  ],
  "title": "an import inside the tool is judged against the schematic like any other"
 }
