@@ -6,7 +6,7 @@
    "claimed": 1797209482.31,
    "last_sign_minutes_ago": 606.0,
    "machine": 0.4,
-   "minutes_in_hand": 672.0,
+   "minutes_in_hand": 672.1,
    "minutes_left": null,
    "module": "tool-sync",
    "note": "built and measured in a clone, patch ready; blocked: shared folder unreadable (KeyError modules), tool-claim in Otto's card",
@@ -49,9 +49,9 @@
    "agent": "Otto",
    "card": "a-module-draws-its-own-edges",
    "claimed": 1797209589.959,
-   "last_sign_minutes_ago": 656.1,
+   "last_sign_minutes_ago": 656.2,
    "machine": 0.0,
-   "minutes_in_hand": 670.2,
+   "minutes_in_hand": 670.3,
    "minutes_left": null,
    "module": "process",
    "note": "put broke the trunk tool: it reads .p8/schematic.json whole",
@@ -69,13 +69,13 @@
     "schematic",
     "tool"
    ],
-   "worked": 670.2
+   "worked": 670.3
   },
   {
    "agent": "Otto",
    "card": "shared-files-merge-by-entry",
    "claimed": 1797210006.183,
-   "last_sign_minutes_ago": 662.3,
+   "last_sign_minutes_ago": 662.4,
    "machine": 0.0,
    "minutes_in_hand": 663.3,
    "minutes_left": null,
@@ -136,7 +136,7 @@
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 1104 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/gitio/__init__.py, leased by Otto on card a-module-draws-its-own-edges, unclaimed for 2376 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, where card a-message-of-many-lines-arrives (Toby) works, unclaimed for 803 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, leased by Otto on card a-module-draws-its-own-edges, unclaimed for 1120 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, leased by Otto on card a-module-draws-its-own-edges, unclaimed for 1121 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, where card a-command-starts-few-gits (Nell) works, unclaimed for 2462 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
   "fault line: the card a-command-starts-few-gits is in the hands of Nell, with no sign from Nell for 606 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on.",
   "fault line: the card a-module-draws-its-own-edges is in the hands of Otto, with no sign from Otto for 656 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on.",
@@ -144,7 +144,7 @@
  ],
  "needs_unclaimed": {
   "count": 53,
-  "oldest_minutes": 2657.2
+  "oldest_minutes": 2657.3
  },
  "open_unheld": [
   "reading-output-means-handling-failure",
@@ -251,7 +251,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1110.1,
+   "last_sign_minutes_ago": 1110.2,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -264,7 +264,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1132.8,
+   "last_sign_minutes_ago": 1132.9,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -278,7 +278,7 @@
     "a-module-draws-its-own-edges",
     "shared-files-merge-by-entry"
    ],
-   "last_sign_minutes_ago": 656.1,
+   "last_sign_minutes_ago": 656.2,
    "reason": null,
    "role": null,
    "started": null,
@@ -304,7 +304,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 958.2,
+   "last_sign_minutes_ago": 958.3,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -317,7 +317,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1325.4,
+   "last_sign_minutes_ago": 1325.5,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -391,7 +391,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1290.6,
+   "last_sign_minutes_ago": 1290.7,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -437,6 +437,6 @@
  "working": [
   "Toby"
  ],
- "written": 1797249803.8,
- "written_at": "2026-12-14 12:03:23 UTC"
+ "written": 1797249805.9,
+ "written_at": "2026-12-14 12:03:25 UTC"
 }
