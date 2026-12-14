@@ -6,7 +6,7 @@
    "claimed": 1797209482.31,
    "last_sign_minutes_ago": 741.9,
    "machine": 0.4,
-   "minutes_in_hand": 807.9,
+   "minutes_in_hand": 808.0,
    "minutes_left": null,
    "module": "tool-sync",
    "note": "built and measured in a clone, patch ready; blocked: shared folder unreadable (KeyError modules), tool-claim in Otto's card",
@@ -25,7 +25,7 @@
    "agent": "Otto",
    "card": "a-module-draws-its-own-edges",
    "claimed": 1797209589.959,
-   "last_sign_minutes_ago": 792.0,
+   "last_sign_minutes_ago": 792.1,
    "machine": 0.0,
    "minutes_in_hand": 806.2,
    "minutes_left": null,
@@ -122,7 +122,7 @@
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card shared-files-merge-by-entry (Otto) works, unclaimed for 998 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, which nobody holds, unclaimed for 1244 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 1210 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
-  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1086 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
+  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1087 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, leased by Otto on card shared-files-merge-by-entry, unclaimed for 1123 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, where card shared-files-merge-by-entry (Otto) works, unclaimed for 1088 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 1257 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
@@ -297,7 +297,7 @@
     "a-module-draws-its-own-edges",
     "shared-files-merge-by-entry"
    ],
-   "last_sign_minutes_ago": 792.0,
+   "last_sign_minutes_ago": 792.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -456,6 +456,6 @@
  "working": [
   "Toby"
  ],
- "written": 1797257959.0,
+ "written": 1797257959.5,
  "written_at": "2026-12-14 14:19:19 UTC"
 }
