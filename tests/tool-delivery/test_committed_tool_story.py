@@ -2,13 +2,32 @@
 """Story of the delivery module: a clean copy is judged by the tool that is committed, never the shared folder's."""
 import os, shutil, subprocess, sys
 
-from story_kit import ENV, P8, designed, git, put, schematic
+from story_kit import ENV, P8, designed, git, p8, put, schematic
 
 STRICT = '    sys.exit("stricter: fails every commit")\n'
 
 
+def dropped_in_a_subfolder(tmp_path) -> None:
+    """TXN-25: a drop in a project that is one folder of a larger repository gives back the trunk's version of a file."""
+    top, sub = os.path.join(str(tmp_path), "top"), os.path.join(str(tmp_path), "top", "sub")
+    os.makedirs(sub)
+    git(top, "init", "-q")
+    p8(sub, "init", ".", "--package", "demo", "--modules", "store")
+    path, trunk = os.path.join(sub, "demo", "store", "_impl", "__init__.py"), "def build() -> object:\n    return object()\n"
+    os.makedirs(os.path.dirname(path))
+    with open(path, "w") as f:
+        f.write(trunk)
+    git(top, "add", "-A"); git(top, "commit", "-q", "-m", "design")
+    p8(sub, "claim", "store", "--agent", "Ada")
+    put(sub, "store", "Ada", {"demo/store/_impl/__init__.py": trunk + "X = 1\n"})
+    p8(sub, "drop", "store", "demo/store/_impl/__init__.py", "--agent", "Ada")
+    with open(path) as f:
+        assert f.read() == trunk
+
+
 def test_a_commit_is_judged_by_the_committed_tool(tmp_path):
     """BLD-7: one agent's uncommitted, stricter check fails nobody's commit, and once committed it judges itself."""
+    dropped_in_a_subfolder(tmp_path)
     a = designed(tmp_path, "store")
     tools = os.path.join(a, "tools")
     shutil.copytree(os.path.dirname(P8), tools, ignore=shutil.ignore_patterns(".mypy_cache"))  # its bytecode too, which the project ignores
