@@ -3,17 +3,11 @@
  "rules": [
   {
    "id": "R0",
-   "rule": "Every tracked file belongs to exactly one module of the schematic, and no pattern is written anywhere in it.",
+   "rule": "p8 check passes: every tracked file belongs to exactly one module of the schematic, no pattern is written in it, no file is over the cap, and whatever else the check judges holds.",
    "judge": "machine",
-   "check": "P8_NO_RECORD=1 ./p8 check | grep -cE 'in no module|in more than one module|owns by a pattern|box written by hand'",
-   "expect": "0"
-  },
-  {
-   "id": "R0b",
-   "rule": "No file is over the file cap the settings give.",
-   "judge": "machine",
-   "check": "P8_NO_RECORD=1 ./p8 check | grep -c 'lines, the cap is'",
-   "expect": "0"
+   "check": "./p8 check >/dev/null 2>&1 && echo yes",
+   "expect": "yes",
+   "fails_when": "a tracked file in no module, a file over quality.max_file_lines, or no built p8b to ask: p8 check ends with 1 and no yes is printed."
   },
   {
    "id": "R1",
