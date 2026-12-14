@@ -10,7 +10,7 @@ from p8lib.sync import cmd_sync, delivered, sync
 from p8lib.clauses import cmd_clauses
 from p8lib.check import cmd_check
 from p8lib.claim import (
-    cmd_audit, cmd_claim, cmd_commit, cmd_decide, cmd_delta, cmd_done, cmd_extend, cmd_need, cmd_test, cmd_who)
+    cmd_claim, cmd_commit, cmd_decide, cmd_delta, cmd_done, cmd_extend, cmd_need, cmd_test, cmd_who)
 from p8lib.claim.board import cmd_board, cmd_init_board
 from p8lib.claim.cutting import cmd_cut
 from p8lib.claim.parking import cmd_park, cmd_roadmap, hand_back
@@ -24,7 +24,7 @@ from p8lib.delivery.scratch import cmd_drop, cmd_open, cmd_put
 from p8lib.delivery.view import cmd_try
 from p8lib.heliograph import cmd_hear, cmd_progress, cmd_say
 from p8lib.heliograph.roster import ROLES, cmd_roster
-from p8lib.export import cmd_events, cmd_export_board, cmd_retro
+from p8lib.export import cmd_events, cmd_export_board
 from p8lib.export.agents import agent_lines
 from p8lib.export.state import cmd_state_file, cmd_status, state
 
@@ -75,13 +75,11 @@ def board_commands() -> list[Command]:
         ("test", cmd_test, [("module", {}), A]),
         ("done", cmd_done, [("card", {}), A]),
         ("decide", cmd_decide, [A, ("--what", {"required": True}), ("--why", {"required": True})]),
-        ("retro", cmd_retro, [("--close", {"action": "store_true"})]),
         ("sync", cmd_sync, []),
         ("status", cmd_status, [("--json", {"action": "store_true"})]),
         ("export-board", cmd_export_board, []),
         ("state-file", cmd_state_file, [("--parent", {"default": None}), ("--changed", {"nargs": "*", "default": []})]),
         ("events", cmd_events, []),
-        ("audit", cmd_audit, []),
     ]
 
 def bus_commands() -> list[Command]:

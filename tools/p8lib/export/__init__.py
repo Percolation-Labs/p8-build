@@ -1,4 +1,4 @@
-"""The board as data: the export an interface draws, the retro and the counts."""
+"""The board as data: the export an interface draws, and the counts."""
 from __future__ import annotations
 
 import json, time
@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Callable
 
 from p8lib.gitio import Args, Json, PROJECT, now as clock, schematic
-from p8lib.record import Card, Event, all_cards, event, events
+from p8lib.record import Card, Event, all_cards, events
 from p8lib.record.needs import needs, tally
 from p8lib.sync import sync
 from p8lib.jurisdiction import box_leaks, box_of, in_box, tracked
@@ -28,29 +28,6 @@ def cmd_events(a: Args) -> None:
     waits = [e["waited"] for e in ev if e["kind"] == "commit"]
     if waits:
         print("commit lock waits: max %.3fs, total %.3fs over %d commits" % (max(waits), sum(waits), len(waits)))
-
-def cmd_retro(a: Args) -> None:
-    """What to bring to the meeting between the supervisor and the agents: everything since the last retro."""
-    ev = events()
-    last = max([i for i, e in enumerate(ev) if e["kind"] == "retro"], default=-1)
-    since = ev[last + 1:]
-    groups: list[tuple[str, str, Callable[[Event], str]]] = [
-        ("Decisions agents made", "decision", lambda e: "%s: %s. Why: %s" % (e["agent"], e["what"], e["why"])),
-        ("Requests outside a box", "need", lambda e: "%s wanted %s. Why: %s" % (e["agent"], e.get("path"), e.get("why") or e.get("text"))),  # p8 say can put a need on the record with its words in text
-        ("Cards found occupied", "occupied", lambda e: "%s found %s on %s" % (e["agent"], e.get("holder"), e["card"])),
-        ("Boxes drawn too small", "extend", lambda e: "%s asked for the module %s on %s, %s. Why: %s" % (
-            e["agent"], e["module"], e["card"], "granted" if e["granted"] else "refused, %s holds it" % e.get("holder"), e["why"])),
-        ("Breaks traced", "break_found", lambda e: "commit %s, card %s" % (e["commit"], e.get("card"))),
-        ("Settings changed", "setting", lambda e: "%s = %s" % (e["key"], json.dumps(e["value"])))]
-    for title, kind, line in groups:
-        rows = [line(e) for e in since if e["kind"] == kind]
-        print("%s: %d" % (title, len(rows)))
-        for r in rows:
-            print("  - " + r)
-    if a.close:
-        event("retro", items=sum(e["kind"] in [g[1] for g in groups] for e in since))
-        sync()
-        print("retro closed. The next one starts from here.")
 
 def box_overlaps(cards: dict[str, Card]) -> dict[str, list[dict[str, Json]]]:
     """For each card still in play, the other such cards whose boxes take in some of the same files. Each one is a

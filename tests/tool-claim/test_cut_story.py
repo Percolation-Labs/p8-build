@@ -85,5 +85,5 @@ def test_a_card_is_cut_in_one_step_and_the_board_says_what_waits(tmp_path):
         assert [c["id"] for c in json.load(f)["cards"]] == ["store-rows", "orders-notes", "orders", "store-totals"]  # CUT-5: in the place it was given
     assert "out of the drawing: store.\n" in subprocess.run(["git", "log", "-1", "--format=%B"], cwd=a, capture_output=True, text=True).stdout
     assert "the card store exists" in run(a, "cut", "store", "--module", "store", "--title", "t", "--surface", "store", "--agent", "Cora").stderr
-    assert "0 outside their box" in p8(a, "audit") and "claimed orders" in p8(a, "claim", "orders", "--agent", "Bram")
+    assert '"leaks": 0' in p8(a, "export-board") and "claimed orders" in p8(a, "claim", "orders", "--agent", "Bram")
     capped(a)
