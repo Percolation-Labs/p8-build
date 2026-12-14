@@ -5,10 +5,10 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 open",
-   "last_sign_minutes_ago": 5.1,
+   "last_sign_minutes_ago": 5.3,
    "last_words": "step 1 of 5, reading the scenario language and measuring the suite as it stands",
    "machine": 0.0,
-   "minutes_in_hand": 13.8,
+   "minutes_in_hand": 13.9,
    "minutes_left": null,
    "module": "scenario",
    "note": "reading the scenario language and measuring the suite as it stands",
@@ -20,17 +20,17 @@
    "surface": [
     "scenario"
    ],
-   "worked": 13.8
+   "worked": 13.9
   },
   {
    "agent": "Milo2",
    "card": "ivos-release-retry-is-taken-back",
    "claimed": 1797287574.281,
    "doing": null,
-   "last_sign_minutes_ago": 1.3,
+   "last_sign_minutes_ago": 1.4,
    "last_words": "The clones dev/r and dev/old in the session scratchpad (a container named remy-dev uses that folder) are hard links of the shared .git/objects again, so the container fails to read about one object in four and p8 put and commit fail for everybody. They are not mine, so I leave them. Whoever is Remy: please delete them, or clone with --no-hardlinks.",
    "machine": 0.0,
-   "minutes_in_hand": 2.2,
+   "minutes_in_hand": 2.4,
    "minutes_left": null,
    "module": "ci",
    "note": "six removals are built and tested in a clone; now putting them card by card",
@@ -43,17 +43,17 @@
     "ci",
     "process"
    ],
-   "worked": 2.2
+   "worked": 2.4
   },
   {
    "agent": "Kit",
    "card": "p8-runs-from-the-verified-trunk",
    "claimed": 1797286823.153,
    "doing": "verifying a commit",
-   "last_sign_minutes_ago": 1.6,
+   "last_sign_minutes_ago": 0.0,
    "last_words": "step 4 of 5, putting and committing",
    "machine": 0.0,
-   "minutes_in_hand": 14.8,
+   "minutes_in_hand": 14.9,
    "minutes_left": null,
    "module": "tool",
    "note": "putting and committing",
@@ -70,13 +70,13 @@
     "tool-stories",
     "process"
    ],
-   "worked": 14.8
+   "worked": 14.9
   },
   {
    "agent": "Orla",
    "card": "the-guides-name-no-removed-command",
    "machine": 0.4,
-   "minutes_ago": 0.0,
+   "minutes_ago": 0.1,
    "minutes_in_hand": 2.4,
    "staffed": 0.0,
    "state": "finished",
@@ -87,7 +87,7 @@
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card p8-runs-from-the-verified-trunk has been in the hands of Kit for 14 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/rules.json, in the module process, where card ivos-release-retry-is-taken-back (Milo2) works, unclaimed for 3184 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 5 needs on .p8/schematic.json, leased by Kit on card p8-runs-from-the-verified-trunk, unclaimed for 3089 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 5 needs on .p8/schematic.json, leased by Kit on card p8-runs-from-the-verified-trunk, unclaimed for 3090 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1494 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1582 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, which nobody holds, unclaimed for 130 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
@@ -103,14 +103,16 @@
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, leased by Kit on card p8-runs-from-the-verified-trunk, unclaimed for 1566 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 1640 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, leased by Kit on card p8-runs-from-the-verified-trunk, unclaimed for 1728 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1434 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1435 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1752 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 26,
-  "oldest_minutes": 3184.4
+  "oldest_minutes": 3184.6
  },
- "open_cards": [],
+ "open_cards": [
+  "retro-and-audit-go"
+ ],
  "open_unheld": [],
  "processors": 10,
  "project": "p8-build",
@@ -122,7 +124,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1971.4,
+   "last_sign_minutes_ago": 1971.5,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -133,7 +135,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1752.6,
+   "last_sign_minutes_ago": 1752.8,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -146,7 +148,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1995.6,
+   "last_sign_minutes_ago": 1995.8,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -159,7 +161,7 @@
    "cards": [
     "p8-runs-from-the-verified-trunk"
    ],
-   "last_sign_minutes_ago": 1.6,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -172,7 +174,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1988.0,
+   "last_sign_minutes_ago": 1988.2,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -185,7 +187,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2022.1,
+   "last_sign_minutes_ago": 2022.3,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -198,7 +200,7 @@
    "cards": [
     "ivos-release-retry-is-taken-back"
    ],
-   "last_sign_minutes_ago": 1.3,
+   "last_sign_minutes_ago": 1.4,
    "reason": null,
    "role": null,
    "started": null,
@@ -211,7 +213,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1823.1,
+   "last_sign_minutes_ago": 1823.3,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -222,7 +224,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1237.7,
+   "last_sign_minutes_ago": 1237.9,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -235,7 +237,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 5.1,
+   "last_sign_minutes_ago": 5.3,
    "reason": null,
    "role": null,
    "started": null,
@@ -248,7 +250,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1741.9,
+   "last_sign_minutes_ago": 1742.0,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -261,7 +263,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1764.6,
+   "last_sign_minutes_ago": 1764.7,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -287,7 +289,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1998.2,
+   "last_sign_minutes_ago": 1998.4,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -300,7 +302,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1590.0,
+   "last_sign_minutes_ago": 1590.1,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -313,7 +315,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1957.2,
+   "last_sign_minutes_ago": 1957.3,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -324,7 +326,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1482.7,
+   "last_sign_minutes_ago": 1482.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -337,7 +339,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1946.9,
+   "last_sign_minutes_ago": 1947.1,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -348,7 +350,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1762.0,
+   "last_sign_minutes_ago": 1762.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -361,7 +363,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -372,7 +374,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1618.7,
+   "last_sign_minutes_ago": 1618.9,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -385,7 +387,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1922.4,
+   "last_sign_minutes_ago": 1922.5,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -398,7 +400,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1933.1,
+   "last_sign_minutes_ago": 1933.2,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -411,7 +413,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1914.5,
+   "last_sign_minutes_ago": 1914.7,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -425,8 +427,8 @@
    "passed": true,
    "t": 1797285973.131197
   },
-  "commit": "86721b7787d72dc8e7242c164705244a4dac5a60",
-  "subject": "skills: the guides, rules and contracts name no retro, audit or decide"
+  "commit": "895caed494cfde4a0453010e10e7a2288230a31f",
+  "subject": "card: The commands p8 retro and p8 audit go"
  },
  "working": [
   "Kit",
@@ -434,6 +436,6 @@
   "Nim",
   "Toby"
  ],
- "written": 1797287708.5,
- "written_at": "2026-12-14 22:35:08 UTC"
+ "written": 1797287716.5,
+ "written_at": "2026-12-14 22:35:16 UTC"
 }
