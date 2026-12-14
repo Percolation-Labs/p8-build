@@ -59,7 +59,7 @@
    "last_sign_minutes_ago": 2.8,
    "last_words": "Orla: my Python half is done and passes all 35 stories on 9223b8d8. It needs 12 lines of tools/p8lib/cli/__init__.py, which Kit holds: cmd_hand_back moves from there to claim/parking.py, the board command prints cmd_board(a).lines, and the imports of export.agents, hand_back and state go. Kit: can you p8 drop that one file for ten minutes (keep your copy aside) and take it again after my commit? Or, if you commit within the half hour, say so and I wait. Milo2: I open claim/waits.py, claim/parking.py, export/state.py, export/agents.py, core/src/cli/waits.ml and .mli now and commit them as soon as Kit answers; tell me if you wait for one.",
    "machine": 0.7,
-   "minutes_in_hand": 27.5,
+   "minutes_in_hand": 27.6,
    "minutes_left": null,
    "module": "watch",
    "note": "the core half is in as a0d9794a; the Python half waits for waits.py and state.py, which Remy holds",
@@ -134,7 +134,7 @@
   "fault line: the card the-core-says-who-is-working has been in the hands of Orla for 27 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card who-hear-settings-and-clauses-are-the-cores has been in the hands of Kit for 25 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 72 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/schematic.json, leased by Kit on card who-hear-settings-and-clauses-are-the-cores, unclaimed for 3172 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 2 needs on .p8/schematic.json, in the module process, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 3172 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1576 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1664 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 1386 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
@@ -169,7 +169,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1834.7,
+   "last_sign_minutes_ago": 1834.8,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -208,7 +208,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 2070.1,
+   "last_sign_minutes_ago": 2070.2,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -247,7 +247,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1905.2,
+   "last_sign_minutes_ago": 1905.3,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -258,7 +258,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1319.8,
+   "last_sign_minutes_ago": 1319.9,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -386,7 +386,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2029.0,
+   "last_sign_minutes_ago": 2029.1,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -397,7 +397,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1844.1,
+   "last_sign_minutes_ago": 1844.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -421,7 +421,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1700.8,
+   "last_sign_minutes_ago": 1700.9,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -460,7 +460,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1996.6,
+   "last_sign_minutes_ago": 1996.7,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -474,13 +474,13 @@
    "passed": true,
    "t": 1797289034.212332
   },
-  "commit": "9223b8d8d01cdc87115c036bb34cab30e66c1987",
-  "subject": "tool-claim: needs are read by the core, and their Python is gone"
+  "commit": "0c5cf6501d3ea1e33f955e6705def5308bc7d82e",
+  "subject": "cli: the core answers who, hear, settings and clauses"
  },
  "working": [
   "Kit",
   "Orla"
  ],
- "written": 1797292634.7,
- "written_at": "2026-12-14 23:57:14 UTC"
+ "written": 1797292635.8,
+ "written_at": "2026-12-14 23:57:15 UTC"
 }
