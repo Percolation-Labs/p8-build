@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Ivo",
-   "card": "a-release-nobody-tried-is-tried-again",
-   "claimed": 1797286559.178,
-   "doing": "p8 put",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": null,
-   "machine": 0.3,
-   "minutes_in_hand": 4.7,
-   "minutes_left": null,
-   "module": "ci",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "ci",
-    "tool-stories",
-    "process"
-   ],
-   "worked": 4.4
-  },
-  {
    "agent": "Kit",
    "card": "p8-runs-from-the-verified-trunk",
    "claimed": 1797286823.153,
@@ -52,6 +28,16 @@
    "worked": 0.3
   },
   {
+   "agent": "Ivo",
+   "card": "a-release-nobody-tried-is-tried-again",
+   "machine": 0.3,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 4.7,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 4.4
+  },
+  {
    "agent": "Juno",
    "card": "the-version-is-told-anywhere",
    "machine": 0.7,
@@ -75,7 +61,7 @@
   "fault line: the card stories-cost-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 1 need on .p8/rules.json, in the module process, where card a-release-nobody-tried-is-tried-again (Ivo) works, unclaimed for 3169 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, in the module process, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 3169 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 5 needs on .p8/schematic.json, leased by Kit on card p8-runs-from-the-verified-trunk, unclaimed for 3075 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1479 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1568 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
@@ -86,7 +72,7 @@
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 3082 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, leased by Kit on card p8-runs-from-the-verified-trunk, unclaimed for 1725 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 1539 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 143 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 144 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 1691 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 147 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, leased by Kit on card p8-runs-from-the-verified-trunk, unclaimed for 1552 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
@@ -176,11 +162,11 @@
    "cards": [
     "a-release-nobody-tried-is-tried-again"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Juno",
@@ -326,7 +312,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1468.2,
+   "last_sign_minutes_ago": 1468.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -431,11 +417,10 @@
   "subject": "ci: a release no runner tried says so and is tried again, at most four times"
  },
  "working": [
-  "Ivo",
   "Juno",
   "Kit",
   "Toby"
  ],
- "written": 1797286840.7,
- "written_at": "2026-12-14 22:20:40 UTC"
+ "written": 1797286841.4,
+ "written_at": "2026-12-14 22:20:41 UTC"
 }
