@@ -1,12 +1,32 @@
 {
  "agents": [
   {
+   "agent": "Toby",
+   "card": "a-merge-closes-its-issues",
+   "claimed": 1797276681.417,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "ci",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.1,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "ci"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "Arlo",
    "card": "the-scratch-space-loses-nothing",
    "claimed": 1797276569.751,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 1.8,
+   "minutes_in_hand": 1.9,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "at work: p8 open",
@@ -18,23 +38,12 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 1.8
-  },
-  {
-   "agent": "Toby",
-   "card": "a-stopped-agent-wakes-its-coordinator",
-   "machine": 0.4,
-   "minutes_ago": 0.4,
-   "minutes_in_hand": 2.5,
-   "staffed": 0.0,
-   "state": "finished",
-   "worked": 2.1
+   "worked": 1.9
   }
  ],
  "faults": [
   "fault line: the card a-clause-id-is-never-reused is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-command-starts-few-gits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card a-merge-closes-its-issues is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-module-draws-its-own-edges is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-need-closes-on-the-commit-that-answered-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card commit-in-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -56,7 +65,7 @@
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1310 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, which nobody holds, unclaimed for 1556 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 1522 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
-  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1398 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
+  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1399 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, which nobody holds, unclaimed for 1435 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, which nobody holds, unclaimed for 1400 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 1569 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
@@ -90,7 +99,6 @@
  "open_unheld": [
   "a-clause-id-is-never-reused",
   "a-command-starts-few-gits",
-  "a-merge-closes-its-issues",
   "a-module-draws-its-own-edges",
   "a-need-closes-on-the-commit-that-answered-it",
   "commit-in-seconds",
@@ -140,7 +148,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1568.8,
+   "last_sign_minutes_ago": 1568.9,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -166,7 +174,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1804.2,
+   "last_sign_minutes_ago": 1804.3,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -192,7 +200,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1639.3,
+   "last_sign_minutes_ago": 1639.4,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -216,7 +224,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1558.0,
+   "last_sign_minutes_ago": 1558.1,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -229,7 +237,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1580.7,
+   "last_sign_minutes_ago": 1580.8,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -255,7 +263,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1406.1,
+   "last_sign_minutes_ago": 1406.2,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -268,7 +276,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1773.3,
+   "last_sign_minutes_ago": 1773.4,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -315,7 +323,9 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [],
+   "cards": [
+    "a-merge-closes-its-issues"
+   ],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
@@ -387,6 +397,6 @@
   "Arlo",
   "Toby"
  ],
- "written": 1797276678.3,
- "written_at": "2026-12-14 19:31:18 UTC"
+ "written": 1797276681.4,
+ "written_at": "2026-12-14 19:31:21 UTC"
 }
