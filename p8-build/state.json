@@ -68,7 +68,7 @@
     "tool-jurisdiction",
     "tool-stories"
    ],
-   "worked": 4.4
+   "worked": 4.5
   },
   {
    "agent": "Kit",
@@ -84,7 +84,7 @@
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 19 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/rules.json, in the module process, where card parked-cards-leave-the-drawing (Milo2) works, unclaimed for 3189 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 5 needs on .p8/schematic.json, leased by Milo2 on card parked-cards-leave-the-drawing, unclaimed for 3095 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 5 needs on .p8/schematic.json, in the module process, where card parked-cards-leave-the-drawing (Milo2) works, unclaimed for 3095 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1499 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1588 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, which nobody holds, unclaimed for 136 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
@@ -245,7 +245,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1747.3,
+   "last_sign_minutes_ago": 1747.4,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -258,7 +258,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1770.0,
+   "last_sign_minutes_ago": 1770.1,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -297,7 +297,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1595.4,
+   "last_sign_minutes_ago": 1595.5,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -310,7 +310,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1962.6,
+   "last_sign_minutes_ago": 1962.7,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -382,7 +382,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1927.8,
+   "last_sign_minutes_ago": 1927.9,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -422,8 +422,8 @@
    "passed": true,
    "t": 1797286869.768663
   },
-  "commit": "19e2649b631b4fbed357bb7d990d039e321251d9",
-  "subject": "card: The schematic draws no parked card: each is kept in issue 165 and on the board"
+  "commit": "2f22a120556134bbd3a6dcd8e989e06c2798f320",
+  "subject": "project: the schematic draws no card that is parked"
  },
  "working": [
   "Milo2",
@@ -431,6 +431,6 @@
   "Orla",
   "Toby"
  ],
- "written": 1797288036.0,
- "written_at": "2026-12-14 22:40:35 UTC"
+ "written": 1797288037.3,
+ "written_at": "2026-12-14 22:40:37 UTC"
 }
