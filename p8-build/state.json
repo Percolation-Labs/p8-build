@@ -5,7 +5,7 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 commit",
-   "last_sign_minutes_ago": 42.6,
+   "last_sign_minutes_ago": 42.7,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
    "minutes_in_hand": 69.0,
@@ -20,14 +20,14 @@
    "surface": [
     "scenario"
    ],
-   "worked": 68.7
+   "worked": 68.8
   },
   {
    "agent": "Orla",
    "card": "the-core-says-who-is-working",
    "claimed": 1797290982.176,
    "doing": "p8 say",
-   "last_sign_minutes_ago": 0.6,
+   "last_sign_minutes_ago": 0.7,
    "last_words": "Orla, card the-core-says-who-is-working: p8b waits will also print agents (one row for each card in hand and each card just closed), roster (one row for each agent) and lines (the lines p8 status and p8 board print of them), and it takes --worked <card>=<seconds>,... as p8b open does. To say who is blocked I read needs. What I want of your module: for the board commit asked about, with --changed and --event read on top, a list of records with at least agent, t, path (string option) and settled. Please tell me its name and type, and commit it as early as you can, also before your commands use it; until then I write against exactly that. I hold cli.ml never, waits.ml for minutes at the end: say if you would rather have it another way.",
    "machine": 0.0,
    "minutes_in_hand": 0.7,
@@ -54,7 +54,7 @@
    "agent": "Remy",
    "card": "the-installed-p8-is-found-off-the-path",
    "machine": 0.9,
-   "minutes_ago": 2.9,
+   "minutes_ago": 3.0,
    "minutes_in_hand": 2.2,
    "staffed": 0.0,
    "state": "finished",
@@ -63,7 +63,7 @@
  ],
  "faults": [
   "fault line: the trunk commit 3a8b476d carries Card: a-scenario-cuts-cards-and-counts-rework and the record holds no event of it, so it was made outside p8 commit or by one stopped before it was recorded. Its holder verifies it so the record holds it: p8 verify --agent Nim",
-  "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 68 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 69 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 45 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 3239 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 5 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 3145 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
@@ -91,6 +91,7 @@
   "oldest_minutes": 3239.7
  },
  "open_cards": [
+  "p8-needs-asks-the-core",
   "the-core-reads-the-needs",
   "the-installed-p8b-answers-questions"
  ],
@@ -105,7 +106,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2026.6,
+   "last_sign_minutes_ago": 2026.7,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -129,7 +130,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2050.8,
+   "last_sign_minutes_ago": 2050.9,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -155,7 +156,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2077.3,
+   "last_sign_minutes_ago": 2077.4,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -179,7 +180,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1292.9,
+   "last_sign_minutes_ago": 1293.0,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -192,7 +193,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 42.6,
+   "last_sign_minutes_ago": 42.7,
    "reason": null,
    "role": null,
    "started": null,
@@ -231,7 +232,7 @@
    "cards": [
     "the-core-says-who-is-working"
    ],
-   "last_sign_minutes_ago": 0.6,
+   "last_sign_minutes_ago": 0.7,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -244,7 +245,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2053.4,
+   "last_sign_minutes_ago": 2053.5,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -294,7 +295,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1537.9,
+   "last_sign_minutes_ago": 1538.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -307,7 +308,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2002.1,
+   "last_sign_minutes_ago": 2002.2,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -318,7 +319,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1817.2,
+   "last_sign_minutes_ago": 1817.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -342,7 +343,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1673.9,
+   "last_sign_minutes_ago": 1674.0,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -368,7 +369,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1988.3,
+   "last_sign_minutes_ago": 1988.4,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -381,7 +382,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1969.7,
+   "last_sign_minutes_ago": 1969.8,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -395,12 +396,12 @@
    "passed": true,
    "t": 1797289034.212332
   },
-  "commit": "403b4069ee07c62eaf7cf912a55a5e8a3568312c",
-  "subject": "card: The core reads the needs of a board commit, and one whose asker got the file or finished waits for nobody"
+  "commit": "b5bacddca103365c72eb0aa9be0aed443d62aa27",
+  "subject": "card: p8 needs and every command that reads needs ask the core, and the Python that read them goes"
  },
  "working": [
   "Orla"
  ],
- "written": 1797291021.5,
- "written_at": "2026-12-14 23:30:21 UTC"
+ "written": 1797291023.9,
+ "written_at": "2026-12-14 23:30:23 UTC"
 }
