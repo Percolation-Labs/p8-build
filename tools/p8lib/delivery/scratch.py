@@ -242,7 +242,7 @@ def arrivals(card: str, moving: list[str]) -> list[Arrival]:
         full = os.path.join(space(card), p)
         if os.path.isfile(full):
             with open(full, "rb") as f:
-                out.append(Arrival(p, f.read(), 0o755 if os.access(full, os.X_OK) else 0o644))
+                out.append(Arrival(p, f.read(), 0o755 if os.stat(full).st_mode & 0o100 else 0o644))
         else:
             out.append(Arrival(p, None))
     return out
