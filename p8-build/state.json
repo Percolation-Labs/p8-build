@@ -71,7 +71,7 @@
    "agent": "Otto",
    "card": "shared-files-merge-by-entry",
    "claimed": 1797210006.183,
-   "last_sign_minutes_ago": 808.1,
+   "last_sign_minutes_ago": 808.2,
    "machine": 0.0,
    "minutes_in_hand": 809.1,
    "minutes_left": null,
@@ -120,7 +120,7 @@
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1096 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, leased by Otto on card shared-files-merge-by-entry, unclaimed for 1133 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, where card shared-files-merge-by-entry (Otto) works, unclaimed for 1098 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
-  "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 1266 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
+  "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 1267 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 1266 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 2540 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1169 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
@@ -149,7 +149,7 @@
  ],
  "needs_unclaimed": {
   "count": 53,
-  "oldest_minutes": 2803.0
+  "oldest_minutes": 2803.1
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -265,7 +265,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1255.9,
+   "last_sign_minutes_ago": 1256.0,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -331,7 +331,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1471.2,
+   "last_sign_minutes_ago": 1471.3,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -405,7 +405,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1436.4,
+   "last_sign_minutes_ago": 1436.5,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -445,12 +445,12 @@
    "passed": true,
    "t": 1797258369.989505
   },
-  "commit": "7fe2f0ee30f5468e781c5d74da64b33d5b8bd954",
-  "subject": "card: the version is 0.0.17: a machine's sleep is not silence, and a refusal names the next step"
+  "commit": "c8c5dfa52b073448ddcb48d30bc653c8b7474420",
+  "subject": "ci: the version is 0.0.17"
  },
  "working": [
   "Toby"
  ],
- "written": 1797258551.6,
- "written_at": "2026-12-14 14:29:11 UTC"
+ "written": 1797258552.6,
+ "written_at": "2026-12-14 14:29:12 UTC"
 }
