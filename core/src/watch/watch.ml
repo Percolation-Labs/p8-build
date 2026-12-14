@@ -75,9 +75,10 @@ let tip w =
   if shared w then
     let* said = git w [ "ls-remote"; "origin"; board ] in
     Ok (match String.split_on_char '\t' said with sha :: _ :: _ -> Some sha | _ -> None)
-  else Ok (Git.resolve w.project.repo board)
+  else Git.resolve w.project.repo board
 
-let have w sha = if Git.resolve w.project.repo sha <> None then Ok "" else git w [ "fetch"; "-q"; "--no-tags"; "origin"; board ]
+(* A commit that cannot be read here is fetched, and if Git is what is broken the fetch says so. *)
+let have w sha = match Git.resolve w.project.repo sha with Ok (Some _) -> Ok "" | _ -> git w [ "fetch"; "-q"; "--no-tags"; "origin"; board ]
 
 (* A receipt is a commit with the tree of the board as it is, so it can undo nothing, but for the state file the tool
    writes for every board commit. The push moves the board only from the commit it was made on. If someone else was
@@ -122,10 +123,11 @@ let heard w (e : Git.event) =
   | Error _, kind when not (List.mem kind Event_types.event_kinds) -> newer w kind
   | Error why, _ -> if List.mem "coordinator" w.names then Some (unread_line (e, why), None) else None
 
+(* A mark that is there and cannot be read is an error: read as no mark, it would be set anew and skip every message since. *)
 let messages w now hand =
-  match Git.resolve w.project.repo w.mark with
-  | Some last when now = last -> Ok 0
-  | last ->
+  let* last = Git.resolve w.project.repo w.mark in
+  if last = Some now then Ok 0
+  else
       let* _ = have w now in
       let* found = match last with None -> Ok [] | Some last -> Git.events_since w.project.repo ~project:w.project.schematic.name ~since:last now in
       let* strays = match last with Some since when List.mem "coordinator" w.names -> Git.strays_since w.project.repo ~since now | _ -> Ok [] in

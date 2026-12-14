@@ -259,12 +259,13 @@ let inputs_of (p : Project.t) earlier =
   let* events = Git.read_events p.root ~project:name in
   let* trunk = Git.trunk p.root in
   let* clauses = Git.clauses p.root in
+  let* commit = Git.head p.root in
   let* trunk_builds = Git.read_events ~branch:"p8-builds" p.root ~project:name in
   let* topology = Played.of_schematic p.schematic.raw in
   let* flashed = flashed p.root ~project:name in
   let* stated = stated p.root ~project:name in
   Ok
-    { generated = now_utc (); commit = Git.head p.root; schematic = p.schematic; config = p.config; board; events; trunk;
+    { generated = now_utc (); commit; schematic = p.schematic; config = p.config; board; events; trunk;
       clauses; stages = earlier; faults = Option.map Faults.of_json (kept (Db.faults_path ~git_dir:p.git_dir ~project:name));
       trunk_builds; last_trunk = kept (Db.trunk_path ~git_dir:p.git_dir ~project:name); flashed; stated; topology }
 

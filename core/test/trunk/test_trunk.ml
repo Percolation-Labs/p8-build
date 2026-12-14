@@ -34,11 +34,11 @@ let trunk_tests () =
      && Jx.str undecided "trace" = "undecided" && Jx.str_opt undecided "first_bad" = None
      && Jx.strings undecided "skipped" = [ "aaaaaaaa1" ]);
   check "TRK-2 a commit Git cannot read is reported unreadable, never as a culprit with an empty subject"
-    (let unread = { found with trace = Trunk.Unreadable "deadbeefdeadbeef" } in
-     Trunk.culprit nowhere "deadbeefdeadbeef" = None
+    (let unread = { found with trace = Trunk.Unreadable { commit = "deadbeefdeadbeef"; why = "bad object" } } in
+     Result.is_error (Trunk.culprit nowhere "deadbeefdeadbeef")
      && Trunk.summary unread
         = "5 merges since p8-good, broken by deadbeef, which Git here cannot read, so no subject, no card and no \
-           agent"
+           agent: bad object"
      && (let j = Trunk.to_json ~project:"shop" ~t:1.0 unread in
          Jx.str j "trace" = "unreadable" && Jx.str j "first_bad" = "deadbeefdeadbeef" && Jx.str_opt j "subject" = None))
 
@@ -65,11 +65,50 @@ let bisect_tests () =
   run top [ "branch"; "p8-good"; List.hd made ] |> ignore;
   let traced script =
     let gate dir = [ "sh"; "-c"; Printf.sprintf "n=$(cat '%s/n'); %s" dir script ] in
-    (Trunk.find (Result.get_ok (Project.load top)) ~broke:true ~ready:(fun () -> None) ~gate).trace
+    (Trunk.find (Result.get_ok (Project.load top)) ~broke:true ~ready:(fun () -> None) ~gate)
+    |> Result.map (fun (r : Trunk.result) -> r.trace)
   in
   check "TRK-1 the Git of this machine traces a planted break to its commit, and a skip that leaves it open names nobody"
-    (traced "[ $n -lt 3 ]" = Trunk.Found { commit = List.nth made 2; subject = "step 3"; card = Some "c3"; agent = Some "Ida" }
-    && match traced "case $n in 1) exit 0;; 5) exit 1;; *) exit 125;; esac" with Trunk.Undecided l -> List.length l = 3 | _ -> false);
+    (traced "[ $n -lt 3 ]" = Ok (Trunk.Found { commit = List.nth made 2; subject = "step 3"; card = Some "c3"; agent = Some "Ida" })
+    && match traced "case $n in 1) exit 0;; 5) exit 1;; *) exit 125;; esac" with Ok (Trunk.Undecided l) -> List.length l = 3 | _ -> false);
+  ignore (Proc.run "rm" [ "-rf"; top ])
+
+(* The stage on a real history as a build runs it, after one gate that passed, while its refs and objects are taken away. *)
+let unreadable_tests () =
+  let top = Filename.temp_file "p8b-unreadable" "" in
+  Sys.remove top;
+  Proc.mkdir_p (top ^ "/.p8");
+  run top [ "init"; "-q" ] |> ignore;
+  Proc.write_file (top ^ "/.p8/schematic.json") schematic_text;
+  let commit n = run top [ "commit"; "-q"; "--allow-empty"; "-m"; n ] |> ignore; run top [ "rev-parse"; "HEAD" ] in
+  let first = commit "one" in
+  let middle = commit "two" in
+  let head = commit "three" in
+  let project = Result.get_ok (Project.load top) in
+  let trunk = (Option.get (Registry.find "trunk")).make { project; option = (fun _ -> None); flag = (fun _ -> false) } in
+  let gate = Stage.run { name = "check"; gates = true; run = (fun _ -> Stage.pass "") } in
+  let is status words = let o = trunk.run [ gate ] in o.status = status && has words o.summary in
+  let set name text = Proc.write_file (top ^ "/.git/refs/heads/" ^ name) (text ^ "\n") in
+  let lose sha = Sys.remove (Printf.sprintf "%s/.git/objects/%s/%s" top (String.sub sha 0 2) (String.sub sha 2 38)) in
+  let fresh = is Stage.Pass "No p8-good branch yet" in
+  set "p8-good" first;
+  let clean = is Stage.Pass "2 merges since p8-good, clean" in
+  set "p8-good" "not a hash";
+  let garbled = is Stage.Fail "ignoring broken ref refs/heads/p8-good" in
+  set "p8-good" (String.make 40 'a');
+  let gone = is Stage.Fail "bad object aaaa" in
+  let event = `Assoc [ ("commit", `String head); ("broke", `Bool false) ] in
+  set "p8-builds" (String.make 40 'a');
+  let refused = match Trunk.mark project event with Error e -> has "p8-builds" e | Ok _ -> false in
+  let kept = String.trim (Proc.read_file (top ^ "/.git/refs/heads/p8-builds")) = String.make 40 'a' in
+  set "p8-good" first;
+  lose middle;
+  let log = is Stage.Fail ("Could not read " ^ middle) in
+  lose head;
+  let no_head = is Stage.Fail "HEAD cannot be read as a commit" in
+  check "TRK-10 a ref or a history Git cannot read fails the trunk stage with what Git said, and a branch that is not there does not"
+    (fresh && clean && garbled && gone && log && no_head);
+  check "TRK-11 a build is not recorded over a p8-builds that Git cannot read" (refused && kept);
   ignore (Proc.run "rm" [ "-rf"; top ])
 
 (* TRK-7: the lines Git's check prints name the bad object, by the path of its loose file where its content hashes to
@@ -110,4 +149,5 @@ let () =
   trunk_tests ();
   objects_tests ();
   bisect_tests ();
+  unreadable_tests ();
   finish ()

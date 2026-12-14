@@ -76,6 +76,16 @@ let wake_tests origin here phone =
     (look () = (Ok 0, []) && match !told with [ l ] -> has "holds no event" l && has "are you there" l | _ -> false);
   (* A stand-in for the tool's state-file: it writes the parent it was given and the event it read. *)
   let tool = [ "sh"; "-c"; {|printf '{"parent": "%s", "event": %s}' "$3" "$(cat)"|}; "p8" ] in
+  let mark = here ^ "/.git/refs/p8/watch/shop/ida" in
+  let place = Proc.read_file mark in
+  say phone "kept";
+  Proc.write_file mark (String.make 40 'a' ^ "\n");
+  let unread = look () in
+  let untouched = Proc.read_file mark = String.make 40 'a' ^ "\n" in
+  Proc.write_file mark place;
+  check "WCH-20 a mark that Git cannot read is an error and stays as it is, so no message is passed over in silence"
+    ((match unread with Error e, [] -> has "refs/p8/watch/shop/ida" e | _ -> false) && untouched
+    && look () = (Ok 1, [ "00:00:01 note from sup to ida: kept" ]));
   say phone "four";
   let before = run origin [ "rev-parse"; "p8-board" ] in
   let n = Watch.look (Result.get_ok (Watch.start ~state_by:tool (Result.get_ok (Project.load here)) ~names:"ida")) ignore in

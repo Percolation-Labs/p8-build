@@ -69,6 +69,17 @@ let failure_tests () =
     (Git.trunk unborn = Ok [] && Git.touched unborn = Ok [] && Git.read_events unborn ~project:"x" = Ok []
     && says "bad object" (Git.trunk broken) && says "bad object" (Git.touched broken)
     && says "git log" (Git.read_events broken ~project:"x") && Result.is_error (Git.clauses broken));
+  let garbled = broken ^ "/.git/refs/heads/garbled" in
+  Proc.write_file garbled "not a hash\n";
+  let nowhere = broken ^ "/nowhere" in
+  check "GIT-11 a name nothing has is none, and a name whose commit Git cannot read is an error that says the name and what Git said"
+    (Git.resolve unborn "HEAD" = Ok None && Git.head unborn = Ok None && Git.tip unborn "p8-good" = Ok None
+    && Git.resolve broken "refs/heads/none" = Ok None && Git.tip broken "none" = Ok None
+    && says "refs/heads/p8-board cannot be read as a commit" (Git.tip broken "p8-board")
+    && says "bad object" (Git.tip broken "p8-board") && says "bad object" (Git.resolve broken "HEAD")
+    && says "ignoring broken ref" (Git.tip broken "garbled")
+    && Result.is_error (Git.resolve nowhere "HEAD") && Result.is_error (Git.head nowhere)
+    && Result.is_error (Git.is_ancestor broken ~of_:"HEAD" "p8-board"));
   ignore (Proc.run "rm" [ "-rf"; unborn; broken ])
 
 let () =

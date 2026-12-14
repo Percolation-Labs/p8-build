@@ -1,3 +1,5 @@
+let ( let* ) = Result.bind
+
 type culprit = { commit : string; subject : string; card : string option; agent : string option }
 
 type trace =
@@ -8,7 +10,7 @@ type trace =
   | Cannot_gate of string
   | Good_already_red of string
   | Found of culprit
-  | Unreadable of string
+  | Unreadable of { commit : string; why : string }
   | Undecided of string list
   | Lost of string
 
@@ -30,7 +32,7 @@ let trailers message =
 (* Git bisect run ends with 0 only when it found the first bad commit, and then refs/bisect/bad holds it. While
    the search is undecided the code is not 0 and the ref still points at the earliest commit known to be bad. The
    words of the report are never read: Git 2.56 changed them, and they go to another stream on another version. *)
-let bad_commit dir (ran : Proc.result) = if ran.code = 0 then Git.resolve dir "refs/bisect/bad" else None
+let bad_commit dir (ran : Proc.result) = if ran.code = 0 then Git.resolve dir "refs/bisect/bad" else Ok None
 
 let short s = if String.length s > 8 then String.sub s 0 8 else s
 let shorts l = String.concat " " (List.map short l)
@@ -51,8 +53,8 @@ let summary r =
   | No_good -> if r.broke then "broken. No p8-good branch yet, so no trace" else "clean. No p8-good branch yet"
   | Off_trunk -> "broken. p8-good is not on this trunk, so no trace"
   | Uncommitted -> merges ^ ". The gates pass on a clean checkout, so the break is in files not committed"
-  | Unreadable sha ->
-      Printf.sprintf "%s, broken by %s, which Git here cannot read, so no subject, no card and no agent" merges (short sha)
+  | Unreadable { commit; why } ->
+      Printf.sprintf "%s, broken by %s, which Git here cannot read, so no subject, no card and no agent: %s" merges (short commit) why
   | Cannot_gate why | Good_already_red why -> nobody merges why
   | Undecided left ->
       nobody merges
@@ -80,7 +82,7 @@ let word_of = function
 let to_json ~project ~t r =
   let word = word_of r.trace in
   let c = match r.trace with Found c -> Some c | _ -> None in
-  let traced = match r.trace with Found c -> Some c.commit | Unreadable sha -> Some sha | _ -> None in
+  let traced = match r.trace with Found c -> Some c.commit | Unreadable u -> Some u.commit | _ -> None in
   let left = match r.trace with Undecided l -> l | _ -> [] in
   let of_c f = opt_str (Option.bind c f) in
   `Assoc
@@ -89,55 +91,49 @@ let to_json ~project ~t r =
       ("first_bad", opt_str traced); ("subject", of_c (fun c -> Some c.subject)); ("card", of_c (fun c -> c.card));
       ("agent", of_c (fun c -> c.agent)); ("skipped", `List (List.map (fun s -> `String s) left)) ]
 
-(* The subject and the trailers are only worth as much as the message Git handed back, so the exit code is read
-   before the words. A log that failed has no subject and no trailers to read, and reporting them as empty would
-   name a commit and blame the design stage for it. *)
+(* A log that failed has no subject and no trailers to read, and reporting them as empty would name a commit and blame
+   the design stage for it. *)
 let culprit dir sha =
-  let r = Git.git dir [ "log"; "-1"; "--format=%B"; sha ] in
-  if r.code <> 0 then None
-  else
-    let card, agent = trailers r.out in
-    Some { commit = sha; subject = List.hd (String.split_on_char '\n' r.out); card; agent }
+  let* message = Git.read dir [ "log"; "-1"; "--format=%B"; sha ] in
+  let card, agent = trailers message in
+  Ok { commit = sha; subject = List.hd (String.split_on_char '\n' message); card; agent }
 
 let gate_at command = (Proc.run (List.hd command) (List.tl command)).code
 let last_line s = match List.rev (String.split_on_char '\n' (String.trim s)) with l :: _ -> l | [] -> "no output"
 
 (* The two ends the search rests on, each gated before a single step is taken. The head must fail, or there is
    nothing to find; the commit marked good must pass, or every verdict after it is measured against a red mark.
-   None carries on, Some is a trace that names nobody. *)
+   None carries on, Some is a trace that names nobody. The gate judges whatever is checked out, so a checkout that
+   failed is an error and never a verdict on the commit marked good. *)
 let ends work command ~good =
   match gate_at command with
-  | 0 -> Some Uncommitted
-  | c when c = skip -> Some (Cannot_gate "the gate cannot run on a clean checkout of the head, so no commit here can be gated")
+  | 0 -> Ok (Some Uncommitted)
+  | c when c = skip -> Ok (Some (Cannot_gate "the gate cannot run on a clean checkout of the head, so no commit here can be gated"))
   | _ -> (
-      ignore (Git.git work [ "checkout"; "-q"; "--detach"; good ]);
+      let* _ = Git.read work [ "checkout"; "-q"; "--detach"; good ] in
+      let red why = Ok (Some (Good_already_red (Printf.sprintf why (short good)))) in
       match gate_at command with
-      | 0 -> None
-      | c when c = skip ->
-          Some (Good_already_red (Printf.sprintf "the gate cannot run at %s, the commit marked good" (short good)))
-      | _ ->
-          Some
-            (Good_already_red
-               (Printf.sprintf "the gate already fails at %s, the commit marked good, so the break is at or before it"
-                  (short good))))
+      | 0 -> Ok None
+      | c when c = skip -> red "the gate cannot run at %s, the commit marked good"
+      | _ -> red "the gate already fails at %s, the commit marked good, so the break is at or before it")
 
 (* Bisect between the two ends and report only what it proved. [TRK-1] *)
 let search (p : Project.t) work command ~head ~good =
-  ignore (Git.git work [ "bisect"; "start"; head; good ]);
+  let* _ = Git.read work [ "bisect"; "start"; head; good ] in
   let ran = Git.git work ([ "bisect"; "run" ] @ command) in
-  match bad_commit work ran with
-  | Some sha -> ( match culprit p.repo sha with Some c -> Found c | None -> Unreadable sha)
-  | None -> (
-      match skipped_commits (Git.git work [ "bisect"; "log" ]).out with
-      | [] -> Lost (last_line (ran.out ^ "\n" ^ ran.err))
-      | left -> Undecided left)
+  let* bad = bad_commit work ran in
+  match bad with
+  | Some sha -> Ok (match culprit p.repo sha with Ok c -> Found c | Error why -> Unreadable { commit = sha; why })
+  | None ->
+      let* log = Git.read work [ "bisect"; "log" ] in
+      Ok (match skipped_commits log with [] -> Lost (last_line (ran.out ^ "\n" ^ ran.err)) | left -> Undecided left)
 
 (* Bisect in a spare worktree, so no file of the shared directory is touched. *)
 let bisect (p : Project.t) ~head ~good ~gate =
   let work = Filename.temp_file "p8-trace-" "" in
   Sys.remove work;
   let added = Git.git p.repo [ "worktree"; "add"; "-q"; "--detach"; work; head ] in
-  if added.code <> 0 then Lost ("could not make a worktree: " ^ String.trim added.err)
+  if added.code <> 0 then Ok (Lost ("could not make a worktree: " ^ String.trim added.err))
   else
     let inside = if p.root = p.repo then work else Filename.concat work (String.sub p.root (String.length p.repo + 1) (String.length p.root - String.length p.repo - 1)) in
     let command = gate inside in
@@ -146,10 +142,11 @@ let bisect (p : Project.t) ~head ~good ~gate =
       ignore (Git.git p.repo [ "worktree"; "remove"; "--force"; work ])
     in
     Fun.protect ~finally:finish (fun () ->
-        match ends work command ~good with Some t -> t | None -> search p work command ~head ~good)
+        let* ended = ends work command ~good in
+        match ended with Some t -> Ok t | None -> search p work command ~head ~good)
 
 let traced p ~head ~good ~ready ~gate =
-  match ready () with Some why -> Cannot_gate why | None -> bisect p ~head ~good ~gate
+  match ready () with Some why -> Ok (Cannot_gate why) | None -> bisect p ~head ~good ~gate
 
 let same_folder a b = try Unix.realpath a = Unix.realpath b with Unix.Unix_error _ -> a = b
 
@@ -158,17 +155,20 @@ let same_folder a b = try Unix.realpath a = Unix.realpath b with Unix.Unix_error
 let good_ref (p : Project.t) = if same_folder p.root p.repo then "p8-good" else "p8-good-" ^ p.schematic.name
 
 let find (p : Project.t) ~broke ~ready ~gate =
-  let head = Option.value (Git.resolve p.repo "HEAD") ~default:"" in
-  let good = Option.bind (Git.find_ref p.repo (good_ref p)) (Git.resolve p.repo) in
-  let plain trace = { head; good; covered = None; broke; trace } in
-  match good with
-  | None -> plain No_good
-  | Some g when (Git.git p.repo [ "merge-base"; "--is-ancestor"; g; "HEAD" ]).code <> 0 -> plain (if broke then Off_trunk else Clean)
-  | Some g ->
-      let covered = int_of_string_opt (String.trim (Git.git p.repo [ "rev-list"; "--count"; g ^ "..HEAD" ]).out) in
-      { head; good; covered; broke; trace = (if broke then traced p ~head ~good:g ~ready ~gate else Clean) }
-
-let ( let* ) = Result.bind
+  let* tip = Git.resolve p.repo "HEAD" in
+  let* good = Git.tip p.repo (good_ref p) in
+  let plain trace = Ok { head = Option.value tip ~default:""; good; covered = None; broke; trace } in
+  let off () = plain (if broke then Off_trunk else Clean) in
+  match (tip, good) with
+  | _, None -> plain No_good
+  | None, Some _ -> off ()
+  | Some head, Some g ->
+      let* on_trunk = Git.is_ancestor p.repo ~of_:head g in
+      if not on_trunk then off ()
+      else
+        let* count = Git.read p.repo [ "rev-list"; "--count"; g ^ ".." ^ head ] in
+        let* trace = if broke then traced p ~head ~good:g ~ready ~gate else Ok Clean in
+        Ok { head; good; covered = int_of_string_opt (String.trim count); broke; trace }
 
 let plumb dir ?stdin args =
   let r = Proc.run ?stdin "git" ([ "-C"; dir; "-c"; "user.name=p8"; "-c"; "user.email=p8@p8.local" ] @ args) in
@@ -176,8 +176,9 @@ let plumb dir ?stdin args =
 
 let mark (p : Project.t) event =
   let commit = Jx.str event "commit" and broke = Jx.bool ~default:true event "broke" in
-  let* () = if Git.resolve p.repo "HEAD" = Some commit then Ok () else Error "the last build here was of another commit. Run p8b build first." in
-  let parent = Option.bind (Git.find_ref p.repo "p8-builds") (Git.resolve p.repo) in
+  let* head = Git.resolve p.repo "HEAD" in
+  let* () = if head = Some commit then Ok () else Error "the last build here was of another commit. Run p8b build first." in
+  let* parent = Git.tip p.repo "p8-builds" in
   let* tree = plumb p.repo ~stdin:"" [ "mktree" ] in
   let verdict = if broke then "broke" else "clean" in
   let subject = Printf.sprintf "%s: trunk build of %s, %s" p.schematic.name (short commit) verdict in
@@ -202,24 +203,33 @@ let gate_ready (c : Registry.context) () =
   match Stages.pack c with Ok _ -> None | Error e -> Some ("the gate cannot run here at all: " ^ e)
 
 (* The board's objects are written by the core with no start of Git, so every trunk build checks them, and a bad one
-   fails the stage by name. A board that is not here passes and says nothing was checked. [TRK-7] *)
-let objects_said said (v : Trunk_objects.verdict) =
+   fails the stage by name, as a trunk Git could not read does, and then both are said. A board that is not here
+   passes and says nothing was checked. [TRK-7] *)
+let verdict ~unread said (v : Trunk_objects.verdict) =
   let line = said ^ ". " ^ Trunk_objects.summary v in
   match v with
-  | Sound _ | No_board -> Stage.pass line
   | Corrupt bad -> Stage.fail ~detail:(List.map (fun (f : Trunk_objects.finding) -> f.object_ ^ ": " ^ f.said) bad) line
   | Unchecked _ -> Stage.fail line
+  | Sound _ | No_board -> if unread then Stage.fail line else Stage.pass line
 
 let stage (c : Registry.context) earlier =
   let p = c.project in
   let gates = List.filter (fun (r : Stage.report) -> r.stage.gates) earlier in
   let gates = if gates = [] then List.map Stage.run (Stages.gates c) else gates in
-  let r = find p ~broke:(Stage.gate_failed gates <> []) ~ready:(gate_ready c) ~gate:(gate_command c) in
-  Stages.keep
-    (Db.trunk_path ~git_dir:p.git_dir ~project:p.schematic.name)
-    (to_json ~project:p.schematic.name ~t:(Unix.gettimeofday ()) r);
-  objects_said (summary r) (Trunk_objects.check p.repo)
-
+  let found = find p ~broke:(Stage.gate_failed gates <> []) ~ready:(gate_ready c) ~gate:(gate_command c) in
+  let keep r =
+    Stages.keep
+      (Db.trunk_path ~git_dir:p.git_dir ~project:p.schematic.name)
+      (to_json ~project:p.schematic.name ~t:(Unix.gettimeofday ()) r)
+  in
+  Result.iter keep found;
+  let unread, said =
+    match found with
+    | Ok ({ trace = Unreadable _; _ } as r) -> (true, summary r)
+    | Ok r -> (false, summary r)
+    | Error why -> (true, "the trunk could not be read: " ^ why)
+  in
+  verdict ~unread said (Trunk_objects.check p.repo)
 
 let () =
   Registry.register
