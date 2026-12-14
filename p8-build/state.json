@@ -4,9 +4,9 @@
    "agent": "Wren",
    "card": "reading-output-means-handling-failure",
    "claimed": 1797276863.693,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 9.2,
+   "minutes_in_hand": 9.3,
    "minutes_left": null,
    "module": "proc",
    "note": "designing the Proc type that forces a caller to handle a failed command, and converting the callers I hold while git.ml is leased by Cato",
@@ -27,23 +27,23 @@
     "trunk",
     "core"
    ],
-   "worked": 9.2
+   "worked": 9.3
   },
   {
    "agent": "Esk",
    "card": "the-tool-judges-its-own-modules",
    "claimed": 1797276867.544,
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
    "minutes_in_hand": 9.2,
    "minutes_left": null,
    "module": "pack",
-   "note": "extending into tool-check and process to draw the arrows the tool's own imports need",
+   "note": "pack reports the module and the target of an import from the tool, and the OCaml functions",
    "of": 6,
    "reason": null,
    "staffed": 2884.3,
    "state": "working",
-   "step": 2,
+   "step": 3,
    "surface": [
     "pack",
     "tool-check",
@@ -57,7 +57,7 @@
    "claimed": 1797276805.154,
    "last_sign_minutes_ago": 1.0,
    "machine": 0.0,
-   "minutes_in_hand": 10.2,
+   "minutes_in_hand": 10.3,
    "minutes_left": null,
    "module": "trunk",
    "note": "comparing the old and new trunk stage on p8-build, each with the whole suite",
@@ -73,13 +73,13 @@
     "book",
     "site"
    ],
-   "worked": 10.2
+   "worked": 10.3
   },
   {
    "agent": "Arlo",
    "card": "the-scratch-space-loses-nothing",
    "machine": 0.4,
-   "minutes_ago": 6.3,
+   "minutes_ago": 6.4,
    "minutes_in_hand": 7.8,
    "staffed": 0.0,
    "state": "finished",
@@ -89,7 +89,7 @@
    "agent": "Bryn",
    "card": "a-need-closes-on-the-commit-that-answered-it",
    "machine": 0.9,
-   "minutes_ago": 1.6,
+   "minutes_ago": 1.7,
    "minutes_in_hand": 7.6,
    "staffed": 1585.9,
    "state": "finished",
@@ -99,7 +99,7 @@
    "agent": "Toby",
    "card": "a-drop-restores-in-a-subfolder",
    "machine": 0.4,
-   "minutes_ago": 0.1,
+   "minutes_ago": 0.2,
    "minutes_in_hand": 2.7,
    "staffed": 0.2,
    "state": "finished",
@@ -139,7 +139,7 @@
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, where card the-tool-judges-its-own-modules (Esk) works, unclaimed for 1294 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
   "fault line: 4 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 2925 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia, Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, which nobody holds, unclaimed for 1568 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, which nobody holds, unclaimed for 1381 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, which nobody holds, unclaimed for 1382 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, which nobody holds, unclaimed for 1379 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, which nobody holds, unclaimed for 1589 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, which nobody holds, unclaimed for 1534 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
@@ -183,7 +183,7 @@
    "cards": [
     "the-scratch-space-loses-nothing"
    ],
-   "last_sign_minutes_ago": 6.3,
+   "last_sign_minutes_ago": 6.4,
    "reason": null,
    "role": null,
    "started": null,
@@ -196,7 +196,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1799.9,
+   "last_sign_minutes_ago": 1800.0,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -209,7 +209,7 @@
    "cards": [
     "a-need-closes-on-the-commit-that-answered-it"
    ],
-   "last_sign_minutes_ago": 1.6,
+   "last_sign_minutes_ago": 1.7,
    "reason": null,
    "role": null,
    "started": null,
@@ -233,7 +233,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1581.1,
+   "last_sign_minutes_ago": 1581.2,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -246,7 +246,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1824.1,
+   "last_sign_minutes_ago": 1824.2,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -259,7 +259,7 @@
    "cards": [
     "the-tool-judges-its-own-modules"
    ],
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -272,7 +272,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1816.5,
+   "last_sign_minutes_ago": 1816.6,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -285,7 +285,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1850.6,
+   "last_sign_minutes_ago": 1850.7,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -298,7 +298,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1651.6,
+   "last_sign_minutes_ago": 1651.7,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -309,7 +309,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1066.2,
+   "last_sign_minutes_ago": 1066.3,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -348,7 +348,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1826.7,
+   "last_sign_minutes_ago": 1826.8,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -385,7 +385,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1311.2,
+   "last_sign_minutes_ago": 1311.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -398,7 +398,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1775.4,
+   "last_sign_minutes_ago": 1775.5,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -409,7 +409,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1590.5,
+   "last_sign_minutes_ago": 1590.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -422,7 +422,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -433,7 +433,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1447.2,
+   "last_sign_minutes_ago": 1447.3,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -472,7 +472,7 @@
    "cards": [
     "reading-output-means-handling-failure"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -485,7 +485,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1743.0,
+   "last_sign_minutes_ago": 1743.1,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -504,6 +504,6 @@
   "Toby",
   "Wren"
  ],
- "written": 1797277417.0,
- "written_at": "2026-12-14 19:43:36 UTC"
+ "written": 1797277421.4,
+ "written_at": "2026-12-14 19:43:41 UTC"
 }
