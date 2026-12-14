@@ -15,19 +15,20 @@ def surface_of(drawn: Card, cur: Card) -> list[str]:
     return drawn_for + [m for m in cur.get("extended", []) if m not in drawn_for]
 
 def reboxed(c: Card, cur: Card) -> Card | None:
-    """A card on the board as the schematic draws it now: its surface, whether it commits, and the contracts it was
-    cut with. None when the board already says the same."""
-    stale = cur.get("no_commit") != c.get("no_commit") or cur.get("contract") != c.get("contract")
+    """A card on the board as the schematic draws it now: its module, its surface, whether it commits, and the contracts
+    it was cut with. None when the board already says the same."""
+    stale = cur["module"] != c["module"] or cur.get("no_commit") != c.get("no_commit") or cur.get("contract") != c.get("contract")
     if not stale and ("surface" not in c or (cur.get("surface") == surface_of(c, cur) and "box" not in cur)):
         return None
-    new = {k: v for k, v in cur.items() if k not in ("box", "no_commit", "contract")}  # the schematic is the source
+    new: Card = {k: v for k, v in cur.items() if k not in ("box", "no_commit", "contract")}  # the schematic is the source
+    new["module"] = c["module"]  # a card that removed the module it was cut under is drawn under another
     if "surface" in c:
         new["surface"] = surface_of(c, cur)
     return {**new, **{k: c[k] for k in ("no_commit", "contract") if c.get(k)}}
 
 def cmd_init_board(a: Args) -> None:
-    """Open a card on the board for each card in the schematic, and give each card the surface and the contracts the
-    schematic gives it."""
+    """Open a card on the board for each card in the schematic, and give each card the module, the surface and the
+    contracts the schematic gives it."""
     s = schematic()
     for c in s["cards"]:
         sha, cur = read_card(c["id"])

@@ -3,7 +3,7 @@
 in test_commit_story.py, split off so each file stays well inside testing.story_budget_secs."""
 import os
 
-from story_kit import designed, head, p8, put, run, status
+from story_kit import designed, head, p8, put, run, schematic, status
 
 
 def test_delta_shows_where_every_changed_file_falls(tmp_path):
@@ -57,3 +57,11 @@ def test_delta_shows_where_every_changed_file_falls(tmp_path):
     assert "left 2 files for other cards" in out and "notes.txt" not in out and out.splitlines()[-1].startswith("committed")
     left = status(a)
     assert "?? notes.txt" in left and "demo/api/interface.py" in left and "tests/orders/__init__.py" in left and "tests/store" not in left
+    # SRF-17: a card whose own commit removed its module is drawn under another one, and the board follows, so p8 done finds tests to run
+    def without_store(s):
+        s["modules"] = [m for m in s["modules"] if m["id"] != "store"]
+        s["cards"][0].update(module="orders", surface=["orders"])
+    schematic(a, without_store)
+    assert "no module store in the schematic" in run(a, "test", "store", "--agent", "Ada").stderr
+    p8(a, "init-board")
+    assert "Ada is working on store (module orders)" in p8(a, "status")
