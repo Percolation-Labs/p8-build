@@ -1,6 +1,8 @@
 {
  "accept": "outside any repository, p8 --version and p8b --version both print the version the file VERSION beside the tool holds, and exit 0 (#133)",
- "contract": [],
+ "contract": [
+  "tool-cli"
+ ],
  "files": [
   "core/src/cli/cli.ml",
   "core/src/cli/version.ml",
