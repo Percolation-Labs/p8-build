@@ -26,9 +26,9 @@ type result = { head : string; good : string option; covered : int option; broke
 val trailers : string -> string option * string option
 (** Pure. The [Card:] and [Agent:] trailers of a commit message. *)
 
-val bad_commit : string -> Proc.result -> string option
-(** The first bad commit after [git bisect run] ended with the given result in the worktree at the given folder.
-    The exit code says whether the search decided, and the ref Git leaves, [refs/bisect/bad], says which commit.
+val bad_commit : string -> (Proc.output, Proc.failure) Stdlib.result -> string option
+(** The first bad commit after [git bisect run] ended with the given answer in the worktree at the given folder.
+    Only a bisect that ended well decided, and then the ref Git leaves, [refs/bisect/bad], says which commit.
     The report is prose that changes between versions of Git, so it is not read. *)
 
 val culprit : string -> string -> culprit option

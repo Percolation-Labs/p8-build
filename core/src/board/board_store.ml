@@ -13,13 +13,13 @@ let where (dir : string) : (where, string) result =
   | Some w -> Ok w
   | None -> (
       let args = [ "rev-parse"; "--git-path"; "objects"; "--git-path"; "hooks/pre-push"; "--git-path"; "config"; "--git-common-dir" ] in
-      let r = Proc.run "git" ("-C" :: dir :: args) in
-      match String.split_on_char '\n' (String.trim r.out) with
-      | [ objects; hook; config; common ] when r.code = 0 ->
+      let* printed = Result.map_error Proc.failure_line (Proc.run "git" ("-C" :: dir :: args)) in
+      match String.split_on_char '\n' (String.trim printed.Proc.out) with
+      | [ objects; hook; config; common ] ->
           let w = { objects = absolute dir objects; hook = absolute dir hook; config = absolute dir config; common = absolute dir common } in
           Hashtbl.replace places dir w;
           Ok w
-      | _ -> Error (sprintf "git %s in %s: exit %d: %s" (String.concat " " args) dir r.code (String.trim r.err)))
+      | _ -> Error (sprintf "git %s in %s gave not four lines: %s" (String.concat " " args) dir (String.trim printed.Proc.out)))
 
 (* The one reader of a folder, and the process that started it: a child made by fork never writes to its parent's. *)
 type reader = { owner : int; pid : int; ask : out_channel; answer : in_channel }
