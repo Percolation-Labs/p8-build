@@ -6,7 +6,7 @@
    "claimed": 1797279281.798,
    "last_sign_minutes_ago": 17.5,
    "machine": 2.8,
-   "minutes_in_hand": 45.5,
+   "minutes_in_hand": 45.6,
    "minutes_left": null,
    "module": "trunk",
    "note": "following the trunk",
@@ -28,35 +28,17 @@
   {
    "agent": "Gwen",
    "card": "one-answer-to-which-cards-wait",
-   "claimed": 1797279771.967,
-   "last_sign_minutes_ago": 0.1,
    "machine": 0.9,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 37.4,
-   "minutes_left": null,
-   "module": "watch",
-   "note": "verifying a commit",
-   "of": 5,
-   "reason": null,
    "staffed": 0.0,
-   "state": "working",
-   "step": 5,
-   "surface": [
-    "watch",
-    "tool-claim",
-    "tool-export",
-    "tool-sync",
-    "site",
-    "skills",
-    "core",
-    "tool-stories"
-   ],
+   "state": "finished",
    "worked": 36.4
   }
  ],
  "faults": [
   "fault line: the trunk commit a0c8f290 carries Card: both-results-reach-the-trunk and the record holds no event of it, so it was made outside p8 commit or by one stopped before it was recorded. Its holder verifies it so the record holds it: p8 verify --agent Bly",
   "fault line: the card both-results-reach-the-trunk has been in the hands of Bly for 45 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card one-answer-to-which-cards-wait has been in the hands of Gwen for 37 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-command-starts-few-gits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-module-draws-its-own-edges is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card commit-in-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -76,11 +58,11 @@
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1209 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 1611 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 1371 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card one-answer-to-which-cards-wait (Gwen) works, unclaimed for 3002 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card one-answer-to-which-cards-wait (Gwen) works, unclaimed for 1645 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, where card one-answer-to-which-cards-wait (Gwen) works, unclaimed for 1458 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card one-answer-to-which-cards-wait (Gwen) works, unclaimed for 63 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card one-answer-to-which-cards-wait (Gwen) works, unclaimed for 1611 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 3002 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, which nobody holds, unclaimed for 1645 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, which nobody holds, unclaimed for 1458 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 63 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, which nobody holds, unclaimed for 1611 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 23 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, which nobody holds, unclaimed for 67 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1471 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
@@ -154,7 +136,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1657.7,
+   "last_sign_minutes_ago": 1657.8,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -180,11 +162,11 @@
    "cards": [
     "one-answer-to-which-cards-wait"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Lin",
@@ -411,9 +393,8 @@
   "subject": "watch: one rule says which open cards wait for an agent, counted from when nothing stood before them"
  },
  "working": [
-  "Gwen",
   "Toby"
  ],
- "written": 1797282014.2,
+ "written": 1797282014.8,
  "written_at": "2026-12-14 21:00:14 UTC"
 }
