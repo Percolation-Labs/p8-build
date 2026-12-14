@@ -2205,25 +2205,12 @@
    "accept": "pointed at a project whose code reads a ref, a settings key, an env var or a command of another module with no edge drawn, p8b check names it in the same words p8 check does, and equivalence.sh plants one crossing of each kind and sees both verdicts agree"
   },
   {
-   "id": "a-failed-replay-is-fixed-where-it-stopped",
-   "module": "tool-delivery",
-   "title": "A local commit that replays without a conflict and then fails its verification is fixed where the follow stopped",
+   "id": "release-0-0-20",
+   "module": "ci",
+   "title": "the version is 0.0.20: a stuck clone gets out, an agent is quoted in its own words, and undelivered work wakes the coordinator",
    "surface": [
-    "tool-delivery"
-   ],
-   "accept": "Issue 158. In a story with two clones, a replay that fails its verification without a conflict prints the failure, lays what was replayed out in .git/p8/resolve, and names the same one next command, p8 follow. The fix lands verified in the last replayed commit, whose author and trailers stay. Another agent who follows is told who works on it, and the same failed content is not verified again for them. The story fails without the change."
-  },
-  {
-   "id": "undelivered-work-wakes-the-coordinator",
-   "module": "watch",
-   "title": "p8b watch tells the coordinator once of a done card whose commit never reached origin's trunk",
-   "surface": [
-    "watch",
-    "tool-claim",
-    "tool-export",
-    "skills"
-   ],
-   "accept": "p8b watch names the same undelivered cards as p8 status, past the same limit, each once, and several in one wake. A card that landed before it is told of is never told of."
+    "ci"
+   ]
   }
  ]
 }
