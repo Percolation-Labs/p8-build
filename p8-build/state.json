@@ -14,7 +14,7 @@
    "agent": "Wren",
    "card": "reading-output-means-handling-failure",
    "machine": 2.0,
-   "minutes_ago": 2.6,
+   "minutes_ago": 2.7,
    "minutes_in_hand": 21.6,
    "staffed": 2816.6,
    "state": "finished",
@@ -56,7 +56,7 @@
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, which nobody holds, unclaimed for 1604 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, which nobody holds, unclaimed for 1549 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 2846 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 1549 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 1549 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1546 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, which nobody holds, unclaimed for 1573 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1577 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
@@ -67,7 +67,7 @@
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 2937 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 52,
+  "count": 51,
   "oldest_minutes": 3027.9
  },
  "open_unheld": [
@@ -195,7 +195,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1585.3,
+   "last_sign_minutes_ago": 1585.4,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -208,7 +208,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1608.0,
+   "last_sign_minutes_ago": 1608.1,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -234,7 +234,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1433.4,
+   "last_sign_minutes_ago": 1433.5,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -247,7 +247,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1800.6,
+   "last_sign_minutes_ago": 1800.7,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -319,7 +319,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1765.8,
+   "last_sign_minutes_ago": 1765.9,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -332,7 +332,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1776.5,
+   "last_sign_minutes_ago": 1776.6,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -378,6 +378,6 @@
  "working": [
   "Toby"
  ],
- "written": 1797278315.3,
- "written_at": "2026-12-14 19:58:35 UTC"
+ "written": 1797278317.6,
+ "written_at": "2026-12-14 19:58:37 UTC"
 }
