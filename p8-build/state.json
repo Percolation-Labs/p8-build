@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Toby",
-   "card": "release-0-0-20",
-   "claimed": 1797284819.424,
-   "doing": "p8 open",
-   "last_sign_minutes_ago": 0.0,
-   "last_words": null,
-   "machine": 0.1,
-   "minutes_in_hand": 0.5,
-   "minutes_left": null,
-   "module": "ci",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.1,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "ci"
-   ],
-   "worked": 0.4
-  },
-  {
    "agent": "Gwen",
    "card": "undelivered-work-wakes-the-coordinator",
    "machine": 1.0,
@@ -41,6 +19,16 @@
    "staffed": 0.1,
    "state": "finished",
    "worked": 6.2
+  },
+  {
+   "agent": "Toby",
+   "card": "release-0-0-20",
+   "machine": 0.1,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 0.5,
+   "staffed": 0.1,
+   "state": "finished",
+   "worked": 0.4
   }
  ],
  "faults": [
@@ -244,7 +232,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1716.9,
+   "last_sign_minutes_ago": 1717.0,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -330,9 +318,7 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [
-    "release-0-0-20"
-   ],
+   "cards": [],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
@@ -403,6 +389,6 @@
  "working": [
   "Toby"
  ],
- "written": 1797284850.7,
- "written_at": "2026-12-14 21:47:30 UTC"
+ "written": 1797284851.7,
+ "written_at": "2026-12-14 21:47:31 UTC"
 }
