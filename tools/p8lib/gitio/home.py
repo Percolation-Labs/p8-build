@@ -17,9 +17,14 @@ def is_copy(entry: str) -> bool:
 
 def lasting(entry: str) -> str:
     """The path by which this tool is called again, in a push hook or by p8b. The copy that stands for the trunk is
-    called by the link to it, which goes on to the next copy, since a copy itself is taken away in time."""
-    link = os.path.join(os.path.dirname(beside(entry)), "trunk", "tools", "p8.py")
-    return link if is_copy(entry) and os.path.realpath(link) == os.path.realpath(entry) else entry
+    called by a small script that stays in place and runs the copy of the day, since a copy is taken away in time."""
+    home, name = os.path.split(beside(entry))
+    try:
+        with open(os.path.join(home, "at")) as f:
+            stands = is_copy(entry) and f.read().split()[1:] == [name]
+    except OSError:
+        stands = False
+    return os.path.join(home, "p8.py") if stands else entry
 
 def seat(entry: str, p8dir: str, top: str) -> str:
     """The place this tool's files have in the repository worked on: the shared folder's own tools/ for a copy of this
