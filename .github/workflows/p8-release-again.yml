@@ -1,0 +1,29 @@
+name: p8-release-again
+
+# A release that is published and that nobody tried, because the host had no runner free, is tried again. There is no
+# logic in this file: core/ci/release.sh again decides, and asks the host for the one job that never ran.
+# Plain Git half: carry out core/ci/acceptance.sh against the release by hand, on the platform that is missing.
+#
+# Cost: a few seconds of one Linux runner each time. Most times Git alone says there is nothing to try. macOS is used
+# only by the accept job it starts again, at most three times for one release run, and nothing is packed again.
+on:
+  schedule:
+    - cron: "47 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read    # the version on main and the tags on origin
+  actions: write    # reading the last release run, and starting its accept job again
+
+jobs:
+  again:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Is there a published release that nobody tried
+        run: core/ci/release.sh again
