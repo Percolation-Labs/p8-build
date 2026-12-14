@@ -1,9 +1,17 @@
 {
  "accept": "Registry files (settings, the schematic's module entries) are leased and merged per key: two agents on two clones change different keys of skills/settings.md at once and both commits land, and the same key is refused naming its holder. The build workflow is split one job per file, so the speed and batching jobs no longer share a file. Contract files stay exclusive, held only from put to commit.",
+ "contract": [],
  "extended": [
   "scenario",
   "tool-jurisdiction",
   "tool-claim"
+ ],
+ "files": [
+  "core/scenarios/s07-registry-entries.scn",
+  "core/scenarios/s09-hot-workflow.scn",
+  "core/src/scenario/scenario.ml",
+  "core/src/scenario/scenario.mli",
+  "core/src/scenario/scenario_world.ml"
  ],
  "id": "shared-files-merge-by-entry",
  "module": "ci",
