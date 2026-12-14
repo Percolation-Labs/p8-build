@@ -9,6 +9,8 @@ from p8lib.delivery.verifying import Verdict, clean_copy_verdict
 
 NAMED = re.compile(r"^(?:FAILED|ERROR) (\S+)", re.M)  # how pytest names a test that did not pass, in its last lines
 
+CANNOT = "p8: dune is not here"  # how a clean copy says that this machine cannot judge it, which says nothing of any commit
+
 WHOLE = "short test summary info"  # what stands above that list, so the list is whole where this is seen
 
 def failures(v: Verdict) -> set[str] | None:
@@ -44,6 +46,8 @@ def red_before(before: str, v: Verdict) -> list[str]:
     all the same: while the trunk is red, no run can tell a fault in the work from the one that is already there."""
     if before == ZERO or v.budget:  # a run that is weighed has passed, and is refused for its time alone
         return []
+    if (v.failure or "").startswith(CANNOT):
+        return ["p8: nothing was judged, so this says nothing of your work or of the trunk. Commit again once what is named above is installed here."]
     was = clean_copy_verdict(before, v.tests)  # the same tests, so the two runs are compared like for like
     if was.failure is None:
         return []

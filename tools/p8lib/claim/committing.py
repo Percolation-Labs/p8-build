@@ -1,7 +1,7 @@
 """The commit: the files a card put, made beside the trunk, verified, recorded on the board, and only then made the trunk."""
 from __future__ import annotations
 
-import os, sys
+import os, re, sys
 
 from p8lib.gitio import Args, P8DIR, ZERO, git, identity, tip, tree_of
 from p8lib.record import Card, event, held_card
@@ -54,12 +54,16 @@ def refuse_failed(a: Args, new: str, before: str, v: Verdict, mine: list[str]) -
     returned(a.card, mine, before)
     sys.exit(5)
 
+TRAILER = re.compile(r"[A-Za-z][A-Za-z0-9-]*: \S|\s+\S")  # a line of a trailer paragraph, or one that goes on from the line above
+
 def spec(a: Args) -> str:
     """The message of the commit. Git takes every line up to the first blank one for the subject, so a message that
-    goes straight on under its first line is given that blank line. The trailers p8 reads come last."""
+    goes straight on under its first line is given that blank line. The trailers p8 reads come last, in one paragraph
+    with any the writer ended the message with, because Git reads the last paragraph alone."""
     subject, _, rest = a.message.strip().partition("\n")
     body = "\n\n" + rest.lstrip("\n") if rest.strip() else ""
-    return "%s%s\n\nCard: %s\nAgent: %s%s" % (subject, body, a.card, a.agent, "\nClauses: " + a.clauses if a.clauses else "")
+    own = all(TRAILER.match(line) for line in re.split(r"\n\s*\n", body.strip())[-1].splitlines()) if body else False
+    return "%s%s%sCard: %s\nAgent: %s%s" % (subject, body, "\n" if own else "\n\n", a.card, a.agent, "\nClauses: " + a.clauses if a.clauses else "")
 
 def built(mine: list[str], msg: str, agent: str, before: str) -> str:
     """The commit of these files on top of before, made in an index of its own, so neither the trunk nor the shared
