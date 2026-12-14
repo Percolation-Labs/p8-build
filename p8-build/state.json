@@ -6,7 +6,7 @@
    "claimed": 1797205386.864,
    "last_sign_minutes_ago": 0.0,
    "machine": 4.6,
-   "minutes_in_hand": 64.2,
+   "minutes_in_hand": 64.3,
    "minutes_left": null,
    "module": "tool-gitio",
    "note": "verifying a commit",
@@ -68,9 +68,9 @@
   "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, where card stories-load-the-tool-once (Ula) works, unclaimed for 243 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card stories-load-the-tool-once (Ula) works, unclaimed for 452 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card stories-load-the-tool-once (Ula) works, unclaimed for 398 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/delivery/following.py, leased by Ula on card stories-load-the-tool-once, unclaimed for 398 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, leased by Ula on card stories-load-the-tool-once, unclaimed for 394 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/surface.py, leased by Ula on card stories-load-the-tool-once, unclaimed for 421 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card stories-load-the-tool-once (Ula) works, unclaimed for 398 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card stories-load-the-tool-once (Ula) works, unclaimed for 394 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card stories-load-the-tool-once (Ula) works, unclaimed for 421 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, leased by Ula on card stories-load-the-tool-once, unclaimed for 426 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, where card stories-load-the-tool-once (Ula) works, unclaimed for 428 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, where card stories-load-the-tool-once (Ula) works, unclaimed for 420 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
@@ -118,7 +118,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 444.8,
+   "last_sign_minutes_ago": 444.9,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -131,7 +131,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 687.8,
+   "last_sign_minutes_ago": 687.9,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -144,7 +144,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 680.2,
+   "last_sign_minutes_ago": 680.3,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -170,7 +170,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 515.3,
+   "last_sign_minutes_ago": 515.4,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -272,7 +272,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 639.1,
+   "last_sign_minutes_ago": 639.2,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -283,7 +283,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 454.2,
+   "last_sign_minutes_ago": 454.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -320,7 +320,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 310.9,
+   "last_sign_minutes_ago": 311.0,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -359,7 +359,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 606.7,
+   "last_sign_minutes_ago": 606.8,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -369,12 +369,12 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "6e4dc4d84564f278a139eee949aafc4ad449b391",
-  "subject": "tool-stories, tool-delivery: a story process imports the tool once, as the stories are collected, and runs every command in it; a story trace is kept only for a verified run"
+  "commit": "bd9051ee3cd1770f25b8851855e6b596587c5673",
+  "subject": "tool-delivery: each module names what it takes from gitio in one order, here among the others"
  },
  "working": [
   "Ula"
  ],
- "written": 1797209239.8,
- "written_at": "2026-12-14 00:47:19 UTC"
+ "written": 1797209242.0,
+ "written_at": "2026-12-14 00:47:22 UTC"
 }
