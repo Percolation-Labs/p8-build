@@ -2,7 +2,8 @@
  "accept": "pointed at a broken repository, p8b trunk fails with Git's error instead of reporting a clean trunk; on p8-build it reports as before; no caller of find_ref remains",
  "extended": [
   "watch",
-  "book"
+  "book",
+  "site"
  ],
  "id": "trunk-reads-results",
  "module": "trunk",
@@ -12,7 +13,8 @@
   "trunk",
   "git",
   "watch",
-  "book"
+  "book",
+  "site"
  ],
  "title": "the trunk stage reads Git through results, so a ref or a log it cannot read fails the stage, and Git.find_ref, head and resolve are gone or return results"
 }
