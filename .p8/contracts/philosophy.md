@@ -16,7 +16,7 @@ Done means the thing the user cares about has been seen to work in the real worl
 2. The default is never to wait. An agent that meets something unclear decides, records the decision and carries on. [README, SUP-1]
 3. A wrong decision becomes a postmortem. It is never a reason to start asking permission. [README, skills/supervision.md, PM-1]
 4. A steer from the supervisor is a decision already made. An agent acts on it. [BUS-6]
-5. An ambiguity is a defect in the contracts. The agent still decides, and the decision names the contract that should have answered. The retro closes it by adding the missing line. [SOFT-2, skills/soft-contracts.md]
+5. An ambiguity is a defect in the contracts. The agent still decides, and the decision names the contract that should have answered. Adding the missing line closes it. [SOFT-2, skills/soft-contracts.md]
 6. There is one way to do a thing. If there are two, one of them is a mistake. [skills/soft-contracts.md]
 7. The order of work is schematic, then contract, then code. Philosophy, language and design mockups are contracts and are signed off before a project starts. [SOFT-1, Decision: No patterns, skills/postmortem.md]
 8. Every tracked file belongs to exactly one module. A card names modules and its box is exactly those modules. [SRF-3, SRF-10]

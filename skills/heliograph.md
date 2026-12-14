@@ -23,7 +23,7 @@ Agents, the supervisor, the board and the builder all talk through one bus. It i
 - `p8 say <kind> --agent <you> --text "<words>" [--to <agent or all>] [--card <card>] [key=value ...]` puts any message on the record.
 - `p8 hear [--kind a,b] [--to <you>] [--last N]` reads the record.
 - `p8 progress <card> --agent <you> --step K --of N --note "<few words>"` flashes where you are.
-- The named commands are messages on the record: `claim`, `done`, `need`, `decide`, `park`, `verify`.
+- The named commands are messages on the record: `claim`, `done`, `need`, `park`, `verify`.
 
 ## What you owe the bus
 
