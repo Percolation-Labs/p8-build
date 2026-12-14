@@ -8,7 +8,7 @@
    "last_sign_minutes_ago": 43.6,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
-   "minutes_in_hand": 69.9,
+   "minutes_in_hand": 70.0,
    "minutes_left": null,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
@@ -20,17 +20,17 @@
    "surface": [
     "scenario"
    ],
-   "worked": 69.6
+   "worked": 69.7
   },
   {
    "agent": "Remy",
    "card": "the-core-reads-the-needs",
    "claimed": 1797291034.773,
    "doing": null,
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.8,
    "last_words": null,
    "machine": 0.0,
-   "minutes_in_hand": 0.7,
+   "minutes_in_hand": 0.8,
    "minutes_left": null,
    "module": "watch",
    "note": null,
@@ -44,7 +44,36 @@
     "cli",
     "process"
    ],
-   "worked": 0.7
+   "worked": 0.8
+  },
+  {
+   "agent": "Milo2",
+   "card": "the-core-reads-the-shared-folder",
+   "claimed": 1797291080.508,
+   "doing": null,
+   "last_sign_minutes_ago": 0.0,
+   "last_words": null,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "watch",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.0,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "watch",
+    "cli",
+    "tool-claim",
+    "tool-delivery",
+    "tool-export",
+    "tool-sync",
+    "tool-stories",
+    "process"
+   ],
+   "worked": 0.0
   },
   {
    "agent": "Orla",
@@ -82,7 +111,7 @@
    "last_sign_minutes_ago": 0.2,
    "last_words": null,
    "machine": 0.0,
-   "minutes_in_hand": 0.8,
+   "minutes_in_hand": 0.9,
    "minutes_left": null,
    "module": "tool-check",
    "note": "",
@@ -99,7 +128,7 @@
     "tool-stories",
     "process"
    ],
-   "worked": 0.8
+   "worked": 0.9
   }
  ],
  "faults": [
@@ -109,20 +138,20 @@
   "fault line: 1 need on .p8/rules.json, in the module process, where card the-core-reads-the-needs (Remy) works, unclaimed for 3240 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 5 needs on .p8/schematic.json, in the module process, where card the-core-reads-the-needs (Remy) works, unclaimed for 3146 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1550 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
-  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1638 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
-  "fault line: 1 need on core/src/watch/watch.ml, in the module watch, where card the-core-reads-the-needs (Remy) works, unclaimed for 186 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
-  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1360 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
+  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1639 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
+  "fault line: 1 need on core/src/watch/watch.ml, in the module watch, where card the-core-reads-the-needs (Remy) works, unclaimed for 187 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
+  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 1360 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, leased by Remy on card the-installed-p8b-answers-questions, unclaimed for 1762 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, where card the-installed-p8b-answers-questions (Remy) works, unclaimed for 1522 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card the-core-says-who-is-working (Orla) works, unclaimed for 3153 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card the-core-says-who-is-working (Orla) works, unclaimed for 1796 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, where card the-core-says-who-is-working (Orla) works, unclaimed for 1609 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card the-core-says-who-is-working (Orla) works, unclaimed for 214 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card the-core-says-who-is-working (Orla) works, unclaimed for 1762 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, which nobody holds, unclaimed for 218 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1622 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1696 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/verifying.py, in the module tool-delivery, which nobody holds, unclaimed for 33 minutes, past the 10 of flow.card_minutes. Asked by Remy. Take it: p8 take tools/p8lib/delivery/verifying.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 3153 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 1796 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 1609 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 214 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 1762 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 218 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 1622 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 1696 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/verifying.py, in the module tool-delivery, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 33 minutes, past the 10 of flow.card_minutes. Asked by Remy. Take it: p8 take tools/p8lib/delivery/verifying.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, where card the-installed-p8b-answers-questions (Remy) works, unclaimed for 1784 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1491 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1808 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
@@ -132,8 +161,7 @@
   "oldest_minutes": 3240.6
  },
  "open_cards": [
-  "p8-needs-asks-the-core",
-  "the-core-reads-the-shared-folder"
+  "p8-needs-asks-the-core"
  ],
  "open_unheld": [],
  "processors": 10,
@@ -203,6 +231,19 @@
    "state": "finished"
   },
   {
+   "agent": "Milo2",
+   "aliases": [],
+   "at": null,
+   "cards": [
+    "the-core-reads-the-shared-folder"
+   ],
+   "last_sign_minutes_ago": 0.0,
+   "reason": null,
+   "role": null,
+   "started": null,
+   "state": "working"
+  },
+  {
    "agent": "Ned",
    "aliases": [],
    "at": "local",
@@ -246,7 +287,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1798.0,
+   "last_sign_minutes_ago": 1798.1,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -259,7 +300,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1820.7,
+   "last_sign_minutes_ago": 1820.8,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -298,7 +339,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1646.1,
+   "last_sign_minutes_ago": 1646.2,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -325,7 +366,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2013.3,
+   "last_sign_minutes_ago": 2013.4,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -373,7 +414,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -397,7 +438,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1978.5,
+   "last_sign_minutes_ago": 1978.6,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -441,10 +482,11 @@
   "subject": "card: The core reads the shared folder and the cost of the trunk for the fault lines, and two lines that never told the truth go"
  },
  "working": [
+  "Milo2",
   "Orla",
   "Remy",
   "Toby"
  ],
- "written": 1797291077.7,
- "written_at": "2026-12-14 23:31:17 UTC"
+ "written": 1797291080.6,
+ "written_at": "2026-12-14 23:31:20 UTC"
 }
