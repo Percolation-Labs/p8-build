@@ -1,8 +1,14 @@
 {
  "accept": "A person reaching past a module's interface inside tools/ is told so by p8 check, with the file and the missing arrow named, exactly as in their own project",
+ "contract": [],
  "extended": [
   "tool-check",
   "process"
+ ],
+ "files": [
+  "core/PROTOCOL.md",
+  "core/packs/python/pack.py",
+  "tools/p8lib/check/arrows.py"
  ],
  "id": "the-tool-judges-its-own-modules",
  "module": "pack",
