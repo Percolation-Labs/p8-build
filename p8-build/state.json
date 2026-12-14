@@ -5,7 +5,7 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 commit",
-   "last_sign_minutes_ago": 5.0,
+   "last_sign_minutes_ago": 5.1,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
    "minutes_in_hand": 31.4,
@@ -27,7 +27,7 @@
    "card": "nothing-is-left-of-the-removed-commands",
    "claimed": 1797288438.22,
    "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.3,
    "last_words": "step 1 of 2, putting the last pieces, then README.md once Milo2 gives it back",
    "machine": 2.2,
    "minutes_in_hand": 5.5,
@@ -48,7 +48,7 @@
     "core",
     "watch"
    ],
-   "worked": 3.2
+   "worked": 3.3
   },
   {
    "agent": "Remy",
@@ -58,7 +58,7 @@
    "last_sign_minutes_ago": 0.0,
    "last_words": "step 4 of 5, merged over Milo2's removal of faults; full core tests, then put and commit",
    "machine": 0.3,
-   "minutes_in_hand": 8.0,
+   "minutes_in_hand": 8.1,
    "minutes_left": null,
    "module": "contract",
    "note": "merged over Milo2's removal of faults; full core tests, then put and commit",
@@ -74,14 +74,14 @@
     "core",
     "process"
    ],
-   "worked": 7.7
+   "worked": 7.8
   },
   {
    "agent": "Kit",
    "card": "the-trunks-tool-needs-no-link",
    "claimed": 1797288369.11,
    "doing": "p8 open",
-   "last_sign_minutes_ago": 4.6,
+   "last_sign_minutes_ago": 4.7,
    "last_words": null,
    "machine": 0.0,
    "minutes_in_hand": 6.6,
@@ -147,6 +147,7 @@
   "oldest_minutes": 3202.1
  },
  "open_cards": [
+  "no-build-writes-a-file-of-facts",
   "p8-check-asks-the-core"
  ],
  "open_unheld": [],
@@ -160,7 +161,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1989.0,
+   "last_sign_minutes_ago": 1989.1,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -184,7 +185,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2013.2,
+   "last_sign_minutes_ago": 2013.3,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -197,7 +198,7 @@
    "cards": [
     "the-trunks-tool-needs-no-link"
    ],
-   "last_sign_minutes_ago": 4.6,
+   "last_sign_minutes_ago": 4.7,
    "reason": null,
    "role": null,
    "started": null,
@@ -223,7 +224,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2039.7,
+   "last_sign_minutes_ago": 2039.8,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -236,7 +237,7 @@
    "cards": [
     "the-dynamics-stage-goes"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -260,7 +261,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1255.3,
+   "last_sign_minutes_ago": 1255.4,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -273,7 +274,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 5.0,
+   "last_sign_minutes_ago": 5.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -312,7 +313,7 @@
    "cards": [
     "nothing-is-left-of-the-removed-commands"
    ],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.3,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -325,7 +326,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2015.8,
+   "last_sign_minutes_ago": 2015.9,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -375,7 +376,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1500.3,
+   "last_sign_minutes_ago": 1500.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -388,7 +389,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1964.5,
+   "last_sign_minutes_ago": 1964.6,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -399,7 +400,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1779.6,
+   "last_sign_minutes_ago": 1779.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -412,7 +413,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 5.5,
+   "last_sign_minutes_ago": 5.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -423,7 +424,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1636.3,
+   "last_sign_minutes_ago": 1636.4,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -449,7 +450,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1950.7,
+   "last_sign_minutes_ago": 1950.8,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -462,7 +463,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1932.1,
+   "last_sign_minutes_ago": 1932.2,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -476,8 +477,8 @@
    "passed": true,
    "t": 1797286869.768663
   },
-  "commit": "082b25ec2fbfa8dd8a9f18d3241a101ce75f0467",
-  "subject": "tool-claim: init-board gives a card the module the schematic draws it under"
+  "commit": "a9425992e607aa268e2c6a8254120c94c1524889",
+  "subject": "card: No build writes a file of facts: the site reads each card's times off the events itself"
  },
  "working": [
   "Kit",
@@ -486,6 +487,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797288765.5,
- "written_at": "2026-12-14 22:52:45 UTC"
+ "written": 1797288767.7,
+ "written_at": "2026-12-14 22:52:47 UTC"
 }
