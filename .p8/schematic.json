@@ -2215,15 +2215,6 @@
    "accept": "A person who cuts two cards whose surfaces overlap sees the suite fail before any agent is staffed, and sees the failure named as work redone rather than as work merely delayed"
   },
   {
-   "id": "a-release-nobody-tried-is-tried-again",
-   "module": "ci",
-   "title": "A published release that no runner tried says so and is tried again",
-   "surface": [
-    "ci",
-    "tool-stories"
-   ]
-  },
-  {
    "id": "kept-refs-are-cleared-once-delivered",
    "module": "tool-delivery",
    "title": "p8 status counts the refs under refs/p8/kept, and p8 clear-kept clears those whose work is wholly on origin's trunk",
@@ -2257,6 +2248,19 @@
     "process"
    ],
    "accept": "a put that breaks the tool leaves ./p8 of every other agent working, and only p8 try runs the card's own tool; it holds in a fresh clone, with no built core, in the container and while a put is under way; where the trunk's own tool does not start, p8 runs the last that did and names the way out; a put the running tool could not read is refused (#148)"
+  },
+  {
+   "id": "verify-mode-is-what-was-set",
+   "module": "tool-settings",
+   "title": "verify.mode is what the project set: the watchdog and its settings go",
+   "surface": [
+    "tool-settings",
+    "tool-export",
+    "tool-stories",
+    "skills",
+    "tool"
+   ],
+   "accept": "a project whose board holds breaks, escapes and a mode step, and whose config.json still has watchdog settings, verifies under the verify.mode it set; p8 status says a red trunk and nothing of escapes"
   }
  ]
 }
