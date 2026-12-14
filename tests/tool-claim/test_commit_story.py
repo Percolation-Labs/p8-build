@@ -36,7 +36,9 @@ def test_a_commit_reaches_the_trunk_only_verified_and_recorded(tmp_path):
     git(a, "add", "-A"); git(a, "commit", "-q", "-m", "orders: build")
     p8(a, "cut", "wire", "--module", "app", "--title", "Wire it", "--surface", "app", "--agent", "Cy"); p8(a, "claim", "wire", "--agent", "Cy")
     put(a, "wire", "Cy", more(a, "demo/app.py", "\nWIRED = True\n"))
-    p8(a, "commit", "wire", "--agent", "Cy", "-m", "app: wired\n\nClause: ACC-1: the app says it is wired\nClause: ACC-2: and says it once")
+    p8(a, "commit", "wire", "--agent", "Cy", "-m", "app: wired\n\nClause: ACC-1: the app says it is wired\nClause: ACC-2: and says it once\n\nCo-Authored-By: Di <di@p8.local>")
+    read = subprocess.run(["git", "log", "-1", "--format=%(trailers:only)"], cwd=a, capture_output=True, text=True).stdout
+    assert read.split("\n")[:3] == ["Co-Authored-By: Di <di@p8.local>", "Card: wire", "Agent: Cy"]  # COM-3
     test = {"tests/acceptance/test_words.py": 'def test_words() -> None:\n    """ACC-1: it is wired."""\n'}
     put(a, "wire", "Cy", test)
     out = p8(a, "done", "wire", "--agent", "Cy")  # LIST-3: what the card promised and nothing guards is said, and refuses nothing
@@ -46,7 +48,8 @@ def test_a_commit_reaches_the_trunk_only_verified_and_recorded(tmp_path):
     r = run(a, "claim", "wire", "--agent", "Cy")
     assert r.returncode == 1 and "wire is done, closed by Cy" in r.stderr and "p8 cut <new-card> --module app" in r.stderr and "--surface app --agent Cy" in r.stderr
     assert p8(a, "who", "demo/app.py") == "demo/app.py: module app, where no card in hand works, nobody has it open\n"
-    assert "demo/app.py is in the module app, which nobody holds." in p8(a, "need", "demo/app.py", "--agent", "Ada", "--why", "a second word")
+    said = p8(a, "need", "demo/app.py", "--agent", "Ada", "--why", "a second word")
+    assert "demo/app.py is in the module app, which nobody holds." in said
     # BRD-5: the finished card is a count on the board, and the need it still owes an answer is not lost with it
     p8(a, "take", "demo/app.py", "--agent", "Cy", "--card", "wire")
     board, every = p8(a, "board"), p8(a, "board", "--all")

@@ -39,6 +39,10 @@ def test_a_break_is_traced_to_its_commit(tmp_path, monkeypatch):
         said = run(a, "commit", "store", "--agent", "Ada", "-m", msg, "--leave-unowned", *(["--no-verify"] if "forced" in msg else []))
         assert "left 1 files for other cards" in said.stdout and "stray.txt" not in said.stdout  # COM-1: one line for all that is left
     assert said.returncode == 5 and "the trunk was already red" in said.stdout and "your work is not what broke it" in said.stdout  # BLD-16
+    ask = "import sys; sys.path.insert(0, %r); from p8lib.delivery.blame import red_before; from p8lib.delivery.verifying import Verdict; " % os.path.dirname(P8)
+    ask += "print(*red_before('HEAD', Verdict('p8: dune is not here, so nothing ran', '', 0.0, '')))"  # BLD-23: a machine that cannot judge blames nobody
+    blamed = subprocess.run([sys.executable, "-c", ask], cwd=a, capture_output=True, text=True, env=ENV).stdout
+    assert "nothing was judged" in blamed and "already red" not in blamed
     assert "p8 find-break" in said.stdout and "Fix them" not in said.stdout + said.stderr
     log = subprocess.run(["git", "log", "-1", "--format=%s|%b"], cwd=a, capture_output=True, text=True).stdout
     assert log.startswith("store: a break forced in|Clause: STO-9")  # refused, so the break is still the last commit, and COM-2: its subject is one line

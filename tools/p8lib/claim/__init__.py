@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import os, sys, time
 
-from p8lib.gitio import Args, ROOT, schematic
-from p8lib.record import Card, all_cards, event, held_card, read_card, write_card
+from p8lib.gitio import Args, ROOT, git, schematic
+from p8lib.record import Card, all_cards, event, held_card, held_now, read_card, write_card
 from p8lib.sync import delivered, sync
 from p8lib.delivery.scratch import release
 from p8lib.delivery.ground import ground
@@ -120,6 +120,8 @@ def cmd_who(a: Args) -> None:
 
 def falls(path: str, cards: dict[str, Card], answer: dict[str, object] | None) -> str:
     """Where one path falls, in one line."""
+    if os.path.isdir(os.path.join(ROOT, path)) and nested_in(path) is None and declares_jurisdiction(schematic()):
+        return folder_falls(path)
     cid, owner = owner_of(path, cards)
     works = "where card %s (%s) works" % (cid, owner) if cid else "where no card in hand works"
     if nested_in(path):
@@ -130,6 +132,16 @@ def falls(path: str, cards: dict[str, Card], answer: dict[str, object] | None) -
         return "%s: a hole in the schematic. It belongs to no module, so nobody can commit it. Record it with p8 need .p8/schematic.json" % path
     return "%s: module %s, %s" % (path, module_of_path(path), "%s, %s" % (works, held_words(answer)) if answer else works)
 
+def folder_falls(path: str) -> str:
+    """The modules a folder has files of, and those with a home in it that hold no file yet. A folder itself is nobody's."""
+    files = git("ls-files", "--", path).stdout.splitlines()
+    top = os.path.normpath(path)
+    homed = {str(m["id"]) for m in schematic()["modules"] for h in m.get("homes", []) if (h + "/").startswith(top + "/")}
+    found = sorted({m for m in map(module_of_path, files) if m} | homed)
+    if not found:
+        return "%s: a folder with no file of any module" % path
+    return "%s: a folder with files of the module%s %s. Ask for a file to see who holds it." % (path, "s" if len(found) > 1 else "", ", ".join(found))
+
 def cmd_need(a: Args) -> None:
     """Record that the work needs something outside the box. The file is not edited."""
     cid, owner = owner_of(a.path, all_cards())
@@ -137,6 +149,9 @@ def cmd_need(a: Args) -> None:
     delivered()  # said done only once origin holds it
     where = place(a.path, all_cards(), ground(fresh=False).nested)  # the folder as the event's own state read it, its leases from the board's cards
     print("logged. %s is %s. Do not edit it. Work around it or stop and report." % (a.path, where))
+    mine, module = held_now(a.agent), module_of_path(a.path)
+    if mine and module and cid is None:
+        print('Or take it into your own card, since nobody holds it: p8 extend %s %s --agent %s --why "..."' % (mine, module, a.agent))
 
 def cmd_delta(a: Args) -> None:
     """What Git sees against what the board says: every changed file with the module and the card it falls under,

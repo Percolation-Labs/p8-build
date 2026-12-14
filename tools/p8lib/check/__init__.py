@@ -5,7 +5,7 @@ from __future__ import annotations
 import ast, json, os, subprocess, sys
 
 from p8lib.gitio import Args, ENTRY, Json, P8DIR, ROOT, schematic
-from p8lib.record import event
+from p8lib.record import event, held_now
 from p8lib.settings import setting
 from p8lib.jurisdiction import declares_jurisdiction, owners, tracked
 from p8lib.check.arrows import arrow_problems, package_sources, parsed
@@ -128,12 +128,14 @@ def cmd_check(a: Args) -> None:
     """Judge the project against its schematic and settings: jurisdiction, arrows, every crossing the code shows
     against the topology, the cap on gating tests, code quality, whether the host will load the project's
     workflows, and whether each story declares every module its last traced run called into. A check that judged no
-    file of the project fails. Given -C DIR, as p8 check -C DIR, it judges the project at DIR, whatever GIT_DIR says."""
+    file of the project fails. It only reads: the run goes on the record when --agent names an agent with a card in
+    hand, and a look at somebody's clone writes nothing to the team's board. Given -C DIR, as p8 check -C DIR, it judges the project at DIR, whatever GIT_DIR says."""
     files = own_files(tracked())
     s = schematic()
     bad = judged_nothing(files) or (jurisdiction_problems(s, files) + arrow_problems(s) + crossing_problems(ROOT, files, s) + cap_problems(s, files) + file_problems(files)
            + quality_problems(package_sources()) + ocaml_problems(ocaml_sources(files)) + workflow_problems(files) + story_problems(ROOT, files, s))
-    if not os.environ.get("P8_NO_RECORD"):  # a build or a bisect step checks many times and must not fill the board
+    agent = getattr(a, "agent", None)
+    if agent and held_now(agent) and not os.environ.get("P8_NO_RECORD"):  # a build or a bisect step checks many times and must not fill the board
         event("check", violations=len(bad))
     print("\n".join(bad) if bad else "schematic and imports agree")
     for line in unread():

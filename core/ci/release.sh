@@ -72,6 +72,8 @@ pack() {
   work="$(mktemp -d)"
   tree="$work/p8-$v"
   mkdir -p "$tree/core/bin" "$tree/core/ci"
+  loose="$(git -C "$repo" status --porcelain -- tools skills core .p8/contracts/philosophy.md | cut -c4-)"
+  [ -z "$loose" ] || echo "pack: the package holds these as HEAD has them, without your uncommitted changes:" $loose >&2
   git -C "$repo" archive HEAD tools skills core/packs .p8/contracts/philosophy.md | tar -x -C "$tree"
   cp "$p8b" "$tree/core/bin/p8b"
   # release.sh places the tarball, and the two workflow judges are what p8 check asks of an installed copy.
