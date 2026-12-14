@@ -192,11 +192,20 @@ def read_card(cid: str) -> tuple[str | None, Card | None]:
         return None, None
     return sha, json.loads(git("cat-file", "-p", sha).stdout)
 
+def refuse_done(cid: str, agent: str, c: Card) -> None:
+    """Refuse to work on a card that is done, whoever closed it, and say how to go on. What others waited on and was
+    reported as finished stays finished, so more work on it is a card of its own."""
+    if c.get("status") == "done":
+        sys.exit('p8: the card %s is done, closed by %s, and a done card stays done. Cut a follow-up and claim that: '
+                 'p8 cut <new-card> --module %s --title "..." --surface %s --agent %s' % (
+                     cid, c.get("owner"), c.get("module"), ",".join(c.get("surface", [])), agent))
+
 def held_card(cid: str, agent: str) -> tuple[str | None, Card]:
-    """The card, if this agent holds it. The tool stops if it does not."""
+    """The card, if this agent has it in hand. The tool stops if it does not, or if the card is done."""
     sha, card = read_card(cid)
     if card is None or card.get("owner") != agent:
         sys.exit("p8: %s does not hold card %s" % (agent, cid))
+    refuse_done(cid, agent, card)
     return sha, card
 
 def write_card(cid: str, data: Card, old: str | None, kind: str, **fields: Json) -> bool:
