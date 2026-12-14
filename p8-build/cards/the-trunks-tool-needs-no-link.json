@@ -1,5 +1,14 @@
 {
  "accept": "while the Mac commits to the tool and runs ./p8 hundreds of times, every p8 command, p8b ask and push hook in a container on the same folder works; a clone that has the link and a hook through it goes on working and loses the link by itself",
+ "contract": [],
+ "files": [
+  "p8",
+  "tests/tool/test_trunk_tool_story.py",
+  "tools/p8.py",
+  "tools/p8_trunk.py",
+  "tools/p8lib/gitio/__init__.py",
+  "tools/p8lib/gitio/home.py"
+ ],
  "id": "the-trunks-tool-needs-no-link",
  "module": "tool",
  "owner": "Kit",
