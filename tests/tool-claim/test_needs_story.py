@@ -95,10 +95,22 @@ def unfiled(a: str, b: str) -> None:
     everything = p8(a, "needs", "--all")
     assert said(everything, "a need with words only").endswith(": taken in]")
     assert said(everything, "a second need with words only") == "[unclaimed]"
+    # NEED-7: with no --card, as the help and the refusal at the cap say it, a need that names no file or whose file is in no module
+    # is taken all the same. The record says it with a note, since every p8 up to 0.0.19 refuses a take that names no card.
+    p8(a, "need", "in-no-module.txt", "--agent", "Eve", "--why", "a file nobody owns")
+    assert "No card attached." in p8(a, "take", "--need", second, "--agent", "Ada")
+    assert "in no module, so no card was opened" in p8(a, "take", "in-no-module.txt", "--agent", "Ada")
+    everything = p8(a, "needs", "--all")
+    assert said(everything, "a second need with words only") == said(everything, "a file nobody owns") == "[taken by Ada]"
+    heard = p8(b, "sync") + p8(b, "hear", "--kind", "note", "--to", "Eve")
+    assert "took %s (a second need with words only) on (no file named), asked by Eve, with no card" % second in heard
+    assert run(b, "take", "--need", second, "--agent", "Bram").returncode == 3  # taken once, whoever asks next
+    answer(a, "Ada", "orders: both without a card\n\nAnswers: Eve (%s): the word-only need: taken in" % second)
+    assert said(p8(a, "needs", "--all"), "a second need with words only").endswith(": taken in]")
     p8(a, "need", "@unfiled", "--agent", "Eve", "--why", "a real path keeps its own claims")
     p8(a, "take", "@unfiled", "--agent", "Ada", "--card", "needs-contracts")
     left = p8(a, "needs")
-    assert second in left and first not in left and "a real path" not in left
+    assert second not in left and first not in left and "a real path" not in left
     assert said(p8(a, "needs", "--all"), "a need with words only").endswith(": taken in]")
 
 
