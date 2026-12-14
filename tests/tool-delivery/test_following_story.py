@@ -127,7 +127,7 @@ def a_resolution_left_alone(tmp_path: Path) -> None:
     assert r.returncode != 0 and "%s: the shared folder holds a version that is not committed" % NOTE in r.stdout
     lands(two, WORDS, 'WORDS = ["again"]\n', "store: words again")
     r = run(a, "follow", "--agent", "Bob")
-    assert r.returncode != 0 and "The resolution before is kept at refs/p8/kept/" in r.stdout and "<<<<<<<" in open(os.path.join(there, WORDS)).read()
+    assert r.returncode != 0 and "What stood there is kept at refs/p8/kept/" in r.stdout and "<<<<<<<" in open(os.path.join(there, WORDS)).read()
     write(there, WORDS, 'WORDS = ["again", "ours"]\n')
     os.remove(os.path.join(a, NOTE))
     p8(a, "follow", "--agent", "Bob")
@@ -174,9 +174,40 @@ def a_rebased_pull_request(tmp_path: Path) -> None:
     assert status(a).strip() == "?? unfinished.txt"
 
 
+def a_replay_that_fails(tmp_path: Path) -> None:
+    """TXN-30: a replay without a conflict that fails its verification is laid out at its last commit with the failure printed, and what is fixed there lands in that commit.
+    With TXN-29: another agent is told who fixes it, and the content that failed is not verified again for them, but a trunk that moved is."""
+    a, two = two_clones(tmp_path)
+    middle = "".join("# line %d\n" % n for n in range(20))
+    lands(two, WORDS, middle, "store: lines")
+    p8(a, "follow")
+    write(a, WORDS, middle + "# ours\n" * 150)
+    git(a, "commit", "-q", "-am", "store: ours\n\nCard: store\nAgent: Ada")
+    mine, was = head(a).strip(), said(a, "log", "-1", "--format=%an %ae %at %B")
+    lands(two, WORDS, "# theirs\n" * 150 + middle, "store: theirs")  # each is inside the cap of a file, and both are not
+    r = run(a, "open", "store", WORDS, "--agent", "Ada")
+    there = space(a, mine)
+    assert r.returncode != 0 and "lines, the cap is 300" in r.stdout and head(a).strip() == mine and status(a) == "", r.stdout + r.stderr
+    assert "laid out in %s" % there in r.stderr and r.stderr.strip().endswith("Fix it, then: p8 follow --agent Ada"), r.stderr
+    both = open(os.path.join(there, WORDS)).read()
+    assert both == "# theirs\n" * 150 + middle + "# ours\n" * 150
+    other = run(a, "follow", "--agent", "Bob")
+    assert other.returncode != 0 and "Ada is resolving the local commit %s, which fails its verification" % mine[:8] in other.stderr and "verifying it" not in other.stdout
+    lands(two, MORE, "MORE = 1\n", "store: more")
+    other = run(a, "follow", "--agent", "Bob")  # new content, so it is verified, and it fails still
+    assert other.returncode != 0 and "verifying it" in other.stdout and "Ada is resolving" in other.stderr
+    r = run(a, "follow", "--agent", "Ada")  # she changed nothing yet
+    assert r.returncode != 0 and "the cap is 300" in r.stdout and r.stderr.strip().endswith("p8 follow --agent Ada")
+    write(there, WORDS, both.replace("# ours\n" * 150, "# ours\n"))
+    assert "1 local commits replayed on top" in p8(a, "follow", "--agent", "Ada")
+    assert open(os.path.join(a, WORDS)).read() == "# theirs\n" * 150 + middle + "# ours\n" and os.path.exists(os.path.join(a, MORE))
+    assert said(a, "log", "-1", "--format=%an %ae %at %B") == was and status(a) == "" and not os.path.exists(there)
+    assert said(a, "rev-parse", "refs/p8/kept/" + mine[:12]).strip() == mine
+
+
 def test_a_clone_follows_the_trunk(tmp_path: Path) -> None:
-    """STORY-6: the workspace follows main after a pull request lands, and TXN-26 to TXN-29: a local commit that disagrees with main never shuts it out.
+    """STORY-6: the workspace follows main after a pull request lands, and TXN-26 to TXN-30: a local commit that disagrees with main, or fails on top of it, never shuts it out.
     The parts are one gating test, each with a project of its own: what each proves is written on it."""
-    for part in (a_rebased_pull_request, a_disagreement, a_commit_in_another_form, a_resolution_left_alone):
+    for part in (a_rebased_pull_request, a_disagreement, a_commit_in_another_form, a_resolution_left_alone, a_replay_that_fails):
         (tmp_path / part.__name__).mkdir()
         part(tmp_path / part.__name__)

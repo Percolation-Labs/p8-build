@@ -1,8 +1,9 @@
-"""Resolving: the way through a local commit that the trunk disagrees with.
+"""Resolving: the way through a local commit that the trunk disagrees with, or that fails its verification there.
 
 A follow that meets one lays it out on the trunk in a checkout of its own, with both versions between conflict marks.
 An agent edits it there and follows again. What it left is the commit as it lands, under the author, the time and the
-message it had, and it is verified like any replay before main moves. Nothing is locked meanwhile: the shared folder,
+message it had, and it is verified like any replay before main moves. A replay that meets no conflict and fails its
+verification is laid out the same way, at its last commit, where everything that was replayed is. Nothing is locked meanwhile: the shared folder,
 main and the board are as they were, and what is being resolved is written in this clone only."""
 from __future__ import annotations
 
@@ -10,7 +11,7 @@ import json, os, subprocess, sys
 from dataclasses import asdict, dataclass, replace
 from typing import NoReturn
 
-from p8lib.gitio import Args, P8DIR, git, identity_of, now
+from p8lib.gitio import Args, P8DIR, commit_at, git, identity_of, now, tree_of
 
 PLACE = os.path.join(P8DIR, "resolve")
 
@@ -19,13 +20,14 @@ UNDECIDED = ".p8-undecided"        # names the files whose disagreement Git cann
 @dataclass(frozen=True)
 class Space:
     """One commit being resolved. onto is the commit it is laid out on, done the commit the resolution made, or None
-    while it is open."""
+    while it is open. failed is the tree that failed its verification, where the commit met no conflict."""
     commit: str
     agent: str | None
     at: float
     onto: str
     paths: list[str]
     done: str | None = None
+    failed: str = ""
 
 def folder(commit: str) -> str:
     """The checkout a commit is resolved in."""
@@ -102,30 +104,41 @@ def how(s: Space, files: list[str]) -> NoReturn:
     sys.exit("p8: nothing was moved. The local commit %s and main on origin both changed %s. Two finished files disagree. Resolve them "
              "in %s, then: p8 follow --agent %s" % (s.commit[:8], ", ".join(s.paths), folder(s.commit), s.agent or "<you>"))
 
+def busy(s: Space, me: str | None) -> bool:
+    """Whether another agent works in a space: it is theirs, and not left alone for as long as a lease stands."""
+    from p8lib.claim.holding import lease_term  # asked here: p8lib.claim imports this module's package
+    return s.agent not in (None, me) and (not me or quiet(s) <= lease_term())
+
 def wait_for(s: Space, me: str | None) -> Space:
     """The space, in the hands of whoever asks. While another agent works in it, the asker is told who, and what goes
     on meanwhile. One left alone for as long as a lease stands passes to the next who asks, with what was done in it."""
-    from p8lib.claim.holding import lease_term  # asked here: p8lib.claim imports this module's package
+    from p8lib.claim.holding import lease_term  # asked here, as in busy
     if s.agent in (None, me):
         return keep(replace(s, agent=me))
     minutes = quiet(s)
-    if not me or minutes <= lease_term():
-        sys.exit("p8: nothing was moved, and nothing is broken. %s is resolving the local commit %s, which disagrees with main on origin in "
+    if busy(s, me):
+        why = "disagrees with main on origin in " + ", ".join(s.paths) if s.paths else "fails its verification on top of main on origin"
+        sys.exit("p8: nothing was moved, and nothing is broken. %s is resolving the local commit %s, which "
                  "%s, and last worked on it %d minutes ago. Until then only a file that the trunk changed cannot be opened: open, put and "
                  "commit every other file as before. It passes to you after %d quiet minutes: p8 follow --agent %s"
-                 % (s.agent, s.commit[:8], ", ".join(s.paths), minutes, lease_term(), me or "<you>"))
+                 % (s.agent, s.commit[:8], why, minutes, lease_term(), me or "<you>"))
     print("%s left this resolution %d minutes ago, so it is yours now, with what was done in it." % (s.agent, minutes))
     return keep(replace(s, agent=me, at=now()))
+
+def laid(s: Space, tree: str) -> None:
+    """Lay a commit out, after what stood in its checkout before is kept and that is said."""
+    before = space_of(s.commit)
+    if before:
+        print("the commit is laid out anew, because the trunk moved again. What stood there is kept at %s." % kept(made_of(before)))
+    lay(s, tree)
 
 def disputed(commit: str, onto: str, tree: str, paths: list[str], a: Args) -> str:
     """The resolution of a commit that disagrees with the trunk, once its agent has finished one. Otherwise the follow
     ends here: a space is laid out, or the one that stands is named with what is left to do in it."""
     s = space_of(commit)
     if s is None or s.done:
-        if s:
-            print("the trunk moved again, so the commit is laid out anew. The resolution before is kept at %s." % kept(made_of(s)))
         s = Space(commit, a.agent or (s.agent if s else None), now(), onto, paths)
-        lay(s, tree)
+        laid(s, tree)
         how(s, left(s))
     s = wait_for(s, a.agent)
     todo = left(s)
@@ -134,21 +147,51 @@ def disputed(commit: str, onto: str, tree: str, paths: list[str], a: Args) -> st
     return str(keep(replace(s, done=made_of(s))).done)
 
 def form_of(commit: str, me: str | None) -> str:
-    """The form a commit is replayed in: its resolution when it has one, with what its agent changed there since."""
+    """The form a commit is replayed in: its resolution when it has one, with what its agent changed there since.
+    A space whose replay failed its verification has nothing left to mark, so it is finished when its agent follows."""
     s = space_of(commit)
+    if s and s.failed and not s.done and not busy(s, me):
+        s = wait_for(s, me)
+        s = keep(replace(s, done=made_of(s)))
     if s is None or s.done is None:
         return commit
     if s.agent == me and not left(s) and inside(s, "diff", "--name-only"):
         s = keep(replace(s, done=made_of(s)))
     return str(s.done)
 
-def reopened(later: list[str]) -> str:
-    """Open every resolution again when the replayed content failed, and say how to go on; nothing when there is none."""
-    spaces = [s for s in map(space_of, later) if s and s.done]
+def fixing(later: list[str]) -> list[Space]:
+    """The open spaces among these commits whose replay failed its verification."""
+    return [s for s in map(space_of, later) if s and s.failed and not s.done]
+
+def failed_before(later: list[str], head: str, me: str | None) -> None:
+    """Stop the follow of an agent whose replay is what failed already, while another agent fixes it. Anything else,
+    because the trunk or the local work moved since, is verified: it may pass, and then nobody waits."""
+    for s in fixing(later):
+        if s.failed == tree_of(head):
+            wait_for(s, me)
+
+def reopened(spaces: list[Space], agent: str | None, tree: str) -> str:
+    """Open finished spaces again for one agent, when the tree they led to failed, and name those of a conflict."""
     for s in spaces:
-        keep(replace(s, done=None, at=now()))
-    return "The resolution is open again: change it in %s, then: p8 follow --agent %s" % (
-        folder(spaces[-1].commit), spaces[-1].agent or "<you>") if spaces else ""
+        keep(replace(s, done=None, agent=agent or s.agent, at=now(), failed=tree if s.failed else ""))
+    places = [folder(s.commit) for s in spaces if not s.failed]
+    return "The resolution is open again in %s. " % ", ".join(places) if places else ""
+
+def failing(later: list[str], made: list[str], me: str | None) -> str:
+    """What to do about replayed content that failed its verification. Each resolution in it is open again, and the
+    last commit is laid out, since its checkout holds all that was replayed. One agent has them all, so no two wait for
+    each other: the one who works on it already, or else the one who met the failure."""
+    tree, last = tree_of(made[-1]), later[-1]
+    again = [s for s in map(space_of, later) if s and s.done]
+    for s in fixing(later):
+        if busy(s, me):
+            reopened(again, s.agent, tree)
+            wait_for(keep(replace(s, failed=tree)), me)
+    said = reopened(again, me, tree)
+    if last not in [s.commit for s in again]:
+        laid(Space(last, me, now(), commit_at(made[-1] + "^"), [], failed=tree), tree)
+    return said + "All that was replayed is laid out in %s, and what you change there lands in the local commit %s. Fix it, then: p8 follow --agent %s" % (
+        folder(last), last[:8], me or "<you>")
 
 def cleared() -> None:
     """Give up every space once main has followed. One that was still open is kept first, and that is said."""
