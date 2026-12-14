@@ -1891,6 +1891,22 @@
     "process"
    ],
    "accept": "Needs.read gives every need of a board commit as the Python gives it, and names the ones that are over"
+  },
+  {
+   "id": "p8-needs-asks-the-core",
+   "module": "tool-claim",
+   "title": "p8 needs and every command that reads needs ask the core, and the Python that read them goes",
+   "surface": [
+    "tool-claim",
+    "tool-record",
+    "tool-export",
+    "tool-cli",
+    "tool-stories",
+    "watch",
+    "cli",
+    "process"
+   ],
+   "accept": "tools/p8lib/record/needs.py is gone, and p8 status names no need whose asker got the file or finished"
   }
  ]
 }
