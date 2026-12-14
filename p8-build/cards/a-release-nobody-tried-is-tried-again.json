@@ -1,5 +1,8 @@
 {
  "contract": [],
+ "extended": [
+  "process"
+ ],
  "files": [
   ".github/workflows/p8-release-again.yml",
   ".github/workflows/p8-release.yml",
@@ -15,7 +18,8 @@
  "status": "doing",
  "surface": [
   "ci",
-  "tool-stories"
+  "tool-stories",
+  "process"
  ],
  "title": "A published release that no runner tried says so and is tried again"
 }
