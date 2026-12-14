@@ -102,9 +102,48 @@ def unfiled(a: str, b: str) -> None:
     assert said(p8(a, "needs", "--all"), "a need with words only").endswith(": taken in]")
 
 
+def at(a: str, name: str) -> str:
+    """The full hash a name stands for in a clone."""
+    return subprocess.run(["git", "rev-parse", name], cwd=a, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def closed_without_a_commit(a: str, b: str) -> None:
+    """NEED-6: a need an earlier commit answered is closed by naming that commit, and a stale one by the reason, with no
+    commit of files. The commit must be on origin's trunk, all the needs named are judged before one is closed, a need
+    in another agent's hands is refused, and the agent that asked is told."""
+    for why in ("an old wish", "a stale wish", "a wish of its time", "a wish in hand"):
+        p8(a, "need", FILE, "--agent", "Eve", "--why", why)
+    ids = named(a)
+    p8(a, "take", FILE, "--agent", "Ada", "--need", ids["a wish in hand"], "--card", "needs-contracts")
+    origin, local = os.path.join(os.path.dirname(a), "origin.git"), at(a, "HEAD")
+    landed = subprocess.run(["git", "commit-tree", "main^{tree}", "-p", "main", "-m", "landed since"], cwd=origin, check=True, capture_output=True, text=True).stdout.strip()
+    git(origin, "update-ref", "refs/heads/main", landed)  # it landed on origin, and neither clone has fetched it
+    old, stale, late, hand = (ids[w] for w in ("an old wish", "a stale wish", "a wish of its time", "a wish in hand"))
+    for wrong, said_why in (((old,), "say what closes the need"), ((old, "--commit", landed, "--why", "both"), "and not both"),
+                            ((old, "--commit", "0123abc"), "no commit 0123abc"), ((old, "--commit", local), "not on origin's trunk yet"),
+                            ((old, "n-000000", "--why", "w"), "no need n-000000"), ((old, hand, "--why", "w"), "in the hands of Ada")):
+        refused = run(a, "close-need", *wrong, "--agent", "Bram")
+        assert refused.returncode == 1 and said_why in refused.stderr, refused
+    assert said(p8(a, "needs", "--all"), "an old wish") == "[unclaimed]"  # a refusal closed nothing, not even the good one it named
+    trunk = at(a, "HEAD")
+    racers = [subprocess.Popen([sys.executable, P8, "close-need", *what, "--agent", "Bram"], cwd=cwd, env=ENV, stderr=subprocess.PIPE, text=True)
+              for cwd, what in ((a, (old, "--commit", landed[:10])), (b, (stale, late, "--why", "the client went another way")))]
+    assert [(r.communicate()[1], r.returncode) for r in racers] == [("", 0)] * 2  # two machines on one file: neither closing is lost
+    p8(a, "sync")
+    everything = p8(a, "needs", "--all")
+    assert said(everything, "an old wish") == "[answered in %s, closed by Bram]" % landed[:8]
+    assert said(everything, "a stale wish") == said(everything, "a wish of its time") == "[closed by Bram: the client went another way]"
+    assert not {old, stale, late} & set(named(a).values()) and at(a, "HEAD") == trunk
+    told = p8(a, "hear", "--kind", "note", "--to", "Eve")
+    assert "your need %s on %s (an old wish) is answered by the commit %s" % (old, FILE, landed[:8]) in told and "closed: the client went another way" in told
+    assert "closed already" in run(a, "close-need", old, "--agent", "Bram", "--why", "again").stderr
+    p8(a, "close-need", hand, "--agent", "Ada", "--why", "no longer asked")  # its own holder closes it, and the card counts it
+    assert said(p8(a, "needs", "--all"), "a wish in hand") == "[closed by Ada: no longer asked]"
+
+
 def test_needs_on_a_file_are_taken_once_and_closed_by_an_answer(tmp_path):
     """NEED-1: every need on a file is taken in one step by exactly one taker, and a card is opened for the owning module nobody holds.
-    Merged with NEED-2 through NEED-5: each follows a need from asked to answered, including one with no file, and
+    Merged with NEED-2 through NEED-6: each follows a need from asked to answered, including one with no file, and
     with WAIT-2, the other answer to a refusal."""
     a, b = asked(tmp_path)
     listed = p8(b, "needs")
@@ -128,6 +167,8 @@ def test_needs_on_a_file_are_taken_once_and_closed_by_an_answer(tmp_path):
     apart(a)
     assert "[needs 4, answered 3]" in p8(a, "board")
     unfiled(a, b)
+    closed_without_a_commit(a, b)
+    assert "[needs 7, answered 5]" in p8(a, "board")
     a_waiter_wakes_on_the_release(tmp_path)
 
 

@@ -1,4 +1,4 @@
-"""Needs on the record: who asked for which file, who took them, and which of them a commit has answered."""
+"""Needs on the record: who asked for which file, who took them, and which of them were answered or closed."""
 from __future__ import annotations
 
 import hashlib, json, re
@@ -8,7 +8,7 @@ from urllib.parse import quote
 from p8lib.gitio import Json, PROJECT, blob_at, git, tip
 from p8lib.record import Event, events, folder, kept
 
-Taken = dict[str, dict[str, Json]]   # the needs taken on one path: the key of each need, with who took it, for which card and when
+Taken = dict[str, dict[str, Json]]   # the needs taken on one path: the key of each need, with who took it, for which card and when, and how it was closed
 
 ANSWERS = re.compile(r"^Answers:\s*([^:(]+?)\s*(?:\(\s*([^)]*?)\s*\))?\s*:\s*(.*)$", re.M)
 
@@ -26,6 +26,13 @@ class Need:
     card: str | None = None
     answered_in: str | None = None
     verdict: str | None = None
+    closed_by: str | None = None    # who closed it with p8 close-need, by a commit (answered_in) or by a reason
+    reason: str | None = None
+
+    @property
+    def settled(self) -> bool:
+        """Whether nobody waits on this need any more: a commit answered it, or it was closed with a reason."""
+        return self.answered_in is not None or self.closed_by is not None
 
     @property
     def id(self) -> str:
@@ -106,11 +113,12 @@ def answered(found: list[Need], given: list[Answer]) -> dict[str, Answer]:
     return out
 
 def read(e: Event, taken: Taken) -> Need:
-    """One need event as a need, with the take that matches it. An event may lack any field."""
+    """One need event as a need, with the take that matches it and how it was closed. An event may lack any field."""
     agent, t = str(e.get("agent") or "?"), float(e.get("t") or 0)
     take: dict[str, Json] = taken.get("%s|%s" % (t, agent), {})
+    shut: dict[str, Json] = take.get("closed") or {}
     return Need("%s|%s" % (t, agent), agent, str(e["path"]) if e.get("path") else None, str(e.get("why") or e.get("text") or ""), t,
-                take.get("by"), take.get("card"))
+                take.get("by"), take.get("card"), shut.get("commit"), "closed" if shut else None, shut.get("by"), shut.get("why"))
 
 def verdict(text: str) -> str:
     """What a line says became of a need. A line that says neither reads as unsaid: the record never reports a
@@ -128,14 +136,14 @@ def needs(at: str | None = None, changed: dict[str, str] | None = None, added: E
     takes: dict[str, Taken] = {name: kept.get("taken", {}) for name, kept in folder(at or tip(), "%s/needs" % PROJECT, changed).items()}
     found = [read(e, takes.get(need_slot(e.get("path")), {}))
              for e in events(at, added) if e.get("kind") == "need"]
-    given = answered(found, answers())
+    given = answered([n for n in found if not n.settled], answers())
     return [closed(n, given.get(n.id)) for n in found]
 
 def tally(found: list[Need]) -> dict[str, tuple[int, int]]:
-    """For each card, how many needs are attached to it and how many of those are answered."""
+    """For each card, how many needs are attached to it and how many of those are answered or closed."""
     out: dict[str, tuple[int, int]] = {}
     for n in found:
         if n.card:
             had = out.get(n.card, (0, 0))
-            out[n.card] = (had[0] + 1, had[1] + (n.answered_in is not None))
+            out[n.card] = (had[0] + 1, had[1] + n.settled)
     return out
