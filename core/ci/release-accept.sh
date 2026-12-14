@@ -21,20 +21,66 @@ accept() {
 
 # One job reads what every platform left and is the only one that writes the notes, so two platforms that
 # finish together cannot undo each other's words. A failure after the mark is told and takes nothing back.
+# A platform that was never tried is no refusal of the release, so when nothing ran and failed the words are that
+# there is no verdict yet. The run is red all the same, because the release is not accepted (REL-19).
 verdict() {
-  v="$1"; dir="$2"; refusals=""
+  v="$1"; dir="$2"; refusals=""; failed=""; jobs="$(mktemp)"
   if [ -z "$(ls "$dir" 2>/dev/null)" ] && marked "$v"; then echo "verdict: $v was accepted before, so nothing was tried again"; accepted "$v"; return 0; fi
+  jobs_of "${GITHUB_RUN_ID:-none}" > "$jobs" 2>/dev/null || echo '{"jobs": []}' > "$jobs"
   for plat in $platforms; do
-    why="$(cat "$dir/$plat" 2>/dev/null || echo "its acceptance did not run")"
-    [ "$why" = accepted ] || refusals="${refusals}NOT ACCEPTED on $plat: $why, so v$v is a pre-release.
+    why="$(cat "$dir/$plat" 2>/dev/null || python3 "$here/release_tries.py" why "$plat" < "$jobs")"
+    [ "$why" != accepted ] || continue
+    refusals="${refusals}NOT ACCEPTED on $plat: $why, so v$v is a pre-release.
 "
+    case "$why" in *"nothing was tried"*|*"did not run"*|*"never carried out"*) ;; *) failed=yes ;; esac
   done
   [ -n "$refusals" ] || { accepted "$v"; return 0; }
   printf '%s' "$refusals"
   ! marked "$v" || die "release $v was accepted before, and its mark stands. If it should not: git push origin :refs/tags/accepted/v$v"
   run=""; [ -z "${GITHUB_RUN_ID:-}" ] || run="The run that refused it: ${GITHUB_SERVER_URL:-https://github.com}/$host_repo/actions/runs/$GITHUB_RUN_ID"
-  { printf '%s' "$refusals"; brew_lags "$v" "$v is not accepted"; [ -z "$run" ] || echo "$run"; } | say_on_release "$v" --prerelease
+  open=""
+  if [ -z "$failed" ]; then
+    next="$(python3 "$here/release_tries.py" again "$tries_allowed" < "$jobs")"
+    open="No verdict yet on $v: no acceptance of it failed, and one was never carried out. What follows: ${next#*: }."
+    echo "::warning::$open"
+  fi
+  { [ -z "$open" ] || echo "$open"; printf '%s' "$refusals"; brew_lags "$v" "$v is not accepted"; [ -z "$run" ] || echo "$run"; } | say_on_release "$v" --prerelease
+  [ -n "$failed" ] || die "release $v has no verdict yet. brew and install.sh go on giving the one accepted before it."
   die "release $v is not accepted. brew and install.sh go on giving the one accepted before it."
+}
+
+# Every job of a release run, of all its tries, as the host tells it.
+jobs_of() { [ "$1" != none ] && gh api "repos/$host_repo/actions/runs/$1/jobs?filter=all&per_page=100"; }
+
+tries_allowed=4   # the tries one release run gets by itself, the first included
+
+# A published release that nobody tried is tried again, only there where nothing was tried. The one release this can
+# be is the version main names: an older one is overtaken. Git answers first, so most calls never ask the host, and
+# release_tries.py decides from what the host lists. p8-release-again.yml calls this on a schedule.
+again() {
+  v="$(version)"
+  tags="$(git -C "$repo" ls-remote --tags --refs origin 'refs/tags/v*')" || die "origin does not say which releases are published"
+  newest="$(echo "$tags" | sed -n 's|^.*refs/tags/v\([0-9]*\.[0-9]*\.[0-9]*\)$|\1|p' | sort -t. -k1,1n -k2,2n -k3,3n | tail -1)"
+  [ "$newest" = "$v" ] || { echo "again: main is at $v and the newest published release is ${newest:-none}, so there is nothing to try"; return 0; }
+  ! marked "$v" || { echo "again: $v is accepted"; return 0; }
+  last="$(gh api "repos/$host_repo/actions/workflows/p8-release.yml/runs?branch=main&per_page=1" \
+    --jq '.workflow_runs[] | "\(.id) \(.status) \(.conclusion) \(.head_sha)"')" || die "the host does not say how the release run went"
+  read -r run state end sha <<EOF
+$last
+EOF
+  [ "$state" = completed ] || { echo "again: the release run ${run:-of $v} is ${state:-not there}, so $v is left to it"; return 0; }
+  # A run somebody cancelled looks the same job by job as one the host gave no runner. Only the run tells them apart.
+  [ "$end" = failure ] || { echo "again: the release run $run ended as $end, so it is left as it is"; return 0; }
+  git -C "$repo" fetch -q --no-tags origin "$sha" || die "origin does not give the commit $sha of the release run $run"
+  [ "$(git -C "$repo" show "$sha:VERSION" | tr -d ' \n')" = "$v" ] || { echo "again: the last release run $run was not for $v"; return 0; }
+  jobs="$(mktemp)"; jobs_of "$run" > "$jobs" || die "the host does not list the jobs of the release run $run"
+  next="$(python3 "$here/release_tries.py" again "$tries_allowed" < "$jobs")"
+  echo "again: $v, release run $run: ${next#*: }"
+  # One job is asked for by its own id, with the job that waits for it. The host calls it cancelled, not failed.
+  case "$next" in
+    "try all:"*) gh api --silent -X POST "repos/$host_repo/actions/runs/$run/rerun-failed-jobs" ;;
+    "try "*) job="${next%%:*}"; gh api --silent -X POST "repos/$host_repo/actions/jobs/${job#try }/rerun" ;;
+  esac
 }
 
 # The newest version origin marks accepted. core/ci/install.sh asks the same question the same way.
@@ -82,7 +128,7 @@ say_on_release() {
   words="$(cat)"; body="$(gh release view "v$1" --repo "$host_repo" --json body -q .body)"
   body="$(echo "$body" | sed -E -e 's/NOT ACCEPTED [^:]*: .*, so v[0-9.]+ is a pre-release\. ?//' \
     -e 's/brew install p8 installs [0-9.]+, not [0-9.]+, because .*the install\.sh of this release\. ?//' \
-    -e '/^The run that refused it: /d' | sed '/./,$!d')"
+    -e '/^No verdict yet on /d' -e '/^The run that refused it: /d' | sed '/./,$!d')"
   gh release edit "v$1" --repo "$host_repo" "$2" --notes "${words:+$words
 
 }$body" >/dev/null
