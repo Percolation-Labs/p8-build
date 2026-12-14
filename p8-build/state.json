@@ -6,7 +6,7 @@
    "claimed": 1797278729.592,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 2.6,
+   "minutes_in_hand": 2.7,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "the fault line works on the real board; its story moves to a home of tool-export",
@@ -17,9 +17,10 @@
    "step": 2,
    "surface": [
     "tool-claim",
-    "tool-export"
+    "tool-export",
+    "process"
    ],
-   "worked": 2.6
+   "worked": 2.7
   },
   {
    "agent": "Toby",
@@ -46,8 +47,8 @@
   "fault line: the card stories-cost-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 3037 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 6 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 2942 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia, Wren. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, in the module process, where card a-done-card-names-its-undelivered-commit (Dov) works, unclaimed for 3037 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 6 needs on .p8/schematic.json, in the module process, where card a-done-card-names-its-undelivered-commit (Dov) works, unclaimed for 2943 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia, Wren. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1347 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/git/git.ml, in the module git, which nobody holds, unclaimed for 29 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/src/git/git.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1435 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
@@ -64,7 +65,7 @@
   "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1419 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1493 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 1580 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 1581 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1287 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1605 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
@@ -108,7 +109,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1605.6,
+   "last_sign_minutes_ago": 1605.7,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -147,7 +148,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1841.0,
+   "last_sign_minutes_ago": 1841.1,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -297,7 +298,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 6.3,
+   "last_sign_minutes_ago": 6.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -368,6 +369,6 @@
   "Dov",
   "Toby"
  ],
- "written": 1797278887.1,
- "written_at": "2026-12-14 20:08:07 UTC"
+ "written": 1797278889.3,
+ "written_at": "2026-12-14 20:08:09 UTC"
 }

@@ -1,6 +1,9 @@
 {
  "accept": "a story: a done card whose commit never reached origin's trunk is a fault line once past the limit, and one delivered by rebase, one with no_commit and a project with no origin are not",
  "contract": [],
+ "extended": [
+  "process"
+ ],
  "files": [
   "tests/tool-claim/test_undelivered_story.py",
   "tools/p8lib/claim/board.py",
@@ -13,7 +16,8 @@
  "status": "doing",
  "surface": [
   "tool-claim",
-  "tool-export"
+  "tool-export",
+  "process"
  ],
  "title": "p8 status and p8 board name each card that is done while origin's trunk holds no commit of it"
 }
