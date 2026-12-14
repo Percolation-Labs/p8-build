@@ -2,7 +2,8 @@
  "accept": "A person reading any trace, report or page from the builder can trust no part of it was composed from a command that failed, because the compiler refuses the code that would do that",
  "extended": [
   "git",
-  "board"
+  "board",
+  "watch"
  ],
  "id": "reading-output-means-handling-failure",
  "module": "proc",
@@ -11,7 +12,8 @@
  "surface": [
   "proc",
   "git",
-  "board"
+  "board",
+  "watch"
  ],
  "title": "what a command printed can only be read by code that has handled the command failing"
 }
