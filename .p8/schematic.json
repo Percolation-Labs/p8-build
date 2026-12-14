@@ -2179,37 +2179,11 @@
    "accept": "The board's refused claims give a ranked list of hot files by total waiting time, shown by p8 status. A file past flow.hot_file_lines lines, or one that more than flow.hot_file_cards cards touched in seven days, gets a warning on commit naming the split to make. Derived files (state.json, generated types) are never leased; they are rebuilt from source. Carried out on today's board history: the list names the schematic, settings and the build workflow, with their real waiting times."
   },
   {
-   "id": "contract-deltas-with-stubs",
-   "module": "tool-claim",
-   "title": "an additive contract delta (p8 contract --add) is granted at once with a stub that fails if called, a breaking one goes to the holder as a need, and p8 give hands a file's lease and content to another card",
+   "id": "release-0-0-16",
+   "module": "ci",
+   "title": "the version is 0.0.16: messages of many lines arrive, a quiet holder is stopped and a waiter is woken",
    "surface": [
-    "tool-claim",
-    "tool-delivery",
-    "lease",
-    "cli"
-   ],
-   "accept": "S21 and S22 to S25 pass in p8b scenarios: two agents add a function to one interface at once and both land without waiting; a rename by a non-holder is refused naming the holder; p8 give moves a put file and its lease to the named card, and a story shows it"
-  },
-  {
-   "id": "a-card-keeps-to-its-own-puts",
-   "module": "tool-delivery",
-   "title": "p8 commit refuses, naming them, files the card put that another card leases, and a drop never touches a file another card put: every card's ledger matches the shared folder",
-   "surface": [
-    "tool-delivery",
-    "tool-claim"
-   ],
-   "accept": "a story: a commit whose put file another card leases is refused naming the file and its holder; a card that opens another card's put file and drops it leaves that put in the shared folder, and both ledgers match the folder"
-  },
-  {
-   "id": "a-message-of-many-lines-arrives",
-   "module": "watch",
-   "title": "a message of many lines reaches the one it is for: a reader finds the event wherever it stands in the commit, a writer keeps the subject to one line, and a board commit with no event is told",
-   "surface": [
-    "watch",
-    "git",
-    "board",
-    "tool-record",
-    "tool-heliograph"
+    "ci"
    ]
   }
  ]
