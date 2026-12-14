@@ -108,7 +108,8 @@ def written(rec: Event, line: str, files: dict[str, str], guard: Callable[[str |
         subject = SAY.get(str(rec["kind"]), str(rec["kind"])).format(**rec)
     except KeyError:
         subject = str(rec["kind"])
-    msg = "%s: %s\n\n%s" % (PROJECT, subject, line)
+    said = subject.replace("\r", " ").replace("\n", " ")  # the subject is one line; the words stand whole in the event
+    msg = "%s: %s\n\n%s" % (PROJECT, said, line)
     typed_in = typed_files(files)
     for _ in range(200):
         parent = tip()
@@ -157,15 +158,15 @@ def kept(name: str, at: str, keep: bool, read: Callable[[str], list[Json]]) -> l
     return rows
 
 def events_in(commits: str) -> list[Event]:
-    """The messages for this project in a range of the board's history, oldest first."""
+    """The messages for this project in a range of the board's history, oldest first. The event is the last line of a
+    commit's message that begins an object, whatever words stand above it."""
     out: list[Event] = []
     old, _, new = commits.partition("..")
     line = line_from(old, new) if new else None  # since the last event there are a few commits at most
-    bodies = git("log", "--reverse", "--format=%b%x00", commits).stdout.split("\x00") if line is None else [m.partition("\n\n")[2] for m in line]
-    for body in bodies:
-        body = body.strip()
-        if body.startswith("{"):
-            e = json.loads(body.splitlines()[0])
+    for message in git("log", "--reverse", "--format=%B%x00", commits).stdout.split("\x00") if line is None else line:
+        found = [l for l in message.split("\n") if l.startswith("{")]
+        if found:
+            e = json.loads(found[-1])
             if e.get("project") == PROJECT:
                 out.append(e)
     return out

@@ -23,10 +23,10 @@ let run dir args =
   String.trim r.out
 
 (* What p8 say does on another machine: one commit on the board, pushed. *)
-let say dir text =
+let say ?(subject = "shop: sup") dir text =
   run dir [ "fetch"; "-q"; "origin"; "refs/heads/p8-board" ] |> ignore;
   let body = Printf.sprintf {|{"t":1,"kind":"note","project":"shop","agent":"sup","to":"ida","text":"%s"}|} text in
-  let made = run dir [ "commit-tree"; "FETCH_HEAD^{tree}"; "-p"; "FETCH_HEAD"; "-m"; "shop: sup"; "-m"; body ] in
+  let made = run dir [ "commit-tree"; "FETCH_HEAD^{tree}"; "-p"; "FETCH_HEAD"; "-m"; subject; "-m"; body ] in
   run dir [ "push"; "-q"; "origin"; made ^ ":refs/heads/p8-board" ] |> ignore
 
 (* Two clones with a bare origin between them, and a board on it. *)
@@ -61,6 +61,19 @@ let wake_tests origin here phone =
   say phone "three";
   (try ignore (Watch.look (listener ()) (fun _ -> raise Exit)) with Exit -> ());
   check "WCH-5 a message that was cut off while it was handed over comes again" (look () = (Ok 1, [ "00:00:01 note from sup to ida: three" ]));
+  say phone ~subject:"shop: sup: a list:\n- one\n\n- two" {|a list:\n- one\n\n- two|};
+  check "WCH-14 a message of many lines, as a person types on a phone, is handed over like any other, and its receipt is one line"
+    (look () = (Ok 1, [ "00:00:01 note from sup to ida: a list: - one  - two" ])
+    && run origin [ "log"; "-1"; "--format=%s"; "p8-board" ] = "shop: ida: ida has your message: a list: - one  - two");
+  let told = ref [] in
+  let coordinator = Result.get_ok (Watch.start (Result.get_ok (Project.load here)) ~names:"joe,coordinator") in
+  ignore (Watch.look ~now:1. coordinator ignore);
+  run phone [ "fetch"; "-q"; "origin"; "refs/heads/p8-board" ] |> ignore;
+  let bare = run phone [ "commit-tree"; "FETCH_HEAD^{tree}"; "-p"; "FETCH_HEAD"; "-m"; "are you there" ] in
+  run phone [ "push"; "-q"; "origin"; bare ^ ":refs/heads/p8-board" ] |> ignore;
+  ignore (Watch.look ~now:1. coordinator (fun l -> told := l :: !told));
+  check "WCH-15 a board commit that holds no event is told to the coordinator by name, and to no other listener"
+    (look () = (Ok 0, []) && match !told with [ l ] -> has "holds no event" l && has "are you there" l | _ -> false);
   (* A stand-in for the tool's state-file: it writes the parent it was given and the event it read. *)
   let tool = [ "sh"; "-c"; {|printf '{"parent": "%s", "event": %s}' "$3" "$(cat)"|}; "p8" ] in
   say phone "four";

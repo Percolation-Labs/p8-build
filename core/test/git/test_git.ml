@@ -11,6 +11,8 @@ let git_tests () =
   (match Git.parse_event "{\"kind\": \"claim\", \"t\": 1.5, \"agent\": \"Stock\", \"card\": \"stock\"}\n" with
   | Ok e -> check "a board event is read from a commit body" (e.kind = Git.Claim && e.t = 1.5 && e.agent = Some "Stock" && e.card = Some "stock")
   | Error m -> check ("a board event is read from a commit body: " ^ m) false);
+  check "GIT-7 an event is found under words of any number of lines, blank ones and a brace among them"
+    (Result.map (fun (e : Git.event) -> e.agent) (Git.parse_event "shop: sup: one\n- two\n\n{three\n\n{\"kind\": \"note\", \"t\": 1, \"agent\": \"sup\"}\n") = Ok (Some "sup"));
   let refused body = Result.is_error (Git.parse_event body) in
   check "a body that is not an event, or an event with no kind or no time, is refused"
     (refused "just words" && refused "{broken" && refused {|{"t": 1}|} && refused {|{"kind": "claim"}|})

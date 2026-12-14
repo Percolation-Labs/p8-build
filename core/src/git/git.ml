@@ -155,27 +155,22 @@ let read_board_cards dir ~project =
       if List.length blobs <> List.length paths then Error ("git cat-file --batch was cut short reading the board's cards in " ^ dir)
       else List.fold_right2 (fun path blob acc -> let* card = card_of path blob in let* rest = acc in Ok (card :: rest)) paths blobs (Ok [])
 
-let parse_event body : (event, string) result =
-  match String.split_on_char '\n' (String.trim body) with
-  | first :: _ when first <> "" && first.[0] = '{' -> (
-      match Jx.parse first with
-      | Error m -> Error ("the body's first line is not JSON: " ^ m)
+(* The event is the last line that begins a JSON object. The words above it are a person's, of any number of lines. *)
+let parse_event message : (event, string) result =
+  match List.find_opt (fun l -> l <> "" && l.[0] = '{') (List.rev (String.split_on_char '\n' message)) with
+  | Some line -> (
+      match Jx.parse line with
+      | Error m -> Error ("its event is not JSON: " ^ m)
       | Ok json -> (
           match (Jx.str_opt json "kind", Jx.float_opt json "t") with
-          | None, _ -> Error ("an event with no kind: " ^ first)
-          | _, None -> Error ("an event with no time: " ^ first)
+          | None, _ -> Error ("an event with no kind: " ^ line)
+          | _, None -> Error ("an event with no time: " ^ line)
           | Some word, Some t ->
               Ok { t; kind = kind_of_string word; agent = Jx.str_opt json "agent"; card = Jx.str_opt json "card"; json }))
-  | _ -> Error "the body does not start with a JSON object"
-
-(* The body is the message after the subject line and the blank line under it. *)
-let body_of message =
-  match String.index_opt message '\n' with
-  | Some i -> String.sub message (i + 1) (String.length message - i - 1)
-  | None -> ""
+  | None -> Error "no line of it begins a JSON object"
 
 let events_of ~project commits =
-  List.filter_map (fun c -> Result.to_option (parse_event (body_of c.message))) commits
+  List.filter_map (fun c -> Result.to_option (parse_event c.message)) commits
   |> List.filter (fun (e : event) -> Jx.str_opt e.json "project" = Some project)
 
 let read_events ?(branch = "p8-board") dir ~project =
@@ -184,3 +179,7 @@ let read_events ?(branch = "p8-board") dir ~project =
 
 let events_at dir ~project tip = Result.map (events_of ~project) (log dir tip)
 let events_since dir ~project ~since rev = Result.map (events_of ~project) (log dir (since ^ ".." ^ rev))
+
+let strays_since dir ~since rev =
+  let stray c = match parse_event c.message with Ok _ -> None | Error why -> Some (c, why) in
+  Result.map (List.filter_map stray) (log dir (since ^ ".." ^ rev))

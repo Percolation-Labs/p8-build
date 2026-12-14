@@ -29,8 +29,9 @@ type event = {
 }
 
 val parse_event : string -> (event, string) result
-(** Pure. A board commit carries its event as one line of JSON at the start of the body. An error says why the body is
-    not an event: it does not start with a JSON object, or the object has no [kind] or no [t]. *)
+(** Pure. A board commit carries its event as one line of JSON, the last line of its message that begins an object,
+    whatever words stand above it. The whole message may be given, or its body. An error says why there is no event in
+    it: no line begins a JSON object, or the object has no [kind] or no [t]. *)
 
 (** Every read below that can fail returns a result: an error says which git command failed in which folder and what
     Git said, so a history Git could not read never looks like an empty one. *)
@@ -124,3 +125,7 @@ val events_at : string -> project:string -> string -> (event list, string) resul
 val events_since : string -> project:string -> since:string -> string -> (event list, string) result
 (** [events_since dir ~project ~since rev]: the events [rev] has and [since] has not, oldest first. An error when Git
     cannot read the range, so that a caller who waits for messages never takes that for silence. *)
+
+val strays_since : string -> since:string -> string -> ((commit * string) list, string) result
+(** [strays_since dir ~since rev]: the commits of the same range that hold no event, each with why, which
+    {!events_since} leaves out, so that a listener can say what it could not hand over. *)
