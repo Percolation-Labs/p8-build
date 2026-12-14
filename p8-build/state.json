@@ -8,7 +8,7 @@
    "last_sign_minutes_ago": 2.3,
    "last_words": "step 3 of 5, running s28 against the tool as it stands",
    "machine": 0.0,
-   "minutes_in_hand": 19.2,
+   "minutes_in_hand": 19.3,
    "minutes_left": null,
    "module": "scenario",
    "note": "running s28 against the tool as it stands",
@@ -20,17 +20,17 @@
    "surface": [
     "scenario"
    ],
-   "worked": 19.2
+   "worked": 19.3
   },
   {
    "agent": "Milo2",
    "card": "parked-cards-leave-the-drawing",
    "claimed": 1797287986.882,
    "doing": "p8 open",
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "last_words": null,
    "machine": 0.3,
-   "minutes_in_hand": 0.8,
+   "minutes_in_hand": 0.9,
    "minutes_left": null,
    "module": "process",
    "note": "",
@@ -42,7 +42,7 @@
    "surface": [
     "process"
    ],
-   "worked": 0.5
+   "worked": 0.6
   },
   {
    "agent": "Orla",
@@ -93,19 +93,19 @@
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 1471 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card retro-and-audit-go (Orla) works, unclaimed for 3102 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card retro-and-audit-go (Orla) works, unclaimed for 1745 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, where card retro-and-audit-go (Orla) works, unclaimed for 1558 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, where card retro-and-audit-go (Orla) works, unclaimed for 1559 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card retro-and-audit-go (Orla) works, unclaimed for 163 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card retro-and-audit-go (Orla) works, unclaimed for 1711 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, which nobody holds, unclaimed for 167 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1572 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1645 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1646 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 1733 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1440 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, where card retro-and-audit-go (Orla) works, unclaimed for 1758 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 26,
-  "oldest_minutes": 3189.9
+  "oldest_minutes": 3190.0
  },
  "open_cards": [],
  "open_unheld": [],
@@ -130,7 +130,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1758.1,
+   "last_sign_minutes_ago": 1758.2,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -143,7 +143,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2001.1,
+   "last_sign_minutes_ago": 2001.2,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -156,7 +156,7 @@
    "cards": [
     "p8-runs-from-the-verified-trunk"
    ],
-   "last_sign_minutes_ago": 1.5,
+   "last_sign_minutes_ago": 1.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -169,7 +169,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1993.5,
+   "last_sign_minutes_ago": 1993.6,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -195,7 +195,7 @@
    "cards": [
     "parked-cards-leave-the-drawing"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -208,7 +208,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1828.6,
+   "last_sign_minutes_ago": 1828.7,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -219,7 +219,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1243.2,
+   "last_sign_minutes_ago": 1243.3,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -334,7 +334,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1952.4,
+   "last_sign_minutes_ago": 1952.5,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -345,7 +345,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1767.5,
+   "last_sign_minutes_ago": 1767.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -369,7 +369,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1624.2,
+   "last_sign_minutes_ago": 1624.3,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -408,7 +408,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1920.0,
+   "last_sign_minutes_ago": 1920.1,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -431,6 +431,6 @@
   "Orla",
   "Toby"
  ],
- "written": 1797288037.3,
- "written_at": "2026-12-14 22:40:37 UTC"
+ "written": 1797288040.0,
+ "written_at": "2026-12-14 22:40:40 UTC"
 }
