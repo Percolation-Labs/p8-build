@@ -11,6 +11,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write # without it the issues a pull request closes stay open after the merge
   actions: write
 
 jobs:
@@ -27,9 +28,11 @@ jobs:
       - name: Start the trunk build
         run: gh workflow run p8-build.yml --repo "${{ github.repository }}" --ref main -f batch=true
       # A merge made by the runner's own token starts no workflow, so a change to VERSION that arrives through a
-      # pull request would never start the release. It is started here, the same way as the trunk build.
-      - name: Start the release when the pull request changed VERSION
+      # pull request would never start the release, nor the whole scenario catalogue that each release runs. Both are started here, the
+      # same way as the trunk build.
+      - name: Start the release and the catalogue when the pull request changed VERSION
         run: |
           if gh pr view "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --json files --jq '.files[].path' | grep -qx VERSION; then
             gh workflow run p8-release.yml --repo "${{ github.repository }}" --ref main
+            gh workflow run p8-scenarios.yml --repo "${{ github.repository }}" --ref main
           fi

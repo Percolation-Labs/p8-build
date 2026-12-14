@@ -1,6 +1,6 @@
 name: p8-scenarios
 
-# The whole scenario catalogue (core/scenarios), nightly and for every release. The trunk build runs the core set
+# The whole scenario catalogue (core/scenarios), nightly and for every release, which p8-merge.yml starts. The trunk build runs the core set
 # already (S1 S2 S4 S5 S11 and S13), as a stage of p8b build. There is no logic in this file: p8b scenarios --set all is what a person runs.
 on:
   schedule:
