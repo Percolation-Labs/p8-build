@@ -5,10 +5,10 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": null,
-   "last_sign_minutes_ago": 2.0,
+   "last_sign_minutes_ago": 2.1,
    "last_words": null,
    "machine": 0.0,
-   "minutes_in_hand": 2.0,
+   "minutes_in_hand": 2.1,
    "minutes_left": null,
    "module": "scenario",
    "note": null,
@@ -20,7 +20,7 @@
    "surface": [
     "scenario"
    ],
-   "worked": 2.0
+   "worked": 2.1
   },
   {
    "agent": "Kit",
@@ -71,7 +71,6 @@
   }
  ],
  "faults": [
-  "fault line: the card a-module-draws-its-own-edges is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card commit-in-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card contract-stories-at-put is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card edges-have-kinds-in-the-facts is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -100,14 +99,13 @@
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 1628 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, leased by Kit on card p8-runs-from-the-verified-trunk, unclaimed for 1716 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1423 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1740 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
+  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1741 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 26,
   "oldest_minutes": 3172.7
  },
  "open_cards": [
-  "a-module-draws-its-own-edges",
   "commit-in-seconds",
   "contract-stories-at-put",
   "edges-have-kinds-in-the-facts",
@@ -122,7 +120,6 @@
   "the-trunk-stage-takes-seconds"
  ],
  "open_unheld": [
-  "a-module-draws-its-own-edges",
   "commit-in-seconds",
   "contract-stories-at-put",
   "edges-have-kinds-in-the-facts",
@@ -268,7 +265,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 2.0,
+   "last_sign_minutes_ago": 2.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -454,6 +451,6 @@
   "Nim",
   "Toby"
  ],
- "written": 1797287005.3,
+ "written": 1797287005.7,
  "written_at": "2026-12-14 22:23:25 UTC"
 }
