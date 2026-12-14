@@ -71,7 +71,6 @@
   }
  ],
  "faults": [
-  "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/rules.json, in the module process, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 3172 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 5 needs on .p8/schematic.json, leased by Kit on card p8-runs-from-the-verified-trunk, unclaimed for 3078 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1482 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
@@ -96,12 +95,8 @@
   "count": 26,
   "oldest_minutes": 3172.8
  },
- "open_cards": [
-  "the-trunk-stage-takes-seconds"
- ],
- "open_unheld": [
-  "the-trunk-stage-takes-seconds"
- ],
+ "open_cards": [],
+ "open_unheld": [],
  "processors": 10,
  "project": "p8-build",
  "roster": [
@@ -386,7 +381,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1921.4,
+   "last_sign_minutes_ago": 1921.5,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -422,6 +417,6 @@
   "Nim",
   "Toby"
  ],
- "written": 1797287009.3,
+ "written": 1797287009.5,
  "written_at": "2026-12-14 22:23:29 UTC"
 }
