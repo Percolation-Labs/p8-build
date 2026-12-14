@@ -4,7 +4,7 @@
    "agent": "Nell",
    "card": "a-command-starts-few-gits",
    "claimed": 1797209482.31,
-   "last_sign_minutes_ago": 615.9,
+   "last_sign_minutes_ago": 616.0,
    "machine": 0.4,
    "minutes_in_hand": 682.0,
    "minutes_left": null,
@@ -19,15 +19,15 @@
     "tool-sync",
     "tool-gitio"
    ],
-   "worked": 681.5
+   "worked": 681.6
   },
   {
    "agent": "Otto",
    "card": "a-module-draws-its-own-edges",
    "claimed": 1797209589.959,
-   "last_sign_minutes_ago": 666.1,
+   "last_sign_minutes_ago": 666.2,
    "machine": 0.0,
-   "minutes_in_hand": 680.2,
+   "minutes_in_hand": 680.3,
    "minutes_left": null,
    "module": "process",
    "note": "put broke the trunk tool: it reads .p8/schematic.json whole",
@@ -45,15 +45,15 @@
     "schematic",
     "tool"
    ],
-   "worked": 680.2
+   "worked": 680.3
   },
   {
    "agent": "Otto",
    "card": "shared-files-merge-by-entry",
    "claimed": 1797210006.183,
-   "last_sign_minutes_ago": 672.3,
+   "last_sign_minutes_ago": 672.4,
    "machine": 0.0,
-   "minutes_in_hand": 673.2,
+   "minutes_in_hand": 673.3,
    "minutes_left": null,
    "module": "ci",
    "note": null,
@@ -70,13 +70,13 @@
     "tool-jurisdiction",
     "tool-claim"
    ],
-   "worked": 673.2
+   "worked": 673.3
   },
   {
    "agent": "Toby",
    "card": "a-message-of-many-lines-arrives",
    "machine": 0.5,
-   "minutes_ago": 9.9,
+   "minutes_ago": 10.0,
    "minutes_in_hand": 2.3,
    "staffed": 0.0,
    "state": "finished",
@@ -84,7 +84,7 @@
   }
  ],
  "faults": [
-  "fault line: the card a-command-starts-few-gits has been in the hands of Nell for 681 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card a-command-starts-few-gits has been in the hands of Nell for 682 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-module-draws-its-own-edges has been in the hands of Otto for 680 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card shared-files-merge-by-entry has been in the hands of Otto for 673 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-clause-id-is-never-reused is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -133,13 +133,13 @@
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 813 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, leased by Otto on card a-module-draws-its-own-edges, unclaimed for 1130 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, where card a-command-starts-few-gits (Nell) works, unclaimed for 2472 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: the card a-command-starts-few-gits is in the hands of Nell, with no sign from Nell for 615 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on.",
+  "fault line: the card a-command-starts-few-gits is in the hands of Nell, with no sign from Nell for 616 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on.",
   "fault line: the card a-module-draws-its-own-edges is in the hands of Otto, with no sign from Otto for 666 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on.",
   "fault line: the card shared-files-merge-by-entry is in the hands of Otto, with no sign from Otto for 672 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on."
  ],
  "needs_unclaimed": {
   "count": 53,
-  "oldest_minutes": 2667.2
+  "oldest_minutes": 2667.3
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -166,7 +166,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1349.6,
+   "last_sign_minutes_ago": 1349.7,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -190,7 +190,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1373.8,
+   "last_sign_minutes_ago": 1373.9,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -203,7 +203,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1366.2,
+   "last_sign_minutes_ago": 1366.3,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -216,7 +216,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1400.3,
+   "last_sign_minutes_ago": 1400.4,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -229,7 +229,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1201.3,
+   "last_sign_minutes_ago": 1201.4,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -242,7 +242,7 @@
    "cards": [
     "a-command-starts-few-gits"
    ],
-   "last_sign_minutes_ago": 615.9,
+   "last_sign_minutes_ago": 616.0,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -255,7 +255,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1120.1,
+   "last_sign_minutes_ago": 1120.2,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -268,7 +268,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1142.8,
+   "last_sign_minutes_ago": 1142.9,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -282,7 +282,7 @@
     "a-module-draws-its-own-edges",
     "shared-files-merge-by-entry"
    ],
-   "last_sign_minutes_ago": 666.1,
+   "last_sign_minutes_ago": 666.2,
    "reason": null,
    "role": null,
    "started": null,
@@ -295,7 +295,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1376.4,
+   "last_sign_minutes_ago": 1376.5,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -308,7 +308,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 968.2,
+   "last_sign_minutes_ago": 968.3,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -321,7 +321,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1335.4,
+   "last_sign_minutes_ago": 1335.5,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -332,7 +332,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 860.9,
+   "last_sign_minutes_ago": 861.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -345,7 +345,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1325.1,
+   "last_sign_minutes_ago": 1325.2,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -356,7 +356,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1140.2,
+   "last_sign_minutes_ago": 1140.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -369,7 +369,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -380,7 +380,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 996.9,
+   "last_sign_minutes_ago": 997.0,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -393,7 +393,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1300.6,
+   "last_sign_minutes_ago": 1300.7,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -406,7 +406,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1311.3,
+   "last_sign_minutes_ago": 1311.4,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -419,7 +419,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1292.7,
+   "last_sign_minutes_ago": 1292.8,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -439,6 +439,6 @@
  "working": [
   "Toby"
  ],
- "written": 1797250401.1,
- "written_at": "2026-12-14 12:13:21 UTC"
+ "written": 1797250405.3,
+ "written_at": "2026-12-14 12:13:25 UTC"
 }
