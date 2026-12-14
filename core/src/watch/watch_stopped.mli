@@ -37,6 +37,13 @@ val read : Project.t -> at:string -> now:float -> Card_types.card list -> (hand 
 val trunk : string
 (** The ref of origin's trunk as this clone last fetched it. *)
 
+val committed : Git.event list -> string -> Git.event list
+(** Pure. The commits the record holds of a card, the oldest first, without any that was taken back. *)
+
+val carried : Project.t -> string list option
+(** The card of each [Card:] line on origin's trunk, as this clone last fetched it, one for each line. None when this
+    clone knows no such trunk or holds only a part of its history, so nothing can be said of what is not there. *)
+
 val landed : Project.t -> hand list -> string list
 (** The cards among these whose work is finished: origin's trunk, as this clone last fetched it, carries as many commits
     with the card's [Card:] line as the record holds of it. Reads no history when none has a commit. *)

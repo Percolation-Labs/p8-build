@@ -34,10 +34,11 @@ let words (seen : Lease.seen) ~holder ~card =
 
 (* The commits the record holds of a card, without any that was taken back. A short hash grows with the history. *)
 let committed (events : Git.event list) card =
-  let of_kind kind = List.filter_map (fun (e : Git.event) -> if e.kind = kind && e.card = Some card then Jx.str_opt e.json "commit" else None) events in
-  let back = of_kind Git.Taken_back in
+  let sha (e : Git.event) = Jx.str e.json "commit" in
+  let of_kind kind = List.filter (fun (e : Git.event) -> e.kind = kind && e.card = Some card && sha e <> "") events in
+  let back = List.map sha (of_kind Git.Taken_back) in
   let same a b = String.starts_with ~prefix:a b || String.starts_with ~prefix:b a in
-  List.length (List.filter (fun sha -> not (List.exists (same sha) back)) (of_kind Git.Commit))
+  List.filter (fun e -> not (List.exists (same (sha e)) back)) (of_kind Git.Commit)
 
 let in_hand ~term ~cap (seen : Lease.seen) cards =
   let hand (c : Card_types.card) =
@@ -51,7 +52,7 @@ let in_hand ~term ~cap (seen : Lease.seen) cards =
         in
         let heard = Lease.last_heard seen ~holder ~card:c.id in
         Option.map (fun last -> { card = c.id; holder; last; until = until last; words = words seen ~holder ~card:c.id;
-            commits = (if Option.value c.files ~default:[] = [] then committed seen.events c.id else 0) }) heard
+            commits = (if Option.value c.files ~default:[] = [] then List.length (committed seen.events c.id) else 0) }) heard
     | _ -> None
   in
   List.filter_map hand cards
@@ -89,15 +90,20 @@ let read (p : Project.t) ~at ~now cards =
 
 let trunk = "refs/remotes/origin/main"
 
-let landed (p : Project.t) hands =
-  let carried () =
+(* The card each Card line on that trunk names, one for each line. None when there is no such trunk to ask, or when this
+   clone holds only a part of its history. *)
+let carried (p : Project.t) =
+  let card l = if String.starts_with ~prefix:"Card: " l then Some (String.trim (String.sub l 6 (String.length l - 6))) else None in
+  if Sys.file_exists (Filename.concat p.git_dir "shallow") then None
+  else
     match Git.read p.root [ "log"; "--full-history"; "--format=%B"; trunk; "--"; "." ] with
-    | Error _ -> []  (* no such trunk is known here, so nothing is said of it *)
-    | Ok log -> List.filter (String.starts_with ~prefix:"Card: ") (String.split_on_char '\n' log)
-  in
+    | Error _ -> None
+    | Ok log -> Some (List.filter_map card (String.split_on_char '\n' log))
+
+let landed (p : Project.t) hands =
   match List.filter (fun h -> h.commits > 0) hands with
   | [] -> []
   | owing ->
-      let lines = carried () in
-      let count h = List.length (List.filter (fun l -> String.trim l = "Card: " ^ h.card) lines) in
+      let carried = Option.value (carried p) ~default:[] in
+      let count h = List.length (List.filter (( = ) h.card) carried) in
       List.filter_map (fun h -> if count h >= h.commits then Some h.card else None) owing

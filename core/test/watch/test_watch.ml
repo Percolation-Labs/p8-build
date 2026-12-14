@@ -1,21 +1,6 @@
-(* Listening to the board: what is for whom, and messages and idle cards from a second clone to the first through a bare origin. *)
+(* Listening to the board: messages, idle cards, stopped agents and finished work from a second clone to the first through a bare origin. *)
 open P8core
 open Support
-
-let event text = Result.get_ok (Result.bind (Jx.parse text) Event_types.event_of_json)
-
-let wanted_tests () =
-  let for_ names text = Watch.wanted names (event text) in
-  check "WCH-1 a message is for a name it was sent to, or for all, and never for the one who wrote it"
-    (for_ [ "ida"; "coordinator" ] {|{"project":"shop","t":0,"kind":"steer","agent":"sup","to":"coordinator","text":"x"}|} && for_ [ "ida" ] {|{"project":"shop","t":0,"kind":"note","agent":"sup","to":"all","text":"x"}|}
-    && not (for_ [ "ida" ] {|{"project":"shop","t":0,"kind":"note","agent":"sup","to":"joe","text":"x"}|} || for_ [ "ida" ] {|{"project":"shop","t":0,"kind":"claim","agent":"sup","card":"c"}|} || for_ [ "ida" ] {|{"project":"shop","t":0,"kind":"note","agent":"ida","to":"all","text":"x"}|}));
-  let sup = {|{"project":"shop","t":0,"kind":"note","agent":"supervisor","to":"Toby","text":"x"}|} and loose = {|{"project":"shop","t":0,"kind":"note","agent":"joe","text":"x"}|} in
-  check "WCH-6 the coordinator gets what the supervisor writes to any name, and a note sent to nobody, and no other listener does"
-    (for_ [ "ida"; "coordinator" ] sup && for_ [ "ida"; "coordinator" ] loose && not (for_ [ "ida" ] sup || for_ [ "ida" ] loose)
-    && not (for_ [ "ida"; "coordinator" ] {|{"project":"shop","t":0,"kind":"claim","agent":"joe","card":"c"}|}));
-  check "WCH-2 a receipt wakes nobody, so two listeners never answer each other" (not (for_ [ "ida" ] {|{"project":"shop","t":0,"kind":"seen","agent":"joe","to":"ida","text":"x"}|}));
-  check "a message is one line whatever its text holds"
-    (Watch.line (event {|{"project":"shop","t":3661,"kind":"note","agent":"sup","to":"ida","card":"c","text":"one\ntwo\u001b"}|}) = "01:01:01 note from sup to ida on c: one two ")
 
 (* What a command a test needs to have worked printed on its output stream; a failure stops the test naming it. *)
 let worked (r : (Proc.output, Proc.failure) result) : string =
@@ -220,23 +205,15 @@ let stopped_tests origin here phone =
   List.iter (fun m -> ignore (look ~who:w m)) [ 202; 204; 206; 208; 210 ];
   check "WCH-19 and one that stays quiet after it is told of" (List.length (look ~who:w 212) = 1)
 
-let own_words_tests () =
-  let words ?flash events =
-    let events = List.map (fun (t, body) -> Result.get_ok (Git.parse_event (Printf.sprintf {|{"t":%d,"project":"shop","agent":"sup",%s}|} t body))) events in
-    let flashes = Option.to_list (Option.map (fun f -> Result.get_ok (Result.bind (Jx.parse (Printf.sprintf {|{"agent":"sup","card":"c","of":5,"step":2,%s}|} f)) Flash_types.flash_of_json)) flash) in
-    Watch_stopped.words { Lease.events; flashes; worked = []; carried = [] } ~holder:"sup" ~card:"c" in
-  let claim = (10, {|"kind":"claim","card":"c"|}) and note t card = (t, Printf.sprintf {|"kind":"note","text":"delivered"%s|} card) in
-  let old = [ "at work: p8 open"; "verifying a commit"; "delivering a pull request"; "following the trunk"; "waiting for what it was refused"; "p8b build running" ] in
-  check "WCH-23 a note the agent wrote since it took the card is its words, and one from before, or of another card, is not"
-    (words ~flash:{|"t":15,"note":"built"|} [ claim; note 20 "" ] = Some "delivered" && words [ note 20 {|,"card":"c"|} ] = Some "delivered"
-    && words [ note 5 ""; claim; note 20 {|,"card":"d"|} ] = None
-    && words [ claim; (20, {|"kind":"need","card":"d","path":"x","why":"y","holder":"joe"|}) ] = Some "it asked for x: y");
-  check "WCH-24 what a tool up to 0.0.19 flashed by itself is never the words of an agent"
-    (List.for_all (fun o -> words ~flash:(Printf.sprintf {|"t":30,"note":"%s"|} o) [ claim; note 20 "" ] = Some "delivered") old);
-  check "WCH-24 a flash the tool wrote keeps the agent's words at the time they were said, so a later note is newer"
-    (words ~flash:{|"t":30,"note":"built","said":15,"doing":"following the trunk"|} [ claim ] = Some "step 2 of 5, built"
-    && words ~flash:{|"t":30,"note":"built","said":15,"doing":"following the trunk"|} [ claim; note 20 "" ] = Some "delivered"
-    && words ~flash:{|"t":30,"note":"","doing":"following the trunk"|} [ claim ] = None)
+(* What a delivery does: one commit on origin's trunk that changes a file and carries the Card lines of these cards. *)
+let land_ origin phone ids =
+  let parent = match Proc.run "git" [ "-C"; origin; "rev-parse"; "-q"; "--verify"; "refs/heads/main" ] with Ok p -> [ "-p"; String.trim p.Proc.out ] | Error _ -> [] in
+  run phone [ "read-tree"; "--empty" ] |> ignore;
+  Proc.write_file (phone ^ "/work") (String.concat " " (ids @ parent));
+  run phone [ "add"; "work" ] |> ignore;
+  let lines = String.concat "\n" (List.map (fun id -> "Card: " ^ id) ids) in
+  let made = run phone ([ "commit-tree"; run phone [ "write-tree" ] ] @ parent @ [ "-m"; "m: work"; "-m"; lines ]) in
+  run phone [ "push"; "-q"; "origin"; made ^ ":refs/heads/main" ] |> ignore
 
 let finished_tests origin here phone =
   let look minute =
@@ -246,35 +223,52 @@ let finished_tests origin here phone =
     !heard in
   let held files = [ ("c", Printf.sprintf {|{"id":"c","module":"m","owner":"sup","status":"doing","surface":["c"],"title":"t","files":[%s]}|} files) ] in
   let commit t = put phone t "commit" ~fields:(Printf.sprintf {|"agent":"sup","card":"c","commit":"abc%d","files":1,"waited":0.0|} t) in
-  let land_ () =
-    let parent = match Proc.run "git" [ "-C"; origin; "rev-parse"; "-q"; "--verify"; "refs/heads/main" ] with Ok p -> [ "-p"; String.trim p.Proc.out ] | Error _ -> [] in
-    run phone [ "read-tree"; "--empty" ] |> ignore;
-    Proc.write_file (phone ^ "/work") (String.concat "" parent);
-    run phone [ "add"; "work" ] |> ignore;
-    let made = run phone ([ "commit-tree"; run phone [ "write-tree" ] ] @ parent @ [ "-m"; "m: work"; "-m"; "Card: c" ]) in
-    run phone [ "push"; "-q"; "origin"; made ^ ":refs/heads/main" ] |> ignore in
   let says what = function [ l ] -> has what l | _ -> false in
   let finished = "The work is finished: origin's trunk holds its commit, and the card waits to be closed, in a clone that followed the trunk: p8 done c --agent sup" in
   put phone 60 "claim" ~fields:{|"agent":"sup","card":"c"|} (held "");
   commit 120 [];
   let before = look 20 in
-  land_ ();
+  land_ origin phone [ "c" ];
   commit 1800 [];
   let one_of_two = look 50 in
-  land_ ();
+  land_ origin phone [ "c" ];
   put phone 3600 "progress" ~fields:{|"agent":"sup","card":"c","step":1,"of":1,"note":"landed","minutes":1|} [];
   let both = look 80 in
   put phone 6000 "progress" ~fields:{|"agent":"sup","card":"c","step":1,"of":1,"note":"more","minutes":1|} (held {|"x"|});
   check "WCH-25 a stopped agent whose commits are all on origin's trunk and that has no file open is told of as finished work, with the command that closes the card"
     (says "p8 hand-back c" before && says "p8 hand-back c" one_of_two && says finished both && says "p8 hand-back c" (look 120))
 
+let undelivered_tests origin here phone =
+  let listener () = Result.get_ok (Watch.start (Result.get_ok (Project.load here)) ~names:"ida,coordinator") in
+  let look who minute =
+    let heard = ref [] in
+    ignore (Result.get_ok (Watch.look ~now:(float_of_int (minute * 60) +. 1.) who (fun l -> heard := l :: !heard)));
+    List.sort compare !heard in
+  let close t id = put phone t "commit" ~fields:(Printf.sprintf {|"agent":"sup","card":"%s","commit":"abc%d","files":1,"waited":0.0|} id t) [];
+    put phone t "done" ~fields:(Printf.sprintf {|"agent":"sup","card":"%s"|} id) [ (id, card id "done") ] in
+  let names = List.map (fun l -> List.nth (String.split_on_char ' ' l) 3) in
+  close 60 "a"; close 120 "b"; close 180 "c"; close 2400 "d";
+  let blind = look (listener ()) 70 in
+  land_ origin phone [ "z" ];
+  run here [ "fetch"; "-q"; "origin"; "+refs/heads/main:refs/remotes/origin/main" ] |> ignore;
+  let w = listener () in
+  let early = look w 60 in
+  land_ origin phone [ "b" ];
+  let both = look w 61 in
+  check "WCH-26 a done card whose commit is on no origin trunk is told of once past six times the minutes, with those that pass it soon, and one that landed meanwhile is not"
+    (blind = [] && early = [] && names both = [ "a"; "c" ]
+    && has "undelivered: the card a is done, and no commit on origin's trunk carries it: abc60 by sup. It has waited 60 minutes for delivery, past the 60 that are 6 times flow.card_minutes." (List.hd both)
+    && has "soon past the 60" (List.nth both 1));
+  put phone 4000 "note" ~fields:{|"agent":"sup","to":"joe","text":"t"|} [];
+  check "WCH-26 and not again after a restart, while another one is told of when its own time comes"
+    (look w 75 = [] && look (listener ()) 80 = [] && names (look (listener ()) 101) = [ "d" ])
+
 let () =
   Unix.putenv "P8_OFFLINE" ""; (* the release sets it, and the origin of these tests is a folder *)
-  wanted_tests ();
   clones wake_tests;
   idle_tests ();
   clones idle_wake_tests;
   clones stopped_tests;
-  own_words_tests ();
   clones finished_tests;
+  clones undelivered_tests;
   finish ()

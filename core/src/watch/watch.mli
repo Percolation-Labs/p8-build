@@ -1,6 +1,6 @@
 (** Waits beside the repository for messages on the board and hands each over as it arrives. Who answers to
-    [coordinator] is also told of an agent that stopped with a card in hand, and of an open card that nobody took in
-    time.
+    [coordinator] is also told of an agent that stopped with a card in hand, and of finished work that was never
+    delivered, and of an open card that nobody took in time.
 
     A message is a commit on [p8-board], so anyone who can push to origin can write one, from any machine. This asks
     origin where the board is, which is one small question, and fetches only when it moved. What has to
@@ -33,6 +33,9 @@ val look : ?now:float -> t -> (string -> unit) -> (int, string) result
     longer than [flow.quiet_minutes] at [now], past any step it declared, with the last it said itself, and that its work is finished when
     origin's trunk holds it. It is told of once
     for each silence. When this machine slept since the look before, every holder first gets those minutes again.
+
+    Then it gets one line for each done card that has waited for delivery past the limit of [p8 status], as
+    {!Watch_undelivered} judges it, after origin was asked for its trunk. A card is told of once for each closing.
 
     Then, once an open card has waited for an agent longer than [flow.card_minutes] at [now], as {!Watch_idle} judges
     it, it gets one line for that card and one for each that passes them soon, also at the first look and when the

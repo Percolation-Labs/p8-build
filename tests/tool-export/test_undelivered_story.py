@@ -2,7 +2,7 @@
 """The story of finished work that never arrived: a card reads as done, and the board says that its commit was not delivered."""
 import json, os, subprocess, sys
 
-from story_kit import ENV, P8, designed, git, p8, put
+from story_kit import ENV, P8, clock, designed, git, p8, put
 
 LATER = """
 import runpy, sys, time
@@ -82,3 +82,31 @@ def test_a_done_card_names_the_commit_nobody_delivered(tmp_path, monkeypatch):
     assert len(named(61)) == 3
     git(a, "remote", "remove", "origin")
     assert named(61) == {}
+
+
+P8B = os.path.join(os.path.dirname(os.path.dirname(P8)), "core", "_build", "install", "default", "bin", "p8b")
+
+
+def test_the_coordinator_is_woken_for_the_cards_p8_status_names(tmp_path):
+    """FLAG-8: p8b watch tells the coordinator of the same undelivered cards as p8 status, past the same limit, each once, and with
+    them those that pass it within half of flow.card_minutes, in one wake."""
+    a = designed(tmp_path, "store,orders,bills,till,shelf,rooms,desks", origin=True)
+    for minutes, card, mark in ((200, "till", "taken_back"), (190, "shelf", "no_commit"), (180, "rooms", ""), (70, "store", ""), (61, "orders", ""),
+                                (57, "bills", ""), (50, "desks", "")):
+        with clock(-minutes):
+            subprocess.run([sys.executable, "-c", CLOSED, card, "Ada", "dead%04x" % minutes, mark], cwd=a, check=True, env=dict(ENV, P8_CLOCK=os.environ["P8_CLOCK"]))
+    git(a, "update-ref", "refs/remotes/origin/main", said(a, "git", "commit-tree", "HEAD^{tree}", "-m", "rooms: built\n\nCard: rooms").strip())
+
+    def watched() -> list[str]:
+        r = subprocess.run([P8B, "watch", "--for", "toby,coordinator", "--once", "--project", a], capture_output=True, text=True,
+                           env=dict(ENV, P8_OFFLINE="1"), timeout=60)
+        return [l for l in r.stdout.splitlines() if l.startswith("undelivered: ")]
+
+    def status() -> list[str]:
+        return [l.split()[4] for l in p8(a, "status").splitlines() if l.startswith("fault line") and "is done, and no commit on origin's trunk" in l]
+    told = watched()
+    assert sorted(l.split()[3] for l in told if ", past the 60 " in l) == status() == ["orders", "store"], told
+    assert [l.split()[3] for l in told if ", soon past the 60 " in l] == ["bills"] and len(told) == 3, told
+    assert any("carries it: dead0046 by Ada. It has waited 70 minutes" in l for l in told), told
+    p8(a, "say", "note", "--agent", "Ada", "--to", "toby", "--text", "the board moves, and the watch starts again")
+    assert watched() == [] and status() == ["orders", "store"]  # told of once, while the fault line stands until it is delivered

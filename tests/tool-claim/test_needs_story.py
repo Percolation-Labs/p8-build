@@ -81,7 +81,9 @@ def apart(a: str) -> None:
 
 
 def unfiled(a: str, b: str) -> None:
-    """NEED-5: a bus-only need is taken by id once and answered without assigning a fictitious file."""
+    """NEED-5: a bus-only need is taken by id once and answered without assigning a fictitious file.
+    NEED-7: with no --card, as the help and the refusal at the cap say it, a need that names no file or whose file is in no module is
+    taken all the same. The record says it with a note, since every p8 up to 0.0.19 refuses a take that names no card."""
     words_only(a, "a second need with words only")
     ids = named(a)
     first, second = ids["a need with words only"], ids["a second need with words only"]
@@ -95,8 +97,6 @@ def unfiled(a: str, b: str) -> None:
     everything = p8(a, "needs", "--all")
     assert said(everything, "a need with words only").endswith(": taken in]")
     assert said(everything, "a second need with words only") == "[unclaimed]"
-    # NEED-7: with no --card, as the help and the refusal at the cap say it, a need that names no file or whose file is in no module
-    # is taken all the same. The record says it with a note, since every p8 up to 0.0.19 refuses a take that names no card.
     p8(a, "need", "in-no-module.txt", "--agent", "Eve", "--why", "a file nobody owns")
     assert "No card attached." in p8(a, "take", "--need", second, "--agent", "Ada")
     assert "in no module, so no card was opened" in p8(a, "take", "in-no-module.txt", "--agent", "Ada")
