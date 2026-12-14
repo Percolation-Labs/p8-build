@@ -1845,20 +1845,6 @@
    "accept": "Every generated Python file of the types has room under quality.max_file_lines for new cases, readers import p8lib.types.event as before, and the build fails on a part that is edited by hand or left over. Rebuilds generated-types-split-by-group (3160430c), lost with its clone."
   },
   {
-   "id": "p8-check-asks-the-core",
-   "module": "tool-check",
-   "title": "p8 check passes on what p8b check says, and the Python rules are deleted",
-   "surface": [
-    "tool-check",
-    "tool-delivery",
-    "tool",
-    "tool-jurisdiction",
-    "tool-stories",
-    "process"
-   ],
-   "accept": "tools/p8lib/check holds no rule, p8 check where no core is built says in one line what to do, and commit, put and verify refuse what the core refuses"
-  },
-  {
    "id": "the-trunks-tool-needs-no-link",
    "module": "tool",
    "title": "The trunk's tool is found with no symbolic link, so the Mac and a container can run p8 on one folder at once",
@@ -1869,13 +1855,13 @@
    "accept": "while the Mac commits to the tool and runs ./p8 hundreds of times, every p8 command, p8b ask and push hook in a container on the same folder works; a clone that has the link and a hook through it goes on working and loses the link by itself"
   },
   {
-   "id": "two-commits-never-share-an-index",
-   "module": "tool-claim",
-   "title": "two commits in two containers never build in one index, and no temporary file is named by a process id",
+   "id": "the-rules-ask-the-exit-code",
+   "module": "process",
+   "title": "The rule on the check looks at its exit code, so it fails where no core is built",
    "surface": [
-    "tool-claim",
-    "tool-record"
-   ]
+    "process"
+   ],
+   "accept": "with no built core, or with a fault in the schematic, the command of rule R0 prints no yes"
   }
  ]
 }
