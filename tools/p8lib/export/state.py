@@ -8,10 +8,9 @@ from p8lib.gitio import Args, Json, PROJECT, git, now as clock, tip
 from p8lib.record import Card, Event, FOLLOW, all_cards, events, state_path
 from p8lib.record.needs import Need, needs
 from p8lib.settings import cores, setting
-from p8lib.claim.flags import flags
-from p8lib.claim.idle import limit, unstaffed
-from p8lib.claim.signs import last_words, worked_here
-from p8lib.claim.undelivered import undelivered_lines
+from p8lib.claim.flags import flags, limit
+from p8lib.claim.signs import worked_here
+from p8lib.claim.waits import Waits, installed, waits, waits_now
 from p8lib.delivery.ground import ground
 from p8lib.heliograph import signals
 from p8lib.heliograph.roster import by_name
@@ -91,8 +90,8 @@ def spent(cid: str, agent: str, ev: list[Event], claimed: float | None, end: flo
     staffed = round((claimed - opened) / 60, 1) if claimed is not None and opened is not None else None
     return {"staffed": staffed, "machine": round(machine / 60, 1), "worked": round((hand - machine) / 60, 1)}
 
-def in_hand(cid: str, c: Card, ev: list[Event], flashes: dict[str, Json], found: list[Need], doing: dict[str, Card], now: float) -> State:
-    """One card in play with its holder, the step its holder last flashed, and the state the holder is in."""
+def in_hand(cid: str, c: Card, ev: list[Event], flashes: dict[str, Json], found: list[Need], doing: dict[str, Card], now: float, words: str | None) -> State:
+    """One card in play with its holder, the step its holder last flashed, its last words and the state the holder is in."""
     agent = str(c.get("owner"))
     flash: Json = flashes.get(agent, {}) if flashes.get(agent, {}).get("card") == cid else {}
     mine = [e for e in ev if e.get("agent") == agent and e.get("card") == cid]
@@ -102,7 +101,7 @@ def in_hand(cid: str, c: Card, ev: list[Event], flashes: dict[str, Json], found:
     return {"agent": agent, "card": cid, "module": c.get("module"), "surface": c.get("surface"), "state": standing(waits, last, now),
             "reason": waits[-1][1] if waits else None, "claimed": claimed, "minutes_in_hand": ago(claimed, now),
             "step": flash.get("step"), "of": flash.get("of"), "note": flash.get("note"),
-            "doing": flash.get("doing"), "last_words": last_words(ev, flash, agent, cid),
+            "doing": flash.get("doing"), "last_words": words,
             "minutes_left": flash.get("minutes_left"), "last_sign_minutes_ago": ago(last, now),
             **spent(cid, agent, ev, claimed, now)}
 
@@ -145,16 +144,16 @@ def oversubscribed(working: list[str], serves: int) -> list[str]:
     return ["fault line: %d agents are working and this machine can serve %d. Every wall-clock figure is %d/%d times "
             "its processor time. Park a card or raise flow.agents." % (len(working), serves, len(working), serves)]
 
-def state(at: str | None = None, changed: dict[str, str] | None = None, added: Event | None = None) -> State:
+def state(at: str | None = None, changed: dict[str, str] | None = None, added: Event | None = None, said: Waits = Waits()) -> State:
     """The whole state, from the board as it stands now or stood at a commit, with the files and the event of a board
     commit that is not made yet read on top of it, the signal channel and the trunk. The shared folder is read again
-    for p8 status and for an event that may have moved it, and otherwise taken as it was last read here."""
+    for p8 status and for an event that may have moved it, and otherwise taken as it was last read here.
+    said is what the core says waits there; without it nobody is said to."""
     now, at = clock(), at or tip()
-    every = all_cards(at, changed)
-    cards = {k: c for k, c in every.items() if c.get("status") != "parked"}
+    cards = {k: c for k, c in all_cards(at, changed).items() if c.get("status") != "parked"}
     ev, found, flashes = events(at, added), needs(at, changed, added), signals()
     doing = {k: c for k, c in cards.items() if c.get("status") == "doing" and c.get("owner")}
-    held = [in_hand(k, c, ev, flashes, found, doing, now) for k, c in sorted(doing.items())]
+    held = [in_hand(k, c, ev, flashes, found, doing, now, said.words.get(k)) for k, c in sorted(doing.items())]
     free = [n.t for n in found if not n.taken_by]
     rows = held + finished(ev, {h["agent"] for h in held}, now)
     roster = roster_view(rows, ev, flashes, now)
@@ -163,14 +162,21 @@ def state(at: str | None = None, changed: dict[str, str] | None = None, added: E
     return {"project": PROJECT, "written": round(now, 1), "written_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(now)),
             "working": working, "serves": serves, "processors": cores(),
             "agents": rows, "roster": roster,
-            "open_cards": sorted(k for k, c in cards.items() if c.get("status") == "open"), "open_unheld": unstaffed(every, ev, now),
+            "open_cards": sorted(k for k, c in cards.items() if c.get("status") == "open"), "open_unheld": said.idle,
             "needs_unclaimed": {"count": len(free), "oldest_minutes": ago(min(free, default=None), now)},
-            "faults": flags(every, found, now, ground(added is None or added.get("kind") in MOVES), ev) + no_sign(held) + oversubscribed(working, serves), "trunk": trunk()}
+            "faults": flags(cards, found, now, said.idle, ground(added is None or added.get("kind") in MOVES)) + no_sign(held) + oversubscribed(working, serves), "trunk": trunk()}
 
 def written(parent: str | None, files: dict[str, str], event: Event) -> str:
     """The state file as the board keeps it: the state the event leaves the board in, worked out from the commit the
-    event is made on and the event itself, and written in that same commit. It needs no commit of its own."""
-    return json.dumps(state(parent, files, event), sort_keys=True, indent=1) + "\n"
+    event is made on and the event itself, and written in that same commit. It needs no commit of its own. Where no p8b
+    here can say what waits, the installed release writes it, and without one it stays as the commit before has it."""
+    said = waits(parent, files, event)
+    if said:
+        return json.dumps(state(parent, files, event, said), sort_keys=True, indent=1) + "\n"
+    r = installed(["state-file"] + (["--parent", parent] if parent else []) + ["--changed"] + ["%s=%s" % f for f in files.items()], json.dumps(event))
+    if r and not r.returncode:
+        return r.stdout
+    return git("cat-file", "-p", "%s:%s" % (parent, state_path()), check=False).stdout or "{}\n"
 
 def machine_line(s: State) -> str:
     """The work and the machine under it: a wall-clock figure anywhere below is only worth reading when this machine
@@ -204,8 +210,9 @@ def cmd_status(a: Args) -> None:
     working, blocked, finished or stopped, the open cards nobody took in time, the unclaimed needs, every fault line, the trunk
     and its last build. The same JSON is kept on the board as one file, written in the commit of every event, all but
     the fault lines of done cards whose commit never reached origin's trunk: those say what this clone holds."""
-    s = state()
-    s["faults"] += undelivered_lines(all_cards(), events(), clock())
+    said = waits_now(["status"] + ["--json"] * bool(a.json))
+    s = state(said=said)
+    s["faults"] += said.undelivered
     print(json.dumps(s, sort_keys=True, indent=1) if a.json else "\n".join(lines(s)))
 
 def cmd_state_file(a: Args) -> None:

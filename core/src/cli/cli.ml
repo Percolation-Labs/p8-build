@@ -41,6 +41,7 @@ let usage entries =
         command ("watch", "wait for messages on the board to the names given by --for, print each, and leave a receipt") ]
     @ List.map command Asking.usage
     @ [ command ("who", "who <path>... [--contract M]...: who holds each file and each module's contract, as the lease decides an open of it, one line of JSON each");
+        command Waits.usage;
         "";
         "options:"; option ("version", "", "print the version of p8b, anywhere: no project is looked for"); "  --project DIR     " ^ snd project_option ]
     @ List.map (fun (n, (value, help)) -> option (n, value, help)) (watch_options @ beat_options @ options entries)
@@ -187,5 +188,6 @@ let main argv =
     | _ :: args, entries when help_asked args -> print_string (usage entries); 0
     | _ :: (("claim" | "extend" | "open" | "release") :: _ as args), _ -> ask args
     | _ :: "who" :: args, _ -> who args
+    | _ :: "waits" :: args, _ -> Waits.main args
     | _ :: args, entries -> run entries args
     | [], _ -> 2

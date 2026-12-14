@@ -5,6 +5,9 @@ type hand = { card : string; holder : string; last : float; until : float; words
 let ( let* ) = Result.bind
 let sprintf = Printf.sprintf
 
+(* Words as one line, whatever they hold. *)
+let one_line = String.map (fun c -> if Char.code c < 32 || Char.code c = 127 then ' ' else c)
+
 let at_step step of_ note = if of_ > 0 then sprintf "step %d of %d, %s" step of_ note else note
 
 (* What a p8 up to 0.0.19 flashed by itself. Those flashes did not say who wrote them, so they are known by their words.
@@ -30,7 +33,7 @@ let words (seen : Lease.seen) ~holder ~card =
     else Some (Option.value f.said ~default:f.t, at_step f.step f.of_ f.note)
   in
   let newest best (t, w) = match best with Some (b, _) when b >= t -> best | _ -> Some (t, w) in
-  List.filter_map said seen.events @ List.filter_map flashed seen.flashes |> List.fold_left newest None |> Option.map snd
+  List.filter_map said seen.events @ List.filter_map flashed seen.flashes |> List.fold_left newest None |> Option.map (fun (_, w) -> one_line w)
 
 (* The commits the record holds of a card, without any that was taken back. A short hash grows with the history. *)
 let committed (events : Git.event list) card =
@@ -90,13 +93,13 @@ let read (p : Project.t) ~at ~now cards =
 
 let trunk = "refs/remotes/origin/main"
 
-(* The card each Card line on that trunk names, one for each line. None when there is no such trunk to ask, or when this
-   clone holds only a part of its history. *)
-let carried (p : Project.t) =
+(* The card each Card line of these commits names, one for each line. None when there is no such trunk to ask, or when
+   this clone holds only a part of its history. *)
+let carried ?(commits = trunk) (p : Project.t) =
   let card l = if String.starts_with ~prefix:"Card: " l then Some (String.trim (String.sub l 6 (String.length l - 6))) else None in
   if Sys.file_exists (Filename.concat p.git_dir "shallow") then None
   else
-    match Git.read p.root [ "log"; "--full-history"; "--format=%B"; trunk; "--"; "." ] with
+    match Git.read p.root [ "log"; "--full-history"; "--format=%B"; commits; "--"; "." ] with
     | Error _ -> None
     | Ok log -> Some (List.filter_map card (String.split_on_char '\n' log))
 

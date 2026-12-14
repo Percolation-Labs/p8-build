@@ -1,6 +1,5 @@
-(** Which open cards wait for an agent, and since when. The Python tool knows the same rule in
-    [tools/p8lib/claim/idle.py], for [p8 status] and the fault lines of [p8 board], and the story
-    [tests/tool-export/test_idle_story.py] holds the two to one answer. *)
+(** Which open cards wait for an agent, and since when: the one rule of it. {!Watch} tells the coordinator by
+    it, and [p8b waits] answers [p8 status], the fault lines of [p8 board] and the board's state file by it. *)
 
 type spell = {
   card : string;
@@ -19,6 +18,9 @@ val told : now:float -> limit:int -> spell list -> spell list * spell list
 (** Pure. The cards to tell of now, and the rest. Nothing is told until one card has been free for longer than
     [limit] minutes. Then every card that is past half of them is told of with it, so cards that would pass within
     minutes of each other are one wake. *)
+
+val overdue : now:float -> limit:int -> spell list -> string list
+(** Pure. The cards that wait for an agent: free for longer than [limit] minutes, sorted. *)
 
 val line : now:float -> limit:int -> spell -> string
 (** Pure. What the coordinator is told of one card: how long it was free, how long open when that is longer, and what

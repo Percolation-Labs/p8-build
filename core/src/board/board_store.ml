@@ -78,12 +78,18 @@ let read (dir : string) (name : string) : (obj option, string) result =
     | Ok found -> Ok found
     | Error e -> drop dir r; Error (sprintf "git cat-file --batch in %s could not answer for %s: %s" dir name e)
 
-let named_ref (w : where) (ref : string) : bool =
+(* At the top of a plain clone .git is the folder itself, and Git need not be started to say so. *)
+let common (dir : string) : (string, string) result =
+  let plain = Filename.concat dir ".git" in
+  if Sys.file_exists (Filename.concat plain "HEAD") then Ok plain else Result.map (fun w -> w.common) (where dir)
+
+let named_ref (dir : string) (ref : string) : (bool, string) result =
+  let* common = common dir in
   let packed () =
-    let lines = try String.split_on_char '\n' (Proc.read_file (Filename.concat w.common "packed-refs")) with Sys_error _ -> [] in
+    let lines = try String.split_on_char '\n' (Proc.read_file (Filename.concat common "packed-refs")) with Sys_error _ -> [] in
     List.exists (fun l -> String.length l > 41 && String.sub l 41 (String.length l - 41) = ref) lines
   in
-  Sys.file_exists (Filename.concat w.common ref) || packed ()
+  Ok (Sys.file_exists (Filename.concat common ref) || packed ())
 
 let put_file (folder : string) (path : string) (bytes : string) : unit =
   Proc.mkdir_p folder;

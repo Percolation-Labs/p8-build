@@ -46,8 +46,7 @@ def latest_flashes(*commits: str | None) -> dict[str, str]:
 
 def by_the_tool(note: str) -> bool:
     """Whether a note is words a p8 up to 0.0.19 flashed by itself. Those flashes did not say who wrote them, so they are
-    known by their words. The list is closed: a flash written since says it in doing. watch_stopped.ml holds the same one,
-    and the story of a stopped agent holds the two to one answer."""
+    known by their words. The list is closed: a flash written since says it in doing. watch_stopped.ml holds the same one."""
     return note.startswith("at work: p8 ") or (note.startswith("p8b ") and note.endswith(" running")) or note in (
         "verifying a commit", "delivering a pull request", "following the trunk", "waiting for what it was refused")
 

@@ -2,9 +2,8 @@
 """The story of an agent that stopped: whoever is told of it reads the last thing the agent itself said."""
 import json, os, subprocess, time
 
-from story_kit import ENV, P8, clock, designed, p8
+from story_kit import clock, designed, p8
 
-P8B = os.path.join(os.path.dirname(os.path.dirname(P8)), "core", "_build", "install", "default", "bin", "p8b")
 BY_ITSELF = ("at work: p8 open", "verifying a commit", "delivering a pull request", "following the trunk",
              "waiting for what it was refused", "p8b build running")  # what a p8 up to 0.0.19 flashed in the agent's name
 
@@ -25,19 +24,14 @@ def old_flash(a: str, minutes: float, note: str) -> None:
     out(a, "update-ref", "refs/heads/p8-now", out(a, "commit-tree", out(a, "mktree", text="040000 tree %s\ta\n" % inner), "-m", "now"))
 
 
-def quoted(a: str, name: str) -> str:
-    """The last words of Ada as p8 status and p8b watch give them, after seeing that they are the same."""
-    r = subprocess.run([P8B, "watch", "--for", name + ",coordinator", "--once", "--project", a], capture_output=True, text=True,
-                       env=dict(ENV, P8_OFFLINE="1"), timeout=60)
-    watch = next(l for l in r.stdout.splitlines() if l.startswith("stopped: Ada on the card store"))
+def quoted(a: str) -> str:
+    """The last words of Ada as p8 status gives them, which the core read."""
     status = next(l for l in p8(a, "status").splitlines() if l.startswith("Ada has stopped on store"))
-    words = status.partition(". The last it said: ")[2]
-    assert words and ". The last it said: %s. Wake it" % words in watch, (status, watch)
-    return words
+    return status.partition(". The last it said: ")[2]
 
 
 def test_a_stopped_agent_is_quoted_in_its_own_words(tmp_path):
-    """SIGN-1: p8 status and p8b watch give the same last words of a stopped agent: its newest note, need, progress or flash, never
+    """SIGN-1: p8 status gives the last words of a stopped agent as the core reads them: its newest note, need, progress or flash, never
     words the tool flashed by itself, also those of a p8 up to 0.0.19. SIGN-2: a flash the tool writes by itself says what the
     command does in doing, and keeps the agent's own words in note with the time they were said."""
     with clock(-60):
@@ -49,18 +43,18 @@ def test_a_stopped_agent_is_quoted_in_its_own_words(tmp_path):
         p8(a, "need", "demo/orders/interface.py", "--agent", "Ada", "--why", "a total")  # a command of hers, so the tool flashes by itself
     kept = flash(a)
     assert kept == {**mine, "t": kept["t"], "doing": "p8 need", "said": mine["t"]} and kept["t"] > mine["t"] + 1000
-    assert quoted(a, "bo") == "it asked for demo/orders/interface.py: a total"  # said after the words the flash kept
+    assert quoted(a) == "it asked for demo/orders/interface.py: a total"  # said after the words the flash kept
     with clock(-30):
         p8(a, "progress", "store", "--agent", "Ada", "--step", "3", "--of", "5", "--note", "the total is in")
         p8(a, "progress", "store", "--agent", "Ada", "--step", "3", "--of", "5", "--doing", "following the trunk")  # one beat of a long command
-    assert flash(a)["doing"] == "following the trunk" and quoted(a, "cy") == "step 3 of 5, the total is in"
+    assert flash(a)["doing"] == "following the trunk" and quoted(a) == "step 3 of 5, the total is in"
     with clock(-25):
         p8(a, "say", "note", "--agent", "Ada", "--to", "Toby", "--text", "Delivered:\nwaits for the build")
-    assert quoted(a, "dee") == "Delivered: waits for the build"
+    assert quoted(a) == "Delivered: waits for the build"
     for n, note in enumerate(BY_ITSELF):
         old_flash(a, 24 - n, note)
-        assert quoted(a, "eve-%d" % n) == "Delivered: waits for the build", note
+        assert quoted(a) == "Delivered: waits for the build", note
     p8(a, "progress", "store", "--agent", "Ada", "--step", "2", "--of", "5", "--doing", "following the trunk")
     assert "note" in flash(a) and flash(a)["note"] == "" and "said" not in flash(a)  # an old flash of the tool is never kept as hers
     old_flash(a, 12, "the last shelf is in")
-    assert quoted(a, "flo") == "step 2 of 5, the last shelf is in"
+    assert quoted(a) == "step 2 of 5, the last shelf is in"

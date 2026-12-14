@@ -43,8 +43,8 @@ let tip (dir : string) (ref : string) : (string option, string) result =
   | Some { kind = Board_loose.Commit; hash; _ } -> Ok (Some hash)
   | Some o -> Error (Printf.sprintf "%s in %s names %s, a %s and not a commit" ref dir o.hash (Board_loose.kind_to_string o.kind))
   | None ->
-      let* w = Board_store.where dir in
-      if Board_store.named_ref w ref then Error (Printf.sprintf "%s in %s names an object that is not a commit Git can read" ref dir)
+      let* named = Board_store.named_ref dir ref in
+      if named then Error (Printf.sprintf "%s in %s names an object that is not a commit Git can read" ref dir)
       else Ok None
 
 (* The header lines of a commit object, before the blank line. *)

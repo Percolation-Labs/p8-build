@@ -2,12 +2,12 @@
 from __future__ import annotations
 
 from p8lib.gitio import Args, now as clock, schematic
-from p8lib.record import Card, all_cards, events, read_card, write_card
+from p8lib.record import Card, all_cards, read_card, write_card
 from p8lib.record.needs import needs, tally
 from p8lib.sync import sync
 from p8lib.claim.flags import flags, notes
 from p8lib.claim.founding import drawn
-from p8lib.claim.undelivered import undelivered_lines
+from p8lib.claim.waits import Waits, waits_now
 
 def surface_of(drawn: Card, cur: Card) -> list[str]:
     """The modules a card works on: the ones the schematic gives it, then the ones it was extended into."""
@@ -47,15 +47,15 @@ def folded(cards: dict[str, Card], attached: dict[str, tuple[int, int]]) -> list
     owe = ", %d of them with a need not answered yet" % owing if owing else ""
     return ["finished cards: %d%s. List them: p8 board --all" % (len(done), owe)] if done else []
 
-def cmd_board(a: Args) -> None:
+def cmd_board(a: Args) -> Waits:
     """The cards on the board with their holders, then a fault line for everything that waits on someone: a module
     with two holders, a card in hand past flow.card_minutes, an open card or a need nobody took in time and a
     done card whose commit never reached origin's trunk.
     Finished cards are one line with their count, and --all lists them too. Under a card: what closes it when it is
     in play, the card it is queued behind, or the cards it waits on."""
     sync()
-    every = all_cards()
-    cards = {k: c for k, c in every.items() if c.get("status") != "parked"}
+    said = waits_now(["board"] + ["--all"] * bool(a.all))
+    cards = {k: c for k, c in all_cards().items() if c.get("status") != "parked"}
     found = needs()
     attached = tally(found)
     s, now = schematic(), clock()
@@ -66,5 +66,6 @@ def cmd_board(a: Args) -> None:
         print("%-18s %-6s %-10s %s%s" % (cid, c.get("status"), c.get("owner") or "-", c.get("title"), asked))
         for note in notes(cid, c, cards, (drawn(cid, s) or c).get("accept")):
             print("    " + note)
-    for line in ([] if a.all else folded(cards, attached)) + flags(every, found, now) + undelivered_lines(cards, events(), now):
+    for line in ([] if a.all else folded(cards, attached)) + flags(cards, found, now, said.idle) + said.undelivered:
         print(line)
+    return said

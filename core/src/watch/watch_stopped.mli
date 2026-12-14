@@ -15,10 +15,13 @@ val in_hand : term:int -> cap:int -> Lease.seen -> Card_types.card list -> hand 
 (** Pure. Each card in hand whose holder was heard from on it. [term] is [flow.quiet_minutes] and [cap] is
     [flow.step_cap_minutes]. *)
 
+val one_line : string -> string
+(** Pure. Words as one line, whatever they hold: each control character is a space. *)
+
 val words : Lease.seen -> holder:string -> card:string -> string option
-(** Pure. The last thing the holder itself said of its work on the card: its progress or a note there, its flash, or a
-    note that names no card and a need, made since it took the card. Never what the tool flashes by itself. The tool
-    gives the same words in [p8 status], and the story [tests/tool-export/test_stopped_story.py] holds the two to it. *)
+(** Pure. The last thing, as {!one_line}, that the holder itself said of its work on the card: its progress or a note there, its flash, or a
+    note that names no card and a need, made since it took the card. Never what the tool flashes by itself. [p8 status]
+    quotes them too, through [p8b waits]. *)
 
 val line : landed:bool -> now:float -> hand -> string
 (** Pure. What the coordinator is told: who, on which card, for how long, the last it said and what to do: close the
@@ -40,8 +43,9 @@ val trunk : string
 val committed : Git.event list -> string -> Git.event list
 (** Pure. The commits the record holds of a card, the oldest first, without any that was taken back. *)
 
-val carried : Project.t -> string list option
-(** The card of each [Card:] line on origin's trunk, as this clone last fetched it, one for each line. None when this
+val carried : ?commits:string -> Project.t -> string list option
+(** The card of each [Card:] line on origin's trunk, as this clone last fetched it, or in the range [commits], one for
+    each line. None when this
     clone knows no such trunk or holds only a part of its history, so nothing can be said of what is not there. *)
 
 val landed : Project.t -> hand list -> string list

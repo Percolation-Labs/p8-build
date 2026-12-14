@@ -24,9 +24,9 @@ val read : string -> string -> (obj option, string) result
     name. An error when the reader could not be started or gave an answer that is not one, since what follows it
     could be read as the answer to the next question. *)
 
-val named_ref : where -> string -> bool
-(** [named_ref w ref]: whether the ref is written in the repository's files (a loose ref or a line of
-    [packed-refs]), whatever it names. Reads files only. What tells a ref that names an object Git cannot read from
+val named_ref : string -> string -> (bool, string) result
+(** [named_ref dir ref]: whether the ref is written in the repository's files (a loose ref or a line of
+    [packed-refs]), whatever it names. Reads files only, and starts no Git at the top of a clone that is no worktree. What tells a ref that names an object Git cannot read from
     no ref at all. *)
 
 val write : string -> Board_loose.kind -> string -> (string, string) result

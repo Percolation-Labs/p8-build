@@ -47,7 +47,7 @@ let wanted names (e : Event_types.event) =
       let stray = List.mem "coordinator" names && (s.from = "supervisor" || (s.to_ = None && s.kind <> Sent_need)) in
       (not (List.mem s.from names)) && (s.to_ = Some "all" || Option.fold ~none:false ~some:(fun t -> List.mem t names) s.to_ || stray)
 
-let one_line = String.map (fun c -> if Char.code c < 32 || Char.code c = 127 then ' ' else c)
+let one_line = Watch_stopped.one_line
 
 let clock t = let at = Unix.gmtime t in Printf.sprintf "%02d:%02d:%02d" at.tm_hour at.tm_min at.tm_sec
 
