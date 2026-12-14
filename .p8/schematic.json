@@ -2250,18 +2250,6 @@
    "accept": "a put that breaks the tool leaves ./p8 of every other agent working, and only p8 try runs the card's own tool; it holds in a fresh clone, with no built core, in the container and while a put is under way; where the trunk's own tool does not start, p8 runs the last that did and names the way out; a put the running tool could not read is refused (#148)"
   },
   {
-   "id": "the-guides-name-no-removed-command",
-   "module": "skills",
-   "title": "The guides, rules and contracts name no retro, audit or decide",
-   "surface": [
-    "skills",
-    "process",
-    "contracts",
-    "tool"
-   ],
-   "accept": "no skill, rule, contract or README names p8 retro, p8 audit or p8 decide, and an agent that records a choice is sent to p8 say note"
-  },
-  {
    "id": "ivos-release-retry-is-taken-back",
    "module": "ci",
    "title": "The workflow that retries a release nobody tried is taken back: a release is accepted or it is not",
@@ -2269,6 +2257,19 @@
     "ci",
     "process"
    ]
+  },
+  {
+   "id": "retro-and-audit-go",
+   "module": "tool-cli",
+   "title": "The commands p8 retro and p8 audit go",
+   "surface": [
+    "tool-cli",
+    "tool-export",
+    "tool-claim",
+    "tool-jurisdiction",
+    "tool-stories"
+   ],
+   "accept": "p8 retro and p8 audit are no commands, p8 export-board still counts the files committed outside a box, and a board with their events still reads"
   }
  ]
 }
