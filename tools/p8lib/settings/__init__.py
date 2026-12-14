@@ -6,7 +6,6 @@ from typing import Callable
 
 from p8lib.gitio import Args, Json, ROOT
 from p8lib.record import event
-from p8lib.settings.watchdog import looked, seen, told
 
 Put = Callable[[str, bytes], None]   # given a path and what the file must hold, put it into the shared folder whole, in one step
 
@@ -49,14 +48,6 @@ PARAMS: dict[str, dict[str, Json]] = {
     "verify.mode": {"default": "surface", "choices": ["strict", "surface", "lucky"],
         "means": "how much a commit and a delivery spend before the trunk build, which runs everything. strict: both run every command of verify.commands. surface: a commit runs the tests of the modules it touched, a delivery those and the tests of the modules one arrow away that use them, and a test that passed on the same content is not run again. lucky: a commit runs only the schematic check, a delivery the tests of the modules it touched",
         "enforced": "p8 commit, p8 verify and p8 pr choose what to run by it, and say what they ran and what stood already"},
-    "watchdog.escapes": {"default": 2, "choices": "a whole number",
-        "means": "how many escapes in watchdog.window_hours step verify.mode one level stricter. An escape is a break the trunk build traced to a commit verified under surface or lucky",
-        "enforced": "the next run that asks which verify.mode is in force records each escape with a need on the schematic, steps the mode, says why on the board and wakes the coordinator"},
-    "watchdog.window_hours": {"default": 24, "choices": "a whole number",
-        "means": "how far back escapes are counted", "enforced": "the watchdog, and p8 status shows the count"},
-    "watchdog.red_minutes": {"default": 60, "choices": "a whole number",
-        "means": "how long the trunk may stay red before verify.mode steps one level stricter by itself",
-        "enforced": "the watchdog, and p8 status shows the minutes since the trunk was last green"},
     "verify.on_commit": {"default": True, "choices": [True, False],
         "means": "true: every commit made through p8 commit is checked from a clean copy of itself and taken back if that fails",
         "enforced": "p8 commit, unless it is given --no-verify"},
@@ -142,17 +133,8 @@ def setting(key: str, root: str | None = None) -> Json:
     return value
 
 def verify_mode() -> str:
-    """The verify.mode in force: the setting, or the stricter mode the watchdog stepped to when luck stopped paying.
-    Asking is when the watchdog looks at the trunk builds, so every run that chooses what to verify sees a loop of
-    escapes as soon as a trunk build has recorded it."""
-    return looked(setting("verify.mode"), setting("watchdog.escapes"), setting("watchdog.window_hours"), setting("watchdog.red_minutes")).mode
-
-def watch_line(now: float) -> str:
-    """What p8 status says of luck: the mode in force, the escapes in the window and the time since green. It reads
-    and records nothing, so a status never steps the mode."""
-    cfg = setting("verify.mode"), setting("watchdog.escapes"), setting("watchdog.window_hours")
-    w = seen(cfg[0], cfg[1], cfg[2], setting("watchdog.red_minutes"), now).watch
-    return told(w, cfg[0], cfg[1], cfg[2], now)
+    """The verify.mode the project set."""
+    return setting("verify.mode")
 
 def defaults() -> dict[str, dict[str, Json]]:
     """The settings file of a new project: every setting at its default, grouped as .p8/config.json is written."""

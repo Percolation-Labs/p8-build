@@ -21,11 +21,27 @@ def settings_stated(root: str) -> dict[str, str]:
     return {key: str(cores) if words else value if re.match(r"[\[\d]|true$|false$", value) else json.dumps(value) for key, value, words in listed}
 
 
+OLDER = ("import sys; sys.path.insert(0, %r); from p8lib.record import event; "
+         "event('mode', agent='watchdog', mode='strict', why='2 escapes'); "
+         "event('escape', agent='watchdog', commit='0123abc', card=None, culprit=None, build='0123abc'); "
+         "event('decision', agent='Ada', what='a shelf is a list', why='it is the simplest'); event('retro', items=1)" % os.path.dirname(P8))
+
+
+def an_older_board(root: str) -> None:
+    """What an older p8 left behind: events of the kinds it wrote, and a trunk build that failed long ago."""
+    subprocess.run([sys.executable, "-c", OLDER], cwd=root, check=True, env=ENV)
+    red = json.dumps({"kind": "build", "project": "a", "commit": "0123abcd", "t": 1.0, "broke": True}, separators=(",", ":"))
+    tree = subprocess.run(["git", "commit-tree", "HEAD^{tree}", "-m", "build", "-m", red], cwd=root, check=True, capture_output=True, text=True).stdout.strip()
+    git(root, "update-ref", "refs/heads/p8-builds", tree)
+
+
 def test_a_new_project_is_ready_for_an_agent(tmp_path):
     """STORY-1, STORY-2: after init, which never overwrites a project, an agent can claim a card, build inside its box, commit and close the card.
     SET-10: it starts with every setting at the default its settings skill states.
-    SET-11: so a commit refuses a file edited in place, and takes the same file once it is put."""
+    SET-11: so a commit refuses a file edited in place, and takes the same file once it is put.
+    SET-12: verify.mode is what the project set, whatever an older p8 left on the board or in .p8/config.json, and p8 status still shows a red trunk."""
     root = designed(tmp_path, "store,orders")
+    an_older_board(root)
     assert settings_written(root) == settings_stated(root)  # SET-10: a setting the skill leaves out is a difference too
     again = run(str(tmp_path), "init", root, "--package", "demo", "--modules", "store,orders")
     assert again.returncode != 0 and "is already a project" in again.stderr  # STORY-2: refused by the rule, not by a crash
@@ -44,7 +60,14 @@ def test_a_new_project_is_ready_for_an_agent(tmp_path):
     assert half.returncode == 4 and "demo/store/_impl/__init__.py: edited in place in the shared folder, never put, not committed" in half.stdout
     os.remove(impl)
     put(root, "store", "Ada", {"demo/store/_impl/__init__.py": "def build() -> object:\n    return object()\n"})
+    with open(os.path.join(root, ".p8", "config.json")) as f:
+        kept = json.load(f)
+    with open(os.path.join(root, ".p8", "config.json"), "w") as f:
+        json.dump(dict(kept, watchdog={"escapes": 1, "window_hours": 24, "red_minutes": 1}), f)  # SET-12: settings an older p8 wrote are passed over
     p8(root, "commit", "store", "--agent", "Ada", "-m", "store: build", "--leave-unowned")
+    assert '"mode": "surface"' in p8(root, "hear", "--kind", "verified", "--last", "1")  # SET-12: the mode the project set, not the one a board event names
+    said = p8(root, "status")
+    assert "the last trunk build, of 0123abcd, failed" in said and "escape" not in said and "watchdog" not in said
     p8(root, "done", "store", "--agent", "Ada")
     assert "1 files committed by agents, 0 outside their box" in p8(root, "audit")
     assert "demo/orders/interface.py" in status(root)
