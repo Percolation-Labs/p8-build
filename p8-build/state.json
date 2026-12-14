@@ -27,10 +27,10 @@
    "card": "retro-and-audit-go",
    "claimed": 1797287720.904,
    "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "last_words": null,
    "machine": 0.8,
-   "minutes_in_hand": 5.6,
+   "minutes_in_hand": 5.7,
    "minutes_left": null,
    "module": "tool-cli",
    "note": "",
@@ -49,30 +49,45 @@
    "worked": 4.8
   },
   {
+   "agent": "Milo2",
+   "card": "the-dynamics-stage-goes",
+   "claimed": 1797288060.33,
+   "doing": null,
+   "last_sign_minutes_ago": 0.0,
+   "last_words": null,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "dynamics",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.0,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "dynamics",
+    "site",
+    "contracts",
+    "process"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "Kit",
    "card": "p8-runs-from-the-verified-trunk",
    "machine": 0.8,
-   "minutes_ago": 2.3,
+   "minutes_ago": 2.4,
    "minutes_in_hand": 18.2,
    "staffed": 0.1,
    "state": "finished",
    "worked": 17.4
-  },
-  {
-   "agent": "Milo2",
-   "card": "parked-cards-leave-the-drawing",
-   "machine": 0.3,
-   "minutes_ago": 0.3,
-   "minutes_in_hand": 0.9,
-   "staffed": 0.0,
-   "state": "finished",
-   "worked": 0.6
   }
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 19 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 3190 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 5 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 3095 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, in the module process, where card the-dynamics-stage-goes (Milo2) works, unclaimed for 3190 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 5 needs on .p8/schematic.json, in the module process, where card the-dynamics-stage-goes (Milo2) works, unclaimed for 3095 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1499 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1588 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, which nobody holds, unclaimed for 136 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
@@ -95,9 +110,7 @@
   "count": 26,
   "oldest_minutes": 3190.3
  },
- "open_cards": [
-  "the-dynamics-stage-goes"
- ],
+ "open_cards": [],
  "open_unheld": [],
  "processors": 10,
  "project": "p8-build",
@@ -109,7 +122,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1977.2,
+   "last_sign_minutes_ago": 1977.3,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -133,7 +146,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2001.4,
+   "last_sign_minutes_ago": 2001.5,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -172,7 +185,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2027.9,
+   "last_sign_minutes_ago": 2028.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -183,13 +196,13 @@
    "aliases": [],
    "at": null,
    "cards": [
-    "parked-cards-leave-the-drawing"
+    "the-dynamics-stage-goes"
    ],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "finished"
+   "state": "working"
   },
   {
    "agent": "Ned",
@@ -209,7 +222,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1243.5,
+   "last_sign_minutes_ago": 1243.6,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -261,7 +274,7 @@
    "cards": [
     "retro-and-audit-go"
    ],
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -274,7 +287,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2004.0,
+   "last_sign_minutes_ago": 2004.1,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -311,7 +324,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1488.5,
+   "last_sign_minutes_ago": 1488.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -324,7 +337,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1952.7,
+   "last_sign_minutes_ago": 1952.8,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -335,7 +348,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1767.8,
+   "last_sign_minutes_ago": 1767.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -348,7 +361,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 6.3,
+   "last_sign_minutes_ago": 6.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -359,7 +372,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1624.5,
+   "last_sign_minutes_ago": 1624.6,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -372,7 +385,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1928.2,
+   "last_sign_minutes_ago": 1928.3,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -385,7 +398,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1938.9,
+   "last_sign_minutes_ago": 1939.0,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -398,7 +411,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1920.3,
+   "last_sign_minutes_ago": 1920.4,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -416,10 +429,11 @@
   "subject": "card: The stage that checks declared sequences against the board goes, with its words in the contracts"
  },
  "working": [
+  "Milo2",
   "Nim",
   "Orla",
   "Toby"
  ],
- "written": 1797288057.5,
- "written_at": "2026-12-14 22:40:57 UTC"
+ "written": 1797288060.3,
+ "written_at": "2026-12-14 22:41:00 UTC"
 }
