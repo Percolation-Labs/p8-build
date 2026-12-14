@@ -4,7 +4,7 @@ let sprintf = Printf.sprintf
 (* What the board's fetches and pushes leave out, on those calls only and never in anyone's configuration. The
    settings pass through the environment to the Git a local origin runs, so its housekeeping is left out too. *)
 let own = [ "-c"; "maintenance.auto=false"; "-c"; "gc.auto=0"; "-c"; "push.negotiate=false" ]
-let reach (dir : string) (args : string list) : Proc.result = Proc.run "git" (own @ ("-C" :: dir :: args))
+let reach (dir : string) (args : string list) : (Proc.output, Proc.failure) result = Proc.run "git" (own @ ("-C" :: dir :: args))
 let says = Board_git.says
 let lower = String.lowercase_ascii
 
@@ -34,7 +34,7 @@ let has_origin (dir : string) : bool =
   let configured () =
     match Board_store.where dir with Ok w -> (try origin_in (Proc.read_file w.config) with Sys_error _ -> false) | Error _ -> false
   in
-  (not offline) && (configured () || (Board_git.git dir [ "remote"; "get-url"; "origin" ]).code = 0)
+  (not offline) && (configured () || Result.is_ok (Board_git.git dir [ "remote"; "get-url"; "origin" ]))
 
 let guard_hook ~(entry : string) : string =
   sprintf "#!/bin/sh\n# Installed by p8 guard. Refuses a push to main while delivery.pull_requests is true.\nexec python3 \"%s\" pre-push \"$@\"\n" entry
@@ -52,11 +52,13 @@ let done_ : (string * int, unit) Hashtbl.t = Hashtbl.create 2
 let tries = 10
 
 let rec fetching (dir : string) (n : int) : fetched =
-  let r = reach dir ([ "fetch"; "-q"; "--prune"; "origin" ] @ channels) in
-  if r.code = 0 then Fetched
-  else if not (is_lock_lost r.err) then Unreached (String.trim r.err)
-  else if n + 1 < tries then (Unix.sleepf (0.05 *. float_of_int (n + 1)); fetching dir (n + 1))
-  else Locked_out (sprintf "origin answered, but another sync of this clone held the lock on its copy of origin's board through %d tries: %s" tries (String.trim r.err))
+  match reach dir ([ "fetch"; "-q"; "--prune"; "origin" ] @ channels) with
+  | Ok _ -> Fetched
+  | Error (f : Proc.failure) ->
+      let said = String.trim f.printed.Proc.err in
+      if not (is_lock_lost said) then Unreached said
+      else if n + 1 < tries then (Unix.sleepf (0.05 *. float_of_int (n + 1)); fetching dir (n + 1))
+      else Locked_out (sprintf "origin answered, but another sync of this clone held the lock on its copy of origin's board through %d tries: %s" tries said)
 
 let fetch (dir : string) (how : freshness) : fetched =
   let key = (dir, Unix.getpid ()) in
@@ -83,7 +85,8 @@ let follow_remote (dir : string) (mine : string) : (pushed, string) result =
 
 let push_board ?(tool : string option) (dir : string) (mine : string) : (pushed, string) result =
   let hook = if leave_out_hook dir tool then [ "--no-verify" ] else [] in
-  let r = reach dir ([ "push"; "-q" ] @ hook @ [ "origin"; Board_git.board ^ ":" ^ Board_git.board ]) in
-  if r.code = 0 then follow_remote dir mine
-  else if says r.err "rejected" || says r.err "fetch first" then Ok Moved
-  else Error ("could not push the board: " ^ String.trim r.err)
+  match reach dir ([ "push"; "-q" ] @ hook @ [ "origin"; Board_git.board ^ ":" ^ Board_git.board ]) with
+  | Ok _ -> follow_remote dir mine
+  | Error (f : Proc.failure) ->
+      let said = f.printed.Proc.err in
+      if says said "rejected" || says said "fetch first" then Ok Moved else Error ("could not push the board: " ^ String.trim said)

@@ -71,16 +71,26 @@ let request ~verb ~root ~repo (s : Schematic.t) (c : Schematic.config) =
       ("project", `Assoc [ ("name", `String s.name); ("root", `String root); ("repo", `String repo); ("package", `String s.package) ]);
       ("schematic", s.raw); ("config", c.raw_config) ]
 
+(* A pack answers with JSON on its output stream, and one that ended badly may have answered all the same, so what
+   it printed is read here whichever way it ended. *)
+let printed_by (r : (Proc.output, Proc.failure) result) : Proc.output =
+  match r with Ok printed -> printed | Error (f : Proc.failure) -> f.printed
+
+(* How it ended, in words, for a pack that did not end well: what the answer is judged against when it holds no answer. *)
+let badly (r : (Proc.output, Proc.failure) result) : string option =
+  match r with Ok _ -> None | Error f -> Some (Proc.failure_line f)
+
 let call pack ~verb req =
   match pack.command with
   | [] -> Error "the pack has no command"
   | prog :: args -> (
-      let r = Proc.run ~stdin:(Jx.to_line req ^ "\n") prog (args @ [ verb ]) in
-      let last_err () = match List.rev (String.split_on_char '\n' (String.trim r.err)) with l :: _ -> l | [] -> "" in
-      match Jx.parse r.out with
-      | Error _ -> Error (Printf.sprintf "pack %s %s: exit %d, no JSON answer. %s" pack.name verb r.code (last_err ()))
+      let answered = Proc.run ~stdin:(Jx.to_line req ^ "\n") prog (args @ [ verb ]) in
+      let badly = badly answered in
+      let said = Option.value badly ~default:"" in
+      match Jx.parse (printed_by answered).Proc.out with
+      | Error _ -> Error (Printf.sprintf "pack %s %s: no JSON answer. %s" pack.name verb said)
       | Ok j -> (
           match Jx.str_opt j "error" with
           | Some e -> Error (Printf.sprintf "pack %s %s: %s" pack.name verb e)
-          | None when r.code <> 0 -> Error (Printf.sprintf "pack %s %s: exit %d. %s" pack.name verb r.code (last_err ()))
+          | None when Option.is_some badly -> Error (Printf.sprintf "pack %s %s: %s" pack.name verb said)
           | None -> Ok j))

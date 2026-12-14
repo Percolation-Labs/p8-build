@@ -16,7 +16,8 @@ let progress_args w (flashes : Flash_types.flash list) ~note =
 
 let flash (p : Project.t) w ~note =
   let flashes = Result.value (Board.latest_flashes p.repo ~project:p.schematic.name) ~default:[] in
-  ignore (Proc.run (Filename.concat p.repo "p8") (progress_args w flashes ~note))
+  (* A beat is a sign and nothing else: a flash that could not be given changes nothing the caller can do about it. *)
+  match Proc.run (Filename.concat p.repo "p8") (progress_args w flashes ~note) with Ok _ | Error _ -> ()
 
 let rec beat p w ~note ~parent =
   Unix.sleepf every_secs;

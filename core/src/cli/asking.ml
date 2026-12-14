@@ -63,9 +63,11 @@ let message (a : ask) (body, say) = { Board.author = a.agent; body; say }
 let state_file (tool : string) (words : string list) ~parent ~files ~event =
   let changed = List.map (fun (path, blob) -> path ^ "=" ^ blob) files in
   let args = ("state-file" :: Option.fold ~none:[] ~some:(fun c -> [ "--parent"; c ]) parent) @ ("--changed" :: changed) in
-  let r = Proc.run ~stdin:event tool (words @ args) in
   let named = String.concat " " (tool :: words) in
-  if r.code = 0 then Ok r.out else Error (sprintf "%s state-file could not write the board's state.json: %s" named (String.trim r.err))
+  match Proc.run ~stdin:event tool (words @ args) with
+  | Ok printed -> Ok printed.Proc.out
+  | Error (f : Proc.failure) ->
+      Error (sprintf "%s state-file could not write the board's state.json: %s" named (String.trim f.printed.Proc.err))
 
 let follow (p : Project.t) (a : ask) =
   match a.state_by with

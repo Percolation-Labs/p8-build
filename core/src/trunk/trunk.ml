@@ -32,7 +32,8 @@ let trailers message =
 (* Git bisect run ends with 0 only when it found the first bad commit, and then refs/bisect/bad holds it. While
    the search is undecided the code is not 0 and the ref still points at the earliest commit known to be bad. The
    words of the report are never read: Git 2.56 changed them, and they go to another stream on another version. *)
-let bad_commit dir (ran : Proc.result) = if ran.code = 0 then Git.resolve dir "refs/bisect/bad" else Ok None
+let bad_commit dir (ran : (Proc.output, Proc.failure) Stdlib.result) =
+  match ran with Ok _ -> Git.resolve dir "refs/bisect/bad" | Error _ -> Ok None
 
 let short s = if String.length s > 8 then String.sub s 0 8 else s
 let shorts l = String.concat " " (List.map short l)
@@ -98,7 +99,15 @@ let culprit dir sha =
   let card, agent = trailers message in
   Ok { commit = sha; subject = List.hd (String.split_on_char '\n' message); card; agent }
 
-let gate_at command = (Proc.run (List.hd command) (List.tl command)).code
+(* The gate is read by its status alone, so this is the one place that turns an ending back into a number, in the
+   words a shell uses: 128 and the signal for a signal, 127 for a program that could not be started. *)
+let gate_at command =
+  match Proc.run (List.hd command) (List.tl command) with
+  | Ok _ -> 0
+  | Error { Proc.ending = Proc.Exited code; _ } -> code
+  | Error { Proc.ending = Proc.Signalled signal; _ } -> 128 + signal
+  | Error { Proc.ending = Proc.Not_started _; _ } -> 127
+
 let last_line s = match List.rev (String.split_on_char '\n' (String.trim s)) with l :: _ -> l | [] -> "no output"
 
 (* The two ends the search rests on, each gated before a single step is taken. The head must fail, or there is
@@ -117,6 +126,12 @@ let ends work command ~good =
       | c when c = skip -> red "the gate cannot run at %s, the commit marked good"
       | _ -> red "the gate already fails at %s, the commit marked good, so the break is at or before it")
 
+(* A trace that names nobody can only repeat what Git said, so what the bisect printed is read here whichever way it
+   ended. The words are the whole of the help, and no commit, card or agent is ever named from them. *)
+let said_by (ran : (Proc.output, Proc.failure) Stdlib.result) =
+  let printed = match ran with Ok printed -> printed | Error (f : Proc.failure) -> f.printed in
+  printed.Proc.out ^ "\n" ^ printed.Proc.err
+
 (* Bisect between the two ends and report only what it proved. [TRK-1] *)
 let search (p : Project.t) work command ~head ~good =
   let* _ = Git.read work [ "bisect"; "start"; head; good ] in
@@ -126,24 +141,24 @@ let search (p : Project.t) work command ~head ~good =
   | Some sha -> Ok (match culprit p.repo sha with Ok c -> Found c | Error why -> Unreadable { commit = sha; why })
   | None ->
       let* log = Git.read work [ "bisect"; "log" ] in
-      Ok (match skipped_commits log with [] -> Lost (last_line (ran.out ^ "\n" ^ ran.err)) | left -> Undecided left)
+      Ok (match skipped_commits log with [] -> Lost (last_line (said_by ran)) | left -> Undecided left)
 
 (* Bisect in a spare worktree, so no file of the shared directory is touched. *)
 let bisect (p : Project.t) ~head ~good ~gate =
   let work = Filename.temp_file "p8-trace-" "" in
   Sys.remove work;
-  let added = Git.git p.repo [ "worktree"; "add"; "-q"; "--detach"; work; head ] in
-  if added.code <> 0 then Ok (Lost ("could not make a worktree: " ^ String.trim added.err))
-  else
-    let inside = if p.root = p.repo then work else Filename.concat work (String.sub p.root (String.length p.repo + 1) (String.length p.root - String.length p.repo - 1)) in
-    let command = gate inside in
-    let finish () =
-      ignore (Git.git work [ "bisect"; "reset" ]);
-      ignore (Git.git p.repo [ "worktree"; "remove"; "--force"; work ])
-    in
-    Fun.protect ~finally:finish (fun () ->
-        let* ended = ends work command ~good in
-        match ended with Some t -> Ok t | None -> search p work command ~head ~good)
+  match Git.git p.repo [ "worktree"; "add"; "-q"; "--detach"; work; head ] with
+  | Error f -> Ok (Lost ("could not make a worktree: " ^ Proc.failure_line f))
+  | Ok _ ->
+      let inside = if p.root = p.repo then work else Filename.concat work (String.sub p.root (String.length p.repo + 1) (String.length p.root - String.length p.repo - 1)) in
+      let command = gate inside in
+      let finish () =
+        ignore (Git.git work [ "bisect"; "reset" ]);
+        ignore (Git.git p.repo [ "worktree"; "remove"; "--force"; work ])
+      in
+      Fun.protect ~finally:finish (fun () ->
+          let* ended = ends work command ~good in
+          match ended with Some t -> Ok t | None -> search p work command ~head ~good)
 
 let traced p ~head ~good ~ready ~gate =
   match ready () with Some why -> Ok (Cannot_gate why) | None -> bisect p ~head ~good ~gate
@@ -171,8 +186,9 @@ let find (p : Project.t) ~broke ~ready ~gate =
         Ok { head; good; covered = int_of_string_opt (String.trim count); broke; trace }
 
 let plumb dir ?stdin args =
-  let r = Proc.run ?stdin "git" ([ "-C"; dir; "-c"; "user.name=p8"; "-c"; "user.email=p8@p8.local" ] @ args) in
-  if r.code = 0 then Ok (String.trim r.out) else Error (String.trim r.err)
+  match Proc.run ?stdin "git" ([ "-C"; dir; "-c"; "user.name=p8"; "-c"; "user.email=p8@p8.local" ] @ args) with
+  | Ok printed -> Ok (String.trim printed.Proc.out)
+  | Error (f : Proc.failure) -> Error (String.trim f.printed.Proc.err)
 
 let mark (p : Project.t) event =
   let commit = Jx.str event "commit" and broke = Jx.bool ~default:true event "broke" in

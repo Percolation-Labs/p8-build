@@ -36,8 +36,9 @@ val parse_event : string -> (event, string) result
 (** Every read below that can fail returns a result: an error says which git command failed in which folder and what
     Git said, so a history Git could not read never looks like an empty one. *)
 
-val git : string -> string list -> Proc.result
-(** Run git in a folder. *)
+val git : string -> string list -> (Proc.output, Proc.failure) result
+(** Run git in a folder. What Git printed is in the [Ok]; a Git that failed is the [Error], carrying its own words in
+    {!Proc.failure.printed} for the few reads that mean to quote a Git that failed. *)
 
 val read : string -> string list -> (string, string) result
 (** Run git in a folder and give what it printed; any exit but 0 is an error. *)

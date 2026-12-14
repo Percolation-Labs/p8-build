@@ -62,8 +62,10 @@ let unread_line ((e : Git.event), why) =
   Printf.sprintf "%s unread: a message on the board is not an Event, so it cannot be handed over: %s" (clock e.t) (one_line why)
 
 let raw ?stdin w args =
-  let r = Proc.run ?stdin "git" ("-C" :: w.project.repo :: args) in
-  if r.code = 0 then Ok r.out else Error (String.trim (if r.err = "" then "git " ^ List.hd args ^ " failed" else r.err))
+  match Proc.run ?stdin "git" ("-C" :: w.project.repo :: args) with
+  | Ok printed -> Ok printed.Proc.out
+  | Error (f : Proc.failure) ->
+      Error (String.trim (if f.printed.Proc.err = "" then "git " ^ List.hd args ^ " failed" else f.printed.Proc.err))
 
 let git ?stdin w args = Result.map String.trim (raw ?stdin w args)
 

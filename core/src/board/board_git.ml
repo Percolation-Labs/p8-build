@@ -7,14 +7,13 @@ let signal_remote = "refs/remotes/origin/p8-now"
 (* How Git spells no object: the old value of a ref that must not exist yet, and a side of a diff that is absent. *)
 let zero = String.make 40 '0'
 let nothing (hash : string) : string option = if hash = zero then None else Some hash
-let git (dir : string) (args : string list) : Proc.result = Proc.run "git" ("-C" :: dir :: args)
+let git (dir : string) (args : string list) : (Proc.output, Proc.failure) result = Proc.run "git" ("-C" :: dir :: args)
 
-let failed (args : string list) (r : Proc.result) : string =
-  Printf.sprintf "git %s: exit %d: %s" (String.concat " " args) r.code (String.trim r.err)
+let failed (args : string list) (f : Proc.failure) : string =
+  Printf.sprintf "git %s: %s: %s" (String.concat " " args) (Proc.ending_line f.ending) (String.trim f.printed.Proc.err)
 
 let answer (dir : string) (args : string list) : (string, string) result =
-  let r = git dir args in
-  if r.code = 0 then Ok r.out else Error (failed args r)
+  match git dir args with Ok printed -> Ok printed.Proc.out | Error f -> Error (failed args f)
 
 let says (text : string) (sub : string) : bool =
   let n = String.length sub in
@@ -23,10 +22,10 @@ let says (text : string) (sub : string) : bool =
 
 (* A question Git answers with exit 0 for yes and a silent exit 1 for no; anything else is a Git that failed. *)
 let asked (dir : string) (args : string list) : (string option, string) result =
-  let r = git dir args in
-  if r.code = 0 then Ok (Some (String.trim r.out))
-  else if r.code = 1 && String.trim r.err = "" then Ok None
-  else Error (failed args r)
+  match git dir args with
+  | Ok printed -> Ok (Some (String.trim printed.Proc.out))
+  | Error { Proc.ending = Proc.Exited 1; printed; _ } when String.trim printed.Proc.err = "" -> Ok None
+  | Error f -> Error (failed args f)
 
 (* An object of one kind, as the reader gives it; another kind, or none, is an error naming what was asked. *)
 let of_kind (dir : string) (kind : Board_loose.kind) (name : string) : (Board_store.obj, string) result =
@@ -99,10 +98,10 @@ type swap = Swapped | Lost
    lost. Any other refusal is a Git that failed. *)
 let swap (dir : string) (ref : string) ~(next : string) ~(was : string option) : (swap, string) result =
   let args = [ "update-ref"; ref; next; Option.value was ~default:zero ] in
-  let r = git dir args in
-  if r.code = 0 then Ok Swapped
-  else if List.exists (says r.err) [ "but expected"; "already exists"; ".lock': File exists"; "cannot lock ref" ] then Ok Lost
-  else Error (failed args r)
+  match git dir args with
+  | Ok _ -> Ok Swapped
+  | Error (f : Proc.failure) when List.exists (says f.printed.Proc.err) [ "but expected"; "already exists"; ".lock': File exists"; "cannot lock ref" ] -> Ok Lost
+  | Error f -> Error (failed args f)
 
 type stored = { author : string; message : string }
 
