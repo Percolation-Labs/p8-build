@@ -1,10 +1,39 @@
 {
  "agents": [
   {
+   "agent": "Gwen",
+   "card": "a-stopped-agent-is-quoted-in-its-own-words",
+   "claimed": 1797283099.407,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "watch",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.1,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "watch",
+    "types",
+    "tool-heliograph",
+    "tool-claim",
+    "tool-cli",
+    "tool-export",
+    "cli",
+    "site",
+    "process",
+    "skills"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "Toby",
    "card": "both-results-reach-the-trunk",
    "machine": 3.1,
-   "minutes_ago": 1.7,
+   "minutes_ago": 1.8,
    "minutes_in_hand": 0.4,
    "staffed": 61.5,
    "state": "finished",
@@ -24,25 +53,25 @@
   "fault line: the card stories-cost-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 3107 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 5 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 3013 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, in the module process, where card a-stopped-agent-is-quoted-in-its-own-words (Gwen) works, unclaimed for 3107 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 5 needs on .p8/schematic.json, in the module process, where card a-stopped-agent-is-quoted-in-its-own-words (Gwen) works, unclaimed for 3013 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1417 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1505 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
-  "fault line: 1 need on core/src/watch/watch.ml, in the module watch, which nobody holds, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
+  "fault line: 1 need on core/src/watch/watch.ml, in the module watch, where card a-stopped-agent-is-quoted-in-its-own-words (Gwen) works, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1227 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 1629 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 1389 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 3020 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, which nobody holds, unclaimed for 1663 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, which nobody holds, unclaimed for 1476 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 81 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, which nobody holds, unclaimed for 1629 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card a-stopped-agent-is-quoted-in-its-own-words (Gwen) works, unclaimed for 3020 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-stopped-agent-is-quoted-in-its-own-words (Gwen) works, unclaimed for 1663 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, where card a-stopped-agent-is-quoted-in-its-own-words (Gwen) works, unclaimed for 1476 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card a-stopped-agent-is-quoted-in-its-own-words (Gwen) works, unclaimed for 81 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card a-stopped-agent-is-quoted-in-its-own-words (Gwen) works, unclaimed for 1629 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 41 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, which nobody holds, unclaimed for 85 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1489 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1563 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 1651 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1358 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, where card a-stopped-agent-is-quoted-in-its-own-words (Gwen) works, unclaimed for 1358 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1675 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
@@ -52,7 +81,6 @@
  "open_cards": [
   "a-command-starts-few-gits",
   "a-module-draws-its-own-edges",
-  "a-stopped-agent-is-quoted-in-its-own-words",
   "commit-in-seconds",
   "contract-stories-at-put",
   "edges-have-kinds-in-the-facts",
@@ -88,7 +116,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1894.5,
+   "last_sign_minutes_ago": 1894.6,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -117,6 +145,19 @@
    "role": "builder",
    "started": 1797167042.154,
    "state": "finished"
+  },
+  {
+   "agent": "Gwen",
+   "aliases": [],
+   "at": null,
+   "cards": [
+    "a-stopped-agent-is-quoted-in-its-own-words"
+   ],
+   "last_sign_minutes_ago": 0.0,
+   "reason": null,
+   "role": null,
+   "started": null,
+   "state": "working"
   },
   {
    "agent": "Lin",
@@ -175,7 +216,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1665.0,
+   "last_sign_minutes_ago": 1665.1,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -188,7 +229,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1687.7,
+   "last_sign_minutes_ago": 1687.8,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -214,7 +255,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1513.1,
+   "last_sign_minutes_ago": 1513.2,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -227,7 +268,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1880.3,
+   "last_sign_minutes_ago": 1880.4,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -238,7 +279,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1405.8,
+   "last_sign_minutes_ago": 1405.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -275,7 +316,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1.7,
+   "last_sign_minutes_ago": 1.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -299,7 +340,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1845.5,
+   "last_sign_minutes_ago": 1845.6,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -312,7 +353,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1856.2,
+   "last_sign_minutes_ago": 1856.3,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -343,8 +384,9 @@
   "subject": "card: The stopped line gives the last words the agent itself said, and names finished work that waits to be closed"
  },
  "working": [
+  "Gwen",
   "Toby"
  ],
- "written": 1797283096.2,
- "written_at": "2026-12-14 21:18:16 UTC"
+ "written": 1797283099.4,
+ "written_at": "2026-12-14 21:18:19 UTC"
 }
