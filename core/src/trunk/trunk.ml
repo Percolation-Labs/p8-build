@@ -229,6 +229,8 @@ let verdict ~unread said (v : Trunk_objects.verdict) =
   | Unchecked _ -> Stage.fail line
   | Sound _ | No_board -> if unread then Stage.fail line else Stage.pass line
 
+let path ~git_dir ~project = List.fold_left Filename.concat git_dir [ "p8"; "facts"; project ^ ".trunk.json" ]
+
 let stage (c : Registry.context) earlier =
   let p = c.project in
   let gates = List.filter (fun (r : Stage.report) -> r.stage.gates) earlier in
@@ -236,7 +238,7 @@ let stage (c : Registry.context) earlier =
   let found = find p ~broke:(Stage.gate_failed gates <> []) ~ready:(gate_ready c) ~gate:(gate_command c) in
   let keep r =
     Stages.keep
-      (Db.trunk_path ~git_dir:p.git_dir ~project:p.schematic.name)
+      (path ~git_dir:p.git_dir ~project:p.schematic.name)
       (to_json ~project:p.schematic.name ~t:(Unix.gettimeofday ()) r)
   in
   Result.iter keep found;

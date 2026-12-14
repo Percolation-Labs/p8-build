@@ -91,18 +91,6 @@
    "files": []
   },
   {
-   "id": "db",
-   "name": "Facts",
-   "layer": "domain",
-   "tier": null,
-   "prefix": "DB",
-   "homes": [
-    "core/src/db",
-    "core/test/db"
-   ],
-   "files": []
-  },
-  {
    "id": "site",
    "name": "Site",
    "layer": "domain",
@@ -591,10 +579,6 @@
   ],
   [
    "cli",
-   "db"
-  ],
-  [
-   "cli",
    "project"
   ],
   [
@@ -627,18 +611,6 @@
   ],
   [
    "contract",
-   "stage"
-  ],
-  [
-   "db",
-   "git"
-  ],
-  [
-   "db",
-   "registry"
-  ],
-  [
-   "db",
    "stage"
   ],
   [
@@ -683,10 +655,6 @@
   ],
   [
    "site",
-   "db"
-  ],
-  [
-   "site",
    "git"
   ],
   [
@@ -724,10 +692,6 @@
   [
    "test",
    "stages"
-  ],
-  [
-   "trunk",
-   "db"
   ],
   [
    "trunk",
@@ -1060,6 +1024,10 @@
   [
    "contract",
    "proc"
+  ],
+  [
+   "site",
+   "trunk"
   ]
  ],
  "things": [
@@ -1391,11 +1359,6 @@
    "does": "read"
   },
   {
-   "from": "db",
-   "to": "type Event",
-   "does": "read"
-  },
-  {
    "from": "lease",
    "to": "type Event",
    "does": "read"
@@ -1481,11 +1444,6 @@
    "does": "read"
   },
   {
-   "from": "db",
-   "to": "ref p8-board",
-   "does": "read"
-  },
-  {
    "from": "site",
    "to": "ref p8-board",
    "does": "read"
@@ -1519,11 +1477,6 @@
    "from": "tool-sync",
    "to": "ref p8-now",
    "does": "write"
-  },
-  {
-   "from": "db",
-   "to": "ref p8-builds",
-   "does": "read"
   },
   {
    "from": "site",
@@ -2059,7 +2012,6 @@
    "title": "No build writes a file of facts: the site reads each card's times off the events itself",
    "surface": [
     "site",
-    "db",
     "trunk",
     "cli",
     "core",
