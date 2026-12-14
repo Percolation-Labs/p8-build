@@ -1,5 +1,6 @@
 (** Waits beside the repository for messages on the board and hands each over as it arrives. Who answers to
-    [coordinator] is also told of an open card that nobody took in time.
+    [coordinator] is also told of an agent that stopped with a card in hand, and of an open card that nobody took in
+    time.
 
     A message is a commit on [p8-board], so anyone who can push to origin can write one, from any machine. This asks
     origin where the board is, which is one small question, and fetches only when it moved. What has to
@@ -33,7 +34,11 @@ val look : ?now:float -> t -> (string -> unit) -> (int, string) result
     Event is handed to who answers to [coordinator] as one line that says why, so the fault of its writer is seen.
     The first look of a name that never listened here only marks the place to start from. A message counts as handed over once the function returned, so one that was cut off comes again.
 
-    After the messages, who answers to [coordinator] gets one line for each idle card that has been open for longer
+    After the messages, who answers to [coordinator] gets one line for each agent that gave no sign on its card for
+    longer than [flow.quiet_minutes] at [now], past any step it declared, with the last it said. It is told of once
+    for each silence. When this machine slept since the look before, every holder first gets those minutes again.
+
+    Then it gets one line for each idle card that has been open for longer
     than [flow.card_minutes] at [now], also at the first look and when the board did not move. A card is told of once
     for each time it became open, whoever starts the listener again, and telling writes nothing to the board. *)
 

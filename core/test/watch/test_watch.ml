@@ -149,10 +149,50 @@ let idle_wake_tests origin here phone =
      | Error why -> has "the card bad is not a Card" why && has "surface" why
      | Ok _ -> false)
 
+(* What p8 progress does on another machine: one file on the signal branch, overwritten, and no commit on the board. *)
+let flash dir t note =
+  let text = Printf.sprintf {|{"agent":"sup","card":"c","note":"%s","of":5,"step":4,"t":%d.0}|} note t in
+  Proc.write_file (dir ^ "/flash.json") text;
+  let blob = run dir [ "hash-object"; "-w"; "flash.json" ] in
+  run dir [ "read-tree"; "--empty" ] |> ignore;
+  run dir [ "update-index"; "--add"; "--cacheinfo"; "100644," ^ blob ^ ",shop/sup.json" ] |> ignore;
+  let made = run dir [ "commit-tree"; run dir [ "write-tree" ]; "-m"; "now" ] in
+  run dir [ "push"; "-q"; "-f"; "origin"; made ^ ":refs/heads/p8-now" ] |> ignore
+
+let stopped_tests origin here phone =
+  let start names = Result.get_ok (Watch.start (Result.get_ok (Project.load here)) ~names) in
+  let look ?(who = start "ida,coordinator") minute =
+    let heard = ref [] in
+    ignore (Result.get_ok (Watch.look ~now:(float_of_int (minute * 60) +. 1.) who (fun l -> heard := l :: !heard)));
+    !heard in
+  let held = [ ("c", {|{"id": "c", "module": "m", "owner": "sup", "status": "doing", "surface": ["c"], "title": "t"}|}) ] in
+  put phone 60 "claim" ~fields:{|"agent":"sup","card":"c"|} held;
+  let board () = run origin [ "rev-parse"; "p8-board" ] in
+  let before = board () in
+  check "WCH-16 an agent that gave no sign on its card past flow.quiet_minutes is told of to the coordinator once, and to no other listener"
+    (look 10 = [] && look ~who:(start "joe") 12 = [] && look ~who:(start "joe") 12 = []
+    && (match look 12 with [ l ] -> has "stopped: sup on the card c, with no sign for 11 minutes. It left no word why." l && has "p8 hand-back c" l | _ -> false)
+    && look 13 = [] && board () = before);
+  flash phone 1200 "the put broke the tool";
+  put phone 1210 "note" ~fields:{|"agent":"sup","to":"joe","text":"t"|} [];
+  let quiet = look 29 and told = look 32 in
+  check "WCH-17 with the silence comes the last thing the agent said of its work, and a flash that moved no board counts as a sign of it"
+    (quiet = [] && match told with [ l ] -> has "The last it said: step 4 of 5, the put broke the tool." l | _ -> false);
+  put phone 2400 "progress" ~fields:{|"agent":"sup","card":"c","step":4,"of":5,"note":"a long run","minutes":30|} [];
+  check "WCH-18 an agent is not told of as stopped while a step it declared still runs" (look 60 = [] && List.length (look 71) = 1);
+  put phone 4800 "claim" ~fields:{|"agent":"sup","card":"c"|} [];
+  let w = start "ida,coordinator" in
+  let awake = look ~who:w 81 in
+  let woke = look ~who:w 200 in
+  check "WCH-19 after a sleep of this machine every holder first gets its minutes again" (awake = [] && woke = []);
+  List.iter (fun m -> ignore (look ~who:w m)) [ 202; 204; 206; 208; 210 ];
+  check "WCH-19 and one that stays quiet after it is told of" (List.length (look ~who:w 212) = 1)
+
 let () =
   Unix.putenv "P8_OFFLINE" ""; (* the release sets it, and the origin of these tests is a folder *)
   wanted_tests ();
   clones wake_tests;
   idle_tests ();
   clones idle_wake_tests;
+  clones stopped_tests;
   finish ()
