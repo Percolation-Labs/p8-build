@@ -3,7 +3,7 @@ stops before it delivers leaves a card that reads as done and work nobody else h
 
 It is worked out when p8 status or p8 board is asked, and never kept in the state file: what it says of this clone is
 true of this clone only. A card is matched by its Card line and not by a hash, since a delivery by rebase and a follow
-make a commit again under another one."""
+make a commit again under another one. p8b watch tells the coordinator of the same cards, by the same rule in watch_undelivered.ml."""
 from __future__ import annotations
 
 import os, re

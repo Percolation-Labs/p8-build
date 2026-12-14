@@ -7,6 +7,7 @@ type t = {
   told : string;
   state_by : string list;
   mutable unsaid : string * Watch_idle.spell list;
+  mutable undelivered : string * Watch_undelivered.late list;  (** the done cards that origin's trunk lacks and that are not told of yet, likewise *)
   mutable hands : string * Watch_stopped.hand list;  (** the cards in hand whose holder is not told of as stopped, at the commit beside them *)
   mutable looked : float;  (** the last look, and when this machine last woke from a sleep that came between two *)
   mutable woke : float;
@@ -22,7 +23,7 @@ let start ?(state_by = []) (project : Project.t) ~names =
   match names with
   | me :: _ when List.for_all plain names ->
       let ref_ kind = Printf.sprintf "refs/p8/%s/%s/%s" kind project.schematic.name me in
-      Ok { project; names; me; mark = ref_ "watch"; told = ref_ "idle"; state_by; unsaid = ("", []); hands = ("", []); looked = 0.; woke = 0.; unknown = [] }
+      Ok { project; names; me; mark = ref_ "watch"; told = ref_ "idle"; state_by; unsaid = ("", []); undelivered = ("", []); hands = ("", []); looked = 0.; woke = 0.; unknown = [] }
   | _ -> Error "say who listens: --for <name>[,<name>...], in letters, digits, - and _"
 
 (* A message a person sends, as the global type Event has it: its kind, who wrote it, whom to and its words. *)
@@ -194,10 +195,12 @@ let idle_cards w now at hand =
 let fetch_flashes w =
   if shared w then Result.map ignore (git w [ "fetch"; "-q"; "--no-tags"; "origin"; "+refs/heads/p8-now*:refs/remotes/origin/p8-now*" ]) else Ok ()
 
-(* Asked for only when an agent that committed has stopped. An origin with no such trunk holds nobody's work. *)
+(* An origin with no such trunk holds nobody's work. *)
+let fetch_trunk w = if shared w then ignore (git w [ "fetch"; "-q"; "--no-tags"; "origin"; "+refs/heads/main:" ^ Watch_stopped.trunk ])
+
+(* Asked for only when an agent that committed has stopped. *)
 let landed w stopped =
-  let owing = List.exists (fun (h : Watch_stopped.hand) -> h.commits > 0) stopped in
-  if owing && shared w then ignore (git w [ "fetch"; "-q"; "--no-tags"; "origin"; "+refs/heads/main:" ^ Watch_stopped.trunk ]);
+  if List.exists (fun (h : Watch_stopped.hand) -> h.commits > 0) stopped then fetch_trunk w;
   Watch_stopped.landed w.project stopped
 
 (* After a sleep every agent of this machine is as quiet as the machine was, so each gets its minutes again. *)
@@ -222,6 +225,31 @@ let stopped_agents w now at hand =
   let* _ = if stopped = [] then Ok "" else remember w (List.map (fun (h : Watch_stopped.hand) -> (key h, h.last)) stopped) in
   Ok (List.length stopped)
 
+(* Judged by the trunk as this clone last saw it when the board moved, and by origin's own before anybody is told. *)
+let undelivered_cards w now at hand =
+  let key (l : Watch_undelivered.late) = "undelivered:" ^ l.card in
+  let lacking lates =
+    match if lates = [] then None else Watch_stopped.carried w.project with
+    | None -> []
+    | Some carried -> List.filter (fun (l : Watch_undelivered.late) -> not (List.mem l.card carried)) lates in
+  let read () =
+    let* all = cards w at in
+    let* events = Git.events_at w.project.repo ~project:w.project.schematic.name at in
+    let told = told w in
+    let fresh = List.filter (fun (l : Watch_undelivered.late) -> Jx.float_opt told (key l) <> Some l.closed) (Watch_undelivered.waiting events all) in
+    Ok (w.undelivered <- (at, lacking fresh))
+  in
+  let* () = if fst w.undelivered = at then Ok () else read () in
+  let limit = limit w in
+  if fst (Watch_undelivered.told ~now ~limit (snd w.undelivered)) <> [] then (
+    fetch_trunk w;
+    w.undelivered <- (at, lacking (snd w.undelivered)));
+  let due, later = Watch_undelivered.told ~now ~limit (snd w.undelivered) in
+  List.iter (fun l -> hand (one_line (Watch_undelivered.line ~now ~limit l))) due;
+  w.undelivered <- (at, later);
+  let* _ = if due = [] then Ok "" else remember w (List.map (fun (l : Watch_undelivered.late) -> (key l, l.closed)) due) in
+  Ok (List.length due)
+
 (* What was handed over counts, whatever could not be read after it. *)
 let after heard more = match more () with Ok n -> Ok (heard + n) | Error _ when heard > 0 -> Ok heard | Error why -> Error why
 
@@ -234,22 +262,8 @@ let look ?(now = Unix.gettimeofday ()) w hand =
       if not (List.mem "coordinator" w.names) then Ok heard
       else
         let* told = after heard (fun () -> stopped_agents w now at hand) in
+        let* told = after told (fun () -> undelivered_cards w now at hand) in
         after told (fun () -> idle_cards w now at hand))
-
-(* A machine that slept wakes with a connection nobody answers, and Git would wait on it for good. What a person set is kept. *)
-let give_up_dead_connections w =
-  let default name value = if Sys.getenv_opt name = None then Unix.putenv name value in
-  List.iter (fun (n, v) -> default n v) [ ("GIT_HTTP_LOW_SPEED_LIMIT", "1"); ("GIT_HTTP_LOW_SPEED_TIME", "30"); ("GIT_TERMINAL_PROMPT", "0") ];
-  if Sys.getenv_opt "GIT_SSH" = None && Result.is_error (git w [ "config"; "core.sshCommand" ]) then
-    default "GIT_SSH_COMMAND" "ssh -o BatchMode=yes -o ConnectTimeout=30 -o ServerAliveInterval=10 -o ServerAliveCountMax=3"
-
-(* Held for as long as this process lives, so two listeners never share out the messages of one name between them. *)
-let alone w =
-  let dir = Filename.concat w.project.git_dir "p8" in
-  Proc.mkdir_p dir;
-  let file = Filename.concat dir (Printf.sprintf "watch-%s-%s.lock" w.project.schematic.name w.me) in
-  let fd = Unix.openfile file [ Unix.O_RDWR; Unix.O_CREAT; Unix.O_CLOEXEC ] 0o644 in
-  match Unix.lockf fd Unix.F_TLOCK 0 with () -> true | exception Unix.Unix_error ((Unix.EAGAIN | Unix.EACCES), _, _) -> false
 
 let run w ~every ~once =
   let parent = Unix.getppid () in
@@ -263,8 +277,8 @@ let run w ~every ~once =
       | _ -> ());
       match found with Ok n when n > 0 && once -> 0 | _ -> Unix.sleepf every; go (Result.is_ok found)
   in
-  if alone w then begin
-    give_up_dead_connections w;
+  if Watch_process.alone w.project ~name:w.me then begin
+    Watch_process.give_up_dead_connections w.project;
     Printf.eprintf "p8b: listening for %s\n%!" (String.concat ", " w.names);
     go true
   end
