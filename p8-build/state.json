@@ -129,12 +129,12 @@
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 1257 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 2530 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1160 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
-  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, leased by Toby on card refusals-name-the-next-step, unclaimed for 808 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/check/__init__.py, leased by Toby on card refusals-name-the-next-step, unclaimed for 1210 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
+  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card refusals-name-the-next-step (Toby) works, unclaimed for 808 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1210 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 970 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
-  "fault line: 4 needs on tools/p8lib/claim/__init__.py, leased by Toby on card refusals-name-the-next-step, unclaimed for 2601 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia, Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 4 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 2601 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia, Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1244 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/committing.py, leased by Toby on card refusals-name-the-next-step, unclaimed for 1057 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1057 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1055 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1264 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1210 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
@@ -450,12 +450,12 @@
    "passed": true,
    "t": 1797252319.856567
   },
-  "commit": "bb9ef20f7382cacc5450949e40cf3ad98534c80a",
-  "subject": "card: p8 check writes to the board only for an agent at work, a commit keeps its writer's trailers, and a need, a folder, a missing dune and an old package each name what is so"
+  "commit": "e2ee07f6af4fa7e729ca45e5cb73bd82884b850d",
+  "subject": "tool-claim: a look writes nothing, a commit keeps its writer's trailers, and a refusal names the next step"
  },
  "working": [
   "Toby"
  ],
- "written": 1797257959.5,
- "written_at": "2026-12-14 14:19:19 UTC"
+ "written": 1797257960.5,
+ "written_at": "2026-12-14 14:19:20 UTC"
 }
