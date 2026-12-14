@@ -6,7 +6,7 @@
    "claimed": 1797209482.31,
    "last_sign_minutes_ago": 617.2,
    "machine": 0.4,
-   "minutes_in_hand": 683.2,
+   "minutes_in_hand": 683.3,
    "minutes_left": null,
    "module": "tool-sync",
    "note": "built and measured in a clone, patch ready; blocked: shared folder unreadable (KeyError modules), tool-claim in Otto's card",
@@ -25,9 +25,9 @@
    "agent": "Otto",
    "card": "a-module-draws-its-own-edges",
    "claimed": 1797209589.959,
-   "last_sign_minutes_ago": 667.3,
+   "last_sign_minutes_ago": 667.4,
    "machine": 0.0,
-   "minutes_in_hand": 681.4,
+   "minutes_in_hand": 681.5,
    "minutes_left": null,
    "module": "process",
    "note": "put broke the trunk tool: it reads .p8/schematic.json whole",
@@ -45,27 +45,7 @@
     "schematic",
     "tool"
    ],
-   "worked": 681.4
-  },
-  {
-   "agent": "Toby",
-   "card": "release-0-0-16",
-   "claimed": 1797250456.721,
-   "last_sign_minutes_ago": 0.0,
-   "machine": 0.2,
-   "minutes_in_hand": 0.3,
-   "minutes_left": null,
-   "module": "ci",
-   "note": "at work: p8 open",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "ci"
-   ],
-   "worked": 0.1
+   "worked": 681.5
   },
   {
    "agent": "Otto",
@@ -91,6 +71,16 @@
     "tool-claim"
    ],
    "worked": 674.5
+  },
+  {
+   "agent": "Toby",
+   "card": "release-0-0-16",
+   "machine": 0.2,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 0.3,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 0.1
   }
  ],
  "faults": [
@@ -278,7 +268,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1144.0,
+   "last_sign_minutes_ago": 1144.1,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -292,7 +282,7 @@
     "a-module-draws-its-own-edges",
     "shared-files-merge-by-entry"
    ],
-   "last_sign_minutes_ago": 667.3,
+   "last_sign_minutes_ago": 667.4,
    "reason": null,
    "role": null,
    "started": null,
@@ -378,9 +368,7 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [
-    "release-0-0-16"
-   ],
+   "cards": [],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
@@ -451,6 +439,6 @@
  "working": [
   "Toby"
  ],
- "written": 1797250476.9,
- "written_at": "2026-12-14 12:14:36 UTC"
+ "written": 1797250477.4,
+ "written_at": "2026-12-14 12:14:37 UTC"
 }
