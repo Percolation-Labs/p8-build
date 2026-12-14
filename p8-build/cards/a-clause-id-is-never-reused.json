@@ -1,6 +1,9 @@
 {
  "accept": "a commit carrying Clause: TRK-6 with new text, while TRK-6 is live, is refused and names the commit that introduced it; the same commit with Supersedes: TRK-6 is taken",
- "contract": [],
+ "contract": [
+  "tool-claim",
+  "tool-clauses"
+ ],
  "files": [
   "tests/tool-claim/test_commit_story.py",
   "tools/p8lib/claim/committing.py",
