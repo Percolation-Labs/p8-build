@@ -4,7 +4,7 @@
    "agent": "Esk",
    "card": "the-tool-judges-its-own-modules",
    "machine": 2.7,
-   "minutes_ago": 2.5,
+   "minutes_ago": 2.6,
    "minutes_in_hand": 21.7,
    "staffed": 2884.3,
    "state": "finished",
@@ -41,7 +41,6 @@
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1337 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/git/git.ml, in the module git, which nobody holds, unclaimed for 19 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/src/git/git.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1426 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
-  "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 1596 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
   "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 1596 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 2869 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, which nobody holds, unclaimed for 1499 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
@@ -66,7 +65,7 @@
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 2937 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 50,
+  "count": 49,
   "oldest_minutes": 3028.0
  },
  "open_unheld": [
@@ -94,7 +93,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1814.9,
+   "last_sign_minutes_ago": 1815.0,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -157,7 +156,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1865.6,
+   "last_sign_minutes_ago": 1865.7,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -220,7 +219,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1841.7,
+   "last_sign_minutes_ago": 1841.8,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -257,7 +256,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1326.2,
+   "last_sign_minutes_ago": 1326.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -331,7 +330,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1776.6,
+   "last_sign_minutes_ago": 1776.7,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -377,6 +376,6 @@
  "working": [
   "Toby"
  ],
- "written": 1797278319.9,
- "written_at": "2026-12-14 19:58:39 UTC"
+ "written": 1797278322.0,
+ "written_at": "2026-12-14 19:58:42 UTC"
 }
