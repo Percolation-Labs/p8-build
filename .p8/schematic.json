@@ -1866,6 +1866,20 @@
     "tool-stories"
    ],
    "accept": "p8 status prints the same lines before and after on a copy of this board at several moments, on a Mac with no built core too, and no Python decides the state of an agent"
+  },
+  {
+   "id": "the-installed-p8b-answers-questions",
+   "module": "tool-check",
+   "title": "A question of a tool with no core is answered by the installed p8b when it knows it",
+   "surface": [
+    "tool-check",
+    "tool-gitio",
+    "tool-claim",
+    "tool-export",
+    "tool-stories",
+    "process"
+   ],
+   "accept": "with no built core and a release installed, p8 status answers through the installed p8b, and no lease is decided by it"
   }
  ]
 }
