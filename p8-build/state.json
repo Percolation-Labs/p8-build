@@ -52,28 +52,6 @@
    "worked": 2.4
   },
   {
-   "agent": "Toby",
-   "card": "release-0-0-21",
-   "claimed": 1797290132.609,
-   "doing": "p8 open",
-   "last_sign_minutes_ago": 0.0,
-   "last_words": null,
-   "machine": 0.1,
-   "minutes_in_hand": 0.4,
-   "minutes_left": null,
-   "module": "ci",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "ci"
-   ],
-   "worked": 0.3
-  },
-  {
    "agent": "Kit",
    "card": "the-trunks-tool-needs-no-link",
    "machine": 1.1,
@@ -82,12 +60,22 @@
    "staffed": 0.1,
    "state": "finished",
    "worked": 27.8
+  },
+  {
+   "agent": "Toby",
+   "card": "release-0-0-21",
+   "machine": 0.1,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 0.4,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 0.3
   }
  ],
  "faults": [
   "fault line: the trunk commit 3a8b476d carries Card: a-scenario-cuts-cards-and-counts-rework and the record holds no event of it, so it was made outside p8 commit or by one stopped before it was recorded. Its holder verifies it so the record holds it: p8 verify --agent Nim",
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 54 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 30 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 31 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 1 need on .p8/rules.json, in the module process, where card one-home-for-who-waits (Remy) works, unclaimed for 3225 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 5 needs on .p8/schematic.json, in the module process, where card one-home-for-who-waits (Remy) works, unclaimed for 3130 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1534 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
@@ -327,7 +315,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1523.5,
+   "last_sign_minutes_ago": 1523.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -363,9 +351,7 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [
-    "release-0-0-21"
-   ],
+   "cards": [],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
@@ -437,6 +423,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797290158.8,
- "written_at": "2026-12-14 23:15:58 UTC"
+ "written": 1797290159.2,
+ "written_at": "2026-12-14 23:15:59 UTC"
 }
