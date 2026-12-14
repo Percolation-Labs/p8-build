@@ -13,6 +13,7 @@ def test_settings_are_enforced(tmp_path):
     With BLD-21: testing.local_budget_secs weighs a commit's own run; a delivery, which owes its whole backlog's tests, is weighed story by story only.
     With BLD-22: a commit over the budget is weighed against what the same owed stories cost before it, and a refusal names each story that grew.
     With VFY-4: under verify.mode surface a commit runs only the tests of the modules it touched, a delivery those of their users one arrow away too, and none twice on the same content.
+    With VFY-16: a verdict from a newer tool is read, and a field this tool does not know is passed over.
     With VFY-9: a delivery owes the users' stories only of the modules whose face the change moved."""
     a = designed(tmp_path, origin=True)  # the first push creates main and is allowed
     assert "delivery.pull_requests = true" in p8(a, "settings")
@@ -28,6 +29,10 @@ def test_settings_are_enforced(tmp_path):
     r = subprocess.run(["git", "push", "origin", "main"], cwd=a, capture_output=True, text=True)
     assert r.returncode != 0 and "pull request" in r.stderr
     pr = ("pr", "more", "--title", "ADR: more", "--body")
+    assert "--body takes the file" in run(a, *pr, "## Context\n" + "words " * 99).stderr  # the text itself, where its file is meant
+    ask = "import sys; sys.path.insert(0, %r); from p8lib.delivery.verifying import verdict_of; " % os.path.dirname(P8)  # VFY-16: from a newer tool
+    ask += "print(verdict_of('{\"failure\": null, \"detail\": \"\", \"secs\": 2.5, \"summary\": \"28 passed\", \"of_a_newer_p8\": 1}').summary)"
+    assert subprocess.run([sys.executable, "-c", ask], cwd=a, capture_output=True, text=True, env=ENV).stdout == "28 passed\n"
     assert "Consequences" in run(a, *pr, adr(tmp_path, "")).stderr  # a section left empty
     assert "not been verified" in run(a, *pr, adr(tmp_path)).stderr
     assert "1 test files run: 1 passed" in p8(a, "verify")  # VFY-4: the README is the project module's, so its test is owed

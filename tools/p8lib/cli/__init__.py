@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse, os, signal, sys
 from typing import Callable, TextIO
 
-from p8lib.gitio import Args, Json, REMOTE, tip
+from p8lib.gitio import Args, ENTRY, Json, REMOTE, tip
 from p8lib.settings import cmd_set, cmd_settings
 from p8lib.sync import cmd_sync, delivered, sync
 from p8lib.clauses import cmd_clauses
@@ -59,7 +59,7 @@ def board_commands() -> list[Command]:
         ("roadmap", cmd_roadmap, []),
         ("claim", cmd_claim, [("card", {}), A]),
         ("extend", cmd_extend, [("card", {}), ("module", {}), A, ("--why", {"required": True})]),
-        ("who", cmd_who, [("path", {})]),
+        ("who", cmd_who, [("paths", {"nargs": "+"})]),
         ("wait", cmd_wait, [("card", {}), ("things", {"nargs": "+"}), A, ("--look", {"action": "store_true"}), ("--every", {"type": float, "default": 2.0})]),
         ("delta", cmd_delta, [("--agent", {"default": None})]),
         ("need", cmd_need, [("path", {}), A, ("--why", {"required": True})]),
@@ -102,7 +102,8 @@ def trunk_commands() -> list[Command]:
         ("settings", cmd_settings, []),
         ("set", cmd_set, [("key", {}), ("value", {})]),
         ("guard", cmd_guard, []),
-        ("pr", cmd_pr, [("name", {}), ("--title", {"required": True}), ("--body", {"required": True})]),
+        ("pr", cmd_pr, [("name", {}), ("--title", {"required": True, "help": "the decision, starting with 'ADR: '"}),
+                        ("--body", {"required": True, "metavar": "FILE", "help": "the file that holds the description"})]),
     ]
 
 class QuietPipe:
@@ -136,9 +137,18 @@ class QuietPipe:
     def __getattr__(self, name: str) -> object:
         return getattr(self.out, name)
 
+def version() -> str:
+    """The version of this tool, from the file VERSION that a release and this repository both keep beside it."""
+    try:
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(ENTRY))), "VERSION")) as f:
+            return f.read().strip()
+    except OSError:
+        return "of no known version: no file VERSION is beside it"
+
 def parser() -> argparse.ArgumentParser:
     """Every command, with the options it takes and its docstring as its help."""
     p = argparse.ArgumentParser(prog="p8")
+    p.add_argument("--version", action="version", version="p8 " + version())
     sub = p.add_subparsers(dest="cmd", required=True)
     for name, fn, options in board_commands() + bus_commands() + trunk_commands():
         doc = " ".join((fn.__doc__ or "").split())  # a command explains itself once, in its docstring

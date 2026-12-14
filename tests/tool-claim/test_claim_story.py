@@ -21,7 +21,8 @@ def test_delta_shows_where_every_changed_file_falls(tmp_path):
     r = run(a, "open", "store", "tests/orders/__init__.py", "--agent", "Ada")  # Bram's open file is his: the lease refuses it at once
     assert r.returncode == 3 and "occupied: the file tests/orders/__init__.py is held by Bram on card orders" in r.stdout and "Its lease runs out in" in r.stdout
     # HOLD-8: who and need answer as the open was answered, from the one lease decision
-    assert "leased by Bram on card orders until " in p8(a, "who", "tests/orders/__init__.py")
+    both = p8(a, "who", "tests/orders/__init__.py", "notes.txt").splitlines()  # one line for each path, in the order asked
+    assert "leased by Bram on card orders until " in both[0] and both[1].startswith("notes.txt: a hole") and p8(a, "--version").startswith("p8 0.")
     assert "tests/orders/__init__.py is leased by Bram on card orders" in p8(a, "need", "tests/orders/__init__.py", "--agent", "Ada", "--why", "a word")
     r = run(a, "extend", "store", "demo/api/x.py", "--agent", "Ada", "--why", "a path is not a module")
     assert r.returncode == 1 and "takes a module, never a path" in r.stderr  # SRF-9
