@@ -85,16 +85,16 @@ What is true of the code, with no judgement. The pack reports. The core judges, 
 `files` has one entry for each source file under `<project>/<package>/`:
 
 - `module` is the id of the schematic module the file belongs to, or `null` for a file of the package that lies in no module.
-- `imports` has one entry for each import, in the order of the source. `name` is the imported name as written. `target` is the module of this project the import lands in, or `null` when it lands outside the package. `interface` says whether the import goes through the interface of `target`. `fake` says whether it brings in a fake.
+- `imports` has one entry for each import, in the order of the source. `name` is the imported name as written. `target` is the module of this project the import lands in, or `null` when it lands outside the project's own code. An import names a file, and the module it lands in is the module that owns that file: the dotted name is read from the project root when it begins with the package, and from the package folder when it begins with something the package holds, as the tool's own code under `tools/` does. `interface` says whether the import goes through the interface of `target`. `fake` says whether it brings in a fake.
 - `unparsed` is `null`, or one phrase saying why the pack could not read the file. Such a file has no imports and no functions.
 
 `tests` has one entry for each judged file that the language's test runner collects, wherever it sits, with the number of tests in it. The pack does not say which module a test gates. The core reads that from the schematic: the module whose home folder the file sits in, or else the module that lists it.
 
 `texts` has one entry for each judged text file of the project, whatever it holds, with its number of lines. A file that is not text has no entry.
 
-`paths`, `tests` and `texts` are drawn from one set of files: the files the project's own tool judges in its check. The Python pack asks `tools/p8lib` for that set and builds none of its own, so `p8b check` and `p8 check` cannot judge different files. A folder below the root with a `.p8/schematic.json` of its own is another project, and its files are left out. `core/test/contract/equivalence.sh` runs with the core's tests and fails when the two verdicts differ.
+`paths`, `tests` and `texts` are drawn from one set of files: the files the project's own tool judges in its check. The Python pack asks `tools/p8lib` for that set and builds none of its own, so `p8b check` and `p8 check` cannot judge different files. It asks the same tool for the module of a file and for the module and the interface of each import, so neither can one import be resolved two ways. A folder below the root with a `.p8/schematic.json` of its own is another project, and its files are left out. `core/test/contract/equivalence.sh` runs with the core's tests and fails when the two verdicts differ.
 
-`functions` has one entry for each function or method in the source files: `untyped` names the parameters that carry no type (empty when all do; a receiver such as `self` is not a parameter), `return_typed` says whether the return is typed, `lines` is the length from the first line of the definition to the last, and `branches` counts the places where control can go more than one way.
+`functions` has one entry for each function or method of the judged files, the package's Python and the project's OCaml alike: `untyped` names the parameters that carry no type (empty when all do; a receiver such as `self` is not a parameter), `return_typed` says whether the return is typed, `lines` is the length from the first line of the definition to the last, and `branches` counts the places where control can go more than one way. An OCaml function is a top-level binding, its types are the compiler's to judge, and so it is reported with no untyped parameter and a typed return.
 
 All five lists are always sent, empty when there is nothing to report. The core refuses facts that lack one, because a rule with no facts would pass everything.
 
@@ -104,7 +104,7 @@ From these facts the core finds:
 
 - a file that no module owns or that two own, and a schematic that gives files by a pattern,
 - an import across a missing arrow,
-- an import that reaches behind an interface,
+- an import that reaches behind an interface, unless it is made by a composition module, which wires implementations,
 - an import of a fake from built code,
 - more gating tests on a module than `config.testing.cap_per_surface`, counted over all its test files,
 - a text file longer than `config.quality.max_file_lines`, unless its kind is in `config.quality.uncapped_kinds`,
