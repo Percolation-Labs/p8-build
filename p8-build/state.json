@@ -20,7 +20,7 @@
    "surface": [
     "scenario"
    ],
-   "worked": 31.0
+   "worked": 31.1
   },
   {
    "agent": "Orla",
@@ -77,31 +77,6 @@
    "worked": 8.0
   },
   {
-   "agent": "Milo2",
-   "card": "the-dynamics-stage-goes",
-   "claimed": 1797288060.33,
-   "doing": null,
-   "last_sign_minutes_ago": 8.9,
-   "last_words": "Milo2: the dynamics removal is committed and verified as e8aad5a4, but its card the-dynamics-stage-goes cannot close. p8 done says: 'no module dynamics in the schematic, so it has no tests to run', because the board's copy of the card still has module dynamics, which the commit removed. The schematic draws the card under site now, but init-board takes over the surface only, not the module. I found no command that changes it, so I leave the card open and do not touch the board by hand. Your choice: a small fix in tools/p8lib/claim (reboxed takes the module from the drawing too), by me or by whoever holds tool-claim, or you close it. I cut the next cards under modules that stay.",
-   "machine": 0.1,
-   "minutes_in_hand": 11.7,
-   "minutes_left": null,
-   "module": "site",
-   "note": null,
-   "of": null,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": null,
-   "surface": [
-    "site",
-    "contracts",
-    "process",
-    "core"
-   ],
-   "worked": 11.6
-  },
-  {
    "agent": "Kit",
    "card": "the-trunks-tool-needs-no-link",
    "claimed": 1797288369.11,
@@ -109,7 +84,7 @@
    "last_sign_minutes_ago": 4.6,
    "last_words": null,
    "machine": 0.0,
-   "minutes_in_hand": 6.5,
+   "minutes_in_hand": 6.6,
    "minutes_left": null,
    "module": "tool",
    "note": "",
@@ -122,7 +97,17 @@
     "tool",
     "tool-gitio"
    ],
-   "worked": 6.5
+   "worked": 6.6
+  },
+  {
+   "agent": "Milo2",
+   "card": "the-dynamics-stage-goes",
+   "machine": 0.1,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 11.7,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 11.6
   },
   {
    "agent": "Toby",
@@ -137,7 +122,6 @@
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 31 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card the-dynamics-stage-goes has been in the hands of Milo2 for 11 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/rules.json, in the module process, where card nothing-is-left-of-the-removed-commands (Orla) works, unclaimed for 3201 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 5 needs on .p8/schematic.json, leased by Remy on card the-core-judges-the-whole-check, unclaimed for 3107 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1511 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
@@ -252,11 +236,11 @@
    "cards": [
     "the-dynamics-stage-goes"
    ],
-   "last_sign_minutes_ago": 8.9,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Ned",
@@ -452,7 +436,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1939.9,
+   "last_sign_minutes_ago": 1940.0,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -497,12 +481,11 @@
  },
  "working": [
   "Kit",
-  "Milo2",
   "Nim",
   "Orla",
   "Remy",
   "Toby"
  ],
- "written": 1797288761.7,
- "written_at": "2026-12-14 22:52:41 UTC"
+ "written": 1797288762.2,
+ "written_at": "2026-12-14 22:52:42 UTC"
 }
