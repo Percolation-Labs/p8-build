@@ -20,7 +20,7 @@
    "surface": [
     "scenario"
    ],
-   "worked": 53.2
+   "worked": 53.3
   },
   {
    "agent": "Remy",
@@ -30,7 +30,7 @@
    "last_sign_minutes_ago": 1.3,
    "last_words": "step 1 of 4, p8b answers who waits, and the commands ask it",
    "machine": 0.0,
-   "minutes_in_hand": 1.3,
+   "minutes_in_hand": 1.4,
    "minutes_left": null,
    "module": "watch",
    "note": "p8b answers who waits, and the commands ask it",
@@ -49,7 +49,7 @@
     "tool-stories",
     "process"
    ],
-   "worked": 1.3
+   "worked": 1.4
   },
   {
    "agent": "Kit",
@@ -59,7 +59,7 @@
    "last_sign_minutes_ago": 0.0,
    "last_words": "step 3 of 4, the Mac and the container at once on the final code, then every story, the put and the commit",
    "machine": 1.1,
-   "minutes_in_hand": 28.7,
+   "minutes_in_hand": 28.8,
    "minutes_left": null,
    "module": "tool",
    "note": "the Mac and the container at once on the final code, then every story, the put and the commit",
@@ -79,7 +79,7 @@
    "agent": "Toby",
    "card": "two-commits-never-share-an-index",
    "machine": 1.9,
-   "minutes_ago": 4.2,
+   "minutes_ago": 4.3,
    "minutes_in_hand": 6.4,
    "staffed": 0.1,
    "state": "finished",
@@ -108,7 +108,7 @@
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1606 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1680 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/verifying.py, in the module tool-delivery, which nobody holds, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by Remy. Take it: p8 take tools/p8lib/delivery/verifying.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, leased by Kit on card the-trunks-tool-needs-no-link, unclaimed for 1767 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, where card the-trunks-tool-needs-no-link (Kit) works, unclaimed for 1767 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, where card one-home-for-who-waits (Remy) works, unclaimed for 1474 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1792 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
@@ -241,7 +241,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1781.6,
+   "last_sign_minutes_ago": 1781.7,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -319,7 +319,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1996.9,
+   "last_sign_minutes_ago": 1997.0,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -367,7 +367,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 4.2,
+   "last_sign_minutes_ago": 4.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -391,7 +391,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1962.1,
+   "last_sign_minutes_ago": 1962.2,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -431,14 +431,14 @@
    "passed": true,
    "t": 1797289034.212332
   },
-  "commit": "7a1241e07811341e2e4cea88f0949e4acd61c5e1",
-  "subject": "process: the rule on the check asks for its exit code"
+  "commit": "10e426635db55f56cbea427cfb665f00e5ca7340",
+  "subject": "tool: the trunk's tool is found with no symbolic link, so a Mac and a container can run p8 on one folder at once"
  },
  "working": [
   "Kit",
   "Remy",
   "Toby"
  ],
- "written": 1797290093.8,
- "written_at": "2026-12-14 23:14:53 UTC"
+ "written": 1797290094.7,
+ "written_at": "2026-12-14 23:14:54 UTC"
 }
