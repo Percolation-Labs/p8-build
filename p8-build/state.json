@@ -30,7 +30,7 @@
    "last_sign_minutes_ago": 0.0,
    "last_words": "step 4 of 4, 36 of 36 stories pass; put and commit",
    "machine": 0.6,
-   "minutes_in_hand": 11.8,
+   "minutes_in_hand": 11.9,
    "minutes_left": null,
    "module": "tool-check",
    "note": "36 of 36 stories pass; put and commit",
@@ -47,7 +47,7 @@
     "tool-stories",
     "process"
    ],
-   "worked": 11.2
+   "worked": 11.3
   },
   {
    "agent": "Kit",
@@ -80,7 +80,7 @@
    "last_sign_minutes_ago": 0.6,
    "last_words": "Toby: the clone has followed, main is at 5711c287. Remy: .p8/schematic.json is yours again.",
    "machine": 0.0,
-   "minutes_in_hand": 3.0,
+   "minutes_in_hand": 3.1,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "",
@@ -93,17 +93,7 @@
     "tool-claim",
     "tool-record"
    ],
-   "worked": 3.0
-  },
-  {
-   "agent": "Milo2",
-   "card": "git-is-the-history",
-   "machine": 0.6,
-   "minutes_ago": 10.0,
-   "minutes_in_hand": 2.6,
-   "staffed": 0.0,
-   "state": "finished",
-   "worked": 2.1
+   "worked": 3.1
   },
   {
    "agent": "Orla",
@@ -140,8 +130,7 @@
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card p8-check-asks-the-core (Remy) works, unclaimed for 1672 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, leased by Kit on card the-trunks-tool-needs-no-link, unclaimed for 1760 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1467 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, where card p8-check-asks-the-core (Remy) works, unclaimed for 1784 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: verifying the trunk takes 107s of processor time, past the 90 of testing.local_budget_secs. Cut a card to make the tests faster."
+  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, where card p8-check-asks-the-core (Remy) works, unclaimed for 1784 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 28,
@@ -159,7 +148,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2003.5,
+   "last_sign_minutes_ago": 2003.6,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -226,19 +215,6 @@
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
-   "state": "finished"
-  },
-  {
-   "agent": "Milo2",
-   "aliases": [],
-   "at": null,
-   "cards": [
-    "git-is-the-history"
-   ],
-   "last_sign_minutes_ago": 3.2,
-   "reason": null,
-   "role": null,
-   "started": null,
    "state": "finished"
   },
   {
@@ -374,7 +350,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1514.8,
+   "last_sign_minutes_ago": 1514.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -450,7 +426,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1965.2,
+   "last_sign_minutes_ago": 1965.3,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -485,6 +461,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797289636.5,
- "written_at": "2026-12-14 23:07:16 UTC"
+ "written": 1797289637.7,
+ "written_at": "2026-12-14 23:07:17 UTC"
 }
