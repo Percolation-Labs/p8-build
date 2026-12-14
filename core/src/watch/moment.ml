@@ -29,6 +29,5 @@ let read (p : Project.t) ~at ~changed ~event ~worked =
   let* cards = in_folder p at changed "cards" Card_types.card_of_json in
   let* held = match at with None -> Ok [] | Some at -> Git.events_at p.repo ~project:p.schematic.name at in
   let* added = all Git.parse_event (Option.to_list event) in
-  let in_hand = List.exists (fun (c : Card_types.card) -> c.status = Doing && c.owner <> None) cards in
-  let* flashes = if in_hand then Board.latest_flashes p.repo ~project:p.schematic.name else Ok [] in
+  let* flashes = Board.latest_flashes p.repo ~project:p.schematic.name in
   Ok { project = p; now; at; changed; cards; events = held @ added; flashes; worked }

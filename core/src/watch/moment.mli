@@ -7,7 +7,7 @@ type t = {
   changed : (string * string) list;  (** files a commit not made yet changes, as path and blob, read on top of [at] *)
   cards : Card_types.card list;  (** every card, the parked ones too *)
   events : Git.event list;  (** the oldest first *)
-  flashes : Flash_types.flash list;  (** the latest of each agent, none read when no card is in hand *)
+  flashes : Flash_types.flash list;  (** the latest of each agent *)
   worked : (string * float) list;  (** by card, when its scratch space last changed on this machine *)
 }
 
