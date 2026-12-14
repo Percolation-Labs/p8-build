@@ -1,10 +1,19 @@
 {
  "accept": "Every generated Python file of the types has room under quality.max_file_lines for new cases, readers import p8lib.types.event as before, and the build fails on a part that is edited by hand or left over. Rebuilds generated-types-split-by-group (3160430c), lost with its clone.",
  "contract": [],
+ "handed_back": {
+  "by": "Lena",
+  "held_by": "Lena",
+  "note": "",
+  "of": 0,
+  "silent_minutes": 0.1,
+  "step": 0,
+  "why": "The plan changed: p8 gets simpler, not bigger. This card would add code (four more Python files and a group form in the type generator) and nothing was compiled, put or committed. tools/p8lib/types/event.py is at 295 of the 300 lines of quality.max_file_lines, so the card is wanted only when the Event type grows."
+ },
  "id": "the-event-types-are-split-by-group",
  "module": "types",
- "owner": "Lena",
- "status": "doing",
+ "owner": null,
+ "status": "open",
  "surface": [
   "types",
   "tool-stories"
