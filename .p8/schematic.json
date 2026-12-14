@@ -2216,6 +2216,16 @@
     "skills"
    ],
    "accept": "p8b watch and p8 status give the same last words of a stopped agent: its newest note, need, progress or flash, never a flash the tool wrote by itself, also one a 0.0.18 or 0.0.19 wrote. A command of the tool keeps the agent's own words in the flash. A stopped agent whose commit origin's trunk holds is told of as finished work that waits to be closed, with the command."
+  },
+  {
+   "id": "a-follow-takes-a-resolution",
+   "module": "tool-delivery",
+   "title": "A clone whose local commit disagrees with the trunk gets out with p8 follow alone, and loses nothing",
+   "surface": [
+    "tool-delivery",
+    "tool-cli"
+   ],
+   "accept": "In a story with two clones and an origin, p8 follow on a local commit the trunk disagrees with lays that commit out on the trunk in a space of its own and names one next command, p8 follow --resolved. The replayed commit carries the resolution with its author, time and trailers, and is verified before main moves. A commit the trunk already holds in another form is recognised, named and passed over. Main as it was is kept on a named local ref. Another agent of the clone is told who resolves and what still works. The story fails without the change."
   }
  ]
 }
