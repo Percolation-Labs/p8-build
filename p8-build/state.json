@@ -77,7 +77,7 @@
    "card": "the-guides-name-no-removed-command",
    "claimed": 1797287562.864,
    "doing": "p8 open",
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "last_words": null,
    "machine": 0.0,
    "minutes_in_hand": 0.4,
@@ -85,9 +85,9 @@
    "module": "skills",
    "note": "",
    "of": 0,
-   "reason": "the file README.md is held by Kit",
+   "reason": null,
    "staffed": 0.0,
-   "state": "blocked",
+   "state": "working",
    "step": 0,
    "surface": [
     "skills",
@@ -101,7 +101,7 @@
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 11 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card p8-runs-from-the-verified-trunk has been in the hands of Kit for 12 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 1 need on .p8/rules.json, in the module process, where card ivos-release-retry-is-taken-back (Milo2) works, unclaimed for 3182 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, leased by Orla on card the-guides-name-no-removed-command, unclaimed for 3182 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 5 needs on .p8/schematic.json, leased by Kit on card p8-runs-from-the-verified-trunk, unclaimed for 3087 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1492 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1580 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
@@ -289,11 +289,11 @@
    "cards": [
     "the-guides-name-no-removed-command"
    ],
-   "last_sign_minutes_ago": 0.1,
-   "reason": "the file README.md is held by Kit",
+   "last_sign_minutes_ago": 0.0,
+   "reason": null,
    "role": "builder",
    "started": 1797287165.998,
-   "state": "blocked"
+   "state": "working"
   },
   {
    "agent": "Pax",
@@ -400,7 +400,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1920.3,
+   "last_sign_minutes_ago": 1920.4,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -413,7 +413,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1931.0,
+   "last_sign_minutes_ago": 1931.1,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -447,8 +447,9 @@
   "Kit",
   "Milo2",
   "Nim",
+  "Orla",
   "Toby"
  ],
- "written": 1797287585.3,
- "written_at": "2026-12-14 22:33:05 UTC"
+ "written": 1797287586.3,
+ "written_at": "2026-12-14 22:33:06 UTC"
 }
