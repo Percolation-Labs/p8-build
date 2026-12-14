@@ -1,36 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Wren",
-   "card": "reading-output-means-handling-failure",
-   "claimed": 1797276863.693,
-   "last_sign_minutes_ago": 1.7,
-   "machine": 2.0,
-   "minutes_in_hand": 21.6,
-   "minutes_left": null,
-   "module": "proc",
-   "note": "verifying a commit",
-   "of": 6,
-   "reason": "its need on core/src/trunk/trunk.ml is unanswered",
-   "staffed": 2816.6,
-   "state": "working",
-   "step": 1,
-   "surface": [
-    "proc",
-    "git",
-    "board",
-    "watch",
-    "cli",
-    "pack",
-    "db",
-    "book",
-    "trunk",
-    "core",
-    "site"
-   ],
-   "worked": 19.6
-  },
-  {
    "agent": "Esk",
    "card": "the-tool-judges-its-own-modules",
    "claimed": 1797276867.544,
@@ -52,10 +22,19 @@
     "contract"
    ],
    "worked": 18.8
+  },
+  {
+   "agent": "Wren",
+   "card": "reading-output-means-handling-failure",
+   "machine": 2.0,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 21.6,
+   "staffed": 2816.6,
+   "state": "finished",
+   "worked": 19.6
   }
  ],
  "faults": [
-  "fault line: the card reading-output-means-handling-failure has been in the hands of Wren for 21 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-tool-judges-its-own-modules has been in the hands of Esk for 21 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-clause-id-is-never-reused is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-command-starts-few-gits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -75,10 +54,10 @@
   "fault line: 1 need on .p8/rules.json, in the module process, where card the-tool-judges-its-own-modules (Esk) works, unclaimed for 3025 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 4 needs on .p8/schematic.json, in the module process, where card the-tool-judges-its-own-modules (Esk) works, unclaimed for 2930 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1334 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
-  "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card reading-output-means-handling-failure (Wren) works, unclaimed for 1581 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
-  "fault line: 1 need on core/src/git/git.ml, in the module git, where card reading-output-means-handling-failure (Wren) works, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/src/git/git.ml --agent <you>",
+  "fault line: 1 need on core/src/cli/asking.ml, in the module cli, which nobody holds, unclaimed for 1581 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
+  "fault line: 1 need on core/src/git/git.ml, in the module git, which nobody holds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/src/git/git.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 1547 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
-  "fault line: 1 need on core/src/scenario, in the module core, where card reading-output-means-handling-failure (Wren) works, unclaimed for 1423 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
+  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1423 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, which nobody holds, unclaimed for 1459 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, which nobody holds, unclaimed for 1425 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 1593 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
@@ -103,8 +82,7 @@
   "fault line: 2 needs on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 2849 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1275 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1593 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 2934 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: 3 agents are working and this machine can serve 2. Every wall-clock figure is 3/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 2934 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 60,
@@ -385,11 +363,11 @@
    "cards": [
     "reading-output-means-handling-failure"
    ],
-   "last_sign_minutes_ago": 1.7,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Yan",
@@ -413,9 +391,8 @@
  },
  "working": [
   "Esk",
-  "Toby",
-  "Wren"
+  "Toby"
  ],
- "written": 1797278158.3,
+ "written": 1797278158.5,
  "written_at": "2026-12-14 19:55:58 UTC"
 }
