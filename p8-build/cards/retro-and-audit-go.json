@@ -1,6 +1,8 @@
 {
  "accept": "p8 retro and p8 audit are no commands, p8 export-board still counts the files committed outside a box, and a board with their events still reads",
- "contract": [],
+ "contract": [
+  "tool-export"
+ ],
  "files": [
   "tests/test_tool_story.py",
   "tests/tool-claim/test_claim_story.py",
