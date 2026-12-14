@@ -1,7 +1,8 @@
 {
  "accept": "two agents on two cards each add an edge from their own module at the same time, and neither waits for process; p8 check reads one schematic",
  "extended": [
-  "tool-gitio"
+  "tool-gitio",
+  "tool-jurisdiction"
  ],
  "id": "a-module-draws-its-own-edges",
  "module": "process",
@@ -11,7 +12,8 @@
   "process",
   "tool-check",
   "tool-claim",
-  "tool-gitio"
+  "tool-gitio",
+  "tool-jurisdiction"
  ],
  "title": "a card draws an edge from its own module without holding the whole schematic, so no card waits on whoever holds process for one or two edges"
 }
