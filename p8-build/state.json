@@ -1,5 +1,29 @@
 {
- "agents": [],
+ "agents": [
+  {
+   "agent": "Ivo",
+   "card": "a-release-nobody-tried-is-tried-again",
+   "claimed": 1797286559.178,
+   "doing": null,
+   "last_sign_minutes_ago": 0.0,
+   "last_words": null,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "ci",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.0,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "ci",
+    "tool-stories"
+   ],
+   "worked": 0.0
+  }
+ ],
  "faults": [
   "fault line: the card a-command-starts-few-gits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-module-draws-its-own-edges is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -36,12 +60,11 @@
  ],
  "needs_unclaimed": {
   "count": 26,
-  "oldest_minutes": 3165.2
+  "oldest_minutes": 3165.3
  },
  "open_cards": [
   "a-command-starts-few-gits",
   "a-module-draws-its-own-edges",
-  "a-release-nobody-tried-is-tried-again",
   "commit-in-seconds",
   "contract-stories-at-put",
   "edges-have-kinds-in-the-facts",
@@ -77,7 +100,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1952.2,
+   "last_sign_minutes_ago": 1952.3,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -88,7 +111,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1733.4,
+   "last_sign_minutes_ago": 1733.5,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -101,11 +124,24 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1976.4,
+   "last_sign_minutes_ago": 1976.5,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
    "state": "finished"
+  },
+  {
+   "agent": "Ivo",
+   "aliases": [],
+   "at": null,
+   "cards": [
+    "a-release-nobody-tried-is-tried-again"
+   ],
+   "last_sign_minutes_ago": 0.0,
+   "reason": null,
+   "role": null,
+   "started": null,
+   "state": "working"
   },
   {
    "agent": "Lin",
@@ -114,7 +150,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1968.8,
+   "last_sign_minutes_ago": 1968.9,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -127,7 +163,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2002.9,
+   "last_sign_minutes_ago": 2003.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -140,7 +176,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1803.9,
+   "last_sign_minutes_ago": 1804.0,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -151,7 +187,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1218.5,
+   "last_sign_minutes_ago": 1218.6,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -190,7 +226,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1979.0,
+   "last_sign_minutes_ago": 1979.1,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -240,7 +276,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1927.7,
+   "last_sign_minutes_ago": 1927.8,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -251,7 +287,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1742.8,
+   "last_sign_minutes_ago": 1742.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -264,7 +300,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 16.1,
+   "last_sign_minutes_ago": 16.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -275,7 +311,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1599.5,
+   "last_sign_minutes_ago": 1599.6,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -314,7 +350,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1895.3,
+   "last_sign_minutes_ago": 1895.4,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -331,7 +367,9 @@
   "commit": "276856a5841259d53f7548cc58257e5a228af561",
   "subject": "card: A published release that no runner tried says so and is tried again"
  },
- "working": [],
- "written": 1797286556.5,
- "written_at": "2026-12-14 22:15:56 UTC"
+ "working": [
+  "Ivo"
+ ],
+ "written": 1797286559.2,
+ "written_at": "2026-12-14 22:15:59 UTC"
 }
