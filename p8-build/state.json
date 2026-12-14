@@ -8,7 +8,7 @@
    "last_sign_minutes_ago": 0.2,
    "last_words": null,
    "machine": 0.0,
-   "minutes_in_hand": 1.1,
+   "minutes_in_hand": 1.2,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "",
@@ -20,7 +20,7 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 1.1
+   "worked": 1.2
   },
   {
    "agent": "Nim",
@@ -49,7 +49,7 @@
    "card": "choices-are-notes",
    "claimed": 1797288162.536,
    "doing": "p8 open",
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "last_words": null,
    "machine": 0.5,
    "minutes_in_hand": 1.1,
@@ -91,13 +91,13 @@
     "process",
     "core"
    ],
-   "worked": 2.6
+   "worked": 2.7
   },
   {
    "agent": "Kit",
    "card": "p8-runs-from-the-verified-trunk",
    "machine": 0.8,
-   "minutes_ago": 5.1,
+   "minutes_ago": 5.2,
    "minutes_in_hand": 18.2,
    "staffed": 0.1,
    "state": "finished",
@@ -107,7 +107,7 @@
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 22 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/rules.json, in the module process, where card the-dynamics-stage-goes (Milo2) works, unclaimed for 3193 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 5 needs on .p8/schematic.json, leased by Milo2 on card the-dynamics-stage-goes, unclaimed for 3098 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 5 needs on .p8/schematic.json, in the module process, where card the-dynamics-stage-goes (Milo2) works, unclaimed for 3098 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1502 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, where card the-dynamics-stage-goes (Milo2) works, unclaimed for 1591 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, which nobody holds, unclaimed for 139 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
@@ -142,7 +142,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1980.0,
+   "last_sign_minutes_ago": 1980.1,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -205,7 +205,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2030.7,
+   "last_sign_minutes_ago": 2030.8,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -294,7 +294,7 @@
    "cards": [
     "choices-are-notes"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -307,7 +307,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2006.8,
+   "last_sign_minutes_ago": 2006.9,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -344,7 +344,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1491.3,
+   "last_sign_minutes_ago": 1491.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -420,7 +420,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1941.7,
+   "last_sign_minutes_ago": 1941.8,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -447,8 +447,8 @@
    "passed": true,
    "t": 1797286869.768663
   },
-  "commit": "2ee04c23f16b3a4d9333f592ff83502153e95c3e",
-  "subject": "card: The command p8 decide goes, and a choice is a note"
+  "commit": "e8aad5a461d48d9045afb1983d78f43847ae414e",
+  "subject": "dynamics: the stage that checked declared sequences against the board goes"
  },
  "working": [
   "Milo2",
@@ -456,6 +456,6 @@
   "Orla",
   "Toby"
  ],
- "written": 1797288225.8,
- "written_at": "2026-12-14 22:43:45 UTC"
+ "written": 1797288227.8,
+ "written_at": "2026-12-14 22:43:47 UTC"
 }
