@@ -22,30 +22,6 @@
    "worked": 671.6
   },
   {
-   "agent": "Toby",
-   "card": "a-message-of-many-lines-arrives",
-   "claimed": 1797249667.759,
-   "last_sign_minutes_ago": 0.0,
-   "machine": 0.5,
-   "minutes_in_hand": 2.3,
-   "minutes_left": null,
-   "module": "watch",
-   "note": "at work: p8 open",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "watch",
-    "git",
-    "board",
-    "tool-record",
-    "tool-heliograph"
-   ],
-   "worked": 1.8
-  },
-  {
    "agent": "Otto",
    "card": "a-module-draws-its-own-edges",
    "claimed": 1797209589.959,
@@ -95,6 +71,16 @@
     "tool-claim"
    ],
    "worked": 663.3
+  },
+  {
+   "agent": "Toby",
+   "card": "a-message-of-many-lines-arrives",
+   "machine": 0.5,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 2.3,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 1.8
   }
  ],
  "faults": [
@@ -105,6 +91,7 @@
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 2657 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/config.json, in the module process, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1070 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on .p8/rules.json, in the module process, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 2552 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
@@ -134,8 +121,8 @@
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card shared-files-merge-by-entry (Otto) works, unclaimed for 1097 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card shared-files-merge-by-entry (Otto) works, unclaimed for 1102 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 1104 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/gitio/__init__.py, leased by Otto on card a-module-draws-its-own-edges, unclaimed for 2376 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, where card a-message-of-many-lines-arrives (Toby) works, unclaimed for 803 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/gitio/__init__.py, leased by Otto on card a-module-draws-its-own-edges, unclaimed for 2377 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 803 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, leased by Otto on card a-module-draws-its-own-edges, unclaimed for 1121 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, where card a-command-starts-few-gits (Nell) works, unclaimed for 2462 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
   "fault line: the card a-command-starts-few-gits is in the hands of Nell, with no sign from Nell for 606 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on.",
@@ -150,7 +137,8 @@
   "reading-output-means-handling-failure",
   "the-replay-fits-a-phone",
   "the-tool-judges-its-own-modules",
-  "the-trunk-stage-takes-seconds"
+  "the-trunk-stage-takes-seconds",
+  "trunk-reads-results"
  ],
  "processors": 10,
  "project": "p8-build",
@@ -364,9 +352,7 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [
-    "a-message-of-many-lines-arrives"
-   ],
+   "cards": [],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
@@ -437,6 +423,6 @@
  "working": [
   "Toby"
  ],
- "written": 1797249805.9,
- "written_at": "2026-12-14 12:03:25 UTC"
+ "written": 1797249806.2,
+ "written_at": "2026-12-14 12:03:26 UTC"
 }
