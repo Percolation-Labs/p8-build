@@ -1,7 +1,7 @@
 """The record: the board branch, its messages and its cards. One commit per message."""
 from __future__ import annotations
 
-import hashlib, inspect, json, os, sys, time
+import hashlib, inspect, json, os, sys, tempfile, time
 from typing import Callable
 
 from p8lib.gitio import BOARD, Json, OBJECTS, P8DIR, PROJECT, ZERO, blob_at, git, is_ancestor, line_from, new_commit, now, tip
@@ -152,7 +152,7 @@ def kept(name: str, at: str, keep: bool, read: Callable[[str], list[Json]]) -> l
         return list(had["rows"])
     rows: list[Json] = had["rows"] + read("%s..%s" % (had["at"], at)) if had["at"] and is_ancestor(had["at"], at) else read(at)
     if keep:
-        with open("%s.%d" % (path, os.getpid()), "w") as f:
+        with tempfile.NamedTemporaryFile("w", dir=os.path.dirname(path), delete=False) as f:  # no process id: two containers share them
             json.dump({"at": at, "rows": rows, "shape": made}, f)
         os.replace(f.name, path)
     return rows
