@@ -1,6 +1,9 @@
 {
  "accept": "with no built core and a release installed, p8 status answers through the installed p8b, and no lease is decided by it",
- "contract": [],
+ "contract": [
+  "tool-check",
+  "tool-claim"
+ ],
  "files": [
   "tests/test_tool_story.py",
   "tests/tool-claim/test_one_holder_story.py",
