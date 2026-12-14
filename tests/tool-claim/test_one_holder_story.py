@@ -8,6 +8,7 @@ from story_kit import ENV, P8, designed, git, more, p8, put, run, schematic, sta
 TAKEN = """
 import os, sys, time
 sys.path.insert(0, %r)
+from p8lib.claim import awake
 from p8lib.claim.holding import lease_term
 from p8lib.claim.parking import taken_over
 from p8lib.claim.signs import worked_here
@@ -18,6 +19,8 @@ from p8lib.jurisdiction import Hold
 later, copy = time.time() + lease_term() * 60 + 60, os.path.join(space("root"), "examples", "README.md")
 time.time = lambda: later
 def asked(): print(state()["agents"][0]["state"], taken_over("Ada", Hold("store", "root", "Cy", 0.0), later))
+asked()  # the machine slept the whole time: the time of day went on and the time awake did not
+was_up = awake.uptime(); awake.uptime = lambda: was_up + lease_term() * 60 + 60; os.unlink(awake.KEPT)  # from here on it was awake
 os.utime(space("root") + ".json", (0, 0))
 for folder, _, names in os.walk(space("root")):
     for name in ["."] + names: os.utime(os.path.join(folder, name), (0, 0))
@@ -55,7 +58,8 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     the one escape from the rule: a card whose holder gave no sign past the target is handed back and its modules are free,
     which with BACK-2 holds too for one that said what blocks it and then stopped. With HOLD-9, of two clones granted one
     file at once one wins at origin. With LEASE-2,
-    a lease runs out on silence alone, and work in the scratch space or a flash is not silence."""
+    a lease runs out on silence alone, and work in the scratch space or a flash is not silence. With LEASE-9, neither is
+    the time this machine slept."""
     a = designed(tmp_path, "store,orders")
     shop = os.path.join(a, "examples", "shop")
     p8(a, "init", shop, "--package", "shop", "--modules", "stock")
@@ -104,6 +108,7 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     p8(a, "open", "root", "examples/README.md", "--agent", "Cy")
     p8(a, "try", "root", "--agent", "Cy")
     took = subprocess.run([sys.executable, "-c", TAKEN], cwd=a, capture_output=True, text=True, env=ENV).stdout.splitlines()  # as it stands past the lease
+    assert took.pop(0) == "working False"  # LEASE-9: after a sleep past the term Cy holds on, and Ada, the first to ask, takes nothing
     assert took[:3] == ["True", "working False", "working False"]  # only the try is left, then a copy saved a minute before, then only a flash
     assert "took over an expired lease: its lease ran out: Cy was silent on it" in took[3] and took[-1] == "silent True"
     assert "root               open   -" in p8(a, "board")  # the card went back to the board

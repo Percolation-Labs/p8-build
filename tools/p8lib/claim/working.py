@@ -11,6 +11,7 @@ from p8lib.record import Card, all_cards
 from p8lib.sync import sync
 from p8lib.heliograph import beating, signal, signals
 from p8lib.delivery.scratch import ledger, space
+from p8lib.claim.awake import look
 from p8lib.claim.holding import lease_term
 
 WORK = ("open", "try", "drop", "put", "commit", "test")  # the commands that work on a card, and so renew its lease
@@ -122,6 +123,8 @@ def beat_for(a: Args) -> ContextManager[None]:
     """The sign this command gives before it runs, and the beat it keeps while it runs: none for a command of an
     agent that holds no card."""
     agent = str(getattr(a, "agent", None) or "")
+    if agent:
+        look()  # how the clocks stand now, so a sleep after this command is known for one
     found = signed(a, agent) if agent else None
     if found is None:
         return nullcontext()
