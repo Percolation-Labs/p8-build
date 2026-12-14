@@ -1,6 +1,27 @@
 {
  "agents": [
   {
+   "agent": "Nell",
+   "card": "a-command-starts-few-gits",
+   "claimed": 1797209482.31,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.4,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "tool-sync",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 617.3,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "tool-sync",
+    "tool-gitio"
+   ],
+   "worked": -0.4
+  },
+  {
    "agent": "Ula",
    "card": "stories-load-the-tool-once",
    "machine": 4.6,
@@ -12,8 +33,8 @@
   }
  ],
  "faults": [
+  "fault line: the card a-command-starts-few-gits has been in the hands of Nell for 456 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-clause-id-is-never-reused is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card a-command-starts-few-gits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-need-closes-on-the-commit-that-answered-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card commit-in-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card contract-stories-at-put is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -51,7 +72,7 @@
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, which nobody holds, unclaimed for 425 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 430 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 432 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 424 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, where card a-command-starts-few-gits (Nell) works, unclaimed for 424 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 131 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 448 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
@@ -61,7 +82,6 @@
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
-  "a-command-starts-few-gits",
   "a-need-closes-on-the-commit-that-answered-it",
   "commit-in-seconds",
   "contract-stories-at-put",
@@ -97,7 +117,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 448.8,
+   "last_sign_minutes_ago": 448.9,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -110,7 +130,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 691.8,
+   "last_sign_minutes_ago": 691.9,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -123,7 +143,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 684.2,
+   "last_sign_minutes_ago": 684.3,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -136,7 +156,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 718.3,
+   "last_sign_minutes_ago": 718.4,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -149,7 +169,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 519.3,
+   "last_sign_minutes_ago": 519.4,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -160,13 +180,13 @@
    "aliases": [],
    "at": "cloud",
    "cards": [
-    "where-the-macos-minutes-go"
+    "a-command-starts-few-gits"
    ],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
-   "state": "finished"
+   "state": "working"
   },
   {
    "agent": "Nix",
@@ -201,7 +221,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 694.4,
+   "last_sign_minutes_ago": 694.5,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -251,7 +271,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 643.1,
+   "last_sign_minutes_ago": 643.2,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -262,7 +282,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 458.2,
+   "last_sign_minutes_ago": 458.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -288,7 +308,7 @@
    "cards": [
     "stories-load-the-tool-once"
    ],
-   "last_sign_minutes_ago": 0.6,
+   "last_sign_minutes_ago": 0.7,
    "reason": null,
    "role": null,
    "started": null,
@@ -299,7 +319,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 314.9,
+   "last_sign_minutes_ago": 315.0,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -338,7 +358,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 610.7,
+   "last_sign_minutes_ago": 610.8,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -351,7 +371,9 @@
   "commit": "bd9051ee3cd1770f25b8851855e6b596587c5673",
   "subject": "tool-delivery: each module names what it takes from gitio in one order, here among the others"
  },
- "working": [],
- "written": 1797209480.0,
- "written_at": "2026-12-14 00:51:19 UTC"
+ "working": [
+  "Nell"
+ ],
+ "written": 1797209482.5,
+ "written_at": "2026-12-14 00:51:22 UTC"
 }
