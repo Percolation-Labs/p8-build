@@ -1853,28 +1853,15 @@
    "accept": "Every generated Python file of the types has room under quality.max_file_lines for new cases, readers import p8lib.types.event as before, and the build fails on a part that is edited by hand or left over. Rebuilds generated-types-split-by-group (3160430c), lost with its clone."
   },
   {
-   "id": "one-home-for-who-waits",
-   "module": "watch",
-   "title": "Idle cards, undelivered cards and last words are judged in one place, which the watch and the commands both read",
+   "id": "the-installed-p8-is-found-off-the-path",
+   "module": "tool-claim",
+   "title": "The installed p8 is found where a release puts it, also when that folder is not on the PATH",
    "surface": [
-    "watch",
-    "cli",
     "tool-claim",
     "tool-export",
-    "tool-check",
-    "tool-heliograph",
-    "tool-stories",
     "process"
    ],
-   "accept": "tools/p8lib/claim/idle.py and undelivered.py are gone, p8 status, p8 board and p8b watch answer from one rule, and p8 status answers where this clone has no built core and a release is installed"
-  },
-  {
-   "id": "release-0-0-21",
-   "module": "ci",
-   "title": "the version is 0.0.21: five features less, one check, and a p8 no half-written file can stop",
-   "surface": [
-    "ci"
-   ]
+   "accept": "with no built core and a PATH that lacks the folder a release installs into, p8 status answers"
   }
  ]
 }
