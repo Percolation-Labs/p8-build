@@ -48,21 +48,30 @@ let on_files ~p8 ~scenario ~founding a (s : Scenario.step) me =
   | Land -> Run (landing p8)
   | Follow -> tool [ "follow" ]
   | Rebase_trunk -> Run_in_trunk (rewrite founding)
-  | Claim _ | Extend _ | Done _ | Sync | Step _ | Flash _ | Hand_back _ | Need _ | Stop | Offline | Online -> Nothing
+  | Cut _ | Claim _ | Extend _ | Done _ | Sync | Step _ | Flash _ | Hand_back _ | Need _ | Stop | Offline | Online -> Nothing
 
-let command ~p8 ~scenario ~founding a (s : Scenario.step) =
-  let tool words = Run (p8 @ words) and me = [ "--agent"; a.name ] and why = [ "--why"; "scenario" ] in
-  let progress card note more = tool ([ "progress"; card ] @ me @ [ "--step"; "1"; "--of"; "2"; "--note"; note ] @ more) in
+(* The verbs that ask the board for a card. A cut draws one with the module and the title a card line of a scenario's
+   header would give it: the first module of its surface, and its own id. *)
+let on_card ~p8 (s : Scenario.step) me =
+  let tool words = Run (p8 @ words) and why = [ "--why"; "scenario" ] in
   match s.verb with
+  | Cut { card; surface } -> tool ([ "cut"; card ] @ me @ [ "--module"; List.hd surface; "--title"; card; "--surface"; String.concat "," surface ])
   | Claim c -> tool ([ "claim"; c ] @ me)
   | Extend { card; module_ } -> tool ([ "extend"; card; module_ ] @ me @ why)
   | Done c -> tool ([ "done"; c ] @ me)
-  | Sync -> tool [ "sync" ]
-  | Step { card; minutes } -> progress card "long step" [ "--minutes"; string_of_int minutes ]
-  | Flash c -> progress c "alive" []
   | Hand_back c -> tool ([ "hand-back"; c ] @ me @ why)
   | Need p -> tool ([ "need"; p ] @ me @ why)
+  | Write _ | Insert _ | Put _ | Commit _ | Kill _ | Land | Follow | Rebase_trunk | Sync | Step _ | Flash _ | Stop | Offline | Online -> Nothing
+
+let command ~p8 ~scenario ~founding a (s : Scenario.step) =
+  let me = [ "--agent"; a.name ] in
+  let progress card note more = Run (p8 @ [ "progress"; card ] @ me @ [ "--step"; "1"; "--of"; "2"; "--note"; note ] @ more) in
+  match s.verb with
+  | Sync -> Run (p8 @ [ "sync" ])
+  | Step { card; minutes } -> progress card "long step" [ "--minutes"; string_of_int minutes ]
+  | Flash c -> progress c "alive" []
   | Stop | Offline | Online -> Nothing
+  | Cut _ | Claim _ | Extend _ | Done _ | Hand_back _ | Need _ -> on_card ~p8 s me
   | Write _ | Insert _ | Put _ | Commit _ | Kill _ | Land | Follow | Rebase_trunk -> on_files ~p8 ~scenario ~founding a s me
 
 let begin_wait a kind ~on ~now = match a.waiting with Some _ -> a | None -> { a with waiting = Some (kind, on, now) }

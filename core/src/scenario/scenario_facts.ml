@@ -9,7 +9,7 @@ type held = {
 type snapshot = { t : float; cards : held list }
 type takeover = { at : float; card : string; held_by : string; by : string }
 type recorded = { card : string; agent : string; commit : string; patch : string option }
-type landed = { sha : string; card : string option; agent : string option; patch : string option }
+type landed = { sha : string; card : string option; agent : string option; cut : string option; patch : string option }
 type written = { kind : Git.kind; agent : string option; card : string option; path : string option }
 type build = Green | Red of string list
 type copy = { clone : string; card : string; path : string; text : string }
@@ -94,7 +94,10 @@ let trailer name message =
 
 let landed (w : W.t) =
   let* commits = Git.log w.origin (w.founding ^ "..main") in
-  Ok (List.map (fun (c : Git.commit) -> { sha = c.sha; card = trailer "Card" c.message; agent = trailer "Agent" c.message; patch = patch w w.origin c.sha }) commits)
+  Ok (List.map
+        (fun (c : Git.commit) ->
+          { sha = c.sha; card = trailer "Card" c.message; agent = trailer "Agent" c.message; cut = trailer "Cut" c.message; patch = patch w w.origin c.sha })
+        commits)
 
 let written (e : Git.event) = { kind = e.kind; agent = e.agent; card = e.card; path = Jx.str_opt e.json "path" }
 

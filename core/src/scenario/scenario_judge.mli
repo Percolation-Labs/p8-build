@@ -26,6 +26,11 @@ type agent = {
   said : string list;  (** the first line each failed command printed, for the reason behind a number *)
   warned : string list;  (** each line starting "p8:" that a command which succeeded printed, such as a board it could not push *)
   landed : int;  (** its commits on origin's main *)
+  redone : int;
+      (** the work it spent and did not keep, in commits: each commit the board says was taken back, and each commit
+          it recorded whose content no commit of origin's main carries. It counts commits, never the seconds they
+          cost; it sees nothing an agent did twice before it committed; and a commit a landing replayed carries the
+          same content and is not counted, so a delivery that waited for another is not read as work redone. *)
   commands : int;
   board_writes : int;  (** its board writes the tool tallied *)
   rounds_max : int;  (** the most rounds of fetch and push one of them took *)
@@ -59,7 +64,8 @@ val failed : t -> string list
 val to_json : t -> Jx.t
 
 val row : t -> string
-(** One row of the baseline table, in Markdown. *)
+(** One row of the baseline table, in Markdown. Its targets cell names every expectation the run did not meet, so a
+    target seen to fail says which one it was. *)
 
 val header : string
 (** The header of that table. *)

@@ -35,7 +35,7 @@ let role (v : Scenario.verb) =
   match v with
   | Claim _ | Extend _ | Write _ | Insert _ | Put _ -> Asks
   | Land -> Lands
-  | Commit _ | Done _ | Follow | Sync | Step _ | Flash _ | Hand_back _ | Need _ | Stop | Kill _ | Offline | Online
+  | Cut _ | Commit _ | Done _ | Follow | Sync | Step _ | Flash _ | Hand_back _ | Need _ | Stop | Kill _ | Offline | Online
   | Rebase_trunk -> Plain
 
 let judge (verb : Scenario.verb) (e : Scenario_spawn.ended) =
