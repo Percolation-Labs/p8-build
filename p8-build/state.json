@@ -8,7 +8,7 @@
    "last_sign_minutes_ago": 7.6,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
-   "minutes_in_hand": 33.9,
+   "minutes_in_hand": 34.0,
    "minutes_left": null,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
@@ -83,32 +83,6 @@
    "worked": 4.9
   },
   {
-   "agent": "Remy",
-   "card": "the-core-judges-the-whole-check",
-   "claimed": 1797288282.8,
-   "doing": null,
-   "last_sign_minutes_ago": 2.5,
-   "last_words": "step 4 of 5, merged over Milo2's removal of faults; full core tests, then put and commit",
-   "machine": 2.6,
-   "minutes_in_hand": 10.6,
-   "minutes_left": null,
-   "module": "contract",
-   "note": "merged over Milo2's removal of faults; full core tests, then put and commit",
-   "of": 5,
-   "reason": null,
-   "staffed": 0.1,
-   "state": "working",
-   "step": 4,
-   "surface": [
-    "contract",
-    "check",
-    "pack",
-    "core",
-    "process"
-   ],
-   "worked": 8.0
-  },
-  {
    "agent": "Kit",
    "card": "the-trunks-tool-needs-no-link",
    "claimed": 1797288369.11,
@@ -132,10 +106,20 @@
    "worked": 9.2
   },
   {
+   "agent": "Remy",
+   "card": "the-core-judges-the-whole-check",
+   "machine": 2.6,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 10.6,
+   "staffed": 0.1,
+   "state": "finished",
+   "worked": 8.1
+  },
+  {
    "agent": "Toby",
    "card": "a-put-keeps-the-mode",
    "machine": 1.4,
-   "minutes_ago": 8.5,
+   "minutes_ago": 8.6,
    "minutes_in_hand": 4.1,
    "staffed": 0.1,
    "state": "finished",
@@ -144,13 +128,12 @@
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 33 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card the-core-judges-the-whole-check has been in the hands of Remy for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card p8-check-asks-the-core is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/contracts/philosophy.md, leased by Milo2 on card git-is-the-history, unclaimed for 10 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 1 need on .p8/rules.json, leased by Milo2 on card git-is-the-history, unclaimed for 3204 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 5 needs on .p8/schematic.json, leased by Milo2 on card git-is-the-history, unclaimed for 3110 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1514 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
-  "fault line: 1 need on core/src/scenario, in the module core, where card git-is-the-history (Milo2) works, unclaimed for 1602 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
+  "fault line: 1 need on core/src/scenario, in the module core, where card git-is-the-history (Milo2) works, unclaimed for 1603 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, where card nothing-is-left-of-the-removed-commands (Orla) works, unclaimed for 150 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, leased by Orla on card nothing-is-left-of-the-removed-commands, unclaimed for 1324 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 1726 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
@@ -326,7 +309,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1784.7,
+   "last_sign_minutes_ago": 1784.8,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -378,11 +361,11 @@
    "cards": [
     "the-core-judges-the-whole-check"
    ],
-   "last_sign_minutes_ago": 2.5,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Rho",
@@ -511,9 +494,8 @@
   "Milo2",
   "Nim",
   "Orla",
-  "Remy",
   "Toby"
  ],
- "written": 1797288918.7,
- "written_at": "2026-12-14 22:55:18 UTC"
+ "written": 1797288919.6,
+ "written_at": "2026-12-14 22:55:19 UTC"
 }
