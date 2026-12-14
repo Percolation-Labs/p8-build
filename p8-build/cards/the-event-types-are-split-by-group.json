@@ -1,5 +1,23 @@
 {
  "accept": "Every generated Python file of the types has room under quality.max_file_lines for new cases, readers import p8lib.types.event as before, and the build fails on a part that is edited by hand or left over. Rebuilds generated-types-split-by-group (3160430c), lost with its clone.",
+ "contract": [],
+ "files": [
+  "core/test/types/dune",
+  "core/test/types/test_types.ml",
+  "core/types/event.types",
+  "core/types/idl.ml",
+  "core/types/idl.mli",
+  "core/types/p8types.ml",
+  "core/types/to_ocaml.ml",
+  "core/types/to_python.ml",
+  "core/types/to_python.mli",
+  "tests/story_kit.py",
+  "tools/p8lib/types/event.py",
+  "tools/p8lib/types/event_builds.py",
+  "tools/p8lib/types/event_cards.py",
+  "tools/p8lib/types/event_leases.py",
+  "tools/p8lib/types/event_messages.py"
+ ],
  "id": "the-event-types-are-split-by-group",
  "module": "types",
  "owner": "Lena",
