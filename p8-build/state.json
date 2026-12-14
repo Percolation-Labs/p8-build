@@ -8,7 +8,7 @@
    "last_sign_minutes_ago": 0.0,
    "last_words": null,
    "machine": 1.0,
-   "minutes_in_hand": 3.4,
+   "minutes_in_hand": 3.5,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "",
@@ -42,7 +42,7 @@
    "surface": [
     "scenario"
    ],
-   "worked": 30.6
+   "worked": 30.7
   },
   {
    "agent": "Orla",
@@ -122,14 +122,14 @@
     "process",
     "core"
    ],
-   "worked": 11.1
+   "worked": 11.2
   },
   {
    "agent": "Kit",
    "card": "the-trunks-tool-needs-no-link",
    "claimed": 1797288369.11,
    "doing": "p8 open",
-   "last_sign_minutes_ago": 4.1,
+   "last_sign_minutes_ago": 4.2,
    "last_words": null,
    "machine": 0.0,
    "minutes_in_hand": 6.1,
@@ -199,7 +199,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1988.5,
+   "last_sign_minutes_ago": 1988.6,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -236,7 +236,7 @@
    "cards": [
     "the-trunks-tool-needs-no-link"
    ],
-   "last_sign_minutes_ago": 4.1,
+   "last_sign_minutes_ago": 4.2,
    "reason": null,
    "role": null,
    "started": null,
@@ -415,7 +415,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1499.8,
+   "last_sign_minutes_ago": 1499.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -489,7 +489,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1950.2,
+   "last_sign_minutes_ago": 1950.3,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -516,8 +516,8 @@
    "passed": true,
    "t": 1797286869.768663
   },
-  "commit": "c098fd9bc609b70e404532960b0d6486e722269b",
-  "subject": "card: init-board gives a card the module the schematic draws it under, so a card that removes its own module can close"
+  "commit": "082b25ec2fbfa8dd8a9f18d3241a101ce75f0467",
+  "subject": "tool-claim: init-board gives a card the module the schematic draws it under"
  },
  "working": [
   "Kit",
@@ -527,6 +527,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797288736.4,
- "written_at": "2026-12-14 22:52:16 UTC"
+ "written": 1797288738.1,
+ "written_at": "2026-12-14 22:52:18 UTC"
 }
