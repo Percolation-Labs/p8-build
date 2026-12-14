@@ -1,5 +1,8 @@
 {
  "accept": "p8 needs lists none of the 23 needs taken onto this card; each shows answered in the commit named in Tia's take (p8 needs --all), and the refused ones show their reason",
+ "extended": [
+  "tool-export"
+ ],
  "id": "a-need-closes-on-the-commit-that-answered-it",
  "module": "tool-claim",
  "owner": "Bryn",
@@ -7,7 +10,8 @@
  "surface": [
   "tool-claim",
   "tool-record",
-  "tool-cli"
+  "tool-cli",
+  "tool-export"
  ],
  "title": "a need that an earlier commit already answered, or that went stale, can be closed by naming that commit or the reason, without a new commit of files"
 }
