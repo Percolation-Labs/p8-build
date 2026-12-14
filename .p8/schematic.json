@@ -1880,6 +1880,17 @@
     "process"
    ],
    "accept": "with no built core and a release installed, p8 status answers through the installed p8b, and no lease is decided by it"
+  },
+  {
+   "id": "the-core-reads-the-needs",
+   "module": "watch",
+   "title": "The core reads the needs of a board commit, and one whose asker got the file or finished waits for nobody",
+   "surface": [
+    "watch",
+    "cli",
+    "process"
+   ],
+   "accept": "Needs.read gives every need of a board commit as the Python gives it, and names the ones that are over"
   }
  ]
 }
