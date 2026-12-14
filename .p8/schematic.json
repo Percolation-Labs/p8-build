@@ -2011,19 +2011,6 @@
    "accept": "Every generated Python file of the types has room under quality.max_file_lines for new cases, readers import p8lib.types.event as before, and the build fails on a part that is edited by hand or left over. Rebuilds generated-types-split-by-group (3160430c), lost with its clone."
   },
   {
-   "id": "retro-and-audit-go",
-   "module": "tool-cli",
-   "title": "The commands p8 retro and p8 audit go",
-   "surface": [
-    "tool-cli",
-    "tool-export",
-    "tool-claim",
-    "tool-jurisdiction",
-    "tool-stories"
-   ],
-   "accept": "p8 retro and p8 audit are no commands, p8 export-board still counts the files committed outside a box, and a board with their events still reads"
-  },
-  {
    "id": "the-dynamics-stage-goes",
    "module": "site",
    "title": "The stage that checks declared sequences against the board goes, with its words in the contracts",
@@ -2050,6 +2037,22 @@
     "tool-stories"
    ],
    "accept": "p8 decide records nothing and names p8 say note in one line, and the decisions on a board still read"
+  },
+  {
+   "id": "no-build-plants-faults",
+   "module": "site",
+   "title": "No build plants faults to judge the tests: the stage, its tool, the pack's verb and the page's panel go",
+   "surface": [
+    "site",
+    "faults",
+    "db",
+    "core",
+    "contracts",
+    "process",
+    "pack",
+    "skills",
+    "tool"
+   ]
   }
  ]
 }
