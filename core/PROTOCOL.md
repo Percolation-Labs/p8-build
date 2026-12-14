@@ -47,7 +47,7 @@ Every response may carry `seconds`, the time the pack spent. The core measures t
 Request: may be empty. Response:
 
 ```json
-{"ok": true, "pack": "python", "protocol": 1, "verbs": ["describe", "facts", "check", "test", "faults"]}
+{"ok": true, "pack": "python", "protocol": 1, "verbs": ["describe", "facts", "check", "test"]}
 ```
 
 The core does not call `describe` in v0. It is there for a person to run.
@@ -124,18 +124,6 @@ Run the project's gating tests.
 ```
 
 `failures` holds test ids. `tail` holds the last lines of the runner's output when something failed, for a person to read.
-
-### faults
-
-Plant one small fault at a time in the built code and say which tests caught each.
-
-```json
-{"ok": true,
- "faults": [{"module": "stock", "kind": "cmp", "line": 41, "killed_by": ["tests/stock/test_contract.py::test_reserve"]}],
- "tests": ["tests/stock/test_contract.py::test_reserve", "..."]}
-```
-
-`killed_by` is empty for a fault no test caught. `tests` is every gating test, so the core can see a test that caught nothing at all. The core works out the redundancy itself: which faults went uncaught, and which tests caught nothing that another test did not also catch.
 
 ## Where this is going
 

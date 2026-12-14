@@ -16,7 +16,4 @@ val trunk_path : git_dir:string -> project:string -> string
 val path : git_dir:string -> project:string -> string
 (** [<git dir>/p8/facts/<project>.jsonl] *)
 
-val faults_path : git_dir:string -> project:string -> string
-(** [<git dir>/p8/facts/<project>.faults.json], the latest answer of the faults stage. *)
-
 val write : string -> Jx.t list -> unit

@@ -41,7 +41,7 @@ Run `p8 settings` before you start. It prints every setting, its value, what it 
 A cap is a limit with a number. When something reaches its cap, nothing more is added until something is judged and pruned. That is the purpose of a cap. It forces the question of what is worth keeping.
 
 - Every cap is a setting, so a team can move it. Moving a cap is a decision and is recorded as one.
-- Every cap names its measure, the thing that decides what is pruned. Tests per surface are pruned by which planted faults each test catches. A file over its lines is split along its modules. A card over its minutes gets a postmortem. A board at its cap is pruned by the module with the most open.
+- Every cap names its measure, the thing that decides what is pruned. Tests per surface are pruned by the clause each test proves. A file over its lines is split along its modules. A card over its minutes gets a postmortem. A board at its cap is pruned by the module with the most open.
 - The caps today are tests per surface, seconds for the local tests, lines per function, branches per function, lines per file, minutes per card, and the open cards and open needs of the board.
 - The process is capped the same way: `process.max_rules`, `process.max_skills`, `process.max_skill_lines` and `process.max_philosophy_lines`. A new rule at the cap replaces a weaker one or merges with one. The measure is whether the rule has ever caught anything.
 - Keep a few strong ideas. A rule written for one case is brittle. Fix the idea it should have followed from.

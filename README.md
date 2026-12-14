@@ -16,9 +16,8 @@ This is v0. The core is a Python stand-in so the process can be tried today. The
   In this repository it runs the tool of the last commit, from a copy under `.git/p8/tool`, so an edit to `tools/` changes nothing for other agents until it is committed. Run your own edit with `p8 try`, or with `python3 tools/p8.py`. `P8_TOOL=<commit or folder> ./p8 <command>` runs another tool, when the trunk's is broken.
 - `tools/p8.py` holds the board, claims, boxed commits, the schematic check, the quality check and the audit. State lives in Git.
 - The board is the branch `p8-board`: one file per card for each project and one commit per event. `p8 sync` brings it in step with origin, so any clone on any device sees who holds what. A claim that loses a race to another device is dropped and reported.
-- `tools/plant_faults.py` plants one small fault at a time and records which tests catch it. Tests earn their place this way.
 - `skills/` holds the rules agents follow: working in a box, supervision, soft contracts, code quality, spec commits, ADR pull requests and testing. `skills/packs/` holds the rules for one language. Python is the first.
-- `core/` is the OCaml master builder, `p8b`. One command, `p8b build`, runs the contract checks, the tests, the fault planter, the book and the facts rebuild, the same way on a laptop and on a runner. Python sits behind a language pack.
+- `core/` is the OCaml master builder, `p8b`. One command, `p8b build`, runs the contract checks, the tests, the book and the facts rebuild, the same way on a laptop and on a runner. Python sits behind a language pack.
 - `docs/hosts/github.md` is a recipe for teams on GitHub. The process itself needs only Git.
 - `examples/shop/` is the first project built under the process. Five agents built its five modules at once in one working directory.
 
@@ -73,7 +72,6 @@ An agent that meets something unclear decides, records it with `p8 decide` and c
     ../../p8 audit
     ../../p8 clauses
     python3 -m pytest tests
-    python3 ../../tools/plant_faults.py
 
 The acceptance story for P8 Build itself runs from the top: `python3 -m pytest tests`.
 

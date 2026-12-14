@@ -79,18 +79,6 @@
    ]
   },
   {
-   "id": "faults",
-   "name": "Faults",
-   "layer": "domain",
-   "tier": null,
-   "prefix": "FLT",
-   "homes": [
-    "core/src/faults",
-    "core/test/faults"
-   ],
-   "files": []
-  },
-  {
    "id": "book",
    "name": "Book",
    "layer": "domain",
@@ -662,22 +650,6 @@
    "git"
   ],
   [
-   "faults",
-   "db"
-  ],
-  [
-   "faults",
-   "registry"
-  ],
-  [
-   "faults",
-   "stage"
-  ],
-  [
-   "faults",
-   "stages"
-  ],
-  [
    "git",
    "clause"
   ],
@@ -712,10 +684,6 @@
   [
    "site",
    "db"
-  ],
-  [
-   "site",
-   "faults"
   ],
   [
    "site",
@@ -1140,11 +1108,6 @@
    "id": "file state.json",
    "owner": "tool-export",
    "about": "<project>/state.json on p8-board: the live state a page reads, rewritten with every event"
-  },
-  {
-   "id": "file faults.json",
-   "owner": "db",
-   "about": "<git dir>/p8/facts/<project>.faults.json: the latest fault results"
   },
   {
    "id": "env P8_OFFLINE",
@@ -1654,16 +1617,6 @@
    "does": "read"
   },
   {
-   "from": "tool",
-   "to": "file faults.json",
-   "does": "write"
-  },
-  {
-   "from": "site",
-   "to": "file faults.json",
-   "does": "read"
-  },
-  {
    "from": "board",
    "to": "env P8_OFFLINE",
    "does": "read"
@@ -2026,7 +1979,6 @@
    "title": "No build plants faults to judge the tests: the stage, its tool, the pack's verb and the page's panel go",
    "surface": [
     "site",
-    "faults",
     "db",
     "core",
     "contracts",

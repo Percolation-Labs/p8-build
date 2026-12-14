@@ -25,7 +25,6 @@ From inside a project, which is any folder at or below one that holds `.p8/schem
 
     check   PASS    0.10s    0.10c  gates    schematic and code agree
     test    PASS    0.52s    0.49c  gates    34 passed, 0 failed, 0 skipped
-    faults  SKIP    0.00s    0.00c  reports  skipped, slow. Run p8b build --faults
     trunk   PASS    0.01s    0.01c  reports  clean. No p8-good branch yet
     book    PASS    0.07s    0.07c  reports  6 chapters in .../examples/shop/.p8/book
     db      PASS    0.05s    0.04c  reports  99 facts in .../.git/p8/facts/shop.jsonl
@@ -36,7 +35,7 @@ Each stage gives two times: the seconds on the clock, and after them, marked `c`
 
 Every stage runs even when an earlier one fails, so one build shows everything that is wrong. The exit code is 0 when every gating stage passed, 1 when one failed, 2 when the command could not start. A failed stage prints its details under its line.
 
-Each stage also runs alone: `p8b check`, `p8b test`, `p8b faults`, `p8b trunk`, `p8b book`, `p8b db`, `p8b site`. Three more commands are not stages: `p8b gate` runs only the gating stages, `p8b mark` records a build of the trunk in Git, and `p8b watch` waits for messages. Options: `--faults`, `--project DIR`, `--pack NAME`, `--book-dir DIR`, `--site-dir DIR`, and `--print` for `book`. `p8b --help` lists them, and so does `--help` after any command, as in `p8b build --help`. The stage commands and every option except `--project` are read from the stages themselves, so the help is always the list of what is built in.
+Each stage also runs alone: `p8b check`, `p8b test`, `p8b trunk`, `p8b book`, `p8b db`, `p8b site`. Three more commands are not stages: `p8b gate` runs only the gating stages, `p8b mark` records a build of the trunk in Git, and `p8b watch` waits for messages. Options: `--project DIR`, `--pack NAME`, `--book-dir DIR`, `--site-dir DIR`, and `--print` for `book`. `p8b --help` lists them, and so does `--help` after any command, as in `p8b build --help`. The stage commands and every option except `--project` are read from the stages themselves, so the help is always the list of what is built in.
 
 `P8_OFFLINE=1` is read by the Python tool under the pack. It stops that tool from talking to origin. A build by the core never uses the network. `p8b watch` does, and with `P8_OFFLINE` set it watches the board of this clone alone.
 
@@ -59,7 +58,6 @@ A message on Heliograph is a commit on `p8-board`, so it can be written from any
 |---|---|---|---|
 | `check` | yes | pack reports facts, core judges | The contract checks: no import across a missing arrow, no reaching behind an interface, the test cap for each module, the cap on the lines of every text file the tool's check judges, the quality limits for functions. |
 | `test` | yes | pack | Runs the project's tests. |
-| `faults` | no | pack plants, core judges | Plants one fault at a time and records which tests catch it. The core then lists the faults no test caught and the tests that catch nothing of their own. About three minutes on the shop, so `build` skips it unless `--faults` is given. |
 | `trunk` | no | core | Counts the merges since the last clean trunk and, when a gate has failed, traces the break to a commit, a card and an agent. |
 | `book` | no | core | Regenerates the book from Git history into `<project>/.p8/book/`: an index, the founding (`01-founding.md`: the brief as `README.md` stood at the founding, who accepted it and in what words, and the decisions made up to there, or a note that there is no recorded founding), then, as `02` to `05`, the schematic, the live clauses grouped by prefix, the acceptance stories (clauses whose id starts with `STORY` or `ACC`) and the decisions, read from the `Decision:` blocks of commit messages. A repository can hold several projects in one history. The book of one holds only its own clauses: a clause belongs to the project whose schematic lists its prefix, else to the project that holds the files its commit touched, else to the root project. The Decisions chapter is the same in every book of a repository, because a decision names no project. |
 | `db` | no | core | Rebuilds the facts file from Git history. |
@@ -83,9 +81,9 @@ A stage is one folder. It needs no edit to any other file of the core: no list o
 That is all. `p8b <name>` now runs it, `p8b build` runs it in its place, and `p8b --help` lists it with its options.
 
 - Order comes from `after` and never from where a file sits. Where `after` leaves a choice, stages run in order of name.
-- An option is read with `context.option "book-dir"` and a flag with `context.flag "print"`. Two stages may declare the same one, as `check`, `test`, `faults` and `trunk` all declare `--pack`. `Stages` holds what stages share, such as asking the language pack.
+- An option is read with `context.option "book-dir"` and a flag with `context.flag "print"`. Two stages may declare the same one, as `check`, `test` and `trunk` all declare `--pack`. `Stages` holds what stages share, such as asking the language pack.
 - An option is declared as three words: its name, what its value is called, and one line of help. `("book-dir", "DIR", "write the book here")` reads `--book-dir DIR` in the help. A flag is a name and a line of help.
-- A stage whose entry says `opt_in = true` is skipped by `p8b build` unless the flag with the stage's name is given. The stage declares no such flag: it exists because the entry says opt-in. Asked for alone, the stage always runs. That is how `--faults` works.
+- A stage whose entry says `opt_in = true` is skipped by `p8b build` unless the flag with the stage's name is given. The stage declares no such flag: it exists because the entry says opt-in. Asked for alone, the stage always runs.
 - An entry names one of its flags as `raw`, or none. Run alone with that flag, the stage prints its detail and nothing else, so the output can be piped, and it should write nothing. `book` says `raw = Some "print"`, and that is how `p8b book --print` works. A stage that names none prints its line as always.
 - The command line holds no convention about any stage. Everything it knows of one is in that stage's entry (`core/src/registry/registry.mli`).
 - `p8b` is linked with `-linkall` (`core/bin/dune`), because nothing refers to a stage by name. Without it OCaml would leave the stage's file out of the executable and it would never register.
@@ -120,7 +118,7 @@ The database is one plain file of JSON lines in v0: `<git dir>/p8/facts/<project
 
 The page opens on Working now: each agent that is working or blocked, with its card, the minutes the card has been in hand, its latest step and when it last gave a sign, and the reason when it is blocked. An agent that holds a card and gives no sign is named in one line under the list. One line under the heading says where this comes from and how old it is: live from the board, with how long ago the state was written, or what the last build knew.
 
-Under that, the page draws the schematic from the data, with each box coloured by the status of its card and labelled with its owner. A tap on a box shows its card, owner, clauses, tests and fault score. A tap on an arrow shows the two modules and the clauses of the contract being depended on. Below that are the board in three columns, the stages of the last build, the fault results, the agents, the acceptance stories, the clauses and the settings.
+Under that, the page draws the schematic from the data, with each box coloured by the status of its card and labelled with its owner. A tap on a box shows its card, owner, clauses and test runs. A tap on an arrow shows the two modules and the clauses of the contract being depended on. Below that are the board in three columns, the stages of the last build, the agents, the acceptance stories, the clauses and the settings.
 
 The first line of the page says when the data was built and from which commit. The second says whether the cards and their progress are live.
 
@@ -156,7 +154,7 @@ The fields of the data:
 |---|---|
 | `format`, `generated`, `commit` | the version of this shape, the UTC time of writing and the commit the site was built from |
 | `project` | name, package, about, status and tiers from the schematic |
-| `modules` | each module with layer, tier and prefix, and with its card, status and owner, its live clause ids, its recorded test runs, its tests and its fault score |
+| `modules` | each module with layer, tier and prefix, and with its card, status and owner, its live clause ids and its recorded test runs |
 | `arrows` | each allowed dependency as `from` and `to` |
 | `cards` | every card on the board: the cards the schematic draws, then each card opened on the board that it does not draw. Each card with its box, its `surface` as module names, its status and owner from the board, when it was claimed and closed, its commits, and `progress`: the last progress recorded for it (time, agent, step, of, note), or `null` |
 | `agents` | each agent with commits on the trunk, claims, closed cards, test runs and when it was last seen on the board |
@@ -167,9 +165,6 @@ The fields of the data:
 | `trunk` | every recorded build of the trunk, the totals `merges` and `breaks`, and `last`, what this build found |
 | `signal` | what the page needs to follow progress: `branch` (`p8-now`), `project`, the folder on that branch, and `agents`, those with a file there when the site was built. The page asks for no other file |
 | `state` | where the page reads the live state: `branch` (`p8-board`), `project`, the folder on that branch, and `written`, whether `state.json` was there when the site was built. The page asks for it only then |
-| `faults` | the latest fault results: planted and caught for each module, the faults no test caught and the tests that catch nothing of their own. `null` until `p8b faults` has run |
-
-The faults stage keeps its latest answer in `<git dir>/p8/facts/<project>.faults.json`. That file is what the site reads, so a build that skips the faults stage still shows the last results.
 
 To serve the site, copy the folder to any static host. Nothing in it depends on GitHub: on another host, live progress is turned on with `?signal=`. A team that wants it on GitHub Pages adds two steps to its own workflow after the build: `actions/upload-pages-artifact` with `path: <project>/.p8/site`, and `actions/deploy-pages` in a job with `pages: write` and `id-token: write`. This repository's workflow does not deploy it. It uploads the folder as a build artifact with the book and the facts.
 
@@ -229,7 +224,6 @@ Verified on a laptop, in a temporary repository with a bare repository as its or
         decisions/        decision blocks in commit messages, and which project a clause belongs to (pure)
         check/            the check stage
         test/             the test stage
-        faults/           test redundancy from planted faults (pure), and the faults stage
         trunk/            merges since the last clean trunk, the trace of a break, the record of a build, and the trunk stage
         book/             the chapters (pure), writing them, and the book stage
         db/               the facts (pure), writing them, and the db stage
@@ -255,11 +249,10 @@ Real, in OCaml:
 - `book`, `db`, `site` and `trunk`, with the trace by bisect.
 - Running stages, timing them, gating, the exit code and the job summary.
 - The check. The pack reports plain facts about the code through its `facts` verb: each source file with its imports, each test file with its count of tests and each text file with its count of lines, over the files the tool's own check judges, and each function. `Contract` judges them against the schematic and the settings, so the arrow rule, the interface rule and the caps are written once for every language. The caps it judges, with what holds when a project sets nothing: six gating tests for a module, counted over every tracked test file in its homes (`testing.cap_per_surface`); 300 lines for any tracked text file, source or not, except the kinds `json` and `lock` (`quality.max_file_lines`, `quality.uncapped_kinds`); 40 lines and 10 branches for a function (`quality.max_function_lines`, `quality.max_branches`); typed parameters and returns (`quality.typed`). Facts that lack one of the four lists are refused, never judged as empty. `p8b check` writes nothing to the board. `core/test/contract/equivalence.sh` compares its verdict with `tools/p8.py check`.
-- The redundancy report from planted faults.
 
 Thin, to be replaced:
 
-- The Python pack hands `test` to pytest and `faults` to `tools/plant_faults.py`.
+- The Python pack hands `test` to pytest.
 - The pack still answers the retired `check` verb. No stage calls it any more.
 - There is no linter in the `test` stage.
 - The pack is found beside the executable. There is no installed layout yet.

@@ -89,12 +89,6 @@ Right: a hold is a record, and every string argument of `ask` is labelled.
 type hold = { module_ : string; card : string; holder : string }
 ```
 
-Wrong: `Faults.report` keeps each test as an anonymous triple, and every reader has to remember which `int` is which.
-
-```ocaml
-per_test : (string * int * int) list;  (** test id, faults caught, faults only this test caught *)
-```
-
 How it is judged: a reviewer looks for tuples of three or more in a type, two unlabelled arguments of one type side by side, and `List.assoc`, `List.mem_assoc` or `List.find_opt (fun (k, _) -> ...)` used as a table.
 
 ## 6. Small and documented
