@@ -1,26 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Toby",
-   "card": "a-merge-closes-its-issues",
-   "claimed": 1797276681.417,
-   "last_sign_minutes_ago": 0.0,
-   "machine": 0.2,
-   "minutes_in_hand": 0.3,
-   "minutes_left": null,
-   "module": "ci",
-   "note": "at work: p8 open",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.1,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "ci"
-   ],
-   "worked": 0.1
-  },
-  {
    "agent": "Arlo",
    "card": "the-scratch-space-loses-nothing",
    "claimed": 1797276569.751,
@@ -39,6 +19,16 @@
     "tool-delivery"
    ],
    "worked": 2.1
+  },
+  {
+   "agent": "Toby",
+   "card": "a-merge-closes-its-issues",
+   "machine": 0.2,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 0.3,
+   "staffed": 0.1,
+   "state": "finished",
+   "worked": 0.1
   }
  ],
  "faults": [
@@ -323,9 +313,7 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [
-    "a-merge-closes-its-issues"
-   ],
+   "cards": [],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
@@ -397,6 +385,6 @@
   "Arlo",
   "Toby"
  ],
- "written": 1797276698.3,
+ "written": 1797276698.7,
  "written_at": "2026-12-14 19:31:38 UTC"
 }
