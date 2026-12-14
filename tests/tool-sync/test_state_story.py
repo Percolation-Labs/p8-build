@@ -6,8 +6,10 @@ from story_kit import ENV, P8, designed, git, p8, schematic
 
 LATER = """
 import runpy, sys, time
-later = time.time() + 60 * float(sys.argv.pop(1))
+on, awake = 60 * float(sys.argv.pop(1)), time.clock_gettime
+later = time.time() + on
 time.time = lambda: later
+time.clock_gettime = lambda clock: awake(clock) + on  # and the machine was awake all that time: it did not sleep
 sys.argv[0] = %r
 runpy.run_path(sys.argv[0], run_name="__main__")
 """ % P8  # the tool as it answers that many minutes from now

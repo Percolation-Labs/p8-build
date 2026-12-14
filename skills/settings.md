@@ -23,7 +23,7 @@ Run `p8 settings` before you start. It prints every setting, its value, what it 
 - `verification.agent`, default `true`. See `verifier.md`. When `false`, no verifier is started.
 - `flow.agents`, default the number of processors. How many agents may work at once, read from the machine when the project is made.
 - `flow.card_minutes`, default `10`. How long a card may stay in hand and a need may wait. `p8 board` prints a fault line past it.
-- `flow.quiet_minutes`, default `10`. How long an agent may give no sign on its card before it counts as stopped: its file and contract leases free for the next agent that asks, and its put files stay kept under its card. A step declared with `p8 progress --minutes` holds them longer, up to `flow.step_cap_minutes` (100).
+- `flow.quiet_minutes`, default `10`. How long an agent may give no sign on its card before it counts as stopped: its file and contract leases free for the next agent that asks, and its put files stay kept under its card. The time a machine sleeps does not count among the agents on it; an agent on another machine cannot see the sleep, so there it does. A step declared with `p8 progress --minutes` holds them longer, up to `flow.step_cap_minutes` (100).
 - `flow.max_open_cards`, default `20`; `flow.max_open_needs`, default `30`. How many cards may be open with no agent, and how many needs may wait untaken. At either cap `p8 cut` refuses a new card and names the batch to deal with first. `p8 take` is never refused for it.
 - `process.max_rules`, default `25`; `process.max_skills`, default `12`; `process.max_skill_lines`, default `60`; `process.max_philosophy_lines`, default `100`. The caps on the process itself.
 
