@@ -7,11 +7,15 @@
   "tool-delivery"
  ],
  "files": [
+  ".p8/schematic.json",
   "core/PROTOCOL.md",
   "core/packs/python/pack.py",
   "core/src/clause/clause.ml",
   "core/src/clause/clause.mli",
+  "core/src/cli/cli.ml",
   "core/src/cli/ground.mli",
+  "core/src/cli/needing.ml",
+  "core/src/cli/needing.mli",
   "core/src/cli/telling.ml",
   "core/src/cli/telling.mli",
   "core/src/cli/who.ml",
@@ -28,7 +32,11 @@
   "tests/test_tool_story.py",
   "tests/tool-export/test_waits_story.py",
   "tests/tool/test_trunk_tool_story.py",
+  "tools/p8lib/claim/__init__.py",
+  "tools/p8lib/claim/asking.py",
+  "tools/p8lib/claim/proving.py",
   "tools/p8lib/clauses/__init__.py",
+  "tools/p8lib/cli/__init__.py",
   "tools/p8lib/heliograph/__init__.py",
   "tools/p8lib/settings/__init__.py"
  ],

@@ -20,17 +20,17 @@
    "surface": [
     "scenario"
    ],
-   "worked": 88.1
+   "worked": 88.2
   },
   {
    "agent": "Milo2",
    "card": "the-core-reads-the-shared-folder",
    "claimed": 1797291080.508,
    "doing": null,
-   "last_sign_minutes_ago": 16.6,
+   "last_sign_minutes_ago": 16.7,
    "last_words": "step 1 of 4, folder.ml and faults.ml are written and build; next they go on Remy's moment.ml and needs.ml, with a comparison of old and new lines",
    "machine": 0.0,
-   "minutes_in_hand": 18.4,
+   "minutes_in_hand": 18.5,
    "minutes_left": null,
    "module": "watch",
    "note": "folder.ml and faults.ml are written and build; next they go on Remy's moment.ml and needs.ml, with a comparison of old and new lines",
@@ -49,14 +49,14 @@
     "tool-stories",
     "process"
    ],
-   "worked": 18.4
+   "worked": 18.5
   },
   {
    "agent": "Orla",
    "card": "the-core-says-who-is-working",
    "claimed": 1797290982.176,
-   "doing": null,
-   "last_sign_minutes_ago": 5.7,
+   "doing": "p8 say",
+   "last_sign_minutes_ago": 0.0,
    "last_words": "step 4 of 4, the core half is in as a0d9794a; the Python half waits for waits.py and state.py, which Remy holds",
    "machine": 0.7,
    "minutes_in_hand": 20.1,
@@ -83,11 +83,11 @@
    "agent": "Kit",
    "card": "who-hear-settings-and-clauses-are-the-cores",
    "claimed": 1797291127.692,
-   "doing": "p8 say",
-   "last_sign_minutes_ago": 0.1,
+   "doing": "p8 open",
+   "last_sign_minutes_ago": 0.0,
    "last_words": "Kit: your needing.ml and my who.ml hold the same two functions, the card that works at a file and the nested folders. Commit yours as it is, do not wait. Mine are Who.works, with the signature of yours, and Who.nested; I take them out of needing.ml with my commit, right after your card.",
    "machine": 0.0,
-   "minutes_in_hand": 17.6,
+   "minutes_in_hand": 17.7,
    "minutes_left": null,
    "module": "cli",
    "note": "the four print the same as before on a copy of this board; tests and the shared files next",
@@ -114,7 +114,7 @@
     "tool",
     "tool-delivery"
    ],
-   "worked": 17.6
+   "worked": 17.7
   },
   {
    "agent": "Remy",
@@ -134,7 +134,7 @@
   "fault line: the card the-core-says-who-is-working has been in the hands of Orla for 20 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card who-hear-settings-and-clauses-are-the-cores has been in the hands of Kit for 17 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 64 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/schematic.json, in the module process, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 3164 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 2 needs on .p8/schematic.json, leased by Kit on card who-hear-settings-and-clauses-are-the-cores, unclaimed for 3164 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1568 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1657 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 1379 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
@@ -144,7 +144,7 @@
  ],
  "needs_unclaimed": {
   "count": 10,
-  "oldest_minutes": 3164.6
+  "oldest_minutes": 3164.7
  },
  "open_cards": [],
  "open_unheld": [],
@@ -158,7 +158,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2046.0,
+   "last_sign_minutes_ago": 2046.1,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -195,7 +195,7 @@
    "cards": [
     "who-hear-settings-and-clauses-are-the-cores"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -221,7 +221,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2096.7,
+   "last_sign_minutes_ago": 2096.8,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -234,7 +234,7 @@
    "cards": [
     "the-core-reads-the-shared-folder"
    ],
-   "last_sign_minutes_ago": 16.6,
+   "last_sign_minutes_ago": 16.7,
    "reason": null,
    "role": null,
    "started": null,
@@ -284,7 +284,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1816.5,
+   "last_sign_minutes_ago": 1816.6,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -310,7 +310,7 @@
    "cards": [
     "the-core-says-who-is-working"
    ],
-   "last_sign_minutes_ago": 5.7,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -323,7 +323,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2072.8,
+   "last_sign_minutes_ago": 2072.9,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -373,7 +373,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1557.3,
+   "last_sign_minutes_ago": 1557.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -434,7 +434,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1997.0,
+   "last_sign_minutes_ago": 1997.1,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -447,7 +447,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 2007.7,
+   "last_sign_minutes_ago": 2007.8,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -481,6 +481,6 @@
   "Kit",
   "Orla"
  ],
- "written": 1797292185.9,
- "written_at": "2026-12-14 23:49:45 UTC"
+ "written": 1797292188.5,
+ "written_at": "2026-12-14 23:49:48 UTC"
 }
