@@ -4,7 +4,7 @@
    "agent": "Bly",
    "card": "both-results-reach-the-trunk",
    "claimed": 1797279281.798,
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.7,
    "minutes_in_hand": 19.0,
    "minutes_left": null,
@@ -102,6 +102,7 @@
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 1606 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1313 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1631 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
+  "fault line: verifying the trunk takes 112s of processor time, past the 90 of testing.local_budget_secs. Cut a card to make the tests faster.",
   "fault line: 3 agents are working and this machine can serve 2. Every wall-clock figure is 3/2 times its processor time. Park a card or raise flow.agents."
  ],
  "needs_unclaimed": {
@@ -145,7 +146,7 @@
    "cards": [
     "both-results-reach-the-trunk"
    ],
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -321,7 +322,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1361.2,
+   "last_sign_minutes_ago": 1361.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -418,7 +419,7 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "4c92f544cb9b07d48879fa6ce0804eda1e416d3f",
+  "commit": "82d54220746b9898e50712a375c5c23ea9bc8c98",
   "subject": "trunk: a ref Git cannot read and a command's output nobody handled are both refused in one trunk.ml, and a gate that never started gates nothing"
  },
  "working": [
@@ -426,6 +427,6 @@
   "Gwen",
   "Toby"
  ],
- "written": 1797280420.8,
- "written_at": "2026-12-14 20:33:40 UTC"
+ "written": 1797280421.2,
+ "written_at": "2026-12-14 20:33:41 UTC"
 }
