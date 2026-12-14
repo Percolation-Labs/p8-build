@@ -6,20 +6,20 @@
    "claimed": 1797283258.772,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 0.0,
+   "minutes_in_hand": 0.1,
    "minutes_left": null,
    "module": "tool-delivery",
-   "note": null,
-   "of": null,
+   "note": "at work: p8 take",
+   "of": 0,
    "reason": null,
    "staffed": 0.1,
    "state": "working",
-   "step": null,
+   "step": 0,
    "surface": [
     "tool-delivery",
     "tool-cli"
    ],
-   "worked": 0.0
+   "worked": 0.1
   },
   {
    "agent": "Gwen",
@@ -87,7 +87,6 @@
   "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, where card a-stopped-agent-is-quoted-in-its-own-words (Gwen) works, unclaimed for 1479 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card a-stopped-agent-is-quoted-in-its-own-words (Gwen) works, unclaimed for 84 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card a-stopped-agent-is-quoted-in-its-own-words (Gwen) works, unclaimed for 1631 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/following.py, in the module tool-delivery, where card a-follow-takes-a-resolution (Hale) works, unclaimed for 44 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, where card a-follow-takes-a-resolution (Hale) works, unclaimed for 88 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card a-follow-takes-a-resolution (Hale) works, unclaimed for 1492 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card a-follow-takes-a-resolution (Hale) works, unclaimed for 1566 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
@@ -96,7 +95,7 @@
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1678 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 27,
+  "count": 26,
   "oldest_minutes": 3110.3
  },
  "open_cards": [
@@ -148,7 +147,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1678.5,
+   "last_sign_minutes_ago": 1678.6,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -250,7 +249,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1667.7,
+   "last_sign_minutes_ago": 1667.8,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -263,7 +262,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1690.4,
+   "last_sign_minutes_ago": 1690.5,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -289,7 +288,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1515.8,
+   "last_sign_minutes_ago": 1515.9,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -302,7 +301,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1883.0,
+   "last_sign_minutes_ago": 1883.1,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -313,7 +312,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1408.5,
+   "last_sign_minutes_ago": 1408.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -374,7 +373,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1848.2,
+   "last_sign_minutes_ago": 1848.3,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -387,7 +386,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1858.9,
+   "last_sign_minutes_ago": 1859.0,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -422,6 +421,6 @@
   "Hale",
   "Toby"
  ],
- "written": 1797283258.8,
- "written_at": "2026-12-14 21:20:58 UTC"
+ "written": 1797283262.7,
+ "written_at": "2026-12-14 21:21:02 UTC"
 }
