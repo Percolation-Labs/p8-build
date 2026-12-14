@@ -8,7 +8,7 @@
    "last_sign_minutes_ago": 34.9,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
-   "minutes_in_hand": 61.2,
+   "minutes_in_hand": 61.3,
    "minutes_left": null,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
@@ -49,7 +49,8 @@
     "tool-stories",
     "process",
     "board",
-    "tool-sync"
+    "tool-sync",
+    "tool-cli"
    ],
    "worked": 9.1
   },
@@ -57,7 +58,7 @@
    "agent": "Kit",
    "card": "the-trunks-tool-needs-no-link",
    "machine": 1.1,
-   "minutes_ago": 7.6,
+   "minutes_ago": 7.7,
    "minutes_in_hand": 28.8,
    "staffed": 0.1,
    "state": "finished",
@@ -67,7 +68,7 @@
    "agent": "Toby",
    "card": "release-0-0-21",
    "machine": 0.1,
-   "minutes_ago": 6.6,
+   "minutes_ago": 6.7,
    "minutes_in_hand": 0.4,
    "staffed": 0.0,
    "state": "finished",
@@ -93,7 +94,7 @@
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card one-home-for-who-waits (Remy) works, unclaimed for 1753 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, which nobody holds, unclaimed for 209 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1614 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1687 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1688 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/verifying.py, in the module tool-delivery, which nobody holds, unclaimed for 24 minutes, past the 10 of flow.card_minutes. Asked by Remy. Take it: p8 take tools/p8lib/delivery/verifying.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 1775 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, leased by Remy on card one-home-for-who-waits, unclaimed for 1482 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
@@ -152,7 +153,7 @@
    "cards": [
     "the-trunks-tool-needs-no-link"
    ],
-   "last_sign_minutes_ago": 7.6,
+   "last_sign_minutes_ago": 7.7,
    "reason": null,
    "role": null,
    "started": null,
@@ -354,7 +355,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 6.2,
+   "last_sign_minutes_ago": 6.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -425,6 +426,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797290557.3,
- "written_at": "2026-12-14 23:22:37 UTC"
+ "written": 1797290558.4,
+ "written_at": "2026-12-14 23:22:38 UTC"
 }
