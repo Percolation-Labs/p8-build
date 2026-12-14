@@ -4,7 +4,7 @@
    "agent": "Esk",
    "card": "the-tool-judges-its-own-modules",
    "machine": 2.7,
-   "minutes_ago": 2.2,
+   "minutes_ago": 2.3,
    "minutes_in_hand": 21.7,
    "staffed": 2884.3,
    "state": "finished",
@@ -35,7 +35,7 @@
   "fault line: the card stories-cost-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 2 needs on no named file, in no module, unclaimed for 2857 minutes, past the 10 of flow.card_minutes. Asked by trial-paths.",
+  "fault line: 1 need on no named file, in no module, unclaimed for 2857 minutes, past the 10 of flow.card_minutes. Asked by trial-paths.",
   "fault line: 1 need on .p8/config.json, in the module process, which nobody holds, unclaimed for 1545 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 3027 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 4 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 2933 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
@@ -71,8 +71,8 @@
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 2937 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 58,
-  "oldest_minutes": 3027.6
+  "count": 57,
+  "oldest_minutes": 3027.7
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -99,7 +99,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1814.6,
+   "last_sign_minutes_ago": 1814.7,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -123,7 +123,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1838.8,
+   "last_sign_minutes_ago": 1838.9,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -136,7 +136,7 @@
    "cards": [
     "the-tool-judges-its-own-modules"
    ],
-   "last_sign_minutes_ago": 2.0,
+   "last_sign_minutes_ago": 2.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -149,7 +149,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1831.2,
+   "last_sign_minutes_ago": 1831.3,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -162,7 +162,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1865.3,
+   "last_sign_minutes_ago": 1865.4,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -175,7 +175,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1666.3,
+   "last_sign_minutes_ago": 1666.4,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -186,7 +186,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1080.9,
+   "last_sign_minutes_ago": 1081.0,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -225,7 +225,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1841.4,
+   "last_sign_minutes_ago": 1841.5,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -262,7 +262,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1325.9,
+   "last_sign_minutes_ago": 1326.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -275,7 +275,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1790.1,
+   "last_sign_minutes_ago": 1790.2,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -286,7 +286,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1605.2,
+   "last_sign_minutes_ago": 1605.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -310,7 +310,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1461.9,
+   "last_sign_minutes_ago": 1462.0,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -362,7 +362,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1757.7,
+   "last_sign_minutes_ago": 1757.8,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -382,6 +382,6 @@
  "working": [
   "Toby"
  ],
- "written": 1797278300.8,
- "written_at": "2026-12-14 19:58:20 UTC"
+ "written": 1797278303.2,
+ "written_at": "2026-12-14 19:58:23 UTC"
 }
