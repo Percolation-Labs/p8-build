@@ -9,4 +9,4 @@ val main : string list -> int
     path=blob] read on top of it and, with [--event], one event read from standard input after its events: the board as a
     commit not made yet leaves it. Printed: [idle], the cards that wait for an agent; [words], by card in hand the last
     its holder said of it; and [undelivered], the fault lines of done cards that never reached origin's trunk, only when
-    asked with [--undelivered]. The exit code is 2 when the words or the board cannot be read, with the reason. *)
+    asked with [--undelivered]. With [--needs], [needs] holds every need as {!Needs.to_json} writes it. The exit code is 2 when the words or the board cannot be read, with the reason. *)
