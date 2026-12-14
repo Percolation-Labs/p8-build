@@ -6,25 +6,25 @@
    "claimed": 1797278391.008,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 0.0,
+   "minutes_in_hand": 0.1,
    "minutes_left": null,
    "module": "ci",
-   "note": null,
-   "of": null,
+   "note": "at work: p8 open",
+   "of": 0,
    "reason": null,
    "staffed": 0.0,
    "state": "working",
-   "step": null,
+   "step": 0,
    "surface": [
     "ci"
    ],
-   "worked": 0.0
+   "worked": 0.1
   },
   {
    "agent": "Esk",
    "card": "the-tool-judges-its-own-modules",
    "machine": 2.7,
-   "minutes_ago": 3.7,
+   "minutes_ago": 3.8,
    "minutes_in_hand": 21.7,
    "staffed": 2884.3,
    "state": "finished",
@@ -63,9 +63,9 @@
   "fault line: 1 need on core/test/watch/test_watch.ml, in the module watch, which nobody holds, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Cato. Take it: p8 take core/test/watch/test_watch.ml --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1149 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 1550 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 1310 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 1311 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 2942 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, which nobody holds, unclaimed for 1584 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, which nobody holds, unclaimed for 1585 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, which nobody holds, unclaimed for 1398 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, which nobody holds, unclaimed for 1550 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1411 minutes, past the 10 of flow.card_minutes. Asked by Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
@@ -76,7 +76,7 @@
  ],
  "needs_unclaimed": {
   "count": 29,
-  "oldest_minutes": 3029.1
+  "oldest_minutes": 3029.2
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -103,7 +103,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1816.1,
+   "last_sign_minutes_ago": 1816.2,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -127,7 +127,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1840.3,
+   "last_sign_minutes_ago": 1840.4,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -140,7 +140,7 @@
    "cards": [
     "the-tool-judges-its-own-modules"
    ],
-   "last_sign_minutes_ago": 3.5,
+   "last_sign_minutes_ago": 3.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -153,7 +153,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1832.7,
+   "last_sign_minutes_ago": 1832.8,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -166,7 +166,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1866.8,
+   "last_sign_minutes_ago": 1866.9,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -179,7 +179,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1667.8,
+   "last_sign_minutes_ago": 1667.9,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -190,7 +190,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1082.4,
+   "last_sign_minutes_ago": 1082.5,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -229,7 +229,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1842.9,
+   "last_sign_minutes_ago": 1843.0,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -266,7 +266,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1327.4,
+   "last_sign_minutes_ago": 1327.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -279,7 +279,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1791.6,
+   "last_sign_minutes_ago": 1791.7,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -290,7 +290,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1606.7,
+   "last_sign_minutes_ago": 1606.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -316,7 +316,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1463.4,
+   "last_sign_minutes_ago": 1463.5,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -329,7 +329,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1767.1,
+   "last_sign_minutes_ago": 1767.2,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -342,7 +342,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1777.8,
+   "last_sign_minutes_ago": 1777.9,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -368,7 +368,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1759.2,
+   "last_sign_minutes_ago": 1759.3,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -388,6 +388,6 @@
  "working": [
   "Toby"
  ],
- "written": 1797278391.0,
- "written_at": "2026-12-14 19:59:51 UTC"
+ "written": 1797278394.2,
+ "written_at": "2026-12-14 19:59:54 UTC"
 }
