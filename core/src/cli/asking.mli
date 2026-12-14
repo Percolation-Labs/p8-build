@@ -18,6 +18,9 @@ val parse : string list -> (string * ask, string) result
 val usage : (string * string) list
 (** Pure. Each of the four commands with one line of help. *)
 
+val worked : string -> ((string * float) list, string) result
+(** Pure. Reads what [--worked] was given: by card, when its scratch space last changed, as the tool that asks saw it. *)
+
 val term : Jx.t -> int
 (** Pure. [flow.quiet_minutes] from the settings as read: how long a holder may be quiet before it counts as stopped
     and its leases free; 10 when it is missing or not a positive whole number. *)
