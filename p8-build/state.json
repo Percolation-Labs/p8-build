@@ -6,7 +6,7 @@
    "claimed": 1797276861.61,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 0.0,
+   "minutes_in_hand": 0.1,
    "minutes_left": null,
    "module": "tool-claim",
    "note": null,
@@ -18,17 +18,19 @@
    "surface": [
     "tool-claim",
     "tool-record",
-    "tool-cli"
+    "tool-cli",
+    "tool-export",
+    "skills"
    ],
-   "worked": 0.0
+   "worked": 0.1
   },
   {
    "agent": "Wren",
    "card": "reading-output-means-handling-failure",
    "claimed": 1797276863.693,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
-   "minutes_in_hand": 0.0,
+   "minutes_in_hand": 0.1,
    "minutes_left": null,
    "module": "proc",
    "note": null,
@@ -40,35 +42,35 @@
    "surface": [
     "proc"
    ],
-   "worked": 0.0
+   "worked": 0.1
   },
   {
    "agent": "Arlo",
    "card": "the-scratch-space-loses-nothing",
    "claimed": 1797276569.751,
-   "last_sign_minutes_ago": 3.1,
+   "last_sign_minutes_ago": 2.5,
    "machine": 0.0,
-   "minutes_in_hand": 4.9,
+   "minutes_in_hand": 5.0,
    "minutes_left": null,
    "module": "tool-delivery",
-   "note": null,
-   "of": null,
+   "note": "at work: p8 open",
+   "of": 0,
    "reason": null,
    "staffed": 0.0,
    "state": "working",
-   "step": null,
+   "step": 0,
    "surface": [
     "tool-delivery"
    ],
-   "worked": 4.9
+   "worked": 5.0
   },
   {
    "agent": "Cato",
    "card": "trunk-reads-results",
    "claimed": 1797276805.154,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "machine": 0.0,
-   "minutes_in_hand": 1.0,
+   "minutes_in_hand": 1.1,
    "minutes_left": null,
    "module": "trunk",
    "note": null,
@@ -84,7 +86,7 @@
     "book",
     "site"
    ],
-   "worked": 1.0
+   "worked": 1.1
   },
   {
    "agent": "Toby",
@@ -137,18 +139,17 @@
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, where card the-scratch-space-loses-nothing (Arlo) works, unclaimed for 2822 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card the-scratch-space-loses-nothing (Arlo) works, unclaimed for 1525 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, leased by Arlo on card the-scratch-space-loses-nothing, unclaimed for 1521 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card the-scratch-space-loses-nothing (Arlo) works, unclaimed for 1548 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card the-scratch-space-loses-nothing (Arlo) works, unclaimed for 1549 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card the-scratch-space-loses-nothing (Arlo) works, unclaimed for 1553 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 1555 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 2827 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, where card a-need-closes-on-the-commit-that-answered-it (Bryn) works, unclaimed for 1555 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 2828 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1254 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1571 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 2913 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: 5 agents are working and this machine can serve 2. Every wall-clock figure is 5/2 times its processor time. Park a card or raise flow.agents."
+  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1572 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 2913 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 53,
-  "oldest_minutes": 3108.2
+  "oldest_minutes": 3108.3
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -165,7 +166,7 @@
   "the-tool-judges-its-own-modules",
   "the-trunk-stage-takes-seconds"
  ],
- "processors": 2,
+ "processors": 10,
  "project": "p8-build",
  "roster": [
   {
@@ -175,7 +176,7 @@
    "cards": [
     "the-scratch-space-loses-nothing"
    ],
-   "last_sign_minutes_ago": 3.1,
+   "last_sign_minutes_ago": 2.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -214,7 +215,7 @@
    "cards": [
     "trunk-reads-results"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "reason": null,
    "role": null,
    "started": null,
@@ -225,7 +226,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1571.9,
+   "last_sign_minutes_ago": 1572.0,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -238,7 +239,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1814.9,
+   "last_sign_minutes_ago": 1815.0,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -251,7 +252,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1807.3,
+   "last_sign_minutes_ago": 1807.4,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -264,7 +265,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1841.4,
+   "last_sign_minutes_ago": 1841.5,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -277,7 +278,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1642.4,
+   "last_sign_minutes_ago": 1642.5,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -288,7 +289,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1057.0,
+   "last_sign_minutes_ago": 1057.1,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -301,7 +302,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1561.1,
+   "last_sign_minutes_ago": 1561.2,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -314,7 +315,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1583.8,
+   "last_sign_minutes_ago": 1583.9,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -327,7 +328,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1817.5,
+   "last_sign_minutes_ago": 1817.6,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -340,7 +341,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1409.2,
+   "last_sign_minutes_ago": 1409.3,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -353,7 +354,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1776.4,
+   "last_sign_minutes_ago": 1776.5,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -377,7 +378,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1766.2,
+   "last_sign_minutes_ago": 1766.3,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -388,7 +389,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1581.3,
+   "last_sign_minutes_ago": 1581.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -401,7 +402,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -412,7 +413,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1438.0,
+   "last_sign_minutes_ago": 1438.1,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -425,7 +426,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1741.6,
+   "last_sign_minutes_ago": 1741.7,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -451,7 +452,7 @@
    "cards": [
     "reading-output-means-handling-failure"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -464,18 +465,22 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1733.8,
+   "last_sign_minutes_ago": 1733.9,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
    "state": "finished"
   }
  ],
- "serves": 2,
+ "serves": 10,
  "trunk": {
-  "build": null,
-  "commit": "efde054169baf0086a325040aefb89b45d793ae4",
-  "subject": "ci: brew installs p8 0.0.17"
+  "build": {
+   "commit": "efde054169baf0086a325040aefb89b45d793ae4",
+   "passed": true,
+   "t": 1797259921.957726
+  },
+  "commit": "661ae8d26d031dbb5b9c8732bb3eca984bde9e84",
+  "subject": "ci: a merged delivery closes its issues, and a release starts the whole catalogue"
  },
  "working": [
   "Arlo",
@@ -484,6 +489,6 @@
   "Toby",
   "Wren"
  ],
- "written": 1797276863.7,
- "written_at": "2026-12-14 19:34:23 UTC"
+ "written": 1797276868.6,
+ "written_at": "2026-12-14 19:34:28 UTC"
 }
