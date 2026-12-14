@@ -5,7 +5,7 @@
    "card": "undelivered-work-wakes-the-coordinator",
    "claimed": 1797284296.716,
    "doing": "p8 open",
-   "last_sign_minutes_ago": 1.7,
+   "last_sign_minutes_ago": 1.8,
    "last_words": null,
    "machine": 0.0,
    "minutes_in_hand": 3.4,
@@ -60,7 +60,7 @@
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card undelivered-work-wakes-the-coordinator (Gwen) works, unclaimed for 3043 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card undelivered-work-wakes-the-coordinator (Gwen) works, unclaimed for 1686 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, where card undelivered-work-wakes-the-coordinator (Gwen) works, unclaimed for 1500 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card undelivered-work-wakes-the-coordinator (Gwen) works, unclaimed for 104 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card undelivered-work-wakes-the-coordinator (Gwen) works, unclaimed for 105 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card undelivered-work-wakes-the-coordinator (Gwen) works, unclaimed for 1652 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, which nobody holds, unclaimed for 108 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1513 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
@@ -148,7 +148,7 @@
    "cards": [
     "undelivered-work-wakes-the-coordinator"
    ],
-   "last_sign_minutes_ago": 1.7,
+   "last_sign_minutes_ago": 1.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -287,7 +287,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1429.2,
+   "last_sign_minutes_ago": 1429.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -348,7 +348,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1868.9,
+   "last_sign_minutes_ago": 1869.0,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -361,7 +361,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1879.6,
+   "last_sign_minutes_ago": 1879.7,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -394,6 +394,6 @@
  "working": [
   "Gwen"
  ],
- "written": 1797284500.9,
- "written_at": "2026-12-14 21:41:40 UTC"
+ "written": 1797284502.4,
+ "written_at": "2026-12-14 21:41:42 UTC"
 }
