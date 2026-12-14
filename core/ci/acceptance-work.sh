@@ -75,10 +75,10 @@ follow A "the first machine, which holds Ada's commit not yet delivered, cannot 
 A git merge-base --is-ancestor origin/main HEAD 2>/dev/null || no "the first machine does not hold main"
 line 9 "a pull-request branch carries the decision in its last commit, lands by plain Git rebase, and both workspaces follow"
 
-# 10. p8b build passes and gives the book rebuilt from Git history and a page that opens with the right board and schematic.
+# 10. p8b build passes and gives a page that opens with the right board and schematic, its clauses read from Git history.
 both; r B p8b build; want "p8b build fails on the delivered work: $(echo "$o" | grep FAIL | head -1)"
-book() { grep -rqs "MON-1" "$b/.p8/book" || no "the book $1 has no clause MON-1"; grep -rqs "orders totals through money" "$b/.p8/book" || no "the book $1 has no decision 'orders totals through money'"; }
-book "of the build"; rm -rf "$b/.p8/book"; r B p8b book; want "p8b book stopped"; book "rebuilt from nothing but Git history"
+page() { grep -qs '"MON-1"' "$b/.p8/site/data.json" || no "the page $1 has no clause MON-1"; }
+page "of the build"
 modules="$(python3 -c "import json; print(len(json.load(open('$b/.p8/schematic.json'))['modules']))")"
 cards="$(B p8 board --all 2>/dev/null | grep -cE '^[a-z0-9-]+ +(open|doing|done) ')"
 cat > "$T/page.js" <<'PAGE'
@@ -103,18 +103,20 @@ r node "$T/page.js" "$b/.p8/site/index.html"
 has "title=shop " "the page does not open on this project: $o"; has " errors=0" "the page has console errors: $o"
 has " boxes=$modules " "the page draws $(echo "$o" | sed -n 's/.* boxes=\([0-9]*\) .*/\1/p') modules and the schematic has $modules"
 has " cards=$cards " "the page shows $(echo "$o" | sed -n 's/.* cards=\([0-9]*\) .*/\1/p') cards and the board has $cards"
+rm -rf "$b/.p8/site"; r B p8b site; want "p8b site stopped"; page "rebuilt from nothing but Git history"
+B git log --format=%B | grep -q "^Decision: orders totals through money" || no "the history has no decision 'orders totals through money'"
 echo "# built once" >> "$(copy B orders Bob shop/orders/_impl/__init__.py)"; put B orders Bob
 r B p8 commit orders --agent Bob -m "orders: a note after the build" --leave-unowned; want "Bob's commit after the build was refused"
 # The same in the new project of item 14, where the build ran before anything else and nobody holds the settings.
 F() { (cd "$T/first" && "$@"); }
 F git add -A >/dev/null 2>&1; F git commit -qm "design: the schematic and the contracts of first" >/dev/null 2>&1
-[ -z "$(F git ls-files .p8/book .p8/site)" ] || no "the design commit of a new project took in the build's output, $(F git ls-files .p8/book .p8/site | wc -l) files under .p8/book and .p8/site that init's .gitignore does not name"
+[ -z "$(F git ls-files .p8/site)" ] || no "the design commit of a new project took in the build's output, $(F git ls-files .p8/site | wc -l) files under .p8/site that init's .gitignore does not name"
 timed F p8 claim store --agent Ann
 py "The store." "def build() -> int:" "    return 1" > "$(copy F store Ann myapp/store/_impl/__init__.py)"; put F store Ann
 r F p8b build; want "the second build of a new project fails"
 r F p8 commit store --agent Ann -m "store: build answers one" --clauses STO-0
 want "after p8b build a plain p8 commit in a new project is refused over the build's own output ($(echo "$o" | head -1))"
-line 10 "p8b build passes, the book is rebuilt from Git history, the page opens with the right cards and modules and no console errors, and work goes on after it"
+line 10 "p8b build passes, the page is rebuilt from Git history and opens with the right cards and modules and no console errors, and work goes on after it"
 
 # 11. A planted break is traced by the trunk build to the commit, the card and the agent.
 deliver B orders-note "orders keeps a note" Bob

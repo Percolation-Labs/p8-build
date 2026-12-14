@@ -27,12 +27,9 @@ let kind_tests () =
     && List.sort compare Git.kinds = List.sort compare (List.filter (fun k -> k <> Git.Other "roster") kinds)
     && List.for_all (fun k -> Git.kind_of_string (Git.kind_name k) = k) kinds)
 
-let tracked_tests () =
-  let roots = Git.roots_of_listing ".p8/schematic.json\nexamples/shop/.p8/schematic.json\nexamples/shop/schematic.json\n\n" in
-  check "GIT-1 every tracked schematic names a project by its folder, the root as the empty string" (roots = [ ""; "examples/shop" ]);
-  let touched = Git.parse_touched "\x1eaaa\n\ncore/a.ml\nREADME.md\n\x1ebbb\n\x1eccc\n\nx/y\n" in
-  check "GIT-2 each commit comes back with the files it touched, an empty commit with none"
-    (touched = [ ("aaa", [ "core/a.ml"; "README.md" ]); ("bbb", []); ("ccc", [ "x/y" ]) ])
+let listing_tests () =
+  check "GIT-12 every schematic in a listing names a project by its folder, the root as the empty string"
+    (Git.roots_of_listing ".p8/schematic.json\nexamples/shop/.p8/schematic.json\nexamples/shop/schematic.json\n\n" = [ ""; "examples/shop" ])
 
 let batch_tests () =
   let out = "aaa blob 3\none\nbbb blob 7\ntw\nenty\np8-board:gone missing\nccc blob 1\nx\n" in
@@ -40,10 +37,6 @@ let batch_tests () =
     (Git.parse_batch out = [ Some "one"; Some "tw\nenty"; None; Some "x" ]);
   check "a batch asked nothing answers nothing, and an answer cut short ends the reading"
     (Git.parse_batch "" = [] && Git.parse_batch "aaa blob 9\nshort\n" = [])
-
-let file_at_tests () =
-  check "GIT-3 a file asked for at a revision that is not there is none, and no command is built by the caller"
-    (Git.file_at "/" ~rev:"nope" ~path:"README.md" = None)
 
 (* A repository with two commits and a board, whose objects are then taken away: Git still finds HEAD and the board
    by name but cannot read the history behind them. *)
@@ -66,8 +59,8 @@ let failure_tests () =
   let broken = broken_repository () in
   let says sub = function Error e -> has sub e | Ok _ -> false in
   check "GIT-6 a history Git cannot read is an error that says what Git said, and a repository with no commit yet is an empty history"
-    (Git.trunk unborn = Ok [] && Git.touched unborn = Ok [] && Git.read_events unborn ~project:"x" = Ok []
-    && says "bad object" (Git.trunk broken) && says "bad object" (Git.touched broken)
+    (Git.trunk unborn = Ok [] && Git.read_events unborn ~project:"x" = Ok []
+    && says "bad object" (Git.trunk broken)
     && says "git log" (Git.read_events broken ~project:"x") && Result.is_error (Git.clauses broken));
   let garbled = broken ^ "/.git/refs/heads/garbled" in
   Proc.write_file garbled "not a hash\n";
@@ -87,6 +80,5 @@ let () =
   failure_tests ();
   kind_tests ();
   batch_tests ();
-  file_at_tests ();
-  tracked_tests ();
+  listing_tests ();
   finish ()

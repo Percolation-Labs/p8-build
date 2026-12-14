@@ -17,7 +17,7 @@ This is v0. The core is a Python stand-in so the process can be tried today. The
 - `tools/p8.py` holds the board, claims, boxed commits, the schematic check, the quality check and the audit. State lives in Git.
 - The board is the branch `p8-board`: one file per card for each project and one commit per event. `p8 sync` brings it in step with origin, so any clone on any device sees who holds what. A claim that loses a race to another device is dropped and reported.
 - `skills/` holds the rules agents follow: working in a box, supervision, soft contracts, code quality, spec commits, ADR pull requests and testing. `skills/packs/` holds the rules for one language. Python is the first.
-- `core/` is the OCaml master builder, `p8b`. One command, `p8b build`, runs the contract checks, the tests, the book rebuild, the same way on a laptop and on a runner. Python sits behind a language pack.
+- `core/` is the OCaml master builder, `p8b`. One command, `p8b build`, runs the contract checks, the scenarios and the tests, traces a break of the trunk and writes the site, the same way on a laptop and on a runner. Python sits behind a language pack.
 - `docs/hosts/github.md` is a recipe for teams on GitHub. The process itself needs only Git.
 - `examples/shop/` is the first project built under the process. Five agents built its five modules at once in one working directory.
 
@@ -77,7 +77,7 @@ The acceptance story for P8 Build itself runs from the top: `python3 -m pytest t
 
 ## A project
 
-- `.p8/schematic.json` is the source. It names the package, the modules, the arrows between them and the cards still to be done. Beside the arrows it draws the rest of the topology: `things`, each shared thing with the one module that owns it (`{"id": "ref p8-board", "owner": "board"}`), and `edges`, a module that reads, writes or runs a thing (`{"from": "tool-record", "to": "ref p8-board", "does": "write"}`) or hands another module a value of a global type (`{"from": "tool-record", "to": "board", "carries": "type Card"}`). An arrow is still a plain import. Finished cards are on the board, `p8 board --all`, and in the book.
+- `.p8/schematic.json` is the source. It names the package, the modules, the arrows between them and the cards still to be done. Beside the arrows it draws the rest of the topology: `things`, each shared thing with the one module that owns it (`{"id": "ref p8-board", "owner": "board"}`), and `edges`, a module that reads, writes or runs a thing (`{"from": "tool-record", "to": "ref p8-board", "does": "write"}`) or hands another module a value of a global type (`{"from": "tool-record", "to": "board", "carries": "type Card"}`). An arrow is still a plain import. Finished cards are on the board, `p8 board --all`.
 - `.p8/config.json` sets the testing mode and the cap on tests for each surface.
 - `<package>/<module>/interface.py` is a contract. `<package>/<module>/_impl/` is a box that one agent builds.
 - `fakes/` holds in-memory fakes written from the contracts.

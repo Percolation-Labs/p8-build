@@ -26,7 +26,6 @@ From inside a project, which is any folder at or below one that holds `.p8/schem
     check   PASS    0.10s    0.10c  gates    schematic and code agree
     test    PASS    0.52s    0.49c  gates    34 passed, 0 failed, 0 skipped
     trunk   PASS    0.01s    0.01c  reports  clean. No p8-good branch yet
-    book    PASS    0.07s    0.07c  reports  6 chapters in .../examples/shop/.p8/book
     site    PASS    0.11s    0.10c  reports  3 files in .../examples/shop/.p8/site
     build shop PASS in 0.85s clock, 0.82s cpu
 
@@ -34,7 +33,7 @@ Each stage gives two times: the seconds on the clock, and after them, marked `c`
 
 Every stage runs even when an earlier one fails, so one build shows everything that is wrong. The exit code is 0 when every gating stage passed, 1 when one failed, 2 when the command could not start. A failed stage prints its details under its line.
 
-Each stage also runs alone: `p8b check`, `p8b test`, `p8b trunk`, `p8b book`, `p8b site`. Three more commands are not stages: `p8b gate` runs only the gating stages, `p8b mark` records a build of the trunk in Git, and `p8b watch` waits for messages. Options: `--project DIR`, `--pack NAME`, `--book-dir DIR`, `--site-dir DIR`, and `--print` for `book`. `p8b --help` lists them, and so does `--help` after any command, as in `p8b build --help`. The stage commands and every option except `--project` are read from the stages themselves, so the help is always the list of what is built in.
+Each stage also runs alone: `p8b check`, `p8b test`, `p8b trunk`, `p8b site`. Three more commands are not stages: `p8b gate` runs only the gating stages, `p8b mark` records a build of the trunk in Git, and `p8b watch` waits for messages. Options: `--project DIR`, `--pack NAME`, `--site-dir DIR`. `p8b --help` lists them, and so does `--help` after any command, as in `p8b build --help`. The stage commands and every option except `--project` are read from the stages themselves, so the help is always the list of what is built in.
 
 `P8_OFFLINE=1` is read by the Python tool under the pack. It stops that tool from talking to origin. A build by the core never uses the network. `p8b watch` does, and with `P8_OFFLINE` set it watches the board of this clone alone.
 
@@ -58,7 +57,6 @@ A message on Heliograph is a commit on `p8-board`, so it can be written from any
 | `check` | yes | pack and core report facts, core judges | No file in no module, no import across a missing arrow, no reaching behind an interface, no crossing the schematic does not draw, the test cap for each module, the cap on the lines of every text file, the limits for functions, and no workflow the host will not load. |
 | `test` | yes | pack | Runs the project's tests. |
 | `trunk` | no | core | Counts the merges since the last clean trunk and, when a gate has failed, traces the break to a commit, a card and an agent. |
-| `book` | no | core | Regenerates the book from Git history into `<project>/.p8/book/`: an index, the founding (`01-founding.md`: the brief as `README.md` stood at the founding, who accepted it and in what words, and the decisions made up to there, or a note that there is no recorded founding), then, as `02` to `05`, the schematic, the live clauses grouped by prefix, the acceptance stories (clauses whose id starts with `STORY` or `ACC`) and the decisions, read from the `Decision:` blocks of commit messages. A repository can hold several projects in one history. The book of one holds only its own clauses: a clause belongs to the project whose schematic lists its prefix, else to the project that holds the files its commit touched, else to the root project. The Decisions chapter is the same in every book of a repository, because a decision names no project. |
 | `scenarios` | yes | core runs the tool | Scripted agents, each on its own clone of a shared bare origin, against the real `p8` and `p8b`: the catalogue in `core/scenarios/`. A broken invariant fails it; every other figure is a measurement. Skipped in a project with no catalogue. See below. |
 | `site` | no | core | Writes a static, read-only view of the project into `<project>/.p8/site/`: one data file and one page that draws it. Served from its site, the page also follows the agents' progress live. |
 
@@ -79,10 +77,10 @@ A stage is one folder. It needs no edit to any other file of the core: no list o
 That is all. `p8b <name>` now runs it, `p8b build` runs it in its place, and `p8b --help` lists it with its options.
 
 - Order comes from `after` and never from where a file sits. Where `after` leaves a choice, stages run in order of name.
-- An option is read with `context.option "book-dir"` and a flag with `context.flag "print"`. Two stages may declare the same one, as `check`, `test` and `trunk` all declare `--pack`. `Stages` holds what stages share, such as asking the language pack.
-- An option is declared as three words: its name, what its value is called, and one line of help. `("book-dir", "DIR", "write the book here")` reads `--book-dir DIR` in the help. A flag is a name and a line of help.
+- An option is read with `context.option "site-dir"` and a flag with `context.flag "keep"`. Two stages may declare the same one, as `check`, `test` and `trunk` all declare `--pack`. `Stages` holds what stages share, such as asking the language pack.
+- An option is declared as three words: its name, what its value is called, and one line of help. `("site-dir", "DIR", "write the site here")` reads `--site-dir DIR` in the help. A flag is a name and a line of help.
 - A stage whose entry says `opt_in = true` is skipped by `p8b build` unless the flag with the stage's name is given. The stage declares no such flag: it exists because the entry says opt-in. Asked for alone, the stage always runs.
-- An entry names one of its flags as `raw`, or none. Run alone with that flag, the stage prints its detail and nothing else, so the output can be piped, and it should write nothing. `book` says `raw = Some "print"`, and that is how `p8b book --print` works. A stage that names none prints its line as always.
+- An entry names one of its flags as `raw`, or none. Run alone with that flag, the stage prints its detail and nothing else, so the output can be piped, and it should write nothing. A stage that names none prints its line as always.
 - The command line holds no convention about any stage. Everything it knows of one is in that stage's entry (`core/src/registry/registry.mli`).
 - `p8b` is linked with `-linkall` (`core/bin/dune`), because nothing refers to a stage by name. Without it OCaml would leave the stage's file out of the executable and it would never register.
 
@@ -154,7 +152,7 @@ The fields of the data:
 | `signal` | what the page needs to follow progress: `branch` (`p8-now`), `project`, the folder on that branch, and `agents`, those with a file there when the site was built. The page asks for no other file |
 | `state` | where the page reads the live state: `branch` (`p8-board`), `project`, the folder on that branch, and `written`, whether `state.json` was there when the site was built. The page asks for it only then |
 
-To serve the site, copy the folder to any static host. Nothing in it depends on GitHub: on another host, live progress is turned on with `?signal=`. A team that wants it on GitHub Pages adds two steps to its own workflow after the build: `actions/upload-pages-artifact` with `path: <project>/.p8/site`, and `actions/deploy-pages` in a job with `pages: write` and `id-token: write`. This repository's workflow does not deploy it. It uploads the folder as a build artifact with the book and what the trunk stage found.
+To serve the site, copy the folder to any static host. Nothing in it depends on GitHub: on another host, live progress is turned on with `?signal=`. A team that wants it on GitHub Pages adds two steps to its own workflow after the build: `actions/upload-pages-artifact` with `path: <project>/.p8/site`, and `actions/deploy-pages` in a job with `pages: write` and `id-token: write`. This repository's workflow does not deploy it. It uploads the folder as a build artifact with what the trunk stage found.
 
 ## The one build of the trunk
 
@@ -187,7 +185,7 @@ What the trace cannot see: the builder is held still while the project's history
 2. Runs `core/ci/setup.sh`, the script a developer runs. It installs OCaml, dune and pytest from the system's package manager when they are missing, builds `p8b`, runs the core's tests, makes sure the `p8-board` branch exists locally, and puts `p8b` on the path. No compiler is built on the runner.
 3. Runs `p8b build` in `examples/shop` with `P8_OFFLINE=1`. This is the command a developer runs.
 4. Runs `core/ci/publish.sh`, also when the build failed: `p8b mark`, then a push of `p8-builds` and `p8-good`.
-5. Uploads the book, what the trunk stage found and the site as build artifacts.
+5. Uploads what the trunk stage found and the site as build artifacts.
 
 What differs from a local run is installation and step 4. The stage table is printed in the job log because `p8b` prints it everywhere. It also appears in the job summary because `p8b` appends the same table as Markdown to the file named by `GITHUB_STEP_SUMMARY` whenever that variable is set. Set it on a laptop and the same file is written.
 
@@ -209,11 +207,9 @@ Verified on a laptop, in a temporary repository with a bare repository as its or
         registry/         where stages announce themselves: build order, commands and options are read from it
         stages/           what stages share: asking the pack, keeping a result
         contract/         the rules of the check, the facts it judges, and the OCaml sources read
-        decisions/        decision blocks in commit messages, and which project a clause belongs to (pure)
         check/            the check stage
         test/             the test stage
         trunk/            merges since the last clean trunk, the trace of a break, the record of a build, and the trunk stage
-        book/             the chapters (pure), writing them, and the book stage
         site/             the data of the site (pure), writing it, the site stage, and the rule that compiles the page in
         cli/              arguments read against the registry, build, job summary
       test/               one folder for each module that has tests, each with its own dune file
@@ -224,7 +220,7 @@ Verified on a laptop, in a temporary repository with a bare repository as its or
       ci/publish.sh       after the central build: record it and push p8-builds and p8-good
       PROTOCOL.md         the pack protocol
 
-The folders under `src/` are not namespaces. `src/dune` says `(include_subdirs unqualified)`, so a module keeps its plain name wherever its folder is, and `Book` is still `Book`. A folder is there so that the schematic can give a module its files by naming one folder, with no file listed one by one.
+The folders under `src/` are not namespaces. `src/dune` says `(include_subdirs unqualified)`, so a module keeps its plain name wherever its folder is, and `Site` is still `Site`. A folder is there so that the schematic can give a module its files by naming one folder, with no file listed one by one.
 
 ## Real and stub
 
@@ -233,7 +229,7 @@ Real, in OCaml:
 - Finding the project, reading the schematic and the settings, refusing a schematic whose arrows or cards name a module that is not drawn.
 - Reading clauses from `git log` with supersession. The rules match `tools/p8.py`.
 - Reading board events from the `p8-board` branch. The core only reads the board. The branches it writes are `p8-builds` and `p8-good`, and only through `p8b mark`. It uses the local branch, or `origin/p8-board` when there is no local one.
-- `book`, `site` and `trunk`, with the trace by bisect.
+- `site` and `trunk`, with the trace by bisect.
 - Running stages, timing them, gating, the exit code and the job summary.
 - The check. The core lists the project's files from Git and reads their lines and the OCaml sources itself. For every other language a pack reports plain facts about the files it is given, through its `facts` verb: imports, tests, functions, string literals and environment variables. `Contract` judges all of it against the schematic and the settings, so every rule is written once for every language. What holds when a project sets nothing: six gating tests for a module, counted over every test file in its homes; 300 lines for any text file, except the kinds `json` and `lock`; 40 lines and 10 branches for a function; typed parameters and returns. `p8b check --plain` prints one line for each problem and nothing else, which is what `p8 check` passes on, and `--caps-in DIR --only PATHS` judges the caps alone, on files that are not shared yet.
 

@@ -46,13 +46,24 @@ let history_of (events : Git.event list) =
 
 let clause_json (c : Clause.t) = `Assoc [ ("id", str c.id); ("text", str c.text); ("commit", str c.commit) ]
 
+(* The clauses, sorted by id, as (prefix, clauses), keeping the order. *)
+let by_prefix clauses =
+  List.fold_left
+    (fun groups (c : Clause.t) ->
+      let p = Clause.prefix c.id in
+      match groups with
+      | (q, cs) :: rest when q = p -> (q, c :: cs) :: rest
+      | _ -> (p, [ c ]) :: groups)
+    [] clauses
+  |> List.rev_map (fun (p, cs) -> (p, List.rev cs))
+
 let clauses_json (s : Schematic.t) (st : Clause.state) =
   let group (prefix, cs) =
     let owner = Option.map (fun (m : Schematic.module_) -> m.id) (Schematic.module_of_prefix s prefix) in
     `Assoc [ ("prefix", str prefix); ("module", opt_str owner); ("clauses", `List (List.map clause_json cs)) ]
   in
   `Assoc
-    [ ("live", `List (List.map group (Book.by_prefix st.live))); ("superseded", `List (List.map clause_json st.dead));
+    [ ("live", `List (List.map group (by_prefix st.live))); ("superseded", `List (List.map clause_json st.dead));
       ("stories", `List (List.map clause_json (List.filter Clause.is_story st.live))) ]
 
 (* Where a card had got to when the site was built: the last progress message for it on the record.
@@ -268,7 +279,7 @@ let stage (c : Registry.context) earlier =
 (* The site shows what every other stage found, so it follows them all. *)
 let () =
   Registry.register
-    { name = "site"; after = [ "check"; "test"; "trunk"; "book" ];
+    { name = "site"; after = [ "check"; "test"; "trunk" ];
       summary = "write a static, read-only view of the project: data.json, data.js and index.html";
       options = [ ("site-dir", "DIR", "write the site here (default: <project>/.p8/site)") ]; flags = []; opt_in = false; raw = None;
       make = (fun c -> { Stage.name = "site"; gates = false; run = stage c }) }

@@ -92,28 +92,12 @@ let roots_of_listing out =
   in
   List.sort_uniq compare (List.filter_map root (String.split_on_char '\n' out))
 
-let project_roots dir = Result.map roots_of_listing (read dir [ "ls-files"; ".p8/schematic.json"; "*/.p8/schematic.json" ])
-
-let parse_touched out =
-  let commit block =
-    match List.filter (( <> ) "") (List.map String.trim (String.split_on_char '\n' block)) with
-    | sha :: files -> Some (sha, files)
-    | [] -> None
-  in
-  List.filter_map commit (String.split_on_char '\x1e' out)
-
-let touched dir = from_head dir (fun () -> Result.map parse_touched (read dir [ "log"; "--name-only"; "--format=%x1e%H" ]))
-
 let lookup_ref dir name =
   let rec first = function
     | [] -> Ok None
     | r :: rest -> ( match lookup dir r with Ok (Some _) -> Ok (Some r) | Ok None -> first rest | Error e -> Error e)
   in
   first [ "refs/heads/" ^ name; "refs/remotes/origin/" ^ name ]
-
-let file_at dir ~rev ~path =
-  let at = rev ^ ":" ^ (if String.length path > 0 && path.[0] = '/' then path else "./" ^ path) in
-  match git dir [ "show"; at ] with Ok printed -> Some printed.Proc.out | Error _ -> None
 
 (* Git answers alike, with exit 1 and no word, when nothing has the name and when the commit it names cannot be read.
    So a name that gave no commit is asked for again as it stands: if it names an object, reading that object says why. *)

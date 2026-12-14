@@ -26,7 +26,7 @@ $dune test --root "$core"
 # The Python pack runs the project's tests with pytest.
 python3 -c "import pytest" 2>/dev/null || python3 -m pip install --quiet pytest || python3 -m pip install --quiet --break-system-packages pytest
 
-# The book and the site read the board branch, and the trunk stage checks every object of the board and
+# The site reads the board branch, and the trunk stage checks every object of the board and
 # the signal. A fresh clone has them only on origin. Each is fetched as a pattern that matches its one branch, so a
 # branch origin lacks is no error.
 if [ -z "${P8_OFFLINE:-}" ] && git -C "$repo" remote get-url origin >/dev/null 2>&1; then

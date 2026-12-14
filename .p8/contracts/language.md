@@ -75,7 +75,7 @@ One word for one thing, in the page, the code, the skills and the commits. The m
 
 - **verify**: to run the schematic check and the project's tests on the agent's own machine, on the committed work, inside the budget.
 - **trunk build**: the one central build of the trunk. It covers every merge since the last.
-- **stage**: one step of a build: check, scenarios, test, trunk, book, site. A stage gates or only reports.
+- **stage**: one step of a build: check, scenarios, test, trunk, site. A stage gates or only reports.
 - **gate**: to be able to fail a build. A gating test is a test that can.
 - **scratch test**: a test that helps its author and gates nothing.
 - **trace**: to find the first bad commit of a failed trunk build by bisect.
@@ -84,7 +84,6 @@ One word for one thing, in the page, the code, the skills and the commits. The m
 - **pack**: the command through which the core reaches one language. Also the skill that holds the rules for that language.
 - **core**: the builder, `p8b`. It holds no knowledge of any language.
 - **tool**: the command `p8`, which holds the board, claims, commits and checks.
-- **book**: the documentation rebuilt from Git history: the schematic, the live clauses, the acceptance stories and the decisions.
 - **site**: the read-only output of `p8b site` for one project, published as the branch `p8-site`.
 - **page**: the one HTML file of the site.
 - **setting**: a choice a team makes and the tool enforces, with a default and a closed set of values.

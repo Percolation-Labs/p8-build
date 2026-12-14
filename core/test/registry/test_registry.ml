@@ -8,11 +8,11 @@ let fails f = try ignore (f ()); false with Invalid_argument _ -> true
 
 let () =
   Registry.clear ();
-  List.iter Registry.register [ entry ~after:[ "db"; "book" ] "site"; entry "check"; entry ~after:[ "test" ] "book"; entry ~after:[ "check" ] "test"; entry ~after:[ "test" ] "db" ];
-  assert (names () = [ "check"; "test"; "book"; "db"; "site" ]);
-  assert (Registry.find "db" <> None && Registry.find "nope" = None);
+  List.iter Registry.register [ entry ~after:[ "trunk"; "lint" ] "site"; entry "check"; entry ~after:[ "test" ] "lint"; entry ~after:[ "check" ] "test"; entry ~after:[ "test" ] "trunk" ];
+  assert (names () = [ "check"; "test"; "lint"; "trunk"; "site" ]);
+  assert (Registry.find "trunk" <> None && Registry.find "nope" = None);
   assert (fails (fun () -> Registry.register (entry "check")));
-  Registry.register (entry ~after:[ "nope" ] "lint");
+  Registry.register (entry ~after:[ "nope" ] "audit");
   assert (fails Registry.entries);
   Registry.clear ();
   List.iter Registry.register [ entry ~after:[ "b" ] "a"; entry ~after:[ "a" ] "b" ];

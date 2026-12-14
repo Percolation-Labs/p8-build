@@ -24,11 +24,11 @@ ORIGIN = ("Give the project an origin now, so the founding can be delivered as i
 
 DELIVER = [
     "Deliver the founding as the first pull request. Write a file with text under ## Context, ## Decision, ## Consequences and "
-    "## Alternatives rejected: the main decisions of the founding and what was turned down. It becomes the first chapter of the book.",
+    "## Alternatives rejected: the main decisions of the founding and what was turned down.",
     "p8 verify --agent <you>, then p8 pr founding --title \"ADR: the founding of <project>\" --body <file>. It pushes the branch pr/founding.",
     "A host merges the pull request by rebase. With no host, land it by plain Git in any other clone of the origin: git fetch origin, "
     "git checkout -B landing origin/pr/founding, git rebase origin/main, git push origin HEAD:main.",
-    "p8 follow brings this folder in step with main. p8b build then writes the book in .p8/book."]
+    "p8 follow brings this folder in step with main."]
 
 STEPS: list[tuple[str, str, list[str], str]] = [
     ("brief", "Say what is being built, in the person's own words", [

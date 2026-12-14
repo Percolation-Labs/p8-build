@@ -79,18 +79,6 @@
    ]
   },
   {
-   "id": "book",
-   "name": "Book",
-   "layer": "domain",
-   "tier": null,
-   "prefix": "BOK",
-   "homes": [
-    "core/src/book",
-    "core/test/book"
-   ],
-   "files": []
-  },
-  {
    "id": "site",
    "name": "Site",
    "layer": "domain",
@@ -273,18 +261,6 @@
    "homes": [
     "core/src/board",
     "core/test/board"
-   ],
-   "files": []
-  },
-  {
-   "id": "decisions",
-   "name": "Decisions",
-   "layer": "domain",
-   "tier": null,
-   "prefix": "DEC",
-   "homes": [
-    "core/src/decisions",
-    "core/test/decisions"
    ],
    "files": []
   },
@@ -534,34 +510,6 @@
  ],
  "arrows": [
   [
-   "book",
-   "clause"
-  ],
-  [
-   "book",
-   "decisions"
-  ],
-  [
-   "book",
-   "git"
-  ],
-  [
-   "book",
-   "project"
-  ],
-  [
-   "book",
-   "registry"
-  ],
-  [
-   "book",
-   "schematic"
-  ],
-  [
-   "book",
-   "stage"
-  ],
-  [
    "check",
    "contract"
   ],
@@ -614,14 +562,6 @@
    "stage"
   ],
   [
-   "decisions",
-   "clause"
-  ],
-  [
-   "decisions",
-   "git"
-  ],
-  [
    "git",
    "clause"
   ],
@@ -644,10 +584,6 @@
   [
    "registry",
    "stage"
-  ],
-  [
-   "site",
-   "book"
   ],
   [
    "site",
@@ -1350,11 +1286,6 @@
   },
   {
    "from": "git",
-   "to": "type Event",
-   "does": "read"
-  },
-  {
-   "from": "book",
    "to": "type Event",
    "does": "read"
   },

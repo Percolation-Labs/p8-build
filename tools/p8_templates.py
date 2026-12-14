@@ -58,7 +58,7 @@ Order of work: fill in the contracts and the arrows, write the fakes, then let a
 '''
 
 
-IGNORED = "__pycache__/\n.pytest_cache/\n*.pyc\n.p8/book/\n.p8/site/\n"  # what a run and a build leave behind
+IGNORED = "__pycache__/\n.pytest_cache/\n*.pyc\n.p8/site/\n"  # what a run and a build leave behind
 NO_PHILOSOPHY = ("# Philosophy\n\nNot signed off. This copy of p8 did not carry the philosophy of P8 Build, so it is not here. "
                  "Copy .p8/contracts/philosophy.md from the P8 Build repository before any agent starts.\n")
 PROJECT_TEST = '''"""The test of the project module: the schematic is there and names its package."""

@@ -48,5 +48,5 @@ Git is the only record. There are no ADR files, no `adr/` folder and no other do
 
 - Commits are written at the grain of a spec. A pull request is written at the grain of a decision: ADR language and the acceptance it serves. The two are the same kind of thing at different grains.
 - `p8 pr` puts the description into Git inside the message of the last commit of the pull request, as a block that starts with `Decision:`. The same text is pasted as the pull request's description on the host. A separate commit with no file changed was tried first and the host dropped it when it rebased.
-- The book is rebuilt from history: decisions from those blocks, acceptance from the story clauses, specs from the other commits. If something is not in Git or in the code and its interfaces, it is not documented, and that is the intent.
 - Write the description to a scratch file outside the repository and pass it with `--body`.
+- If something is not in Git or in the code and its interfaces, it is not documented, and that is the intent.
