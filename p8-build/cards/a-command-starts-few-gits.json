@@ -1,18 +1,18 @@
 {
  "accept": "strace-counted process starts per command (claim, put, commit with --no-verify, say, board) before and after, quoted; each command fetches origin at most once; board pushes start no pre-push hook Python and no git maintenance; the transaction story's 949 starts fall by at least half; every story still passes with p8b on the PATH",
  "handed_back": {
-  "by": "Cleo",
-  "held_by": "Cleo",
-  "note": "trunk gitio restored; transaction story 839 starts by program (tx-T): transport of a local origin 323 (sh 63, rev-list 51, upload-pack 35, fetch 33, pack-objects 31, unpack-objects 30, for-each-ref 28, push 26, receive-pack 26), jurisdiction status+ls-files 103, delivery hash-object 57; tool-sync already fetches once and pushes once per command with no hook and no tool-started maintenance",
-  "of": 5,
-  "silent_minutes": 0.0,
-  "step": 3,
-  "why": "step 3 of 5: Ari's dead gitio edits are back to trunk (put 17:15:20, no diff). Fetch once, push once, no hook, no tool-started maintenance are met (51281f9). The 'at least half' clause is not met: 839 starts, of which 323 are the local origin's transport, 103 jurisdiction status/ls-files, 57 delivery hash-object. Halving in tool-sync means skipping the pre-decision fetch, which breaks the one-decision lease rule (decision recorded). Remaining work needs tool-jurisdiction and tool-delivery (Lux); need recorded on jurisdiction. Released so nobody waits on tool-sync and tool-gitio."
+  "by": "Toby",
+  "held_by": "Nell",
+  "note": "built and measured in a clone, patch ready; blocked: shared folder unreadable (KeyError modules), tool-claim in Otto's card",
+  "of": 6,
+  "silent_minutes": 1049.9,
+  "step": 4,
+  "why": "Nell stopped at 01:57 UTC on 14 December, step 4 of 6: built and measured, but the shared folder of that clone could not be read (KeyError modules) after Otto's put. The patch is only in that cloud clone."
  },
  "id": "a-command-starts-few-gits",
  "module": "tool-sync",
- "owner": "Nell",
- "status": "doing",
+ "owner": null,
+ "status": "open",
  "surface": [
   "tool-sync",
   "tool-gitio"

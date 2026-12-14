@@ -1,30 +1,8 @@
 {
- "agents": [
-  {
-   "agent": "Nell",
-   "card": "a-command-starts-few-gits",
-   "claimed": 1797209482.31,
-   "last_sign_minutes_ago": 1049.8,
-   "machine": 0.4,
-   "minutes_in_hand": 1115.9,
-   "minutes_left": null,
-   "module": "tool-sync",
-   "note": "built and measured in a clone, patch ready; blocked: shared folder unreadable (KeyError modules), tool-claim in Otto's card",
-   "of": 6,
-   "reason": null,
-   "staffed": 617.3,
-   "state": "silent",
-   "step": 4,
-   "surface": [
-    "tool-sync",
-    "tool-gitio"
-   ],
-   "worked": 1115.4
-  }
- ],
+ "agents": [],
  "faults": [
-  "fault line: the card a-command-starts-few-gits has been in the hands of Nell for 1115 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-clause-id-is-never-reused is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card a-command-starts-few-gits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-module-draws-its-own-edges is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-need-closes-on-the-commit-that-answered-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card commit-in-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -62,17 +40,16 @@
   "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, which nobody holds, unclaimed for 1363 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, which nobody holds, unclaimed for 1572 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, which nobody holds, unclaimed for 1518 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 2814 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 2815 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 1518 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1514 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, which nobody holds, unclaimed for 1541 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1546 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 1548 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/gitio/__init__.py, in the module tool-gitio, where card a-command-starts-few-gits (Nell) works, unclaimed for 2820 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 2820 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1247 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1564 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, where card a-command-starts-few-gits (Nell) works, unclaimed for 2905 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: the card a-command-starts-few-gits is in the hands of Nell, with no sign from Nell for 1049 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on."
+  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 2906 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 53,
@@ -80,6 +57,7 @@
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
+  "a-command-starts-few-gits",
   "a-module-draws-its-own-edges",
   "a-need-closes-on-the-commit-that-answered-it",
   "commit-in-seconds",
@@ -105,7 +83,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1783.5,
+   "last_sign_minutes_ago": 1783.6,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -129,7 +107,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1807.7,
+   "last_sign_minutes_ago": 1807.8,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -155,7 +133,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1834.2,
+   "last_sign_minutes_ago": 1834.3,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -178,10 +156,8 @@
    "agent": "Nell",
    "aliases": [],
    "at": "cloud",
-   "cards": [
-    "a-command-starts-few-gits"
-   ],
-   "last_sign_minutes_ago": 1049.8,
+   "cards": [],
+   "last_sign_minutes_ago": 1049.9,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -220,7 +196,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1810.3,
+   "last_sign_minutes_ago": 1810.4,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -257,7 +233,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1294.8,
+   "last_sign_minutes_ago": 1294.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -270,7 +246,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1759.0,
+   "last_sign_minutes_ago": 1759.1,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -281,7 +257,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1574.1,
+   "last_sign_minutes_ago": 1574.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -305,7 +281,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1430.8,
+   "last_sign_minutes_ago": 1430.9,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -331,7 +307,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1745.2,
+   "last_sign_minutes_ago": 1745.3,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -344,7 +320,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1726.6,
+   "last_sign_minutes_ago": 1726.7,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -364,6 +340,6 @@
  "working": [
   "Toby"
  ],
- "written": 1797276435.5,
- "written_at": "2026-12-14 19:27:15 UTC"
+ "written": 1797276437.9,
+ "written_at": "2026-12-14 19:27:17 UTC"
 }
