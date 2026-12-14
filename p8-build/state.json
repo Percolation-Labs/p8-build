@@ -4,7 +4,7 @@
    "agent": "Wren",
    "card": "reading-output-means-handling-failure",
    "claimed": 1797276863.693,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.6,
    "minutes_in_hand": 18.2,
    "minutes_left": null,
@@ -36,12 +36,12 @@
    "claimed": 1797276867.544,
    "last_sign_minutes_ago": 0.0,
    "machine": 1.4,
-   "minutes_in_hand": 18.1,
+   "minutes_in_hand": 18.2,
    "minutes_left": null,
    "module": "pack",
    "note": "verifying a commit",
    "of": 6,
-   "reason": "its need on tools/p8lib/delivery/scratch.py is unanswered",
+   "reason": "its need on .p8/schematic.json is unanswered",
    "staffed": 2884.3,
    "state": "blocked",
    "step": 4,
@@ -51,7 +51,7 @@
     "process",
     "contract"
    ],
-   "worked": 16.7
+   "worked": 16.8
   },
   {
    "agent": "Cato",
@@ -125,8 +125,8 @@
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 2931 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 58,
-  "oldest_minutes": 3126.4
+  "count": 59,
+  "oldest_minutes": 3126.5
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -165,7 +165,7 @@
    "cards": [
     "trunk-reads-results"
    ],
-   "last_sign_minutes_ago": 3.8,
+   "last_sign_minutes_ago": 3.9,
    "reason": null,
    "role": null,
    "started": null,
@@ -203,7 +203,7 @@
     "the-tool-judges-its-own-modules"
    ],
    "last_sign_minutes_ago": 0.0,
-   "reason": "its need on tools/p8lib/delivery/scratch.py is unanswered",
+   "reason": "its need on .p8/schematic.json is unanswered",
    "role": null,
    "started": null,
    "state": "blocked"
@@ -265,7 +265,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1579.3,
+   "last_sign_minutes_ago": 1579.4,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -278,7 +278,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1602.0,
+   "last_sign_minutes_ago": 1602.1,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -304,7 +304,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1427.4,
+   "last_sign_minutes_ago": 1427.5,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -317,7 +317,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1794.6,
+   "last_sign_minutes_ago": 1794.7,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -389,7 +389,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1759.8,
+   "last_sign_minutes_ago": 1759.9,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -415,7 +415,7 @@
    "cards": [
     "reading-output-means-handling-failure"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -445,6 +445,6 @@
   "Toby",
   "Wren"
  ],
- "written": 1797277956.0,
- "written_at": "2026-12-14 19:52:36 UTC"
+ "written": 1797277958.4,
+ "written_at": "2026-12-14 19:52:38 UTC"
 }
