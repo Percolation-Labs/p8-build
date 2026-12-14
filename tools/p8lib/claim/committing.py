@@ -1,7 +1,7 @@
 """The commit: the files a card put, made beside the trunk, verified, recorded on the board, and only then made the trunk."""
 from __future__ import annotations
 
-import os, re, sys
+import os, re, sys, tempfile
 
 from p8lib.gitio import Args, P8DIR, ZERO, git, identity, tip, tree_of
 from p8lib.record import Card, event, held_card
@@ -70,16 +70,12 @@ def spec(a: Args) -> str:
 def built(mine: list[str], msg: str, agent: str, before: str) -> str:
     """The commit of these files on top of before, made in an index of its own, so neither the trunk nor the shared
     index moves. Each path is taken as the folder has it, present or gone."""
-    index = os.path.join(P8DIR, "index-%d" % os.getpid())
-    env = dict(identity(agent), GIT_INDEX_FILE=index)
-    try:
+    with tempfile.TemporaryDirectory(prefix="index-", dir=P8DIR) as own:  # two containers on one folder give out the same process ids
+        env = dict(identity(agent), GIT_INDEX_FILE=os.path.join(own, "index"))
         git("read-tree", *([before] if before != ZERO else ["--empty"]), env=env)
         git("update-index", "--add", "--remove", "--", *mine, env=env)
         tree = git("write-tree", env=env).stdout.strip()
         return git("commit-tree", tree, *(["-p", before] if before != ZERO else []), "-m", msg, env=env).stdout.strip()
-    finally:
-        if os.path.exists(index):
-            os.remove(index)
 
 def refuse_reused(a: Args) -> None:
     """Refuse a message that gives a clause an id already spent, before anything is read of the folder or built. A

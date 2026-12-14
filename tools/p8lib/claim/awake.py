@@ -1,7 +1,7 @@
 """How long this machine slept, so that its sleep is never taken for the silence of the agents on it. [LEASE-9]"""
 from __future__ import annotations
 
-import json, os, time
+import json, os, tempfile, time
 from dataclasses import asdict, dataclass, field
 
 from p8lib.gitio import P8DIR
@@ -43,7 +43,7 @@ def look() -> list[list[float]]:
     elif was and 0 <= wall - was.wall < SLEPT:
         return sleeps  # looked at a moment ago
     os.makedirs(P8DIR, exist_ok=True)
-    with open("%s.%d" % (KEPT, os.getpid()), "w") as f:
+    with tempfile.NamedTemporaryFile("w", dir=P8DIR, delete=False) as f:
         json.dump(asdict(Awake(wall, up, sleeps)), f)
     os.replace(f.name, KEPT)
     return sleeps

@@ -3,7 +3,7 @@
 from test_claim_story.py so each file stays well inside testing.story_budget_secs."""
 import json, os, subprocess, sys
 
-from story_kit import adr, git, head, more, p8, project, put, run
+from story_kit import P8, adr, git, head, more, p8, project, put, run
 
 STORE = "demo/store/_impl/__init__.py"
 
@@ -67,12 +67,43 @@ def taken_back(tmp_path) -> None:
     assert r.returncode == 1 and "The next free id is STO-3." in r.stderr
 
 
+# Bo's whole commit is made while Ada's is, between the last file she stages and her tree, by a process of the same id
+AT_ONCE = """
+import os, sys
+sys.path.insert(0, sys.argv[1])
+from p8lib.claim import committing as c
+ask, seen = c.git, []
+def git(*words, **more):
+    if words[0] == "write-tree" and not seen:
+        seen.append("")
+        seen[0] = c.built(["bo"], "bo", "Bo", sys.argv[2])
+    return ask(*words, **more)
+c.git = git
+print(c.built(["ada"], "ada", "Ada", sys.argv[2]), seen[0])
+"""
+
+
+def side_by_side(tmp_path) -> None:
+    """TXN-31: two commits made at once each hold their own files alone, also where both processes have one id, as in two containers on one folder."""
+    a = project(tmp_path)
+    for name in ("ada", "bo"):
+        with open(os.path.join(a, name), "w") as f:
+            f.write(name)
+    base = head(a).strip()
+    r = subprocess.run([sys.executable, "-c", AT_ONCE, os.path.dirname(P8), base], cwd=a, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    held = [subprocess.run(["git", "diff", "--name-only", base, c], cwd=a, capture_output=True, text=True).stdout.split() for c in r.stdout.split()]
+    assert held == [["ada"], ["bo"]]
+    assert not [f for f in os.listdir(os.path.join(a, ".git", "p8")) if f.startswith("index-")]
+
+
 def test_a_commit_reaches_the_trunk_only_verified_and_recorded(tmp_path, monkeypatch):
     """BLD-17: every commit made through the tool is made beside the trunk, built and tested from a clean copy of itself, recorded on
     the board and only then made the trunk, so one that fails never reaches it and one stopped at any point leaves no commit there that the record does not name.
     With what closes a card and what follows: DONE-2, a done card is not claimed again, BRD-5, the board folds it, TST-5, its tests
     are the ones the schematic gives its module, and LIST-3, the clauses it added that no test names are said.
-    With COM-4, COM-5 and COM-6, a clause id that was introduced once is not introduced again in silence."""
+    With COM-4, COM-5 and COM-6, a clause id that was introduced once is not introduced again in silence. With TXN-31, two commits made at once share nothing."""
+    side_by_side(tmp_path / "both")
     spent(tmp_path / "spent", monkeypatch); taken_back(tmp_path / "back")  # merged here: both stories catch a commit that may not reach the trunk
     a = project(tmp_path)
     impl = os.path.join(a, "demo", "store", "_impl", "__init__.py")
