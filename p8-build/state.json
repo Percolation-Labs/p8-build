@@ -1,36 +1,24 @@
 {
  "agents": [
   {
-   "agent": "Toby",
-   "card": "two-boards-agree-but-for-the-clock",
-   "claimed": 1797285212.26,
-   "doing": "p8 open",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": null,
-   "machine": 0.3,
-   "minutes_in_hand": 1.9,
-   "minutes_left": null,
-   "module": "ci",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "ci"
-   ],
-   "worked": 1.6
-  },
-  {
    "agent": "Gwen",
    "card": "undelivered-work-wakes-the-coordinator",
    "machine": 1.0,
-   "minutes_ago": 8.9,
+   "minutes_ago": 9.0,
    "minutes_in_hand": 8.2,
    "staffed": 0.1,
    "state": "finished",
    "worked": 7.2
+  },
+  {
+   "agent": "Toby",
+   "card": "two-boards-agree-but-for-the-clock",
+   "machine": 0.3,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 1.9,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 1.6
   }
  ],
  "faults": [
@@ -68,7 +56,7 @@
  ],
  "needs_unclaimed": {
   "count": 26,
-  "oldest_minutes": 3144.7
+  "oldest_minutes": 3144.8
  },
  "open_cards": [
   "a-command-starts-few-gits",
@@ -119,7 +107,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1712.9,
+   "last_sign_minutes_ago": 1713.0,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -132,7 +120,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1955.9,
+   "last_sign_minutes_ago": 1956.0,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -145,7 +133,7 @@
    "cards": [
     "undelivered-work-wakes-the-coordinator"
    ],
-   "last_sign_minutes_ago": 8.9,
+   "last_sign_minutes_ago": 9.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -158,7 +146,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1948.3,
+   "last_sign_minutes_ago": 1948.4,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -171,7 +159,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1982.4,
+   "last_sign_minutes_ago": 1982.5,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -184,7 +172,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1783.4,
+   "last_sign_minutes_ago": 1783.5,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -195,7 +183,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1198.0,
+   "last_sign_minutes_ago": 1198.1,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -234,7 +222,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1958.5,
+   "last_sign_minutes_ago": 1958.6,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -284,7 +272,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1907.2,
+   "last_sign_minutes_ago": 1907.3,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -295,7 +283,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1722.3,
+   "last_sign_minutes_ago": 1722.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -307,10 +295,8 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [
-    "two-boards-agree-but-for-the-clock"
-   ],
-   "last_sign_minutes_ago": 0.1,
+   "cards": [],
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -321,7 +307,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1579.0,
+   "last_sign_minutes_ago": 1579.1,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -360,7 +346,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1874.8,
+   "last_sign_minutes_ago": 1874.9,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -380,6 +366,6 @@
  "working": [
   "Toby"
  ],
- "written": 1797285326.4,
- "written_at": "2026-12-14 21:55:26 UTC"
+ "written": 1797285328.3,
+ "written_at": "2026-12-14 21:55:28 UTC"
 }
