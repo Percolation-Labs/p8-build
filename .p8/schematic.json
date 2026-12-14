@@ -2203,21 +2203,19 @@
    "accept": "The board's refused claims give a ranked list of hot files by total waiting time, shown by p8 status. A file past flow.hot_file_lines lines, or one that more than flow.hot_file_cards cards touched in seven days, gets a warning on commit naming the split to make. Derived files (state.json, generated types) are never leased; they are rebuilt from source. Carried out on today's board history: the list names the schematic, settings and the build workflow, with their real waiting times."
   },
   {
-   "id": "a-stopped-agent-wakes-its-coordinator",
-   "module": "watch",
-   "title": "an agent that stops wakes its coordinator, with the last thing it said",
-   "surface": [
-    "watch",
-    "process",
-    "skills"
-   ]
-  },
-  {
    "id": "the-scratch-space-loses-nothing",
    "module": "tool-delivery",
    "title": "p8 deletes nothing from a scratch space that the trunk does not hold",
    "surface": [
     "tool-delivery"
+   ]
+  },
+  {
+   "id": "a-merge-closes-its-issues",
+   "module": "ci",
+   "title": "a merged delivery closes the issues it names, and a release starts the whole scenario catalogue",
+   "surface": [
+    "ci"
    ]
   }
  ]
