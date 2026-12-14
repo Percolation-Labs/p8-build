@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass
 from p8lib.gitio import P8DIR, PREFIX, PROJECT, ROOT, Args, git, tip
 from p8lib.record import Card, event, held_card
 from p8lib.settings import setting
-from p8lib.check.caps import over_the_caps
+from p8lib.check import over_the_caps
 from p8lib.jurisdiction import changed_paths, derived_of, in_box, module_of_path, owner_of
 from p8lib.delivery.clearing import clear_all, say_never_opened, set_aside
 from p8lib.delivery.landing import Arrival, hashes, land, landing

@@ -7,12 +7,12 @@ from dataclasses import asdict, dataclass, fields, replace
 
 from p8lib.gitio import Args, ENTRY, Json, PREFIX, ROOT, SEAT, TOP, git, schematic, tree_of
 from p8lib.check import cmd_check
-from p8lib.check.stories import keep, problems, traced
 from p8lib.record import event, held_now
 from p8lib.settings import setting, verify_mode
 from p8lib.delivery.budget import Baseline, Cost, after_run, before_run, compared, cost_here, keep_cost, weighed
 from p8lib.delivery.surface import planned, remember, told
 from p8lib.delivery.core import built
+from p8lib.delivery.stories import problems
 
 OWED = "P8_OWED"  # the tests a clean copy owes, as a JSON list, when verify.mode is not strict
 
@@ -25,7 +25,6 @@ class Verdict:
     summary: str
     budget: float = 0.0  # the setting in that clean copy, for whoever weighs the seconds. A copy that names none is not weighed
     tests: list[str] | None = None  # the tests the run owed, or None when it ran every command of verify.commands
-    calls: dict[str, Json] | None = None  # what each test file the run traced called, by p8lib.check.stories.traced
     costs: dict[str, float] | None = None  # the processor seconds each test file cost, as traced, or None where the run was not traced
 
 def verdict_of(line: str) -> Verdict:
@@ -59,8 +58,8 @@ def run_commands(where: str, env: dict[str, str], commands: list[str]) -> Verdic
     return Verdict(None, "", secs, summary, budget)
 
 def checked() -> tuple[int, str, str]:
-    """The schematic check of this copy, run in this process, which is already this copy's own tool: its exit code
-    and what it printed. Starting another Python only to import the same tool again cost more than the check."""
+    """The schematic check of this copy, asked by this process, which is already this copy's own tool: its exit code
+    and what it printed."""
     out, err, code = io.StringIO(), io.StringIO(), 0
     try:
         with redirect_stdout(out), redirect_stderr(err):
@@ -94,14 +93,13 @@ def judged_calls(v: Verdict, out: str) -> Verdict:
         with open(os.path.join(ROOT, test)) as f:
             texts[test] = f.read()
     s = schematic()
-    calls = traced(raw, texts, s)
     v = replace(v, costs={t: float(r["secs"]) for t, r in raw.items() if "secs" in r})
-    bad, slow = problems(calls, texts, s), costly(raw, setting("testing.story_budget_secs", ROOT))
+    bad, slow = problems(raw, texts, s), costly(raw, setting("testing.story_budget_secs", ROOT))
     if bad and v.failure is None:
-        return replace(v, failure="p8: a story declares a module it never calls into, so this is not verified", detail="\n".join(bad), calls=calls)
+        return replace(v, failure="p8: a story declares a module it never calls into, so this is not verified", detail="\n".join(bad))
     if slow and v.failure is None:
-        return replace(v, failure="p8: a test file cost more than testing.story_budget_secs, so this is not verified", detail="\n".join(slow), calls=calls)
-    return replace(v, calls=calls)
+        return replace(v, failure="p8: a test file cost more than testing.story_budget_secs, so this is not verified", detail="\n".join(slow))
+    return v
 
 def costly(raw: dict[str, Json], budget: int) -> list[str]:
     """One line for each test file whose run cost more processor seconds than the budget, the costliest first. Every
@@ -225,8 +223,6 @@ def verified(agent: str, head: str, card: str | None = None, tier: str = "commit
     plan = None if mode == "strict" else planned(mode, tier, head, since)
     before = before_run(setting("testing.local_budget_secs")) if tier == "commit" else None  # taken first, on either side of the run
     v = weighed_for(tier, clean_copy_verdict(head, None if plan is None else plan.tests), head, before)
-    if v.calls:
-        keep(v.calls, head)
     if plan is not None:
         v = replace(v, summary=told(plan, v.summary))
         if v.failure is None:

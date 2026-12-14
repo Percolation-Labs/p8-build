@@ -2,7 +2,7 @@
 already stand on the same content, so nothing is run twice on what it already passed on.
 
 A test sits in a module's home, and a story says on its first line the modules whose clauses it proves (# covers:
-..., p8lib.check.stories), which the trace of its runs holds it to. A change owes the tests of the modules it
+..., p8lib.delivery.stories), which the trace of its runs holds it to. A change owes the tests of the modules it
 touches and the stories that declare them, and at a delivery those of the modules one arrow away that use the ones
 whose face it moved (p8lib.delivery.interface); behind an unchanged face the trunk build is the net. Under
 verify.mode surface a commit owes the first, so it takes seconds, and a delivery owes both; lucky owes less and strict
@@ -15,10 +15,10 @@ import hashlib, json, os
 from dataclasses import dataclass
 
 from p8lib.gitio import Json, OBJECTS, P8DIR, SEAT, TOP, git, local, tip
-from p8lib.check.stories import covers, programs
 from p8lib.jurisdiction import owners, schematic_at
 from p8lib.delivery.core import CORE
 from p8lib.delivery.interface import faces
+from p8lib.delivery.stories import covers, programs
 
 PASSED = os.path.join(P8DIR, "verify-passed.json")  # the content each test passed on here. This machine's own
 

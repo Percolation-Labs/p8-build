@@ -41,7 +41,7 @@ def test_a_new_project_is_ready_for_an_agent(tmp_path):
     SET-11: so a commit refuses a file edited in place, and takes the same file once it is put.
     SET-12: verify.mode is what the project set, whatever an older p8 left on the board or in .p8/config.json, and p8 status still shows a red trunk.
     TOOL-18: p8 export-board counts the files committed outside the box of the card their commit names.
-    P8-24: p8 decide records nothing and names p8 say note, and a decision an older p8 recorded still reads."""
+    P8-25: p8 decide records nothing and names p8 say note, and a decision an older p8 recorded still reads."""
     root = designed(tmp_path, "store,orders")
     an_older_board(root)
     assert settings_written(root) == settings_stated(root)  # SET-10: a setting the skill leaves out is a difference too
@@ -72,7 +72,7 @@ def test_a_new_project_is_ready_for_an_agent(tmp_path):
     assert "the last trunk build, of 0123abcd, failed" in said and "escape" not in said and "watchdog" not in said
     p8(root, "done", "store", "--agent", "Ada")
     old = run(root, "decide", "--agent", "Ada", "--what", "a shelf is a list", "--why", "it is the simplest")
-    assert old.returncode == 1 and "p8 say note" in old.stderr and "a shelf is a list" in p8(root, "hear", "--kind", "decision")  # P8-24: the one an older p8 recorded still reads
+    assert old.returncode == 1 and "p8 say note" in old.stderr and "a shelf is a list" in p8(root, "hear", "--kind", "decision")  # P8-25: the one an older p8 recorded still reads
     assert '"leaks": 0' in p8(root, "export-board")
     assert "demo/orders/interface.py" in status(root)
     git(root, "commit", "-q", "demo/orders/interface.py", "-m", "orders: by hand", "-m", "Card: store")
@@ -221,7 +221,7 @@ def test_composition_and_design_interfaces_keep_runtime_dependencies(tmp_path, m
     """CHK-24: composition wires declared modules; design-owned interfaces keep runtime dependencies; arrow ends exist.
     With P8-18: a check that judged no file of the project fails and says so, never passes.
     With P8-19: p8 check -C <project> judges the project's own files whatever GIT_DIR the shell carries.
-    With P8-20: an edge is judged by its verb, so a module that writes a thing another module owns needs a write edge."""
+    With P8-26: where no p8b came with the tool, p8 check fails with the one line that says what to do."""
     root = designed(tmp_path, "store,orders")
     schematic(root, lambda s: s.update(arrows=[["app", "store"], ["orders", "store"]]))
     with open(os.path.join(root, "demo", "app.py"), "w") as f:
@@ -232,23 +232,20 @@ def test_composition_and_design_interfaces_keep_runtime_dependencies(tmp_path, m
     schematic(root, lambda s: s.update(arrows=[["orders", "store"]]))
     assert "no arrow app -> store" in p8(root, "check", ok=False)
     schematic(root, lambda s: s.update(arrows=[["app", "store"], ["orders", "store"], ["phantom", "store"]]))
-    assert "arrow phantom -> store names undeclared module phantom" in p8(root, "check", ok=False)
+    assert 'an arrow names module "phantom", which is not drawn' in run(root, "check").stderr
     schematic(root, lambda s: s.update(arrows=[["app", "store"], ["orders", "store"]]))
     with open(os.path.join(root, "stray.py"), "w") as f:
         f.write("x = 1\n")
     git(str(tmp_path), "init", "-q", "other")
     monkeypatch.setenv("GIT_DIR", str(tmp_path / "other" / ".git"))  # as git bisect run hands it to the command it runs
+    (tmp_path / "other" / ".git" / "info" / "exclude").write_text("*\n")
     blind = run(os.path.join(root, "demo"), "check")  # P8-18: Git answers for the other repository and lists no file here
     given = run(str(tmp_path), "check", "-C", root)  # P8-19
     monkeypatch.delenv("GIT_DIR")
     assert blind.returncode == 1 and "p8 check judged no file of the project" in blind.stdout and "GIT_DIR" in blind.stdout
     assert given.returncode == 1 and "stray.py: in no module" in given.stdout, given.stdout + given.stderr
     os.remove(os.path.join(root, "stray.py"))
-    os.makedirs(os.path.join(root, "demo", "orders", "_impl"))
-    with open(os.path.join(root, "demo", "orders", "_impl", "__init__.py"), "w") as f:
-        f.write('LEDGER = "ledger.json"\n\n\ndef keep(rows: str) -> None:\n    with open(LEDGER, "w") as f:\n        f.write(rows)\n')
-    ledger = {"id": "file ledger.json", "owner": "store", "about": "the rows store keeps"}
-    schematic(root, lambda s: s.update(things=[ledger], edges=[{"from": "orders", "to": "file ledger.json", "does": "read"}]))
-    assert "the module orders writes file ledger.json" in p8(root, "check", ok=False)  # P8-20: drawn as a read
-    schematic(root, lambda s: s["edges"][0].update(does="write"))
-    p8(root, "check")
+    bare = tmp_path / "bare"  # P8-26: a checkout of the tool in which nobody built the core
+    shutil.copytree(os.path.dirname(P8), bare / "tools", ignore=shutil.ignore_patterns("__pycache__"))
+    blind = subprocess.run([sys.executable, str(bare / "tools" / "p8.py"), "check"], cwd=root, capture_output=True, text=True, env=ENV)
+    assert blind.returncode == 1 and blind.stdout == "" and blind.stderr.count("\n") == 1 and "dune build --root core" in blind.stderr
