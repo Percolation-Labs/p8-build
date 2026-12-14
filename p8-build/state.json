@@ -1,14 +1,36 @@
 {
  "agents": [
   {
+   "agent": "Toby",
+   "card": "a-put-keeps-the-mode",
+   "claimed": 1797288158.811,
+   "doing": null,
+   "last_sign_minutes_ago": 0.0,
+   "last_words": null,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "tool-delivery",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.1,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "tool-delivery"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "Nim",
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": null,
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.9,
    "last_words": "step 4 of 5, re-measuring the trunk set with the reworked count",
    "machine": 0.0,
-   "minutes_in_hand": 21.2,
+   "minutes_in_hand": 21.3,
    "minutes_left": null,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
@@ -20,7 +42,7 @@
    "surface": [
     "scenario"
    ],
-   "worked": 21.2
+   "worked": 21.3
   },
   {
    "agent": "Orla",
@@ -46,7 +68,7 @@
     "tool-jurisdiction",
     "tool-stories"
    ],
-   "worked": 5.6
+   "worked": 5.7
   },
   {
    "agent": "Milo2",
@@ -91,7 +113,7 @@
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1501 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1590 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, which nobody holds, unclaimed for 138 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
-  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1312 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
+  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card a-put-keeps-the-mode (Toby) works, unclaimed for 1312 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 1713 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 1473 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card retro-and-audit-go (Orla) works, unclaimed for 3104 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
@@ -99,9 +121,9 @@
   "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, where card retro-and-audit-go (Orla) works, unclaimed for 1560 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card retro-and-audit-go (Orla) works, unclaimed for 165 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card retro-and-audit-go (Orla) works, unclaimed for 1713 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, which nobody holds, unclaimed for 169 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1574 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1647 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, where card a-put-keeps-the-mode (Toby) works, unclaimed for 169 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card a-put-keeps-the-mode (Toby) works, unclaimed for 1574 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card a-put-keeps-the-mode (Toby) works, unclaimed for 1648 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 1735 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1442 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, where card retro-and-audit-go (Orla) works, unclaimed for 1760 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
@@ -111,7 +133,6 @@
   "oldest_minutes": 3191.9
  },
  "open_cards": [
-  "a-put-keeps-the-mode",
   "choices-are-notes"
  ],
  "open_unheld": [],
@@ -136,7 +157,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1760.1,
+   "last_sign_minutes_ago": 1760.2,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -238,7 +259,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.9,
    "reason": null,
    "role": null,
    "started": null,
@@ -264,7 +285,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1772.0,
+   "last_sign_minutes_ago": 1772.1,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -363,8 +384,10 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [],
-   "last_sign_minutes_ago": 0.1,
+   "cards": [
+    "a-put-keeps-the-mode"
+   ],
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -437,6 +460,6 @@
   "Orla",
   "Toby"
  ],
- "written": 1797288156.8,
- "written_at": "2026-12-14 22:42:36 UTC"
+ "written": 1797288158.8,
+ "written_at": "2026-12-14 22:42:38 UTC"
 }
