@@ -4,16 +4,17 @@ from __future__ import annotations
 import os, subprocess, sys
 
 from p8lib.gitio import Args, ROOT, RUNNING
-from p8lib.gitio.home import beside, builds
+from p8lib.gitio.home import beside, builds, installed
 
 BUILD_IT = "Build it beside the tool with: dune build --root core"
 
-def core_says(words: list[str], given: str | None = None) -> "subprocess.CompletedProcess[str] | None":
+def core_says(words: list[str], given: str | None = None, or_installed: bool = False) -> "subprocess.CompletedProcess[str] | None":
     """What the p8b that came with this tool answers to a command about this project. One that is built for another
-    machine, or too old to know these words, is passed over for the next one, and with none the answer is None."""
+    machine, or too old to know these words, is passed over for the next one, and with none the answer is None. A
+    question that only reads the board may also go to the p8b installed here. A verdict may not: it is this tool's."""
     env = dict(os.environ)
     env.setdefault("P8_PACKS", os.path.join(beside(RUNNING), "core", "packs"))  # a p8b a verification kept stands beside none
-    for found in builds(RUNNING):
+    for found in builds(RUNNING) + [installed("p8b") or ""] * or_installed:
         if os.access(found, os.X_OK):
             try:
                 r = subprocess.run([found, words[0], "--project", ROOT, *words[1:]], capture_output=True, text=True, env=env, input=given or "")

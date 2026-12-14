@@ -2,7 +2,7 @@
 trunk's tool that the launcher ./p8 keeps under <git dir>/p8/tool and tools/p8_trunk.py makes."""
 from __future__ import annotations
 
-import json, os
+import json, os, shutil
 
 BUILDS = (os.path.join("core", "bin", "p8b"),  # where a release holds p8b, and where a checkout that built it does
           os.path.join("core", "_build", "install", "default", "bin", "p8b"))
@@ -39,6 +39,11 @@ def shared_folder(gitdir: str) -> str:
             return os.path.dirname(f.read().strip())
     except OSError:
         return os.path.dirname(gitdir)
+
+def installed(name: str) -> str | None:
+    """A program of the release installed on this machine. An agent's PATH is often a short one, so it is also looked
+    for where core/ci/install.sh puts it unless it is told another place."""
+    return shutil.which(name) or shutil.which(os.path.expanduser("~/.local/bin/" + name))
 
 def builds(entry: str) -> list[str]:
     """Where the p8b that goes with this tool can be, the best first: beside it. A copy has none beside it, so first
