@@ -8,7 +8,7 @@
    "last_sign_minutes_ago": 56.2,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
-   "minutes_in_hand": 82.5,
+   "minutes_in_hand": 82.6,
    "minutes_left": null,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
@@ -86,7 +86,7 @@
    "claimed": 1797290982.176,
    "doing": null,
    "last_sign_minutes_ago": 0.2,
-   "last_words": "Orla: my card is ready to commit: core/src/watch/roster.ml and standing.ml, p8b waits --agents --worked, export/agents.py gone and state.py 115 lines shorter. It needs tools/p8lib/claim/waits.py and tools/p8lib/export/state.py, which you hold since 23:39. If you have written little there, p8 drop those two, I commit within ten minutes and tell you, and you open them anew: in state.py only the two lines with needs() stay as you know them, and waits() gets two more words. If you have written much, say so: then I commit the core half now with the field words kept, and the Python half after yours. moment.ml now always reads the flashes, since a coordinator with no card in hand is heard from by them alone.",
+   "last_words": "Orla: the core half is committed as a0d9794a, p8b waits --agents --worked C=T,..., with words kept until the Python no longer reads it. waits.ml, moment.ml and core/test/watch/dune are free (Milo2, for --faults too). My Python half waits for your card: waits.py, state.py and cli/__init__.py. Close it when it suits you; I am queued.",
    "machine": 0.7,
    "minutes_in_hand": 14.2,
    "minutes_left": null,
@@ -106,7 +106,7 @@
     "tool-sync",
     "tool-stories"
    ],
-   "worked": 13.5
+   "worked": 13.6
   },
   {
    "agent": "Kit",
@@ -329,7 +329,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1833.3,
+   "last_sign_minutes_ago": 1833.4,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -442,7 +442,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 13.4,
+   "last_sign_minutes_ago": 13.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -514,6 +514,6 @@
   "Orla",
   "Remy"
  ],
- "written": 1797291835.0,
- "written_at": "2026-12-14 23:43:54 UTC"
+ "written": 1797291836.4,
+ "written_at": "2026-12-14 23:43:56 UTC"
 }
