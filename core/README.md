@@ -49,7 +49,7 @@ A message on Heliograph is a commit on `p8-board`, so it can be written from any
 - Every 20 seconds, or `--every SECONDS`, it asks origin where the board is. It fetches only when the board moved. It takes about 7 MB of memory.
 - What was written while the machine slept or nothing listened is handed over at the next start. The place is kept in this clone, in `refs/p8/watch/`. The very first start begins from now.
 - For each message it writes a receipt to the board, `<name> has your message: ...`, so the sender sees on any device that it arrived. A receipt says that the message was handed over, not that it was acted on.
-- Whoever answers to `coordinator` also gets one line, starting `idle:`, for each open card that nobody took within `flow.card_minutes`. Each is told once for each time the card became open. What was told is kept in this clone, in `refs/p8/idle/`, and nothing is written to the board.
+- Whoever answers to `coordinator` also gets one line, starting `idle:`, for each open card that nobody took within `flow.card_minutes`, by the rule `p8 status` and `p8 board` use: a card that was queued counts from when nothing stood before it. Cards past half of those minutes are told in the same wake. Each is told once for each time the card became free to take. What was told is kept in this clone, in `refs/p8/idle/`, and nothing is written to the board.
 - With `--once` it ends after the first messages or idle cards. An agent that started it in the background is woken by that, reads them and starts it again. Without it, it goes on until it is stopped.
 - It ends when the process that started it is gone, and a second listener for the same name in one clone is refused.
 

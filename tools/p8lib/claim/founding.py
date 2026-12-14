@@ -30,8 +30,8 @@ def founding(s: Json) -> list[str]:
 
 def founding_ahead(cards: dict[str, Card], s: Json) -> list[str]:
     """The founding cards whose turn has not come. They are worked in order, so every one after the first that is
-    not done waits for it. A parked card is not on the board and holds no turn."""
-    return [cid for cid in founding(s) if cid in cards and cards[cid].get("status") != "done"][1:]
+    not done waits for it. A parked card is worked by nobody and holds no turn."""
+    return [cid for cid in founding(s) if cid in cards and cards[cid].get("status") not in ("done", "parked")][1:]
 
 def refuse_unfounded(cid: str, s: Json) -> None:
     """Refuse the claim of every card but the founding cards up to the acceptance while the founding is not signed

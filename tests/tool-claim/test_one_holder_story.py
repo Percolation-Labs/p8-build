@@ -3,7 +3,7 @@
 its own, and a card closes on a commit."""
 import os, subprocess, sys, time
 
-from story_kit import ENV, P8, designed, git, more, p8, put, run, schematic, status
+from story_kit import ENV, P8, clock, designed, git, more, p8, put, run, schematic, status
 
 TAKEN = """
 import os, sys, time
@@ -92,7 +92,8 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     assert r.returncode == 1 and "Cy holds root and gave a sign" in r.stderr and "p8 status measures it" in r.stderr
     said = subprocess.run([sys.executable, "-c", SILENT], cwd=a, capture_output=True, text=True, env=ENV).stdout  # as it stands 26 minutes on
     assert "root is back on the board: open, with no holder, and the modules examples, store free." in said
-    assert "the card root is open and in nobody's hands" in p8(a, "board")  # the hand-back is no fault; going unstaffed is
+    with clock(26 + 11):
+        assert "the card root is open and in nobody's hands" in p8(a, "board")  # the hand-back is no fault; going unstaffed is
     assert "claimed store" in p8(a, "claim", "store", "--agent", "Ada")  # the stopped card's modules are free at once
     assert "queued behind" not in p8(a, "board")  # CUT-8: root shares the module store with Ada's card, and no contract
     p8(a, "hand-back", "store", "--agent", "Ada", "--why", "Dov takes it from here")  # a holder hands its own card back

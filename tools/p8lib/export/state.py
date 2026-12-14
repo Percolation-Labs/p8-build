@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import json, sys, time
 
-from p8lib.gitio import Args, Json, PROJECT, git, now as clock, schematic, tip
+from p8lib.gitio import Args, Json, PROJECT, git, now as clock, tip
 from p8lib.record import Card, Event, FOLLOW, all_cards, events, state_path
 from p8lib.record.needs import Need, needs
 from p8lib.settings import cores, setting, watch_line
-from p8lib.claim.flags import flags, limit, queued_behind
-from p8lib.claim.founding import founding_ahead
+from p8lib.claim.flags import flags
+from p8lib.claim.idle import limit, unstaffed
 from p8lib.claim.signs import worked_here
 from p8lib.claim.undelivered import undelivered_lines
 from p8lib.delivery.ground import ground
@@ -144,18 +144,13 @@ def oversubscribed(working: list[str], serves: int) -> list[str]:
     return ["fault line: %d agents are working and this machine can serve %d. Every wall-clock figure is %d/%d times "
             "its processor time. Park a card or raise flow.agents." % (len(working), serves, len(working), serves)]
 
-def unstaffed(cards: dict[str, Card]) -> list[str]:
-    """The open cards an agent could take now, by the rule of the fault line for an idle card: one queued behind a card
-    in play, and a founding card whose turn has not come, wait for a card and not for an agent."""
-    ahead = founding_ahead(cards, schematic())
-    return sorted(k for k, c in cards.items() if c.get("status") == "open" and k not in ahead and not queued_behind(c, cards))
-
 def state(at: str | None = None, changed: dict[str, str] | None = None, added: Event | None = None) -> State:
     """The whole state, from the board as it stands now or stood at a commit, with the files and the event of a board
     commit that is not made yet read on top of it, the signal channel and the trunk. The shared folder is read again
     for p8 status and for an event that may have moved it, and otherwise taken as it was last read here."""
     now, at = clock(), at or tip()
-    cards = {k: c for k, c in all_cards(at, changed).items() if c.get("status") != "parked"}
+    every = all_cards(at, changed)
+    cards = {k: c for k, c in every.items() if c.get("status") != "parked"}
     ev, found, flashes = events(at, added), needs(at, changed, added), signals()
     doing = {k: c for k, c in cards.items() if c.get("status") == "doing" and c.get("owner")}
     held = [in_hand(k, c, ev, flashes, found, doing, now) for k, c in sorted(doing.items())]
@@ -167,9 +162,9 @@ def state(at: str | None = None, changed: dict[str, str] | None = None, added: E
     return {"project": PROJECT, "written": round(now, 1), "written_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(now)),
             "working": working, "serves": serves, "processors": cores(),
             "agents": rows, "roster": roster,
-            "open_unheld": unstaffed(cards),
+            "open_cards": sorted(k for k, c in cards.items() if c.get("status") == "open"), "open_unheld": unstaffed(every, ev, now),
             "needs_unclaimed": {"count": len(free), "oldest_minutes": ago(min(free, default=None), now)},
-            "faults": flags(cards, found, now, ground(added is None or added.get("kind") in MOVES)) + no_sign(held) + oversubscribed(working, serves), "trunk": trunk()}
+            "faults": flags(every, found, now, ground(added is None or added.get("kind") in MOVES), ev) + no_sign(held) + oversubscribed(working, serves), "trunk": trunk()}
 
 def written(parent: str | None, files: dict[str, str], event: Event) -> str:
     """The state file as the board keeps it: the state the event leaves the board in, worked out from the commit the
@@ -205,7 +200,7 @@ def lines(s: State) -> list[str]:
 
 def cmd_status(a: Args) -> None:
     """The whole live state of the project in under a second, from local refs and with no network: each agent as
-    working, blocked, finished or stopped, the open cards nobody has, the unclaimed needs, every fault line, the trunk
+    working, blocked, finished or stopped, the open cards nobody took in time, the unclaimed needs, every fault line, the trunk
     and its last build. The same JSON is kept on the board as one file, written in the commit of every event, all but
     the fault lines of done cards whose commit never reached origin's trunk: those say what this clone holds."""
     s = state()

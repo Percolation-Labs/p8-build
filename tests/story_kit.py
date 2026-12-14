@@ -1,6 +1,6 @@
 """What every story of the tool starts from: a scratch project, the tool run inside it, and Git as the designer."""
-import atexit, contextlib, inspect, io, json, os, runpy, shutil, subprocess, sys, tempfile
-from typing import Callable
+import atexit, contextlib, inspect, io, json, os, runpy, shutil, subprocess, sys, tempfile, time
+from typing import Callable, Iterator
 
 P8 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "p8.py")
 # The stories bring their own Git identity, over whatever the machine has or lacks: a runner has none, and p8 init commits as the person.
@@ -65,6 +65,19 @@ def p8(cwd: str, *args: str, ok: bool = True) -> str:
     r = run(cwd, *args)
     assert (r.returncode == 0) == ok, r.stdout + r.stderr
     return r.stdout
+
+
+@contextlib.contextmanager
+def clock(minutes: float) -> Iterator[None]:
+    """Every command run inside reads and writes the time that many minutes from now, or before now when negative."""
+    with tempfile.NamedTemporaryFile("w", prefix="p8-clock-") as f:
+        f.write("%.3f" % (time.time() + 60 * minutes)); f.flush()
+        was = os.environ.get("P8_CLOCK")
+        os.environ["P8_CLOCK"] = f.name
+        try:
+            yield
+        finally:
+            os.environ.pop("P8_CLOCK") if was is None else os.environ.update(P8_CLOCK=was)
 
 
 def git(cwd: str, *args: str) -> None:

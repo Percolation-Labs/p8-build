@@ -1,22 +1,15 @@
 """What the board raises by itself: every fault line, so a flag never waits on someone's memory."""
 from __future__ import annotations
 
-from p8lib.gitio import schematic
-from p8lib.record import Card
+from p8lib.record import Card, Event, events
 from p8lib.record.needs import Need
-from p8lib.settings import raw_config
 from p8lib.jurisdiction import leased, module_of_path, nested_in, owner_of, taken_at
-from p8lib.claim.founding import founding_ahead
-from p8lib.claim.holding import contracts_held_elsewhere, fault_lines
+from p8lib.claim.holding import fault_lines
+from p8lib.claim.idle import limit, queued_behind, unstaffed
 from p8lib.claim.recording import unheard_lines
 from p8lib.delivery.budget import slow_trunk
 from p8lib.delivery.finished import in_place_lines
 from p8lib.delivery.ground import Ground, ground
-
-def limit() -> int:
-    """The minutes a card may be in hand and a need may wait: flow.card_minutes, ten when the project does not say."""
-    found: object = raw_config().get("flow", {}).get("card_minutes", 10)
-    return found if isinstance(found, int) and found > 0 else 10
 
 def late_cards(cards: dict[str, Card], now: float) -> list[str]:
     """One line for each card in someone's hands longer than the limit, with the holder and the minutes."""
@@ -27,10 +20,6 @@ def late_cards(cards: dict[str, Card], now: float) -> list[str]:
             out.append("fault line: the card %s has been in the hands of %s for %d minutes, past the %d of flow.card_minutes. Cut it "
                        "smaller, or record what blocks it with p8 need." % (cid, c.get("owner"), (now - float(since)) / 60, limit()))
     return out
-
-def queued_behind(c: Card, cards: dict[str, Card]) -> list[str]:
-    """The cards in play that hold a contract an open card was cut with. It cannot be claimed before they close."""
-    return [h.card for h in contracts_held_elsewhere("", c.get("contract") or [], cards)] if c.get("status") == "open" else []
 
 def still_waits(c: Card, cards: dict[str, Card]) -> list[str]:
     """The cards a waiting card named that are not done yet."""
@@ -45,12 +34,11 @@ def notes(cid: str, c: Card, cards: dict[str, Card], accept: str | None) -> list
         out.append("waiting on %s: %s" % (", ".join(still_waits(c, cards)), c.get("waits_why")))
     return out
 
-def idle_cards(cards: dict[str, Card]) -> list[str]:
-    """One line for each open card that no agent has and no card in play stands before, and one for each waiting
-    card whose wait is over. The founding cards are worked in order, so only the next of them can be idle."""
-    ahead = founding_ahead(cards, schematic())
+def idle_cards(cards: dict[str, Card], ev: list[Event], now: float) -> list[str]:
+    """One line for each open card that waits for an agent, by the one rule of idle.py, and one for each waiting card
+    whose wait is over."""
     return ["fault line: the card %s is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park." % cid
-            for cid, c in sorted(cards.items()) if c.get("status") == "open" and cid not in ahead and not queued_behind(c, cards)] + [
+            for cid in unstaffed(cards, ev, now)] + [
             "fault line: the card %s waited on %s and all of them are done. Take it up again: p8 claim %s --agent %s" % (
                 cid, ", ".join(c.get("waits_on", [])), cid, c.get("owner") or "<agent>")
             for cid, c in sorted(cards.items()) if c.get("status") == "waiting" and not still_waits(c, cards)]
@@ -87,11 +75,12 @@ def place(path: str, doing: dict[str, Card], nested: tuple[str, ...] | None = No
     module = module_of_path(path) if path else None
     return "in the module %s, which nobody holds" % module if module else "in no module"
 
-def flags(cards: dict[str, Card], found: list[Need], now: float, read: Ground | None = None) -> list[str]:
+def flags(every: dict[str, Card], found: list[Need], now: float, read: Ground | None = None,
+          ev: list[Event] | None = None) -> list[str]:
     """Every fault line of the board: a module with two holders, a file edited in place, a trunk commit the record never heard of, a card in
-    hand too long, an open card nobody has, a need nobody took, and a trunk whose own tests are past the time budget. The time is given, so
-    the same board can be read as it will stand later. read is the shared folder as last read, given by a board event
-    that kept it; without it the folder is read now."""
-    g = read or ground(fresh=True)
-    return (fault_lines(cards) + in_place_lines(cards, g.edited) + unheard_lines(cards) + late_cards(cards, now) + idle_cards(cards)
+    hand too long, an open card nobody took in time, a need nobody took, and a trunk whose own tests are past the time budget. The cards are all
+    of the board; a parked one is nobody's fault and is read only for when it got out of another's way. The time is given, so the same board can be read as it will stand later. read is the shared folder as last read, given by a board event
+    that kept it; without it the folder is read now. ev is the events the board is judged by, the record as it stands when none are given."""
+    g, cards = read or ground(fresh=True), {k: c for k, c in every.items() if c.get("status") != "parked"}
+    return (fault_lines(cards) + in_place_lines(cards, g.edited) + unheard_lines(cards) + late_cards(cards, now) + idle_cards(every, events() if ev is None else ev, now)
             + late_needs(cards, found, now, g.nested) + slow_trunk())

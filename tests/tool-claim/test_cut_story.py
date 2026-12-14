@@ -2,7 +2,7 @@
 """The story of cutting: a card reaches the schematic and the board in one step, and an honest board says what waits."""
 import json, os, subprocess
 
-from story_kit import designed, head, more, p8, put, run, status
+from story_kit import clock, designed, head, more, p8, put, run, status
 
 
 def cut(a: str, card: str) -> "subprocess.CompletedProcess[str]":
@@ -70,7 +70,8 @@ def test_a_card_is_cut_in_one_step_and_the_board_says_what_waits(tmp_path):
     out = p8(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "store: a line")  # no --leave-unowned: the cuts left nothing in the way
     assert out.splitlines()[-1].startswith("committed") and "not committed" not in out
     # CUT-8: a card that only shares a module with one in play is free to take, so going unstaffed is its fault line.
-    board = p8(a, "board")
+    with clock(11):
+        board = p8(a, "board")
     assert "queued behind" not in board and "the card store-totals is open and in nobody's hands" in board
     assert "the card orders-notes is open and in nobody's hands" in board
     p8(a, "claim", "orders", "--agent", "Bram")

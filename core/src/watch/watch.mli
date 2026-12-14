@@ -23,11 +23,6 @@ val wanted : string list -> Event_types.event -> bool
 val line : Event_types.event -> string
 (** Pure. A message on one line, whatever its text holds. *)
 
-val idle : drawn:string list -> Card_types.card list -> string list
-(** Pure. Which cards of a board wait for an agent, as the fault lines of [p8 board] count them: open, with no module
-    that a card in play holds, and not a founding card whose turn has not come. [drawn] is the cards of the schematic
-    in order, which says what the founding cards are. *)
-
 val look : ?now:float -> t -> (string -> unit) -> (int, string) result
 (** Hand over, through the function given, every message since the last look, the oldest first, and answer each with a
     receipt on the board, the case seen of the global type Event. How many there were. A message that is not an
@@ -38,9 +33,10 @@ val look : ?now:float -> t -> (string -> unit) -> (int, string) result
     longer than [flow.quiet_minutes] at [now], past any step it declared, with the last it said. It is told of once
     for each silence. When this machine slept since the look before, every holder first gets those minutes again.
 
-    Then it gets one line for each idle card that has been open for longer
-    than [flow.card_minutes] at [now], also at the first look and when the board did not move. A card is told of once
-    for each time it became open, whoever starts the listener again, and telling writes nothing to the board. *)
+    Then, once an open card has waited for an agent longer than [flow.card_minutes] at [now], as {!Watch_idle} judges
+    it, it gets one line for that card and one for each that passes them soon, also at the first look and when the
+    board did not move. A card is told of once for each time it became free to take, whoever starts the listener
+    again, and telling writes nothing to the board. *)
 
 val run : t -> every:float -> once:bool -> int
 (** Look until stopped, every so many seconds, and print what comes: the exit code. With [once] it ends after the

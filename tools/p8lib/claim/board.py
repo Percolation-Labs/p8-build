@@ -1,9 +1,7 @@
 """The board as a whole: opened from the schematic, and printed for whoever asks what there is to do."""
 from __future__ import annotations
 
-import time
-
-from p8lib.gitio import Args, schematic
+from p8lib.gitio import Args, now as clock, schematic
 from p8lib.record import Card, all_cards, events, read_card, write_card
 from p8lib.record.needs import needs, tally
 from p8lib.sync import sync
@@ -50,15 +48,16 @@ def folded(cards: dict[str, Card], attached: dict[str, tuple[int, int]]) -> list
 
 def cmd_board(a: Args) -> None:
     """The cards on the board with their holders, then a fault line for everything that waits on someone: a module
-    with two holders, a card in hand past flow.card_minutes, an open card nobody has, a need nobody took in time and a
+    with two holders, a card in hand past flow.card_minutes, an open card or a need nobody took in time and a
     done card whose commit never reached origin's trunk.
     Finished cards are one line with their count, and --all lists them too. Under a card: what closes it when it is
     in play, the card it is queued behind, or the cards it waits on."""
     sync()
-    cards = {k: c for k, c in all_cards().items() if c.get("status") != "parked"}
+    every = all_cards()
+    cards = {k: c for k, c in every.items() if c.get("status") != "parked"}
     found = needs()
     attached = tally(found)
-    s, now = schematic(), time.time()
+    s, now = schematic(), clock()
     for cid, c in sorted(cards.items()):
         if c.get("status") == "done" and not a.all:
             continue
@@ -66,5 +65,5 @@ def cmd_board(a: Args) -> None:
         print("%-18s %-6s %-10s %s%s" % (cid, c.get("status"), c.get("owner") or "-", c.get("title"), asked))
         for note in notes(cid, c, cards, (drawn(cid, s) or c).get("accept")):
             print("    " + note)
-    for line in ([] if a.all else folded(cards, attached)) + flags(cards, found, now) + undelivered_lines(cards, events(), now):
+    for line in ([] if a.all else folded(cards, attached)) + flags(every, found, now) + undelivered_lines(cards, events(), now):
         print(line)
