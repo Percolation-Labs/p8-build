@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Toby",
-   "card": "a-stopped-agent-wakes-its-coordinator",
-   "claimed": 1797276504.638,
-   "last_sign_minutes_ago": 0.0,
-   "machine": 0.4,
-   "minutes_in_hand": 2.5,
-   "minutes_left": null,
-   "module": "watch",
-   "note": "at work: p8 open",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "watch",
-    "process",
-    "skills"
-   ],
-   "worked": 2.1
-  },
-  {
    "agent": "Arlo",
    "card": "the-scratch-space-loses-nothing",
    "claimed": 1797276569.751,
@@ -41,6 +19,16 @@
     "tool-delivery"
    ],
    "worked": 1.4
+  },
+  {
+   "agent": "Toby",
+   "card": "a-stopped-agent-wakes-its-coordinator",
+   "machine": 0.4,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 2.5,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 2.1
   }
  ],
  "faults": [
@@ -61,9 +49,9 @@
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 5 needs on no named file, in no module, unclaimed for 3104 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
-  "fault line: 1 need on .p8/config.json, in the module process, where card a-stopped-agent-wakes-its-coordinator (Toby) works, unclaimed for 1518 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
-  "fault line: 1 need on .p8/rules.json, in the module process, where card a-stopped-agent-wakes-its-coordinator (Toby) works, unclaimed for 3000 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 4 needs on .p8/schematic.json, in the module process, where card a-stopped-agent-wakes-its-coordinator (Toby) works, unclaimed for 2905 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/config.json, in the module process, which nobody holds, unclaimed for 1518 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 3000 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 4 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 2905 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1309 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, which nobody holds, unclaimed for 1556 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 1521 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
@@ -96,7 +84,7 @@
  ],
  "needs_unclaimed": {
   "count": 53,
-  "oldest_minutes": 3104.7
+  "oldest_minutes": 3104.8
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -325,9 +313,7 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [
-    "a-stopped-agent-wakes-its-coordinator"
-   ],
+   "cards": [],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
@@ -352,7 +338,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1738.1,
+   "last_sign_minutes_ago": 1738.2,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -399,6 +385,6 @@
   "Arlo",
   "Toby"
  ],
- "written": 1797276653.9,
- "written_at": "2026-12-14 19:30:53 UTC"
+ "written": 1797276654.3,
+ "written_at": "2026-12-14 19:30:54 UTC"
 }
