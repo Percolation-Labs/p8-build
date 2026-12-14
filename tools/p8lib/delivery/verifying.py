@@ -157,8 +157,8 @@ def clean_copy_verdict(head: str, tests: list[str] | None = None) -> Verdict:
         git("worktree", "remove", "--force", work, check=False)
 
 def in_tree(commit: str, path: str) -> bool:
-    """Whether a file is in a commit."""
-    return git("cat-file", "-e", "%s:%s" % (commit, path), check=False).returncode == 0
+    """Whether a file of the project is in a commit."""
+    return git("cat-file", "-e", "%s:%s" % (commit, PREFIX + path), check=False).returncode == 0
 
 def parent_of(head: str) -> str | None:
     """The commit before this one, or None for the first."""

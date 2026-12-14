@@ -4,7 +4,7 @@ from __future__ import annotations
 import json, os, shutil, subprocess, sys, time
 from dataclasses import asdict, dataclass
 
-from p8lib.gitio import Args, P8DIR, PROJECT, ROOT, git, tip
+from p8lib.gitio import P8DIR, PREFIX, PROJECT, ROOT, Args, git, tip
 from p8lib.record import Card, event, held_card
 from p8lib.settings import setting
 from p8lib.check.caps import over_the_caps
@@ -206,8 +206,9 @@ def cmd_open(a: Args) -> None:
     print("Put it in the shared folder in one step: p8 put %s --agent %s" % (a.card, a.agent))
 
 def trunk_version(path: str) -> Arrival:
-    """A file as the last commit of the trunk holds it, or its removal when the trunk has none."""
-    r = subprocess.run(["git", "cat-file", "-p", "HEAD:" + path], cwd=ROOT, capture_output=True)
+    """A file as the last commit of the trunk holds it, or its removal when the trunk has none.
+    Git reads a path after a colon from the top of the repository, which is not always where the project lies."""
+    r = subprocess.run(["git", "cat-file", "-p", "HEAD:" + PREFIX + path], cwd=ROOT, capture_output=True)
     mode = git("ls-tree", "HEAD", "--", path, check=False).stdout.split(" ")[0]
     return Arrival(path, r.stdout if r.returncode == 0 else None, 0o755 if mode == "100755" else 0o644)
 
