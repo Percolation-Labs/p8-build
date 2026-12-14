@@ -43,7 +43,7 @@
   "fault line: 5 needs on no named file, in no module, unclaimed for 3102 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/config.json, in the module process, where card a-stopped-agent-wakes-its-coordinator (Toby) works, unclaimed for 1515 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on .p8/rules.json, in the module process, where card a-stopped-agent-wakes-its-coordinator (Toby) works, unclaimed for 2997 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 4 needs on .p8/schematic.json, in the module process, where card a-stopped-agent-wakes-its-coordinator (Toby) works, unclaimed for 2903 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 4 needs on .p8/schematic.json, leased by Toby on card a-stopped-agent-wakes-its-coordinator, unclaimed for 2903 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1307 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, which nobody holds, unclaimed for 1553 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 1519 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
@@ -219,7 +219,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1811.5,
+   "last_sign_minutes_ago": 1811.6,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -365,6 +365,6 @@
  "working": [
   "Toby"
  ],
- "written": 1797276508.2,
+ "written": 1797276508.7,
  "written_at": "2026-12-14 19:28:28 UTC"
 }
