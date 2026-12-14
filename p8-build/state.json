@@ -14,7 +14,7 @@
    "agent": "Wren",
    "card": "reading-output-means-handling-failure",
    "machine": 2.0,
-   "minutes_ago": 3.1,
+   "minutes_ago": 3.2,
    "minutes_in_hand": 21.6,
    "staffed": 2816.6,
    "state": "finished",
@@ -37,7 +37,7 @@
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on no named file, in no module, unclaimed for 2858 minutes, past the 10 of flow.card_minutes. Asked by trial-paths.",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 3028 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 4 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 2933 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 4 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 2934 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1338 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/git/git.ml, in the module git, which nobody holds, unclaimed for 20 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/src/git/git.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1426 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
@@ -49,7 +49,7 @@
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, which nobody holds, unclaimed for 1584 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, which nobody holds, unclaimed for 1397 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, which nobody holds, unclaimed for 1550 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1546 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1410 minutes, past the 10 of flow.card_minutes. Asked by Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, which nobody holds, unclaimed for 1573 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1578 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 1580 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
@@ -59,7 +59,7 @@
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 2937 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 38,
+  "count": 37,
   "oldest_minutes": 3028.4
  },
  "open_unheld": [
@@ -98,7 +98,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1596.6,
+   "last_sign_minutes_ago": 1596.7,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -200,7 +200,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1608.5,
+   "last_sign_minutes_ago": 1608.6,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -226,7 +226,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1433.9,
+   "last_sign_minutes_ago": 1434.0,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -337,7 +337,7 @@
    "cards": [
     "reading-output-means-handling-failure"
    ],
-   "last_sign_minutes_ago": 2.4,
+   "last_sign_minutes_ago": 2.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -370,6 +370,6 @@
  "working": [
   "Toby"
  ],
- "written": 1797278346.6,
- "written_at": "2026-12-14 19:59:06 UTC"
+ "written": 1797278348.8,
+ "written_at": "2026-12-14 19:59:08 UTC"
 }
