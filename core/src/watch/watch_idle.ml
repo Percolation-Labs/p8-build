@@ -58,6 +58,9 @@ let told ~now ~limit spells =
   let past share s = minutes ~now s.free > float_of_int limit *. share in
   if List.exists (past 1.) spells then List.partition (past 0.5) spells else ([], spells)
 
+let overdue ~now ~limit spells =
+  List.sort compare (List.filter_map (fun (s : spell) -> if minutes ~now s.free > float_of_int limit then Some s.card else None) spells)
+
 let line ~now ~limit s =
   let whole t = Float.trunc (minutes ~now t) in
   let time =

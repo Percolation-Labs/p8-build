@@ -1,4 +1,4 @@
-"""The check, asked of the core: p8b check judges the project, and this passes on what it says."""
+"""What the core is asked: p8b judges and this passes on what it says. The check is the first that asks."""
 from __future__ import annotations
 
 import os, subprocess, sys
@@ -6,23 +6,27 @@ import os, subprocess, sys
 from p8lib.gitio import Args, ROOT, RUNNING
 from p8lib.gitio.home import beside, builds
 
-NO_CORE = ("p8: nothing was checked, because no p8b that runs here and knows this check came with the tool. Build it beside the tool with: "
-           "dune build --root core")
+BUILD_IT = "Build it beside the tool with: dune build --root core"
 
-def asked(words: list[str]) -> "subprocess.CompletedProcess[str]":
-    """What p8b check answers, one line for each problem. A p8b that is built for another machine, or too old to know
-    these words, is passed over for the next one, and with none the tool stops and says what to do."""
+def core_says(words: list[str], given: str | None = None) -> "subprocess.CompletedProcess[str] | None":
+    """What the p8b that came with this tool answers to a command about this project. One that is built for another
+    machine, or too old to know these words, is passed over for the next one, and with none the answer is None."""
     env = dict(os.environ)
     env.setdefault("P8_PACKS", os.path.join(beside(RUNNING), "core", "packs"))  # a p8b a verification kept stands beside none
     for found in builds(RUNNING):
         if os.access(found, os.X_OK):
             try:
-                r = subprocess.run([found, "check", "--plain", "--project", ROOT, *words], capture_output=True, text=True, env=env)
+                r = subprocess.run([found, words[0], "--project", ROOT, *words[1:]], capture_output=True, text=True, env=env, input=given or "")
             except OSError:
                 continue
-            if not (r.returncode == 2 and "unknown or incomplete option --" in r.stderr):
+            if not (r.returncode == 2 and ("unknown or incomplete option --" in r.stderr or "unknown command" in r.stderr)):
                 return r
-    sys.exit(NO_CORE)
+    return None
+
+def asked(words: list[str]) -> "subprocess.CompletedProcess[str]":
+    """What p8b check answers, one line for each problem. With no p8b to ask, the tool stops and says what to do."""
+    return core_says(["check", "--plain", *words]) or sys.exit(
+        "p8: nothing was checked, because no p8b that runs here and knows this check came with the tool. " + BUILD_IT)
 
 def cmd_check(a: Args) -> None:
     """Judge the project against its schematic and settings: jurisdiction, arrows, every crossing the code shows

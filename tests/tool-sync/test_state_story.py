@@ -2,7 +2,7 @@
 """Stories of the state file: the whole live state of a project in one file on the board, read with one fetch."""
 import json, os, subprocess, sys
 
-from story_kit import ENV, P8, designed, git, p8, schematic
+from story_kit import ENV, P8, clock, designed, git, p8, schematic
 
 LATER = """
 import runpy, sys, time
@@ -82,7 +82,9 @@ def test_every_agent_is_in_exactly_one_state(tmp_path):
     a, origin = designed(tmp_path, "store,orders,bills", origin=True), str(tmp_path / "origin.git")
 
     def after(minutes: int, *args: str) -> str:
-        return subprocess.run([sys.executable, "-c", LATER, str(minutes), *args], cwd=a, capture_output=True, text=True, env=dict(ENV, P8_OFFLINE="1"), check=True).stdout
+        with clock(minutes):  # for the core, which reads no time of this Python
+            env = dict(ENV, P8_OFFLINE="1", P8_CLOCK=os.environ["P8_CLOCK"])
+            return subprocess.run([sys.executable, "-c", LATER, str(minutes), *args], cwd=a, capture_output=True, text=True, env=env, check=True).stdout
 
     def states(minutes: int) -> dict[str, str]:
         rows = json.loads(after(minutes, "status", "--json"))["roster"]

@@ -45,9 +45,8 @@ def cmd_board_and_agents(a: Args) -> None:
     """The cards on the board with their holders, then a fault line for everything that waits on someone, then every
     agent as p8 status says it: working, blocked, finished or stopped. Under a card: what closes it when it is in play,
     the card it is queued behind, or the cards it waits on. Finished cards are one line, and --all lists them too."""
-    cmd_board(a)
-    for said, _ in agent_lines(state()):
-        print(said)
+    for line, _ in agent_lines(state(said=cmd_board(a))):
+        print(line)
 
 def board_commands() -> list[Command]:
     """The board: cards, boxes and what agents do on them."""
