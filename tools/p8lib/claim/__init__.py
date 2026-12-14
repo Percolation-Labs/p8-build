@@ -8,7 +8,7 @@ from p8lib.record import Card, all_cards, event, held_card, held_now, read_card,
 from p8lib.sync import delivered, sync
 from p8lib.delivery.scratch import release
 from p8lib.delivery.ground import ground
-from p8lib.jurisdiction import GROUPS, box_leaks, box_of, declares_jurisdiction, delta, module_of_path, nested_in, owner_of
+from p8lib.jurisdiction import GROUPS, box_of, declares_jurisdiction, delta, module_of_path, nested_in, owner_of
 from p8lib.claim.asking import ask, core, held_words, who
 from p8lib.claim.committing import cmd_commit as cmd_commit
 from p8lib.claim.flags import place
@@ -201,16 +201,3 @@ def cmd_done(a: Args) -> None:
     if gone:
         print("gave up %d open file(s): %s. The trunk holds what their copies held, all but any named above as kept."
               % (len(gone), ", ".join(gone)))
-
-def cmd_audit(a: Args) -> None:
-    """Every file an agent committed outside the box of the card its commit names."""
-    total, leaks = box_leaks()
-    for sha, author, path in leaks:
-        print("LEAK %s %s touched %s" % (sha, author, path))
-    print("%d files committed by agents, %d outside their box" % (total, len(leaks)))
-
-def cmd_decide(a: Args) -> None:
-    """An agent records a choice it made on its own, so the supervisor can review it at the retro."""
-    event("decision", agent=a.agent, what=a.what, why=a.why)
-    delivered()
-    print("recorded. Carry on.")

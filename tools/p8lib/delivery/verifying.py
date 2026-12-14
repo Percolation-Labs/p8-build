@@ -221,7 +221,7 @@ def verified(agent: str, head: str, card: str | None = None, tier: str = "commit
     verify.commands. Otherwise it runs the tests this tier owes for what the change touched, less those that passed
     here on the same content, and a pass is remembered. A commit that passes is recorded as verified, with the card
     it is a commit of, or the one its agent holds when no card is named, so the processor seconds this run spent are read off that card and not matched by a name and a window."""
-    mode = verify_mode()  # the setting, or the stricter mode the watchdog stepped to
+    mode = verify_mode()
     plan = None if mode == "strict" else planned(mode, tier, head, since)
     before = before_run(setting("testing.local_budget_secs")) if tier == "commit" else None  # taken first, on either side of the run
     v = weighed_for(tier, clean_copy_verdict(head, None if plan is None else plan.tests), head, before)

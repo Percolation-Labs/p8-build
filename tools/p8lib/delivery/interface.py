@@ -3,8 +3,8 @@
 A module's users can break only through what it shows them. An OCaml module shows its .mli; a Python file shows its
 public top-level names, the arguments of its public functions and methods, and the values of its public constants.
 A change that leaves all of that as it was owes its own module's tests and stories, and the users' stories are left to
-the trunk build, which runs everything and records any escape. A file that is neither code nor a note (a script, a
-JSON file, a types file, a page) is taken as part of the face, and so is a file added or removed.
+the trunk build, which runs everything. A file that is neither code nor a note (a script, a JSON file, a types file,
+a page) is taken as part of the face, and so is a file added or removed.
 """
 from __future__ import annotations
 
