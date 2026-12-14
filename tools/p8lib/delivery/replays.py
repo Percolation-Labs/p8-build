@@ -16,7 +16,7 @@ from p8lib.record import event, events
 from p8lib.settings import verify_mode
 from p8lib.delivery.verifying import verified
 from p8lib.delivery.overlap import met
-from p8lib.delivery.resolving import reopened
+from p8lib.delivery.resolving import failed_before, failing
 from p8lib.jurisdiction import schematic_at
 
 @dataclass(frozen=True)
@@ -88,7 +88,7 @@ def standing(r: Replays, since: str, mine: str, trunk: str) -> str | None:
         return "the replayed content passed before"
     return None if r.settled else stands(trees, since, mine, trunk)
 
-def vouched(r: Replays, since: str, mine: str, trunk: str) -> None:
+def vouched(r: Replays, since: str, mine: str, trunk: str, me: str | None) -> None:
     """Refuse to move the trunk to replayed content that fails verification, and record the verification of the
     replayed head for every card a replayed commit belongs to, so each closes on what the trunk holds. A tree that
     passed before stands without a run. since is the old merge-base: a merge can break what either side changed, so
@@ -100,12 +100,13 @@ def vouched(r: Replays, since: str, mine: str, trunk: str) -> None:
     if alone:
         summary, secs = alone, 0.0
     else:
+        failed_before(later, head, me)
         print("the follow replayed %d local commits on the trunk as new content; verifying it before the trunk moves" % len(made), flush=True)
         v = verified("p8", head, cards[-1] if cards else None, tier="delivery", since=since)
         if v.failure:
             print(v.detail)
             sys.exit(v.failure + ". The replayed commits are not what was verified, so nothing was moved. "
-                     + (reopened(later) or "Fix the work on the trunk as it is now and commit again."))
+                     + failing(later, made, me))
         summary, secs = v.summary, v.secs
     print("the replayed content is verified: %s" % summary)
     for card in cards:

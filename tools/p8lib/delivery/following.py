@@ -119,7 +119,7 @@ def follow_main(mine: str, theirs: str, a: Args) -> None:
     later, made = r.later, r.made
     new = made[-1] if made else theirs
     if made:
-        vouched(r, since, mine, theirs)  # the trunk moves only to verified content
+        vouched(r, since, mine, theirs, a.agent)  # the trunk moves only to verified content
     found = arriving(mine, new)
     with landing():
         bad = in_the_way(found)
@@ -155,8 +155,8 @@ def cmd_follow(a: Args) -> None:
     """Bring the workspace in step with main on origin, on any machine. Local commits that origin does not have yet
     are replayed on top, and every file the trunk changed is put into the shared folder in one step, all or nothing.
     It waits for a commit that is being verified, so the commit that was verified is the one that stays.
-    Where a local commit and the trunk disagree it lays the commit out in a checkout of its own and moves nothing: edit
-    it there and follow again, and the commit lands resolved. Main as it was stays on a local ref it names.
+    Where a local commit and the trunk disagree, or what was replayed fails its verification, it lays the commit out in
+    a checkout of its own and moves nothing: edit it there and follow again, and the commit lands resolved. Main as it was stays on a local ref it names.
     It never writes a file some card has open or one with uncommitted work. It first gives up the view checkout and
     the scratch space of every card that has ended, because being in step is also holding nothing that ended. It
     ends by naming the pr/* branches on origin that main now holds in full."""
