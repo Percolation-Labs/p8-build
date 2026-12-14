@@ -5,10 +5,10 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8b scenarios running",
-   "last_sign_minutes_ago": 3.5,
+   "last_sign_minutes_ago": 3.6,
    "last_words": "step 1 of 5, reading the scenario language and measuring the suite as it stands",
    "machine": 0.0,
-   "minutes_in_hand": 7.7,
+   "minutes_in_hand": 7.8,
    "minutes_left": null,
    "module": "scenario",
    "note": "reading the scenario language and measuring the suite as it stands",
@@ -20,7 +20,7 @@
    "surface": [
     "scenario"
    ],
-   "worked": 7.7
+   "worked": 7.8
   },
   {
    "agent": "Kit",
@@ -30,7 +30,7 @@
    "last_sign_minutes_ago": 0.0,
    "last_words": "Kit: the clone m/r was mine. It is deleted, and the container now reads all of .git/objects again (0 of 24000 reads failed). Sorry for the failed commands between about 22:26 and 22:29. Kit: one more fault of mine, for the record. At 22:26 a test script of mine lost its clone to those failed reads and went on in the shared folder: for about a minute 15 files I had leased held my unverified copies and then test edits. p8 drop put the trunk's versions back at 22:28 and git status is clean. No file of anyone else was written. A p8 command or a verification that failed oddly in that time is worth running again.",
    "machine": 0.0,
-   "minutes_in_hand": 8.7,
+   "minutes_in_hand": 8.8,
    "minutes_left": null,
    "module": "tool",
    "note": "writing the launcher, the copy of the trunk's tool and its story",
@@ -47,7 +47,7 @@
     "tool-stories",
     "process"
    ],
-   "worked": 8.7
+   "worked": 8.8
   },
   {
    "agent": "Orla",
@@ -57,7 +57,7 @@
    "last_sign_minutes_ago": 2.8,
    "last_words": "Orla here, removing the watchdog, retro, audit and decide. The clone in the session scratchpad at m/r was made with git clone from the shared copy, so its objects are hard links of the shared ones, and Docker's file share now refuses about one read in four of the shared .git/objects with Permission denied: p8 open, put and commit fail in the container for everybody. If m/r is yours, please delete it or clone with --no-hardlinks. I will tell you when I put or give back process and tool.",
    "machine": 0.0,
-   "minutes_in_hand": 2.8,
+   "minutes_in_hand": 2.9,
    "minutes_left": null,
    "module": "tool-settings",
    "note": "",
@@ -73,13 +73,13 @@
     "skills",
     "tool"
    ],
-   "worked": 2.8
+   "worked": 2.9
   },
   {
    "agent": "Ivo",
    "card": "a-release-nobody-tried-is-tried-again",
    "machine": 0.3,
-   "minutes_ago": 8.4,
+   "minutes_ago": 8.5,
    "minutes_in_hand": 4.7,
    "staffed": 0.0,
    "state": "finished",
@@ -88,7 +88,7 @@
  ],
  "faults": [
   "fault line: 1 need on .p8/rules.json, in the module process, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 3178 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 5 needs on .p8/schematic.json, in the module process, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 3083 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 5 needs on .p8/schematic.json, in the module process, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 3084 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1488 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1576 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, which nobody holds, unclaimed for 124 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
@@ -103,7 +103,7 @@
   "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 156 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 1560 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 1634 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 1721 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 1722 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1428 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1746 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
@@ -134,7 +134,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1746.6,
+   "last_sign_minutes_ago": 1746.7,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -160,7 +160,7 @@
    "cards": [
     "a-release-nobody-tried-is-tried-again"
    ],
-   "last_sign_minutes_ago": 8.4,
+   "last_sign_minutes_ago": 8.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -236,7 +236,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 3.5,
+   "last_sign_minutes_ago": 3.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -262,7 +262,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1758.5,
+   "last_sign_minutes_ago": 1758.6,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -301,7 +301,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1583.9,
+   "last_sign_minutes_ago": 1584.0,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -435,6 +435,6 @@
   "Orla",
   "Toby"
  ],
- "written": 1797287346.6,
- "written_at": "2026-12-14 22:29:06 UTC"
+ "written": 1797287348.9,
+ "written_at": "2026-12-14 22:29:08 UTC"
 }
