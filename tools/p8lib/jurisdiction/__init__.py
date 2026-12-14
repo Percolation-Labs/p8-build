@@ -211,24 +211,20 @@ def in_box_at(path: str, card: Card, then: Json | None) -> bool:
     found = owners(path, then["modules"])
     return bool(found) and found[0] in (drawn or card)["surface"] + card.get("extended", [])
 
-def box_leaks() -> tuple[int, list[tuple[str, str, str]]]:
-    """Files committed outside the box of the card the commit names, as that box stood at the commit. Only commits
-    made through p8 commit carry a Card line, so only those are judged. Returns (files judged, list of leaks)."""
+def box_leaks() -> int:
+    """How many files were committed outside the box of the card the commit names, as that box stood at the commit.
+    Only commits made through p8 commit carry a Card line, so only those are judged."""
     cards = all_cards()
-    log = git("log", "--reverse", "--name-only", "--format=@@%h|%an|%(trailers:key=Card,valueonly,separator=%x2C)").stdout
-    total = 0
-    leaks: list[tuple[str, str, str]] = []
+    log = git("log", "--reverse", "--name-only", "--format=@@%h|%(trailers:key=Card,valueonly,separator=%x2C)").stdout
+    leaks = 0
     card: Card | None = None
     then: Json | None = None
-    sha = author = ""
     for line in log.splitlines():
         path = local(line)
         if line.startswith("@@"):
-            sha, author, cid = line[2:].split("|", 2)
+            sha, cid = line[2:].split("|", 1)
             card = cards.get(cid.strip())
             then = schematic_at(sha) if card else None
         elif line.strip() and card and path is not None:
-            total += 1
-            if not in_box_at(path, card, then):
-                leaks.append((sha, author, line))
-    return total, leaks
+            leaks += not in_box_at(path, card, then)
+    return leaks

@@ -122,7 +122,7 @@ def measures(d: BoardData) -> dict[str, Json]:
     """The numbers the process is judged by, counted from the record."""
     count: Callable[[str], int] = lambda kind: sum(e["kind"] == kind for e in d.events)
     waits = [e["waited"] for e in d.events if e["kind"] == "commit"]
-    return {"leaks": len(box_leaks()[1]), "requests_outside_box": count("need"),
+    return {"leaks": box_leaks(), "requests_outside_box": count("need"),
             "occupied": count("occupied"), "max_commit_wait_secs": max(waits) if waits else 0,
             "live_clauses": len(d.live_clauses), "decisions": count("decision"), "surface_extensions": count("extend"),
             "known_overlaps": sum(len(v) for v in d.overlaps.values()) // 2}

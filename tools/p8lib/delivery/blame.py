@@ -29,8 +29,7 @@ def compared(was: Verdict, v: Verdict) -> str:
 
 def traced(tests: list[str]) -> None:
     """Trace the red trunk to the commit that broke these tests, from the trunk origin last showed, and record it as
-    a break found here, which the watchdog counts as an escape. A trace that names nobody says why and records
-    nothing; it never stops the refusal it is part of."""
+    a break found here. A trace that names nobody says why and records nothing; it never stops the refusal it is part of."""
     good = git("rev-parse", "-q", "--verify", "refs/remotes/origin/main", check=False).stdout.strip()
     if not tests or not good:
         return

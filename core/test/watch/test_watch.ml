@@ -158,7 +158,7 @@ let idle_wake_tests origin here phone =
   put phone 2725 "note" ~fields:{|"agent":"sup","text":"shelf","to":"ida","colour":"red"|} [];
   let first = look ~who:w 46 in
   lease 2730;
-  check "WCH-13 an event of a kind this p8 has no case for is skipped and said once a run as a p8 older than the board, and a field it does not know is passed over, never an alarm"
+  check "WCH-27 an event of a kind this p8 has no case for is skipped and said once a run as a p8 older than the board, and a field it does not know is passed over, never an alarm"
     (first = [ newer; "00:45:25 note from sup to ida: shelf" ] && look ~who:w 46 = [] && look ~who:(start "ida,coordinator") 46 = []);
   put phone 2800 "rebox" ~fields:{|"card":"bad"|} [ ("bad", {|{"id": "bad", "module": "m", "owner": "sup", "status": "doing", "title": "t"}|}) ];
   check "WCH-11 a card that is not a Card stops the read of the idle cards by its id, and is never taken for one that holds nothing"
