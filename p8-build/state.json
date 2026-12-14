@@ -4,7 +4,7 @@
    "agent": "Nell",
    "card": "a-command-starts-few-gits",
    "claimed": 1797209482.31,
-   "last_sign_minutes_ago": 616.8,
+   "last_sign_minutes_ago": 616.9,
    "machine": 0.4,
    "minutes_in_hand": 682.9,
    "minutes_left": null,
@@ -19,7 +19,7 @@
     "tool-sync",
     "tool-gitio"
    ],
-   "worked": 682.4
+   "worked": 682.5
   },
   {
    "agent": "Otto",
@@ -48,12 +48,32 @@
    "worked": 681.1
   },
   {
+   "agent": "Toby",
+   "card": "release-0-0-16",
+   "claimed": 1797250456.721,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "ci",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.0,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "ci"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "Otto",
    "card": "shared-files-merge-by-entry",
    "claimed": 1797210006.183,
    "last_sign_minutes_ago": 673.2,
    "machine": 0.0,
-   "minutes_in_hand": 674.1,
+   "minutes_in_hand": 674.2,
    "minutes_left": null,
    "module": "ci",
    "note": null,
@@ -70,7 +90,7 @@
     "tool-jurisdiction",
     "tool-claim"
    ],
-   "worked": 674.1
+   "worked": 674.2
   }
  ],
  "faults": [
@@ -84,7 +104,6 @@
   "fault line: the card every-machine-check-is-seen-to-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card hot-files-shrink is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card reading-output-means-handling-failure is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card release-0-0-16 is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card settings-are-one-global-type is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card stories-cost-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -102,7 +121,7 @@
   "fault line: 2 needs on core/src/scenario/scenario.mli, leased by Otto on card shared-files-merge-by-entry, unclaimed for 998 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, where card shared-files-merge-by-entry (Otto) works, unclaimed for 963 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 1132 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
-  "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 1131 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
+  "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 1132 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
   "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 2405 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
   "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1034 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card shared-files-merge-by-entry (Otto) works, unclaimed for 683 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
@@ -140,7 +159,6 @@
   "every-machine-check-is-seen-to-fail",
   "hot-files-shrink",
   "reading-output-means-handling-failure",
-  "release-0-0-16",
   "settings-are-one-global-type",
   "stories-cost-seconds",
   "the-replay-fits-a-phone",
@@ -158,7 +176,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1350.5,
+   "last_sign_minutes_ago": 1350.6,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -169,7 +187,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1131.7,
+   "last_sign_minutes_ago": 1131.8,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -182,7 +200,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1374.7,
+   "last_sign_minutes_ago": 1374.8,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -195,7 +213,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1367.1,
+   "last_sign_minutes_ago": 1367.2,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -208,7 +226,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1401.2,
+   "last_sign_minutes_ago": 1401.3,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -221,7 +239,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1202.2,
+   "last_sign_minutes_ago": 1202.3,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -234,7 +252,7 @@
    "cards": [
     "a-command-starts-few-gits"
    ],
-   "last_sign_minutes_ago": 616.8,
+   "last_sign_minutes_ago": 616.9,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -287,7 +305,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1377.3,
+   "last_sign_minutes_ago": 1377.4,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -337,7 +355,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1326.0,
+   "last_sign_minutes_ago": 1326.1,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -348,7 +366,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1141.1,
+   "last_sign_minutes_ago": 1141.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -360,7 +378,9 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [],
+   "cards": [
+    "release-0-0-16"
+   ],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
@@ -372,7 +392,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 997.8,
+   "last_sign_minutes_ago": 997.9,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -411,7 +431,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1293.6,
+   "last_sign_minutes_ago": 1293.7,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -431,6 +451,6 @@
  "working": [
   "Toby"
  ],
- "written": 1797250454.0,
- "written_at": "2026-12-14 12:14:14 UTC"
+ "written": 1797250456.7,
+ "written_at": "2026-12-14 12:14:16 UTC"
 }
