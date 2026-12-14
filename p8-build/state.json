@@ -23,30 +23,6 @@
    "worked": 76.5
   },
   {
-   "agent": "Remy",
-   "card": "the-core-reads-the-needs",
-   "claimed": 1797291034.773,
-   "doing": null,
-   "last_sign_minutes_ago": 0.1,
-   "last_words": "step 1 of 2, moment.ml and needs.ml, with p8b waits --needs",
-   "machine": 0.3,
-   "minutes_in_hand": 7.6,
-   "minutes_left": null,
-   "module": "watch",
-   "note": "moment.ml and needs.ml, with p8b waits --needs",
-   "of": 2,
-   "reason": null,
-   "staffed": 0.2,
-   "state": "working",
-   "step": 1,
-   "surface": [
-    "watch",
-    "cli",
-    "process"
-   ],
-   "worked": 7.3
-  },
-  {
    "agent": "Milo2",
    "card": "the-core-reads-the-shared-folder",
    "claimed": 1797291080.508,
@@ -111,7 +87,7 @@
    "last_sign_minutes_ago": 0.4,
    "last_words": "step 2 of 5, the four print the same as before on a copy of this board; tests and the shared files next",
    "machine": 0.0,
-   "minutes_in_hand": 6.0,
+   "minutes_in_hand": 6.1,
    "minutes_left": null,
    "module": "cli",
    "note": "the four print the same as before on a copy of this board; tests and the shared files next",
@@ -136,18 +112,28 @@
     "process",
     "tool-export"
    ],
-   "worked": 6.0
+   "worked": 6.1
+  },
+  {
+   "agent": "Remy",
+   "card": "the-core-reads-the-needs",
+   "machine": 0.3,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 7.6,
+   "staffed": 0.2,
+   "state": "finished",
+   "worked": 7.3
   }
  ],
  "faults": [
   "fault line: the trunk commit 3a8b476d carries Card: a-scenario-cuts-cards-and-counts-rework and the record holds no event of it, so it was made outside p8 commit or by one stopped before it was recorded. Its holder verifies it so the record holds it: p8 verify --agent Nim",
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 76 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 53 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 1 need on .p8/rules.json, in the module process, where card the-core-reads-the-needs (Remy) works, unclaimed for 3247 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 5 needs on .p8/schematic.json, in the module process, where card the-core-reads-the-needs (Remy) works, unclaimed for 3153 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, in the module process, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 3247 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 5 needs on .p8/schematic.json, in the module process, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 3153 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1557 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1645 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
-  "fault line: 1 need on core/src/watch/watch.ml, in the module watch, where card the-core-reads-the-needs (Remy) works, unclaimed for 193 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
+  "fault line: 1 need on core/src/watch/watch.ml, in the module watch, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 193 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 1367 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, where card who-hear-settings-and-clauses-are-the-cores (Kit) works, unclaimed for 1769 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, where card who-hear-settings-and-clauses-are-the-cores (Kit) works, unclaimed for 1529 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
@@ -182,7 +168,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2034.4,
+   "last_sign_minutes_ago": 2034.5,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -245,7 +231,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2085.1,
+   "last_sign_minutes_ago": 2085.2,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -347,7 +333,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2061.2,
+   "last_sign_minutes_ago": 2061.3,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -373,11 +359,11 @@
    "cards": [
     "the-core-reads-the-needs"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Rho",
@@ -505,9 +491,8 @@
   "Kit",
   "Milo2",
   "Orla",
-  "Remy",
   "Toby"
  ],
- "written": 1797291490.1,
- "written_at": "2026-12-14 23:38:10 UTC"
+ "written": 1797291491.2,
+ "written_at": "2026-12-14 23:38:11 UTC"
 }
