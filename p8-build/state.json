@@ -24,13 +24,28 @@
   },
   {
    "agent": "Gwen",
-   "card": "a-need-is-taken-with-no-card",
-   "machine": 0.9,
-   "minutes_ago": 1.0,
-   "minutes_in_hand": 6.6,
+   "card": "undelivered-work-wakes-the-coordinator",
+   "claimed": 1797284296.716,
+   "doing": null,
+   "last_sign_minutes_ago": 0.0,
+   "last_words": null,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "watch",
+   "note": null,
+   "of": null,
+   "reason": null,
    "staffed": 0.1,
-   "state": "finished",
-   "worked": 5.7
+   "state": "working",
+   "step": null,
+   "surface": [
+    "watch",
+    "tool-claim",
+    "tool-export",
+    "skills"
+   ],
+   "worked": 0.0
   }
  ],
  "faults": [
@@ -50,15 +65,15 @@
   "fault line: 5 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 3033 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1437 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1525 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
-  "fault line: 1 need on core/src/watch/watch.ml, in the module watch, which nobody holds, unclaimed for 73 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
+  "fault line: 1 need on core/src/watch/watch.ml, in the module watch, where card undelivered-work-wakes-the-coordinator (Gwen) works, unclaimed for 73 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card a-failed-replay-is-fixed-where-it-stopped (Hale) works, unclaimed for 1247 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 1649 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 1409 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 3040 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, which nobody holds, unclaimed for 1683 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, which nobody holds, unclaimed for 1496 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 101 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, which nobody holds, unclaimed for 1649 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card undelivered-work-wakes-the-coordinator (Gwen) works, unclaimed for 3040 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card undelivered-work-wakes-the-coordinator (Gwen) works, unclaimed for 1683 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, where card undelivered-work-wakes-the-coordinator (Gwen) works, unclaimed for 1496 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card undelivered-work-wakes-the-coordinator (Gwen) works, unclaimed for 101 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card undelivered-work-wakes-the-coordinator (Gwen) works, unclaimed for 1649 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, where card a-failed-replay-is-fixed-where-it-stopped (Hale) works, unclaimed for 105 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card a-failed-replay-is-fixed-where-it-stopped (Hale) works, unclaimed for 1509 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card a-failed-replay-is-fixed-where-it-stopped (Hale) works, unclaimed for 1583 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
@@ -68,7 +83,7 @@
  ],
  "needs_unclaimed": {
   "count": 26,
-  "oldest_minutes": 3127.5
+  "oldest_minutes": 3127.6
  },
  "open_cards": [
   "a-command-starts-few-gits",
@@ -82,8 +97,7 @@
   "shared-files-merge-by-entry",
   "stories-cost-seconds",
   "the-replay-fits-a-phone",
-  "the-trunk-stage-takes-seconds",
-  "undelivered-work-wakes-the-coordinator"
+  "the-trunk-stage-takes-seconds"
  ],
  "open_unheld": [
   "a-command-starts-few-gits",
@@ -109,7 +123,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1914.5,
+   "last_sign_minutes_ago": 1914.6,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -120,7 +134,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1695.7,
+   "last_sign_minutes_ago": 1695.8,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -133,7 +147,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1938.7,
+   "last_sign_minutes_ago": 1938.8,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -144,13 +158,13 @@
    "aliases": [],
    "at": null,
    "cards": [
-    "a-need-is-taken-with-no-card"
+    "undelivered-work-wakes-the-coordinator"
    ],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "finished"
+   "state": "working"
   },
   {
    "agent": "Hale",
@@ -172,7 +186,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1931.1,
+   "last_sign_minutes_ago": 1931.2,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -185,7 +199,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1965.2,
+   "last_sign_minutes_ago": 1965.3,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -198,7 +212,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1766.2,
+   "last_sign_minutes_ago": 1766.3,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -209,7 +223,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1180.8,
+   "last_sign_minutes_ago": 1180.9,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -248,7 +262,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1941.3,
+   "last_sign_minutes_ago": 1941.4,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -298,7 +312,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1890.0,
+   "last_sign_minutes_ago": 1890.1,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -309,7 +323,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1705.1,
+   "last_sign_minutes_ago": 1705.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -322,7 +336,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 12.3,
+   "last_sign_minutes_ago": 12.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -333,7 +347,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1561.8,
+   "last_sign_minutes_ago": 1561.9,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -372,7 +386,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1857.6,
+   "last_sign_minutes_ago": 1857.7,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -390,8 +404,9 @@
   "subject": "card: p8b watch tells the coordinator once of a done card whose commit never reached origin's trunk"
  },
  "working": [
+  "Gwen",
   "Hale"
  ],
- "written": 1797284293.6,
- "written_at": "2026-12-14 21:38:13 UTC"
+ "written": 1797284296.7,
+ "written_at": "2026-12-14 21:38:16 UTC"
 }
