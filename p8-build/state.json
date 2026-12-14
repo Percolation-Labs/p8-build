@@ -5,7 +5,7 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": null,
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 1.1,
    "last_words": "step 3 of 5, running s28 against the tool as it stands",
    "machine": 0.0,
    "minutes_in_hand": 18.0,
@@ -50,10 +50,10 @@
    "card": "retro-and-audit-go",
    "claimed": 1797287720.904,
    "doing": "verifying a commit",
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 1.1,
    "last_words": null,
    "machine": 0.8,
-   "minutes_in_hand": 4.0,
+   "minutes_in_hand": 4.1,
    "minutes_left": null,
    "module": "tool-cli",
    "note": "",
@@ -233,7 +233,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 1.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -246,7 +246,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1746.1,
+   "last_sign_minutes_ago": 1746.2,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -272,7 +272,7 @@
    "cards": [
     "retro-and-audit-go"
    ],
-   "last_sign_minutes_ago": 1.0,
+   "last_sign_minutes_ago": 1.1,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -322,7 +322,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1486.9,
+   "last_sign_minutes_ago": 1487.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -383,7 +383,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1926.6,
+   "last_sign_minutes_ago": 1926.7,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -396,7 +396,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1937.3,
+   "last_sign_minutes_ago": 1937.4,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -423,8 +423,8 @@
    "passed": true,
    "t": 1797285973.131197
   },
-  "commit": "0f01530eed54e9f801f53406cbfb4df29414da7d",
-  "subject": "tool: ./p8 runs the trunk's tool from a copy of its own, so a broken put stops nobody"
+  "commit": "da054eedf76274d628a3998143665f6b142d18ba",
+  "subject": "ci: a release is accepted or it is not, and nothing tries one again by itself"
  },
  "working": [
   "Milo2",
@@ -432,6 +432,6 @@
   "Orla",
   "Toby"
  ],
- "written": 1797287963.0,
- "written_at": "2026-12-14 22:39:23 UTC"
+ "written": 1797287964.5,
+ "written_at": "2026-12-14 22:39:24 UTC"
 }
