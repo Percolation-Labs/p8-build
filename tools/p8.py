@@ -30,6 +30,7 @@ def _pre_push() -> None:
 OUTSIDE = """usage: p8 init DIR --package NAME --modules a,b,c
        p8 init DIR             a project from a name alone, with its founding as the first cards
        p8 <command> ...        from inside a project
+       p8 --version            the version of this tool, from anywhere
 
 This folder is not inside a P8 Build project, so only init can run here. It makes one in DIR: the schematic,
 the settings, the rules, the skills, the contracts and the board. DIR may be an empty folder outside any Git
@@ -57,6 +58,14 @@ def _given_project() -> None:
     for name in REPOSITORY:
         os.environ.pop(name, None)
 
+def _version() -> str:
+    """The version of this tool, from the file VERSION that a release and this repository both keep beside it."""
+    try:
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "VERSION")) as f:
+            return f.read().strip()
+    except OSError:
+        return "of no known version: no file VERSION is beside it"
+
 def _the_tool() -> None:
     """Run the tool. Importing it finds the project and stops if there is none: then a bare p8 or a call for
     help is answered with what can be done from here, and any other command is told how to get a project."""
@@ -72,10 +81,13 @@ def _the_tool() -> None:
 def main() -> None:
     """Run the command the command line names. The push hook and init run before a project is looked for,
     because the hook is called from the top of a repository and init is what makes a project. The hook needs nothing
-    of the tool, so it answers a push on any python3. Everything else needs a Python the tool runs on."""
+    of the tool, so it answers a push on any python3, and so is the version told. Everything else needs a Python the tool runs on."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     if len(sys.argv) > 1 and sys.argv[1] == "pre-push":
         _pre_push()
+    if len(sys.argv) > 1 and sys.argv[1] == "--version":
+        print("p8 " + _version())
+        sys.exit(0)
     _refuse_old_python()
     if len(sys.argv) > 1 and sys.argv[1] == "init":
         import p8_init

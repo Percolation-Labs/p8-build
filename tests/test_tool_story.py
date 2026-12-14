@@ -1,6 +1,7 @@
-# covers: tool-stories, tool, tool-check, tool-claim, tool-clauses, tool-delivery, tool-gitio, tool-record, tool-settings
+# covers: tool-stories, cli, tool, tool-check, tool-claim, tool-clauses, tool-delivery, tool-gitio, tool-record, tool-settings
 """The story of the whole tool: a new developer starts a project and an agent can work in it."""
 import ast, json, os, re, shutil, subprocess, sys
+from pathlib import Path
 
 from story_kit import ENV, P8, designed, git, p8, put, run, schematic, status
 
@@ -114,7 +115,7 @@ def test_the_clauses_of_one_module_are_read_on_their_own(tmp_path):
 
 def test_the_real_git_is_found_past_the_stand_in(tmp_path, monkeypatch):
     """GIT-9: where /usr/bin/git only stands in for the real git, the tool puts the real one just before it on PATH and moves nothing else.
-    With GIT-10: an event on the board takes at most eight starts of Git, and what the tool writes itself is sound to Git."""
+    With GIT-10: an event on the board takes at most eight starts of Git, and what the tool writes itself is sound to Git. With P8-23: the version is told where there is no Git."""
     root, real = designed(tmp_path), tmp_path / "dev" / "usr" / "bin"
     real.mkdir(parents=True); (real / "git").write_text("")
     ask = ("import sys; sys.path.insert(0, %r); from p8lib.gitio import past_the_stand_in as p; d = sys.argv[1:]; "
@@ -128,6 +129,22 @@ def test_the_real_git_is_found_past_the_stand_in(tmp_path, monkeypatch):
     starts = [l.split("git ", 1)[1] for l in (tmp_path / "starts").read_text().splitlines() if "built-in: git " in l]
     assert len(starts) <= 8, "\n".join(starts)
     git(root, "fsck", "--strict")
+    told_anywhere(tmp_path / "far")
+
+
+def told_anywhere(far: Path) -> None:
+    """P8-23: p8 --version and p8b --version, placed as a release places them, tell the version beside them in a folder that is in no
+    repository, with no Git, no network and no board."""
+    home, empty = far / "libexec" / "p8", far / "empty"
+    for folder in (empty, far / "bin", home / "core" / "bin"):
+        folder.mkdir(parents=True)
+    shutil.copytree(os.path.dirname(P8), home / "tools")
+    shutil.copy2(os.path.join(os.path.dirname(os.path.dirname(P8)), "core", "_build", "install", "default", "bin", "p8b"), home / "core" / "bin" / "p8b")
+    (far / "bin" / "p8b").symlink_to("../libexec/p8/core/bin/p8b")
+    (home / "VERSION").write_text("9.8.7\n")
+    for name, command in (("p8", [sys.executable, str(home / "tools" / "p8.py")]), ("p8b", [str(far / "bin" / "p8b")])):
+        r = subprocess.run([*command, "--version"], cwd=empty, capture_output=True, text=True, env={"PATH": str(empty)})  # no Git is on this PATH
+        assert (r.returncode, r.stdout, r.stderr) == (0, name + " 9.8.7\n", "")
 
 
 def test_imports_follow_declared_homes_and_explicit_files(tmp_path):

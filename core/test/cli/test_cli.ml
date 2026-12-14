@@ -106,8 +106,25 @@ let ground_tests () =
     (lost = Unix.WEXITED 0 && has "claimed stock." alone && has "decided on this clone's board alone" alone && has "could not reach origin" alone
     && reached = Unix.WEXITED 0 && has "claimed stock." shared && not (has "board alone" shared) && not (has "not yet on origin" shared))
 
+(* CLI-5: the version is that of the tool the program belongs to, found through the link a release puts on the PATH. *)
+let version_tests () =
+  let top = Filename.temp_file "p8b-home" "" in
+  Sys.remove top;
+  let under = List.fold_left Filename.concat top in
+  List.iter Proc.mkdir_p [ under [ "bin" ]; under [ "p8"; "tools" ]; under [ "p8"; "core"; "bin" ] ];
+  Proc.write_file (under [ "VERSION" ]) "1.1.1\n";
+  Proc.write_file (under [ "p8"; "core"; "bin"; "p8b" ]) "";
+  Unix.symlink (under [ "p8"; "core"; "bin"; "p8b" ]) (under [ "bin"; "p8b" ]);
+  let linked = under [ "bin"; "p8b" ] in
+  check "CLI-5 a VERSION with no tool beside it is somebody else's" (Version.beside linked = None && has "no known version" (Version.line linked));
+  Proc.write_file (under [ "p8"; "tools"; "p8.py" ]) "";
+  check "CLI-5 a tool with no VERSION has none, and takes none from a folder above it" (Version.beside linked = None);
+  Proc.write_file (under [ "p8"; "VERSION" ]) "9.8.7\n";
+  check "CLI-5 p8b tells the version of the tool it belongs to, through a link" (Version.line linked = "p8b 9.8.7")
+
 let () =
   cli_tests ();
+  version_tests ();
   refusal_tests ();
   ground_tests ();
   finish ()
