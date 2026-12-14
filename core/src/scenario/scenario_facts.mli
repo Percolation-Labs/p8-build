@@ -20,8 +20,9 @@ type takeover = { at : float; card : string; held_by : string; by : string }
 type recorded = { card : string; agent : string; commit : string; patch : string option }
 (** A [commit] event on the board, with the patch id of its commit in the agent's clone when the clone has it. *)
 
-type landed = { sha : string; card : string option; agent : string option; patch : string option }
-(** A commit on origin's main since the founding, with the trailers p8 commit writes. *)
+type landed = { sha : string; card : string option; agent : string option; cut : string option; patch : string option }
+(** A commit on origin's main since the founding, with the trailers p8 commit writes, and [cut] with the card a
+    cutting commit draws, which p8 cut writes instead. *)
 
 type written = { kind : Git.kind; agent : string option; card : string option; path : string option }
 (** One event on origin's board. *)

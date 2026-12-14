@@ -1,6 +1,7 @@
 type killed = During_put | During_commit
 
 type verb =
+  | Cut of { card : string; surface : string list }
   | Claim of string
   | Extend of { card : string; module_ : string }
   | Write of { card : string; path : string; text : string }
@@ -31,6 +32,7 @@ type expectation =
   | Never_refused of string
   | Refused_at_most of { agent : string; times : int }
   | Blocked_at_most of { agent : string; seconds : float }
+  | Redone_at_most of { agent : string; commits : int }
 
 type tier = Push | Trunk | Nightly
 type clock = Virtual | Real
@@ -90,6 +92,12 @@ let number n w = match int_of_string_opt w with Some x when x >= 0 -> Ok x | Som
 let text texts n name =
   match Texts.find_opt name texts with Some t -> Ok t | None -> Error (Printf.sprintf "line %d: no text %s above this line" n name)
 
+let commas w = List.filter (( <> ) "") (String.split_on_char ',' w)
+
+let surface_of n = function
+  | [] -> Error (Printf.sprintf "line %d: a cut names its surface: one module, or modules after commas" n)
+  | ms -> Ok ms
+
 let killed n = function
   | "put" -> Ok During_put
   | "commit" -> Ok During_commit
@@ -105,6 +113,7 @@ let one_word =
 let verb texts n = function
   | [ w ] when List.mem_assoc w bare -> Ok (List.assoc w bare)
   | [ w; x ] when List.mem_assoc w one_word -> Ok ((List.assoc w one_word) x)
+  | [ "cut"; card; surface ] -> Result.map (fun surface -> Cut { card; surface }) (surface_of n (commas surface))
   | [ "extend"; card; module_ ] -> Ok (Extend { card; module_ })
   | [ "write"; card; path; name ] -> Result.map (fun text -> Write { card; path; text }) (text texts n name)
   | [ "insert"; card; path; anchor; name ] ->
@@ -123,9 +132,8 @@ let expectation texts n = function
   | [ "never-refused"; agent ] -> Ok (Never_refused agent)
   | [ "refused-at-most"; agent; k ] -> Result.map (fun times -> Refused_at_most { agent; times }) (number n k)
   | [ "blocked-at-most"; agent; w ] -> Result.map (fun seconds -> Blocked_at_most { agent; seconds }) (time n w)
+  | [ "redone-at-most"; agent; k ] -> Result.map (fun commits -> Redone_at_most { agent; commits }) (number n k)
   | ws -> Error (Printf.sprintf "line %d: no expectation %S" n (String.concat " " ws))
-
-let commas w = List.filter (( <> ) "") (String.split_on_char ',' w)
 
 let empty = { id = ""; title = ""; tier = Nightly; clock = Virtual; modules = []; arrows = []; derived = []; settings = []; cards = []; files = []; steps = []; expects = [] }
 
@@ -176,8 +184,8 @@ let agents s = List.fold_left (fun acc st -> if List.mem st.agent acc then acc e
 
 let claimed = function
   | Claim c -> Some c
-  | Extend _ | Write _ | Insert _ | Put _ | Commit _ | Done _ | Land | Follow | Sync | Step _ | Flash _ | Hand_back _ | Need _ | Stop | Kill _ | Offline | Online
-  | Rebase_trunk -> None
+  | Cut _ | Extend _ | Write _ | Insert _ | Put _ | Commit _ | Done _ | Land | Follow | Sync | Step _ | Flash _ | Hand_back _ | Need _ | Stop | Kill _ | Offline
+  | Online | Rebase_trunk -> None
 
 let expectation_text = function
   | Landed { agent; commits } -> Printf.sprintf "landed %s %d" agent commits
@@ -186,3 +194,4 @@ let expectation_text = function
   | Never_refused a -> "never-refused " ^ a
   | Refused_at_most { agent; times } -> Printf.sprintf "refused-at-most %s %d" agent times
   | Blocked_at_most { agent; seconds } -> Printf.sprintf "blocked-at-most %s %.0f" agent seconds
+  | Redone_at_most { agent; commits } -> Printf.sprintf "redone-at-most %s %d" agent commits

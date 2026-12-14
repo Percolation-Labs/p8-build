@@ -1,0 +1,44 @@
+# S28: the coordinator cuts two cards in one round, and c-wide's surface holds all of c-narrow's. Both agents are
+# sent into store and both convert the same file to a result. One of the two verified commits is thrown away at
+# delivery, on a file its agent is told to resolve by hand. The fault is the cut, not the lease: the time the
+# second agent spent waiting is not what this cost, so what is asked for here is that no work is done twice.
+scenario S28 two cards cut with one surface inside the other
+modules store,orders
+text base
+def parse(text: str) -> int:
+    return int(text)
+end
+file demo/store/_impl/parts.py base
+text ada
+def parse(text: str) -> int | None:
+    try:
+        return int(text)
+    except ValueError:
+        return None
+end
+text bo
+def parse(text: str) -> int | None:
+    return int(text) if text.isdigit() else None
+end
+at 0 Coor cut c-narrow store
+at 1 Coor cut c-wide store,orders
+at 2 Coor land
+at 30 Ada follow
+at 31 Ada claim c-narrow
+at 60 Ada write c-narrow demo/store/_impl/parts.py ada
+at 120 Ada put c-narrow
+at 121 Ada commit c-narrow
+at 400 Ada land
+at 401 Ada done c-narrow
+at 30 Bo follow
+at 32 Bo claim c-wide
+at 61 Bo write c-wide demo/store/_impl/parts.py bo
+at 180 Bo put c-wide
+at 181 Bo commit c-wide
+at 182 Bo land
+at 183 Bo done c-wide
+expect landed Ada 1
+expect redone-at-most Ada 0
+expect redone-at-most Bo 0
+expect trunk-holds demo/store/_impl/parts.py ada
+expect trunk-green

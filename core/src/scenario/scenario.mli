@@ -15,6 +15,7 @@
     end
     at 0 Ada claim c-store
     at 30 Ada write c-store demo/store/_impl/__init__.py store-v1
+    at 40 Coor cut c-later store
     expect landed Ada 1
     v}
 
@@ -23,6 +24,10 @@
 type killed = During_put | During_commit  (** which command a kill stops part way *)
 
 type verb =
+  | Cut of { card : string; surface : string list }
+      (** p8 cut: the card drawn with this surface and opened on the board, as a coordinator cuts one. Its module is
+          the first module of the surface and its title its id, as a [card] line of the header gives them. The header
+          declares the cards a scenario starts from; this verb is the act of adding one while the run goes on. *)
   | Claim of string  (** p8 claim; asked again while it is refused *)
   | Extend of { card : string; module_ : string }  (** p8 extend; asked again while it is refused *)
   | Write of { card : string; path : string; text : string }
@@ -58,6 +63,9 @@ type expectation =
   | Never_refused of string  (** the agent was never refused *)
   | Refused_at_most of { agent : string; times : int }
   | Blocked_at_most of { agent : string; seconds : float }
+  | Redone_at_most of { agent : string; commits : int }
+      (** at most this many of the agent's commits bought nothing: one it ran and did not get, one it recorded whose
+          content never reached origin's main, or content it recorded a second time *)
 
 type tier =
   | Push  (** run before every push, in parallel and on virtual time: the cheapest scenarios that guard the most *)
@@ -99,6 +107,7 @@ val agents : t -> string list
 
 val claimed : verb -> string option
 (** Pure. The card a claim asks for; none for every other verb. *)
+
 
 val expectation_text : expectation -> string
 (** Pure. An expectation in the words it is written with. *)
