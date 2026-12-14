@@ -23,28 +23,6 @@
    "worked": 19.3
   },
   {
-   "agent": "Milo2",
-   "card": "parked-cards-leave-the-drawing",
-   "claimed": 1797287986.882,
-   "doing": "p8 open",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": null,
-   "machine": 0.3,
-   "minutes_in_hand": 0.9,
-   "minutes_left": null,
-   "module": "process",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "process"
-   ],
-   "worked": 0.6
-  },
-  {
    "agent": "Orla",
    "card": "retro-and-audit-go",
    "claimed": 1797287720.904,
@@ -79,12 +57,22 @@
    "staffed": 0.1,
    "state": "finished",
    "worked": 17.4
+  },
+  {
+   "agent": "Milo2",
+   "card": "parked-cards-leave-the-drawing",
+   "machine": 0.3,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 0.9,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 0.6
   }
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 19 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 1 need on .p8/rules.json, in the module process, where card parked-cards-leave-the-drawing (Milo2) works, unclaimed for 3189 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 5 needs on .p8/schematic.json, in the module process, where card parked-cards-leave-the-drawing (Milo2) works, unclaimed for 3095 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 3189 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 5 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 3095 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1499 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1588 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, which nobody holds, unclaimed for 136 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
@@ -182,7 +170,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2027.6,
+   "last_sign_minutes_ago": 2027.7,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -195,11 +183,11 @@
    "cards": [
     "parked-cards-leave-the-drawing"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Ned",
@@ -284,7 +272,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2003.7,
+   "last_sign_minutes_ago": 2003.8,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -426,11 +414,10 @@
   "subject": "project: the schematic draws no card that is parked"
  },
  "working": [
-  "Milo2",
   "Nim",
   "Orla",
   "Toby"
  ],
- "written": 1797288040.0,
+ "written": 1797288040.4,
  "written_at": "2026-12-14 22:40:40 UTC"
 }
