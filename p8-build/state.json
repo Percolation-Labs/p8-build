@@ -6,7 +6,7 @@
    "claimed": 1797209482.31,
    "last_sign_minutes_ago": 4.4,
    "machine": 0.4,
-   "minutes_in_hand": 5.4,
+   "minutes_in_hand": 5.5,
    "minutes_left": null,
    "module": "tool-sync",
    "note": "baseline: cpu per story file and starts, under the heavy lock",
@@ -76,7 +76,7 @@
   "fault line: 1 need on .p8/config.json, in the module process, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 404 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, leased by Otto on card a-module-draws-its-own-edges, unclaimed for 380 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 195 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
-  "fault line: 1 need on core/src/cli/asking.ml, in the module cli, which nobody holds, unclaimed for 441 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
+  "fault line: 1 need on core/src/cli/asking.ml, in the module cli, which nobody holds, unclaimed for 442 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 407 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 284 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, which nobody holds, unclaimed for 320 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
@@ -96,7 +96,7 @@
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 404 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, which nobody holds, unclaimed for 431 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 435 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 437 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 438 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, leased by Otto on card a-module-draws-its-own-edges, unclaimed for 429 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 136 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, leased by Otto on card a-module-draws-its-own-edges, unclaimed for 454 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
@@ -142,7 +142,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 454.3,
+   "last_sign_minutes_ago": 454.4,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -155,7 +155,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 697.3,
+   "last_sign_minutes_ago": 697.4,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -168,7 +168,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 689.7,
+   "last_sign_minutes_ago": 689.8,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -194,7 +194,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 524.8,
+   "last_sign_minutes_ago": 524.9,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -309,7 +309,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 648.6,
+   "last_sign_minutes_ago": 648.7,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -320,7 +320,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 463.7,
+   "last_sign_minutes_ago": 463.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -346,7 +346,7 @@
    "cards": [
     "stories-load-the-tool-once"
    ],
-   "last_sign_minutes_ago": 6.1,
+   "last_sign_minutes_ago": 6.2,
    "reason": null,
    "role": null,
    "started": null,
@@ -357,7 +357,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 320.4,
+   "last_sign_minutes_ago": 320.5,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -396,7 +396,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 616.2,
+   "last_sign_minutes_ago": 616.3,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -413,6 +413,6 @@
   "Nell",
   "Otto"
  ],
- "written": 1797209809.3,
- "written_at": "2026-12-14 00:56:49 UTC"
+ "written": 1797209811.9,
+ "written_at": "2026-12-14 00:56:51 UTC"
 }
