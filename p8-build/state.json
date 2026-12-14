@@ -4,7 +4,7 @@
    "agent": "Bryn",
    "card": "a-need-closes-on-the-commit-that-answered-it",
    "claimed": 1797276861.61,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "machine": 0.0,
    "minutes_in_hand": 0.8,
    "minutes_left": null,
@@ -28,9 +28,9 @@
    "agent": "Wren",
    "card": "reading-output-means-handling-failure",
    "claimed": 1797276863.693,
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.8,
    "machine": 0.0,
-   "minutes_in_hand": 0.7,
+   "minutes_in_hand": 0.8,
    "minutes_left": null,
    "module": "proc",
    "note": null,
@@ -42,7 +42,7 @@
    "surface": [
     "proc"
    ],
-   "worked": 0.7
+   "worked": 0.8
   },
   {
    "agent": "Arlo",
@@ -50,7 +50,7 @@
    "claimed": 1797276569.751,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 5.6,
+   "minutes_in_hand": 5.7,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "at work: p8 open",
@@ -65,7 +65,7 @@
     "tool-claim",
     "tool-record"
    ],
-   "worked": 5.6
+   "worked": 5.7
   },
   {
    "agent": "Esk",
@@ -91,17 +91,17 @@
    "agent": "Cato",
    "card": "trunk-reads-results",
    "claimed": 1797276805.154,
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": -0.0,
    "machine": 0.0,
-   "minutes_in_hand": 1.7,
+   "minutes_in_hand": 1.8,
    "minutes_left": null,
    "module": "trunk",
-   "note": null,
-   "of": null,
+   "note": "at work: p8 open",
+   "of": 0,
    "reason": null,
    "staffed": 1827.1,
    "state": "working",
-   "step": null,
+   "step": 0,
    "surface": [
     "trunk",
     "git",
@@ -109,7 +109,7 @@
     "book",
     "site"
    ],
-   "worked": 1.7
+   "worked": 1.8
   },
   {
    "agent": "Toby",
@@ -132,13 +132,12 @@
   "fault line: the card hot-files-shrink is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card settings-are-one-global-type is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card shared-files-merge-by-entry is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card stories-cost-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 5 needs on no named file, in no module, unclaimed for 3108 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
+  "fault line: 5 needs on no named file, in no module, unclaimed for 3109 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/config.json, in the module process, which nobody holds, unclaimed for 1522 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 3004 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 4 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 2909 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 4 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 2910 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1314 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, which nobody holds, unclaimed for 1560 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 1526 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
@@ -183,7 +182,6 @@
   "hot-files-shrink",
   "settings-are-one-global-type",
   "shared-files-merge-by-entry",
-  "stories-cost-seconds",
   "the-replay-fits-a-phone",
   "the-trunk-stage-takes-seconds"
  ],
@@ -210,7 +208,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1791.4,
+   "last_sign_minutes_ago": 1791.5,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -223,7 +221,7 @@
    "cards": [
     "a-need-closes-on-the-commit-that-answered-it"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -236,7 +234,7 @@
    "cards": [
     "trunk-reads-results"
    ],
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": -0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -247,7 +245,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1572.6,
+   "last_sign_minutes_ago": 1572.7,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -260,7 +258,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1815.6,
+   "last_sign_minutes_ago": 1815.7,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -286,7 +284,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1808.0,
+   "last_sign_minutes_ago": 1808.1,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -299,7 +297,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1842.1,
+   "last_sign_minutes_ago": 1842.2,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -312,7 +310,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1643.1,
+   "last_sign_minutes_ago": 1643.2,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -323,7 +321,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1057.7,
+   "last_sign_minutes_ago": 1057.8,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -362,7 +360,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1818.2,
+   "last_sign_minutes_ago": 1818.3,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -412,7 +410,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1766.9,
+   "last_sign_minutes_ago": 1767.0,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -423,7 +421,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1582.0,
+   "last_sign_minutes_ago": 1582.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -436,7 +434,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1.1,
+   "last_sign_minutes_ago": 1.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -447,7 +445,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1438.7,
+   "last_sign_minutes_ago": 1438.8,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -486,7 +484,7 @@
    "cards": [
     "reading-output-means-handling-failure"
    ],
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -499,7 +497,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1734.5,
+   "last_sign_minutes_ago": 1734.6,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -524,6 +522,6 @@
   "Toby",
   "Wren"
  ],
- "written": 1797276907.8,
- "written_at": "2026-12-14 19:35:07 UTC"
+ "written": 1797276910.9,
+ "written_at": "2026-12-14 19:35:10 UTC"
 }
