@@ -64,14 +64,19 @@ let bisect_tests () =
   in
   let made = List.map commit [ 1; 2; 3; 4; 5 ] in
   run top [ "branch"; "p8-good"; List.hd made ] |> ignore;
-  let traced script =
-    let gate dir = [ "sh"; "-c"; Printf.sprintf "n=$(cat '%s/n'); %s" dir script ] in
+  let traced_by gate =
     (Trunk.find (Result.get_ok (Project.load top)) ~broke:true ~ready:(fun () -> None) ~gate)
     |> Result.map (fun (r : Trunk.result) -> r.trace)
   in
+  let traced script = traced_by (fun dir -> [ "sh"; "-c"; Printf.sprintf "n=$(cat '%s/n'); %s" dir script ]) in
   check "TRK-1 the Git of this machine traces a planted break to its commit, and a skip that leaves it open names nobody"
     (traced "[ $n -lt 3 ]" = Ok (Trunk.Found { commit = List.nth made 2; subject = "step 3"; card = Some "c3"; agent = Some "Ida" })
     && match traced "case $n in 1) exit 0;; 5) exit 1;; *) exit 125;; esac" with Ok (Trunk.Undecided l) -> List.length l = 3 | _ -> false);
+  (* A gate whose program was never started judged nothing, at the head or anywhere else, so it is a gate that cannot
+     run and not a gate that failed at the commit marked good. *)
+  check "TRK-3 a gate whose program cannot be started gates no commit, and the trace names none"
+    (traced_by (fun _ -> [ Filename.concat top "no-such-gate" ])
+     = Ok (Trunk.Cannot_gate "the gate cannot run on a clean checkout of the head, so no commit here can be gated"));
   ignore (Proc.run "rm" [ "-rf"; top ])
 
 (* The stage on a real history as a build runs it, after one gate that passed, while its refs and objects are taken away. *)
