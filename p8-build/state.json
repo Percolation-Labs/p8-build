@@ -20,7 +20,7 @@
    "surface": [
     "scenario"
    ],
-   "worked": 35.4
+   "worked": 35.5
   },
   {
    "agent": "Milo2",
@@ -54,14 +54,14 @@
     "book",
     "decisions"
    ],
-   "worked": 1.8
+   "worked": 1.9
   },
   {
    "agent": "Orla",
    "card": "nothing-is-left-of-the-removed-commands",
    "claimed": 1797288438.22,
    "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.8,
    "last_words": "step 1 of 2, putting the last pieces, then README.md once Milo2 gives it back",
    "machine": 3.1,
    "minutes_in_hand": 9.8,
@@ -82,7 +82,7 @@
     "core",
     "watch"
    ],
-   "worked": 6.6
+   "worked": 6.7
   },
   {
    "agent": "Remy",
@@ -92,7 +92,7 @@
    "last_sign_minutes_ago": 0.1,
    "last_words": "step 2 of 4, rebased on the trunk, all stories running; then the files Orla and Milo2 hold",
    "machine": 0.0,
-   "minutes_in_hand": 1.6,
+   "minutes_in_hand": 1.7,
    "minutes_left": null,
    "module": "tool-check",
    "note": "rebased on the trunk, all stories running; then the files Orla and Milo2 hold",
@@ -109,17 +109,17 @@
     "tool-stories",
     "process"
    ],
-   "worked": 1.6
+   "worked": 1.7
   },
   {
    "agent": "Kit",
    "card": "the-trunks-tool-needs-no-link",
    "claimed": 1797288369.11,
    "doing": "p8 open",
-   "last_sign_minutes_ago": 8.9,
+   "last_sign_minutes_ago": 9.0,
    "last_words": null,
    "machine": 0.0,
-   "minutes_in_hand": 10.9,
+   "minutes_in_hand": 11.0,
    "minutes_left": null,
    "module": "tool",
    "note": "",
@@ -132,15 +132,15 @@
     "tool",
     "tool-gitio"
    ],
-   "worked": 10.9
+   "worked": 11.0
   }
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 35 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-trunks-tool-needs-no-link has been in the hands of Kit for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, leased by Milo2 on card git-is-the-history, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 1 need on .p8/rules.json, leased by Milo2 on card git-is-the-history, unclaimed for 3206 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 5 needs on .p8/schematic.json, leased by Milo2 on card git-is-the-history, unclaimed for 3111 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, where card git-is-the-history (Milo2) works, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 1 need on .p8/rules.json, in the module process, where card git-is-the-history (Milo2) works, unclaimed for 3206 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 5 needs on .p8/schematic.json, in the module process, where card git-is-the-history (Milo2) works, unclaimed for 3111 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1516 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, where card git-is-the-history (Milo2) works, unclaimed for 1604 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, where card nothing-is-left-of-the-removed-commands (Orla) works, unclaimed for 152 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
@@ -151,7 +151,7 @@
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card nothing-is-left-of-the-removed-commands (Orla) works, unclaimed for 1762 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, where card nothing-is-left-of-the-removed-commands (Orla) works, unclaimed for 1575 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card nothing-is-left-of-the-removed-commands (Orla) works, unclaimed for 180 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card nothing-is-left-of-the-removed-commands (Orla) works, unclaimed for 1727 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card nothing-is-left-of-the-removed-commands (Orla) works, unclaimed for 1728 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/interface.py, leased by Orla on card nothing-is-left-of-the-removed-commands, unclaimed for 184 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, leased by Remy on card p8-check-asks-the-core, unclaimed for 1588 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card nothing-is-left-of-the-removed-commands (Orla) works, unclaimed for 1662 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
@@ -175,7 +175,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1993.3,
+   "last_sign_minutes_ago": 1993.4,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -212,7 +212,7 @@
    "cards": [
     "the-trunks-tool-needs-no-link"
    ],
-   "last_sign_minutes_ago": 8.9,
+   "last_sign_minutes_ago": 9.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -301,7 +301,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1763.8,
+   "last_sign_minutes_ago": 1763.9,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -327,7 +327,7 @@
    "cards": [
     "nothing-is-left-of-the-removed-commands"
    ],
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.8,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -353,7 +353,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1611.9,
+   "last_sign_minutes_ago": 1612.0,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -379,7 +379,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1979.1,
+   "last_sign_minutes_ago": 1979.2,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -390,7 +390,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1504.6,
+   "last_sign_minutes_ago": 1504.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -451,7 +451,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1944.3,
+   "last_sign_minutes_ago": 1944.4,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -464,7 +464,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1955.0,
+   "last_sign_minutes_ago": 1955.1,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -491,8 +491,8 @@
    "passed": true,
    "t": 1797286869.768663
   },
-  "commit": "ae8952a28ddb66832788e125f36d3b8a87986477",
-  "subject": "card: No build writes a book: Git is the history, and the modules book and decisions go"
+  "commit": "200886e80c78be6b93ae6d4a55afff5714c317bd",
+  "subject": "book: Git is the project's history, and no build writes a book of it"
  },
  "working": [
   "Kit",
@@ -502,6 +502,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797289024.3,
- "written_at": "2026-12-14 22:57:04 UTC"
+ "written": 1797289026.8,
+ "written_at": "2026-12-14 22:57:06 UTC"
 }
