@@ -6,11 +6,10 @@ import json, sys, time
 
 from p8lib.gitio import Args, Json, PROJECT, git, now as clock, tip
 from p8lib.record import Card, Event, FOLLOW, all_cards, events, state_path
-from p8lib.record.needs import Need, needs
 from p8lib.settings import cores, setting
 from p8lib.claim.flags import flags, limit
 from p8lib.claim.signs import worked_here
-from p8lib.claim.waits import Waits, installed, waits, waits_now
+from p8lib.claim.waits import Need, Waits, installed, waits, waits_now
 from p8lib.delivery.ground import ground
 from p8lib.heliograph import signals
 from p8lib.heliograph.roster import by_name
@@ -45,12 +44,12 @@ def refused(e: Event, agent: str, doing: dict[str, Card]) -> str | None:
     return "the file %s is held by %s" % (path, holder) if path else "the contract of %s is held by %s" % (module, holder)
 
 def reasons(agent: str, since: float, ev: list[Event], found: list[Need], doing: dict[str, Card]) -> list[tuple[float, str]]:
-    """What an agent asked for since it took its card and still waits on: each need it recorded that is neither
-    answered nor closed, and each file or contract it was refused that another card still holds. An extension is never
+    """What an agent asked for since it took its card and still waits on: each need it recorded that it
+    still waits for, and each file or contract it was refused that another card still holds. An extension is never
     refused: a module is where a card may work, and only its files and its contract are held. A refusal before the
     agent's latest granted lease no longer blocks it: it went on with other work."""
     out = [(n.t, "its need on %s is unanswered" % (n.path or "no named file")) for n in found
-           if n.agent == agent and n.t >= since and not n.settled]
+           if n.agent == agent and n.t >= since and n.waited_on]
     moved = max([float(e.get("t") or 0) for e in ev if e.get("kind") == "lease" and e.get("agent") == agent] + [since])
     waits = [(float(e["t"]), refused(e, agent, doing)) for e in ev if float(e.get("t") or 0) >= moved]
     return sorted(out + [(t, r) for t, r in waits if r])
@@ -151,10 +150,10 @@ def state(at: str | None = None, changed: dict[str, str] | None = None, added: E
     said is what the core says waits there; without it nobody is said to."""
     now, at = clock(), at or tip()
     cards = {k: c for k, c in all_cards(at, changed).items() if c.get("status") != "parked"}
-    ev, found, flashes = events(at, added), needs(at, changed, added), signals()
+    ev, found, flashes = events(at, added), said.needs, signals()
     doing = {k: c for k, c in cards.items() if c.get("status") == "doing" and c.get("owner")}
     held = [in_hand(k, c, ev, flashes, found, doing, now, said.words.get(k)) for k, c in sorted(doing.items())]
-    free = [n.t for n in found if not n.taken_by]
+    free = [n.t for n in found if n.unclaimed]
     rows = held + finished(ev, {h["agent"] for h in held}, now)
     roster = roster_view(rows, ev, flashes, now)
     working = [r["agent"] for r in roster if r["state"] == "working"]

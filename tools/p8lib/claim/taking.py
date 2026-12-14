@@ -1,68 +1,43 @@
-"""What a coordinator does with needs: read them by file, and take every need on a file in one step."""
+"""What a coordinator does with needs: read them by file, as the core prints them, and take every need on a file in one step."""
 from __future__ import annotations
 
 import json, sys, time
 from typing import Callable
+from urllib.parse import quote
 
-from p8lib.gitio import Args, Json, blob_at, git
+from p8lib.gitio import Args, Json, PROJECT, blob_at, git, tip
+from p8lib.check import core_says
 from p8lib.record import Card, all_cards, card_path, read_card, record
-from p8lib.record.needs import Need, Taken, needs, needs_file, taken_on
 from p8lib.sync import sync
 from p8lib.jurisdiction import module_of_path, owner_of
 from p8lib.claim.cutting import draw
+from p8lib.claim.waits import Need, installed_answers, needs_now, passed_on
+
+Taken = dict[str, dict[str, Json]]   # the needs taken on one path: the key of each need, with who took it, for which card and when, and how it was closed
 
 NO_PATH = "(no file named)"
 
-def state(n: Need) -> str:
-    """Where one need stands, in a few words."""
-    if n.closed_by:
-        return "answered in %s, closed by %s" % (n.answered_in[:8], n.closed_by) if n.answered_in else "closed by %s: %s" % (n.closed_by, n.reason)
-    if n.answered_in:
-        return "answered by %s in %s: %s" % (n.taken_by, n.answered_in, n.verdict)
-    if n.taken_by:
-        return "taken by %s%s" % (n.taken_by, " on card %s" % n.card if n.card else "")
-    return "unclaimed"
+def needs_file(path: str | None) -> str:
+    """Where the board keeps who took the needs on one path. Two takers change the same file, so only one wins. The
+    raw @ of a need with no path cannot collide with a real path, whose @ is escaped."""
+    return "%s/needs/%s.json" % (PROJECT, quote(path, safe="") if path else "@unfiled")
 
-def by_file(found: list[Need], cards: dict[str, Card]) -> list[dict[str, Json]]:
-    """Needs grouped by the file they ask for, each file with the module that owns it and who holds that module."""
-    doing = {k: c for k, c in cards.items() if c.get("status") == "doing"}
-    groups: dict[str, list[Need]] = {}
-    for n in found:
-        groups.setdefault(n.path or NO_PATH, []).append(n)
-    out: list[dict[str, Json]] = []
-    for path, ns in sorted(groups.items()):
-        cid, holder = owner_of(path, doing) if path != NO_PATH else (None, None)
-        out.append({"path": path, "module": module_of_path(path) if path != NO_PATH else None, "card": cid, "holder": holder,
-                    "needs": [{"id": n.id, "agent": n.agent, "why": n.why, "t": n.t, "state": state(n), "taken_by": n.taken_by,
-                               "card": n.card, "answered_in": n.answered_in, "verdict": n.verdict,
-                               "closed_by": n.closed_by, "reason": n.reason} for n in ns]})
-    return out
-
-def show(groups: list[dict[str, Json]], with_state: bool) -> None:
-    """Print the needs under each file, each with the name an Answers line gives it, and where each stands when the
-    taken ones are shown too."""
-    for g in groups:
-        held = "held by %s on card %s" % (g["holder"], g["card"]) if g["card"] else "nobody holds it"
-        print("%s: %s" % (g["path"], "module %s, %s" % (g["module"], held) if g["module"] else "in no module"))
-        for n in g["needs"]:
-            when = time.strftime("%H:%M", time.gmtime(n["t"]))
-            print("  %s %s at %s: %s%s" % (n["id"], n["agent"], when, n["why"], " [%s]" % n["state"] if with_state else ""))
+def taken_on(path: str | None) -> tuple[str | None, Taken]:
+    """The needs taken on one path, with the blob they were read from."""
+    sha = blob_at(tip(), needs_file(path))
+    if not sha:
+        return None, {}
+    held: Taken = json.loads(git("cat-file", "-p", sha).stdout).get("taken", {})
+    return sha, held
 
 def cmd_needs(a: Args) -> None:
-    """Every unclaimed need, grouped by the file it asks for, with the module that owns the file and who holds it, and
-    each need under the name an Answers line gives it. With --all, the needs already taken or answered as well, with
-    who took them. With --json, the same as JSON."""
+    """Every need nobody took that is still waited for, grouped by the file it asks for, with the module that owns the file
+    and who holds it, and each need under the name an Answers line gives it. A need waits for nobody once who asked
+    opened the file or finished its cards. With --all, every need on the record and where it stands. With --json, the
+    same as JSON."""
     sync()
-    found = [n for n in needs() if a.all or not n.taken_by]
-    groups = by_file(found, all_cards())
-    if a.json:
-        print(json.dumps(groups, indent=1))
-        return
-    show(groups, a.all)
-    if not found:
-        print("no needs on the record" if a.all else "no unclaimed needs")
-    else:
-        print("%d needs on %d files%s" % (len(found), len(groups), "" if a.all else ", none of them taken. Take a file's needs with p8 take <path> --agent <you>, or one with p8 take --need <id> --agent <you>"))
+    r = core_says(["needs"] + ["--all"] * bool(a.all) + ["--json"] * bool(a.json), or_installed=True) or installed_answers(sys.argv[1:])
+    passed_on(r)
 
 def new_card(module: str, path: str, free: list[Need], cards: dict[str, Card]) -> Card:
     """A card for the module that owns a file, made from the needs on that file. Its id comes from the module."""
@@ -98,7 +73,9 @@ def lost(a: Args, on_path: list[Need]) -> None:
     """Say who has the needs on a path and end with status 3, as a claim does on an occupied card."""
     if not on_path:
         sys.exit("p8: no needs are recorded on %s. p8 needs lists the files that have some." % a.path)
-    n = on_path[-1]
+    n = next((n for n in reversed(on_path) if n.taken_by), None)
+    if n is None:
+        sys.exit("p8: nobody waits for the needs on %s any more. p8 needs --all says why. Take one all the same with p8 take --need <id>." % a.path)
     print("taken by %s%s. They answer these needs, so take other work." % (n.taken_by, " on card %s" % n.card if n.card else ""))
     sys.exit(3)
 
@@ -112,7 +89,7 @@ def resolve(a: Args) -> None:
         if a.path is None:
             sys.exit("p8: give a file path or --need <id>. p8 needs lists the ids.")
         return
-    named = [n for n in needs() if n.id == a.need and (a.path is None or n.path == a.path)]
+    named = [n for n in needs_now() if n.id == a.need and (a.path is None or n.path == a.path)]
     if not named:
         sys.exit("p8: no need %s%s. p8 needs --all lists the ids." % (a.need, " on " + a.path if a.path is not None else ""))
     if len(named) != 1:
@@ -166,7 +143,7 @@ def put(a: Args, sha: str | None, held: Taken, free: list[Need], cid: str | None
 
 def requested(a: Args) -> list[Need]:
     """Read the selected needs again after a board race, never an unrelated need on the same path."""
-    return [n for n in needs() if n.path == a.path and (not a.need or n.id == a.need)]
+    return [n for n in needs_now() if n.path == a.path and (not a.need or n.id == a.need)]
 
 
 def cmd_take(a: Args) -> None:
@@ -179,7 +156,7 @@ def cmd_take(a: Args) -> None:
     for _ in range(20):
         sha, held = taken_on(a.path)
         on_path = requested(a)
-        free = [n for n in on_path if n.key not in held]
+        free = [n for n in on_path if n.key not in held and (a.need or n.waited_on)]
         if not free:
             lost(a, on_path)
         cid, opened = card_for(a, free)

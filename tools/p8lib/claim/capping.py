@@ -1,17 +1,16 @@
 """The caps on the board: while too much is open, no new card is cut until a batch of it is answered, refused or merged. [PHIL-26]"""
 from __future__ import annotations
 
-import math, shlex, sys
+import shlex, sys
 from dataclasses import dataclass
 
-from p8lib.gitio import schematic
+from p8lib.gitio import schematic, tip
 from p8lib.record import all_cards, events
-from p8lib.record.needs import needs
 from p8lib.sync import sync
 from p8lib.settings import setting
 from p8lib.jurisdiction import module_of_path
-from p8lib.claim.flags import unclaimed
 from p8lib.claim.founding import founding
+from p8lib.claim.waits import Need, waits
 
 SHOWN = 5   # the most lines a batch has: enough for one sitting, and the next refusal names the next batch
 
@@ -34,16 +33,24 @@ def card_steps() -> list[Step]:
     return [Step(str(c.get("module")), 1, first.get(cid, 0), 'p8 claim %s --agent <agent>, or p8 park %s --why "<reason>"' % (cid, cid))
             for cid, c in all_cards().items() if c.get("status") == "open" and cid not in apart]
 
+def file_step(path: str, ns: list[Need], agent: str) -> Step:
+    """The step that takes every need on one file."""
+    ids = "%d need%s: %s" % (len(ns), "" if len(ns) == 1 else "s", ", ".join(n.id for n in ns))
+    return Step(module_of_path(path) or "", len(ns), min(n.t for n in ns), "p8 take %s --agent %s   (%s)" % (shlex.quote(path), agent, ids))
+
 def need_steps(agent: str) -> list[Step]:
-    """One step for each file with needs nobody has taken, and one for each such need that names no file."""
-    out: list[Step] = []
-    for path, ns in unclaimed(needs(), math.inf).items():   # at the end of time every need is past its minutes
-        if path:
-            ids = "%d need%s: %s" % (len(ns), "" if len(ns) == 1 else "s", ", ".join(n.id for n in ns))
-            out.append(Step(module_of_path(path) or "", len(ns), min(n.t for n in ns), "p8 take %s --agent %s   (%s)" % (shlex.quote(path), agent, ids)))
-        else:
-            out += [Step("", 1, n.t, "p8 take --need %s --agent %s" % (n.id, agent)) for n in ns]
-    return out
+    """One step for each file with needs nobody has taken, and one for each such need that names no file. Where no p8b
+    here can read the needs, the cut goes on and says that this cap was not judged."""
+    said = waits(tip())
+    if said is None:
+        print("p8: flow.max_open_needs was not judged, because no p8b that runs here and reads needs came with this tool", file=sys.stderr)
+        return []
+    found: dict[str, list[Need]] = {}
+    for n in said.needs:
+        if n.unclaimed:
+            found.setdefault(n.path or "", []).append(n)
+    loose = [Step("", 1, n.t, "p8 take --need %s --agent %s" % (n.id, agent)) for n in found.pop("", [])]
+    return [file_step(path, ns, agent) for path, ns in found.items()] + loose
 
 def batch(steps: list[Step]) -> list[Step]:
     """The steps to take first: those of the module with the most open, and of two alike the one that waited longest.

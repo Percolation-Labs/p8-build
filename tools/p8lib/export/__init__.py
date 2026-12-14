@@ -7,10 +7,10 @@ from typing import Callable
 
 from p8lib.gitio import Args, Json, PROJECT, now as clock, schematic
 from p8lib.record import Card, Event, all_cards, events
-from p8lib.record.needs import needs, tally
 from p8lib.sync import sync
 from p8lib.jurisdiction import box_leaks, box_of, in_box, tracked
 from p8lib.clauses import Clause, clauses
+from p8lib.claim.waits import needs_now, tally
 from p8lib.heliograph import signals
 from p8lib.export.landed import Work, where_landed
 from p8lib.export.state import cmd_status as cmd_status  # the state file follows the board from the moment the tool is loaded
@@ -136,7 +136,7 @@ def cmd_export_board(a: Args) -> None:
     ev = events()
     cards = {k: c for k, c in all_cards().items() if c["status"] != "parked"}
     claims = [e["t"] for e in ev if e["kind"] == "claim"]
-    d = BoardData(schematic(), ev, clauses()[0], where_landed(ev), box_overlaps(cards), signals(), min(claims) if claims else None, tally(needs()))
+    d = BoardData(schematic(), ev, clauses()[0], where_landed(ev), box_overlaps(cards), signals(), min(claims) if claims else None, tally(needs_now()))
     print(json.dumps({
         "project": PROJECT, "generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(clock())),
         "columns": [{"status": "open", "name": "Open"}, {"status": "doing", "name": "In progress"}, {"status": "done", "name": "Done"}],

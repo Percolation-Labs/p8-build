@@ -189,5 +189,6 @@ let main argv =
     | _ :: (("claim" | "extend" | "open" | "release") :: _ as args), _ -> ask args
     | _ :: "who" :: args, _ -> who args
     | _ :: "waits" :: args, _ -> Waits.main args
+    | _ :: "needs" :: args, _ -> Needing.main args
     | _ :: args, entries -> run entries args
     | [], _ -> 2

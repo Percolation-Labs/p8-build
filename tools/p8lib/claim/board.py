@@ -3,11 +3,10 @@ from __future__ import annotations
 
 from p8lib.gitio import Args, now as clock, schematic
 from p8lib.record import Card, all_cards, read_card, write_card
-from p8lib.record.needs import needs, tally
 from p8lib.sync import sync
 from p8lib.claim.flags import flags, notes
 from p8lib.claim.founding import drawn
-from p8lib.claim.waits import Waits, waits_now
+from p8lib.claim.waits import Waits, tally, waits_now
 
 def surface_of(drawn: Card, cur: Card) -> list[str]:
     """The modules a card works on: the ones the schematic gives it, then the ones it was extended into."""
@@ -56,8 +55,7 @@ def cmd_board(a: Args) -> Waits:
     sync()
     said = waits_now(["board"] + ["--all"] * bool(a.all))
     cards = {k: c for k, c in all_cards().items() if c.get("status") != "parked"}
-    found = needs()
-    attached = tally(found)
+    attached = tally(said.needs)
     s, now = schematic(), clock()
     for cid, c in sorted(cards.items()):
         if c.get("status") == "done" and not a.all:
@@ -66,6 +64,6 @@ def cmd_board(a: Args) -> Waits:
         print("%-18s %-6s %-10s %s%s" % (cid, c.get("status"), c.get("owner") or "-", c.get("title"), asked))
         for note in notes(cid, c, cards, (drawn(cid, s) or c).get("accept")):
             print("    " + note)
-    for line in ([] if a.all else folded(cards, attached)) + flags(cards, found, now, said.idle) + said.undelivered:
+    for line in ([] if a.all else folded(cards, attached)) + flags(cards, said.needs, now, said.idle) + said.undelivered:
         print(line)
     return said

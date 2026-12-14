@@ -1811,6 +1811,11 @@
    "does": "read"
   },
   {
+   "from": "cli",
+   "to": "file schematic.json",
+   "does": "read"
+  },
+  {
    "from": "tool-claim",
    "to": "setting flow.step_cap_minutes",
    "does": "read"
