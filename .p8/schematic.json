@@ -2169,12 +2169,14 @@
    "accept": "The board's refused claims give a ranked list of hot files by total waiting time, shown by p8 status. A file past flow.hot_file_lines lines, or one that more than flow.hot_file_cards cards touched in seven days, gets a warning on commit naming the split to make. Derived files (state.json, generated types) are never leased; they are rebuilt from source. Carried out on today's board history: the list names the schematic, settings and the build workflow, with their real waiting times."
   },
   {
-   "id": "release-0-0-18",
-   "module": "ci",
-   "title": "the version is 0.0.18: an agent that stops is told of, and nothing the trunk does not hold is deleted",
+   "id": "a-done-card-names-its-undelivered-commit",
+   "module": "tool-claim",
+   "title": "p8 status and p8 board name each card that is done while origin's trunk holds no commit of it",
    "surface": [
-    "ci"
-   ]
+    "tool-claim",
+    "tool-export"
+   ],
+   "accept": "a story: a done card whose commit never reached origin's trunk is a fault line once past the limit, and one delivered by rebase, one with no_commit and a project with no origin are not"
   }
  ]
 }
