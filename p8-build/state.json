@@ -8,7 +8,7 @@
    "last_sign_minutes_ago": 42.9,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
-   "minutes_in_hand": 69.2,
+   "minutes_in_hand": 69.3,
    "minutes_left": null,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
@@ -20,17 +20,17 @@
    "surface": [
     "scenario"
    ],
-   "worked": 68.9
+   "worked": 69.0
   },
   {
    "agent": "Remy",
    "card": "the-core-reads-the-needs",
    "claimed": 1797291034.773,
    "doing": null,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "last_words": null,
    "machine": 0.0,
-   "minutes_in_hand": 0.0,
+   "minutes_in_hand": 0.1,
    "minutes_left": null,
    "module": "watch",
    "note": null,
@@ -44,14 +44,14 @@
     "cli",
     "process"
    ],
-   "worked": 0.0
+   "worked": 0.1
   },
   {
    "agent": "Orla",
    "card": "the-core-says-who-is-working",
    "claimed": 1797290982.176,
    "doing": "p8 say",
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.9,
    "last_words": "Orla, card the-core-says-who-is-working: p8b waits will also print agents (one row for each card in hand and each card just closed), roster (one row for each agent) and lines (the lines p8 status and p8 board print of them), and it takes --worked <card>=<seconds>,... as p8b open does. To say who is blocked I read needs. What I want of your module: for the board commit asked about, with --changed and --event read on top, a list of records with at least agent, t, path (string option) and settled. Please tell me its name and type, and commit it as early as you can, also before your commands use it; until then I write against exactly that. I hold cli.ml never, waits.ml for minutes at the end: say if you would rather have it another way.",
    "machine": 0.0,
    "minutes_in_hand": 0.9,
@@ -82,7 +82,7 @@
    "last_sign_minutes_ago": 0.0,
    "last_words": null,
    "machine": 0.0,
-   "minutes_in_hand": 0.1,
+   "minutes_in_hand": 0.2,
    "minutes_left": null,
    "module": "tool-check",
    "note": "",
@@ -99,7 +99,7 @@
     "tool-stories",
     "process"
    ],
-   "worked": 0.1
+   "worked": 0.2
   }
  ],
  "faults": [
@@ -112,7 +112,7 @@
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1638 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, where card the-core-reads-the-needs (Remy) works, unclaimed for 186 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1360 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, where card the-installed-p8b-answers-questions (Remy) works, unclaimed for 1761 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/check/__init__.py, leased by Remy on card the-installed-p8b-answers-questions, unclaimed for 1761 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, where card the-installed-p8b-answers-questions (Remy) works, unclaimed for 1521 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card the-core-says-who-is-working (Orla) works, unclaimed for 3152 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card the-core-says-who-is-working (Orla) works, unclaimed for 1795 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
@@ -121,7 +121,7 @@
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card the-core-says-who-is-working (Orla) works, unclaimed for 1761 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, which nobody holds, unclaimed for 217 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1622 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1695 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1696 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/verifying.py, in the module tool-delivery, which nobody holds, unclaimed for 32 minutes, past the 10 of flow.card_minutes. Asked by Remy. Take it: p8 take tools/p8lib/delivery/verifying.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, where card the-installed-p8b-answers-questions (Remy) works, unclaimed for 1783 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1490 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
@@ -245,7 +245,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1797.3,
+   "last_sign_minutes_ago": 1797.4,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -258,7 +258,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1820.0,
+   "last_sign_minutes_ago": 1820.1,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -271,7 +271,7 @@
    "cards": [
     "the-core-says-who-is-working"
    ],
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.9,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -297,7 +297,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1645.4,
+   "last_sign_minutes_ago": 1645.5,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -324,7 +324,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2012.6,
+   "last_sign_minutes_ago": 2012.7,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -335,7 +335,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1538.1,
+   "last_sign_minutes_ago": 1538.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -372,7 +372,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -396,7 +396,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1977.8,
+   "last_sign_minutes_ago": 1977.9,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -409,7 +409,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1988.5,
+   "last_sign_minutes_ago": 1988.6,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -444,6 +444,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797291034.9,
- "written_at": "2026-12-14 23:30:34 UTC"
+ "written": 1797291038.0,
+ "written_at": "2026-12-14 23:30:37 UTC"
 }
