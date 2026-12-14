@@ -54,25 +54,11 @@
   {
    "agent": "Kit",
    "card": "the-trunks-tool-needs-no-link",
-   "claimed": 1797288369.11,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": "step 3 of 4, the Mac and the container at once on the final code, then every story, the put and the commit",
    "machine": 1.1,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 28.8,
-   "minutes_left": null,
-   "module": "tool",
-   "note": "the Mac and the container at once on the final code, then every story, the put and the commit",
-   "of": 4,
-   "reason": null,
    "staffed": 0.1,
-   "state": "working",
-   "step": 3,
-   "surface": [
-    "tool",
-    "tool-gitio",
-    "tool-stories"
-   ],
+   "state": "finished",
    "worked": 27.8
   },
   {
@@ -89,8 +75,7 @@
  "faults": [
   "fault line: the trunk commit 3a8b476d carries Card: a-scenario-cuts-cards-and-counts-rework and the record holds no event of it, so it was made outside p8 commit or by one stopped before it was recorded. Its holder verifies it so the record holds it: p8 verify --agent Nim",
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 53 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card the-trunks-tool-needs-no-link has been in the hands of Kit for 28 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 29 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 30 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 1 need on .p8/rules.json, in the module process, where card one-home-for-who-waits (Remy) works, unclaimed for 3224 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 5 needs on .p8/schematic.json, in the module process, where card one-home-for-who-waits (Remy) works, unclaimed for 3129 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1533 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
@@ -108,7 +93,7 @@
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1606 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1680 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/verifying.py, in the module tool-delivery, which nobody holds, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by Remy. Take it: p8 take tools/p8lib/delivery/verifying.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, where card the-trunks-tool-needs-no-link (Kit) works, unclaimed for 1767 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 1767 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, where card one-home-for-who-waits (Remy) works, unclaimed for 1474 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1792 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
@@ -165,11 +150,11 @@
    "cards": [
     "the-trunks-tool-needs-no-link"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Lin",
@@ -330,7 +315,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1522.5,
+   "last_sign_minutes_ago": 1522.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -435,10 +420,9 @@
   "subject": "tool: the trunk's tool is found with no symbolic link, so a Mac and a container can run p8 on one folder at once"
  },
  "working": [
-  "Kit",
   "Remy",
   "Toby"
  ],
- "written": 1797290098.9,
- "written_at": "2026-12-14 23:14:58 UTC"
+ "written": 1797290099.3,
+ "written_at": "2026-12-14 23:14:59 UTC"
 }
