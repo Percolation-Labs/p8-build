@@ -1,27 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Fenn",
-   "card": "a-clause-id-is-never-reused",
-   "claimed": 1797279646.806,
-   "last_sign_minutes_ago": 0.1,
-   "machine": 0.6,
-   "minutes_in_hand": 7.2,
-   "minutes_left": null,
-   "module": "tool-clauses",
-   "note": "verifying a commit",
-   "of": 0,
-   "reason": null,
-   "staffed": 1630.2,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "tool-clauses",
-    "tool-claim"
-   ],
-   "worked": 6.6
-  },
-  {
    "agent": "Bly",
    "card": "both-results-reach-the-trunk",
    "claimed": 1797279281.798,
@@ -70,6 +49,16 @@
     "core"
    ],
    "worked": 5.1
+  },
+  {
+   "agent": "Fenn",
+   "card": "a-clause-id-is-never-reused",
+   "machine": 0.6,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 7.2,
+   "staffed": 1630.2,
+   "state": "finished",
+   "worked": 6.6
   }
  ],
  "faults": [
@@ -83,6 +72,7 @@
   "fault line: the card hot-files-shrink is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card settings-are-one-global-type is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card shared-files-merge-by-entry is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card stories-cost-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/rules.json, in the module process, where card both-results-reach-the-trunk (Bly) works, unclaimed for 3057 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
@@ -92,11 +82,11 @@
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1177 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 1578 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 1339 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card a-clause-id-is-never-reused (Fenn) works, unclaimed for 2970 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-clause-id-is-never-reused (Fenn) works, unclaimed for 1613 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, where card a-clause-id-is-never-reused (Fenn) works, unclaimed for 1426 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card a-clause-id-is-never-reused (Fenn) works, unclaimed for 31 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card a-clause-id-is-never-reused (Fenn) works, unclaimed for 1578 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card one-answer-to-which-cards-wait (Gwen) works, unclaimed for 2970 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card one-answer-to-which-cards-wait (Gwen) works, unclaimed for 1613 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, where card one-answer-to-which-cards-wait (Gwen) works, unclaimed for 1426 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card one-answer-to-which-cards-wait (Gwen) works, unclaimed for 31 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card one-answer-to-which-cards-wait (Gwen) works, unclaimed for 1578 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, which nobody holds, unclaimed for 35 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1439 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1513 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
@@ -118,6 +108,7 @@
   "hot-files-shrink",
   "settings-are-one-global-type",
   "shared-files-merge-by-entry",
+  "stories-cost-seconds",
   "the-replay-fits-a-phone",
   "the-trunk-stage-takes-seconds"
  ],
@@ -181,11 +172,11 @@
    "cards": [
     "a-clause-id-is-never-reused"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Gwen",
@@ -257,7 +248,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1614.7,
+   "last_sign_minutes_ago": 1614.8,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -309,7 +300,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1830.0,
+   "last_sign_minutes_ago": 1830.1,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -381,7 +372,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1795.2,
+   "last_sign_minutes_ago": 1795.3,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -426,10 +417,9 @@
  },
  "working": [
   "Bly",
-  "Fenn",
   "Gwen",
   "Toby"
  ],
- "written": 1797280080.1,
+ "written": 1797280080.6,
  "written_at": "2026-12-14 20:28:00 UTC"
 }
