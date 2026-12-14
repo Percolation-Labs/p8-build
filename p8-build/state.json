@@ -33,9 +33,9 @@
    "agent": "Esk",
    "card": "the-tool-judges-its-own-modules",
    "claimed": 1797276867.544,
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.3,
    "machine": 0.0,
-   "minutes_in_hand": 10.4,
+   "minutes_in_hand": 10.5,
    "minutes_left": null,
    "module": "pack",
    "note": "pack reports the module and the target of an import from the tool, and the OCaml functions",
@@ -49,31 +49,7 @@
     "tool-check",
     "process"
    ],
-   "worked": 10.4
-  },
-  {
-   "agent": "Cato",
-   "card": "trunk-reads-results",
-   "claimed": 1797276805.154,
-   "last_sign_minutes_ago": 0.2,
-   "machine": 0.3,
-   "minutes_in_hand": 11.5,
-   "minutes_left": null,
-   "module": "trunk",
-   "note": "put, commit and done; then the files are free for Wren",
-   "of": 4,
-   "reason": null,
-   "staffed": 1827.1,
-   "state": "working",
-   "step": 4,
-   "surface": [
-    "trunk",
-    "git",
-    "watch",
-    "book",
-    "site"
-   ],
-   "worked": 11.2
+   "worked": 10.5
   },
   {
    "agent": "Arlo",
@@ -96,6 +72,16 @@
    "worked": 6.8
   },
   {
+   "agent": "Cato",
+   "card": "trunk-reads-results",
+   "machine": 0.3,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 11.5,
+   "staffed": 1827.1,
+   "state": "finished",
+   "worked": 11.2
+  },
+  {
    "agent": "Toby",
    "card": "a-drop-restores-in-a-subfolder",
    "machine": 0.4,
@@ -109,7 +95,6 @@
  "faults": [
   "fault line: the card reading-output-means-handling-failure has been in the hands of Wren for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-tool-judges-its-own-modules has been in the hands of Esk for 10 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card trunk-reads-results has been in the hands of Cato for 11 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-clause-id-is-never-reused is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-command-starts-few-gits is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-module-draws-its-own-edges is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -158,7 +143,7 @@
  ],
  "needs_unclaimed": {
   "count": 54,
-  "oldest_minutes": 3118.7
+  "oldest_minutes": 3118.8
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -223,11 +208,11 @@
    "cards": [
     "trunk-reads-results"
    ],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Cleo",
@@ -260,7 +245,7 @@
    "cards": [
     "the-tool-judges-its-own-modules"
    ],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.3,
    "reason": null,
    "role": null,
    "started": null,
@@ -323,7 +308,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1571.6,
+   "last_sign_minutes_ago": 1571.7,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -375,7 +360,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1786.9,
+   "last_sign_minutes_ago": 1787.0,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -447,7 +432,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1752.1,
+   "last_sign_minutes_ago": 1752.2,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -504,11 +489,10 @@
   "subject": "trunk: a ref or a history Git cannot read fails the trunk stage with Git's error, never a clean trunk"
  },
  "working": [
-  "Cato",
   "Esk",
   "Toby",
   "Wren"
  ],
- "written": 1797277494.1,
+ "written": 1797277494.6,
  "written_at": "2026-12-14 19:44:54 UTC"
 }
