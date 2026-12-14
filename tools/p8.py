@@ -7,7 +7,9 @@ one file per card and one commit per event, so any clone on any device sees the 
 This file is the entry point. The tool itself is the modules under p8lib, one folder each. It must parse on every
 python3, however old, because it is what tells a person that theirs is too old for the rest.
 """
-import json, os, subprocess, sys
+import json, os, subprocess, sys, traceback
+
+HERE = os.path.dirname(os.path.realpath(__file__))  # the real folder, so a link that moves on mixes no two tools
 
 NEEDS = (3, 10)  # the oldest Python the modules under p8lib import on
 
@@ -66,8 +68,25 @@ def _version() -> str:
     except OSError:
         return "of no known version: no file VERSION is beside it"
 
+def _way_out() -> str:
+    """What a person can run when the trunk's tool itself is at fault, with the commit of the tool before it."""
+    r = subprocess.run(["git", "log", "-1", "--skip=1", "--format=%h", "--", ":(top)tools"], capture_output=True, text=True)
+    return ("p8: the trunk's tool failed with the error above, which is a fault in it or in a file it reads. Until that is fixed, "
+            "P8_TOOL=<commit> ./p8 <command> runs the tool of another commit, such as %s, the one before the last change of the tool. "
+            "P8_TOOL=<folder> ./p8 <command> runs the one in a folder." % (r.stdout.strip() or "git log --oneline -- tools shows"))
+
 def _the_tool() -> None:
-    """Run the tool. Importing it finds the project and stops if there is none: then a bare p8 or a call for
+    """Run the tool. In a copy of the trunk's tool, as ./p8 runs it, an error nobody foresaw ends with the way out."""
+    if not os.path.isfile(os.path.join(os.path.dirname(HERE), "MADE")):
+        return _run()
+    try:
+        _run()
+    except Exception:
+        traceback.print_exc()
+        sys.exit(_way_out())
+
+def _run() -> None:
+    """Run the command. Importing it finds the project and stops if there is none: then a bare p8 or a call for
     help is answered with what can be done from here, and any other command is told how to get a project."""
     try:
         from p8lib.cli import main as run
@@ -82,7 +101,7 @@ def main() -> None:
     """Run the command the command line names. The push hook and init run before a project is looked for,
     because the hook is called from the top of a repository and init is what makes a project. The hook needs nothing
     of the tool, so it answers a push on any python3, and so is the version told. Everything else needs a Python the tool runs on."""
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    sys.path.insert(0, HERE)
     if len(sys.argv) > 1 and sys.argv[1] == "pre-push":
         _pre_push()
     if len(sys.argv) > 1 and sys.argv[1] == "--version":

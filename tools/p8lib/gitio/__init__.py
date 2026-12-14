@@ -5,6 +5,7 @@ import argparse, json, os, re, shutil, subprocess, sys, time
 from typing import Any
 
 from p8lib.gitio.answers import made, told
+from p8lib.gitio.home import lasting as called_by, seat
 from p8lib.gitio.keeping import keepable, kept
 from p8lib.gitio.objects import Objects
 from p8lib.gitio.reach import DEAD, NETWORK, OWN, channels_only, limit_http, origin_in, over_ssh, ssh_with_limit
@@ -82,7 +83,11 @@ os.makedirs(P8DIR, exist_ok=True)
 
 OBJECTS = Objects(ROOT, os.path.abspath(WHERE[2]))  # what this command reads and writes without a start of Git for each
 
-ENTRY = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "p8.py")  # the script a person runs: the hook and the clean-copy check call it again
+RUNNING = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "p8.py")  # the script that runs now
+
+ENTRY = called_by(RUNNING)        # the path that calls this tool again, for good: the hook, p8b and the clean-copy check use it
+
+SEAT = seat(RUNNING, P8DIR, TOP)  # where the tool's files lie in the repository, also when ./p8 runs the trunk's copy of them
 
 ZERO = "0" * 40
 

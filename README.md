@@ -13,6 +13,7 @@ This is v0. The core is a Python stand-in so the process can be tried today. The
 ## What is here
 
 - `p8` is the command. Run it from inside a project, which is any folder holding `.p8/schematic.json`.
+  In this repository it runs the tool of the last commit, from a copy under `.git/p8/tool`, so an edit to `tools/` changes nothing for other agents until it is committed. Run your own edit with `p8 try`, or with `python3 tools/p8.py`. `P8_TOOL=<commit or folder> ./p8 <command>` runs another tool, when the trunk's is broken.
 - `tools/p8.py` holds the board, claims, boxed commits, the schematic check, the quality check and the audit. State lives in Git.
 - The board is the branch `p8-board`: one file per card for each project and one commit per event. `p8 sync` brings it in step with origin, so any clone on any device sees who holds what. A claim that loses a race to another device is dropped and reported.
 - `tools/plant_faults.py` plants one small fault at a time and records which tests catch it. Tests earn their place this way.

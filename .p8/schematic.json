@@ -192,7 +192,8 @@
    "tier": null,
    "prefix": "P8",
    "homes": [
-    "tools"
+    "tools",
+    "tests/tool"
    ],
    "files": [
     "p8"
@@ -1317,6 +1318,16 @@
    "id": "env PATH",
    "owner": "tool-gitio",
    "about": "where commands are found; the tool puts the real git before a stand-in, the harness puts the builder first"
+  },
+  {
+   "id": "env GIT_DIR",
+   "owner": "tool-gitio",
+   "about": "the repository a Git command works on, where it is not the one around the folder; what starts p8 elsewhere sets or clears it"
+  },
+  {
+   "id": "env GIT_WORK_TREE",
+   "owner": "tool-gitio",
+   "about": "the folder Git takes for the checkout: p8 is tried on a folder of its own by setting it"
   }
  ],
  "edges": [
@@ -1979,6 +1990,46 @@
    "from": "scenario",
    "to": "setting delivery.pull_requests",
    "does": "write"
+  },
+  {
+   "from": "tool",
+   "to": "env GIT_DIR",
+   "does": "write"
+  },
+  {
+   "from": "tool-check",
+   "to": "env GIT_DIR",
+   "does": "write"
+  },
+  {
+   "from": "tool-delivery",
+   "to": "env GIT_DIR",
+   "does": "write"
+  },
+  {
+   "from": "tool",
+   "to": "env GIT_WORK_TREE",
+   "does": "write"
+  },
+  {
+   "from": "tool-delivery",
+   "to": "env GIT_WORK_TREE",
+   "does": "write"
+  },
+  {
+   "from": "tool",
+   "to": "env P8_NO_RECORD",
+   "does": "write"
+  },
+  {
+   "from": "tool",
+   "to": "env P8_OFFLINE",
+   "does": "write"
+  },
+  {
+   "from": "tool-gitio",
+   "to": "command p8b",
+   "does": "read"
   }
  ],
  "cards": [

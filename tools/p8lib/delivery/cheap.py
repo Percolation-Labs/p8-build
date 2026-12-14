@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import os, subprocess, sys
 
-from p8lib.gitio import ENTRY, PREFIX, ROOT, TOP, git, local
+from p8lib.gitio import ENTRY, PREFIX, ROOT, SEAT, TOP, git, local
 
 TOOL_FIRST = ("p8: the schematic check fails on this work, so this is not verified. It was judged in the folder as it "
               "stands, before anything expensive ran: no clean copy was built, no checkout was made and no test was run.")
@@ -16,8 +16,8 @@ TOOL_FIRST = ("p8: the schematic check fails on this work, so this is not verifi
 def tool_is_committed() -> bool:
     """Whether the tool in the folder is the tool that is committed. A tool kept in the repository can itself be an
     agent's finished but uncommitted work, and such a tool judges no other agent's commit: that is the clean copy's
-    own tool's job. A tool installed outside the repository is nobody's work in progress."""
-    tools = os.path.dirname(os.path.realpath(ENTRY))
+    own tool's job, also where ./p8 runs the trunk's copy, since the commit may change how it is judged. A tool installed outside the repository is nobody's work in progress."""
+    tools = os.path.dirname(os.path.realpath(SEAT))
     if not tools.startswith(TOP + os.sep):
         return True
     rel = os.path.relpath(tools, TOP).replace(os.sep, "/")

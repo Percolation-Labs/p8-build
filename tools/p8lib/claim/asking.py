@@ -3,23 +3,24 @@ from __future__ import annotations
 
 import json, os, subprocess, sys, time
 
-from p8lib.gitio import Args, ROOT
+from p8lib.gitio import Args, ENTRY, ROOT, RUNNING
+from p8lib.gitio.home import builds
 from p8lib.record import all_cards
 from p8lib.claim.signs import worked_here
 
-TOOLS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # the folder of the running p8.py
-TOP = os.path.dirname(TOOLS)
-PLACES = (os.path.join("core", "bin", "p8b"), os.path.join("core", "_build", "install", "default", "bin", "p8b"))
-
 def core() -> str | None:
     """The p8b that came with this tool, found the way the language pack finds the tool: beside it in one tree. A
-    release holds it at core/bin/p8b, a checkout that built it at core/_build/install/default/bin/p8b. One on the PATH
+    release holds it at core/bin/p8b, a checkout that built it at core/_build/install/default/bin/p8b, and the copy of
+    the trunk's tool uses the one kept for its core, else that of the shared folder. One on the PATH
     alone is not taken, and neither is one too old to know every ask this tool makes (claim, extend, open, release,
-    who), because then the lease would be decided by a builder this tool does not ship with."""
-    for place in PLACES:
-        found = os.path.join(TOP, place)
+    who), because then the lease would be decided by a builder this tool does not ship with, nor one built for
+    another machine, as a container on the same folder leaves it."""
+    for found in builds(RUNNING):
         if os.access(found, os.X_OK):
-            said = subprocess.run([found, "--help"], capture_output=True, text=True).stdout
+            try:
+                said = subprocess.run([found, "--help"], capture_output=True, text=True).stdout
+            except OSError:
+                continue
             if all("\n  %s " % word in said for word in ("claim", "extend", "open", "release", "who")):
                 return found
     return None
@@ -37,7 +38,7 @@ def ask(p8b: str, a: Args, words: list[str], later: bool = False) -> str:
     seen = worked(time.time())
     # Every board commit p8b makes carries state.json from this tool's one writer: this interpreter running this
     # p8.py, never a launcher found by a path from the repository root, which an installed p8 does not have.
-    tool = ["--state-by", sys.executable, "--state-by", os.path.join(TOOLS, "p8.py")]
+    tool = ["--state-by", sys.executable, "--state-by", ENTRY]
     r = subprocess.run([p8b, *words, "--agent", a.agent, "--project", ROOT] + tool + (["--worked", seen] if seen else []),
                        capture_output=True, text=True)
     sys.stderr.write(r.stderr)
