@@ -80,7 +80,7 @@ let at_once st (a : Agent.t) (step : Scenario.step) =
     | Stop -> ({ a with gone = true }, st)
     | Offline -> ({ a with offline = true }, st)
     | Online -> ({ a with offline = false }, st)
-    | Claim _ | Extend _ | Put _ | Commit _ | Done _ | Land | Follow | Sync | Step _ | Flash _ | Hand_back _ | Need _ | Kill _ | Rebase_trunk -> (a, st)
+    | Cut _ | Claim _ | Extend _ | Put _ | Commit _ | Done _ | Land | Follow | Sync | Step _ | Flash _ | Hand_back _ | Need _ | Kill _ | Rebase_trunk -> (a, st)
   in
   let st = note st a step ~since:(now st) Verdict.Ok_ "" in
   put_agent st (next st a)
@@ -88,7 +88,7 @@ let at_once st (a : Agent.t) (step : Scenario.step) =
 let kill_at st (step : Scenario.step) =
   match step.verb with
   | Kill { after_ms; _ } -> Some (Unix.gettimeofday () +. (float after_ms /. 1000.))
-  | Claim _ | Extend _ | Write _ | Insert _ | Put _ | Commit _ | Done _ | Land | Follow | Sync | Step _ | Flash _ | Hand_back _ | Need _
+  | Cut _ | Claim _ | Extend _ | Write _ | Insert _ | Put _ | Commit _ | Done _ | Land | Follow | Sync | Step _ | Flash _ | Hand_back _ | Need _
   | Stop | Offline | Online | Rebase_trunk -> ignore st; None
 
 let launch st (a : Agent.t) step dir argv =
@@ -119,7 +119,7 @@ let sleeper_of (a : Agent.t) (step : Scenario.step) =
   | Write { card; path; _ } | Insert { card; path; _ } -> Some { card; things = [ path ] }
   | Put card | Kill { during = During_put; card; _ } -> (
       match List.filter_map (fun (c, p) -> if c = card then Some p else None) a.opened with [] -> None | things -> Some { card; things })
-  | Claim _ | Extend _ | Commit _ | Done _ | Land | Follow | Sync | Step _ | Flash _ | Hand_back _ | Need _
+  | Cut _ | Claim _ | Extend _ | Commit _ | Done _ | Land | Follow | Sync | Step _ | Flash _ | Hand_back _ | Need _
   | Stop | Offline | Online | Rebase_trunk | Kill { during = During_commit; _ } -> None
 
 (* One look by the tool, p8 wait --look, at whether what a sleeper waits for is free for it now and its turn. *)

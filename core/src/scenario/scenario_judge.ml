@@ -15,6 +15,7 @@ type agent = {
   said : string list;
   warned : string list;
   landed : int;
+  redone : int;
   commands : int;
   board_writes : int;
   rounds_max : int;
@@ -64,12 +65,32 @@ let one_holder (f : F.t) =
   in
   invariant "one holder" (List.sort_uniq compare (List.concat_map twice f.snapshots))
 
+(* A commit of the board and a commit of origin's main are the same work when a landing replayed it: the patch id
+   is the same change, whatever hash the replay gave it. *)
+let same_work (r : F.recorded) (l : F.landed) = String.starts_with ~prefix:r.commit l.sha || (l.patch <> None && l.patch = r.patch)
+
+(* A cutting commit is no commit of a card: p8 cut draws the card and the board records it as opened by the same
+   agent, so that event is its record, and the commit names the card in its Cut trailer. *)
+let drawn (f : F.t) (l : F.landed) =
+  match l.cut with
+  | None -> false
+  | Some card -> List.exists (fun (w : F.written) -> w.kind = Git.Open && w.card = Some card && w.agent = l.agent) f.written
+
 let recorded (f : F.t) =
-  let matches (l : F.landed) (r : F.recorded) =
-    String.starts_with ~prefix:r.commit l.sha || (l.patch <> None && l.patch = r.patch)
+  let unrecorded (l : F.landed) =
+    if List.exists (fun r -> same_work r l) f.recorded || drawn f l then None
+    else Some (Printf.sprintf "%s (card %s) has no commit event" (String.sub l.sha 0 8) (opt l.card))
   in
-  let unrecorded (l : F.landed) = if List.exists (matches l) f.recorded then None else Some (Printf.sprintf "%s (card %s) has no commit event" (String.sub l.sha 0 8) (opt l.card)) in
   invariant "recorded" (List.filter_map unrecorded f.landed)
+
+(* What the agent spent and did not keep, counted in commits the board records. One the board says was taken back
+   bought a verification and left nothing. One it recorded that no commit of origin's main carries was thrown away
+   at delivery. A commit recorded again because a landing replayed it carries the same content as the one on main,
+   by its patch id, so it is the same work and is not counted. *)
+let redone (f : F.t) name =
+  let taken_back (w : F.written) = w.kind = Git.Taken_back && w.agent = Some name in
+  let thrown (r : F.recorded) = r.agent = name && not (List.exists (same_work r) f.landed) in
+  List.length (List.filter taken_back f.written) + List.length (List.filter thrown f.recorded)
 
 (* A text whose every line the founding did not have is in the trunk's file, or a clone's, was taken in by a merge. *)
 let merged (f : F.t) (w : A.write) =
@@ -111,6 +132,7 @@ let stolen run (f : F.t) =
 
 let board_kind (v : Scenario.verb) : Git.kind option =
   match v with
+  | Cut _ -> Some Open
   | Claim _ -> Some Claim
   | Extend _ -> Some Extend
   | Done _ -> Some Done
@@ -121,7 +143,7 @@ let board_kind (v : Scenario.verb) : Git.kind option =
 
 let card_of (v : Scenario.verb) =
   match v with
-  | Claim c | Done c | Hand_back c | Step { card = c; _ } | Extend { card = c; _ } -> Some c
+  | Claim c | Done c | Hand_back c | Step { card = c; _ } | Extend { card = c; _ } | Cut { card = c; _ } -> Some c
   | Need _ | Write _ | Insert _ | Put _ | Commit _ | Land | Follow | Sync | Flash _ | Stop | Kill _ | Offline | Online | Rebase_trunk -> None
 
 let stale (run : R.t) (f : F.t) =
@@ -153,7 +175,7 @@ let agent (run : R.t) (f : F.t) (a : A.t) =
   let to_land = match (a.first, a.landed) with Some f0, last :: _ -> Some (last -. f0) | _, [] | None, _ -> None in
   { name = a.name; to_land; blocked = A.waited a Blocked; blocked_on = A.waited_on a; idle = A.waited a Idle; refusals = a.refusals;
     failures = List.length (List.filter_map said mine); said = List.filter_map said mine; warned = List.concat_map warned mine; landed = List.length (List.filter (fun (l : F.landed) -> l.agent = Some a.name) f.landed);
-    commands = List.length mine; board_writes = List.length rounds; rounds_max = List.fold_left max 0 rounds;
+    redone = redone f a.name; commands = List.length mine; board_writes = List.length rounds; rounds_max = List.fold_left max 0 rounds;
     rounds_mean = (match rounds with [] -> 0. | _ -> float (List.fold_left ( + ) 0 rounds) /. float (List.length rounds)) }
 
 let met (agents : agent list) (f : F.t) (e : Scenario.expectation) =
@@ -165,6 +187,7 @@ let met (agents : agent list) (f : F.t) (e : Scenario.expectation) =
   | Never_refused n -> about n (fun a -> a.refusals = 0)
   | Refused_at_most { agent; times } -> about agent (fun a -> a.refusals <= times)
   | Blocked_at_most { agent; seconds } -> about agent (fun a -> a.blocked <= seconds)
+  | Redone_at_most { agent; commits } -> about agent (fun a -> a.redone <= commits)
 
 (* A scratch file is orphaned when its text is on no trunk and no acting agent holds its card at the end. *)
 let orphaned (run : R.t) (f : F.t) =
@@ -195,7 +218,7 @@ let num_opt = function Some x -> num x | None -> `Null
 let agent_json (a : agent) =
   `Assoc [ ("agent", `String a.name); ("to_land_s", num_opt a.to_land); ("blocked_s", num a.blocked);
            ("blocked_on", `Assoc (List.map (fun (k, v) -> (k, num v)) a.blocked_on)); ("idle_s", num a.idle); ("refusals", `Int a.refusals);
-           ("failures", `Int a.failures); ("said", `List (List.map (fun l -> `String l) a.said)); ("warned", `List (List.map (fun l -> `String l) a.warned)); ("landed", `Int a.landed); ("commands", `Int a.commands);
+           ("failures", `Int a.failures); ("said", `List (List.map (fun l -> `String l) a.said)); ("warned", `List (List.map (fun l -> `String l) a.warned)); ("landed", `Int a.landed); ("redone", `Int a.redone); ("commands", `Int a.commands);
            ("board_writes", `Int a.board_writes); ("board_rounds_max", `Int a.rounds_max); ("board_rounds_mean", num a.rounds_mean) ]
 
 let to_json t =
@@ -207,15 +230,17 @@ let to_json t =
            ("expectations", `List (List.map (fun (e, m) -> `Assoc [ ("expect", `String e); ("met", `Bool m) ]) t.expectations)) ]
 
 let header =
-  "| # | scenario | to land (s, max) | blocked (s) | idle (s) | refusals | landed | escapes | orphaned | lost | stolen | board rounds (mean/max) | invariants | target met | real s | cpu s |\n"
-  ^ "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"
+  "| # | scenario | to land (s, max) | blocked (s) | idle (s) | refusals | landed | redone | escapes | orphaned | lost | stolen | board rounds (mean/max) | invariants | target met | real s | cpu s |\n"
+  ^ "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"
 
 let row t =
   let sum f = List.fold_left (fun m a -> m +. f a) 0. t.agents and isum f = List.fold_left (fun m a -> m + f a) 0 t.agents in
   let to_land = List.fold_left (fun m a -> match a.to_land with Some x -> Float.max m x | None -> m) 0. t.agents in
   let met = List.length (List.filter snd t.expectations) in
+  let unmet = List.filter_map (fun (e, m) -> if m then None else Some e) t.expectations in
+  let targets = Printf.sprintf "%d/%d" met (List.length t.expectations) ^ match unmet with [] -> "" | us -> " not met: " ^ String.concat "; " us in
   let writes = isum (fun a -> a.board_writes) and worst = List.fold_left (fun m a -> max m a.rounds_max) 0 t.agents in
   let mean = if writes = 0 then 0. else sum (fun a -> a.rounds_mean *. float a.board_writes) /. float writes in
-  Printf.sprintf "| %s | %s | %.0f | %.0f | %.0f | %d | %d | %d | %d | %d | %d | %.1f/%d | %s | %d/%d | %.1f | %.1f |" t.id t.title to_land (sum (fun a -> a.blocked))
-    (sum (fun a -> a.idle)) (isum (fun a -> a.refusals)) (isum (fun a -> a.landed)) t.escapes t.orphaned t.lost t.stolen mean worst
-    (match failed t with [] -> "hold" | fs -> "FAIL " ^ String.concat "; " fs) met (List.length t.expectations) t.real_seconds t.cpu_seconds
+  Printf.sprintf "| %s | %s | %.0f | %.0f | %.0f | %d | %d | %d | %d | %d | %d | %d | %.1f/%d | %s | %s | %.1f | %.1f |" t.id t.title to_land (sum (fun a -> a.blocked))
+    (sum (fun a -> a.idle)) (isum (fun a -> a.refusals)) (isum (fun a -> a.landed)) (isum (fun a -> a.redone)) t.escapes t.orphaned t.lost t.stolen mean worst
+    (match failed t with [] -> "hold" | fs -> "FAIL " ^ String.concat "; " fs) targets t.real_seconds t.cpu_seconds
