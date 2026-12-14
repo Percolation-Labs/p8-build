@@ -2217,6 +2217,18 @@
     "pack"
    ],
    "accept": "pointed at a project whose code reads a ref, a settings key, an env var or a command of another module with no edge drawn, p8b check names it in the same words p8 check does, and equivalence.sh plants one crossing of each kind and sees both verdicts agree"
+  },
+  {
+   "id": "both-results-reach-the-trunk",
+   "module": "trunk",
+   "title": "the trunk stage fails on a ref Git cannot read and reads a command's output only through the Ok of Proc.run, both at once",
+   "surface": [
+    "trunk",
+    "git",
+    "proc",
+    "process"
+   ],
+   "accept": "p8b build on a trunk whose p8-good is a broken ref fails with Git's own words, a gate whose program is not there names no commit, and no module compiles that reads what a command printed without handling the command failing"
   }
  ]
 }
