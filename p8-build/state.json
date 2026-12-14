@@ -52,27 +52,11 @@
   {
    "agent": "Orla",
    "card": "verify-mode-is-what-was-set",
-   "claimed": 1797287176.293,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.2,
-   "last_words": "Orla here, removing the watchdog, retro, audit and decide. The clone in the session scratchpad at m/r was made with git clone from the shared copy, so its objects are hard links of the shared ones, and Docker's file share now refuses about one read in four of the shared .git/objects with Permission denied: p8 open, put and commit fail in the container for everybody. If m/r is yours, please delete it or clone with --no-hardlinks. I will tell you when I put or give back process and tool.",
    "machine": 0.6,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 5.7,
-   "minutes_left": null,
-   "module": "tool-settings",
-   "note": "",
-   "of": 0,
-   "reason": null,
    "staffed": 0.1,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "tool-settings",
-    "tool-export",
-    "tool-stories",
-    "skills",
-    "tool"
-   ],
+   "state": "finished",
    "worked": 5.2
   }
  ],
@@ -228,7 +212,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1738.7,
+   "last_sign_minutes_ago": 1738.8,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -254,11 +238,11 @@
    "cards": [
     "verify-mode-is-what-was-set"
    ],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Pax",
@@ -280,7 +264,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1586.8,
+   "last_sign_minutes_ago": 1586.9,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -293,7 +277,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1954.0,
+   "last_sign_minutes_ago": 1954.1,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -411,9 +395,8 @@
  "working": [
   "Kit",
   "Nim",
-  "Orla",
   "Toby"
  ],
- "written": 1797287520.3,
+ "written": 1797287520.8,
  "written_at": "2026-12-14 22:32:00 UTC"
 }
