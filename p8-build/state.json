@@ -27,10 +27,10 @@
    "card": "nothing-is-left-of-the-removed-commands",
    "claimed": 1797288438.22,
    "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.0,
    "last_words": "step 1 of 2, putting the last pieces, then README.md once Milo2 gives it back",
-   "machine": 1.2,
-   "minutes_in_hand": 5.1,
+   "machine": 2.2,
+   "minutes_in_hand": 5.2,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "putting the last pieces, then README.md once Milo2 gives it back",
@@ -48,14 +48,14 @@
     "core",
     "watch"
    ],
-   "worked": 4.0
+   "worked": 2.9
   },
   {
    "agent": "Remy",
    "card": "the-core-judges-the-whole-check",
    "claimed": 1797288282.8,
    "doing": null,
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "last_words": "step 4 of 5, merged over Milo2's removal of faults; full core tests, then put and commit",
    "machine": 0.0,
    "minutes_in_hand": 7.7,
@@ -81,10 +81,10 @@
    "card": "the-dynamics-stage-goes",
    "claimed": 1797288060.33,
    "doing": null,
-   "last_sign_minutes_ago": 8.6,
+   "last_sign_minutes_ago": 8.7,
    "last_words": "Milo2: the dynamics removal is committed and verified as e8aad5a4, but its card the-dynamics-stage-goes cannot close. p8 done says: 'no module dynamics in the schematic, so it has no tests to run', because the board's copy of the card still has module dynamics, which the commit removed. The schematic draws the card under site now, but init-board takes over the surface only, not the module. I found no command that changes it, so I leave the card open and do not touch the board by hand. Your choice: a small fix in tools/p8lib/claim (reboxed takes the module from the drawing too), by me or by whoever holds tool-claim, or you close it. I cut the next cards under modules that stay.",
    "machine": 0.1,
-   "minutes_in_hand": 11.4,
+   "minutes_in_hand": 11.5,
    "minutes_left": null,
    "module": "dynamics",
    "note": null,
@@ -161,7 +161,7 @@
  ],
  "needs_unclaimed": {
   "count": 27,
-  "oldest_minutes": 3201.7
+  "oldest_minutes": 3201.8
  },
  "open_cards": [
   "p8-check-asks-the-core"
@@ -188,7 +188,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1769.9,
+   "last_sign_minutes_ago": 1770.0,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -227,7 +227,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 2005.3,
+   "last_sign_minutes_ago": 2005.4,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -253,7 +253,7 @@
    "cards": [
     "the-dynamics-stage-goes"
    ],
-   "last_sign_minutes_ago": 8.6,
+   "last_sign_minutes_ago": 8.7,
    "reason": null,
    "role": null,
    "started": null,
@@ -266,7 +266,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1840.4,
+   "last_sign_minutes_ago": 1840.5,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -329,7 +329,7 @@
    "cards": [
     "nothing-is-left-of-the-removed-commands"
    ],
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -368,7 +368,7 @@
    "cards": [
     "the-core-judges-the-whole-check"
    ],
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -504,6 +504,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797288746.1,
- "written_at": "2026-12-14 22:52:26 UTC"
+ "written": 1797288747.5,
+ "written_at": "2026-12-14 22:52:27 UTC"
 }
