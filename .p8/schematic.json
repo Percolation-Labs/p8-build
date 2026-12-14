@@ -2207,6 +2207,16 @@
     "tool-export"
    ],
    "accept": "a story: a done card whose commit never reached origin's trunk is a fault line once past the limit, and one delivered by rebase, one with no_commit and a project with no origin are not"
+  },
+  {
+   "id": "edges-have-kinds-in-the-facts",
+   "module": "contract",
+   "title": "the facts carry the crossings, so p8b check names an undrawn crossing as p8 check does",
+   "surface": [
+    "contract",
+    "pack"
+   ],
+   "accept": "pointed at a project whose code reads a ref, a settings key, an env var or a command of another module with no edge drawn, p8b check names it in the same words p8 check does, and equivalence.sh plants one crossing of each kind and sees both verdicts agree"
   }
  ]
 }
