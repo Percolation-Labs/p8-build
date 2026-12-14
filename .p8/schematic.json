@@ -1887,19 +1887,6 @@
    "accept": "Every generated Python file of the types has room under quality.max_file_lines for new cases, readers import p8lib.types.event as before, and the build fails on a part that is edited by hand or left over. Rebuilds generated-types-split-by-group (3160430c), lost with its clone."
   },
   {
-   "id": "the-core-judges-the-whole-check",
-   "module": "contract",
-   "title": "p8b check judges everything p8 check judged, from facts the core reads itself and a pack that only reads Python",
-   "surface": [
-    "contract",
-    "check",
-    "pack",
-    "core",
-    "process"
-   ],
-   "accept": "p8b check names one planted fault for each rule, gives the verdict of p8 check on this repository, on the shop and on a new project, and core/packs/python imports nothing of tools"
-  },
-  {
    "id": "p8-check-asks-the-core",
    "module": "tool-check",
    "title": "p8 check passes on what p8b check says, and the Python rules are deleted",
@@ -1924,35 +1911,12 @@
    "accept": "while the Mac commits to the tool and runs ./p8 hundreds of times, every p8 command, p8b ask and push hook in a container on the same folder works; a clone that has the link and a hook through it goes on working and loses the link by itself"
   },
   {
-   "id": "nothing-is-left-of-the-removed-commands",
+   "id": "two-commits-never-share-an-index",
    "module": "tool-claim",
-   "title": "Nothing is left of the watchdog, retro, audit and decide",
+   "title": "two commits in two containers never build in one index, and no temporary file is named by a process id",
    "surface": [
     "tool-claim",
-    "tool-delivery",
-    "tool-jurisdiction",
-    "tool-export",
-    "process",
-    "core"
-   ],
-   "accept": "no code, guide or README outside the record of old events names them, and a commit refused on a red trunk still traces the break"
-  },
-  {
-   "id": "git-is-the-history",
-   "module": "site",
-   "title": "No build writes a book: Git is the history, and the modules book and decisions go",
-   "surface": [
-    "site",
-    "core",
-    "git",
-    "registry",
-    "schematic",
-    "types",
-    "ci",
-    "contracts",
-    "process",
-    "skills",
-    "tool"
+    "tool-record"
    ]
   }
  ]
