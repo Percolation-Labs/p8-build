@@ -39,20 +39,29 @@ val parse_event : string -> (event, string) result
 val git : string -> string list -> Proc.result
 (** Run git in a folder. *)
 
+val read : string -> string list -> (string, string) result
+(** Run git in a folder and give what it printed; any exit but 0 is an error. *)
+
 val lookup_ref : string -> string -> (string option, string) result
 (** [lookup_ref dir "p8-good"] is [refs/heads/p8-good] if it exists, else [refs/remotes/origin/p8-good], else none;
     an error when Git cannot say whether either exists. *)
-
-val find_ref : string -> string -> string option
-(** {!lookup_ref} with an error read as none. Kept for [Trunk] and [Watch], which nobody holds this round; new code
-    uses {!lookup_ref}. *)
 
 val file_at : string -> rev:string -> path:string -> string option
 (** The contents of one file as a revision holds it, by its path relative to the folder asked in. None when the
     revision or the path is not there. No stage builds a git command of its own for this. *)
 
-val resolve : string -> string -> string option
-(** The full hash a revision names. *)
+val resolve : string -> string -> (string option, string) result
+(** The full hash of the commit a revision names. None when nothing has that name; an error when the name is there and
+    its commit cannot be read, or when Git cannot say. A full hash is always a name, so one whose commit is not in the
+    repository is an error. *)
+
+val tip : string -> string -> (string option, string) result
+(** [tip dir "p8-good"]: the commit the branch {!lookup_ref} finds stands at. None when there is no such branch; an
+    error when Git cannot read it. *)
+
+val is_ancestor : string -> of_:string -> string -> (bool, string) result
+(** [is_ancestor dir ~of_:"HEAD" rev]: whether [rev] is an ancestor of [of_], or the same commit. An error when Git
+    cannot read the history between them. *)
 
 val toplevel : string -> (string, string) result
 (** The top folder of the repository holding the given folder. *)
@@ -66,8 +75,8 @@ type place = { top : string; git_dir : string }
 val place : string -> (place, string) result
 (** Both of {!toplevel} and {!git_dir} from one start of Git. *)
 
-val head : string -> string option
-(** Short hash of HEAD. *)
+val head : string -> (string option, string) result
+(** Short hash of HEAD. None in a repository with no commit yet; an error when Git cannot read HEAD. *)
 
 val parse_log : string -> (commit list, string) result
 (** Pure. Reads the output of [git log --format=%H%x1f%an%x1f%at%x1f%B%x1e]. An error names the record that is
@@ -99,9 +108,6 @@ val parse_touched : string -> (string * string list) list
 val touched : string -> ((string * string list) list, string) result
 (** The files each commit reachable from HEAD touched, newest first, paths relative to the top of the repository.
     Empty with no commit yet; an error when Git cannot read the history. *)
-
-val board_ref : string -> string option
-(** [refs/heads/p8-board] if it exists, else [refs/remotes/origin/p8-board], else none. Read only. *)
 
 val parse_batch : string -> string option list
 (** Pure. Reads the output of [git cat-file --batch]: one entry for each name the batch was asked about, in the

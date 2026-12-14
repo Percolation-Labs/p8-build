@@ -167,11 +167,12 @@ let compiled (p : Project.t) =
   let* events = Git.read_events p.root ~project:name in
   let* cards = Git.read_board_cards p.root ~project:name in
   let* clauses = Git.clauses p.root in
+  let* head = Git.head p.root in
   let founding = founding_of p.root ~events ~status:p.schematic.status trunk in
   let first = [ founding_chapter ?founding (Decisions.of_commits trunk) ] in
   let schematic = { p.schematic with cards = p.schematic.cards @ Schematic.finished p.schematic cards } in
   let own = own_clauses ~name projects touched in
-  Ok (chapters ?head:(Git.head p.root) ~first ~more:[ decisions_chapter trunk ] ~own schematic clauses)
+  Ok (chapters ?head ~first ~more:[ decisions_chapter trunk ] ~own schematic clauses)
 
 let stage (c : Registry.context) _ =
   let p = c.project in

@@ -43,7 +43,6 @@ let place dir =
   match String.split_on_char '\n' both with
   | [ top; git_dir ] -> Ok { top; git_dir }
   | _ -> Error ("git rev-parse --show-toplevel --absolute-git-dir in " ^ dir ^ " gave not two lines: " ^ both)
-let head dir = Result.to_option (one_line dir [ "rev-parse"; "--short"; "HEAD" ])
 let log_format = "--format=%H%x1f%an%x1f%at%x1f%B%x1e"
 
 (* Each commit is a record ended by \x1e, its four fields split by \x1f; what follows the last record is only a newline. *)
@@ -67,11 +66,12 @@ let failed dir args (r : Proc.result) =
 let read dir args = let r = git dir args in if r.code = 0 then Ok r.out else Error (failed dir args r)
 
 (* [rev-parse -q --verify] exits 1, and says nothing, when no object has the name; any other failure is Git's. *)
-let lookup dir rev =
-  let args = [ "rev-parse"; "-q"; "--verify"; rev ] in
+let lookup ?(how = []) dir rev =
+  let args = [ "rev-parse"; "-q"; "--verify" ] @ how @ [ rev ] in
   let r = git dir args in
   if r.code = 0 then Ok (Some (String.trim r.out)) else if r.code = 1 && String.trim r.err = "" then Ok None else Error (failed dir args r)
 
+let head dir = lookup ~how:[ "--short" ] dir "HEAD"
 let log dir rev = Result.bind (read dir [ "log"; "--reverse"; log_format; rev ]) parse_log
 
 (* A repository with no commit yet has an empty history; one whose history Git cannot read is an error. *)
@@ -106,14 +106,31 @@ let lookup_ref dir name =
   in
   first [ "refs/heads/" ^ name; "refs/remotes/origin/" ^ name ]
 
-let find_ref dir name = Result.value (lookup_ref dir name) ~default:None
-
 let file_at dir ~rev ~path =
   let r = git dir [ "show"; rev ^ ":" ^ (if String.length path > 0 && path.[0] = '/' then path else "./" ^ path) ] in
   if r.code = 0 then Some r.out else None
 
-let resolve dir rev = Result.to_option (one_line dir [ "rev-parse"; "-q"; "--verify"; rev ^ "^{commit}" ])
-let board_ref dir = find_ref dir "p8-board"
+(* Git answers alike, with exit 1 and no word, when nothing has the name and when the commit it names cannot be read.
+   So a name that gave no commit is asked for again as it stands: if it names an object, reading that object says why. *)
+let resolve dir rev =
+  let unread e = Printf.sprintf "%s cannot be read as a commit: %s" rev e in
+  let* commit = lookup dir (rev ^ "^{commit}") in
+  if commit <> None then Ok commit
+  else
+    let* named = lookup dir rev in
+    match named with
+    | None -> Ok None
+    | Some sha -> Result.bind (Result.map_error unread (read dir [ "rev-list"; "--no-walk"; sha ])) (fun _ -> Error (unread "it names another kind of object"))
+
+let tip dir name =
+  let* found = lookup_ref dir name in
+  match found with None -> Ok None | Some r -> resolve dir r
+
+(* Exit 1 is no only when Git said nothing: some versions also end with 1 after a commit on the way could not be read. *)
+let is_ancestor dir ~of_ rev =
+  let args = [ "merge-base"; "--is-ancestor"; rev; of_ ] in
+  let r = git dir args in
+  if r.code = 0 then Ok true else if r.code = 1 && String.trim r.err = "" then Ok false else Error (failed dir args r)
 
 (* [git cat-file --batch] answers each name on its input with a header line, <hash> <kind> <size>, then that many
    bytes of the object and a newline. A name it cannot read is answered with one line that carries no size. An
