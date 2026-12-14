@@ -4,7 +4,7 @@
    "agent": "Wren",
    "card": "reading-output-means-handling-failure",
    "claimed": 1797276863.693,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "machine": 0.0,
    "minutes_in_hand": 17.3,
    "minutes_left": null,
@@ -77,7 +77,7 @@
    "agent": "Toby",
    "card": "a-drop-restores-in-a-subfolder",
    "machine": 0.4,
-   "minutes_ago": 8.1,
+   "minutes_ago": 8.2,
    "minutes_in_hand": 2.7,
    "staffed": 0.2,
    "state": "finished",
@@ -102,7 +102,7 @@
   "fault line: 5 needs on no named file, in no module, unclaimed for 3125 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/config.json, in the module process, where card the-tool-judges-its-own-modules (Esk) works, unclaimed for 1539 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on .p8/rules.json, in the module process, where card the-tool-judges-its-own-modules (Esk) works, unclaimed for 3020 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 4 needs on .p8/schematic.json, leased by Esk on card the-tool-judges-its-own-modules, unclaimed for 2926 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 4 needs on .p8/schematic.json, in the module process, where card the-tool-judges-its-own-modules (Esk) works, unclaimed for 2926 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1330 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, leased by Wren on card reading-output-means-handling-failure, unclaimed for 1576 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/git/git.ml, leased by Wren on card reading-output-means-handling-failure, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/src/git/git.ml --agent <you>",
@@ -137,7 +137,7 @@
  ],
  "needs_unclaimed": {
   "count": 57,
-  "oldest_minutes": 3125.5
+  "oldest_minutes": 3125.6
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -163,7 +163,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1807.9,
+   "last_sign_minutes_ago": 1808.0,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -176,7 +176,7 @@
    "cards": [
     "a-need-closes-on-the-commit-that-answered-it"
    ],
-   "last_sign_minutes_ago": 5.7,
+   "last_sign_minutes_ago": 5.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -252,7 +252,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1858.6,
+   "last_sign_minutes_ago": 1858.7,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -315,7 +315,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1834.7,
+   "last_sign_minutes_ago": 1834.8,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -352,7 +352,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1319.2,
+   "last_sign_minutes_ago": 1319.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -389,7 +389,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 2.4,
+   "last_sign_minutes_ago": 2.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -413,7 +413,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1758.9,
+   "last_sign_minutes_ago": 1759.0,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -426,7 +426,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1769.6,
+   "last_sign_minutes_ago": 1769.7,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -439,7 +439,7 @@
    "cards": [
     "reading-output-means-handling-failure"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "reason": null,
    "role": null,
    "started": null,
@@ -462,14 +462,14 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "cb03291204b4ddbddfbcef1d9046f731a5786417",
-  "subject": "ci: a merged delivery closes its issues, and a release starts the whole catalogue"
+  "commit": "83c077a35b4697d079453179967a0fb1bfa16469",
+  "subject": "tool-check: an import inside the tool is judged against the schematic like any other"
  },
  "working": [
   "Esk",
   "Toby",
   "Wren"
  ],
- "written": 1797277899.9,
- "written_at": "2026-12-14 19:51:39 UTC"
+ "written": 1797277902.3,
+ "written_at": "2026-12-14 19:51:42 UTC"
 }
