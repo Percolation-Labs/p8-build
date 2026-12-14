@@ -4,9 +4,9 @@
    "agent": "Bryn",
    "card": "a-need-closes-on-the-commit-that-answered-it",
    "claimed": 1797276861.61,
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.8,
    "machine": 0.0,
-   "minutes_in_hand": 2.2,
+   "minutes_in_hand": 2.3,
    "minutes_left": null,
    "module": "tool-claim",
    "note": "at work: p8 open",
@@ -23,7 +23,7 @@
     "skills",
     "process"
    ],
-   "worked": 2.2
+   "worked": 2.3
   },
   {
    "agent": "Wren",
@@ -44,7 +44,8 @@
     "proc",
     "git",
     "board",
-    "watch"
+    "watch",
+    "cli"
    ],
    "worked": 2.2
   },
@@ -52,7 +53,7 @@
    "agent": "Arlo",
    "card": "the-scratch-space-loses-nothing",
    "claimed": 1797276569.751,
-   "last_sign_minutes_ago": 1.1,
+   "last_sign_minutes_ago": 1.2,
    "machine": 0.0,
    "minutes_in_hand": 7.1,
    "minutes_left": null,
@@ -77,7 +78,7 @@
    "claimed": 1797276867.544,
    "last_sign_minutes_ago": 2.0,
    "machine": 0.0,
-   "minutes_in_hand": 2.1,
+   "minutes_in_hand": 2.2,
    "minutes_left": null,
    "module": "pack",
    "note": "at work: p8 needs",
@@ -89,13 +90,13 @@
    "surface": [
     "pack"
    ],
-   "worked": 2.1
+   "worked": 2.2
   },
   {
    "agent": "Cato",
    "card": "trunk-reads-results",
    "claimed": 1797276805.154,
-   "last_sign_minutes_ago": 1.1,
+   "last_sign_minutes_ago": 1.2,
    "machine": 0.0,
    "minutes_in_hand": 3.2,
    "minutes_left": null,
@@ -119,7 +120,7 @@
    "agent": "Toby",
    "card": "a-merge-closes-its-issues",
    "machine": 0.2,
-   "minutes_ago": 4.9,
+   "minutes_ago": 5.0,
    "minutes_in_hand": 0.3,
    "staffed": 0.1,
    "state": "finished",
@@ -143,7 +144,7 @@
   "fault line: 1 need on .p8/rules.json, in the module process, where card a-need-closes-on-the-commit-that-answered-it (Bryn) works, unclaimed for 3005 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 4 needs on .p8/schematic.json, leased by Bryn on card a-need-closes-on-the-commit-that-answered-it, unclaimed for 2911 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1315 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
-  "fault line: 1 need on core/src/cli/asking.ml, in the module cli, which nobody holds, unclaimed for 1561 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
+  "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card reading-output-means-handling-failure (Wren) works, unclaimed for 1561 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 1527 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1404 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, which nobody holds, unclaimed for 1440 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
@@ -175,7 +176,7 @@
  ],
  "needs_unclaimed": {
   "count": 53,
-  "oldest_minutes": 3110.4
+  "oldest_minutes": 3110.5
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -200,7 +201,7 @@
    "cards": [
     "the-scratch-space-loses-nothing"
    ],
-   "last_sign_minutes_ago": 1.1,
+   "last_sign_minutes_ago": 1.2,
    "reason": null,
    "role": null,
    "started": null,
@@ -226,7 +227,7 @@
    "cards": [
     "a-need-closes-on-the-commit-that-answered-it"
    ],
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -239,7 +240,7 @@
    "cards": [
     "trunk-reads-results"
    ],
-   "last_sign_minutes_ago": 1.1,
+   "last_sign_minutes_ago": 1.2,
    "reason": null,
    "role": null,
    "started": null,
@@ -339,7 +340,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1563.3,
+   "last_sign_minutes_ago": 1563.4,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -378,7 +379,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1411.4,
+   "last_sign_minutes_ago": 1411.5,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -391,7 +392,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1778.6,
+   "last_sign_minutes_ago": 1778.7,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -402,7 +403,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1304.1,
+   "last_sign_minutes_ago": 1304.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -463,7 +464,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1743.8,
+   "last_sign_minutes_ago": 1743.9,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -476,7 +477,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1754.5,
+   "last_sign_minutes_ago": 1754.6,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -523,6 +524,6 @@
   "Toby",
   "Wren"
  ],
- "written": 1797276994.7,
- "written_at": "2026-12-14 19:36:34 UTC"
+ "written": 1797276996.8,
+ "written_at": "2026-12-14 19:36:36 UTC"
 }
