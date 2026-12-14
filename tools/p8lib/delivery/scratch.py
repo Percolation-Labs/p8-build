@@ -12,6 +12,7 @@ from p8lib.jurisdiction import changed_paths, derived_of, in_box, module_of_path
 from p8lib.delivery.clearing import clear_all, say_never_opened, set_aside
 from p8lib.delivery.landing import Arrival, hashes, land, landing
 from p8lib.delivery.contracts import contracts_changed
+from p8lib.delivery.readable import refuse_unreadable
 from p8lib.delivery.stale import from_the_trunk
 
 SCRATCH = os.path.join(P8DIR, "scratch")
@@ -282,6 +283,7 @@ def cmd_put(a: Args) -> None:
         if bad:
             refuse(a, bad, "put")
         refuse_over(a, over_the_caps([p for p in moving if mine[p]], space(a.card)))
+        refuse_unreadable(a, space(a.card), moving)
         land(arrivals(a.card, moving))
         keep(a.card, {**book, **{p: Open(mine[p], mine[p] or GONE) for p in moving}})
     secs = time.time() - t0

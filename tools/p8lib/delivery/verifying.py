@@ -5,7 +5,7 @@ import io, json, os, shlex, shutil, subprocess, sys, tempfile
 from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import asdict, dataclass, fields, replace
 
-from p8lib.gitio import Args, ENTRY, Json, PREFIX, ROOT, TOP, git, schematic, tree_of
+from p8lib.gitio import Args, ENTRY, Json, PREFIX, ROOT, SEAT, TOP, git, schematic, tree_of
 from p8lib.check import cmd_check
 from p8lib.check.stories import keep, problems, traced
 from p8lib.record import event, held_now
@@ -128,11 +128,11 @@ def tool_for(work: str) -> str:
     """The folder of the tool that judges a clean copy. A tool kept in the repository is judged as committed: the
     clean copy's own tool runs, never the shared folder's, whose files may be another agent's unfinished work.
     A tool installed outside the repository is nobody's work in progress and judges as it is."""
-    tools = os.path.dirname(os.path.realpath(ENTRY))
+    running, tools = os.path.dirname(os.path.realpath(ENTRY)), os.path.dirname(os.path.realpath(SEAT))
     if not tools.startswith(TOP + os.sep):
-        return tools
+        return running
     own = os.path.join(work, os.path.relpath(tools, TOP))
-    return own if os.path.isdir(os.path.join(own, "p8lib")) else tools  # a commit that holds no tool has none to offer
+    return own if os.path.isdir(os.path.join(own, "p8lib")) else running  # a commit that holds no tool has none to offer
 
 def clean_copy_verdict(head: str, tests: list[str] | None = None) -> Verdict:
     """Check and test one commit in a spare checkout of exactly that commit, judged by that checkout's own tool.

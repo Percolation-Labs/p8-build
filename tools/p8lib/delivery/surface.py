@@ -14,7 +14,7 @@ from __future__ import annotations
 import hashlib, json, os
 from dataclasses import dataclass
 
-from p8lib.gitio import ENTRY, Json, OBJECTS, P8DIR, TOP, git, local, tip
+from p8lib.gitio import Json, OBJECTS, P8DIR, SEAT, TOP, git, local, tip
 from p8lib.check.stories import covers, programs
 from p8lib.jurisdiction import owners, schematic_at
 from p8lib.delivery.core import CORE
@@ -90,7 +90,7 @@ def home_of(path: str, mods: list[Json]) -> str | None:
 
 def entry_module(module_of: dict[str, str]) -> str | None:
     """The module that holds the tool's entry, which every story runs through. None when the tool is not here."""
-    return module_of.get(local(os.path.relpath(os.path.realpath(ENTRY), TOP).replace(os.sep, "/")) or "")
+    return module_of.get(local(os.path.relpath(os.path.realpath(SEAT), TOP).replace(os.sep, "/")) or "")
 
 def owes(test: str, module: str, reach: set[str], moved: set[str], files: dict[str, str], declared: set[str]) -> bool:
     """Whether a test is owed: its module or one it declares is reached, or the change touched the test or what it

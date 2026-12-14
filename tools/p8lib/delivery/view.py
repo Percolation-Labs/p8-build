@@ -38,7 +38,7 @@ def fresh_view(card: str) -> str:
 def cmd_try(a: Args) -> None:
     """Run a command over the card's scratch files and everyone else's finished files, without putting anything.
     It is written after two dashes: p8 try <card> --agent <you> -- <command>. The command runs in a view outside the shared folder: the last commit, then the finished files others have put,
-    then this card's scratch files. It ends as the command ends. With no command it prints where the view is."""
+    then this card's scratch files. Where the project holds the tool itself, this alone runs the card's own: p8 in the view is the view's. It ends as the command ends. With no command it prints where the view is."""
     held_card(a.card, a.agent)
     with landing(alone=False):  # never built from half of somebody's put
         root = fresh_view(a.card)
@@ -47,4 +47,7 @@ def cmd_try(a: Args) -> None:
         print(root)
         return
     env = dict(os.environ, P8_NO_RECORD="1", P8_OFFLINE="1")
+    top = root[:len(root) - len(PREFIX)]
+    if os.path.isfile(os.path.join(top, "tools", "p8.py")) and os.access(os.path.join(top, "p8"), os.X_OK):
+        env["PATH"] = top + os.pathsep + env["PATH"]  # a bare p8 is the view's own here, as ./p8 is
     sys.exit(subprocess.run(command, cwd=root, env=env).returncode)
