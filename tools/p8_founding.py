@@ -142,7 +142,7 @@ def soft_screen(root: str) -> list[str]:
     from p8lib.settings import defaults
     ours, mine = defaults(), json.loads(read(root, ".p8", "config.json") or "{}")
     differ = ["%s.%s = %s (ours: %s)" % (g, k, json.dumps(v), json.dumps(ours.get(g, {}).get(k)))
-              for g in mine for k, v in mine[g].items() if ours.get(g, {}).get(k) != v]
+              for g in mine for k, v in mine[g].items() if k in ours.get(g, {}) and ours[g][k] != v]
     beliefs = read(root, ".p8", "contracts", "philosophy.md").split("## This project")[-1].strip().splitlines()
     words = [l for l in read(root, ".p8", "contracts", "language.md").splitlines()[1:] if l.strip()]
     return (["Settings that differ from the P8 Build defaults"] + ["  " + d for d in differ or ["none"]]

@@ -7,7 +7,7 @@ import json, sys, time
 from p8lib.gitio import Args, Json, PROJECT, git, now as clock, tip
 from p8lib.record import Card, Event, FOLLOW, all_cards, events, state_path
 from p8lib.record.needs import Need, needs
-from p8lib.settings import cores, setting, watch_line
+from p8lib.settings import cores, setting
 from p8lib.claim.flags import flags
 from p8lib.claim.idle import limit, unstaffed
 from p8lib.claim.signs import last_words, worked_here
@@ -206,7 +206,7 @@ def cmd_status(a: Args) -> None:
     the fault lines of done cards whose commit never reached origin's trunk: those say what this clone holds."""
     s = state()
     s["faults"] += undelivered_lines(all_cards(), events(), clock())
-    print(json.dumps(s, sort_keys=True, indent=1) if a.json else "\n".join(lines(s) + [watch_line(clock())]))
+    print(json.dumps(s, sort_keys=True, indent=1) if a.json else "\n".join(lines(s)))
 
 def cmd_state_file(a: Args) -> None:
     """The state file a board commit not made yet must carry, printed: worked out from the commit it is made on
