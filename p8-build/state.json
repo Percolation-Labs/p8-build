@@ -4,9 +4,9 @@
    "agent": "Nell",
    "card": "a-command-starts-few-gits",
    "claimed": 1797209482.31,
-   "last_sign_minutes_ago": 777.5,
+   "last_sign_minutes_ago": 1049.8,
    "machine": 0.4,
-   "minutes_in_hand": 843.6,
+   "minutes_in_hand": 1115.8,
    "minutes_left": null,
    "module": "tool-sync",
    "note": "built and measured in a clone, patch ready; blocked: shared folder unreadable (KeyError modules), tool-claim in Otto's card",
@@ -19,41 +19,15 @@
     "tool-sync",
     "tool-gitio"
    ],
-   "worked": 843.1
-  },
-  {
-   "agent": "Otto",
-   "card": "a-module-draws-its-own-edges",
-   "claimed": 1797209589.959,
-   "last_sign_minutes_ago": 827.7,
-   "machine": 0.0,
-   "minutes_in_hand": 841.8,
-   "minutes_left": null,
-   "module": "process",
-   "note": "put broke the trunk tool: it reads .p8/schematic.json whole",
-   "of": 5,
-   "reason": null,
-   "staffed": 461.3,
-   "state": "silent",
-   "step": 4,
-   "surface": [
-    "process",
-    "tool-check",
-    "tool-claim",
-    "tool-gitio",
-    "tool-jurisdiction",
-    "schematic",
-    "tool"
-   ],
-   "worked": 841.8
+   "worked": 1115.4
   },
   {
    "agent": "Otto",
    "card": "shared-files-merge-by-entry",
    "claimed": 1797210006.183,
-   "last_sign_minutes_ago": 833.9,
+   "last_sign_minutes_ago": 1106.2,
    "machine": 0.0,
-   "minutes_in_hand": 834.8,
+   "minutes_in_hand": 1107.1,
    "minutes_left": null,
    "module": "ci",
    "note": null,
@@ -70,14 +44,14 @@
     "tool-jurisdiction",
     "tool-claim"
    ],
-   "worked": 834.8
+   "worked": 1107.1
   }
  ],
  "faults": [
-  "fault line: the card a-command-starts-few-gits has been in the hands of Nell for 843 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card a-module-draws-its-own-edges has been in the hands of Otto for 841 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card shared-files-merge-by-entry has been in the hands of Otto for 834 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card a-command-starts-few-gits has been in the hands of Nell for 1115 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card shared-files-merge-by-entry has been in the hands of Otto for 1107 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card a-clause-id-is-never-reused is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
+  "fault line: the card a-module-draws-its-own-edges is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card a-need-closes-on-the-commit-that-answered-it is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card commit-in-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card contract-stories-at-put is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -90,49 +64,49 @@
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 5 needs on no named file, in no module, unclaimed for 2828 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
-  "fault line: 1 need on .p8/config.json, in the module process, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1242 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
-  "fault line: 1 need on .p8/rules.json, in the module process, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 2724 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 4 needs on .p8/schematic.json, leased by Otto on card a-module-draws-its-own-edges, unclaimed for 2629 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card shared-files-merge-by-entry (Otto) works, unclaimed for 1033 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
-  "fault line: 1 need on core/src/cli/asking.ml, in the module cli, which nobody holds, unclaimed for 1280 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
-  "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 1245 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
-  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1122 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
-  "fault line: 2 needs on core/src/scenario/scenario.mli, leased by Otto on card shared-files-merge-by-entry, unclaimed for 1158 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
-  "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, where card shared-files-merge-by-entry (Otto) works, unclaimed for 1124 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
-  "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 1292 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
-  "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 1292 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
-  "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 2566 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
-  "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1195 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
-  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card shared-files-merge-by-entry (Otto) works, unclaimed for 844 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1245 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1006 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
-  "fault line: 4 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 2637 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia, Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1280 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1093 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1091 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1300 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1245 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, where card shared-files-merge-by-entry (Otto) works, unclaimed for 2542 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/delivery/following.py, leased by Otto on card shared-files-merge-by-entry, unclaimed for 1245 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, leased by Otto on card shared-files-merge-by-entry, unclaimed for 1242 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card shared-files-merge-by-entry (Otto) works, unclaimed for 1269 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card shared-files-merge-by-entry (Otto) works, unclaimed for 1273 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 1276 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/gitio/__init__.py, leased by Otto on card a-module-draws-its-own-edges, unclaimed for 2548 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 974 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, leased by Otto on card a-module-draws-its-own-edges, unclaimed for 1292 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, where card a-command-starts-few-gits (Nell) works, unclaimed for 2633 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
-  "fault line: the card a-command-starts-few-gits is in the hands of Nell, with no sign from Nell for 777 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on.",
-  "fault line: the card a-module-draws-its-own-edges is in the hands of Otto, with no sign from Otto for 827 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on.",
-  "fault line: the card shared-files-merge-by-entry is in the hands of Otto, with no sign from Otto for 833 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on."
+  "fault line: 5 needs on no named file, in no module, unclaimed for 3101 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
+  "fault line: 1 need on .p8/config.json, in the module process, which nobody holds, unclaimed for 1514 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 2996 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 4 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 2902 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card shared-files-merge-by-entry (Otto) works, unclaimed for 1306 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
+  "fault line: 1 need on core/src/cli/asking.ml, in the module cli, which nobody holds, unclaimed for 1552 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
+  "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 1518 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
+  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1394 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
+  "fault line: 2 needs on core/src/scenario/scenario.mli, leased by Otto on card shared-files-merge-by-entry, unclaimed for 1431 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
+  "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, where card shared-files-merge-by-entry (Otto) works, unclaimed for 1396 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
+  "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 1565 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
+  "fault line: 1 need on core/types/event.types, in the module types, which nobody holds, unclaimed for 1564 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/event.types --agent <you>",
+  "fault line: 1 need on tests/test_tool_story.py, in the module tool-stories, which nobody holds, unclaimed for 2838 minutes, past the 10 of flow.card_minutes. Asked by Nia. Take it: p8 take tests/test_tool_story.py --agent <you>",
+  "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card shared-files-merge-by-entry (Otto) works, unclaimed for 1467 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
+  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card shared-files-merge-by-entry (Otto) works, unclaimed for 1116 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 1518 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 1278 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
+  "fault line: 4 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card shared-files-merge-by-entry (Otto) works, unclaimed for 2909 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia, Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card shared-files-merge-by-entry (Otto) works, unclaimed for 1552 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, where card shared-files-merge-by-entry (Otto) works, unclaimed for 1365 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, where card shared-files-merge-by-entry (Otto) works, unclaimed for 1363 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card shared-files-merge-by-entry (Otto) works, unclaimed for 1572 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card shared-files-merge-by-entry (Otto) works, unclaimed for 1518 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, where card shared-files-merge-by-entry (Otto) works, unclaimed for 2814 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/delivery/following.py, leased by Otto on card shared-files-merge-by-entry, unclaimed for 1518 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, leased by Otto on card shared-files-merge-by-entry, unclaimed for 1514 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card shared-files-merge-by-entry (Otto) works, unclaimed for 1541 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card shared-files-merge-by-entry (Otto) works, unclaimed for 1546 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 1548 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/gitio/__init__.py, in the module tool-gitio, where card a-command-starts-few-gits (Nell) works, unclaimed for 2820 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1246 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, where card shared-files-merge-by-entry (Otto) works, unclaimed for 1564 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, where card a-command-starts-few-gits (Nell) works, unclaimed for 2905 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>",
+  "fault line: the card a-command-starts-few-gits is in the hands of Nell, with no sign from Nell for 1049 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on.",
+  "fault line: the card shared-files-merge-by-entry is in the hands of Otto, with no sign from Otto for 1106 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on."
  ],
  "needs_unclaimed": {
   "count": 53,
-  "oldest_minutes": 2828.8
+  "oldest_minutes": 3101.1
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
+  "a-module-draws-its-own-edges",
   "a-need-closes-on-the-commit-that-answered-it",
   "commit-in-seconds",
   "contract-stories-at-put",
@@ -156,7 +130,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1511.2,
+   "last_sign_minutes_ago": 1783.5,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -167,7 +141,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1292.4,
+   "last_sign_minutes_ago": 1564.7,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -180,7 +154,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1535.4,
+   "last_sign_minutes_ago": 1807.7,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -193,7 +167,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1527.8,
+   "last_sign_minutes_ago": 1800.1,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -206,7 +180,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1561.9,
+   "last_sign_minutes_ago": 1834.2,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -219,7 +193,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1362.9,
+   "last_sign_minutes_ago": 1635.2,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -232,7 +206,7 @@
    "cards": [
     "a-command-starts-few-gits"
    ],
-   "last_sign_minutes_ago": 777.5,
+   "last_sign_minutes_ago": 1049.8,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -245,7 +219,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1281.7,
+   "last_sign_minutes_ago": 1554.0,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -258,7 +232,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1304.4,
+   "last_sign_minutes_ago": 1576.7,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -269,10 +243,9 @@
    "aliases": [],
    "at": null,
    "cards": [
-    "a-module-draws-its-own-edges",
     "shared-files-merge-by-entry"
    ],
-   "last_sign_minutes_ago": 827.7,
+   "last_sign_minutes_ago": 1106.2,
    "reason": null,
    "role": null,
    "started": null,
@@ -285,7 +258,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1538.0,
+   "last_sign_minutes_ago": 1810.3,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -298,7 +271,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1129.8,
+   "last_sign_minutes_ago": 1402.1,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -311,7 +284,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1497.0,
+   "last_sign_minutes_ago": 1769.3,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -322,7 +295,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1022.5,
+   "last_sign_minutes_ago": 1294.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -335,7 +308,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1486.7,
+   "last_sign_minutes_ago": 1759.0,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -346,7 +319,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1301.8,
+   "last_sign_minutes_ago": 1574.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -370,7 +343,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1158.5,
+   "last_sign_minutes_ago": 1430.8,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -383,7 +356,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1462.2,
+   "last_sign_minutes_ago": 1734.5,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -396,7 +369,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1472.9,
+   "last_sign_minutes_ago": 1745.2,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -409,7 +382,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1454.3,
+   "last_sign_minutes_ago": 1726.6,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -419,9 +392,9 @@
  "serves": 10,
  "trunk": {
   "build": {
-   "commit": "59c00b03533ee57af4ec9cdbf7b67cba03634ceb",
+   "commit": "efde054169baf0086a325040aefb89b45d793ae4",
    "passed": true,
-   "t": 1797258369.989505
+   "t": 1797259921.957726
   },
   "commit": "efde054169baf0086a325040aefb89b45d793ae4",
   "subject": "ci: brew installs p8 0.0.17"
@@ -429,6 +402,6 @@
  "working": [
   "Toby"
  ],
- "written": 1797260096.2,
- "written_at": "2026-12-14 14:54:56 UTC"
+ "written": 1797276433.0,
+ "written_at": "2026-12-14 19:27:13 UTC"
 }

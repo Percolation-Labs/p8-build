@@ -67,10 +67,19 @@
   "tools/p8lib/jurisdiction/__init__.py",
   "tools/plant_faults.py"
  ],
+ "handed_back": {
+  "by": "Toby",
+  "held_by": "Otto",
+  "note": "put broke the trunk tool: it reads .p8/schematic.json whole",
+  "of": 5,
+  "silent_minutes": 1099.9,
+  "step": 4,
+  "why": "Otto stopped at 01:07 UTC on 14 December, step 4 of 5: the put of .p8/modules/*.json into the shared folder broke the tool, which still reads .p8/schematic.json whole. Nothing was pushed; the work is only in that cloud clone. Start with a reader that takes both forms, deliver it, and split the file after."
+ },
  "id": "a-module-draws-its-own-edges",
  "module": "process",
- "owner": "Otto",
- "status": "doing",
+ "owner": null,
+ "status": "open",
  "surface": [
   "process",
   "tool-check",
