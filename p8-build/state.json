@@ -63,7 +63,7 @@
   "fault line: 5 needs on no named file, in no module, unclaimed for 3104 minutes, past the 10 of flow.card_minutes. Asked by Fay, Pia, Rae, trial-paths.",
   "fault line: 1 need on .p8/config.json, in the module process, where card a-stopped-agent-wakes-its-coordinator (Toby) works, unclaimed for 1518 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on .p8/rules.json, in the module process, where card a-stopped-agent-wakes-its-coordinator (Toby) works, unclaimed for 3000 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 4 needs on .p8/schematic.json, leased by Toby on card a-stopped-agent-wakes-its-coordinator, unclaimed for 2905 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 4 needs on .p8/schematic.json, in the module process, where card a-stopped-agent-wakes-its-coordinator (Toby) works, unclaimed for 2905 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1309 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, which nobody holds, unclaimed for 1556 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 1521 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
@@ -163,7 +163,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1811.3,
+   "last_sign_minutes_ago": 1811.4,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -189,7 +189,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1837.8,
+   "last_sign_minutes_ago": 1837.9,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -252,7 +252,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1813.9,
+   "last_sign_minutes_ago": 1814.0,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -392,13 +392,13 @@
    "passed": true,
    "t": 1797259921.957726
   },
-  "commit": "ef2069b58be099cc68c16b7ef0f377df4ce1894d",
-  "subject": "card: p8 deletes nothing from a scratch space that the trunk does not hold"
+  "commit": "1f4886b2e104bcadb21766827494b43a0c8a040d",
+  "subject": "watch: an agent that stops wakes its coordinator, with the last thing it said"
  },
  "working": [
   "Arlo",
   "Toby"
  ],
- "written": 1797276651.7,
- "written_at": "2026-12-14 19:30:51 UTC"
+ "written": 1797276652.4,
+ "written_at": "2026-12-14 19:30:52 UTC"
 }
