@@ -42,6 +42,7 @@ let usage entries =
     @ List.map command Asking.usage
     @ [ command ("who", "who <path>... [--contract M]...: who holds each file and each module's contract, as the lease decides an open of it, one line of JSON each");
         command Waits.usage;
+        String.concat "\n" (List.map command Telling.usage);
         "";
         "options:"; option ("version", "", "print the version of p8b, anywhere: no project is looked for"); "  --project DIR     " ^ snd project_option ]
     @ List.map (fun (n, (value, help)) -> option (n, value, help)) (watch_options @ beat_options @ options entries)
@@ -185,6 +186,7 @@ let main argv =
   else
     match (Array.to_list argv, Registry.entries ()) with
     | exception Invalid_argument e -> prerr_endline ("p8b: " ^ e); 2
+    | _ :: args, _ when Telling.knows args -> Telling.main args
     | _ :: args, entries when help_asked args -> print_string (usage entries); 0
     | _ :: (("claim" | "extend" | "open" | "release") :: _ as args), _ -> ask args
     | _ :: "who" :: args, _ -> who args

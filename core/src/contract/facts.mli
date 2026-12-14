@@ -21,6 +21,7 @@ type source = {
   functions : func list;
   literals : Ocaml_text.literal list;  (** its string literals with their lines. Comments and docstrings are none *)
   env : string list;  (** the environment variables it reads or sets by a literal name *)
+  said : string option;  (** the docstrings of its functions, none for a language that has none *)
 }
 
 type text = { text_path : string; text_lines : int }
@@ -45,6 +46,9 @@ val text : string -> string -> text option
 val of_json : asked:string list -> Jx.t -> (source list, string) result
 (** Pure. Reads the response of a pack's [facts] verb. An error when an entry lacks a field the rules need, or when a
     file the pack was asked about is not in it: a file nobody read would pass every rule. *)
+
+val is_file : string -> bool
+(** Whether a path is there and is no folder. *)
 
 val listed : Project.t -> (string list, string) result
 (** Every file of the project that a commit holds or could take: those Git tracks and the new ones it does not ignore,

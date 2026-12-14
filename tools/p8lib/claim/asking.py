@@ -78,14 +78,3 @@ def who(paths: list[str]) -> dict[str, dict[str, object]]:
         sys.exit(r.stderr.strip() or "p8: p8b who failed")
     found = [json.loads(l) for l in r.stdout.splitlines() if l.startswith("{")]
     return {str(f["path"]): f for f in found}
-
-def held_words(f: dict[str, object]) -> str:
-    """One file's holder in words, as p8 open would be told it."""
-    if "card" not in f:
-        return "nobody has it open"
-    if f.get("lapsed"):
-        return "leased by %s on card %s, whose lease ran out: the next open takes it" % (f["holder"], f["card"])
-    if f.get("kept"):
-        return "kept by card %s, handed back by %s with what was put in it: the next open carries it" % (f["card"], f["holder"])
-    until = " until %s UTC" % f["until"] if "until" in f else ", its lease not yet started"
-    return "leased by %s on card %s%s" % (f["holder"], f["card"], until)

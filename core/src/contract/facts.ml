@@ -9,13 +9,14 @@ type source = {
   functions : func list;
   literals : Ocaml_text.literal list;
   env : string list;
+  said : string option;
 }
 
 type text = { text_path : string; text_lines : int }
 type t = { paths : string list; texts : text list; sources : source list; refused : string list }
 
 let ( let* ) = Result.bind
-let source path = { path; unparsed = None; imports = []; tests = 0; functions = []; literals = []; env = [] }
+let source path = { path; unparsed = None; imports = []; tests = 0; functions = []; literals = []; env = []; said = None }
 
 (* ---- what the core reads itself ---- *)
 
@@ -67,7 +68,7 @@ let source_of_json j =
   let* tests = need "file" Jx.int_opt j "tests" in
   let* functions = each "file" func_of_json j "functions" in
   let* literals = each "file" literal_of_json j "literals" in
-  Ok { path; unparsed = Jx.str_opt j "unparsed"; imports; tests; functions; literals; env = Jx.strings j "env" }
+  Ok { path; unparsed = Jx.str_opt j "unparsed"; imports; tests; functions; literals; env = Jx.strings j "env"; said = Jx.str_opt j "said" }
 
 let of_json ~asked j =
   let* sources = each "response" source_of_json j "files" in

@@ -20,3 +20,18 @@ val run : Project.t -> Lease.thing list -> int
 (** Read the board as this clone holds it, with no sync of its own, so a command that has just written to the board,
     which syncs, asks origin nothing more; then print one line of JSON for each file and contract asked about. 0, or 1 when the board could
     not be read. *)
+
+val held_words : now:float -> answer -> string
+(** Pure. The same answer in words, as a person is told it. *)
+
+val falls : Project.t -> string list -> (string list, string) result
+(** Where each path falls, a line each in the order asked: its module, the card in someone's hands that works in it and
+    who holds the file. A folder is answered by the modules its files are of, and a file of a nested project by that
+    project's folder. *)
+
+val works : holds:Lease.hold list -> Card_types.card list -> string -> string option -> (string * string) option
+(** Pure. The card that works at a file of this module, and its holder: the one that leases the file, else the first of
+    these cards in someone's hands whose surface has the module. *)
+
+val nested : Project.t -> (string list, string) result
+(** The folders of the projects nested in this one: no module here owns a file of theirs. *)

@@ -3,13 +3,13 @@ from __future__ import annotations
 
 import os, sys, time
 
-from p8lib.gitio import Args, ROOT, git, schematic
-from p8lib.record import Card, all_cards, event, held_card, held_now, read_card, refuse_done, write_card
+from p8lib.gitio import Args, ROOT, schematic
+from p8lib.record import all_cards, event, held_card, held_now, read_card, refuse_done, write_card
 from p8lib.sync import delivered, sync
 from p8lib.delivery.scratch import release
 from p8lib.delivery.ground import ground
-from p8lib.jurisdiction import GROUPS, box_of, declares_jurisdiction, delta, module_of_path, nested_in, owner_of
-from p8lib.claim.asking import ask, core, held_words, who
+from p8lib.jurisdiction import GROUPS, box_of, delta, module_of_path, owner_of
+from p8lib.claim.asking import ask, core
 from p8lib.claim.committing import cmd_commit as cmd_commit
 from p8lib.claim.flags import place
 from p8lib.claim.founding import card_lines, drawn, refuse_unfounded
@@ -110,37 +110,6 @@ def cmd_extend(a: Args) -> None:
     print("extended %s. Your box:" % a.card)
     for line in box_of(card):
         print("  " + line)
-
-def cmd_who(a: Args) -> None:
-    """Where each path falls: its module, the card in someone's hands that works in it, and who holds the file, as the
-    one lease decision would answer an open of it."""
-    answers, cards = who(a.paths), all_cards()
-    for path in a.paths:
-        print(falls(path, cards, answers.get(path)))
-
-def falls(path: str, cards: dict[str, Card], answer: dict[str, object] | None) -> str:
-    """Where one path falls, in one line."""
-    if os.path.isdir(os.path.join(ROOT, path)) and nested_in(path) is None and declares_jurisdiction(schematic()):
-        return folder_falls(path)
-    cid, owner = owner_of(path, cards)
-    works = "where card %s (%s) works" % (cid, owner) if cid else "where no card in hand works"
-    if nested_in(path):
-        return "%s: inside the nested project %s. Its own modules and cards hold it, and no card of this project can. Run p8 from that folder." % (path, nested_in(path))
-    if not declares_jurisdiction(schematic()):
-        return "%s is in the box of card %s, held by %s" % (path, cid, owner) if cid else "%s is in no box. It belongs to the design stage." % path
-    if module_of_path(path) is None:
-        return "%s: a hole in the schematic. It belongs to no module, so nobody can commit it. Record it with p8 need .p8/schematic.json" % path
-    return "%s: module %s, %s" % (path, module_of_path(path), "%s, %s" % (works, held_words(answer)) if answer else works)
-
-def folder_falls(path: str) -> str:
-    """The modules a folder has files of, and those with a home in it that hold no file yet. A folder itself is nobody's."""
-    files = git("ls-files", "--", path).stdout.splitlines()
-    top = os.path.normpath(path)
-    homed = {str(m["id"]) for m in schematic()["modules"] for h in m.get("homes", []) if (h + "/").startswith(top + "/")}
-    found = sorted({m for m in map(module_of_path, files) if m} | homed)
-    if not found:
-        return "%s: a folder with no file of any module" % path
-    return "%s: a folder with files of the module%s %s. Ask for a file to see who holds it." % (path, "s" if len(found) > 1 else "", ", ".join(found))
 
 def cmd_need(a: Args) -> None:
     """Record that the work needs something outside the box. The file is not edited."""

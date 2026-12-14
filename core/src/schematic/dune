@@ -1,0 +1,10 @@
+; The table of settings is compiled into the executable, so p8b needs no file beside it to say what they mean.
+(rule
+ (deps settings.json)
+ (action
+  (with-stdout-to
+   settings_table.ml
+   (progn
+    (echo "let text = {table|")
+    (cat settings.json)
+    (echo "|table}\n")))))

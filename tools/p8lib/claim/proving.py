@@ -6,7 +6,8 @@ from typing import Callable
 
 from p8lib.gitio import PREFIX, ROOT, commit_at, git, schematic, tree_of
 from p8lib.record import events
-from p8lib.clauses import clauses, untested
+from p8lib.check import core_says
+from p8lib.clauses import clauses
 from p8lib.delivery.core import built
 from p8lib.delivery.surface import standing
 
@@ -43,7 +44,9 @@ def verified_already(module: str) -> str | None:
 def say_untested(card: str) -> None:
     """Name the clauses a card's commits added that no test names. It is information: a builder finds rules worth
     keeping where the cap leaves no room for a test, and whoever reads this knows what nothing guards yet."""
-    bare = untested({i: c for i, c in clauses()[0].items() if c["card"] == card})
+    added = {i for i, c in clauses()[0].items() if c["card"] == card}
+    told = core_says(["clauses"], or_installed=True) if added else None
+    bare = [l.split()[0] for l in (told.stdout if told else "").splitlines() if l.endswith("  [no test names it]") and l.split()[0] in added]
     if bare:
         print("no test names %d of the clauses this card added: %s. The card is done all the same. A test that names one in "
               "its docstring guards it." % (len(bare), ", ".join(bare)))
