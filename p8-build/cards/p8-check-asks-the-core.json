@@ -1,0 +1,16 @@
+{
+ "accept": "tools/p8lib/check holds no rule, p8 check where no core is built says in one line what to do, and commit, put and verify refuse what the core refuses",
+ "id": "p8-check-asks-the-core",
+ "module": "tool-check",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "tool-check",
+  "tool-delivery",
+  "tool",
+  "tool-jurisdiction",
+  "tool-stories",
+  "process"
+ ],
+ "title": "p8 check passes on what p8b check says, and the Python rules are deleted"
+}
