@@ -8,7 +8,6 @@ type inputs = {
   trunk : Git.commit list;
   clauses : Clause.state;
   stages : Stage.report list;
-  faults : (string list * Faults.fault list) option;
   trunk_builds : Git.event list;
   last_trunk : Jx.t option;
   flashed : string list;
@@ -103,20 +102,6 @@ let test_runs_json i module_id =
   let last key = match List.rev runs with e :: _ -> Jx.field e.json key | [] -> `Null in
   `Assoc [ ("runs", `Int (List.length runs)); ("last_secs", last "secs"); ("last_rc", last "rc") ]
 
-let module_faults_json i module_id =
-  match i.faults with
-  | None -> `Null
-  | Some (_, planted) -> (
-      match List.find_opt (fun (id, _, _) -> id = module_id) (Faults.per_module planted) with
-      | Some (_, n, caught) -> `Assoc [ ("planted", `Int n); ("caught", `Int caught) ]
-      | None -> `Null)
-
-(* A test belongs to a module when it sits in tests/<module>/, the layout every project shares. *)
-let module_tests i module_id =
-  let prefix = "tests/" ^ module_id ^ "/" in
-  let mine t = String.length t > String.length prefix && String.sub t 0 (String.length prefix) = prefix in
-  match i.faults with Some (tests, _) -> List.filter mine tests | None -> []
-
 (* [known] is the cards a module takes its state from: the drawn ones, then the finished ones that left the drawing. *)
 let module_json i h known (m : Schematic.module_) =
   let card = List.find_opt (fun (c : Schematic.card) -> c.module_id = m.id) known in
@@ -126,8 +111,7 @@ let module_json i h known (m : Schematic.module_) =
   `Assoc
     [ ("id", str m.id); ("name", str m.name); ("layer", str m.layer); ("tier", opt_str m.tier); ("prefix", str m.prefix);
       ("card", of_card "id"); ("status", of_card "status"); ("owner", of_card "owner");
-      ("clauses", strs (List.map (fun (c : Clause.t) -> c.id) mine)); ("test_runs", test_runs_json i m.id);
-      ("tests", strs (module_tests i m.id)); ("faults", module_faults_json i m.id) ]
+      ("clauses", strs (List.map (fun (c : Clause.t) -> c.id) mine)); ("test_runs", test_runs_json i m.id) ]
 
 let agents_json i =
   let named = List.filter_map (fun (e : Git.event) -> e.agent) i.events @ List.map (fun (c : Git.commit) -> c.author) i.trunk in
@@ -156,17 +140,6 @@ let stage_json (r : Stage.report) =
     [ ("name", str r.stage.name); ("result", str (Stage.word r.outcome.status)); ("seconds", `Float (Float.round (r.seconds *. 100.) /. 100.));
       ("gates", `Bool r.stage.gates); ("summary", str r.outcome.summary); ("detail", strs detail) ]
 
-let faults_json = function
-  | None -> `Null
-  | Some (tests, planted) ->
-      let r = Faults.analyse ~tests planted in
-      let per (id, n, caught) = `Assoc [ ("module", str id); ("planted", `Int n); ("caught", `Int caught) ] in
-      let lost (f : Faults.fault) = `Assoc [ ("module", str f.module_id); ("kind", str f.kind); ("line", `Int f.line) ] in
-      let test (id, caught, own) = `Assoc [ ("id", str id); ("caught", `Int caught); ("own", `Int own) ] in
-      `Assoc
-        [ ("planted", `Int r.planted); ("caught", `Int r.caught); ("modules", `List (List.map per (Faults.per_module planted)));
-          ("uncaught", `List (List.map lost r.uncaught)); ("idle_tests", strs r.idle); ("tests", `List (List.map test r.per_test)) ]
-
 (* Merges per break is read off these: every recorded build of the trunk, the merges each covered and whether it broke. *)
 let trunk_json i =
   let covered (e : Git.event) = Option.value (Jx.int_opt e.json "covered") ~default:0 in
@@ -194,7 +167,7 @@ let data i =
       ("arrows", `List (List.map (fun (a, b) -> `Assoc [ ("from", str a); ("to", str b) ]) s.arrows));
       ("cards", `List (List.map (card_json i h) (s.cards @ board_only i))); ("agents", agents_json i); ("events", events_json i h);
       ("clauses", clauses_json s i.clauses); ("settings", i.config.raw_config);
-      ("build", `Assoc [ ("stages", `List (List.map stage_json i.stages)) ]); ("faults", faults_json i.faults); ("trunk", trunk_json i); ("signal", signal_json i);
+      ("build", `Assoc [ ("stages", `List (List.map stage_json i.stages)) ]); ("trunk", trunk_json i); ("signal", signal_json i);
       ("state", state_json i); ("motifs", motifs_json i); ("edges", Played.json i.topology) ]
 
 (* [s] with the first [sub] in it replaced by [by]. *)
@@ -267,8 +240,7 @@ let inputs_of (p : Project.t) earlier =
   let* stated = stated p.root ~project:name in
   Ok
     { generated = now_utc (); commit; schematic = p.schematic; config = p.config; board; events; trunk;
-      clauses; stages = earlier; faults = Option.map Faults.of_json (kept (Db.faults_path ~git_dir:p.git_dir ~project:name));
-      trunk_builds; last_trunk = kept (Db.trunk_path ~git_dir:p.git_dir ~project:name); flashed; stated; topology }
+      clauses; stages = earlier; trunk_builds; last_trunk = kept (Db.trunk_path ~git_dir:p.git_dir ~project:name); flashed; stated; topology }
 
 let stage (c : Registry.context) earlier =
   let p = c.project in
@@ -282,7 +254,7 @@ let stage (c : Registry.context) earlier =
 (* The site shows what every other stage found, so it follows them all. *)
 let () =
   Registry.register
-    { name = "site"; after = [ "check"; "test"; "faults"; "trunk"; "book"; "db" ];
+    { name = "site"; after = [ "check"; "test"; "trunk"; "book"; "db" ];
       summary = "write a static, read-only view of the project: data.json, data.js and index.html";
       options = [ ("site-dir", "DIR", "write the site here (default: <project>/.p8/site)") ]; flags = []; opt_in = false; raw = None;
       make = (fun c -> { Stage.name = "site"; gates = false; run = stage c }) }

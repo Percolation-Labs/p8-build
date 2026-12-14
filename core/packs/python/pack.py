@@ -6,12 +6,11 @@ standard output.
   facts   -> read here, with ast. Facts only: the core judges them (Contract.judge)
   check   -> tools/p8.py check. Retired: kept until the check stage calls Contract.check
   test    -> pytest
-  faults  -> tools/plant_faults.py
 """
 import ast, json, os, re, subprocess, sys, time
 
 PROTOCOL = 1
-VERBS = ["describe", "facts", "check", "test", "faults"]
+VERBS = ["describe", "facts", "check", "test"]
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.environ.get("P8_TOOLS") or os.path.normpath(os.path.join(HERE, "..", "..", "..", "tools"))
 
@@ -197,23 +196,9 @@ def test(req: dict) -> dict:
     return {"ok": r.returncode == 0, **counts, "failures": failures, "tail": lines[-25:] if r.returncode else []}
 
 
-def faults(req: dict) -> dict:
-    root = req["project"]["root"]
-    r = run([sys.executable, tool("plant_faults.py"), "--json"], root)
-    if r.returncode:
-        raise RuntimeError("plant_faults.py ended with code %d: %s" % (r.returncode, r.stderr.strip()[-400:]))
-    planted = json.loads(r.stdout)["faults"]
-    collected = pytest(["--collect-only"], root).stdout.splitlines()
-    return {
-        "ok": True,
-        "faults": [{"module": p["file"], "kind": p["kind"], "line": p["line"], "killed_by": p["killed_by"]} for p in planted],
-        "tests": sorted(l.strip() for l in collected if "::" in l),
-    }
-
-
 def main() -> int:
     verb = sys.argv[1] if len(sys.argv) > 1 else ""
-    handlers = {"describe": describe, "facts": facts, "check": check, "test": test, "faults": faults}
+    handlers = {"describe": describe, "facts": facts, "check": check, "test": test}
     t0 = time.time()
     try:
         if verb not in handlers:

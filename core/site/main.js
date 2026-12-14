@@ -9,7 +9,7 @@ function start() {
   fill("key", ["open", "doing", "done"].map(chip).concat([el("span", { class: "soft", text: "Dashed: no card, or parked." }),
     el("span", {}, [el("i", { class: "swatch" }), "uses"]), el("span", {}, [el("i", { class: "swatch by" }), "used by"]),
     el("span", { class: "soft", text: "An arrow means: may import the interface of. Aspects are open to every module and have no arrows." })]));
-  draw(); board(); build(); trunk(); faults(); agents(); clauses(); events(); settings(); startReplay(); showEdges(); follow(); watch();
+  draw(); board(); build(); trunk(); agents(); clauses(); events(); settings(); startReplay(); showEdges(); follow(); watch();
   var timer = null;
   var drawnAt = window.innerWidth; // a phone fires resize when its bars hide; only a new width needs a new drawing
   window.addEventListener("resize", function () {

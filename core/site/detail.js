@@ -17,10 +17,6 @@ function boxDetail(m) {
   kids.push(el("h3", { text: "Clauses" }), clauseList(m.clauses));
   kids.push(el("h3", { text: "Tests" }));
   kids.push(line("Recorded runs", runs.runs ? runs.runs + ", last " + (runs.last_rc === 0 ? "passed" : "failed") + " in " + secs(runs.last_secs) : "none"));
-  if (m.tests.length) kids.push(el("ul", { class: "small" }, m.tests.map(function (t) { return el("li", { text: t.split("::").pop() }); })));
-  kids.push(el("h3", { text: "Fault score" }));
-  kids.push(m.faults ? el("p", { text: m.faults.caught + " of " + m.faults.planted + " planted faults caught" })
-                     : empty(D.faults ? "No faults were planted in this module." : "No fault results yet. Run p8b faults."));
   return { title: m.name, kids: kids };
 }
 

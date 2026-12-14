@@ -32,18 +32,6 @@ function trunk() {
   fill("trunk", kids);
 }
 
-function faults() {
-  var f = D.faults;
-  count("faults", f ? f.caught + " of " + f.planted + " caught" : 0);
-  if (!f) return fill("faults", [empty("No fault results yet. Run p8b faults.")]);
-  var per = f.modules.map(function (m) { return [m.module, m.planted, m.caught, m.planted - m.caught]; });
-  fill("faults", [
-    el("p", { text: f.caught + " of " + f.planted + " planted faults were caught." }),
-    table(["Module", "#Planted", "#Caught", "#Uncaught"], per),
-    el("h3", { text: "Tests that catch nothing of their own (" + f.idle_tests.length + " of " + f.tests.length + ")" }),
-    f.idle_tests.length ? el("ul", { class: "small" }, f.idle_tests.map(function (t) { return el("li", { text: t }); })) : empty("None.")]);
-}
-
 function agents() {
   var rows = D.agents.map(function (a) { return [a.agent, a.trunk_commits, a.claims, a.closed, a.test_runs, when(a.last_seen)]; });
   count("agents", rows.length);

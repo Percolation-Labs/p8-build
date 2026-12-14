@@ -31,7 +31,7 @@ Done means the thing the user cares about has been seen to work in the real worl
 17. A rule that depends on someone remembering it has not been made yet. A rule moves from agent to machine as soon as its command can be written, and a finding that repeats becomes a check in the tool. [VER-4, VER-6, skills/verifier.md, skills/postmortem.md]
 18. The verifier trusts what Git and the tool show, never what an agent says it did. It reports what it observes and fixes nothing. [VER-1, skills/verifier.md]
 19. Code quality comes before features. With less time, ship less and ship it clean. [QLT-3, skills/code-quality.md]
-20. A test earns its place by catching a planted fault that no other test catches. Each surface has a cap on gating tests, and each gating test names a live clause. [TST-2, CHK-6, CORE-13, skills/testing.md]
+20. Each surface has a cap on gating tests, and each gating test names a live clause. [TST-2, CHK-6, skills/testing.md]
 21. A choice that teams will differ on is a setting with a default and a closed set of values. The tool enforces it. If a skill and a setting disagree, the setting wins. [SET-1, STORY-4, skills/settings.md]
 22. The process needs only Git. The system depends on Git features freely and on no host feature, with a static read-only page as the one exception. [ADR-3, DOC-1, README]
 23. The core holds no knowledge of any language. It reaches a language only through a pack. [CORE-7]

@@ -13,7 +13,6 @@ let nth j n = match j with `List l -> List.nth l n | _ -> `Null
 let inputs () : Site.inputs =
   let s = Result.get_ok (Schematic.of_string ~default_name:"x" schematic_text) in
   let stage = { Stage.name = "check"; gates = true; run = (fun _ -> Stage.pass "fine") } in
-  let fault module_id killed_by = { Faults.module_id; kind = "cmp"; line = 3; killed_by } in
   { Site.generated = "2026-01-01T00:00:00Z"; commit = Some "abc1234"; schematic = s; config = Schematic.no_config;
       board = [ Result.get_ok (Jx.parse {|{"id":"stock","module":"stock","status":"doing","owner":"Bram"}|}) ];
       events = [ ev {|{"kind":"claim","t":1.0,"agent":"Bram","card":"stock"}|}; ev {|{"kind":"test","t":2.0,"agent":"Bram","module":"stock","rc":0,"secs":0.4}|};
@@ -23,7 +22,6 @@ let inputs () : Site.inputs =
       trunk = [ { Git.sha = "a"; author = "Bram"; time = 10.; message = "" } ];
       clauses = Clause.of_commits [ ("a", "Clause: STK-1: one\nClause: STO-1: kept\nClause: STORY-1: a story\nClause: STK-2: gone\nSupersedes: STK-2") ];
       stages = [ Stage.run stage ];
-      faults = Some ([ "tests/stock/test_contract.py::test_a"; "tests/store/test_contract.py::test_b" ], [ fault "stock" [ "tests/stock/test_contract.py::test_a" ]; fault "stock" [] ]);
       trunk_builds = [ ev {|{"kind":"build","t":3.0,"commit":"c1","covered":4,"broke":false}|}; ev {|{"kind":"build","t":4.0,"commit":"c2","covered":6,"broke":true}|} ];
       last_trunk = None; flashed = [ "Mia"; "Bram" ]; stated = true; topology = ([], []) }
 
@@ -38,9 +36,7 @@ let module_tests inputs =
   let kept = nth (Jx.field (Site.data { inputs with board = inputs.board @ [ left ] }) "modules") 0 in
   check "SITE-41 a module whose cards are done and out of the drawing keeps its card, status and owner"
     (Jx.str kept "card" = "rows" && Jx.str kept "status" = "done" && Jx.str kept "owner" = "Mia");
-  check "a module lists its live clauses, its tests and its fault score"
-    (Jx.strings stock "clauses" = [ "STK-1" ] && Jx.strings stock "tests" = [ "tests/stock/test_contract.py::test_a" ]
-    && Jx.to_line (Jx.field stock "faults") = {|{"planted":2,"caught":1}|} && Jx.field store "faults" = `Null);
+  check "a module lists its live clauses" (Jx.strings stock "clauses" = [ "STK-1" ]);
   check "a module has its recorded test runs, and the events carry every one of them"
     (Jx.to_line (Jx.field stock "test_runs") = {|{"runs":1,"last_secs":0.4,"last_rc":0}|}
     && List.map (fun r -> Jx.str r "module") (Jx.list (at [ "events" ]) "test_runs") = [ "stock" ]);
@@ -89,9 +85,7 @@ let page_tests inputs =
     (List.map (fun c -> Jx.str c "id") (Jx.list (at [ "clauses" ]) "superseded") = [ "STK-2" ]
     && List.map (fun c -> Jx.str c "id") (Jx.list (at [ "clauses" ]) "stories") = [ "STORY-1" ]);
   check "the stages of this build are recorded" (Jx.str (nth (at [ "build"; "stages" ]) 0) "result" = "PASS" && Jx.bool (nth (at [ "build"; "stages" ]) 0) "gates");
-  check "fault results count idle tests" (Jx.int_opt (at [ "faults" ]) "planted" = Some 2 && Jx.strings (at [ "faults" ]) "idle_tests" = [ "tests/store/test_contract.py::test_b" ]);
   check "merges and breaks are summed over the recorded trunk builds" (Jx.int_opt (at [ "trunk" ]) "merges" = Some 10 && Jx.int_opt (at [ "trunk" ]) "breaks" = Some 1);
-  check "no fault results is null" (Jx.field (Site.data { inputs with faults = None }) "faults" = `Null);
   let js = Site.data_js d in
   check "data.js assigns the same value to window.P8_DATA"
     (String.sub js 0 17 = "window.P8_DATA = " && Jx.parse (String.sub js 17 (String.length js - 19)) = Ok d)

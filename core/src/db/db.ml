@@ -67,7 +67,6 @@ let path ~git_dir ~project =
   List.fold_left Filename.concat git_dir [ "p8"; "facts"; project ^ ".jsonl" ]
 
 let trunk_path ~git_dir ~project = List.fold_left Filename.concat git_dir [ "p8"; "facts"; project ^ ".trunk.json" ]
-let faults_path ~git_dir ~project = List.fold_left Filename.concat git_dir [ "p8"; "facts"; project ^ ".faults.json" ]
 
 let write file facts =
   Proc.mkdir_p (Filename.dirname file);
