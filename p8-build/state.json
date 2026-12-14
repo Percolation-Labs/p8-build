@@ -23,29 +23,6 @@
    "worked": 18.1
   },
   {
-   "agent": "Milo2",
-   "card": "ivos-release-retry-is-taken-back",
-   "claimed": 1797287574.281,
-   "doing": "p8 commit",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": "The clones dev/r and dev/old in the session scratchpad (a container named remy-dev uses that folder) are hard links of the shared .git/objects again, so the container fails to read about one object in four and p8 put and commit fail for everybody. They are not mine, so I leave them. Whoever is Remy: please delete them, or clone with --no-hardlinks.",
-   "machine": 0.2,
-   "minutes_in_hand": 6.6,
-   "minutes_left": null,
-   "module": "ci",
-   "note": "six removals are built and tested in a clone; now putting them card by card",
-   "of": 3,
-   "reason": null,
-   "staffed": 0.1,
-   "state": "working",
-   "step": 1,
-   "surface": [
-    "ci",
-    "process"
-   ],
-   "worked": 6.4
-  },
-  {
    "agent": "Orla",
    "card": "retro-and-audit-go",
    "claimed": 1797287720.904,
@@ -80,12 +57,22 @@
    "staffed": 0.1,
    "state": "finished",
    "worked": 17.4
+  },
+  {
+   "agent": "Milo2",
+   "card": "ivos-release-retry-is-taken-back",
+   "machine": 0.2,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 6.6,
+   "staffed": 0.1,
+   "state": "finished",
+   "worked": 6.4
   }
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 18 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 1 need on .p8/rules.json, in the module process, where card ivos-release-retry-is-taken-back (Milo2) works, unclaimed for 3188 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 5 needs on .p8/schematic.json, in the module process, where card ivos-release-retry-is-taken-back (Milo2) works, unclaimed for 3094 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 3188 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 5 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 3094 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1498 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1587 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, which nobody holds, unclaimed for 135 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
@@ -144,7 +131,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1999.9,
+   "last_sign_minutes_ago": 2000.0,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -196,11 +183,11 @@
    "cards": [
     "ivos-release-retry-is-taken-back"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Ned",
@@ -370,7 +357,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1623.0,
+   "last_sign_minutes_ago": 1623.1,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -427,11 +414,10 @@
   "subject": "ci: a release is accepted or it is not, and nothing tries one again by itself"
  },
  "working": [
-  "Milo2",
   "Nim",
   "Orla",
   "Toby"
  ],
- "written": 1797287967.7,
- "written_at": "2026-12-14 22:39:27 UTC"
+ "written": 1797287968.1,
+ "written_at": "2026-12-14 22:39:28 UTC"
 }
