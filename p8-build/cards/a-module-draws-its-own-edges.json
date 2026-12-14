@@ -1,9 +1,17 @@
 {
  "accept": "two agents on two cards each add an edge from their own module at the same time, and neither waits for process; p8 check reads one schematic",
+ "contract": [],
  "extended": [
   "tool-gitio",
   "tool-jurisdiction",
   "schematic"
+ ],
+ "files": [
+  "core/src/schematic/schematic.ml",
+  "core/src/schematic/schematic.mli",
+  "core/test/schematic/test_schematic.ml",
+  "tools/p8lib/gitio/__init__.py",
+  "tools/p8lib/jurisdiction/__init__.py"
  ],
  "id": "a-module-draws-its-own-edges",
  "module": "process",
