@@ -15,10 +15,12 @@ type inputs = {
   topology : Played.edge list * Played.thing list;
 }
 
-(* What the page needs out of the event log, read once for the whole site. Building the facts is a pass over the
-   events for every card on the board, and so is finding a card's last progress, so a site that reads either per
-   card costs cards times events. Both are read here once and every card looks its own up. *)
-type history = { fact : (string, Jx.t) Hashtbl.t; progress : (string, Git.event) Hashtbl.t; test_runs : Jx.t list }
+(* When a card was first claimed and last closed, and the commits recorded for it. *)
+type times = { claimed : float option; closed : float option; commits : int }
+
+(* What the page needs out of the event log, read once for the whole site: a pass over the events for every card
+   would cost cards times events. Every card looks its own up. *)
+type history = { times : (string, times) Hashtbl.t; progress : (string, Git.event) Hashtbl.t }
 
 let ( let* ) = Result.bind
 let signal_branch = "p8-now"
@@ -26,15 +28,21 @@ let str s = `String s
 let strs l = `List (List.map str l)
 let opt_str = function Some s -> `String s | None -> `Null
 let count p l = List.length (List.filter p l)
-let facts_of kind facts = List.filter (fun f -> Jx.str_opt f "fact" = Some kind) facts
+let opt_num = function Some f -> `Float f | None -> `Null
 
 let history_of (events : Git.event list) =
-  let all = Db.facts ~trunk:[] ~events () in
-  let fact = Hashtbl.create 64 and progress = Hashtbl.create 64 in
-  let put tbl id v = match id with Some id -> Hashtbl.replace tbl id v | None -> () in
-  List.iter (fun f -> put fact (Jx.str_opt f "card") f) (facts_of "card" all);
-  List.iter (fun (e : Git.event) -> if e.kind = Git.Progress then put progress e.card e) events;
-  { fact; progress; test_runs = facts_of "test_run" all }
+  let times = Hashtbl.create 64 and progress = Hashtbl.create 64 in
+  let see card (e : Git.event) =
+    let was = Option.value (Hashtbl.find_opt times card) ~default:{ claimed = None; closed = None; commits = 0 } in
+    match e.kind with
+    | Git.Claim -> if was.claimed = None then Hashtbl.replace times card { was with claimed = Some e.t }
+    | Git.Done -> Hashtbl.replace times card { was with closed = Some e.t }
+    | Git.Commit -> Hashtbl.replace times card { was with commits = was.commits + 1 }
+    | Git.Progress -> Hashtbl.replace progress card e
+    | _ -> ()
+  in
+  List.iter (fun (e : Git.event) -> Option.iter (fun card -> see card e) e.card) events;
+  { times; progress }
 
 let clause_json (c : Clause.t) = `Assoc [ ("id", str c.id); ("text", str c.text); ("commit", str c.commit) ]
 
@@ -88,13 +96,15 @@ let board_only i =
 (* A card, drawn in the schematic or opened on the board, with its state from the board and its times from the event log. *)
 let card_json i h (c : Schematic.card) =
   let on_board = List.find_opt (fun b -> Jx.str_opt b "id" = Some c.card_id) i.board in
-  let fact = Hashtbl.find_opt h.fact c.card_id in
+  let times = Hashtbl.find_opt h.times c.card_id in
+  let claimed = Option.bind times (fun x -> x.claimed) and closed = Option.bind times (fun x -> x.closed) in
+  let secs = match (claimed, closed) with Some a, Some b -> Some (Float.round ((b -. a) *. 1000.) /. 1000.) | _ -> None in
   let from src key = match src with Some j -> Jx.field j key | None -> `Null in
   `Assoc
     [ ("id", str c.card_id); ("module", str c.module_id); ("title", str c.title); ("box", strs c.box); ("surface", surface_json i.schematic c on_board);
       ("status", str (match on_board with Some b -> Jx.str ~default:"open" b "status" | None -> "open"));
-      ("owner", from on_board "owner"); ("claimed", from fact "claimed"); ("done", from fact "done");
-      ("secs", from fact "secs"); ("commits", match fact with Some f -> Jx.field f "commits" | None -> `Int 0);
+      ("owner", from on_board "owner"); ("claimed", opt_num claimed); ("done", opt_num closed);
+      ("secs", opt_num secs); ("commits", `Int (Option.fold ~none:0 ~some:(fun x -> x.commits) times));
       ("progress", progress_json h c.card_id) ]
 
 let test_runs_json i module_id =
@@ -126,13 +136,17 @@ let agents_json i =
   in
   `List (List.map agent (List.sort_uniq compare named))
 
-let events_json i h =
+let events_json i =
+  let test_run (e : Git.event) =
+    let run key = (key, Jx.field e.json key) in
+    if e.kind = Git.Test then Some (`Assoc (("t", `Float e.t) :: List.map run [ "agent"; "module"; "rc"; "secs" ])) else None
+  in
   let name (e : Git.event) = Git.kind_name e.kind in
   let kinds = List.sort_uniq compare (List.map name i.events) in
   let by_kind = List.map (fun k -> (k, `Int (count (fun e -> name e = k) i.events))) kinds in
   `Assoc
     [ ("count", `Int (List.length i.events)); ("by_kind", `Assoc by_kind);
-      ("test_runs", `List h.test_runs) ]
+      ("test_runs", `List (List.filter_map test_run i.events)) ]
 
 let stage_json (r : Stage.report) =
   let detail = if r.outcome.status = Stage.Fail then List.filteri (fun n _ -> n < 50) r.outcome.detail else [] in
@@ -165,7 +179,7 @@ let data i =
       ("project", `Assoc [ ("name", str s.name); ("package", str s.package); ("about", str s.about); ("status", str s.status); ("tiers", strs s.tiers) ]);
       ("modules", `List (List.map (module_json i h known) s.modules));
       ("arrows", `List (List.map (fun (a, b) -> `Assoc [ ("from", str a); ("to", str b) ]) s.arrows));
-      ("cards", `List (List.map (card_json i h) (s.cards @ board_only i))); ("agents", agents_json i); ("events", events_json i h);
+      ("cards", `List (List.map (card_json i h) (s.cards @ board_only i))); ("agents", agents_json i); ("events", events_json i);
       ("clauses", clauses_json s i.clauses); ("settings", i.config.raw_config);
       ("build", `Assoc [ ("stages", `List (List.map stage_json i.stages)) ]); ("trunk", trunk_json i); ("signal", signal_json i);
       ("state", state_json i); ("motifs", motifs_json i); ("edges", Played.json i.topology) ]
@@ -240,7 +254,7 @@ let inputs_of (p : Project.t) earlier =
   let* stated = stated p.root ~project:name in
   Ok
     { generated = now_utc (); commit; schematic = p.schematic; config = p.config; board; events; trunk;
-      clauses; stages = earlier; trunk_builds; last_trunk = kept (Db.trunk_path ~git_dir:p.git_dir ~project:name); flashed; stated; topology }
+      clauses; stages = earlier; trunk_builds; last_trunk = kept (Trunk.path ~git_dir:p.git_dir ~project:name); flashed; stated; topology }
 
 let stage (c : Registry.context) earlier =
   let p = c.project in
@@ -254,7 +268,7 @@ let stage (c : Registry.context) earlier =
 (* The site shows what every other stage found, so it follows them all. *)
 let () =
   Registry.register
-    { name = "site"; after = [ "check"; "test"; "trunk"; "book"; "db" ];
+    { name = "site"; after = [ "check"; "test"; "trunk"; "book" ];
       summary = "write a static, read-only view of the project: data.json, data.js and index.html";
       options = [ ("site-dir", "DIR", "write the site here (default: <project>/.p8/site)") ]; flags = []; opt_in = false; raw = None;
       make = (fun c -> { Stage.name = "site"; gates = false; run = stage c }) }

@@ -59,6 +59,15 @@ let card_tests inputs =
     (Jx.to_line (Jx.field (nth (at [ "cards" ]) 0) "progress") = {|{"t":3.5,"agent":"Bram","card":"stock","step":2,"of":3,"note":"tables"}|}
     && Jx.to_line (Jx.field (List.nth (Jx.list (Site.data { inputs with board = inputs.board @ [ Result.get_ok (Jx.parse {|{"id":"needs-store","module":"store","status":"open"}|}) ] }) "cards") 1) "progress")
        = {|{"t":4.5,"agent":"Mia","card":"needs-store","step":1,"of":2,"note":"elsewhere"}|});
+  let worked = List.map ev
+    [ {|{"kind":"claim","t":1.0,"agent":"Ana","card":"stock"}|}; {|{"kind":"claim","t":2.0,"agent":"Bo","card":"two"}|};
+      {|{"kind":"commit","t":3.0,"agent":"Bo","card":"two"}|}; {|{"kind":"commit","t":4.0,"agent":"Ana","card":"stock"}|};
+      {|{"kind":"done","t":5.0,"agent":"Bo","card":"two"}|} ] in
+  let two = Result.get_ok (Jx.parse {|{"id":"two","module":"store","status":"done"}|}) in
+  check "SITE-46 interleaved cards keep their own claims, commits and finishes"
+    (List.map (fun c -> Jx.to_line (`List (List.map (Jx.field c) [ "claimed"; "done"; "secs"; "commits" ])))
+       (Jx.list (Site.data { inputs with board = inputs.board @ [ two ]; events = worked }) "cards")
+    = [ "[1.0,null,null,1]"; "[2.0,5.0,3.0,1]" ]);
   check "a card that names no surface works on its own module" (Jx.strings (nth (at [ "cards" ]) 0) "surface" = [ "stock" ]);
   let wide = Result.get_ok (Schematic.of_string ~default_name:"x" {|{"name":"w","package":"w","modules":[{"id":"a","name":"A","layer":"domain","prefix":"A"},{"id":"b","name":"B","layer":"domain","prefix":"B"}],"arrows":[],"cards":[{"id":"c","module":"a","title":"t","surface":["a","b"]}]}|}) in
   check "a card carries the surface the schematic names for it"
@@ -85,7 +94,7 @@ let page_tests inputs =
     (List.map (fun c -> Jx.str c "id") (Jx.list (at [ "clauses" ]) "superseded") = [ "STK-2" ]
     && List.map (fun c -> Jx.str c "id") (Jx.list (at [ "clauses" ]) "stories") = [ "STORY-1" ]);
   check "the stages of this build are recorded" (Jx.str (nth (at [ "build"; "stages" ]) 0) "result" = "PASS" && Jx.bool (nth (at [ "build"; "stages" ]) 0) "gates");
-  check "merges and breaks are summed over the recorded trunk builds" (Jx.int_opt (at [ "trunk" ]) "merges" = Some 10 && Jx.int_opt (at [ "trunk" ]) "breaks" = Some 1);
+  check "SITE-47 merges and breaks are summed over the recorded trunk builds" (Jx.int_opt (at [ "trunk" ]) "merges" = Some 10 && Jx.int_opt (at [ "trunk" ]) "breaks" = Some 1);
   let js = Site.data_js d in
   check "data.js assigns the same value to window.P8_DATA"
     (String.sub js 0 17 = "window.P8_DATA = " && Jx.parse (String.sub js 17 (String.length js - 19)) = Ok d)

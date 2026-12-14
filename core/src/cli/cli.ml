@@ -110,7 +110,7 @@ let gate (c : command) project =
   if Stage.gate_failed reports = [] then 0 else 1
 
 let mark project =
-  let file = Db.trunk_path ~git_dir:project.Project.git_dir ~project:project.schematic.name in
+  let file = Trunk.path ~git_dir:project.Project.git_dir ~project:project.schematic.name in
   let event = if Sys.file_exists file then Jx.parse (Proc.read_file file) else Error "no build has run here yet. Run p8b build first." in
   match Result.bind event (Trunk.mark project) with
   | Ok said -> print_endline said; 0

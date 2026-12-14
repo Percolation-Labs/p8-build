@@ -57,3 +57,6 @@ val mark : Project.t -> Jx.t -> (string, string) Stdlib.result
 (** Record a build in Git: add its event as one commit on the branch [p8-builds], and move [p8-good] to the
     built commit when the build did not break. Refuses an event whose commit is not the head. Pushes nothing.
     An error, with nothing written, when Git cannot read the head or [p8-builds]. *)
+
+val path : git_dir:string -> project:string -> string
+(** [<git dir>/p8/facts/<project>.trunk.json], what the trunk stage found in the latest build here. *)

@@ -27,7 +27,6 @@ From inside a project, which is any folder at or below one that holds `.p8/schem
     test    PASS    0.52s    0.49c  gates    34 passed, 0 failed, 0 skipped
     trunk   PASS    0.01s    0.01c  reports  clean. No p8-good branch yet
     book    PASS    0.07s    0.07c  reports  6 chapters in .../examples/shop/.p8/book
-    db      PASS    0.05s    0.04c  reports  99 facts in .../.git/p8/facts/shop.jsonl
     site    PASS    0.11s    0.10c  reports  3 files in .../examples/shop/.p8/site
     build shop PASS in 0.85s clock, 0.82s cpu
 
@@ -35,7 +34,7 @@ Each stage gives two times: the seconds on the clock, and after them, marked `c`
 
 Every stage runs even when an earlier one fails, so one build shows everything that is wrong. The exit code is 0 when every gating stage passed, 1 when one failed, 2 when the command could not start. A failed stage prints its details under its line.
 
-Each stage also runs alone: `p8b check`, `p8b test`, `p8b trunk`, `p8b book`, `p8b db`, `p8b site`. Three more commands are not stages: `p8b gate` runs only the gating stages, `p8b mark` records a build of the trunk in Git, and `p8b watch` waits for messages. Options: `--project DIR`, `--pack NAME`, `--book-dir DIR`, `--site-dir DIR`, and `--print` for `book`. `p8b --help` lists them, and so does `--help` after any command, as in `p8b build --help`. The stage commands and every option except `--project` are read from the stages themselves, so the help is always the list of what is built in.
+Each stage also runs alone: `p8b check`, `p8b test`, `p8b trunk`, `p8b book`, `p8b site`. Three more commands are not stages: `p8b gate` runs only the gating stages, `p8b mark` records a build of the trunk in Git, and `p8b watch` waits for messages. Options: `--project DIR`, `--pack NAME`, `--book-dir DIR`, `--site-dir DIR`, and `--print` for `book`. `p8b --help` lists them, and so does `--help` after any command, as in `p8b build --help`. The stage commands and every option except `--project` are read from the stages themselves, so the help is always the list of what is built in.
 
 `P8_OFFLINE=1` is read by the Python tool under the pack. It stops that tool from talking to origin. A build by the core never uses the network. `p8b watch` does, and with `P8_OFFLINE` set it watches the board of this clone alone.
 
@@ -60,7 +59,6 @@ A message on Heliograph is a commit on `p8-board`, so it can be written from any
 | `test` | yes | pack | Runs the project's tests. |
 | `trunk` | no | core | Counts the merges since the last clean trunk and, when a gate has failed, traces the break to a commit, a card and an agent. |
 | `book` | no | core | Regenerates the book from Git history into `<project>/.p8/book/`: an index, the founding (`01-founding.md`: the brief as `README.md` stood at the founding, who accepted it and in what words, and the decisions made up to there, or a note that there is no recorded founding), then, as `02` to `05`, the schematic, the live clauses grouped by prefix, the acceptance stories (clauses whose id starts with `STORY` or `ACC`) and the decisions, read from the `Decision:` blocks of commit messages. A repository can hold several projects in one history. The book of one holds only its own clauses: a clause belongs to the project whose schematic lists its prefix, else to the project that holds the files its commit touched, else to the root project. The Decisions chapter is the same in every book of a repository, because a decision names no project. |
-| `db` | no | core | Rebuilds the facts file from Git history. |
 | `scenarios` | yes | core runs the tool | Scripted agents, each on its own clone of a shared bare origin, against the real `p8` and `p8b`: the catalogue in `core/scenarios/`. A broken invariant fails it; every other figure is a measurement. Skipped in a project with no catalogue. See below. |
 | `site` | no | core | Writes a static, read-only view of the project into `<project>/.p8/site/`: one data file and one page that draws it. Served from its site, the page also follows the agents' progress live. |
 
@@ -97,16 +95,6 @@ That is all. `p8b <name>` now runs it, `p8b build` runs it in its place, and `p8
 A scenario file names the scratch project's modules and cards, each agent's steps with their times (claim, open and write, insert, put, commit, land, done, step, hand-back, stop, kill mid-put or mid-commit, offline, rebase-trunk) and what is expected at the end. Each scenario runs in a process and a world of its own. The run keeps a virtual now in the file `P8_CLOCK` names and jumps over idle time, so a 25-minute lease costs no seconds; `p8` and `p8b` read the time only through that seam (`Clock.now`, `gitio.now`).
 
 Each scenario's metrics go to `<git dir>/p8/scenarios/<id>.json`: per agent the time from its first step to landing, the time blocked and on whom, time idle, refusals, failures with their first line, landed commits, board writes with the rounds of fetch and push they took; per scenario escapes and the time to the first named failure, orphaned files, lost work, live leases taken, real and processor seconds. Five invariants fail the stage: one holder of a file or contract, every trunk commit recorded (matched by patch id), no lost work, no stolen live lease, no stale decision. `--break NAME` breaks one on purpose after the run, and the stage then passes only if that invariant is reported.
-
-### The facts file
-
-The database is one plain file of JSON lines in v0: `<git dir>/p8/facts/<project>.jsonl`. It is written whole on every build and never edited in place, so it can be deleted at any time. A real database can replace it later without changing where the facts come from. The facts:
-
-- `agent`: one for each commit author on the trunk, with the number of commits and the first and last commit time.
-- `card`: one for each card on the board, with who claimed it, when it was claimed and closed, the seconds between, and the number of commits.
-- `test_run`: one for each test run recorded on the board, with module, exit code and seconds.
-- `check_run`: one for each schematic check recorded on the board, with the number of problems.
-- `trunk_build`: one for each build of the trunk recorded on `p8-builds`, with the merges it covered, whether it broke, and the first bad commit, card and agent.
 
 ### The site
 
@@ -166,7 +154,7 @@ The fields of the data:
 | `signal` | what the page needs to follow progress: `branch` (`p8-now`), `project`, the folder on that branch, and `agents`, those with a file there when the site was built. The page asks for no other file |
 | `state` | where the page reads the live state: `branch` (`p8-board`), `project`, the folder on that branch, and `written`, whether `state.json` was there when the site was built. The page asks for it only then |
 
-To serve the site, copy the folder to any static host. Nothing in it depends on GitHub: on another host, live progress is turned on with `?signal=`. A team that wants it on GitHub Pages adds two steps to its own workflow after the build: `actions/upload-pages-artifact` with `path: <project>/.p8/site`, and `actions/deploy-pages` in a job with `pages: write` and `id-token: write`. This repository's workflow does not deploy it. It uploads the folder as a build artifact with the book and the facts.
+To serve the site, copy the folder to any static host. Nothing in it depends on GitHub: on another host, live progress is turned on with `?signal=`. A team that wants it on GitHub Pages adds two steps to its own workflow after the build: `actions/upload-pages-artifact` with `path: <project>/.p8/site`, and `actions/deploy-pages` in a job with `pages: write` and `id-token: write`. This repository's workflow does not deploy it. It uploads the folder as a build artifact with the book and what the trunk stage found.
 
 ## The one build of the trunk
 
@@ -187,7 +175,7 @@ The bisect is done in the core, not by `tools/p8.py find-break` through the pack
 
 `p8b mark` records the last build of this checkout: it adds the commit on `p8-builds` and, when the build was clean, moves `p8-good` to the built commit. It pushes nothing. Only the central build runs it, through `core/ci/publish.sh`, which also pushes the two branches. A developer's passing build does not say the trunk is good.
 
-Merges per break is read off the records. `p8b db` writes one `trunk_build` fact for each commit on `p8-builds`, and the site data holds them under `trunk` with the totals `merges` and `breaks` and with `last`, what this build found.
+Merges per break is read off the records. The site data holds one entry for each commit on `p8-builds` under `trunk` with the totals `merges` and `breaks` and with `last`, what this build found.
 
 What the trace cannot see: the builder is held still while the project's history is searched. A break caused by a change to `core/` or `tools/` is reported against the project commit where the gates first fail, or not found.
 
@@ -199,11 +187,11 @@ What the trace cannot see: the builder is held still while the project's history
 2. Runs `core/ci/setup.sh`, the script a developer runs. It installs OCaml, dune and pytest from the system's package manager when they are missing, builds `p8b`, runs the core's tests, makes sure the `p8-board` branch exists locally, and puts `p8b` on the path. No compiler is built on the runner.
 3. Runs `p8b build` in `examples/shop` with `P8_OFFLINE=1`. This is the command a developer runs.
 4. Runs `core/ci/publish.sh`, also when the build failed: `p8b mark`, then a push of `p8-builds` and `p8-good`.
-5. Uploads the book, the facts and the site as build artifacts.
+5. Uploads the book, what the trunk stage found and the site as build artifacts.
 
 What differs from a local run is installation and step 4. The stage table is printed in the job log because `p8b` prints it everywhere. It also appears in the job summary because `p8b` appends the same table as Markdown to the file named by `GITHUB_STEP_SUMMARY` whenever that variable is set. Set it on a laptop and the same file is written.
 
-Verified on a laptop, in a temporary repository with a bare repository as its origin: a clean build moves `p8-good` and pushes it, a trunk with one breaking commit among harmless ones is traced to that commit with its card and agent, the record lands on `p8-builds`, and the next build reads it into the facts and the site. First exercised on GitHub: the push trigger with its ignored paths, the concurrency group, the checkout of `main`, the push of the two branches with the runner's token, and the artifact upload.
+Verified on a laptop, in a temporary repository with a bare repository as its origin: a clean build moves `p8-good` and pushes it, a trunk with one breaking commit among harmless ones is traced to that commit with its card and agent, the record lands on `p8-builds`, and the next build reads it into the site. First exercised on GitHub: the push trigger with its ignored paths, the concurrency group, the checkout of `main`, the push of the two branches with the runner's token, and the artifact upload.
 
 ## Layout
 
@@ -226,7 +214,6 @@ Verified on a laptop, in a temporary repository with a bare repository as its or
         test/             the test stage
         trunk/            merges since the last clean trunk, the trace of a break, the record of a build, and the trunk stage
         book/             the chapters (pure), writing them, and the book stage
-        db/               the facts (pure), writing them, and the db stage
         site/             the data of the site (pure), writing it, the site stage, and the rule that compiles the page in
         cli/              arguments read against the registry, build, job summary
       test/               one folder for each module that has tests, each with its own dune file
@@ -246,7 +233,7 @@ Real, in OCaml:
 - Finding the project, reading the schematic and the settings, refusing a schematic whose arrows or cards name a module that is not drawn.
 - Reading clauses from `git log` with supersession. The rules match `tools/p8.py`.
 - Reading board events from the `p8-board` branch. The core only reads the board. The branches it writes are `p8-builds` and `p8-good`, and only through `p8b mark`. It uses the local branch, or `origin/p8-board` when there is no local one.
-- `book`, `db`, `site` and `trunk`, with the trace by bisect.
+- `book`, `site` and `trunk`, with the trace by bisect.
 - Running stages, timing them, gating, the exit code and the job summary.
 - The check. The core lists the project's files from Git and reads their lines and the OCaml sources itself. For every other language a pack reports plain facts about the files it is given, through its `facts` verb: imports, tests, functions, string literals and environment variables. `Contract` judges all of it against the schematic and the settings, so every rule is written once for every language. What holds when a project sets nothing: six gating tests for a module, counted over every test file in its homes; 300 lines for any text file, except the kinds `json` and `lock`; 40 lines and 10 branches for a function; typed parameters and returns. `p8b check --plain` prints one line for each problem and nothing else, which is what `p8 check` passes on, and `--caps-in DIR --only PATHS` judges the caps alone, on files that are not shared yet.
 
@@ -259,4 +246,3 @@ Thin, to be replaced:
 Not here:
 
 - Board writes of any kind: claims, commits, sync. They stay in `tools/p8.py`.
-- Test timings in the facts come from board events only. `p8b test` does not record its own run.
