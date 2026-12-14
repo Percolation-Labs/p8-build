@@ -2179,11 +2179,12 @@
    "accept": "The board's refused claims give a ranked list of hot files by total waiting time, shown by p8 status. A file past flow.hot_file_lines lines, or one that more than flow.hot_file_cards cards touched in seven days, gets a warning on commit naming the split to make. Derived files (state.json, generated types) are never leased; they are rebuilt from source. Carried out on today's board history: the list names the schematic, settings and the build workflow, with their real waiting times."
   },
   {
-   "id": "release-0-0-16",
-   "module": "ci",
-   "title": "the version is 0.0.16: messages of many lines arrive, a quiet holder is stopped and a waiter is woken",
+   "id": "sleep-is-not-silence",
+   "module": "tool-claim",
+   "title": "the time a machine sleeps is not silence of the agents on it, so no lease runs out overnight to whoever asks first after the wake",
    "surface": [
-    "ci"
+    "tool-claim",
+    "skills"
    ]
   }
  ]
