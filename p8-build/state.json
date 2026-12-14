@@ -39,7 +39,7 @@
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/rules.json, in the module process, where card a-done-card-names-its-undelivered-commit (Dov) works, unclaimed for 3041 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 6 needs on .p8/schematic.json, leased by Dov on card a-done-card-names-its-undelivered-commit, unclaimed for 2946 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia, Wren. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 6 needs on .p8/schematic.json, in the module process, where card a-done-card-names-its-undelivered-commit (Dov) works, unclaimed for 2946 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia, Wren. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1350 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/git/git.ml, in the module git, which nobody holds, unclaimed for 32 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/src/git/git.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1439 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
@@ -89,7 +89,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1828.1,
+   "last_sign_minutes_ago": 1828.2,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -152,7 +152,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1878.8,
+   "last_sign_minutes_ago": 1878.9,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -215,7 +215,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1854.9,
+   "last_sign_minutes_ago": 1855.0,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -353,12 +353,12 @@
    "passed": true,
    "t": 1797278945.775593
   },
-  "commit": "f41f0e0b557dc3fd17e7d8de14b77bb6a1f51ea9",
-  "subject": "card: p8 status and p8 board name each card that is done while origin's trunk holds no commit of it"
+  "commit": "f1614e16e62da40b539170ee228bacedfeb7587d",
+  "subject": "tool-claim: a done card whose commit never reached origin's trunk is a fault line"
  },
  "working": [
   "Dov"
  ],
- "written": 1797279112.0,
+ "written": 1797279112.8,
  "written_at": "2026-12-14 20:11:52 UTC"
 }
