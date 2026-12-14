@@ -2,6 +2,8 @@
  "accept": "In a story with two clones and an origin, p8 follow on a local commit the trunk disagrees with lays that commit out on the trunk in a space of its own and names one next command, p8 follow --resolved. The replayed commit carries the resolution with its author, time and trailers, and is verified before main moves. A commit the trunk already holds in another form is recognised, named and passed over. Main as it was is kept on a named local ref. Another agent of the clone is told who resolves and what still works. The story fails without the change.",
  "contract": [],
  "files": [
+  "tests/tool-delivery/test_delivery_trace_story.py",
+  "tests/tool-delivery/test_following_story.py",
   "tools/p8lib/delivery/following.py",
   "tools/p8lib/delivery/replays.py",
   "tools/p8lib/delivery/resolving.py"
