@@ -4,7 +4,7 @@
    "agent": "Esk",
    "card": "the-tool-judges-its-own-modules",
    "machine": 2.7,
-   "minutes_ago": 2.8,
+   "minutes_ago": 2.9,
    "minutes_in_hand": 21.7,
    "staffed": 2884.3,
    "state": "finished",
@@ -48,7 +48,6 @@
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 2941 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, which nobody holds, unclaimed for 1584 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, which nobody holds, unclaimed for 1397 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, which nobody holds, unclaimed for 1395 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, which nobody holds, unclaimed for 1604 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, which nobody holds, unclaimed for 1549 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 2846 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
@@ -63,7 +62,7 @@
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 2937 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 42,
+  "count": 41,
   "oldest_minutes": 3028.3
  },
  "open_unheld": [
@@ -91,7 +90,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1815.2,
+   "last_sign_minutes_ago": 1815.3,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -115,7 +114,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1839.4,
+   "last_sign_minutes_ago": 1839.5,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -128,7 +127,7 @@
    "cards": [
     "the-tool-judges-its-own-modules"
    ],
-   "last_sign_minutes_ago": 2.6,
+   "last_sign_minutes_ago": 2.7,
    "reason": null,
    "role": null,
    "started": null,
@@ -154,7 +153,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1865.9,
+   "last_sign_minutes_ago": 1866.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -217,7 +216,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1842.0,
+   "last_sign_minutes_ago": 1842.1,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -254,7 +253,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1326.5,
+   "last_sign_minutes_ago": 1326.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -291,7 +290,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": -0.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -302,7 +301,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1462.5,
+   "last_sign_minutes_ago": 1462.6,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -328,7 +327,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1776.9,
+   "last_sign_minutes_ago": 1777.0,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -374,6 +373,6 @@
  "working": [
   "Toby"
  ],
- "written": 1797278337.6,
- "written_at": "2026-12-14 19:58:57 UTC"
+ "written": 1797278340.0,
+ "written_at": "2026-12-14 19:59:00 UTC"
 }
