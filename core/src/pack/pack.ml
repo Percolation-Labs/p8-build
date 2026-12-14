@@ -65,11 +65,12 @@ let choose ?name packs ~source_dir =
         ~none:(Printf.sprintf "no installed language pack recognises the files under %s" source_dir)
         (List.find_opt (fun p -> has_extension p.extensions source_dir) packs)
 
-let request ~verb ~root ~repo (s : Schematic.t) (c : Schematic.config) =
+let request ?files ~verb ~root ~repo (s : Schematic.t) (c : Schematic.config) =
+  let files = match files with None -> [] | Some paths -> [ ("files", `List (List.map (fun p -> `String p) paths)) ] in
   `Assoc
-    [ ("protocol", `Int protocol); ("verb", `String verb);
+    ([ ("protocol", `Int protocol); ("verb", `String verb);
       ("project", `Assoc [ ("name", `String s.name); ("root", `String root); ("repo", `String repo); ("package", `String s.package) ]);
-      ("schematic", s.raw); ("config", c.raw_config) ]
+      ("schematic", s.raw); ("config", c.raw_config) ] @ files)
 
 (* A pack answers with JSON on its output stream, and one that ended badly may have answered all the same, so what
    it printed is read here whichever way it ended. *)

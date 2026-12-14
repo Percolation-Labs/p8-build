@@ -3,16 +3,13 @@
 
 Called as `pack.py <verb>` with one JSON request on standard input. Answers with one JSON object on
 standard output.
-  facts   -> read here, with ast. Facts only: the core judges them (Contract.judge)
-  check   -> tools/p8.py check. Retired: kept until the check stage calls Contract.check
+  facts   -> what is true of the Python files it is given, read with ast. It judges nothing
   test    -> pytest
 """
 import ast, json, os, re, subprocess, sys, time
 
 PROTOCOL = 1
-VERBS = ["describe", "facts", "check", "test"]
-HERE = os.path.dirname(os.path.abspath(__file__))
-TOOLS = os.environ.get("P8_TOOLS") or os.path.normpath(os.path.join(HERE, "..", "..", "..", "tools"))
+VERBS = ["describe", "facts", "test"]
 
 
 def run(args: list[str], cwd: str) -> subprocess.CompletedProcess:
@@ -20,164 +17,96 @@ def run(args: list[str], cwd: str) -> subprocess.CompletedProcess:
     return subprocess.run(args, cwd=cwd, capture_output=True, text=True, env=env)
 
 
-def tool(name: str) -> str:
-    path = os.path.join(TOOLS, name)
-    if not os.path.exists(path):
-        raise RuntimeError("cannot find %s. Set P8_TOOLS to the folder that holds it." % path)
-    return path
-
-
 def describe(req: dict) -> dict:
     return {"ok": True, "pack": "python", "protocol": PROTOCOL, "verbs": VERBS}
 
 
-def check(req: dict) -> dict:
-    r = run([sys.executable, tool("p8.py"), "check"], req["project"]["root"])
-    lines = [l for l in r.stdout.splitlines() if l.strip()]
-    if r.returncode == 0:
-        return {"ok": True, "problems": []}
-    if r.returncode != 1 or not lines:
-        raise RuntimeError("p8.py check ended with code %d: %s" % (r.returncode, (r.stderr.strip() or r.stdout.strip())[-400:]))
-    problems = []
-    for l in lines:
-        where, _, what = l.partition(": ")
-        problems.append({"where": where, "what": what, "message": l})
-    return {"ok": False, "problems": problems}
-
-
 BRANCHES = (ast.If, ast.For, ast.While, ast.Try, ast.With, ast.BoolOp, ast.IfExp, ast.ExceptHandler, ast.comprehension)
+FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
 FunctionNode = ast.FunctionDef | ast.AsyncFunctionDef
 
 
-def source_files(root: str, package: str) -> list[str]:
-    """Every .py file under the package, relative to the project root, sorted."""
-    found = []
-    for dirpath, _, names in os.walk(os.path.join(root, package)):
-        found += [os.path.relpath(os.path.join(dirpath, n), root).replace(os.sep, "/") for n in names if n.endswith(".py")]
-    return sorted(found)
+def named_path(root: str, package: str, name: str) -> str | None:
+    """The file of the project a dotted import names, or the folder when it names one, or None for an import from
+    outside. A name is read from the project root when it begins with the package, and from the package folder when it
+    begins with something the package holds, as a tool does whose own code sits there."""
+    head, path = name.split(".")[0], name.replace(".", "/")
+    if head != package:
+        inside = os.path.join(root, package, head)
+        if not (os.path.isdir(inside) or os.path.isfile(inside + ".py")):
+            return None
+        path = package + "/" + path
+    return path + ".py" if path.endswith("/interface") or os.path.isfile(os.path.join(root, path + ".py")) else path
 
 
-def imported_names(tree: ast.Module) -> list[str]:
-    """Absolute imports in the order of the source. A relative import names no module the schematic draws."""
+def imports(tree: ast.Module, root: str, package: str) -> list[dict[str, object]]:
+    """The absolute imports in the order of the source. A relative import names no module the schematic draws."""
     found: list[tuple[int, int, str]] = []
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             found += [(node.lineno, node.col_offset, n.name) for n in node.names]
         elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
             found.append((node.lineno, node.col_offset, node.module))
-    return [name for _, _, name in sorted(found, key=lambda f: f[:2])]
+    return [{"name": name, "path": named_path(root, package, name), "fake": name.split(".")[0] == "fakes"}
+            for _, _, name in sorted(found, key=lambda f: f[:2])]
 
 
-def function_fact(path: str, f: FunctionNode) -> dict[str, object]:
+def function(f: FunctionNode) -> dict[str, object]:
     a = f.args
     params = a.posonlyargs + a.args + a.kwonlyargs + [x for x in (a.vararg, a.kwarg) if x]
-    return {"file": path, "line": f.lineno, "name": f.name,
+    return {"line": f.lineno, "name": f.name,
             "untyped": [x.arg for x in params if x.annotation is None and x.arg not in ("self", "cls")],
             "return_typed": f.returns is not None,
             "lines": (f.end_lineno or f.lineno) - f.lineno + 1,
             "branches": sum(isinstance(n, BRANCHES) for n in ast.walk(f))}
 
 
-def file_facts(root: str, path: str, s: dict) -> tuple[dict[str, object], list[dict[str, object]]]:
-    """One file: what it is and imports, and its functions in the order of the source. The module of the file and
-    the module each import lands in are asked of the tool, which reads them from the schematic's file ownership, so
-    the two checks cannot resolve one import two ways. The tool is imported here and not at the top of the pack,
-    because it reads its project from the working directory, which judged() sets."""
-    from p8lib.check.arrows import import_fact, module_of
-    fact: dict[str, object] = {"path": path, "module": module_of(path, s), "imports": [], "unparsed": None}
-    try:
-        with open(os.path.join(root, path)) as f:
-            tree = ast.parse(f.read())
-    except SyntaxError as e:
-        return {**fact, "unparsed": e.msg}, []
-    fact["imports"] = [import_fact(name, s) for name in imported_names(tree)]
-    functions = [n for n in ast.walk(tree) if isinstance(n, FunctionNode)]
-    return fact, [function_fact(path, f) for f in sorted(functions, key=lambda f: (f.lineno, f.col_offset))]
-
-
-def judged(root: str) -> dict[str, list[str]]:
-    """The files the tool's own check judges, relative to the project root, sorted: `paths` for jurisdiction and
-    `own`, the ones that are this project's files on disk, for the caps. They are asked of the tool, so `p8b check`
-    and `p8 check` can never judge different files. The tool is imported here and not started as a second
-    program: it finds its project from the working directory, and the pack answers one request and ends."""
-    os.chdir(root)
-    sys.path.insert(0, TOOLS)
-    try:
-        from p8lib.check import own_files
-        from p8lib.jurisdiction import tracked
-        paths = tracked()
-        return {"paths": sorted(paths), "own": sorted(own_files(paths))}
-    except (ImportError, OSError, subprocess.CalledProcessError, SystemExit) as e:
-        raise RuntimeError("the tool could not say which files its check judges: %s" % e)
-
-
-def tests_in(root: str, path: str) -> int:
-    """How many tests one file holds: its top-level test functions and the test methods of its test classes."""
-    try:
-        with open(os.path.join(root, path)) as f:
-            body = ast.parse(f.read()).body
-    except SyntaxError:
+def tests(path: str, tree: ast.Module) -> int:
+    """How many tests pytest finds in a file: none when its name is not one pytest collects, and otherwise its
+    top-level test functions and the test methods of its test classes."""
+    name = os.path.basename(path)
+    if not (name.startswith("test_") or name.endswith("_test.py")):
         return 0
-    found = [x for x in body if isinstance(x, FunctionNode)]
-    for c in body:
-        if isinstance(c, ast.ClassDef) and c.name.startswith("Test"):
-            found += [x for x in c.body if isinstance(x, FunctionNode)]
-    return sum(f.name.startswith("test_") for f in found)
+    classes = [c for c in tree.body if isinstance(c, ast.ClassDef) and c.name.startswith("Test")]
+    return sum(isinstance(x, FUNCTIONS) and x.name.startswith("test_") for body in [tree.body, *(c.body for c in classes)] for x in body)
 
 
-def test_facts(root: str, paths: list[str]) -> list[dict[str, object]]:
-    """Every judged file pytest collects by its name, with the number of tests in it."""
-    def collected(name: str) -> bool:
-        return name.endswith(".py") and (name.startswith("test_") or name.endswith("_test.py"))
-    return [{"path": p, "tests": tests_in(root, p)} for p in paths if collected(os.path.basename(p))]
+def literals(tree: ast.Module) -> list[tuple[int, str]]:
+    """The string literals with their lines, the docstrings left out."""
+    docs = {id(n.value) for n in ast.walk(tree) if isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant)}
+    return [(n.lineno, n.value.encode("utf-8", "replace").decode()) for n in ast.walk(tree)
+            if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs]
 
 
-def text_facts(root: str, paths: list[str]) -> list[dict[str, object]]:
-    """Every judged text file with its number of lines. A file that is not UTF-8, or holds a zero byte, is not text."""
-    found = []
-    for p in paths:
-        with open(os.path.join(root, p), "rb") as f:
-            data = f.read()
-        try:
-            data.decode("utf-8")
-        except UnicodeDecodeError:
-            continue
-        if b"\0" not in data:
-            found.append({"path": p, "lines": data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)})
-    return found
+def environment(node: ast.AST) -> list[str]:
+    """The environment variables one node reads or sets by a literal name: os.environ[NAME], os.environ.get and its
+    like, os.getenv, os.putenv, or dict(os.environ, NAME=...)."""
+    if isinstance(node, ast.Subscript):
+        return [node.slice.value] if ast.unparse(node.value) == "os.environ" and isinstance(node.slice, ast.Constant) else []
+    if not isinstance(node, ast.Call):
+        return []
+    called = ast.unparse(node.func)
+    if called in ("os.environ.get", "os.environ.setdefault", "os.environ.pop", "os.getenv", "os.putenv"):
+        return [a.value for a in node.args[:1] if isinstance(a, ast.Constant)]
+    of_environ = called == "dict" and node.args and ast.unparse(node.args[0]) == "os.environ"
+    return [k.arg for k in node.keywords if k.arg] if of_environ else []
 
 
-def ocaml_function_facts(root: str, paths: list[str]) -> list[dict[str, object]]:
-    """Every top-level function of the judged OCaml files, as the tool reads them, so the core judges the caps on
-    length and branches over the same functions p8 check judges. OCaml types are the compiler's to judge, so every
-    function is reported as typed. Test files are left out, as a package's tests are."""
-    from p8lib.check.caps import ocaml_sources
-    from p8lib.check.ocaml import functions
-    found: list[dict[str, object]] = []
-    for path in ocaml_sources(paths):
-        with open(os.path.join(root, path), encoding="utf-8", errors="replace") as f:
-            found += [{"file": path, "line": fn.line, "name": fn.name, "untyped": [], "return_typed": True,
-                       "lines": fn.lines, "branches": fn.branches} for fn in functions(f.read())]
-    return found
-
-
-def source_order(fact: dict[str, object]) -> tuple[str, int]:
-    """Where a function fact sits: its file, then its line."""
-    path, line = fact["file"], fact["line"]
-    return (path if isinstance(path, str) else ""), (line if isinstance(line, int) else 0)
+def file_facts(root: str, package: str, path: str) -> dict[str, object]:
+    fact: dict[str, object] = {"path": path, "unparsed": None, "imports": [], "tests": 0, "functions": [], "literals": [], "env": []}
+    try:
+        with open(os.path.join(root, path), "rb") as f:
+            tree = ast.parse(f.read())
+    except (SyntaxError, ValueError) as e:
+        return {**fact, "unparsed": getattr(e, "msg", str(e))}
+    functions = sorted((n for n in ast.walk(tree) if isinstance(n, FUNCTIONS)), key=lambda f: (f.lineno, f.col_offset))
+    return {**fact, "imports": imports(tree, root, package), "tests": tests(path, tree), "functions": [function(f) for f in functions],
+            "literals": literals(tree), "env": [e for n in ast.walk(tree) for e in environment(n)]}
 
 
 def facts(req: dict) -> dict:
-    root, package = req["project"]["root"], req["project"]["package"]
-    tool("p8.py")
-    found = judged(root)   # before any file fact: it puts the tool on the import path and chdirs to the project
-    files, functions = [], ocaml_function_facts(root, found["own"])
-    for path in source_files(root, package):
-        fact, py = file_facts(root, path, req["schematic"])
-        files.append(fact)
-        functions += py
-    return {"ok": True, "paths": found["paths"], "files": files, "tests": test_facts(root, found["own"]),
-            "texts": text_facts(root, found["own"]), "functions": sorted(functions, key=source_order)}
+    project = req["project"]
+    return {"ok": True, "files": [file_facts(project["root"], project["package"], path) for path in req["files"]]}
 
 
 def pytest(extra: list[str], root: str) -> subprocess.CompletedProcess:
@@ -198,7 +127,7 @@ def test(req: dict) -> dict:
 
 def main() -> int:
     verb = sys.argv[1] if len(sys.argv) > 1 else ""
-    handlers = {"describe": describe, "facts": facts, "check": check, "test": test}
+    handlers = {"describe": describe, "facts": facts, "test": test}
     t0 = time.time()
     try:
         if verb not in handlers:
