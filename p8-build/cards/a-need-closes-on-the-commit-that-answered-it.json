@@ -1,8 +1,19 @@
 {
  "accept": "p8 needs lists none of the 23 needs taken onto this card; each shows answered in the commit named in Tia's take (p8 needs --all), and the refused ones show their reason",
+ "contract": [],
  "extended": [
   "tool-export",
   "skills"
+ ],
+ "files": [
+  "skills/coordinator.md",
+  "tests/tool-claim/test_needs_story.py",
+  "tools/p8lib/claim/capping.py",
+  "tools/p8lib/claim/closing.py",
+  "tools/p8lib/claim/taking.py",
+  "tools/p8lib/cli/__init__.py",
+  "tools/p8lib/export/state.py",
+  "tools/p8lib/record/needs.py"
  ],
  "id": "a-need-closes-on-the-commit-that-answered-it",
  "module": "tool-claim",
