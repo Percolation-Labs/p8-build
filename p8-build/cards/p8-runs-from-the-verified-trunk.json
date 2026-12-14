@@ -2,7 +2,22 @@
  "accept": "a put that breaks the tool leaves ./p8 of every other agent working, and only p8 try runs the card's own tool; it holds in a fresh clone, with no built core, in the container and while a put is under way; where the trunk's own tool does not start, p8 runs the last that did and names the way out; a put the running tool could not read is refused (#148)",
  "contract": [],
  "files": [
-  "README.md"
+  ".p8/schematic.json",
+  "README.md",
+  "p8",
+  "tests/tool-delivery/test_committed_tool_story.py",
+  "tests/tool/test_trunk_tool_story.py",
+  "tools/p8.py",
+  "tools/p8_trunk.py",
+  "tools/p8lib/claim/asking.py",
+  "tools/p8lib/delivery/cheap.py",
+  "tools/p8lib/delivery/readable.py",
+  "tools/p8lib/delivery/scratch.py",
+  "tools/p8lib/delivery/surface.py",
+  "tools/p8lib/delivery/verifying.py",
+  "tools/p8lib/delivery/view.py",
+  "tools/p8lib/gitio/__init__.py",
+  "tools/p8lib/gitio/home.py"
  ],
  "id": "p8-runs-from-the-verified-trunk",
  "module": "tool",

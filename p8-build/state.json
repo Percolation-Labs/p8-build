@@ -54,7 +54,7 @@
    "card": "verify-mode-is-what-was-set",
    "claimed": 1797287176.293,
    "doing": "p8 open",
-   "last_sign_minutes_ago": 1.6,
+   "last_sign_minutes_ago": 1.7,
    "last_words": "Orla here, removing the watchdog, retro, audit and decide. The clone in the session scratchpad at m/r was made with git clone from the shared copy, so its objects are hard links of the shared ones, and Docker's file share now refuses about one read in four of the shared .git/objects with Permission denied: p8 open, put and commit fail in the container for everybody. If m/r is yours, please delete it or clone with --no-hardlinks. I will tell you when I put or give back process and tool.",
    "machine": 0.0,
    "minutes_in_hand": 1.7,
@@ -89,7 +89,7 @@
    "agent": "Juno",
    "card": "the-version-is-told-anywhere",
    "machine": 0.7,
-   "minutes_ago": 9.7,
+   "minutes_ago": 9.8,
    "minutes_in_hand": 2.0,
    "staffed": 0.0,
    "state": "finished",
@@ -103,7 +103,7 @@
   "fault line: 7 files of the module tool-delivery were edited in place in the shared folder and never put: tests/tool-delivery/test_committed_tool_story.py, tools/p8lib/delivery/cheap.py, tools/p8lib/delivery/scratch.py and 4 more. Its holder Kit opens them as they stand: p8 open p8-runs-from-the-verified-trunk <path>.",
   "fault line: 2 files of the module tool-gitio were edited in place in the shared folder and never put: tools/p8lib/gitio/__init__.py, tools/p8lib/gitio/home.py. Its holder Kit opens them as they stand: p8 open p8-runs-from-the-verified-trunk <path>.",
   "fault line: 1 need on .p8/rules.json, in the module process, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 3177 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 5 needs on .p8/schematic.json, in the module process, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 3082 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 5 needs on .p8/schematic.json, leased by Kit on card p8-runs-from-the-verified-trunk, unclaimed for 3082 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1486 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1575 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, which nobody holds, unclaimed for 123 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
@@ -111,20 +111,20 @@
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 1698 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 1459 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 3090 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 1733 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/asking.py, leased by Kit on card p8-runs-from-the-verified-trunk, unclaimed for 1733 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 1546 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 151 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 1698 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 155 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 1559 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, leased by Kit on card p8-runs-from-the-verified-trunk, unclaimed for 1559 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 1633 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, where card p8-runs-from-the-verified-trunk (Kit) works, unclaimed for 1720 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, leased by Kit on card p8-runs-from-the-verified-trunk, unclaimed for 1720 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1427 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1745 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 26,
-  "oldest_minutes": 3177.2
+  "oldest_minutes": 3177.3
  },
  "open_cards": [],
  "open_unheld": [],
@@ -149,7 +149,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1745.4,
+   "last_sign_minutes_ago": 1745.5,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -162,7 +162,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1988.4,
+   "last_sign_minutes_ago": 1988.5,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -212,7 +212,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1980.8,
+   "last_sign_minutes_ago": 1980.9,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -225,7 +225,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2014.9,
+   "last_sign_minutes_ago": 2015.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -238,7 +238,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1815.9,
+   "last_sign_minutes_ago": 1816.0,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -249,7 +249,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1230.5,
+   "last_sign_minutes_ago": 1230.6,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -301,7 +301,7 @@
    "cards": [
     "verify-mode-is-what-was-set"
    ],
-   "last_sign_minutes_ago": 1.6,
+   "last_sign_minutes_ago": 1.7,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -314,7 +314,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1991.0,
+   "last_sign_minutes_ago": 1991.1,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -364,7 +364,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1939.7,
+   "last_sign_minutes_ago": 1939.8,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -375,7 +375,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1754.8,
+   "last_sign_minutes_ago": 1754.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -388,7 +388,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 0.9,
+   "last_sign_minutes_ago": 1.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -399,7 +399,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1611.5,
+   "last_sign_minutes_ago": 1611.6,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -438,7 +438,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1907.3,
+   "last_sign_minutes_ago": 1907.4,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -462,6 +462,6 @@
   "Orla",
   "Toby"
  ],
- "written": 1797287276.7,
- "written_at": "2026-12-14 22:27:56 UTC"
+ "written": 1797287278.3,
+ "written_at": "2026-12-14 22:27:58 UTC"
 }
