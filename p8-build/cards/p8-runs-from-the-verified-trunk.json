@@ -1,6 +1,8 @@
 {
  "accept": "a put that breaks the tool leaves ./p8 of every other agent working, and only p8 try runs the card's own tool; it holds in a fresh clone, with no built core, in the container and while a put is under way; where the trunk's own tool does not start, p8 runs the last that did and names the way out; a put the running tool could not read is refused (#148)",
- "contract": [],
+ "contract": [
+  "tool-claim"
+ ],
  "files": [
   ".p8/schematic.json",
   "README.md",
