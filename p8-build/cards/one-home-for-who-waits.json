@@ -1,6 +1,9 @@
 {
  "accept": "tools/p8lib/claim/idle.py and undelivered.py are gone, p8 status, p8 board and p8b watch answer from one rule, and p8 status answers where this clone has no built core and a release is installed",
  "contract": [],
+ "extended": [
+  "board"
+ ],
  "files": [
   ".p8/schematic.json",
   "core/src/cli/cli.ml",
@@ -42,7 +45,8 @@
   "tool-check",
   "tool-heliograph",
   "tool-stories",
-  "process"
+  "process",
+  "board"
  ],
  "title": "Idle cards, undelivered cards and last words are judged in one place, which the watch and the commands both read"
 }
