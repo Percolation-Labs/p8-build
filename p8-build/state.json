@@ -8,7 +8,7 @@
    "last_sign_minutes_ago": 0.0,
    "last_words": null,
    "machine": 0.1,
-   "minutes_in_hand": 0.4,
+   "minutes_in_hand": 0.5,
    "minutes_left": null,
    "module": "ci",
    "note": "",
@@ -20,13 +20,13 @@
    "surface": [
     "ci"
    ],
-   "worked": 0.3
+   "worked": 0.4
   },
   {
    "agent": "Gwen",
    "card": "undelivered-work-wakes-the-coordinator",
    "machine": 1.0,
-   "minutes_ago": 0.9,
+   "minutes_ago": 1.0,
    "minutes_in_hand": 8.2,
    "staffed": 0.1,
    "state": "finished",
@@ -70,15 +70,15 @@
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 110 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, which nobody holds, unclaimed for 1658 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, which nobody holds, unclaimed for 114 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1518 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1519 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1592 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 1680 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1387 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1704 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
+  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1705 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 26,
-  "oldest_minutes": 3136.7
+  "oldest_minutes": 3136.8
  },
  "open_cards": [
   "a-command-starts-few-gits",
@@ -129,7 +129,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1704.9,
+   "last_sign_minutes_ago": 1705.0,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -142,7 +142,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1947.9,
+   "last_sign_minutes_ago": 1948.0,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -155,7 +155,7 @@
    "cards": [
     "undelivered-work-wakes-the-coordinator"
    ],
-   "last_sign_minutes_ago": 0.9,
+   "last_sign_minutes_ago": 1.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -181,7 +181,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1940.3,
+   "last_sign_minutes_ago": 1940.4,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -207,7 +207,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1775.4,
+   "last_sign_minutes_ago": 1775.5,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -218,7 +218,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1190.0,
+   "last_sign_minutes_ago": 1190.1,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -244,7 +244,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1716.8,
+   "last_sign_minutes_ago": 1716.9,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -270,7 +270,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1542.2,
+   "last_sign_minutes_ago": 1542.3,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -307,7 +307,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1899.2,
+   "last_sign_minutes_ago": 1899.3,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -318,7 +318,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1714.3,
+   "last_sign_minutes_ago": 1714.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -344,7 +344,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1571.0,
+   "last_sign_minutes_ago": 1571.1,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -383,7 +383,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1866.8,
+   "last_sign_minutes_ago": 1866.9,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -397,12 +397,12 @@
    "passed": true,
    "t": 1797283393.110406
   },
-  "commit": "14629aceecf890f280a695760b1f8f364fd34e43",
-  "subject": "card: the version is 0.0.20: a stuck clone gets out, an agent is quoted in its own words, and undelivered work wakes the coordinator"
+  "commit": "44d18388e786b9136fc7dd20a23baf11d67e3e4d",
+  "subject": "ci: the version is 0.0.20"
  },
  "working": [
   "Toby"
  ],
- "written": 1797284844.5,
- "written_at": "2026-12-14 21:47:24 UTC"
+ "written": 1797284848.0,
+ "written_at": "2026-12-14 21:47:28 UTC"
 }
