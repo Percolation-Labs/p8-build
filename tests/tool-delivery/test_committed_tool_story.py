@@ -25,13 +25,18 @@ def dropped_in_a_subfolder(tmp_path) -> None:
         assert f.read() == trunk
 
 
-def test_a_commit_is_judged_by_the_committed_tool(tmp_path):
+def test_a_commit_is_judged_by_the_committed_tool(tmp_path, monkeypatch):
     """BLD-7: one agent's uncommitted, stricter check fails nobody's commit, and once committed it judges itself."""
     dropped_in_a_subfolder(tmp_path)
     a = designed(tmp_path, "store")
     tools = os.path.join(a, "tools")
     shutil.copytree(os.path.dirname(P8), tools, ignore=shutil.ignore_patterns(".mypy_cache"))  # its bytecode too, which the project ignores
     shutil.copy2(os.path.join(os.path.dirname(os.path.dirname(P8)), "p8"), os.path.join(a, "p8"))
+    core = os.path.join(os.path.dirname(os.path.dirname(P8)), "core")
+    monkeypatch.setitem(ENV, "P8_PACKS", os.path.join(core, "packs"))
+    with open(os.path.join(tools, "p8lib", "gitio", "home.py"), "r+") as f:  # the project holds no core, so its tool is told where one is
+        text = f.read().replace("BUILDS = (", "BUILDS = (%r, " % os.path.join(core, "_build", "install", "default", "bin", "p8b"))
+        f.seek(0); f.write(text)
     schematic(a, lambda s: ([m["homes"].append("tools") or m.setdefault("files", []).append("p8") for m in s["modules"] if m["id"] == "project"],
                             s["cards"].append({"id": "tool", "module": "project", "title": "A stricter check", "surface": ["project"]})))
     git(a, "add", "-A"); git(a, "commit", "-q", "-m", "the tool lives in the project")
@@ -46,7 +51,7 @@ def test_a_commit_is_judged_by_the_committed_tool(tmp_path):
     check = os.path.join(tools, "p8lib", "check", "__init__.py")
     with open(check) as f:
         body = f.read()
-    marker = '    s = schematic()\n    bad = '
+    marker = '    r = asked([])\n'
     assert marker in body
     put(a, "tool", "Bo", {"tools/p8lib/check/__init__.py": body.replace(marker, STRICT + marker, 1)})  # put and not committed, in the folder everyone shares
     assert "stricter" in own("check").stderr

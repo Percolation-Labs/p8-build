@@ -57,7 +57,7 @@ STEPS: list[tuple[str, str, list[str], str]] = [
         "the card 5-interfaces those modules. No pattern is written anywhere: every file has exactly one module.",
         "Add the arrows by hand in .p8/schematic.json: \"arrows\": [[\"orders\", \"store\"]] says orders may use store. Nothing may "
         "import across a missing arrow.",
-        "p8 check must answer: schematic and imports agree. Then p8 init-board, so the board follows the schematic.",
+        "p8 check must answer: schematic and code agree. Then p8 init-board, so the board follows the schematic.",
         "Commit with --leave-unowned: this commit is the schematic alone. The stubs init wrote belong to the next card."],
      "p8 who <path> names one module for every file, so each contract has a home"),
     ("interfaces", "Write the hard contracts: an interface, a fake and a contract test for each module", [
