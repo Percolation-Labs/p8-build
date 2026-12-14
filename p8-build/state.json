@@ -5,7 +5,7 @@
    "card": "a-release-nobody-tried-is-tried-again",
    "claimed": 1797286559.178,
    "doing": "p8 put",
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "last_words": null,
    "machine": 0.0,
    "minutes_in_hand": 4.3,
@@ -29,7 +29,7 @@
    "card": "kept-refs-are-cleared-once-delivered",
    "claimed": 1797286747.873,
    "doing": "p8 open",
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "last_words": null,
    "machine": 0.0,
    "minutes_in_hand": 1.2,
@@ -56,7 +56,7 @@
    "last_sign_minutes_ago": 0.0,
    "last_words": null,
    "machine": 0.0,
-   "minutes_in_hand": 1.2,
+   "minutes_in_hand": 1.3,
    "minutes_left": null,
    "module": "types",
    "note": "",
@@ -69,7 +69,7 @@
     "types",
     "tool-stories"
    ],
-   "worked": 1.2
+   "worked": 1.3
   }
  ],
  "faults": [
@@ -88,7 +88,7 @@
   "fault line: 1 need on .p8/rules.json, in the module process, where card a-release-nobody-tried-is-tried-again (Ivo) works, unclaimed for 3169 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 5 needs on .p8/schematic.json, leased by Ivo on card a-release-nobody-tried-is-tried-again, unclaimed for 3075 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1479 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
-  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1567 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
+  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1568 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, which nobody holds, unclaimed for 115 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card kept-refs-are-cleared-once-delivered (Juno) works, unclaimed for 1289 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 1691 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
@@ -117,6 +117,7 @@
   "edges-have-kinds-in-the-facts",
   "every-machine-check-is-seen-to-fail",
   "hot-files-shrink",
+  "p8-runs-from-the-verified-trunk",
   "settings-are-one-global-type",
   "shared-files-merge-by-entry",
   "stories-cost-seconds",
@@ -184,7 +185,7 @@
    "cards": [
     "a-release-nobody-tried-is-tried-again"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -197,7 +198,7 @@
    "cards": [
     "kept-refs-are-cleared-once-delivered"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -273,7 +274,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1727.0,
+   "last_sign_minutes_ago": 1727.1,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -286,7 +287,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1749.7,
+   "last_sign_minutes_ago": 1749.8,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -312,7 +313,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1575.1,
+   "last_sign_minutes_ago": 1575.2,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -325,7 +326,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1942.3,
+   "last_sign_minutes_ago": 1942.4,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -437,8 +438,8 @@
    "passed": true,
    "t": 1797285973.131197
   },
-  "commit": "78e95d9ea5cbbe00e9a226accb8312a5d278518c",
-  "subject": "card: The Event type is declared in groups, and its Python is one generated part for each group with an index that readers import"
+  "commit": "90ae2ceb8d32d192fbb54d84e7f2d8427a3fec03",
+  "subject": "card: ./p8 runs the trunk's verified tool from its own copy, so a broken put stops nobody"
  },
  "working": [
   "Ivo",
@@ -446,6 +447,6 @@
   "Lena",
   "Toby"
  ],
- "written": 1797286818.2,
- "written_at": "2026-12-14 22:20:18 UTC"
+ "written": 1797286820.1,
+ "written_at": "2026-12-14 22:20:20 UTC"
 }
