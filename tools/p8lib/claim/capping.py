@@ -68,7 +68,8 @@ def refusal(what: str, key: str, steps: list[Step], how: str, loose: str) -> lis
             + ["  " + s.line for s in first[:SHOWN]] + more + [how if first[0].module else loose])
 
 CARDS = "Claim a card to do it. Park one that is refused, or that another card now covers, and say which in the reason."
-CLOSES = "'Answers: <who asked> (<need>): <what>: taken in' or ': refused, <reason>'."
+CLOSES = ("'Answers: <who asked> (<need>): <what>: taken in' or ': refused, <reason>'. One that an earlier commit answered, or that "
+          "went stale, needs no take and no commit: p8 close-need <need> --agent <you> --commit <hash>, or --why \"<reason>\".")
 NEEDS = ("The take is the cut here, and no cap stops it: it puts the needs on the card that has the module, or opens one. With "
          "--card <card> the needs of any other file join the same card. Each need closes with a line in a commit on that card, " + CLOSES)
 LOOSE = ("No cap stops a take. With --card <card> these needs join one card and a commit on it answers them. Without it a commit of "

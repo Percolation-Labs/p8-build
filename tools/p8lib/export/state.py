@@ -45,12 +45,12 @@ def refused(e: Event, agent: str, doing: dict[str, Card]) -> str | None:
     return "the file %s is held by %s" % (path, holder) if path else "the contract of %s is held by %s" % (module, holder)
 
 def reasons(agent: str, since: float, ev: list[Event], found: list[Need], doing: dict[str, Card]) -> list[tuple[float, str]]:
-    """What an agent asked for since it took its card and still waits on: each need it recorded that no commit
-    has answered, and each file or contract it was refused that another card still holds. An extension is never
+    """What an agent asked for since it took its card and still waits on: each need it recorded that is neither
+    answered nor closed, and each file or contract it was refused that another card still holds. An extension is never
     refused: a module is where a card may work, and only its files and its contract are held. A refusal before the
     agent's latest granted lease no longer blocks it: it went on with other work."""
     out = [(n.t, "its need on %s is unanswered" % (n.path or "no named file")) for n in found
-           if n.agent == agent and n.t >= since and n.answered_in is None]
+           if n.agent == agent and n.t >= since and not n.settled]
     moved = max([float(e.get("t") or 0) for e in ev if e.get("kind") == "lease" and e.get("agent") == agent] + [since])
     waits = [(float(e["t"]), refused(e, agent, doing)) for e in ev if float(e.get("t") or 0) >= moved]
     return sorted(out + [(t, r) for t, r in waits if r])

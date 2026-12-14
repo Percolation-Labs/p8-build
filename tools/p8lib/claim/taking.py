@@ -15,6 +15,8 @@ NO_PATH = "(no file named)"
 
 def state(n: Need) -> str:
     """Where one need stands, in a few words."""
+    if n.closed_by:
+        return "answered in %s, closed by %s" % (n.answered_in[:8], n.closed_by) if n.answered_in else "closed by %s: %s" % (n.closed_by, n.reason)
     if n.answered_in:
         return "answered by %s in %s: %s" % (n.taken_by, n.answered_in, n.verdict)
     if n.taken_by:
@@ -32,7 +34,8 @@ def by_file(found: list[Need], cards: dict[str, Card]) -> list[dict[str, Json]]:
         cid, holder = owner_of(path, doing) if path != NO_PATH else (None, None)
         out.append({"path": path, "module": module_of_path(path) if path != NO_PATH else None, "card": cid, "holder": holder,
                     "needs": [{"id": n.id, "agent": n.agent, "why": n.why, "t": n.t, "state": state(n), "taken_by": n.taken_by,
-                               "card": n.card, "answered_in": n.answered_in, "verdict": n.verdict} for n in ns]})
+                               "card": n.card, "answered_in": n.answered_in, "verdict": n.verdict,
+                               "closed_by": n.closed_by, "reason": n.reason} for n in ns]})
     return out
 
 def show(groups: list[dict[str, Json]], with_state: bool) -> None:
