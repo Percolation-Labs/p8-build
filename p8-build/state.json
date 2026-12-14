@@ -4,9 +4,9 @@
    "agent": "Fenn",
    "card": "a-clause-id-is-never-reused",
    "claimed": 1797279646.806,
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "machine": 0.0,
-   "minutes_in_hand": 2.0,
+   "minutes_in_hand": 2.1,
    "minutes_left": null,
    "module": "tool-clauses",
    "note": "at work: p8 open",
@@ -19,15 +19,15 @@
     "tool-clauses",
     "tool-claim"
    ],
-   "worked": 2.0
+   "worked": 2.1
   },
   {
    "agent": "Bly",
    "card": "both-results-reach-the-trunk",
    "claimed": 1797279281.798,
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "machine": 0.0,
-   "minutes_in_hand": 8.1,
+   "minutes_in_hand": 8.2,
    "minutes_left": null,
    "module": "trunk",
    "note": "the seven hunks are resolved on a replay of the round onto the trunk in a scratch clone; the core builds. Now the card's own work there: the TRK-3 one-liner, the TRK-3 story, proc's test home and its PRC-1 story.",
@@ -42,7 +42,33 @@
     "proc",
     "process"
    ],
-   "worked": 8.1
+   "worked": 8.2
+  },
+  {
+   "agent": "Gwen",
+   "card": "one-answer-to-which-cards-wait",
+   "claimed": 1797279771.967,
+   "last_sign_minutes_ago": 0.0,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "watch",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.0,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "watch",
+    "tool-claim",
+    "tool-export",
+    "tool-sync",
+    "site",
+    "skills",
+    "core"
+   ],
+   "worked": 0.0
   }
  ],
  "faults": [
@@ -53,7 +79,6 @@
   "fault line: the card edges-have-kinds-in-the-facts is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card every-machine-check-is-seen-to-fail is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card hot-files-shrink is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: the card one-answer-to-which-cards-wait is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card settings-are-one-global-type is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card shared-files-merge-by-entry is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card stories-cost-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
@@ -62,8 +87,8 @@
   "fault line: 1 need on .p8/rules.json, in the module process, where card both-results-reach-the-trunk (Bly) works, unclaimed for 3052 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 5 needs on .p8/schematic.json, in the module process, where card both-results-reach-the-trunk (Bly) works, unclaimed for 2957 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1361 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
-  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1450 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
-  "fault line: 1 need on core/test/watch/test_watch.ml, in the module watch, which nobody holds, unclaimed for 34 minutes, past the 10 of flow.card_minutes. Asked by Cato. Take it: p8 take core/test/watch/test_watch.ml --agent <you>",
+  "fault line: 1 need on core/src/scenario, in the module core, where card one-answer-to-which-cards-wait (Gwen) works, unclaimed for 1450 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
+  "fault line: 1 need on core/test/watch/test_watch.ml, in the module watch, where card one-answer-to-which-cards-wait (Gwen) works, unclaimed for 34 minutes, past the 10 of flow.card_minutes. Asked by Cato. Take it: p8 take core/test/watch/test_watch.ml --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1172 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 1573 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 1333 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
@@ -81,7 +106,7 @@
  ],
  "needs_unclaimed": {
   "count": 26,
-  "oldest_minutes": 3052.1
+  "oldest_minutes": 3052.2
  },
  "open_unheld": [
   "a-command-starts-few-gits",
@@ -91,7 +116,6 @@
   "edges-have-kinds-in-the-facts",
   "every-machine-check-is-seen-to-fail",
   "hot-files-shrink",
-  "one-answer-to-which-cards-wait",
   "settings-are-one-global-type",
   "shared-files-merge-by-entry",
   "stories-cost-seconds",
@@ -121,7 +145,7 @@
    "cards": [
     "both-results-reach-the-trunk"
    ],
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -132,7 +156,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1620.3,
+   "last_sign_minutes_ago": 1620.4,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -145,7 +169,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1863.3,
+   "last_sign_minutes_ago": 1863.4,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -158,7 +182,20 @@
    "cards": [
     "a-clause-id-is-never-reused"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
+   "reason": null,
+   "role": null,
+   "started": null,
+   "state": "working"
+  },
+  {
+   "agent": "Gwen",
+   "aliases": [],
+   "at": null,
+   "cards": [
+    "one-answer-to-which-cards-wait"
+   ],
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -171,7 +208,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1855.7,
+   "last_sign_minutes_ago": 1855.8,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -197,7 +234,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1690.8,
+   "last_sign_minutes_ago": 1690.9,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -208,7 +245,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1105.4,
+   "last_sign_minutes_ago": 1105.5,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -297,7 +334,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1814.6,
+   "last_sign_minutes_ago": 1814.7,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -308,7 +345,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1629.7,
+   "last_sign_minutes_ago": 1629.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -332,7 +369,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1486.4,
+   "last_sign_minutes_ago": 1486.5,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -371,7 +408,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1782.2,
+   "last_sign_minutes_ago": 1782.3,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -391,8 +428,9 @@
  "working": [
   "Bly",
   "Fenn",
+  "Gwen",
   "Toby"
  ],
- "written": 1797279769.1,
- "written_at": "2026-12-14 20:22:49 UTC"
+ "written": 1797279772.0,
+ "written_at": "2026-12-14 20:22:51 UTC"
 }
