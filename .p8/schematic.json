@@ -2119,16 +2119,6 @@
    ]
   },
   {
-   "id": "a-clause-id-is-never-reused",
-   "module": "tool-clauses",
-   "title": "p8 commit refuses a Clause line whose id an earlier commit already introduced, unless the same commit names it in Supersedes, so a clause's text is never silently replaced",
-   "surface": [
-    "tool-clauses",
-    "tool-claim"
-   ],
-   "accept": "a commit carrying Clause: TRK-6 with new text, while TRK-6 is live, is refused and names the commit that introduced it; the same commit with Supersedes: TRK-6 is taken"
-  },
-  {
    "id": "the-trunk-stage-takes-seconds",
    "module": "trunk",
    "title": "the trunk stage of p8b build takes seconds, not 120: it remembers what it judged by content and repeats no clean checkout or gate run it already has an answer for",
@@ -2200,21 +2190,6 @@
    "accept": "The board's refused claims give a ranked list of hot files by total waiting time, shown by p8 status. A file past flow.hot_file_lines lines, or one that more than flow.hot_file_cards cards touched in seven days, gets a warning on commit naming the split to make. Derived files (state.json, generated types) are never leased; they are rebuilt from source. Carried out on today's board history: the list names the schematic, settings and the build workflow, with their real waiting times."
   },
   {
-   "id": "one-answer-to-which-cards-wait",
-   "module": "watch",
-   "title": "One rule says which open cards wait for an agent, counted from when nothing stood before them",
-   "surface": [
-    "watch",
-    "tool-claim",
-    "tool-export",
-    "tool-sync",
-    "site",
-    "skills",
-    "core"
-   ],
-   "accept": "p8 status, the fault lines of p8 board and p8b watch name the same open cards at any moment: those free for longer than flow.card_minutes, a queued one counted from when nothing stood before it. One test holds the Python tool and the core to it. Cards due within minutes of each other wake the coordinator once."
-  },
-  {
    "id": "edges-have-kinds-in-the-facts",
    "module": "contract",
    "title": "the facts carry the crossings, so p8b check names an undrawn crossing as p8 check does",
@@ -2235,6 +2210,14 @@
     "process"
    ],
    "accept": "p8b build on a trunk whose p8-good is a broken ref fails with Git's own words, a gate whose program is not there names no commit, and no module compiles that reads what a command printed without handling the command failing"
+  },
+  {
+   "id": "release-0-0-19",
+   "module": "ci",
+   "title": "the version is 0.0.19: done work that was never delivered is named, and one rule says which cards wait",
+   "surface": [
+    "ci"
+   ]
   }
  ]
 }
