@@ -1,10 +1,32 @@
 {
  "agents": [
   {
+   "agent": "Toby",
+   "card": "release-0-0-20",
+   "claimed": 1797284819.424,
+   "doing": null,
+   "last_sign_minutes_ago": 0.0,
+   "last_words": null,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "ci",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.1,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "ci"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "Gwen",
    "card": "undelivered-work-wakes-the-coordinator",
    "machine": 1.0,
-   "minutes_ago": 0.4,
+   "minutes_ago": 0.5,
    "minutes_in_hand": 8.2,
    "staffed": 0.1,
    "state": "finished",
@@ -56,7 +78,7 @@
  ],
  "needs_unclaimed": {
   "count": 26,
-  "oldest_minutes": 3136.2
+  "oldest_minutes": 3136.3
  },
  "open_cards": [
   "a-command-starts-few-gits",
@@ -66,7 +88,6 @@
   "edges-have-kinds-in-the-facts",
   "every-machine-check-is-seen-to-fail",
   "hot-files-shrink",
-  "release-0-0-20",
   "settings-are-one-global-type",
   "shared-files-merge-by-entry",
   "stories-cost-seconds",
@@ -97,7 +118,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1923.2,
+   "last_sign_minutes_ago": 1923.3,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -108,7 +129,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1704.4,
+   "last_sign_minutes_ago": 1704.5,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -121,7 +142,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1947.4,
+   "last_sign_minutes_ago": 1947.5,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -134,7 +155,7 @@
    "cards": [
     "undelivered-work-wakes-the-coordinator"
    ],
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -147,7 +168,7 @@
    "cards": [
     "a-failed-replay-is-fixed-where-it-stopped"
    ],
-   "last_sign_minutes_ago": 5.2,
+   "last_sign_minutes_ago": 5.3,
    "reason": null,
    "role": null,
    "started": null,
@@ -160,7 +181,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1939.8,
+   "last_sign_minutes_ago": 1939.9,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -173,7 +194,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1973.9,
+   "last_sign_minutes_ago": 1974.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -186,7 +207,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1774.9,
+   "last_sign_minutes_ago": 1775.0,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -197,7 +218,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1189.5,
+   "last_sign_minutes_ago": 1189.6,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -236,7 +257,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1950.0,
+   "last_sign_minutes_ago": 1950.1,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -273,7 +294,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1434.5,
+   "last_sign_minutes_ago": 1434.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -286,7 +307,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1898.7,
+   "last_sign_minutes_ago": 1898.8,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -297,7 +318,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1713.8,
+   "last_sign_minutes_ago": 1713.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -309,7 +330,9 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [],
+   "cards": [
+    "release-0-0-20"
+   ],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
@@ -321,7 +344,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1570.5,
+   "last_sign_minutes_ago": 1570.6,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -360,7 +383,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1866.3,
+   "last_sign_minutes_ago": 1866.4,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -380,6 +403,6 @@
  "working": [
   "Toby"
  ],
- "written": 1797284816.4,
- "written_at": "2026-12-14 21:46:56 UTC"
+ "written": 1797284819.4,
+ "written_at": "2026-12-14 21:46:59 UTC"
 }
