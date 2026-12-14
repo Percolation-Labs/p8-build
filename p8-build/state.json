@@ -3,24 +3,11 @@
   {
    "agent": "Dov",
    "card": "a-done-card-names-its-undelivered-commit",
-   "claimed": 1797278729.592,
-   "last_sign_minutes_ago": 0.1,
    "machine": 0.9,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 6.5,
-   "minutes_left": null,
-   "module": "tool-claim",
-   "note": "verifying a commit",
-   "of": 4,
-   "reason": null,
    "staffed": 0.1,
-   "state": "working",
-   "step": 3,
-   "surface": [
-    "tool-claim",
-    "tool-export",
-    "process",
-    "tool-stories"
-   ],
+   "state": "finished",
    "worked": 5.6
   }
  ],
@@ -38,8 +25,8 @@
   "fault line: the card stories-cost-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 1 need on .p8/rules.json, in the module process, where card a-done-card-names-its-undelivered-commit (Dov) works, unclaimed for 3041 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 6 needs on .p8/schematic.json, in the module process, where card a-done-card-names-its-undelivered-commit (Dov) works, unclaimed for 2946 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia, Wren. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, in the module process, which nobody holds, unclaimed for 3041 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 6 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 2946 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia, Wren. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1350 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/git/git.ml, in the module git, which nobody holds, unclaimed for 32 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/src/git/git.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1439 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
@@ -48,11 +35,11 @@
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1161 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 1562 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 1323 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card a-done-card-names-its-undelivered-commit (Dov) works, unclaimed for 2954 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-done-card-names-its-undelivered-commit (Dov) works, unclaimed for 1597 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, where card a-done-card-names-its-undelivered-commit (Dov) works, unclaimed for 1410 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card a-done-card-names-its-undelivered-commit (Dov) works, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card a-done-card-names-its-undelivered-commit (Dov) works, unclaimed for 1562 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, which nobody holds, unclaimed for 2954 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, which nobody holds, unclaimed for 1597 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, which nobody holds, unclaimed for 1410 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 15 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, which nobody holds, unclaimed for 1562 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, which nobody holds, unclaimed for 19 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1423 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1497 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
@@ -126,11 +113,11 @@
    "cards": [
     "a-done-card-names-its-undelivered-commit"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Lin",
@@ -252,7 +239,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1339.5,
+   "last_sign_minutes_ago": 1339.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -356,9 +343,7 @@
   "commit": "f1614e16e62da40b539170ee228bacedfeb7587d",
   "subject": "tool-claim: a done card whose commit never reached origin's trunk is a fault line"
  },
- "working": [
-  "Dov"
- ],
- "written": 1797279118.9,
- "written_at": "2026-12-14 20:11:58 UTC"
+ "working": [],
+ "written": 1797279119.5,
+ "written_at": "2026-12-14 20:11:59 UTC"
 }
