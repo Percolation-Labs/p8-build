@@ -2212,6 +2212,15 @@
     "tool-claim"
    ],
    "accept": "p8 take --need <id> --agent <you> with no --card takes a need that names no file, and p8 take <path> one on a file in no module. Every reader since 0.0.17 reads the board after it."
+  },
+  {
+   "id": "a-failed-replay-is-fixed-where-it-stopped",
+   "module": "tool-delivery",
+   "title": "A local commit that replays without a conflict and then fails its verification is fixed where the follow stopped",
+   "surface": [
+    "tool-delivery"
+   ],
+   "accept": "Issue 158. In a story with two clones, a replay that fails its verification without a conflict prints the failure, lays what was replayed out in .git/p8/resolve, and names the same one next command, p8 follow. The fix lands verified in the last replayed commit, whose author and trailers stay. Another agent who follows is told who works on it, and the same failed content is not verified again for them. The story fails without the change."
   }
  ]
 }
