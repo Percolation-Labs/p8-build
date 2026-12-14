@@ -27,11 +27,12 @@ let kind_of_string word = Option.value (By_word.find_opt word by_word) ~default:
 let kind_name = function Other word -> word | known -> By_kind.find known by_kind
 
 let ( let* ) = Result.bind
-let git dir args = Proc.run "git" ("-C" :: dir :: args)
+let git dir args : (Proc.output, Proc.failure) result = Proc.run "git" ("-C" :: dir :: args)
 
 let one_line dir args =
-  let r = git dir args in
-  if r.code = 0 then Ok (String.trim r.out) else Error (String.trim r.err)
+  match git dir args with
+  | Ok printed -> Ok (String.trim printed.Proc.out)
+  | Error (f : Proc.failure) -> Error (String.trim f.printed.Proc.err)
 
 let toplevel dir = one_line dir [ "rev-parse"; "--show-toplevel" ]
 let git_dir dir = one_line dir [ "rev-parse"; "--absolute-git-dir" ]
@@ -60,16 +61,20 @@ let parse_log out =
   List.fold_right add (String.split_on_char '\x1e' out) (Ok [])
 
 (* What a run of Git that failed says, so an error names what was attempted and what came back. *)
-let failed dir args (r : Proc.result) =
-  Printf.sprintf "git %s in %s failed (exit %d): %s" (String.concat " " args) dir r.code (String.trim r.err)
+let failed dir args (f : Proc.failure) =
+  Printf.sprintf "git %s in %s failed (%s): %s" (String.concat " " args) dir (Proc.ending_line f.ending)
+    (String.trim f.printed.Proc.err)
 
-let read dir args = let r = git dir args in if r.code = 0 then Ok r.out else Error (failed dir args r)
+let read dir args =
+  match git dir args with Ok printed -> Ok printed.Proc.out | Error f -> Error (failed dir args f)
 
 (* [rev-parse -q --verify] exits 1, and says nothing, when no object has the name; any other failure is Git's. *)
 let lookup ?(how = []) dir rev =
   let args = [ "rev-parse"; "-q"; "--verify" ] @ how @ [ rev ] in
-  let r = git dir args in
-  if r.code = 0 then Ok (Some (String.trim r.out)) else if r.code = 1 && String.trim r.err = "" then Ok None else Error (failed dir args r)
+  match git dir args with
+  | Ok printed -> Ok (Some (String.trim printed.Proc.out))
+  | Error { Proc.ending = Proc.Exited 1; printed; _ } when String.trim printed.Proc.err = "" -> Ok None
+  | Error f -> Error (failed dir args f)
 
 let head dir = lookup ~how:[ "--short" ] dir "HEAD"
 let log dir rev = Result.bind (read dir [ "log"; "--reverse"; log_format; rev ]) parse_log
@@ -107,8 +112,8 @@ let lookup_ref dir name =
   first [ "refs/heads/" ^ name; "refs/remotes/origin/" ^ name ]
 
 let file_at dir ~rev ~path =
-  let r = git dir [ "show"; rev ^ ":" ^ (if String.length path > 0 && path.[0] = '/' then path else "./" ^ path) ] in
-  if r.code = 0 then Some r.out else None
+  let at = rev ^ ":" ^ (if String.length path > 0 && path.[0] = '/' then path else "./" ^ path) in
+  match git dir [ "show"; at ] with Ok printed -> Some printed.Proc.out | Error _ -> None
 
 (* Git answers alike, with exit 1 and no word, when nothing has the name and when the commit it names cannot be read.
    So a name that gave no commit is asked for again as it stands: if it names an object, reading that object says why. *)
@@ -129,8 +134,10 @@ let tip dir name =
 (* Exit 1 is no only when Git said nothing: some versions also end with 1 after a commit on the way could not be read. *)
 let is_ancestor dir ~of_ rev =
   let args = [ "merge-base"; "--is-ancestor"; rev; of_ ] in
-  let r = git dir args in
-  if r.code = 0 then Ok true else if r.code = 1 && String.trim r.err = "" then Ok false else Error (failed dir args r)
+  match git dir args with
+  | Ok _ -> Ok true
+  | Error { Proc.ending = Proc.Exited 1; printed; _ } when String.trim printed.Proc.err = "" -> Ok false
+  | Error f -> Error (failed dir args f)
 
 (* [git cat-file --batch] answers each name on its input with a header line, <hash> <kind> <size>, then that many
    bytes of the object and a newline. A name it cannot read is answered with one line that carries no size. An
@@ -154,7 +161,10 @@ let blobs_at dir ~rev paths =
   if paths = [] then []
   else
     let asked = String.concat "" (List.map (fun p -> rev ^ ":" ^ p ^ "\n") paths) in
-    parse_batch (Proc.run ~stdin:asked "git" [ "-C"; dir; "cat-file"; "--batch" ]).out
+    (* A batch Git could not run read no object, so every path asked for is unreadable rather than absent. *)
+    match Proc.run ~stdin:asked "git" [ "-C"; dir; "cat-file"; "--batch" ] with
+    | Ok printed -> parse_batch printed.Proc.out
+    | Error _ -> List.map (fun _ -> None) paths
 
 (* A card file the board holds that is not JSON is an error that names it, never a card that is not there. *)
 let card_of path = function

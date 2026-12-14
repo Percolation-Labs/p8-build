@@ -9,14 +9,17 @@ let entries listing ~name ~line =
   String.concat "\n" (kept @ [ line ]) ^ "\n"
 
 let git ?stdin repo args =
-  let r = Proc.run ?stdin "git" ("-C" :: repo :: args) in
-  if r.code = 0 then Ok (String.trim r.out)
-  else Error (Printf.sprintf "git %s: %s" (List.hd args) (String.trim r.err))
+  match Proc.run ?stdin "git" ("-C" :: repo :: args) with
+  | Ok printed -> Ok (String.trim printed.Proc.out)
+  | Error (f : Proc.failure) -> Error (Printf.sprintf "git %s: %s" (List.hd args) (String.trim f.printed.Proc.err))
 
 let written tool words ~at ~event =
-  let r = Proc.run ~stdin:event tool (words @ [ "state-file"; "--parent"; at; "--changed" ]) in
-  if r.code = 0 then Ok r.out
-  else Error (Printf.sprintf "%s state-file could not write the board's state.json: %s" (String.concat " " (tool :: words)) (String.trim r.err))
+  match Proc.run ~stdin:event tool (words @ [ "state-file"; "--parent"; at; "--changed" ]) with
+  | Ok printed -> Ok printed.Proc.out
+  | Error (f : Proc.failure) ->
+      Error
+        (Printf.sprintf "%s state-file could not write the board's state.json: %s" (String.concat " " (tool :: words))
+           (String.trim f.printed.Proc.err))
 
 (* The state file goes into the project's folder of the board, and that folder into the top of the board. *)
 let tree ~repo ~project ~state_by ~at ~event =

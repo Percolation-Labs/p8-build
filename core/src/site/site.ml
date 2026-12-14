@@ -235,9 +235,10 @@ let listed root ~branch path =
   match found with
   | None -> Ok []
   | Some r ->
-      let listing = Git.git root [ "ls-tree"; "--full-tree"; "--name-only"; r; path ] in
-      if listing.code <> 0 then Error (Printf.sprintf "git ls-tree %s %s in %s: %s" r path root (String.trim listing.err))
-      else Ok (List.filter (fun l -> l <> "") (String.split_on_char '\n' listing.out))
+      match Git.git root [ "ls-tree"; "--full-tree"; "--name-only"; r; path ] with
+      | Error (f : Proc.failure) ->
+          Error (Printf.sprintf "git ls-tree %s %s in %s: %s" r path root (String.trim f.printed.Proc.err))
+      | Ok listing -> Ok (List.filter (fun l -> l <> "") (String.split_on_char '\n' listing.Proc.out))
 
 (* The agents with a file in the project's folder on the signal branch. *)
 let flashed root ~project =

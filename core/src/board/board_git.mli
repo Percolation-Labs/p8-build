@@ -17,8 +17,9 @@ val signal : string
 val signal_remote : string
 (** [refs/remotes/origin/p8-now], origin's signal branch as the last fetch saw it. *)
 
-val git : string -> string list -> Proc.result
-(** [git dir args]: one start of Git in [dir], as it answered. *)
+val git : string -> string list -> (Proc.output, Proc.failure) result
+(** [git dir args]: one start of Git in [dir]. What Git printed is in the [Ok]; a Git that failed is the [Error], with
+    its own words in {!Proc.failure.printed} for the few reads that mean to look at them. *)
 
 val says : string -> string -> bool
 (** Pure. [says text words]: whether [words] stand anywhere in [text], as Git's answers are read. *)
