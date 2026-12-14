@@ -4,7 +4,7 @@
    "agent": "Nell",
    "card": "a-command-starts-few-gits",
    "claimed": 1797209482.31,
-   "last_sign_minutes_ago": 1.1,
+   "last_sign_minutes_ago": 1.2,
    "machine": 0.4,
    "minutes_in_hand": 2.2,
    "minutes_left": null,
@@ -19,7 +19,7 @@
     "tool-sync",
     "tool-gitio"
    ],
-   "worked": 1.7
+   "worked": 1.8
   },
   {
    "agent": "Otto",
@@ -30,12 +30,12 @@
    "minutes_in_hand": 0.4,
    "minutes_left": null,
    "module": "process",
-   "note": null,
-   "of": null,
+   "note": "assembly of the schematic from one file per module, in gitio and Schematic",
+   "of": 5,
    "reason": null,
    "staffed": 461.3,
    "state": "working",
-   "step": null,
+   "step": 1,
    "surface": [
     "process",
     "tool-check",
@@ -50,7 +50,7 @@
    "agent": "Ula",
    "card": "stories-load-the-tool-once",
    "machine": 4.6,
-   "minutes_ago": 3.1,
+   "minutes_ago": 3.2,
    "minutes_in_hand": 67.3,
    "staffed": 0.1,
    "state": "finished",
@@ -72,7 +72,7 @@
   "fault line: the card the-tool-judges-its-own-modules is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card trunk-reads-results is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
-  "fault line: 1 need on .p8/config.json, in the module process, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 400 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
+  "fault line: 1 need on .p8/config.json, in the module process, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 401 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take .p8/config.json --agent <you>",
   "fault line: 1 need on .p8/schematic.json, in the module process, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 376 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 192 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/cli/asking.ml, in the module cli, which nobody holds, unclaimed for 438 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
@@ -89,7 +89,7 @@
   "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 438 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 251 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 249 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 458 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 459 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 404 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 404 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 401 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
@@ -130,7 +130,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 669.8,
+   "last_sign_minutes_ago": 669.9,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -141,7 +141,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 451.0,
+   "last_sign_minutes_ago": 451.1,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -154,7 +154,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 694.0,
+   "last_sign_minutes_ago": 694.1,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -167,7 +167,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 686.4,
+   "last_sign_minutes_ago": 686.5,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -180,7 +180,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 720.5,
+   "last_sign_minutes_ago": 720.6,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -193,7 +193,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 521.5,
+   "last_sign_minutes_ago": 521.6,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -206,7 +206,7 @@
    "cards": [
     "a-command-starts-few-gits"
    ],
-   "last_sign_minutes_ago": 1.1,
+   "last_sign_minutes_ago": 1.2,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -258,7 +258,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 696.6,
+   "last_sign_minutes_ago": 696.7,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -295,7 +295,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 181.1,
+   "last_sign_minutes_ago": 181.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -308,7 +308,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 645.3,
+   "last_sign_minutes_ago": 645.4,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -319,7 +319,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 460.4,
+   "last_sign_minutes_ago": 460.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -345,7 +345,7 @@
    "cards": [
     "stories-load-the-tool-once"
    ],
-   "last_sign_minutes_ago": 2.8,
+   "last_sign_minutes_ago": 2.9,
    "reason": null,
    "role": null,
    "started": null,
@@ -356,7 +356,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 317.1,
+   "last_sign_minutes_ago": 317.2,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -382,7 +382,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 631.5,
+   "last_sign_minutes_ago": 631.6,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -395,7 +395,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 612.9,
+   "last_sign_minutes_ago": 613.0,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -412,6 +412,6 @@
   "Nell",
   "Otto"
  ],
- "written": 1797209612.1,
- "written_at": "2026-12-14 00:53:32 UTC"
+ "written": 1797209615.7,
+ "written_at": "2026-12-14 00:53:35 UTC"
 }
