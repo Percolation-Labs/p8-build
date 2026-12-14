@@ -4,7 +4,7 @@
    "agent": "Arlo",
    "card": "the-scratch-space-loses-nothing",
    "claimed": 1797276569.751,
-   "last_sign_minutes_ago": 2.0,
+   "last_sign_minutes_ago": 2.1,
    "machine": 0.0,
    "minutes_in_hand": 4.5,
    "minutes_left": null,
@@ -24,9 +24,9 @@
    "agent": "Cato",
    "card": "trunk-reads-results",
    "claimed": 1797276805.154,
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "machine": 0.0,
-   "minutes_in_hand": 0.5,
+   "minutes_in_hand": 0.6,
    "minutes_left": null,
    "module": "trunk",
    "note": null,
@@ -39,13 +39,13 @@
     "trunk",
     "git"
    ],
-   "worked": 0.5
+   "worked": 0.6
   },
   {
    "agent": "Toby",
    "card": "a-merge-closes-its-issues",
    "machine": 0.2,
-   "minutes_ago": 2.3,
+   "minutes_ago": 2.4,
    "minutes_in_hand": 0.3,
    "staffed": 0.1,
    "state": "finished",
@@ -92,7 +92,7 @@
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, which nobody holds, unclaimed for 1579 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, which nobody holds, unclaimed for 1524 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, where card the-scratch-space-loses-nothing (Arlo) works, unclaimed for 2821 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card the-scratch-space-loses-nothing (Arlo) works, unclaimed for 1524 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card the-scratch-space-loses-nothing (Arlo) works, unclaimed for 1525 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, leased by Arlo on card the-scratch-space-loses-nothing, unclaimed for 1521 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card the-scratch-space-loses-nothing (Arlo) works, unclaimed for 1548 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card the-scratch-space-loses-nothing (Arlo) works, unclaimed for 1552 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
@@ -104,7 +104,7 @@
  ],
  "needs_unclaimed": {
   "count": 53,
-  "oldest_minutes": 3107.8
+  "oldest_minutes": 3107.9
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -133,7 +133,7 @@
    "cards": [
     "the-scratch-space-loses-nothing"
    ],
-   "last_sign_minutes_ago": 2.0,
+   "last_sign_minutes_ago": 2.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -146,7 +146,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1790.2,
+   "last_sign_minutes_ago": 1790.3,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -159,7 +159,7 @@
    "cards": [
     "trunk-reads-results"
    ],
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -183,7 +183,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1814.4,
+   "last_sign_minutes_ago": 1814.5,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -209,7 +209,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1840.9,
+   "last_sign_minutes_ago": 1841.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -272,7 +272,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1817.0,
+   "last_sign_minutes_ago": 1817.1,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -309,7 +309,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1301.5,
+   "last_sign_minutes_ago": 1301.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -370,7 +370,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1741.2,
+   "last_sign_minutes_ago": 1741.3,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -383,7 +383,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1751.9,
+   "last_sign_minutes_ago": 1752.0,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -418,6 +418,6 @@
   "Cato",
   "Toby"
  ],
- "written": 1797276837.8,
- "written_at": "2026-12-14 19:33:57 UTC"
+ "written": 1797276840.3,
+ "written_at": "2026-12-14 19:34:00 UTC"
 }
