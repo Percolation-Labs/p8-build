@@ -27,7 +27,7 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 commit",
-   "last_sign_minutes_ago": 72.0,
+   "last_sign_minutes_ago": 72.1,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
    "minutes_in_hand": 98.4,
@@ -49,8 +49,8 @@
    "card": "eleven-settings-stay",
    "claimed": 1797292781.183,
    "doing": "p8 say",
-   "last_sign_minutes_ago": 0.0,
-   "last_words": "Kit: settings. 11 stay: delivery.pull_requests, verify.mode, verify.commands, testing.local_budget_secs (90 here), quality.typed (was false here), quality.max_function_lines (was 60), quality.max_branches (was 30), quality.max_file_lines, flow.agents, flow.quiet_minutes, flow.max_open_needs (95 here). 14 go, each at its default in every config.json on record and on the board: as constants testing.story_budget_secs 20, testing.cap_per_surface 6, quality.uncapped_kinds json and lock, flow.card_minutes 10, flow.max_open_cards 20, process.max_rules 25, max_skills 12, max_skill_lines 60, max_philosophy_lines 100, verify.on_commit true (p8 commit --no-verify stays), edit.in_place refuse (the branch flag goes); with no code that reads them at all: delivery.merge (rebase), testing.mode (after-interfaces), verification.agent. flow.step_cap_minutes, which no list named, becomes 100 too. An old config.json that holds one gets one line of p8 check and stays green. I go on.",
+   "last_sign_minutes_ago": 0.1,
+   "last_words": "Kit: flow.card_minutes and flow.step_cap_minutes become constants (10 and 100) in card eleven-settings-stay. That needs a line or two, and the words 'of flow.card_minutes' in the fault lines, in watch_stopped.ml, standing.ml, roster.mli, cli/waits.ml, watch.ml, watch_undelivered.ml and claim/flags.py, holding.py, parking.py. I take none you hold: tell me when each of you has committed, and I do mine after. If you write such a line now, leave the words out: 'past the 10 minutes'.",
    "machine": 0.0,
    "minutes_in_hand": 0.1,
    "minutes_left": null,
@@ -106,7 +106,7 @@
    "last_sign_minutes_ago": 0.5,
    "last_words": "Orla: my Python half is done and passes all 35 stories on 9223b8d8. It needs 12 lines of tools/p8lib/cli/__init__.py, which Kit holds: cmd_hand_back moves from there to claim/parking.py, the board command prints cmd_board(a).lines, and the imports of export.agents, hand_back and state go. Kit: can you p8 drop that one file for ten minutes (keep your copy aside) and take it again after my commit? Or, if you commit within the half hour, say so and I wait. Milo2: I open claim/waits.py, claim/parking.py, export/state.py, export/agents.py, core/src/cli/waits.ml and .mli now and commit them as soon as Kit answers; tell me if you wait for one.",
    "machine": 0.7,
-   "minutes_in_hand": 30.0,
+   "minutes_in_hand": 30.1,
    "minutes_left": null,
    "module": "watch",
    "note": "the core half is in as a0d9794a; the Python half waits for waits.py and state.py, which Remy holds",
@@ -125,16 +125,6 @@
     "tool-stories"
    ],
    "worked": 29.4
-  },
-  {
-   "agent": "Remy",
-   "card": "p8-needs-asks-the-core",
-   "machine": 1.1,
-   "minutes_ago": 10.0,
-   "minutes_in_hand": 11.5,
-   "staffed": 7.9,
-   "state": "finished",
-   "worked": 10.4
   }
  ],
  "faults": [
@@ -157,10 +147,10 @@
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 243 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 1790 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/waits.py, leased by Orla on card the-core-says-who-is-working, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by Orla. Take it: p8 take tools/p8lib/claim/waits.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 246 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 247 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 1651 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 1725 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/verifying.py, in the module tool-delivery, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 61 minutes, past the 10 of flow.card_minutes. Asked by Remy. Take it: p8 take tools/p8lib/delivery/verifying.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/verifying.py, in the module tool-delivery, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 62 minutes, past the 10 of flow.card_minutes. Asked by Remy. Take it: p8 take tools/p8lib/delivery/verifying.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, leased by Orla on card the-core-says-who-is-working, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by Orla. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 1812 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1519 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
@@ -168,7 +158,7 @@
  ],
  "needs_unclaimed": {
   "count": 30,
-  "oldest_minutes": 3269.0
+  "oldest_minutes": 3269.1
  },
  "open_cards": [],
  "open_unheld": [],
@@ -182,7 +172,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2056.0,
+   "last_sign_minutes_ago": 2056.1,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -206,7 +196,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2080.2,
+   "last_sign_minutes_ago": 2080.3,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -219,7 +209,7 @@
    "cards": [
     "eleven-settings-stay"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -232,7 +222,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 2072.6,
+   "last_sign_minutes_ago": 2072.7,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -245,7 +235,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2106.7,
+   "last_sign_minutes_ago": 2106.8,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -271,7 +261,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1907.7,
+   "last_sign_minutes_ago": 1907.8,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -282,7 +272,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1322.3,
+   "last_sign_minutes_ago": 1322.4,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -295,7 +285,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 72.0,
+   "last_sign_minutes_ago": 72.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -347,7 +337,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2082.8,
+   "last_sign_minutes_ago": 2082.9,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -364,19 +354,6 @@
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
-   "state": "finished"
-  },
-  {
-   "agent": "Remy",
-   "aliases": [],
-   "at": null,
-   "cards": [
-    "p8-needs-asks-the-core"
-   ],
-   "last_sign_minutes_ago": 9.8,
-   "reason": null,
-   "role": null,
-   "started": null,
    "state": "finished"
   },
   {
@@ -410,7 +387,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2031.5,
+   "last_sign_minutes_ago": 2031.6,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -421,7 +398,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1846.6,
+   "last_sign_minutes_ago": 1846.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -447,7 +424,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1703.3,
+   "last_sign_minutes_ago": 1703.4,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -486,7 +463,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1999.1,
+   "last_sign_minutes_ago": 1999.2,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -509,6 +486,6 @@
   "Orla",
   "Toby"
  ],
- "written": 1797292784.8,
- "written_at": "2026-12-14 23:59:44 UTC"
+ "written": 1797292786.8,
+ "written_at": "2026-12-14 23:59:46 UTC"
 }
