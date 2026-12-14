@@ -1,5 +1,14 @@
 {
  "accept": "a project whose board holds breaks, escapes and a mode step, and whose config.json still has watchdog settings, verifies under the verify.mode it set; p8 status says a red trunk and nothing of escapes",
+ "contract": [],
+ "files": [
+  "skills/settings.md",
+  "tests/test_tool_story.py",
+  "tools/p8_founding.py",
+  "tools/p8lib/export/state.py",
+  "tools/p8lib/settings/__init__.py",
+  "tools/p8lib/settings/watchdog.py"
+ ],
  "id": "verify-mode-is-what-was-set",
  "module": "tool-settings",
  "owner": "Orla",
