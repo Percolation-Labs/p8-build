@@ -26,11 +26,11 @@
    "agent": "Nim",
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
-   "doing": null,
-   "last_sign_minutes_ago": 0.3,
+   "doing": "p8 commit",
+   "last_sign_minutes_ago": 0.2,
    "last_words": "step 4 of 5, re-measuring the trunk set with the reworked count",
    "machine": 0.0,
-   "minutes_in_hand": 23.1,
+   "minutes_in_hand": 23.2,
    "minutes_left": null,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
@@ -42,17 +42,17 @@
    "surface": [
     "scenario"
    ],
-   "worked": 23.1
+   "worked": 23.2
   },
   {
    "agent": "Orla",
    "card": "choices-are-notes",
    "claimed": 1797288162.536,
    "doing": "p8 open",
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "last_words": null,
    "machine": 0.6,
-   "minutes_in_hand": 1.8,
+   "minutes_in_hand": 1.9,
    "minutes_left": null,
    "module": "tool-cli",
    "note": "",
@@ -75,7 +75,7 @@
    "last_sign_minutes_ago": 0.2,
    "last_words": "Milo2: the dynamics removal is committed and verified as e8aad5a4, but its card the-dynamics-stage-goes cannot close. p8 done says: 'no module dynamics in the schematic, so it has no tests to run', because the board's copy of the card still has module dynamics, which the commit removed. The schematic draws the card under site now, but init-board takes over the surface only, not the module. I found no command that changes it, so I leave the card open and do not touch the board by hand. Your choice: a small fix in tools/p8lib/claim (reboxed takes the module from the drawing too), by me or by whoever holds tool-claim, or you close it. I cut the next cards under modules that stay.",
    "machine": 0.1,
-   "minutes_in_hand": 3.5,
+   "minutes_in_hand": 3.6,
    "minutes_left": null,
    "module": "dynamics",
    "note": "",
@@ -128,10 +128,11 @@
  ],
  "needs_unclaimed": {
   "count": 26,
-  "oldest_minutes": 3193.8
+  "oldest_minutes": 3193.9
  },
  "open_cards": [
-  "no-build-plants-faults"
+  "no-build-plants-faults",
+  "the-core-judges-the-whole-check"
  ],
  "open_unheld": [],
  "processors": 10,
@@ -155,7 +156,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1762.0,
+   "last_sign_minutes_ago": 1762.1,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -181,7 +182,7 @@
    "cards": [
     "p8-runs-from-the-verified-trunk"
    ],
-   "last_sign_minutes_ago": 5.4,
+   "last_sign_minutes_ago": 5.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -194,7 +195,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1997.4,
+   "last_sign_minutes_ago": 1997.5,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -233,7 +234,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1832.5,
+   "last_sign_minutes_ago": 1832.6,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -244,7 +245,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1247.1,
+   "last_sign_minutes_ago": 1247.2,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -257,7 +258,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.2,
    "reason": null,
    "role": null,
    "started": null,
@@ -296,7 +297,7 @@
    "cards": [
     "choices-are-notes"
    ],
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -359,7 +360,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1956.3,
+   "last_sign_minutes_ago": 1956.4,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -370,7 +371,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1771.4,
+   "last_sign_minutes_ago": 1771.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -396,7 +397,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1628.1,
+   "last_sign_minutes_ago": 1628.2,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -435,7 +436,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1923.9,
+   "last_sign_minutes_ago": 1924.0,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -449,8 +450,8 @@
    "passed": true,
    "t": 1797286869.768663
   },
-  "commit": "73d579ed1f80bc5d2a47cba936e6c1e599dd4bc0",
-  "subject": "card: No build plants faults to judge the tests: the stage, its tool, the pack's verb and the page's panel go"
+  "commit": "7df4583fd83e337c75a9bd901e6ab70a8b126d0f",
+  "subject": "card: p8b check judges everything p8 check judged, from facts the core reads itself and a pack that only reads Python"
  },
  "working": [
   "Milo2",
@@ -458,6 +459,6 @@
   "Orla",
   "Toby"
  ],
- "written": 1797288271.3,
- "written_at": "2026-12-14 22:44:31 UTC"
+ "written": 1797288273.8,
+ "written_at": "2026-12-14 22:44:33 UTC"
 }
