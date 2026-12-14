@@ -6,7 +6,7 @@
    "claimed": 1797276863.693,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.6,
-   "minutes_in_hand": 18.1,
+   "minutes_in_hand": 18.2,
    "minutes_left": null,
    "module": "proc",
    "note": "verifying a commit",
@@ -34,7 +34,7 @@
    "agent": "Esk",
    "card": "the-tool-judges-its-own-modules",
    "claimed": 1797276867.544,
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.3,
    "machine": 1.4,
    "minutes_in_hand": 18.1,
    "minutes_left": null,
@@ -94,8 +94,8 @@
   "fault line: 1 need on .p8/rules.json, in the module process, where card the-tool-judges-its-own-modules (Esk) works, unclaimed for 3021 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 4 needs on .p8/schematic.json, in the module process, where card the-tool-judges-its-own-modules (Esk) works, unclaimed for 2927 minutes, past the 10 of flow.card_minutes. Asked by Cy, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1331 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
-  "fault line: 1 need on core/src/cli/asking.ml, leased by Wren on card reading-output-means-handling-failure, unclaimed for 1577 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
-  "fault line: 1 need on core/src/git/git.ml, leased by Wren on card reading-output-means-handling-failure, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/src/git/git.ml --agent <you>",
+  "fault line: 1 need on core/src/cli/asking.ml, in the module cli, where card reading-output-means-handling-failure (Wren) works, unclaimed for 1577 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
+  "fault line: 1 need on core/src/git/git.ml, in the module git, where card reading-output-means-handling-failure (Wren) works, unclaimed for 13 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/src/git/git.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 1543 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, where card reading-output-means-handling-failure (Wren) works, unclaimed for 1420 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, which nobody holds, unclaimed for 1456 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
@@ -115,7 +115,7 @@
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, which nobody holds, unclaimed for 1543 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, which nobody holds, unclaimed for 2840 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, which nobody holds, unclaimed for 1543 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1539 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, which nobody holds, unclaimed for 1540 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, which nobody holds, unclaimed for 1567 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1571 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, which nobody holds, unclaimed for 1573 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
@@ -166,7 +166,7 @@
    "cards": [
     "trunk-reads-results"
    ],
-   "last_sign_minutes_ago": 3.7,
+   "last_sign_minutes_ago": 3.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -177,7 +177,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1590.0,
+   "last_sign_minutes_ago": 1590.1,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -203,7 +203,7 @@
    "cards": [
     "the-tool-judges-its-own-modules"
    ],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.3,
    "reason": null,
    "role": null,
    "started": null,
@@ -216,7 +216,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1825.4,
+   "last_sign_minutes_ago": 1825.5,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -279,7 +279,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1601.9,
+   "last_sign_minutes_ago": 1602.0,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -439,14 +439,14 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "83c077a35b4697d079453179967a0fb1bfa16469",
-  "subject": "tool-check: an import inside the tool is judged against the schematic like any other"
+  "commit": "3e7e708ca4755d9908de17489e2f10e3f66ae063",
+  "subject": "proc: what a command printed can only be read by code that has handled the command failing"
  },
  "working": [
   "Esk",
   "Toby",
   "Wren"
  ],
- "written": 1797277950.7,
- "written_at": "2026-12-14 19:52:30 UTC"
+ "written": 1797277953.4,
+ "written_at": "2026-12-14 19:52:33 UTC"
 }
