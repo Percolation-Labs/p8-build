@@ -6,7 +6,7 @@
    "claimed": 1797209482.31,
    "last_sign_minutes_ago": 777.5,
    "machine": 0.4,
-   "minutes_in_hand": 843.5,
+   "minutes_in_hand": 843.6,
    "minutes_left": null,
    "module": "tool-sync",
    "note": "built and measured in a clone, patch ready; blocked: shared folder unreadable (KeyError modules), tool-claim in Otto's card",
@@ -25,9 +25,9 @@
    "agent": "Otto",
    "card": "a-module-draws-its-own-edges",
    "claimed": 1797209589.959,
-   "last_sign_minutes_ago": 827.6,
+   "last_sign_minutes_ago": 827.7,
    "machine": 0.0,
-   "minutes_in_hand": 841.7,
+   "minutes_in_hand": 841.8,
    "minutes_left": null,
    "module": "process",
    "note": "put broke the trunk tool: it reads .p8/schematic.json whole",
@@ -45,13 +45,13 @@
     "schematic",
     "tool"
    ],
-   "worked": 841.7
+   "worked": 841.8
   },
   {
    "agent": "Otto",
    "card": "shared-files-merge-by-entry",
    "claimed": 1797210006.183,
-   "last_sign_minutes_ago": 833.8,
+   "last_sign_minutes_ago": 833.9,
    "machine": 0.0,
    "minutes_in_hand": 834.8,
    "minutes_left": null,
@@ -106,9 +106,9 @@
   "fault line: 2 needs on tests/tool-claim/test_one_holder_story.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1195 minutes, past the 10 of flow.card_minutes. Asked by Lux, Quin. Take it: p8 take tests/tool-claim/test_one_holder_story.py --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card shared-files-merge-by-entry (Otto) works, unclaimed for 844 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1245 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1005 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1006 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
   "fault line: 4 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 2637 minutes, past the 10 of flow.card_minutes. Asked by Fay, Nia, Vale, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1279 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1280 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/committing.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1093 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/holding.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1091 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/holding.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/parking.py, in the module tool-claim, where card a-module-draws-its-own-edges (Otto) works, unclaimed for 1300 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/claim/parking.py --agent <you>",
@@ -129,7 +129,7 @@
  ],
  "needs_unclaimed": {
   "count": 53,
-  "oldest_minutes": 2828.7
+  "oldest_minutes": 2828.8
  },
  "open_unheld": [
   "a-clause-id-is-never-reused",
@@ -156,7 +156,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1511.1,
+   "last_sign_minutes_ago": 1511.2,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -245,7 +245,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1281.6,
+   "last_sign_minutes_ago": 1281.7,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -258,7 +258,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1304.3,
+   "last_sign_minutes_ago": 1304.4,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -272,7 +272,7 @@
     "a-module-draws-its-own-edges",
     "shared-files-merge-by-entry"
    ],
-   "last_sign_minutes_ago": 827.6,
+   "last_sign_minutes_ago": 827.7,
    "reason": null,
    "role": null,
    "started": null,
@@ -298,7 +298,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1129.7,
+   "last_sign_minutes_ago": 1129.8,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -311,7 +311,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1496.9,
+   "last_sign_minutes_ago": 1497.0,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -322,7 +322,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1022.4,
+   "last_sign_minutes_ago": 1022.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -359,11 +359,11 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 25.4,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
-   "state": "stopped"
+   "state": "working"
   },
   {
    "agent": "Vale",
@@ -383,7 +383,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1462.1,
+   "last_sign_minutes_ago": 1462.2,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -396,7 +396,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1472.8,
+   "last_sign_minutes_ago": 1472.9,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -426,7 +426,9 @@
   "commit": "efde054169baf0086a325040aefb89b45d793ae4",
   "subject": "ci: brew installs p8 0.0.17"
  },
- "working": [],
- "written": 1797260092.2,
- "written_at": "2026-12-14 14:54:52 UTC"
+ "working": [
+  "Toby"
+ ],
+ "written": 1797260096.2,
+ "written_at": "2026-12-14 14:54:56 UTC"
 }
