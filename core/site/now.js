@@ -21,13 +21,13 @@ function stateUrl() {
 function snapshotAgents() {
   return D.cards.filter(function (c) { return c.status === "doing"; }).map(function (c) {
     var f = flashes[c.id] || {};
-    return { agent: c.owner, card: c.id, state: "working", claimed: c.claimed, step: f.step, of: f.of, note: f.note, signed: f.t };
+    return { agent: c.owner, card: c.id, state: "working", claimed: c.claimed, step: f.step, of: f.of, note: f.note || f.doing, signed: f.t };
   });
 }
 function liveAgents(s) {
   return s.agents.map(function (a) {
     var signed = typeof a.last_sign_minutes_ago === "number" ? s.written - a.last_sign_minutes_ago * 60 : null;
-    return { agent: a.agent, card: a.card, state: a.state, reason: a.reason, claimed: a.claimed, step: a.step, of: a.of, note: a.note, signed: signed };
+    return { agent: a.agent, card: a.card, state: a.state, reason: a.reason, claimed: a.claimed, step: a.step, of: a.of, note: a.note || a.doing, signed: signed };
   });
 }
 
@@ -73,7 +73,7 @@ function takeState(s) {
     }
     if (!c) return;
     c.status = a.state === "finished" ? "done" : "doing"; c.owner = a.agent; c.claimed = a.claimed || c.claimed;
-    if (typeof a.step === "number" && a.state !== "finished") flashes[c.id] = { t: s.written - (a.last_sign_minutes_ago || 0) * 60, agent: a.agent, card: c.id, step: a.step, of: a.of, note: a.note };
+    if (typeof a.step === "number" && a.state !== "finished") flashes[c.id] = { t: s.written - (a.last_sign_minutes_ago || 0) * 60, agent: a.agent, card: c.id, step: a.step, of: a.of, note: a.note || a.doing };
   });
   (s.open_cards || s.open_unheld || []).forEach(function (id) { if (cardById[id]) { cardById[id].status = "open"; cardById[id].owner = null; } });
   if (before !== JSON.stringify(D.cards.map(function (c) { return [c.id, c.status, c.owner]; }))) { board(); draw(); }

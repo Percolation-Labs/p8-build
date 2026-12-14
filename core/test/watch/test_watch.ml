@@ -182,8 +182,8 @@ let idle_wake_tests origin here phone =
      | Ok _ -> false)
 
 (* What p8 progress does on another machine: one file on the signal branch, overwritten, and no commit on the board. *)
-let flash dir t note =
-  let text = Printf.sprintf {|{"agent":"sup","card":"c","note":"%s","of":5,"step":4,"t":%d.0}|} note t in
+let flash ?(by_tool = "") dir t note =
+  let text = Printf.sprintf {|{"agent":"sup","card":"c","note":"%s","of":5,"step":4,"t":%d.0%s}|} note t by_tool in
   Proc.write_file (dir ^ "/flash.json") text;
   let blob = run dir [ "hash-object"; "-w"; "flash.json" ] in
   run dir [ "read-tree"; "--empty" ] |> ignore;
@@ -206,7 +206,7 @@ let stopped_tests origin here phone =
     && (match look 12 with [ l ] -> has "stopped: sup on the card c, with no sign for 11 minutes. It left no word why." l && has "p8 hand-back c" l | _ -> false)
     && look 13 = [] && board () = before);
   flash phone 1200 "the put broke the tool";
-  put phone 1210 "note" ~fields:{|"agent":"sup","to":"joe","text":"t"|} [];
+  put phone 1210 "note" ~fields:{|"agent":"sup","to":"joe","card":"other","text":"of another card"|} [];
   let quiet = look 29 and told = look 32 in
   check "WCH-17 with the silence comes the last thing the agent said of its work, and a flash that moved no board counts as a sign of it"
     (quiet = [] && match told with [ l ] -> has "The last it said: step 4 of 5, the put broke the tool." l | _ -> false);
@@ -220,6 +220,54 @@ let stopped_tests origin here phone =
   List.iter (fun m -> ignore (look ~who:w m)) [ 202; 204; 206; 208; 210 ];
   check "WCH-19 and one that stays quiet after it is told of" (List.length (look ~who:w 212) = 1)
 
+let own_words_tests () =
+  let words ?flash events =
+    let events = List.map (fun (t, body) -> Result.get_ok (Git.parse_event (Printf.sprintf {|{"t":%d,"project":"shop","agent":"sup",%s}|} t body))) events in
+    let flashes = Option.to_list (Option.map (fun f -> Result.get_ok (Result.bind (Jx.parse (Printf.sprintf {|{"agent":"sup","card":"c","of":5,"step":2,%s}|} f)) Flash_types.flash_of_json)) flash) in
+    Watch_stopped.words { Lease.events; flashes; worked = []; carried = [] } ~holder:"sup" ~card:"c" in
+  let claim = (10, {|"kind":"claim","card":"c"|}) and note t card = (t, Printf.sprintf {|"kind":"note","text":"delivered"%s|} card) in
+  let old = [ "at work: p8 open"; "verifying a commit"; "delivering a pull request"; "following the trunk"; "waiting for what it was refused"; "p8b build running" ] in
+  check "WCH-23 a note the agent wrote since it took the card is its words, and one from before, or of another card, is not"
+    (words ~flash:{|"t":15,"note":"built"|} [ claim; note 20 "" ] = Some "delivered" && words [ note 20 {|,"card":"c"|} ] = Some "delivered"
+    && words [ note 5 ""; claim; note 20 {|,"card":"d"|} ] = None
+    && words [ claim; (20, {|"kind":"need","card":"d","path":"x","why":"y","holder":"joe"|}) ] = Some "it asked for x: y");
+  check "WCH-24 what a tool up to 0.0.19 flashed by itself is never the words of an agent"
+    (List.for_all (fun o -> words ~flash:(Printf.sprintf {|"t":30,"note":"%s"|} o) [ claim; note 20 "" ] = Some "delivered") old);
+  check "WCH-24 a flash the tool wrote keeps the agent's words at the time they were said, so a later note is newer"
+    (words ~flash:{|"t":30,"note":"built","said":15,"doing":"following the trunk"|} [ claim ] = Some "step 2 of 5, built"
+    && words ~flash:{|"t":30,"note":"built","said":15,"doing":"following the trunk"|} [ claim; note 20 "" ] = Some "delivered"
+    && words ~flash:{|"t":30,"note":"","doing":"following the trunk"|} [ claim ] = None)
+
+let finished_tests origin here phone =
+  let look minute =
+    let heard = ref [] in
+    let who = Result.get_ok (Watch.start (Result.get_ok (Project.load here)) ~names:"ida,coordinator") in
+    ignore (Result.get_ok (Watch.look ~now:(float_of_int (minute * 60)) who (fun l -> heard := l :: !heard)));
+    !heard in
+  let held files = [ ("c", Printf.sprintf {|{"id":"c","module":"m","owner":"sup","status":"doing","surface":["c"],"title":"t","files":[%s]}|} files) ] in
+  let commit t = put phone t "commit" ~fields:(Printf.sprintf {|"agent":"sup","card":"c","commit":"abc%d","files":1,"waited":0.0|} t) in
+  let land_ () =
+    let parent = match Proc.run "git" [ "-C"; origin; "rev-parse"; "-q"; "--verify"; "refs/heads/main" ] with Ok p -> [ "-p"; String.trim p.Proc.out ] | Error _ -> [] in
+    run phone [ "read-tree"; "--empty" ] |> ignore;
+    Proc.write_file (phone ^ "/work") (String.concat "" parent);
+    run phone [ "add"; "work" ] |> ignore;
+    let made = run phone ([ "commit-tree"; run phone [ "write-tree" ] ] @ parent @ [ "-m"; "m: work"; "-m"; "Card: c" ]) in
+    run phone [ "push"; "-q"; "origin"; made ^ ":refs/heads/main" ] |> ignore in
+  let says what = function [ l ] -> has what l | _ -> false in
+  let finished = "The work is finished: origin's trunk holds its commit, and the card waits to be closed, in a clone that followed the trunk: p8 done c --agent sup" in
+  put phone 60 "claim" ~fields:{|"agent":"sup","card":"c"|} (held "");
+  commit 120 [];
+  let before = look 20 in
+  land_ ();
+  commit 1800 [];
+  let one_of_two = look 50 in
+  land_ ();
+  put phone 3600 "progress" ~fields:{|"agent":"sup","card":"c","step":1,"of":1,"note":"landed","minutes":1|} [];
+  let both = look 80 in
+  put phone 6000 "progress" ~fields:{|"agent":"sup","card":"c","step":1,"of":1,"note":"more","minutes":1|} (held {|"x"|});
+  check "WCH-25 a stopped agent whose commits are all on origin's trunk and that has no file open is told of as finished work, with the command that closes the card"
+    (says "p8 hand-back c" before && says "p8 hand-back c" one_of_two && says finished both && says "p8 hand-back c" (look 120))
+
 let () =
   Unix.putenv "P8_OFFLINE" ""; (* the release sets it, and the origin of these tests is a folder *)
   wanted_tests ();
@@ -227,4 +275,6 @@ let () =
   idle_tests ();
   clones idle_wake_tests;
   clones stopped_tests;
+  own_words_tests ();
+  clones finished_tests;
   finish ()

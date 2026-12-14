@@ -59,7 +59,7 @@ let () =
   check "LSE-3 a silent holder whose work no trunk commit carries, or no verified event names, is handed back open"
     (ask ~seen:{ seen with carried = [] } [ f "ci/run.sh"; Lease.Contract "tool-stories" ] = back
     && ask ~seen:{ seen with events = unverified } [ f "ci/run.sh"; Lease.Contract "tool-stories" ] = back);
-  let flash = { Flash_types.agent = "Joss"; card = joss_card; step = 3; of_ = 6; note = "n"; t = 1797158940.0 } in
+  let flash = { Flash_types.agent = "Joss"; card = joss_card; step = 3; of_ = 6; note = "n"; doing = None; said = None; t = 1797158940.0 } in
   check "LSE-4 the second to open a file a working holder has open is refused with the 24 minutes its lease has left, and a contract change with the contract holder's, and nothing is taken"
     (ask ~seen:{ seen with flashes = [ flash ] } [ f "tools/p8.py"; Lease.Contract "tool-stories" ]
     = Lease.Refused [ (joss (f "tools/p8.py"), Some 24.); (joss (Lease.Contract "tool-stories"), Some 24.) ]);

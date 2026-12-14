@@ -10,4 +10,10 @@ record Flash
   card : string
   step : int
   of : int
+  # What the agent itself said last on the card. Never words of the tool: those are doing.
   note : string
+  # What a command of the tool is doing, when the tool wrote this flash by itself to show that the agent is at work.
+  doing : string optional
+  # When the agent said the note, in a flash the tool wrote: the tool keeps the words and their time. Left out when
+  # the agent wrote the flash, and when it had said nothing.
+  said : float optional

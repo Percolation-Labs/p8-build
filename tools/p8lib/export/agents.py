@@ -59,11 +59,13 @@ def card_line(r: Row, h: Row) -> str:
     """One agent and one card of its own in one plain line. A silence still inside the lease is said with its minutes."""
     if h["state"] == "finished":
         return "%s just finished %s, %s minutes ago" % (label(r), h["card"], h["minutes_ago"])
-    step = ", step %s of %s: %s" % (h["step"], h["of"], h["note"] or "") if h.get("step") is not None else ", no flash yet"
+    step = ", step %s of %s: %s" % (h["step"], h["of"], h["note"] or h["doing"] or "") if h.get("step") is not None else ", no flash yet"
     left = ", about %s minutes left" % h["minutes_left"] if h.get("minutes_left") is not None else ""
     what = {"working": "is working on", "blocked": "is blocked on", "stopped": "has stopped on"}[r["state"]]
     tail = ". Blocked: %s" % h["reason"] if h["state"] == "blocked" else ""
     quiet = ". No sign for %s minutes" % h["last_sign_minutes_ago"] if h["state"] == "silent" or r["state"] == "stopped" else ""
+    if r["state"] == "stopped":  # what it was doing is over, so the line says what it last said, as p8b watch does
+        step, left, quiet = "", "", quiet + (". The last it said: %s" % h["last_words"] if h["last_words"] else ". It left no word why")
     return "%s %s %s (module %s), %s minutes in hand%s%s%s%s" % (label(r), what, h["card"], h["module"], h["minutes_in_hand"], step, left, tail, quiet)
 
 def idle_line(r: Row) -> str:

@@ -194,6 +194,12 @@ let idle_cards w now at hand =
 let fetch_flashes w =
   if shared w then Result.map ignore (git w [ "fetch"; "-q"; "--no-tags"; "origin"; "+refs/heads/p8-now*:refs/remotes/origin/p8-now*" ]) else Ok ()
 
+(* Asked for only when an agent that committed has stopped. An origin with no such trunk holds nobody's work. *)
+let landed w stopped =
+  let owing = List.exists (fun (h : Watch_stopped.hand) -> h.commits > 0) stopped in
+  if owing && shared w then ignore (git w [ "fetch"; "-q"; "--no-tags"; "origin"; "+refs/heads/main:" ^ Watch_stopped.trunk ]);
+  Watch_stopped.landed w.project stopped
+
 (* After a sleep every agent of this machine is as quiet as the machine was, so each gets its minutes again. *)
 let stopped_agents w now at hand =
   let minutes = float_of_int (Watch_stopped.term w.project) *. 60. in
@@ -210,7 +216,8 @@ let stopped_agents w now at hand =
   let due () = if rested then List.filter (fun (h : Watch_stopped.hand) -> now > h.until) (snd w.hands) else [] in
   let* () = if fst w.hands <> at || due () <> [] then read () else Ok () in
   let stopped = due () in
-  List.iter (fun h -> hand (one_line (Watch_stopped.line ~now h))) stopped;
+  let finished = landed w stopped in
+  List.iter (fun (h : Watch_stopped.hand) -> hand (one_line (Watch_stopped.line ~landed:(List.mem h.card finished) ~now h))) stopped;
   w.hands <- (at, List.filter (fun h -> not (List.mem h stopped)) (snd w.hands));
   let* _ = if stopped = [] then Ok "" else remember w (List.map (fun (h : Watch_stopped.hand) -> (key h, h.last)) stopped) in
   Ok (List.length stopped)

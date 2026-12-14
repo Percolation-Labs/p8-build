@@ -139,7 +139,7 @@ let long entries (c : command) project =
 
 let beating (c : command) project go =
   let asked = Beat.who ~agent:(List.assoc_opt "agent" c.options) ~card:(List.assoc_opt "card" c.options) in
-  match Result.bind asked (function None -> Ok () | Some w -> Beat.start project w ~note:("p8b " ^ c.name ^ " running")) with
+  match Result.bind asked (function None -> Ok () | Some w -> Beat.start project w ~doing:("p8b " ^ c.name ^ " running")) with
   | Ok () -> go ()
   | Error e -> prerr_endline ("p8b: " ^ e); 2
 

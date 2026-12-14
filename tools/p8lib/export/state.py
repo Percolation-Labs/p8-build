@@ -10,7 +10,7 @@ from p8lib.record.needs import Need, needs
 from p8lib.settings import cores, setting, watch_line
 from p8lib.claim.flags import flags
 from p8lib.claim.idle import limit, unstaffed
-from p8lib.claim.signs import worked_here
+from p8lib.claim.signs import last_words, worked_here
 from p8lib.claim.undelivered import undelivered_lines
 from p8lib.delivery.ground import ground
 from p8lib.heliograph import signals
@@ -102,6 +102,7 @@ def in_hand(cid: str, c: Card, ev: list[Event], flashes: dict[str, Json], found:
     return {"agent": agent, "card": cid, "module": c.get("module"), "surface": c.get("surface"), "state": standing(waits, last, now),
             "reason": waits[-1][1] if waits else None, "claimed": claimed, "minutes_in_hand": ago(claimed, now),
             "step": flash.get("step"), "of": flash.get("of"), "note": flash.get("note"),
+            "doing": flash.get("doing"), "last_words": last_words(ev, flash, agent, cid),
             "minutes_left": flash.get("minutes_left"), "last_sign_minutes_ago": ago(last, now),
             **spent(cid, agent, ev, claimed, now)}
 

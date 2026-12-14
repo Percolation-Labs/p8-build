@@ -30,7 +30,8 @@ val look : ?now:float -> t -> (string -> unit) -> (int, string) result
     The first look of a name that never listened here only marks the place to start from. A message counts as handed over once the function returned, so one that was cut off comes again.
 
     After the messages, who answers to [coordinator] gets one line for each agent that gave no sign on its card for
-    longer than [flow.quiet_minutes] at [now], past any step it declared, with the last it said. It is told of once
+    longer than [flow.quiet_minutes] at [now], past any step it declared, with the last it said itself, and that its work is finished when
+    origin's trunk holds it. It is told of once
     for each silence. When this machine slept since the look before, every holder first gets those minutes again.
 
     Then, once an open card has waited for an agent longer than [flow.card_minutes] at [now], as {!Watch_idle} judges

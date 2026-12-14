@@ -89,11 +89,11 @@ def due(agent: str, cid: str, now: float) -> bool:
 
 def renew(a: Args, cid: str) -> None:
     """Flash that the agent works on the card, so its lease runs on every machine that reads the signal. The step
-    it flashed last on this card is kept; with none, the flash says the command at step 0 of 0."""
+    it flashed last on this card is kept, with its words; with none, the flash is at step 0 of 0."""
     last = signals().get(str(a.agent), {})
     same = last.get("card") == cid and isinstance(last.get("step"), int) and isinstance(last.get("of"), int)
-    step, of, note = (last["step"], last["of"], last.get("note") or "") if same else (0, 0, "at work: p8 %s" % a.cmd)
-    signal(str(a.agent), card=cid, step=step, of=of, note=note)
+    step, of = (last["step"], last["of"]) if same else (0, 0)
+    signal(str(a.agent), card=cid, step=step, of=of, note="", doing="p8 %s" % a.cmd)
 
 @contextmanager
 def at_work(a: Args) -> Iterator[None]:
