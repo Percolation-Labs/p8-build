@@ -29,8 +29,8 @@ def unview(card: str) -> None:
     git("worktree", "remove", "--force", os.path.join(VIEW, card), check=False)
 
 def unspace(card: str, status: str) -> bool:
-    """Give up one card's scratch space, and answer whether it went. A done card's work is committed by definition,
-    so a copy left in its space is a stale snapshot of a commit. A parked card is taken up again and p8 claim tells
+    """Give up one card's scratch space, and answer whether it went. A done card's work is committed, so
+    most copies left in its space are stale snapshots of a commit; one that is not is moved aside and named. A parked card is taken up again and p8 claim tells
     its next holder what is open there, so one with files open keeps them and only an empty space goes."""
     if status == "parked" and ledger(card):
         return False

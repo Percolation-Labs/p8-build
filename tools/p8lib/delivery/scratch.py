@@ -9,6 +9,7 @@ from p8lib.record import Card, event, held_card
 from p8lib.settings import setting
 from p8lib.check.caps import over_the_caps
 from p8lib.jurisdiction import changed_paths, derived_of, in_box, module_of_path, owner_of
+from p8lib.delivery.clearing import clear_all, say_never_opened, set_aside
 from p8lib.delivery.landing import Arrival, hashes, land, landing
 from p8lib.delivery.contracts import contracts_changed
 from p8lib.delivery.stale import from_the_trunk
@@ -46,16 +47,23 @@ def keep(card: str, book: dict[str, Open]) -> None:
 def release(card: str) -> list[str]:
     """Give up everything a card has open. Its ledger and its copies go, the shared folder keeps what the card put
     there, and the paths released are answered. A card that has ended holds nothing: what it left behind may not
-    stand in the way of another agent."""
-    gone = sorted(ledger(card))
-    for p in gone:
-        full = os.path.join(space(card), p)
-        if os.path.lexists(full):
-            os.unlink(full)
+    stand in the way of another agent. A file the trunk does not hold is moved aside and named, never deleted."""
+    book = ledger(card)
+    clear_all(space(card), {p: o.base for p, o in book.items()})
     if os.path.exists(space(card) + ".json"):
         os.unlink(space(card) + ".json")
-    shutil.rmtree(space(card), ignore_errors=True)
-    return gone
+    return sorted(book)
+
+def copy_in(card: str, path: str) -> None:
+    """Copy a shared file to its place in a card's scratch space. A file already there was written by hand before it
+    was opened: it is the agent's work, so it stays, and that is said."""
+    there, shared = os.path.join(space(card), path), os.path.join(ROOT, path)
+    if os.path.lexists(there):
+        print("%s: you wrote this file before you opened it, so yours is kept and the shared one was not copied over it. "
+              "A put replaces the shared one with yours: compare it with %s first." % (path, shared))
+        return
+    os.makedirs(os.path.dirname(there), exist_ok=True)
+    shutil.copy2(shared, there)
 
 def cards() -> dict[str, Card]:
     """Every card on the board, read with two calls to Git, because a put has to be quick."""
@@ -169,7 +177,7 @@ def cmd_open(a: Args) -> None:
     the shared folder changes. It is refused whole if one path is in no module or in a module of the card's surface
     that another card took first. A file in a module the card does not hold yet is opened too, and it is said that
     p8 put asks the lease for that module: opening only copies, and the one decision about a module is the lease's.
-    To remove a file, open it and delete the copy."""
+    To remove a file, open it and delete the copy. A file written by hand where the copy would go is kept as it is."""
     _, card = held_card(a.card, a.agent)
     paths = list(dict.fromkeys(os.path.normpath(p) for p in a.paths))
     bad = not_held(a.card, widened(card, wanted(card, paths)), paths)
@@ -188,7 +196,7 @@ def cmd_open(a: Args) -> None:
             continue
         os.makedirs(os.path.dirname(there), exist_ok=True)
         if found[p]:
-            shutil.copy2(os.path.join(ROOT, p), there)
+            copy_in(a.card, p)
         # A file its holder opens as it stands in the shared folder is the holder's finished file from then on.
         book[p] = Open(found[p], found[p] if p in loose else None)
         print("%s  %s" % ("opened" if found[p] else "new   ", there))
@@ -202,17 +210,6 @@ def trunk_version(path: str) -> Arrival:
     r = subprocess.run(["git", "cat-file", "-p", "HEAD:" + path], cwd=ROOT, capture_output=True)
     mode = git("ls-tree", "HEAD", "--", path, check=False).stdout.split(" ")[0]
     return Arrival(path, r.stdout if r.returncode == 0 else None, 0o755 if mode == "100755" else 0o644)
-
-def set_aside(card: str, path: str) -> str | None:
-    """Move a dropped file's copy out of the card's scratch space into <card>.dropped beside it, where it is kept and
-    holds no lease. The place it went, or None when there was no copy."""
-    full = os.path.join(space(card), path)
-    if not os.path.lexists(full):
-        return None
-    aside = os.path.join(space(card) + ".dropped", path)
-    os.makedirs(os.path.dirname(aside), exist_ok=True)
-    os.replace(full, aside)
-    return aside
 
 def cmd_drop(a: Args) -> None:
     """Close open files of a card without putting them, and give their leases back. A file the card put and did not
@@ -229,7 +226,7 @@ def cmd_drop(a: Args) -> None:
             land([trunk_version(p) for p in undone])
     for p in paths:
         book.pop(p)
-        aside = set_aside(a.card, p)
+        aside = set_aside(space(a.card), p)
         print("dropped  %s%s%s" % (p, ", the trunk's version is back in the shared folder" if p in undone else "",
                                    ", your copy kept at %s" % aside if aside else ""))
     keep(a.card, book)
@@ -265,7 +262,7 @@ def cmd_put(a: Args) -> None:
     that the card does not hold yet; a refusal ends it with status 3 and says when the holder's lease runs out. It is
     refused whole if one file is in a module the card does not solely hold, or if the shared version of one changed
     since it was opened, or if a file is over a cap of the quality settings. With one holder that cannot happen, so it
-    is a fault and never a merge."""
+    is a fault and never a merge. A file of the scratch space that was never opened is named, with the line that opens it."""
     t0 = time.time()
     _, card = held_card(a.card, a.agent)
     book = ledger(a.card)
@@ -276,6 +273,7 @@ def cmd_put(a: Args) -> None:
         mine, shared = hashes(list(book), space(a.card)), hashes(list(book))
         moving = [p for p in book if mine[p] != book[p].base]
         if not moving:
+            say_never_opened(a.card, a.agent, space(a.card), list(book))
             sys.exit("p8: nothing to put. No open file of %s differs from the shared one. Open one with p8 open." % a.card)
         bad = not_held(a.card, card, moving) + [
             "%s: fault line: the shared file changed since you opened it, and you are its one holder. Somebody edited it in place." % p
@@ -290,4 +288,5 @@ def cmd_put(a: Args) -> None:
     print("put %d files into the shared folder in one step, in %.2fs:" % (len(moving), secs))
     for p in moving:
         print("  %s%s" % (p, "" if mine[p] else "  (removed)"))
+    say_never_opened(a.card, a.agent, space(a.card), list(book))
     print('Commit exactly these: p8 commit %s --agent %s -m "..."' % (a.card, a.agent))

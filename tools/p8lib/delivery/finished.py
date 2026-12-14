@@ -1,13 +1,14 @@
 """Finished files: what a commit takes from the shared folder, what a take-back leaves, and who edited in place."""
 from __future__ import annotations
 
-import os, shlex, shutil, sys
+import shlex, sys
 
-from p8lib.gitio import Args, ROOT, ZERO, git
+from p8lib.gitio import Args, ZERO, git
 from p8lib.record import Card, event
 from p8lib.jurisdiction import module_of_path, owner_of
+from p8lib.delivery.clearing import clear
 from p8lib.delivery.landing import hashes
-from p8lib.delivery.scratch import GONE, Open, in_place, keep, ledger, space
+from p8lib.delivery.scratch import GONE, Open, copy_in, in_place, keep, ledger, space
 from p8lib.delivery.written import by_command, written
 
 def was_put(book: dict[str, Open], path: str, now: str | None) -> bool:
@@ -43,10 +44,10 @@ def closed(card: str, agent: str, paths: list[str]) -> None:
         if mine[p] == book[p].base:
             del book[p]
             if mine[p]:
-                os.unlink(os.path.join(space(card), p))
                 shut.append(p)
         else:
             book[p] = Open(book[p].base, None)
+    clear(space(card), shut, {})  # one the commit did not take, for the shared file was edited in place, is moved aside
     keep(card, book)
     from p8lib.claim.asking import release  # asked here, not at the top: p8lib.claim imports this module
     release(Args(card=card, agent=agent), [p for p in paths if p not in book], "committed")
@@ -64,8 +65,7 @@ def returned(card: str, paths: list[str], before: str) -> None:
     for p in [p for p in paths if p not in book]:
         book[p] = Open(now[p], None)
         if now[p]:
-            os.makedirs(os.path.dirname(os.path.join(space(card), p)), exist_ok=True)
-            shutil.copy2(os.path.join(ROOT, p), os.path.join(space(card), p))
+            copy_in(card, p)
     keep(card, book)
     print("p8: nothing is left staged in the shared folder. The files of the commit are open in your scratch space: %s" % space(card))
 

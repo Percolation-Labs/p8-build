@@ -1,6 +1,6 @@
 # covers: tool-delivery, tool-claim, tool-check
 """Stories of the transaction: files are edited in a scratch space and arrive in the shared folder whole, by a put or a follow."""
-import json, os, subprocess, sys
+import json, os, shutil, subprocess, sys
 
 from story_kit import ENV, P8, designed, git, p8, run, status
 
@@ -36,7 +36,8 @@ def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
     another card has open is refused at open, and a shared file that changed since it was opened stops the put. With LEASE-5, that ask hands over a silent holder's module on another clone.
     A copy opened before leases were per file holds none, so its put asks for it, and is refused when another card has the file.
     With TXN-17, a drop gives a put file back to the trunk's version and keeps the dropper's copy aside.
-    With TXN-11, a file a p8 command wrote counts as put, and with TXN-12, a commit prints the p8 open line for the files it closed."""
+    With TXN-11, a file a p8 command wrote counts as put, and with TXN-12, a commit prints the p8 open line for the files it closed.
+    With TXN-22, a put names each file that was never opened, and with TXN-24, opening it keeps what was written by hand."""
     a = designed(tmp_path, "store,orders")
     impl, words, theirs = "demo/store/_impl/__init__.py", "demo/store/_impl/words.py", "demo/orders/_impl/__init__.py"
     p8(a, "claim", "store", "--agent", "Ada"); p8(a, "claim", "orders", "--agent", "Bob")
@@ -73,6 +74,20 @@ def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
     out = p8(a, "drop", "store", extra, "--agent", "Ada")
     assert "the trunk's version is back in the shared folder" in out and not os.path.exists(os.path.join(a, extra))  # the trunk has no such file
     assert open(os.path.join(a, ".git", "p8", "scratch", "store.dropped", extra)).read() == "EXTRA = 1\n" and "nobody has it open" in p8(a, "who", extra)
+    by_hand = 'WORDS: list[str] = ["by hand"]\n'  # TXN-22: one new file and one the shared folder has, written with no p8 open
+    p8(a, "drop", "store", words, "--agent", "Ada"); scratch(a, "store", extra, "EXTRA = 2\n")
+    p8(a, "open", "store", words, "--agent", "Ada"); scratch(a, "store", words, 'WORDS: list[str] = ["finished"]\n'); p8(a, "put", "store", "--agent", "Ada")
+    git(a, "add", words); git(a, "commit", "-q", "-m", "words"); p8(a, "drop", "store", words, "--agent", "Ada")
+    scratch(a, "store", words, by_hand); scratch(a, "store", "demo/store/_impl/run.pyc", "a run left this, and Git ignores it")
+    r = run(a, "put", "store", "--agent", "Ada")
+    line = "p8 open store %s %s --agent Ada" % (extra, words)
+    assert r.returncode == 1 and "nothing to put" in r.stderr and line in r.stdout and "2 files in your scratch space were never opened" in r.stdout, r.stdout + r.stderr
+    assert "yours is kept" in p8(a, "open", "store", words, "--agent", "Ada") and open(scratch(a, "store", words)).read() == by_hand  # TXN-24
+    out = p8(a, "put", "store", "--agent", "Ada")
+    assert open(os.path.join(a, words)).read() == by_hand and "p8 open store %s --agent Ada" % extra in out  # a put that moves files names what it passed over too
+    p8(a, "open", "store", extra, "--agent", "Ada"); p8(a, "drop", "store", extra, "--agent", "Ada")
+    kept = [open(os.path.join(a, ".git", "p8", "scratch", d, extra)).read() for d in ("store.dropped", "store.dropped.2")]
+    assert kept == ["EXTRA = 1\n", "EXTRA = 2\n"]  # a second drop of a file leaves the first one's copy where it was
     scratch(a, "store", words, 'WORDS: list[str] = ["finished", "again"]\n')
     with open(os.path.join(a, words), "a") as f:
         f.write("# somebody edited the shared file in place\n")
@@ -137,7 +152,8 @@ def test_a_commit_takes_what_was_put_and_a_follow_lands_the_trunk(tmp_path):
     With TXN-5, p8 follow puts the trunk's files into the shared folder of any machine in one step and replays what was not delivered.
     With TXN-14, p8 put refuses a file over the caps.
     With TXN-13, it waits for a commit that is being verified.
-    With LEASE-1, it first gives up the view checkout and the scratch space of every card that has ended, and touches nothing of a card in hand."""
+    With LEASE-1, it first gives up the view checkout and the scratch space of every card that has ended, and touches nothing of a card in hand.
+    With TXN-23, what the trunk does not hold is moved aside and named when a scratch space is cleared. With DONE-4, a done card opens no file."""
     a, two = designed(tmp_path, "store,orders", origin=True), str(tmp_path / "two")
     impl, config = "demo/store/_impl/__init__.py", os.path.join(a, ".p8", "config.json")
     with open(config) as f:
@@ -171,19 +187,28 @@ def test_a_commit_takes_what_was_put_and_a_follow_lands_the_trunk(tmp_path):
     assert r.returncode == 5 and "no arrow store -> orders" in said and "no test was run" in said, said
     scratch(a, "store", impl, BUILD % ("Store", "store"))
     p8(a, "put", "store", "--agent", "Ada")
+    again, never = BUILD % ("Store", "store") + "# edited again after its put\n", "demo/store/_impl/never.py"
+    scratch(a, "store", impl, again); scratch(a, "store", never, "NEVER = 'opened'\n")  # TXN-23: neither is in the commit
     with open(os.path.join(a, ".git", "index.lock"), "w"):  # TXN-9: another agent's Git command holds the index for a moment
         subprocess.Popen(["sh", "-c", "sleep 1; rm -f .git/index.lock"], cwd=a)
-    assert "committed" in p8(a, "commit", "store", "--agent", "Ada", "-m", "store: build") and not os.path.exists(scratch(a, "store", impl))
+    assert "committed" in p8(a, "commit", "store", "--agent", "Ada", "-m", "store: build") and open(scratch(a, "store", impl)).read() == again
     assert subprocess.run(["git", "show", "--name-only", "--format=", "HEAD"], cwd=a, capture_output=True, text=True).stdout.split() == [impl]
     git(a, "push", "-q", "origin", "main")
     # LEASE-1: a long-lived workspace keeps no checkout and no scratch space for a card that has ended
     p8(a, "try", "store", "--agent", "Ada"); p8(a, "try", "orders", "--agent", "Bob")  # a view checkout each
-    p8(a, "done", "store", "--agent", "Ada")
+    out, aside = p8(a, "done", "store", "--agent", "Ada"), os.path.join(a, ".git", "p8", "scratch", "store.dropped")
+    assert all("%s, now at %s" % (p, os.path.join(aside, p)) in out for p in (impl, never)) and not os.path.exists(scratch(a, "store", impl)), out
+    assert open(os.path.join(aside, impl)).read() == again and open(os.path.join(aside, never)).read() == "NEVER = 'opened'\n"
+    r = run(a, "open", "store", impl, "--agent", "Ada")  # DONE-4: refused before an agent edits for nothing
+    assert r.returncode == 1 and "store is done, closed by Ada" in r.stderr and "p8 cut <new-card>" in r.stderr and not os.path.exists(scratch(a, "store", impl))
     view, stale = os.path.join(a, ".git", "p8", "view"), os.path.join(a, ".git", "p8", "scratch", "store")
-    os.makedirs(stale, exist_ok=True)  # the space an older p8 left behind when the card closed
+    os.makedirs(os.path.join(stale, os.path.dirname(impl)))  # the space an older p8 left behind when the card closed
+    shutil.copy2(os.path.join(a, impl), os.path.join(stale, impl))  # the trunk holds this one, so it goes
     with open(os.path.join(stale, "snapshot.py"), "w") as f:
-        f.write("# a copy of work the card's own commit already holds\n")
-    assert "1 view checkout(s) and 1 scratch space(s)" in p8(a, "follow")
+        f.write("# a file no commit holds\n")
+    out = p8(a, "follow")
+    assert "1 view checkout(s) and 1 scratch space(s)" in out and "snapshot.py, now at %s" % os.path.join(aside, "snapshot.py") in out
+    assert os.path.exists(os.path.join(aside, "snapshot.py")) and impl not in out and not os.path.exists(aside + ".2")
     assert not os.path.exists(stale) and not os.path.exists(os.path.join(view, "store"))
     assert os.path.isdir(os.path.join(view, "orders"))  # Bob holds orders, so nothing of his is touched whatever its age
     worktrees = subprocess.run(["git", "worktree", "list"], cwd=a, capture_output=True, text=True).stdout

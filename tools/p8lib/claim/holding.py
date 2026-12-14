@@ -40,14 +40,6 @@ def expired(h: Hold, now: float) -> bool:
     quiet = silent_minutes(h.holder, h.card, now)
     return quiet is not None and quiet > lease_term() and not stepping(h, now)
 
-def refuse_done(a: Args, c: Card) -> None:
-    """Refuse the claim of a card that is done, whoever closed it, and say how to go on. What others waited on and was
-    reported as finished stays finished, so more work on it is a card of its own."""
-    if c.get("status") == "done":
-        sys.exit('p8: the card %s is done, closed by %s, and a done card stays done. Cut a follow-up and claim that: '
-                 'p8 cut <new-card> --module %s --title "..." --surface %s --agent %s' % (
-                     a.card, c.get("owner"), c.get("module"), ",".join(c.get("surface", [])), a.agent))
-
 def refuse_held(a: Args, found: list[Hold]) -> None:
     """Say who holds each module that was asked for and end with status 3, as a claim does on an occupied card."""
     for h in found:

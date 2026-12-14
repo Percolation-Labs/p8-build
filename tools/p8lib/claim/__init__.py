@@ -4,7 +4,7 @@ from __future__ import annotations
 import os, sys, time
 
 from p8lib.gitio import Args, ROOT, git, schematic
-from p8lib.record import Card, all_cards, event, held_card, held_now, read_card, write_card
+from p8lib.record import Card, all_cards, event, held_card, held_now, read_card, refuse_done, write_card
 from p8lib.sync import delivered, sync
 from p8lib.delivery.scratch import release
 from p8lib.delivery.ground import ground
@@ -16,7 +16,7 @@ from p8lib.claim.founding import card_lines, drawn, refuse_unfounded
 from p8lib.claim.parking import handed_back_line
 from p8lib.claim.recording import refuse_unverified
 from p8lib.claim.proving import committed_tests, run_tests, say_untested, tests_of, verified_already
-from p8lib.claim.holding import fault_lines, owes_commit, refuse_done, take
+from p8lib.claim.holding import fault_lines, owes_commit, take
 
 def no_core(what: str) -> None:
     """Stop where no p8b that knows every ask came with the tool: the lease is the core's one decision, and a tool that
@@ -44,7 +44,7 @@ def cmd_claim(a: Args) -> None:
         sha, c = read_card(a.card)
         if c is None:
             sys.exit("p8: no such card " + a.card)
-        refuse_done(a, c)
+        refuse_done(a.card, a.agent, c)
         if c.get("owner") and c["owner"] != a.agent:
             occupied(a, c["owner"])
         if c.get("contract"):
@@ -75,7 +75,7 @@ def claim_through(p8b: str, a: Args) -> None:
     the box after it."""
     c = read_card(a.card)[1]
     if c is not None:  # a card this clone has not seen yet is the core's to find, after it syncs
-        refuse_done(a, c)
+        refuse_done(a.card, a.agent, c)
     ask(p8b, a, ["claim", a.card])
     your_box(a)
 
@@ -199,7 +199,7 @@ def cmd_done(a: Args) -> None:
     print("card %s done" % a.card)
     say_untested(a.card)
     if gone:
-        print("gave up %d open file(s): %s. The work is committed, so the copies held nothing the trunk does not."
+        print("gave up %d open file(s): %s. The trunk holds what their copies held, all but any named above as kept."
               % (len(gone), ", ".join(gone)))
 
 def cmd_audit(a: Args) -> None:
