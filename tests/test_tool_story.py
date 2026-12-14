@@ -69,8 +69,10 @@ def test_a_new_project_is_ready_for_an_agent(tmp_path):
     said = p8(root, "status")
     assert "the last trunk build, of 0123abcd, failed" in said and "escape" not in said and "watchdog" not in said
     p8(root, "done", "store", "--agent", "Ada")
-    assert "1 files committed by agents, 0 outside their box" in p8(root, "audit")
+    assert '"leaks": 0' in p8(root, "export-board")
     assert "demo/orders/interface.py" in status(root)
+    git(root, "commit", "-q", "demo/orders/interface.py", "-m", "orders: by hand", "-m", "Card: store")
+    assert '"leaks": 1' in p8(root, "export-board")  # TOOL-18: the file is outside the box of the card its commit names
 
 
 def test_a_project_from_a_name_alone_is_founded_by_its_cards(tmp_path, monkeypatch):

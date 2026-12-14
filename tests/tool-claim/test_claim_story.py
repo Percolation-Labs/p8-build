@@ -28,8 +28,7 @@ def test_delta_shows_where_every_changed_file_falls(tmp_path):
     assert r.returncode == 1 and "takes a module, never a path" in r.stderr  # SRF-9
     p8(a, "init-board")
     assert "where card store (Ada) works" in p8(a, "who", "demo/api/_impl/__init__.py")  # an extension outlives a reading of the schematic
-    assert "Boxes drawn too small: 2" in p8(a, "retro")  # SRF-2: granted or refused, every extension is counted
-    assert '"surface_extensions": 2' in p8(a, "export-board")
+    assert '"surface_extensions": 2' in p8(a, "export-board")  # SRF-2: granted or refused, every extension is counted
     assert run(a, "delta", "--agent", "Ada").returncode == 0  # nothing changed, nothing in the way
     put(a, "store", "Ada", {"tests/store/__init__.py": "# changed\n", "tests/store/words.txt": "new\n"})
     put(a, "orders", "Bram", {"tests/orders/__init__.py": "# changed\n"})
