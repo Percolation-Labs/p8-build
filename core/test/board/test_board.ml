@@ -3,10 +3,11 @@
 open P8core
 open Support
 
-let run dir args =
-  let r = Proc.run "git" ([ "-C"; dir; "-c"; "user.name=t"; "-c"; "user.email=t@t" ] @ args) in
-  if r.code <> 0 then failwith (String.concat " " args ^ ": " ^ r.err);
-  String.trim r.out
+(* What a command a test needs to have worked printed on its output stream; a failure stops the test naming it. *)
+let worked (r : (Proc.output, Proc.failure) result) : string =
+  match r with Ok printed -> printed.out | Error f -> failwith (Proc.failure_line f)
+
+let run dir args = String.trim (worked (Proc.run "git" ([ "-C"; dir; "-c"; "user.name=t"; "-c"; "user.email=t@t" ] @ args)))
 
 (* A bare origin and two clones of it, with the project's state file on the board of the first. *)
 let scratch () =
@@ -31,7 +32,7 @@ let ok r = match r with Ok v -> v | Error e -> failwith e
 let shape_tests a =
   let m = { Board.author = "Ida"; say = "Ida: café"; body = Event_types.Note { agent = "Ida"; text = "café \"x\""; to_ = Some "all"; card = None } } in
   ignore (ok (Board.record a ~project:"shop" m));
-  let raw = (Proc.run "git" [ "-C"; a; "cat-file"; "commit"; "refs/heads/p8-board" ]).out in
+  let raw = worked (Proc.run "git" [ "-C"; a; "cat-file"; "commit"; "refs/heads/p8-board" ]) in
   let body = List.nth (String.split_on_char '\n' (run a [ "log"; "-1"; "--format=%B"; "p8-board" ])) 2 in
   let typed = Result.bind (Jx.parse body) Event_types.event_of_json in
   check "BRD-1 an event is one commit whose subject is <project>: <words> and whose body is one line of sorted JSON"
@@ -107,7 +108,7 @@ let edit_tests () =
 
 (* A board commit off the branch that holds one card file written by hand, as a card with no surface was written. *)
 let planted a text =
-  let piped stdin args = String.trim (Proc.run ~stdin "git" ([ "-C"; a ] @ args)).out in
+  let piped stdin args = String.trim (worked (Proc.run ~stdin "git" ([ "-C"; a ] @ args))) in
   let blob = piped text [ "hash-object"; "-w"; "--stdin" ] in
   let cards = piped ("100644 blob " ^ blob ^ "\tbad.json\n") [ "mktree" ] in
   let shop = piped ("040000 tree " ^ cards ^ "\tcards\n") [ "mktree" ] in
@@ -153,9 +154,9 @@ let store_tests a =
                 ("abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq", "84983e441c3bd26ebaae4aa1f95129e5e54670f1") ] in
   check "BRD-10 an object written by the board with no start of Git is the object Git writes and reads back, a tree in Git's order"
     (List.for_all (fun (m, h) -> Board_loose.sha1 m = h) sha1s
-    && blob = String.trim (Proc.run "git" [ "-C"; a; "hash-object"; "--stdin" ] ~stdin:"hello\n").out
-    && (Proc.run "git" [ "-C"; a; "cat-file"; "blob"; large ]).out = big
-    && tree = String.trim (Proc.run "git" [ "-C"; a; "mktree" ] ~stdin:listing).out
+    && blob = String.trim (worked (Proc.run "git" [ "-C"; a; "hash-object"; "--stdin" ] ~stdin:"hello\n"))
+    && worked (Proc.run "git" [ "-C"; a; "cat-file"; "blob"; large ]) = big
+    && tree = String.trim (worked (Proc.run "git" [ "-C"; a; "mktree" ] ~stdin:listing))
     && ok (Board_git.read_tree a (Some tree)) = List.sort (fun (x : Board_tree.entry) y -> compare (x.name ^ "/") (y.name ^ "/")) held
     && run a [ "fsck"; "--no-dangling"; "--connectivity-only" ] = "")
 

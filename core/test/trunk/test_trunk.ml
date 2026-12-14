@@ -42,10 +42,11 @@ let trunk_tests () =
      && (let j = Trunk.to_json ~project:"shop" ~t:1.0 unread in
          Jx.str j "trace" = "unreadable" && Jx.str j "first_bad" = "deadbeefdeadbeef" && Jx.str_opt j "subject" = None))
 
-let run dir args =
-  let r = Proc.run "git" ([ "-C"; dir; "-c"; "user.name=t"; "-c"; "user.email=t@t" ] @ args) in
-  if r.code <> 0 then failwith (String.concat " " args ^ ": " ^ r.err);
-  String.trim r.out
+(* What a command a test needs to have worked printed on its output stream; a failure stops the test naming it. *)
+let worked (r : (Proc.output, Proc.failure) result) : string =
+  match r with Ok printed -> printed.out | Error f -> failwith (Proc.failure_line f)
+
+let run dir args = String.trim (worked (Proc.run "git" ([ "-C"; dir; "-c"; "user.name=t"; "-c"; "user.email=t@t" ] @ args)))
 
 (* A real history, searched by the Git of this machine, so a version that says its answer in other words is met
    here and not in a release. Commit 3 of 5 plants the break. *)
@@ -86,7 +87,7 @@ let objects_tests () =
   Proc.mkdir_p top;
   run top [ "init"; "-q" ] |> ignore;
   let none = Trunk_objects.check top in
-  let piped stdin args = String.trim (Proc.run ~stdin "git" ([ "-C"; top ] @ args)).out in
+  let piped stdin args = String.trim (worked (Proc.run ~stdin "git" ([ "-C"; top ] @ args))) in
   let blob = piped "{}" [ "hash-object"; "-w"; "--stdin" ] in
   let tree = piped ("100644 blob " ^ blob ^ "\tc.json\n") [ "mktree" ] in
   let tip = run top [ "commit-tree"; tree; "-m"; "a card" ] in

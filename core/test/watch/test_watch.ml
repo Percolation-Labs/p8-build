@@ -17,10 +17,11 @@ let wanted_tests () =
   check "a message is one line whatever its text holds"
     (Watch.line (event {|{"project":"shop","t":3661,"kind":"note","agent":"sup","to":"ida","card":"c","text":"one\ntwo\u001b"}|}) = "01:01:01 note from sup to ida on c: one two ")
 
-let run dir args =
-  let r = Proc.run "git" ([ "-C"; dir; "-c"; "user.name=t"; "-c"; "user.email=t@t" ] @ args) in
-  if r.code <> 0 then failwith (String.concat " " args ^ ": " ^ r.err);
-  String.trim r.out
+(* What a command a test needs to have worked printed on its output stream; a failure stops the test naming it. *)
+let worked (r : (Proc.output, Proc.failure) result) : string =
+  match r with Ok printed -> printed.out | Error f -> failwith (Proc.failure_line f)
+
+let run dir args = String.trim (worked (Proc.run "git" ([ "-C"; dir; "-c"; "user.name=t"; "-c"; "user.email=t@t" ] @ args)))
 
 (* What p8 say does on another machine: one commit on the board, pushed. *)
 let say ?(subject = "shop: sup") dir text =
