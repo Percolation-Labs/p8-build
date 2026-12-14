@@ -104,6 +104,12 @@ let newer w kind =
     w.unknown <- kind :: w.unknown;
     Some (Printf.sprintf "the board has kinds this p8 doesn't know: %s; update p8. Events of that kind are skipped." kind, None))
 
+(* A commit on the board that holds no event at all: told to the coordinator by name, never passed over in silence. *)
+let stray_line ((c : Git.commit), why) =
+  let subject = List.hd (String.split_on_char '\n' c.message) in
+  Printf.sprintf "%s unread: the board commit %s by %s holds no event, so it cannot be handed over: %s: %s" (clock c.time)
+    (String.sub c.sha 0 (min 8 (String.length c.sha))) c.author (one_line why) (one_line subject)
+
 (* What is handed over of one message, in the order it came: an Event for one of these names, or one that is not an
    Event, told to the coordinator. *)
 let heard w (e : Git.event) =
@@ -119,7 +125,8 @@ let messages w now hand =
   | last ->
       let* _ = have w now in
       let* found = match last with None -> Ok [] | Some last -> Git.events_since w.project.repo ~project:w.project.schematic.name ~since:last now in
-      let mine = List.filter_map (heard w) found in
+      let* strays = match last with Some since when List.mem "coordinator" w.names -> Git.strays_since w.project.repo ~since now | _ -> Ok [] in
+      let mine = List.filter_map (heard w) found @ List.map (fun s -> (stray_line s, None)) strays in
       List.iter (fun (l, _) -> hand l) mine;
       let* _ = git w [ "update-ref"; w.mark; now ] in
       let unsaid s = match receipt w s with Ok () -> () | Error why -> prerr_endline ("p8b: no receipt was written: " ^ why) in

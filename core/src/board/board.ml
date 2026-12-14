@@ -17,7 +17,9 @@ let stamp (now : float) : float = Float.round (now *. 1000.) /. 1000.
 let event_line ~(project : string) ~(now : float) (m : message) : string =
   Board_json.line (Event_types.event_to_json { t = stamp now; project; body = m.body })
 
-let body ~(project : string) (m : message) (line : string) : string = Printf.sprintf "%s: %s\n\n%s\n" project m.say line
+(* The subject is one line whatever the words hold, as Git wants it. The words stand whole in the event. *)
+let body ~(project : string) (m : message) (line : string) : string =
+  Printf.sprintf "%s: %s\n\n%s\n" project (String.map (function '\n' | '\r' -> ' ' | c -> c) m.say) line
 let text ~(project : string) ~(now : float) (m : message) : string = body ~project m (event_line ~project ~now m)
 
 (* Each of a list through [f], or the first error. *)
