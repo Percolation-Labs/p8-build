@@ -5,7 +5,7 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 open",
-   "last_sign_minutes_ago": 2.6,
+   "last_sign_minutes_ago": 2.7,
    "last_words": "step 1 of 5, reading the scenario language and measuring the suite as it stands",
    "machine": 0.0,
    "minutes_in_hand": 11.3,
@@ -53,7 +53,7 @@
    "agent": "Orla",
    "card": "verify-mode-is-what-was-set",
    "machine": 0.6,
-   "minutes_ago": 0.6,
+   "minutes_ago": 0.7,
    "minutes_in_hand": 5.7,
    "staffed": 0.1,
    "state": "finished",
@@ -85,9 +85,11 @@
  ],
  "needs_unclaimed": {
   "count": 26,
-  "oldest_minutes": 3181.9
+  "oldest_minutes": 3182.0
  },
- "open_cards": [],
+ "open_cards": [
+  "the-guides-name-no-removed-command"
+ ],
  "open_unheld": [],
  "processors": 10,
  "project": "p8-build",
@@ -123,7 +125,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1993.1,
+   "last_sign_minutes_ago": 1993.2,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -162,7 +164,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2019.6,
+   "last_sign_minutes_ago": 2019.7,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -175,7 +177,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1820.6,
+   "last_sign_minutes_ago": 1820.7,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -186,7 +188,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1235.2,
+   "last_sign_minutes_ago": 1235.3,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -199,7 +201,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 2.6,
+   "last_sign_minutes_ago": 2.7,
    "reason": null,
    "role": null,
    "started": null,
@@ -238,7 +240,7 @@
    "cards": [
     "verify-mode-is-what-was-set"
    ],
-   "last_sign_minutes_ago": 0.6,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -251,7 +253,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1995.7,
+   "last_sign_minutes_ago": 1995.8,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -301,7 +303,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1944.4,
+   "last_sign_minutes_ago": 1944.5,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -312,7 +314,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1759.5,
+   "last_sign_minutes_ago": 1759.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -336,7 +338,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1616.2,
+   "last_sign_minutes_ago": 1616.3,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -375,7 +377,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1912.0,
+   "last_sign_minutes_ago": 1912.1,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -389,14 +391,14 @@
    "passed": true,
    "t": 1797285973.131197
   },
-  "commit": "a419807c8b29a845a1d376843779f7ea3435ac06",
-  "subject": "tool-settings: verify.mode is what the project set, and the watchdog goes"
+  "commit": "aa48d594c240c1429f12cace3c98ddce68a41bf6",
+  "subject": "card: The guides, rules and contracts name no retro, audit or decide"
  },
  "working": [
   "Kit",
   "Nim",
   "Toby"
  ],
- "written": 1797287559.2,
- "written_at": "2026-12-14 22:32:39 UTC"
+ "written": 1797287560.3,
+ "written_at": "2026-12-14 22:32:40 UTC"
 }
