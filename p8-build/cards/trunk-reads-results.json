@@ -1,9 +1,22 @@
 {
  "accept": "pointed at a broken repository, p8b trunk fails with Git's error instead of reporting a clean trunk; on p8-build it reports as before; no caller of find_ref remains",
+ "contract": [],
  "extended": [
   "watch",
   "book",
   "site"
+ ],
+ "files": [
+  "core/src/book/book.ml",
+  "core/src/git/git.ml",
+  "core/src/git/git.mli",
+  "core/src/site/site.ml",
+  "core/src/trunk/trunk.ml",
+  "core/src/trunk/trunk.mli",
+  "core/src/watch/watch.ml",
+  "core/test/git/test_git.ml",
+  "core/test/trunk/test_trunk.ml",
+  "core/test/watch/test_watch.ml"
  ],
  "id": "trunk-reads-results",
  "module": "trunk",

@@ -30,7 +30,7 @@
    "claimed": 1797276863.693,
    "last_sign_minutes_ago": 0.6,
    "machine": 0.0,
-   "minutes_in_hand": 1.0,
+   "minutes_in_hand": 1.1,
    "minutes_left": null,
    "module": "proc",
    "note": "at work: p8 take",
@@ -42,7 +42,7 @@
    "surface": [
     "proc"
    ],
-   "worked": 1.0
+   "worked": 1.1
   },
   {
    "agent": "Arlo",
@@ -50,7 +50,7 @@
    "claimed": 1797276569.751,
    "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 5.9,
+   "minutes_in_hand": 6.0,
    "minutes_left": null,
    "module": "tool-delivery",
    "note": "commit and verify",
@@ -65,7 +65,7 @@
     "tool-claim",
     "tool-record"
    ],
-   "worked": 5.9
+   "worked": 6.0
   },
   {
    "agent": "Esk",
@@ -91,7 +91,7 @@
    "agent": "Cato",
    "card": "trunk-reads-results",
    "claimed": 1797276805.154,
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
    "minutes_in_hand": 2.0,
    "minutes_left": null,
@@ -160,7 +160,7 @@
   "fault line: 1 need on tools/p8lib/delivery/__init__.py, in the module tool-delivery, where card the-scratch-space-loses-nothing (Arlo) works, unclaimed for 2823 minutes, past the 10 of flow.card_minutes. Asked by trial-coord. Take it: p8 take tools/p8lib/delivery/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/following.py, in the module tool-delivery, where card the-scratch-space-loses-nothing (Arlo) works, unclaimed for 1526 minutes, past the 10 of flow.card_minutes. Asked by Quin, Vale. Take it: p8 take tools/p8lib/delivery/following.py --agent <you>",
   "fault line: 3 needs on tools/p8lib/delivery/scratch.py, leased by Arlo on card the-scratch-space-loses-nothing, unclaimed for 1522 minutes, past the 10 of flow.card_minutes. Asked by Moss, Quin, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card the-scratch-space-loses-nothing (Arlo) works, unclaimed for 1549 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/surface.py, in the module tool-delivery, where card the-scratch-space-loses-nothing (Arlo) works, unclaimed for 1550 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/surface.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card the-scratch-space-loses-nothing (Arlo) works, unclaimed for 1554 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/__init__.py, in the module tool-export, where card a-need-closes-on-the-commit-that-answered-it (Bryn) works, unclaimed for 1556 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take tools/p8lib/export/__init__.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 2829 minutes, past the 10 of flow.card_minutes. Asked by Ivo, Nia. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
@@ -234,7 +234,7 @@
    "cards": [
     "trunk-reads-results"
    ],
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -245,7 +245,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1572.9,
+   "last_sign_minutes_ago": 1573.0,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -522,6 +522,6 @@
   "Toby",
   "Wren"
  ],
- "written": 1797276926.4,
+ "written": 1797276926.9,
  "written_at": "2026-12-14 19:35:26 UTC"
 }
