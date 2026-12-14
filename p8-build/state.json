@@ -6,7 +6,7 @@
    "claimed": 1797279281.798,
    "last_sign_minutes_ago": 0.0,
    "machine": 1.3,
-   "minutes_in_hand": 20.8,
+   "minutes_in_hand": 20.9,
    "minutes_left": null,
    "module": "trunk",
    "note": "verifying a commit",
@@ -29,9 +29,9 @@
    "agent": "Gwen",
    "card": "one-answer-to-which-cards-wait",
    "claimed": 1797279771.967,
-   "last_sign_minutes_ago": 7.4,
+   "last_sign_minutes_ago": 7.5,
    "machine": 0.0,
-   "minutes_in_hand": 12.6,
+   "minutes_in_hand": 12.7,
    "minutes_left": null,
    "module": "watch",
    "note": "Tool side done and tested in scratch, nothing put. Waits for Bly's watch.ml and test_watch.ml to land on main; my watch edits are kept and ready",
@@ -49,7 +49,7 @@
     "skills",
     "core"
    ],
-   "worked": 12.6
+   "worked": 12.7
   },
   {
    "agent": "Fenn",
@@ -78,7 +78,7 @@
   "fault line: the card the-replay-fits-a-phone is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: the card the-trunk-stage-takes-seconds is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park.",
   "fault line: 1 need on .p8/rules.json, in the module process, where card both-results-reach-the-trunk (Bly) works, unclaimed for 3064 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 5 needs on .p8/schematic.json, leased by Bly on card both-results-reach-the-trunk, unclaimed for 2970 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 5 needs on .p8/schematic.json, in the module process, where card both-results-reach-the-trunk (Bly) works, unclaimed for 2970 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1374 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, where card both-results-reach-the-trunk (Bly) works, unclaimed for 1463 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on core/src/watch/watch.ml, in the module watch, where card both-results-reach-the-trunk (Bly) works, unclaimed for 11 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
@@ -150,7 +150,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1633.0,
+   "last_sign_minutes_ago": 1633.1,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -189,7 +189,7 @@
    "cards": [
     "one-answer-to-which-cards-wait"
    ],
-   "last_sign_minutes_ago": 7.4,
+   "last_sign_minutes_ago": 7.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -202,7 +202,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1868.4,
+   "last_sign_minutes_ago": 1868.5,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -265,7 +265,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1644.9,
+   "last_sign_minutes_ago": 1645.0,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -412,14 +412,14 @@
  "serves": 2,
  "trunk": {
   "build": null,
-  "commit": "82d54220746b9898e50712a375c5c23ea9bc8c98",
-  "subject": "trunk: a ref Git cannot read and a command's output nobody handled are both refused in one trunk.ml, and a gate that never started gates nothing"
+  "commit": "11f66dba11da4236e84b78a8999f156ae33ac562",
+  "subject": "proc: the refusal proc promises is watched going red, in proc's own test home"
  },
  "working": [
   "Bly",
   "Gwen",
   "Toby"
  ],
- "written": 1797280530.8,
- "written_at": "2026-12-14 20:35:30 UTC"
+ "written": 1797280533.2,
+ "written_at": "2026-12-14 20:35:33 UTC"
 }
