@@ -11,6 +11,7 @@ from p8lib.settings import cores, setting, watch_line
 from p8lib.claim.flags import flags, limit, queued_behind
 from p8lib.claim.founding import founding_ahead
 from p8lib.claim.signs import worked_here
+from p8lib.claim.undelivered import undelivered_lines
 from p8lib.delivery.ground import ground
 from p8lib.heliograph import signals
 from p8lib.heliograph.roster import by_name
@@ -205,8 +206,10 @@ def lines(s: State) -> list[str]:
 def cmd_status(a: Args) -> None:
     """The whole live state of the project in under a second, from local refs and with no network: each agent as
     working, blocked, finished or stopped, the open cards nobody has, the unclaimed needs, every fault line, the trunk
-    and its last build. The same JSON is kept on the board as one file, written in the commit of every event."""
+    and its last build. The same JSON is kept on the board as one file, written in the commit of every event, all but
+    the fault lines of done cards whose commit never reached origin's trunk: those say what this clone holds."""
     s = state()
+    s["faults"] += undelivered_lines(all_cards(), events(), clock())
     print(json.dumps(s, sort_keys=True, indent=1) if a.json else "\n".join(lines(s) + [watch_line(clock())]))
 
 def cmd_state_file(a: Args) -> None:
