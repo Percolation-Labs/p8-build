@@ -1853,15 +1853,19 @@
    "accept": "Every generated Python file of the types has room under quality.max_file_lines for new cases, readers import p8lib.types.event as before, and the build fails on a part that is edited by hand or left over. Rebuilds generated-types-split-by-group (3160430c), lost with its clone."
   },
   {
-   "id": "the-installed-p8-is-found-off-the-path",
-   "module": "tool-claim",
-   "title": "The installed p8 is found where a release puts it, also when that folder is not on the PATH",
+   "id": "the-core-says-who-is-working",
+   "module": "watch",
+   "title": "The core says who is on the roster and the one state of each agent, and the Python of it goes",
    "surface": [
-    "tool-claim",
+    "watch",
+    "cli",
     "tool-export",
-    "process"
+    "tool-claim",
+    "tool-cli",
+    "tool-sync",
+    "tool-stories"
    ],
-   "accept": "with no built core and a PATH that lacks the folder a release installs into, p8 status answers"
+   "accept": "p8 status prints the same lines before and after on a copy of this board at several moments, on a Mac with no built core too, and no Python decides the state of an agent"
   }
  ]
 }
