@@ -20,7 +20,7 @@
    "surface": [
     "tool-delivery"
    ],
-   "worked": 2.1
+   "worked": 2.2
   },
   {
    "agent": "Nim",
@@ -65,14 +65,14 @@
     "tool-cli",
     "tool-stories"
    ],
-   "worked": 2.7
+   "worked": 2.8
   },
   {
    "agent": "Milo2",
    "card": "no-build-plants-faults",
    "claimed": 1797288276.843,
    "doing": "p8 open",
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.0,
    "last_words": null,
    "machine": 0.0,
    "minutes_in_hand": 1.5,
@@ -153,7 +153,7 @@
    "agent": "Kit",
    "card": "p8-runs-from-the-verified-trunk",
    "machine": 0.8,
-   "minutes_ago": 7.4,
+   "minutes_ago": 7.5,
    "minutes_in_hand": 18.2,
    "staffed": 0.1,
    "state": "finished",
@@ -187,7 +187,8 @@
   "oldest_minutes": 3195.4
  },
  "open_cards": [
-  "p8-check-asks-the-core"
+  "p8-check-asks-the-core",
+  "the-trunks-tool-needs-no-link"
  ],
  "open_unheld": [],
  "processors": 10,
@@ -200,7 +201,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1982.3,
+   "last_sign_minutes_ago": 1982.4,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -237,7 +238,7 @@
    "cards": [
     "p8-runs-from-the-verified-trunk"
    ],
-   "last_sign_minutes_ago": 7.0,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -263,7 +264,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2033.0,
+   "last_sign_minutes_ago": 2033.1,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -277,7 +278,7 @@
     "no-build-plants-faults",
     "the-dynamics-stage-goes"
    ],
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -366,7 +367,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2009.1,
+   "last_sign_minutes_ago": 2009.2,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -519,8 +520,8 @@
    "passed": true,
    "t": 1797286869.768663
   },
-  "commit": "76eac16ca271d31179ce34c091e7e423eeac3119",
-  "subject": "card: p8 check passes on what p8b check says, and the Python rules are deleted"
+  "commit": "d15db02beb3d965d80ba8452b9755a1c828897eb",
+  "subject": "card: The trunk's tool is found with no symbolic link, so the Mac and a container can run p8 on one folder at once"
  },
  "working": [
   "Milo2",
@@ -529,6 +530,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797288364.0,
+ "written": 1797288364.8,
  "written_at": "2026-12-14 22:46:04 UTC"
 }
