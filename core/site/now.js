@@ -75,7 +75,7 @@ function takeState(s) {
     c.status = a.state === "finished" ? "done" : "doing"; c.owner = a.agent; c.claimed = a.claimed || c.claimed;
     if (typeof a.step === "number" && a.state !== "finished") flashes[c.id] = { t: s.written - (a.last_sign_minutes_ago || 0) * 60, agent: a.agent, card: c.id, step: a.step, of: a.of, note: a.note };
   });
-  (s.open_unheld || []).forEach(function (id) { if (cardById[id]) { cardById[id].status = "open"; cardById[id].owner = null; } });
+  (s.open_cards || s.open_unheld || []).forEach(function (id) { if (cardById[id]) { cardById[id].status = "open"; cardById[id].owner = null; } });
   if (before !== JSON.stringify(D.cards.map(function (c) { return [c.id, c.status, c.owner]; }))) { board(); draw(); }
 }
 

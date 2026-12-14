@@ -98,15 +98,31 @@ let wake_tests origin here phone =
     (n = Ok 1 && has (Printf.sprintf {|"parent": "%s"|} before) state && has {|"kind":"seen"|} (String.concat "" (String.split_on_char ' ' state))
     && run origin [ "rev-parse"; "p8-board^" ] = before)
 
-let card ?(surface = "x") id status =
-  Printf.sprintf {|{"id": "%s", "module": "m", "owner": null, "status": "%s", "surface": ["%s"], "title": "t"}|} id status surface
+let card ?(surface = "x") ?(contract = "") id status =
+  let held = if contract = "" then "" else Printf.sprintf {|"contract": ["%s"], |} contract in
+  Printf.sprintf {|{%s"id": "%s", "module": "m", "owner": null, "status": "%s", "surface": ["%s"], "title": "t"}|} held id status surface
+
+let spell card opened free = { Watch_idle.card; opened; free }
 
 let idle_tests () =
-  let idle drawn cards = Watch.idle ~drawn (List.map (fun c -> Result.get_ok (Result.bind (Jx.parse c) Card_types.card_of_json)) cards) in
+  let free ?(drawn = []) events cards =
+    let event (t, kind, card) = Result.get_ok (Git.parse_event (Printf.sprintf {|{"agent":"sup","card":"%s","kind":"%s","project":"shop","t":%d}|} card kind t)) in
+    Watch_idle.free ~drawn (List.map event events) (List.map (fun c -> Result.get_ok (Result.bind (Jx.parse c) Card_types.card_of_json)) cards) in
+  let names = List.map (fun (s : Watch_idle.spell) -> s.card) in
   let founding = [ "1-brief"; "2-till"; "6-acceptance"; "7-first-cards"; "till" ] in
-  check "WCH-9 a card queued behind another, parked, waiting, done or in hand is not idle, and of the founding cards only the next one is"
-    (idle [] [ card "a" "open"; card "b" "open" ~surface:"y"; card "c" "doing" ~surface:"y"; card "d" "parked"; card "e" "waiting"; card "f" "done" ] = [ "a" ]
-    && idle founding (card "1-brief" "done" :: List.map (fun id -> card id "open") (List.tl founding)) = [ "2-till"; "till" ])
+  check "WCH-21 a card waits for an agent unless a card in play holds a contract it was cut with; sharing a module queues nothing, and of the founding cards only the next one waits"
+    (names (free [] [ card "a" "open"; card "b" "open" ~contract:"y"; card "c" "doing" ~contract:"y"; card "g" "open" ~surface:"c"; card "h" "doing" ~surface:"c"; card "d" "parked"; card "e" "waiting"; card "f" "done" ]) = [ "a"; "g" ]
+    && names (free ~drawn:founding [] (card "1-brief" "done" :: List.map (fun id -> card id "open") (List.tl founding))) = [ "2-till"; "till" ]);
+  let queue = [ (1, "open", "a"); (2, "open", "b"); (3, "claim", "a"); (50, "done", "a"); (60, "note", "a") ] in
+  check "WCH-9 a queued card counts from when the last card before it left its holder's hands, and a founding card from when its turn came"
+    (free queue [ card "a" "done" ~contract:"y"; card "b" "open" ~contract:"y"; card "c" "open" ] = [ spell "b" 2. 50.; spell "c" 1. 1. ]
+    && free (queue @ [ (70, "claim", "b"); (80, "handed_back", "b") ]) [ card "a" "done" ~contract:"y"; card "b" "open" ~contract:"y" ] = [ spell "b" 80. 80. ]
+    && free ~drawn:founding [ (1, "open", "1-brief"); (2, "open", "2-till"); (3, "open", "6-acceptance"); (9, "done", "1-brief"); (12, "parked", "2-till") ]
+         [ card "1-brief" "done"; card "2-till" "parked"; card "6-acceptance" "open" ] = [ spell "6-acceptance" 3. 12. ]);
+  let a = spell "a" 0. 0. and b = spell "b" 0. 240. and c = spell "c" 400. 400. in
+  check "WCH-22 once one card is past its minutes, each past half of them is told of with it, and none is told of before that"
+    (Watch_idle.told ~now:590. ~limit:10 [ a; b; c ] = ([], [ a; b; c ]) && Watch_idle.told ~now:660. ~limit:10 [ a; b; c ] = ([ a; b ], [ c ])
+    && Watch_idle.line ~now:660. ~limit:10 b = "idle: the card b has been free for 7 minutes and open for 11 with nobody on it, soon past the 10 of flow.card_minutes. Put an agent on it, or park it with p8 park b.")
 
 (* What p8 cut, claim and hand-back do on another machine: card files and one event in one commit on the board, pushed. *)
 let put dir t kind ?(fields = {|"agent":"sup","card":"a"|}) cards =
@@ -128,7 +144,7 @@ let idle_wake_tests origin here phone =
     List.rev !heard in
   let told id minutes = Printf.sprintf "idle: the card %s has been open for %d minutes with nobody on it, past the 10 of flow.card_minutes. Put an agent on it, or park it with p8 park %s." id minutes id in
   let one id status = (id, card id status ~surface:id) in
-  put phone 60 "open" [ one "a" "open"; one "b" "open"; one "c" "doing"; ("queued", card "queued" "open" ~surface:"c") ];
+  put phone 60 "open" [ one "a" "open"; one "b" "open"; ("c", card "c" "doing" ~contract:"c"); ("queued", card "queued" "open" ~contract:"c") ];
   let waits = start "ida,coordinator" and board () = run origin [ "rev-parse"; "p8-board" ] in
   let early = look ~who:waits 10 and before = board () in
   let late = look ~who:waits 11 in
@@ -143,8 +159,10 @@ let idle_wake_tests origin here phone =
   (try ignore (Watch.look ~now:2461. (start "ida,coordinator") (fun _ -> raise Exit)) with Exit -> ());
   check "WCH-8 an idle card is told of once, also after a restart and when it is redrawn, and again when it was taken and handed back"
     (again = [] && redrawn = [] && back = [] && look 41 = [ told "a" 10 ] && look 42 = []);
-  put phone 2600 "done" ~fields:{|"agent":"sup","card":"c"|} [ one "c" "done" ];
-  check "WCH-9 a card that was queued is told of once nothing stands before it, with all the minutes it was open" (look 44 = [ told "queued" 43 ]);
+  put phone 2600 "done" ~fields:{|"agent":"sup","card":"c"|} [ ("c", card "c" "done" ~contract:"c") ];
+  let freed = look 53 in
+  check "WCH-9 a card that was queued is told of only past the minutes from when nothing stood before it, with how long it was free and how long open"
+    (freed = [] && look 54 = [ "idle: the card queued has been free for 10 minutes and open for 53 with nobody on it, past the 10 of flow.card_minutes. Put an agent on it, or park it with p8 park queued." ]);
   put phone 2700 "note" ~fields:{|"agent":"sup","words":"t"|} [];
   check "WCH-10 a message of a kind this p8 knows that misses a field or mistypes one is told to the coordinator with why, and to no other listener"
     (look ~who:(start "joe") 46 = [] && match look 46 with [ l ] -> has "unread: a message on the board is not an Event" l && has "text" l | _ -> false);

@@ -1,4 +1,4 @@
-(* unsaid: the idle spells not told yet, as the board stood at the commit beside them. A spell is a card and when it began. *)
+(* unsaid: the cards free to take and not told of yet, as the board stood at the commit beside them. *)
 type t = {
   project : Project.t;
   names : string list;
@@ -6,7 +6,7 @@ type t = {
   mark : string;
   told : string;
   state_by : string list;
-  mutable unsaid : string * (string * float) list;
+  mutable unsaid : string * Watch_idle.spell list;
   mutable hands : string * Watch_stopped.hand list;  (** the cards in hand whose holder is not told of as stopped, at the commit beside them *)
   mutable looked : float;  (** the last look, and when this machine last woke from a sleep that came between two *)
   mutable woke : float;
@@ -138,19 +138,6 @@ let messages w now hand =
       List.iter (fun (_, s) -> Option.iter unsaid s) mine;
       Ok (List.length mine)
 
-(* The founding cards as the Python tool knows them: all up to the acceptance, then the one that cuts the first cards. *)
-let founding drawn =
-  let rec upto = function [] -> [] | "6-acceptance" :: _ -> [ "6-acceptance"; "7-first-cards" ] | id :: rest -> id :: upto rest in
-  if List.mem "6-acceptance" drawn then upto drawn else []
-
-let idle ~drawn (cards : Card_types.card list) =
-  let held = List.concat_map (fun (c : Card_types.card) -> c.surface) (List.filter (fun (c : Card_types.card) -> c.status = Doing) cards) in
-  let queued (c : Card_types.card) = List.exists (fun m -> List.mem m held) c.surface in
-  let to_do name = List.exists (fun (c : Card_types.card) -> c.id = name && not (c.status = Done || c.status = Parked)) cards in
-  let later = match List.filter to_do (founding drawn) with [] -> [] | _ :: later -> later in
-  List.filter (fun (c : Card_types.card) -> c.status = Open && not (queued c || List.mem c.id later)) cards
-  |> List.map (fun (c : Card_types.card) -> c.id)
-
 let lines text = List.filter (( <> ) "") (String.split_on_char '\n' text)
 
 (* One card file read into the global type Card, or what is wrong with it, named by the card's id. *)
@@ -172,33 +159,16 @@ let cards w at =
   let* said = raw ~stdin:(String.concat "" asked) w [ "cat-file"; "--batch" ] in
   all (List.map2 card_at paths (Git.parse_batch said))
 
-(* When each of these open cards last became open: the newest commit that put the word into its file or took it out.
-   A card only redrawn while it is open goes on with the same spell. The time is the event's own, because a commit
-   replayed onto another board keeps that and not its hash. *)
-let opened w at ids =
-  let path id = Printf.sprintf "%s/cards/%s.json" w.project.schematic.name id in
-  let* log = raw w ([ "log"; "--no-renames"; "--name-only"; "--pickaxe-regex"; {|-S"status": *"open"|}; "--format=%x1e%at%x1f%b%x1f"; at; "--" ] @ List.map path ids) in
-  let change block =
-    match String.split_on_char '\x1f' block with
-    | [ at; body; files ] ->
-        let t = match Git.parse_event body with Ok e when e.t > 0. -> Some e.t | _ -> float_of_string_opt at in
-        List.filter_map (fun file -> Option.map (fun t -> (file, t)) t) (lines files)
-    | _ -> []
-  in
-  let changes = List.concat_map change (String.split_on_char '\x1e' log) in
-  Ok (List.filter_map (fun id -> Option.map (fun t -> (id, t)) (List.assoc_opt (path id) changes)) ids)
-
 let told w = Result.value (Result.bind (git w [ "cat-file"; "-p"; w.told ]) Jx.parse) ~default:`Null
 
 let unsaid_at w at =
   let drawn = List.map (fun c -> Jx.str c "id") (Jx.list w.project.schematic.raw "cards") in
   let* all = cards w at in
-  match idle ~drawn all with
-  | [] -> Ok []
-  | ids ->
-      let* spells = opened w at ids in
-      let told = told w in
-      Ok (List.filter (fun (id, t) -> Jx.float_opt told id <> Some t) spells)
+  if not (List.exists (fun (c : Card_types.card) -> c.status = Open) all) then Ok []
+  else
+    let* events = Git.events_at w.project.repo ~project:w.project.schematic.name at in
+    let told = told w in
+    Ok (List.filter (fun (s : Watch_idle.spell) -> Jx.float_opt told s.card <> Some s.free) (Watch_idle.free ~drawn events all))
 
 (* One spell for each card, the last one told. It is kept in this clone, because telling it is no news to anybody else. *)
 let remember w spells =
@@ -212,14 +182,11 @@ let limit w = Watch_stopped.flow w.project "card_minutes" 10
 (* The board is read again only when it moved. Until then time alone makes a card idle, and that costs no process. *)
 let idle_cards w now at hand =
   let* () = if fst w.unsaid = at then Ok () else Result.map (fun spells -> w.unsaid <- (at, spells)) (unsaid_at w at) in
-  let minutes t = (now -. t) /. 60. in
-  let due, later = List.partition (fun (_, t) -> minutes t > float_of_int (limit w)) (snd w.unsaid) in
-  let say (id, t) =
-    hand (one_line (Printf.sprintf "idle: the card %s has been open for %.0f minutes with nobody on it, past the %d of flow.card_minutes. Put an agent on it, or park it with p8 park %s."
-      id (Float.trunc (minutes t)) (limit w) id)) in
-  List.iter say due;
+  let limit = limit w in
+  let due, later = Watch_idle.told ~now ~limit (snd w.unsaid) in
+  List.iter (fun s -> hand (one_line (Watch_idle.line ~now ~limit s))) due;
   w.unsaid <- (at, later);
-  match if due = [] then Ok "" else remember w due with
+  match if due = [] then Ok "" else remember w (List.map (fun (s : Watch_idle.spell) -> (s.card, s.free)) due) with
   | Ok _ -> Ok (List.length due)
   | Error why -> prerr_endline ("p8b: these idle cards will be told again at the next start: " ^ why); Ok (List.length due)
 
