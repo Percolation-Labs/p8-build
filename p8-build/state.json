@@ -4,14 +4,14 @@
    "agent": "Wren",
    "card": "reading-output-means-handling-failure",
    "claimed": 1797276863.693,
-   "last_sign_minutes_ago": -0.0,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 16.9,
+   "minutes_in_hand": 17.0,
    "minutes_left": null,
    "module": "proc",
    "note": "designing the Proc type that forces a caller to handle a failed command, and converting the callers I hold while git.ml is leased by Cato",
    "of": 6,
-   "reason": "its need on .p8/schematic.json is unanswered",
+   "reason": "its need on core/src/trunk/trunk.ml is unanswered",
    "staffed": 2816.6,
    "state": "blocked",
    "step": 1,
@@ -27,7 +27,7 @@
     "trunk",
     "core"
    ],
-   "worked": 16.9
+   "worked": 17.0
   },
   {
    "agent": "Esk",
@@ -56,7 +56,7 @@
    "agent": "Bryn",
    "card": "a-need-closes-on-the-commit-that-answered-it",
    "machine": 0.9,
-   "minutes_ago": 9.3,
+   "minutes_ago": 9.4,
    "minutes_in_hand": 7.6,
    "staffed": 1585.9,
    "state": "finished",
@@ -66,7 +66,7 @@
    "agent": "Cato",
    "card": "trunk-reads-results",
    "machine": 0.3,
-   "minutes_ago": 6.4,
+   "minutes_ago": 6.5,
    "minutes_in_hand": 11.5,
    "staffed": 1827.1,
    "state": "finished",
@@ -106,7 +106,7 @@
   "fault line: 1 need on core/src/cli/asking.ml, leased by Wren on card reading-output-means-handling-failure, unclaimed for 1576 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/cli/asking.ml --agent <you>",
   "fault line: 1 need on core/src/git/git.ml, leased by Wren on card reading-output-means-handling-failure, unclaimed for 12 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/src/git/git.ml --agent <you>",
   "fault line: 1 need on core/src/lease/lease.ml, in the module lease, which nobody holds, unclaimed for 1542 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take core/src/lease/lease.ml --agent <you>",
-  "fault line: 1 need on core/src/scenario, in the module core, where card reading-output-means-handling-failure (Wren) works, unclaimed for 1418 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
+  "fault line: 1 need on core/src/scenario, in the module core, where card reading-output-means-handling-failure (Wren) works, unclaimed for 1419 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 2 needs on core/src/scenario/scenario.mli, in the module scenario, which nobody holds, unclaimed for 1455 minutes, past the 10 of flow.card_minutes. Asked by Vale, Wren. Take it: p8 take core/src/scenario/scenario.mli --agent <you>",
   "fault line: 1 need on core/test/scenario/test_scenario.ml, in the module scenario, which nobody holds, unclaimed for 1420 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take core/test/scenario/test_scenario.ml --agent <you>",
   "fault line: 1 need on core/types/card.types, in the module types, which nobody holds, unclaimed for 1589 minutes, past the 10 of flow.card_minutes. Asked by Vale. Take it: p8 take core/types/card.types --agent <you>",
@@ -134,7 +134,7 @@
   "fault line: 1 need on tools/p8lib/sync/__init__.py, in the module tool-sync, which nobody holds, unclaimed for 2930 minutes, past the 10 of flow.card_minutes. Asked by Cy. Take it: p8 take tools/p8lib/sync/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 56,
+  "count": 57,
   "oldest_minutes": 3125.2
  },
  "open_unheld": [
@@ -198,7 +198,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1588.8,
+   "last_sign_minutes_ago": 1588.9,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -237,7 +237,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1824.2,
+   "last_sign_minutes_ago": 1824.3,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -263,7 +263,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1659.3,
+   "last_sign_minutes_ago": 1659.4,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -274,7 +274,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1073.9,
+   "last_sign_minutes_ago": 1074.0,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -363,7 +363,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1783.1,
+   "last_sign_minutes_ago": 1783.2,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -374,7 +374,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1598.2,
+   "last_sign_minutes_ago": 1598.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -398,7 +398,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1454.9,
+   "last_sign_minutes_ago": 1455.0,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -437,8 +437,8 @@
    "cards": [
     "reading-output-means-handling-failure"
    ],
-   "last_sign_minutes_ago": -0.0,
-   "reason": "its need on .p8/schematic.json is unanswered",
+   "last_sign_minutes_ago": 0.0,
+   "reason": "its need on core/src/trunk/trunk.ml is unanswered",
    "role": null,
    "started": null,
    "state": "blocked"
@@ -450,7 +450,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1750.7,
+   "last_sign_minutes_ago": 1750.8,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -467,6 +467,6 @@
   "Esk",
   "Toby"
  ],
- "written": 1797277879.1,
- "written_at": "2026-12-14 19:51:19 UTC"
+ "written": 1797277881.7,
+ "written_at": "2026-12-14 19:51:21 UTC"
 }
