@@ -4,9 +4,9 @@
    "agent": "Bly",
    "card": "both-results-reach-the-trunk",
    "claimed": 1797279281.798,
-   "last_sign_minutes_ago": 13.6,
+   "last_sign_minutes_ago": 13.7,
    "machine": 2.8,
-   "minutes_in_hand": 41.6,
+   "minutes_in_hand": 41.7,
    "minutes_left": null,
    "module": "trunk",
    "note": "following the trunk",
@@ -23,22 +23,22 @@
     "watch",
     "core"
    ],
-   "worked": 38.8
+   "worked": 38.9
   },
   {
    "agent": "Gwen",
    "card": "one-answer-to-which-cards-wait",
    "claimed": 1797279771.967,
-   "last_sign_minutes_ago": 28.2,
+   "last_sign_minutes_ago": 0.0,
    "machine": 0.0,
-   "minutes_in_hand": 33.4,
+   "minutes_in_hand": 33.5,
    "minutes_left": null,
    "module": "watch",
    "note": "Tool side done and tested in scratch, nothing put. Waits for Bly's watch.ml and test_watch.ml to land on main; my watch edits are kept and ready",
    "of": 5,
    "reason": null,
    "staffed": 0.0,
-   "state": "silent",
+   "state": "working",
    "step": 4,
    "surface": [
     "watch",
@@ -49,7 +49,7 @@
     "skills",
     "core"
    ],
-   "worked": 33.4
+   "worked": 33.5
   }
  ],
  "faults": [
@@ -71,8 +71,8 @@
   "fault line: 1 need on .p8/rules.json, in the module process, where card both-results-reach-the-trunk (Bly) works, unclaimed for 3085 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
   "fault line: 5 needs on .p8/schematic.json, in the module process, where card both-results-reach-the-trunk (Bly) works, unclaimed for 2991 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, which nobody holds, unclaimed for 1395 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
-  "fault line: 1 need on core/src/scenario, in the module core, where card both-results-reach-the-trunk (Bly) works, unclaimed for 1483 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
-  "fault line: 1 need on core/src/watch/watch.ml, in the module watch, where card both-results-reach-the-trunk (Bly) works, unclaimed for 31 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
+  "fault line: 1 need on core/src/scenario, in the module core, where card both-results-reach-the-trunk (Bly) works, unclaimed for 1484 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
+  "fault line: 1 need on core/src/watch/watch.ml, leased by Gwen on card one-answer-to-which-cards-wait, unclaimed for 32 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1205 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 1607 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 1367 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
@@ -87,12 +87,11 @@
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1541 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 1629 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1336 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1653 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>",
-  "fault line: the card one-answer-to-which-cards-wait is in the hands of Gwen, with no sign from Gwen for 28 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on."
+  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1653 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 27,
-  "oldest_minutes": 3085.6
+  "oldest_minutes": 3085.7
  },
  "open_unheld": [
   "a-command-starts-few-gits",
@@ -118,7 +117,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 1872.6,
+   "last_sign_minutes_ago": 1872.7,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -131,7 +130,7 @@
    "cards": [
     "both-results-reach-the-trunk"
    ],
-   "last_sign_minutes_ago": 13.6,
+   "last_sign_minutes_ago": 13.7,
    "reason": null,
    "role": null,
    "started": null,
@@ -142,7 +141,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1653.8,
+   "last_sign_minutes_ago": 1653.9,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -155,7 +154,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 1896.8,
+   "last_sign_minutes_ago": 1896.9,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -168,11 +167,11 @@
    "cards": [
     "one-answer-to-which-cards-wait"
    ],
-   "last_sign_minutes_ago": 28.2,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "stopped"
+   "state": "working"
   },
   {
    "agent": "Lin",
@@ -181,7 +180,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1889.2,
+   "last_sign_minutes_ago": 1889.3,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -194,7 +193,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 1923.3,
+   "last_sign_minutes_ago": 1923.4,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -207,7 +206,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1724.3,
+   "last_sign_minutes_ago": 1724.4,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -218,7 +217,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1138.9,
+   "last_sign_minutes_ago": 1139.0,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -231,7 +230,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1643.0,
+   "last_sign_minutes_ago": 1643.1,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -244,7 +243,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1665.7,
+   "last_sign_minutes_ago": 1665.8,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -257,7 +256,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 1899.4,
+   "last_sign_minutes_ago": 1899.5,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -270,7 +269,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1491.1,
+   "last_sign_minutes_ago": 1491.2,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -283,7 +282,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1858.3,
+   "last_sign_minutes_ago": 1858.4,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -294,7 +293,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1383.9,
+   "last_sign_minutes_ago": 1384.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -307,7 +306,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1848.1,
+   "last_sign_minutes_ago": 1848.2,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -318,7 +317,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1663.2,
+   "last_sign_minutes_ago": 1663.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -331,7 +330,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -342,7 +341,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1519.9,
+   "last_sign_minutes_ago": 1520.0,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -355,7 +354,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1823.6,
+   "last_sign_minutes_ago": 1823.7,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -368,7 +367,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1834.3,
+   "last_sign_minutes_ago": 1834.4,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -381,7 +380,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1815.7,
+   "last_sign_minutes_ago": 1815.8,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -399,8 +398,9 @@
   "subject": "proc: the refusal proc promises is watched going red, in proc's own test home"
  },
  "working": [
+  "Gwen",
   "Toby"
  ],
- "written": 1797281778.4,
- "written_at": "2026-12-14 20:56:18 UTC"
+ "written": 1797281784.5,
+ "written_at": "2026-12-14 20:56:24 UTC"
 }
