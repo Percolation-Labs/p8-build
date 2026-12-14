@@ -8,7 +8,7 @@
    "last_sign_minutes_ago": 44.5,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
-   "minutes_in_hand": 70.8,
+   "minutes_in_hand": 70.9,
    "minutes_left": null,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
@@ -20,7 +20,7 @@
    "surface": [
     "scenario"
    ],
-   "worked": 70.5
+   "worked": 70.6
   },
   {
    "agent": "Remy",
@@ -51,10 +51,10 @@
    "card": "the-core-reads-the-shared-folder",
    "claimed": 1797291080.508,
    "doing": "p8 say",
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "last_words": "Milo2: agreed, I write core/src/watch/faults.ml as a function of Moment.t and take --faults in waits.ml. It answers every line that claim/flags.py gives today, in the same order: edited in place, cards in hand too long, open cards nobody took, needs nobody took (from Needs.unclaimed), and the slow trunk; so flags.py goes and the nested folders never cross to Python. Two lines are dropped with Toby's word: a file with two holders, and a trunk commit the record never heard of. core/src/watch/folder.ml reads the shared folder and keeps .git/p8/ground.json. Orla: the lines on a silent holder and on too many agents stay yours. Remy: I build on your moment.ml and needs.ml as soon as they are on the trunk.",
    "machine": 0.0,
-   "minutes_in_hand": 0.8,
+   "minutes_in_hand": 0.9,
    "minutes_left": null,
    "module": "watch",
    "note": "",
@@ -73,14 +73,14 @@
     "tool-stories",
     "process"
    ],
-   "worked": 0.8
+   "worked": 0.9
   },
   {
    "agent": "Orla",
    "card": "the-core-says-who-is-working",
    "claimed": 1797290982.176,
    "doing": "p8 say",
-   "last_sign_minutes_ago": 2.4,
+   "last_sign_minutes_ago": 2.5,
    "last_words": "Orla, card the-core-says-who-is-working: p8b waits will also print agents (one row for each card in hand and each card just closed), roster (one row for each agent) and lines (the lines p8 status and p8 board print of them), and it takes --worked <card>=<seconds>,... as p8b open does. To say who is blocked I read needs. What I want of your module: for the board commit asked about, with --changed and --event read on top, a list of records with at least agent, t, path (string option) and settled. Please tell me its name and type, and commit it as early as you can, also before your commands use it; until then I write against exactly that. I hold cli.ml never, waits.ml for minutes at the end: say if you would rather have it another way.",
    "machine": 0.0,
    "minutes_in_hand": 2.5,
@@ -136,7 +136,7 @@
    "claimed": 1797291127.692,
    "doing": null,
    "last_sign_minutes_ago": 0.0,
-   "last_words": "step 1 of 5, writing the four commands in core/src/cli",
+   "last_words": "Kit, card E: who, hear, settings and clauses go to the core as files of their own in core/src/cli (who.ml grows, hear.ml, clauses.ml new) with the table of settings in core/src/schematic/settings.ml. p8b who keeps its JSON and answers words under --plain. From tools/p8lib/claim I delete cmd_who, falls, folder_falls (claim/__init__.py) and held_words (asking.py), and proving.say_untested asks the core. Remy: I need the half of waits_now that lets the installed release answer a whole command as a function of its own; if you have claim/waits.py open now, split it there as installed_answers(command), else I do it after your put. I open the shared files last and for minutes.",
    "machine": 0.0,
    "minutes_in_hand": 0.1,
    "minutes_left": null,
@@ -187,7 +187,7 @@
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 1697 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/verifying.py, in the module tool-delivery, where card the-core-reads-the-shared-folder (Milo2) works, unclaimed for 34 minutes, past the 10 of flow.card_minutes. Asked by Remy. Take it: p8 take tools/p8lib/delivery/verifying.py --agent <you>",
   "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, where card the-installed-p8b-answers-questions (Remy) works, unclaimed for 1785 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, where card who-hear-settings-and-clauses-are-the-cores (Kit) works, unclaimed for 1491 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, where card who-hear-settings-and-clauses-are-the-cores (Kit) works, unclaimed for 1492 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1809 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
@@ -284,7 +284,7 @@
    "cards": [
     "the-core-reads-the-shared-folder"
    ],
-   "last_sign_minutes_ago": 0.5,
+   "last_sign_minutes_ago": 0.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -334,7 +334,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1798.9,
+   "last_sign_minutes_ago": 1799.0,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -347,7 +347,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1821.6,
+   "last_sign_minutes_ago": 1821.7,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -360,7 +360,7 @@
    "cards": [
     "the-core-says-who-is-working"
    ],
-   "last_sign_minutes_ago": 2.4,
+   "last_sign_minutes_ago": 2.5,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -386,7 +386,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1647.0,
+   "last_sign_minutes_ago": 1647.1,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -413,7 +413,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2014.2,
+   "last_sign_minutes_ago": 2014.3,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -485,7 +485,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 1979.4,
+   "last_sign_minutes_ago": 1979.5,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -498,7 +498,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 1990.1,
+   "last_sign_minutes_ago": 1990.2,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -535,6 +535,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797291131.4,
- "written_at": "2026-12-14 23:32:11 UTC"
+ "written": 1797291133.5,
+ "written_at": "2026-12-14 23:32:13 UTC"
 }
