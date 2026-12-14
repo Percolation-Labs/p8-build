@@ -8,7 +8,7 @@
    "last_sign_minutes_ago": 2.9,
    "last_words": "step 1 of 5, reading the scenario language and measuring the suite as it stands",
    "machine": 0.0,
-   "minutes_in_hand": 11.5,
+   "minutes_in_hand": 11.6,
    "minutes_left": null,
    "module": "scenario",
    "note": "reading the scenario language and measuring the suite as it stands",
@@ -20,17 +20,17 @@
    "surface": [
     "scenario"
    ],
-   "worked": 11.5
+   "worked": 11.6
   },
   {
    "agent": "Milo2",
    "card": "ivos-release-retry-is-taken-back",
    "claimed": 1797287574.281,
    "doing": null,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "last_words": null,
    "machine": 0.0,
-   "minutes_in_hand": 0.0,
+   "minutes_in_hand": 0.1,
    "minutes_left": null,
    "module": "ci",
    "note": null,
@@ -43,7 +43,7 @@
     "ci",
     "process"
    ],
-   "worked": 0.0
+   "worked": 0.1
   },
   {
    "agent": "Kit",
@@ -53,7 +53,7 @@
    "last_sign_minutes_ago": 0.1,
    "last_words": "step 4 of 5, putting and committing",
    "machine": 0.0,
-   "minutes_in_hand": 12.5,
+   "minutes_in_hand": 12.6,
    "minutes_left": null,
    "module": "tool",
    "note": "putting and committing",
@@ -70,25 +70,25 @@
     "tool-stories",
     "process"
    ],
-   "worked": 12.5
+   "worked": 12.6
   },
   {
    "agent": "Orla",
    "card": "the-guides-name-no-removed-command",
    "claimed": 1797287562.864,
-   "doing": null,
-   "last_sign_minutes_ago": 0.2,
+   "doing": "p8 open",
+   "last_sign_minutes_ago": 0.0,
    "last_words": null,
    "machine": 0.0,
    "minutes_in_hand": 0.2,
    "minutes_left": null,
    "module": "skills",
-   "note": null,
-   "of": null,
-   "reason": null,
+   "note": "",
+   "of": 0,
+   "reason": "the file README.md is held by Kit",
    "staffed": 0.0,
-   "state": "working",
-   "step": null,
+   "state": "blocked",
+   "step": 0,
    "surface": [
     "skills",
     "process",
@@ -123,7 +123,7 @@
  ],
  "needs_unclaimed": {
   "count": 26,
-  "oldest_minutes": 3182.2
+  "oldest_minutes": 3182.3
  },
  "open_cards": [],
  "open_unheld": [],
@@ -148,7 +148,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1750.4,
+   "last_sign_minutes_ago": 1750.5,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -187,7 +187,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 1985.8,
+   "last_sign_minutes_ago": 1985.9,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -213,7 +213,7 @@
    "cards": [
     "ivos-release-retry-is-taken-back"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -226,7 +226,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1820.9,
+   "last_sign_minutes_ago": 1821.0,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -263,7 +263,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1739.6,
+   "last_sign_minutes_ago": 1739.7,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -276,7 +276,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1762.3,
+   "last_sign_minutes_ago": 1762.4,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -289,11 +289,11 @@
    "cards": [
     "the-guides-name-no-removed-command"
    ],
-   "last_sign_minutes_ago": 0.2,
-   "reason": null,
+   "last_sign_minutes_ago": 0.0,
+   "reason": "the file README.md is held by Kit",
    "role": "builder",
    "started": 1797287165.998,
-   "state": "working"
+   "state": "blocked"
   },
   {
    "agent": "Pax",
@@ -315,7 +315,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1587.7,
+   "last_sign_minutes_ago": 1587.8,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -328,7 +328,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1954.9,
+   "last_sign_minutes_ago": 1955.0,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -352,7 +352,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 1944.7,
+   "last_sign_minutes_ago": 1944.8,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -376,7 +376,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 3.6,
+   "last_sign_minutes_ago": 3.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -426,7 +426,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 1912.3,
+   "last_sign_minutes_ago": 1912.4,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -447,9 +447,8 @@
   "Kit",
   "Milo2",
   "Nim",
-  "Orla",
   "Toby"
  ],
- "written": 1797287574.3,
- "written_at": "2026-12-14 22:32:54 UTC"
+ "written": 1797287577.6,
+ "written_at": "2026-12-14 22:32:57 UTC"
 }
