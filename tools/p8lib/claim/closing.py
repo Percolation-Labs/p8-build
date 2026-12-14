@@ -5,10 +5,10 @@ import sys, time
 
 from p8lib.gitio import Args, Json, blob_at, git, is_ancestor, tip
 from p8lib.record import Card, all_cards, record
-from p8lib.record.needs import Need, needs, needs_file, taken_on
 from p8lib.sync import has_origin, sync
 from p8lib.delivery.stale import TRUNK
-from p8lib.claim.taking import NO_PATH, blob, state
+from p8lib.claim.taking import NO_PATH, blob, needs_file, taken_on
+from p8lib.claim.waits import Need, needs_now
 
 def found_on(said: str) -> tuple[str, str | None]:
     """The full hash a name stands for in this clone, empty for none, and the tip of the trunk that holds it. With an
@@ -41,7 +41,7 @@ def open_need(nid: str, found: list[Need], cards: dict[str, Card], agent: str) -
         sys.exit("p8: %s. Nothing was closed. p8 needs --all lists the ids." % ("no need " + nid if not named else nid + " names more than one need"))
     n = named[0]
     if n.settled:
-        sys.exit("p8: %s is closed already: %s. Nothing was closed." % (nid, state(n)))
+        sys.exit("p8: %s is closed already: %s. Nothing was closed." % (nid, n.state))
     c = cards.get(n.card or "", {})
     if c.get("status") in ("doing", "waiting") and c.get("owner") not in (None, agent):
         sys.exit("p8: %s is on card %s, in the hands of %s, who answers it. Nothing was closed. Tell them: p8 say note --agent %s --to %s --text \"...\"" % (
@@ -58,7 +58,7 @@ def close(nid: str, agent: str, commit: str | None, why: str | None) -> Need:
     """Write one closing beside the take of the need, in the one board commit that tells the agent that asked. It is
     read again and tried again when another writer moved the needs of that file first, here or on origin."""
     for _ in range(20):
-        n = open_need(nid, needs(), all_cards(), agent)
+        n = open_need(nid, needs_now(), all_cards(), agent)
         sha, held = taken_on(n.path)
         at = round(time.time(), 3)
         mine: dict[str, Json] = {"by": agent, "at": at, **({"commit": commit} if commit else {"why": why})}
@@ -82,7 +82,7 @@ def cmd_close_need(a: Args) -> None:
     sync()
     commit = on_trunk(a.commit) if a.commit else None
     ids = list(dict.fromkeys(a.needs))
-    found, cards = needs(), all_cards()
+    found, cards = needs_now(), all_cards()
     for nid in ids:
         open_need(nid, found, cards, a.agent)  # every need is judged before the first is closed
     for nid in ids:

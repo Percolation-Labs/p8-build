@@ -155,7 +155,7 @@ def closed_without_a_commit(a: str, b: str) -> None:
 
 def test_needs_on_a_file_are_taken_once_and_closed_by_an_answer(tmp_path):
     """NEED-1: every need on a file is taken in one step by exactly one taker, and a card is opened for the owning module nobody holds.
-    Merged with NEED-2 through NEED-6: each follows a need from asked to answered, including one with no file, and
+    Merged with NEED-2 through NEED-8: each follows a need from asked to answered, including one with no file, and
     with WAIT-2, the other answer to a refusal."""
     a, b = asked(tmp_path)
     listed = p8(b, "needs")
@@ -182,7 +182,31 @@ def test_needs_on_a_file_are_taken_once_and_closed_by_an_answer(tmp_path):
     unfiled(a, b)
     closed_without_a_commit(a, b)
     assert "[needs 7, answered 5]" in p8(a, "board")
+    over(a, b)
     a_waiter_wakes_on_the_release(tmp_path)
+
+
+def over(a: str, b: str) -> None:
+    """NEED-8: a need whose asker opened the file since, or whose asker finished every card it had when it asked, waits for
+    nobody: p8 needs, p8 status and a take of the file pass over it, p8 needs --all gives the reason, and it can be taken by its id."""
+    p8(a, "sync")
+    others = lambda: int(p8(a, "status").split(" unclaimed needs")[0].rsplit("\n", 1)[1])
+    had = others()
+    p8(a, "claim", "store", "--agent", "Cy")
+    p8(a, "need", HELD, "--agent", "Cy", "--why", "a shelf of its own")
+    p8(a, "need", "demo/store/interface.py", "--agent", "Cy", "--why", "a shelf said aloud")
+    assert others() == had + 2
+    p8(a, "open", "store", HELD, "--agent", "Cy")
+    assert others() == had + 1 and "a shelf of its own" not in p8(a, "needs")
+    assert said(p8(a, "needs", "--all"), "a shelf of its own") == "[waits for nobody: Cy opened the file since]"
+    refused = run(a, "take", HELD, "--agent", "Bram")
+    assert refused.returncode == 1 and "nobody waits for the needs on %s any more" % HELD in refused.stderr, refused
+    p8(a, "drop", "store", HELD, "--agent", "Cy")
+    p8(a, "hand-back", "store", "--agent", "Cy", "--why", "not now")
+    p8(a, "park", "store", "--agent", "Cy", "--why", "not now")
+    assert others() == had and said(p8(a, "needs", "--all"), "a shelf said aloud") == "[waits for nobody: its card store is parked]"
+    late = next(n["id"] for g in json.loads(p8(a, "needs", "--all", "--json")) for n in g["needs"] if n["why"] == "a shelf said aloud")
+    assert "took 1 needs on demo/store/interface.py for Bram: %s" % late in p8(a, "take", "--need", late, "--agent", "Bram")
 
 
 def a_waiter_wakes_on_the_release(tmp_path) -> None:

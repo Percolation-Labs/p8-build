@@ -24,7 +24,7 @@ The coordinator is an agent. It builds nothing. It reads the record, cuts cards,
 ## A flag is a need
 
 - Anything that is wrong, missing or unclear is recorded with `p8 need <file> --why "..."`. This holds for agents and for the coordinator. A flag that is only said in a report has not been raised.
-- `p8 needs` lists unclaimed needs grouped by file. `p8 board` prints a fault line for every card past its minutes and every need unclaimed past them.
+- `p8 needs` lists unclaimed needs grouped by file. A need waits for nobody once its asker opened the file or finished its cards: it leaves this list, and `--all` still shows it. `p8 board` prints a fault line for every card past its minutes and every need unclaimed past them.
 
 ## The loop
 

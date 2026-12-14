@@ -2,10 +2,10 @@
 from __future__ import annotations
 
 from p8lib.record import Card
-from p8lib.record.needs import Need
 from p8lib.jurisdiction import leased, module_of_path, nested_in, owner_of, taken_at
 from p8lib.settings import raw_config
 from p8lib.claim.holding import contracts_held_elsewhere, fault_lines
+from p8lib.claim.waits import Need
 from p8lib.claim.recording import unheard_lines
 from p8lib.delivery.budget import slow_trunk
 from p8lib.delivery.finished import in_place_lines
@@ -49,10 +49,10 @@ def idle_cards(cards: dict[str, Card], idle: list[str]) -> list[str]:
             for cid, c in sorted(cards.items()) if c.get("status") == "waiting" and not still_waits(c, cards)]
 
 def unclaimed(found: list[Need], now: float) -> dict[str, list[Need]]:
-    """The needs nobody took within the limit, under the file each asks for. A need that names no file is under ""."""
+    """The needs still waited for that nobody took within the limit, under the file each asks for. A need that names no file is under ""."""
     waiting: dict[str, list[Need]] = {}
     for n in found:
-        if not n.taken_by and (now - n.t) / 60 > limit():
+        if n.unclaimed and (now - n.t) / 60 > limit():
             waiting.setdefault(n.path or "", []).append(n)
     return waiting
 
