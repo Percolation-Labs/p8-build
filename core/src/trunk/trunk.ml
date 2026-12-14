@@ -100,13 +100,14 @@ let culprit dir sha =
   Ok { commit = sha; subject = List.hd (String.split_on_char '\n' message); card; agent }
 
 (* The gate is read by its status alone, so this is the one place that turns an ending back into a number, in the
-   words a shell uses: 128 and the signal for a signal, 127 for a program that could not be started. *)
+   words bisect reads: 128 and the signal for a signal, and skip for a program that was never started, because a gate
+   that never ran has judged nothing and may name no commit. [TRK-3] *)
 let gate_at command =
   match Proc.run (List.hd command) (List.tl command) with
   | Ok _ -> 0
   | Error { Proc.ending = Proc.Exited code; _ } -> code
   | Error { Proc.ending = Proc.Signalled signal; _ } -> 128 + signal
-  | Error { Proc.ending = Proc.Not_started _; _ } -> 127
+  | Error { Proc.ending = Proc.Not_started _; _ } -> skip
 
 let last_line s = match List.rev (String.split_on_char '\n' (String.trim s)) with l :: _ -> l | [] -> "no output"
 

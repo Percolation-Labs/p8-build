@@ -41,7 +41,8 @@ val git : string -> string list -> (Proc.output, Proc.failure) result
     {!Proc.failure.printed} for the few reads that mean to quote a Git that failed. *)
 
 val read : string -> string list -> (string, string) result
-(** Run git in a folder and give what it printed; any exit but 0 is an error. *)
+(** Run git in a folder and give what it printed; a Git that did not end well is an error that names what was
+    attempted, how it ended and what Git said. *)
 
 val lookup_ref : string -> string -> (string option, string) result
 (** [lookup_ref dir "p8-good"] is [refs/heads/p8-good] if it exists, else [refs/remotes/origin/p8-good], else none;

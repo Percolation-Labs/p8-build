@@ -80,6 +80,9 @@ let wake_tests origin here phone =
   let mark = here ^ "/.git/refs/p8/watch/shop/ida" in
   let place = Proc.read_file mark in
   say phone "kept";
+  (* The look fetches as well, and the fetch fails on the broken mark by itself: without this the story is green
+     whether the mark is read as an error or as no mark at all. [PHIL-25] *)
+  run here [ "fetch"; "-q"; "origin"; "refs/heads/p8-board" ] |> ignore;
   Proc.write_file mark (String.make 40 'a' ^ "\n");
   let unread = look () in
   let untouched = Proc.read_file mark = String.make 40 'a' ^ "\n" in
