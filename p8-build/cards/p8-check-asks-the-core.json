@@ -1,6 +1,10 @@
 {
  "accept": "tools/p8lib/check holds no rule, p8 check where no core is built says in one line what to do, and commit, put and verify refuse what the core refuses",
- "contract": [],
+ "contract": [
+  "tool-check",
+  "tool-delivery",
+  "tool-jurisdiction"
+ ],
  "files": [
   ".p8/schematic.json",
   "tests/test_tool_story.py",
