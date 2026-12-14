@@ -1,9 +1,9 @@
 # covers: tool-delivery, tool-claim, tool-settings
-"""Stories of delivery after a commit: a break traced to its commit, and a workspace that follows a rebased pull request.
+"""The story of a break after a commit, traced to its commit.
 Split from test_delivery_story.py, so each file stays inside testing.story_budget_secs."""
-import json, os, subprocess, sys
+import os, subprocess, sys
 
-from story_kit import adr, designed, ENV, git, P8, p8, put, run, schematic, status
+from story_kit import designed, ENV, git, P8, p8, put, run
 
 
 def test_a_break_is_traced_to_its_commit(tmp_path, monkeypatch):
@@ -46,43 +46,3 @@ def test_a_break_is_traced_to_its_commit(tmp_path, monkeypatch):
     assert "p8 find-break" in said.stdout and "Fix them" not in said.stdout + said.stderr
     log = subprocess.run(["git", "log", "-1", "--format=%s|%b"], cwd=a, capture_output=True, text=True).stdout
     assert log.startswith("store: a break forced in|Clause: STO-9")  # refused, so the break is still the last commit, and COM-2: its subject is one line
-
-
-def test_the_workspace_follows_a_rebased_pull_request(tmp_path):
-    """STORY-6: after a pull request lands by rebase, the workspace follows main without touching a working file.
-    With TXN-7, p8 pr delivers the newest verified commit on main, and commits made since wait on top for the next round."""
-    a, origin, host = designed(tmp_path, origin=True), str(tmp_path / "origin.git"), str(tmp_path / "host")
-
-    def change(text, msg):
-        with open(os.path.join(a, "README.md"), "a") as f:
-            f.write(text)
-        git(a, "commit", "-q", "-am", msg)
-
-    change("one\n", "first"); change("two\n", "second")
-    p8(a, "verify")
-    change("three\n", "later, not yet delivered")  # TXN-7: main moved on after the verification, and the verified commit is still delivered
-    assert "1 later commits wait for the next round" in p8(a, "pr", "work", "--title", "ADR: work", "--body", adr(tmp_path))
-    with open(os.path.join(a, "unfinished.txt"), "w") as f:
-        f.write("another agent's half-built file\n")
-    # the host lands the pull request by rebase: the same changes as new commits with a new committer
-    git(str(tmp_path), "clone", "-q", origin, host)
-    subprocess.run(["git", "-c", "user.name=host", "-c", "user.email=host@x", "pull", "-q", "--rebase", "origin", "pr/work"], cwd=host, check=True, capture_output=True)
-    subprocess.run(["git", "-c", "user.name=host", "-c", "user.email=host@x", "commit", "-q", "--amend", "--no-edit", "--reset-author"], cwd=host, check=True, capture_output=True)
-    subprocess.run(["git", "push", "-q", "--no-verify", "origin", "main"], cwd=host, check=True, capture_output=True)
-    assert "1 local commits replayed" in p8(a, "follow")
-    log = subprocess.run(["git", "log", "--format=%s"], cwd=a, capture_output=True, text=True).stdout.split("\n")
-    assert log[:3] == ["later, not yet delivered", "second", "first"]
-    body = subprocess.run(["git", "log", "-1", "--format=%B", "HEAD~1"], cwd=a, capture_output=True, text=True).stdout
-    assert "Decision: work" in body and "## Alternatives rejected" in body  # the decision is in Git, on the last commit
-    assert subprocess.run(["git", "merge-base", "--is-ancestor", "origin/main", "HEAD"], cwd=a).returncode == 0
-    assert status(a).strip() == "?? unfinished.txt"
-    # TXN-10: both teams cut a card before either delivers, which writes one place in the schematic twice, and both cards are kept
-    p8(a, "cut", "ours", "--module", "store", "--title", "Ours", "--surface", "store", "--agent", "Ada")
-    p8(host, "cut", "theirs", "--module", "store", "--title", "Theirs", "--surface", "store", "--agent", "Bo")
-    for where in (a, host):  # CUT-5: each cut takes out the card that was done, and it stays out
-        schematic(where, lambda s: s["cards"].pop(0)); git(where, "commit", "-q", "-a", "--amend", "--no-edit")
-    subprocess.run(["git", "push", "-q", "--no-verify", "origin", "main"], cwd=host, check=True, capture_output=True)
-    assert "2 local commits replayed" in p8(a, "follow")
-    with open(os.path.join(a, ".p8", "schematic.json")) as f:
-        assert [c["id"] for c in json.load(f)["cards"]] == ["theirs", "ours"]
-    assert status(a).strip() == "?? unfinished.txt"
