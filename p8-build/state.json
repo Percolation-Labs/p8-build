@@ -22,36 +22,11 @@
    "worked": 192.9
   },
   {
-   "agent": "Remy",
-   "card": "a-write-hands-off-first",
-   "claimed": 1797298233.026,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": null,
-   "machine": 0.8,
-   "minutes_in_hand": 4.0,
-   "module": "tool-record",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.1,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "tool-record",
-    "tool-claim",
-    "cli",
-    "tool-stories",
-    "tool-export"
-   ],
-   "worked": 3.1
-  },
-  {
    "agent": "Milo2",
    "card": "the-core-follows-and-delivers",
    "claimed": 1797297386.474,
    "doing": null,
-   "last_sign_minutes_ago": 12.5,
+   "last_sign_minutes_ago": 12.6,
    "last_words": "step 3 of 4, moving p8 pr into p8b pr",
    "machine": 0.5,
    "minutes_in_hand": 18.1,
@@ -80,6 +55,16 @@
    "staffed": 0.0,
    "state": "finished",
    "worked": 1.5
+  },
+  {
+   "agent": "Remy",
+   "card": "a-write-hands-off-first",
+   "machine": 0.8,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 4.0,
+   "staffed": 0.1,
+   "state": "finished",
+   "worked": 3.1
   }
  ],
  "faults": [
@@ -90,7 +75,7 @@
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1673 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1762 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card the-core-follows-and-delivers (Milo2) works, unclaimed for 1484 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card a-write-hands-off-first (Remy) works, unclaimed for 337 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 337 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card the-core-follows-and-delivers (Milo2) works, unclaimed for 1819 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: the card the-core-follows-and-delivers is in the hands of Milo2, with no sign from Milo2 for 12 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on."
  ],
@@ -175,7 +160,7 @@
    "cards": [
     "the-core-follows-and-delivers"
    ],
-   "last_sign_minutes_ago": 12.5,
+   "last_sign_minutes_ago": 12.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -238,7 +223,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1943.9,
+   "last_sign_minutes_ago": 1944.0,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -290,11 +275,11 @@
    "cards": [
     "a-write-hands-off-first"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Rho",
@@ -351,7 +336,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 16.6,
+   "last_sign_minutes_ago": 16.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -418,9 +403,7 @@
   "commit": "a77bffd828976e79be0b99be086146081519923a",
   "subject": "tool-record: a command that writes the board hands off before it changes anything"
  },
- "working": [
-  "Remy"
- ],
- "written": 1797298470.7,
- "written_at": "2026-12-15 01:34:30 UTC"
+ "working": [],
+ "written": 1797298471.4,
+ "written_at": "2026-12-15 01:34:31 UTC"
 }
