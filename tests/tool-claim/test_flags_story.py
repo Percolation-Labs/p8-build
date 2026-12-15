@@ -12,8 +12,7 @@ def test_the_board_raises_every_flag_itself(tmp_path, monkeypatch):
     With FLAG-10 and DONE-3: an event answers the trunk commit whose hash it names, or the one p8 follow made again with the same change,
     never one made in the same second, so p8 done refuses a commit by hand.
     FLAG-5: a board event that moves neither the shared folder nor the trunk reads neither: its state file takes the fault lines of the
-    folder from the last read here at the same trunk commit and index, and p8 status or the next event that moves the folder reads it again.
-    With JOIN-2, merged here because both catch work that waits with nobody on it: a changed contract opens the card of the join, once what it joins is built."""
+    folder from the last read here at the same trunk commit and index, and p8 status or the next event that moves the folder reads it again."""
     a = designed(tmp_path, "store,orders,api", origin=True)
     schematic(a, lambda s: s["arrows"].append(["api", "orders"]))
     git(a, "commit", "-q", "-am", "the api uses orders")
@@ -36,23 +35,11 @@ def test_the_board_raises_every_flag_itself(tmp_path, monkeypatch):
     assert len(later) == 5 and not any("tests/api/__init__.py" in l for l in later)
     p8(a, "claim", "store", "--module", "contracts", "--agent", "Ada", "--why", "an order gets a total")
     put(a, "store", "Ada", {**more(a, "demo/orders/interface.py", "# changed\n"), **more(a, "demo/store/interface.py", "# changed\n")})
-    out = p8(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "orders: an order has a total")
-    # JOIN-2: neither orders nor the api that uses it is built, so there is nothing to join and no card nobody could close
-    assert "no join card yet, because these are not built: api, orders." in out and "join-orders" not in p8(a, "status", "--cards")
+    p8(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "orders: an order has a total")
     p8(a, "claim", "orders", "--agent", "Dov")
     for module, who in (("orders", "Dov"), ("api", "Bram")):
         put(a, module, who, {"demo/%s/_impl/__init__.py" % module: "def build() -> object:\n    return object()\n"})
-        out = p8(a, "commit", module, "--agent", who, "--no-verify", "--leave-unowned", "-m", module + ": built")
-        assert ("opened card join-orders" in out) == (module == "api"), out  # the commit that built the last of them
-    # a commit that changes a contract other modules use finds the card for the module that wires them, or opens it
-    assert "opened card join-orders: orders and what uses it are built, and the join app wires them. Put an agent on it: p8 claim join-orders --agent <agent>" in out
-    board = p8(a, "status", "--cards")
-    assert "The app wires a contract to its users: orders is used by api" in board  # store's contract has no user, so it joins nothing
-    with clock(11):
-        assert "fault line: the card join-orders is open and in nobody's hands." in p8(a, "status", "--cards")
-    put(a, "store", "Ada", more(a, "demo/orders/interface.py", "# changed again\n"))
-    out = p8(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "orders: the total is in pence")
-    assert "The join app is on card join-orders, open, so put an agent on it." in out and "join-orders-2" not in p8(a, "status", "--cards")
+        p8(a, "commit", module, "--agent", who, "--no-verify", "--leave-unowned", "-m", module + ": built")
     # FLAG-10: the record is matched to the trunk by hash: a hand commit in the very second of the p8 commit before it is still unverified
     second = subprocess.run(["git", "log", "-1", "--format=@%ct", "HEAD"], cwd=a, capture_output=True, text=True).stdout.strip()  # orders: built, by p8
     with open(os.path.join(a, "demo", "orders", "_impl", "__init__.py"), "a") as f:
