@@ -5,7 +5,7 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 commit",
-   "last_sign_minutes_ago": 239.3,
+   "last_sign_minutes_ago": 239.4,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
    "minutes_in_hand": 265.7,
@@ -26,7 +26,7 @@
    "card": "the-core-lands-and-follows",
    "claimed": 1797302142.243,
    "doing": "waiting for what it was refused",
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.0,
    "last_words": "Remy, I need core/src/cli/cli.ml after you: my change moves who, pr and a new land into the `reading` table, so main drops to 8 branches (it was at the cap of 10, and one more case breaks p8 check). If you add verify, put it in that same table, (\"verify\", Verifying.main) or whatever your entry is, and main stays under the cap. I queued with open --wait and will merge onto your commit, not over it.",
    "machine": 0.0,
    "minutes_in_hand": 11.4,
@@ -48,7 +48,7 @@
   "fault line: the card the-core-lands-and-follows has been in the hands of Milo2 for 15 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 242 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, in the module process, where card the-core-lands-and-follows (Milo2) works, unclaimed for 3341 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1745 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
+  "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1746 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1834 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1556 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 410 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
@@ -96,7 +96,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2247.5,
+   "last_sign_minutes_ago": 2247.6,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -135,7 +135,7 @@
    "cards": [
     "the-core-lands-and-follows"
    ],
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -159,7 +159,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1489.6,
+   "last_sign_minutes_ago": 1489.7,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -172,7 +172,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 239.3,
+   "last_sign_minutes_ago": 239.4,
    "reason": null,
    "role": null,
    "started": null,
@@ -274,7 +274,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2198.8,
+   "last_sign_minutes_ago": 2198.9,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -285,7 +285,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 2013.9,
+   "last_sign_minutes_ago": 2014.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -309,7 +309,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1870.6,
+   "last_sign_minutes_ago": 1870.7,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -348,7 +348,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 2166.4,
+   "last_sign_minutes_ago": 2166.5,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -368,6 +368,6 @@
  "working": [
   "Milo2"
  ],
- "written": 1797302823.5,
- "written_at": "2026-12-15 02:47:03 UTC"
+ "written": 1797302824.0,
+ "written_at": "2026-12-15 02:47:04 UTC"
 }
