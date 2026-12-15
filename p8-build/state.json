@@ -5,7 +5,7 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 commit",
-   "last_sign_minutes_ago": 327.2,
+   "last_sign_minutes_ago": 327.3,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
    "minutes_in_hand": 353.6,
@@ -79,7 +79,7 @@
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 353 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-core-commits-and-closes has been in the hands of Milo2 for 41 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card verification-in-the-core has been in the hands of Remy for 110 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 329 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 330 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, leased by Milo2 on card the-core-commits-and-closes, unclaimed for 3429 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1833 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 2 needs on core/src/cli/cli.ml, leased by Milo2 on card the-core-commits-and-closes, unclaimed for 64 minutes, past the 10 of flow.card_minutes. Asked by Remy. Take it: p8 needs --take core/src/cli/cli.ml --agent <you>",
@@ -104,7 +104,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2311.2,
+   "last_sign_minutes_ago": 2311.3,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -128,7 +128,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2335.4,
+   "last_sign_minutes_ago": 2335.5,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -154,7 +154,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2361.9,
+   "last_sign_minutes_ago": 2362.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -191,7 +191,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1577.5,
+   "last_sign_minutes_ago": 1577.6,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -204,7 +204,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 327.2,
+   "last_sign_minutes_ago": 327.3,
    "reason": null,
    "role": null,
    "started": null,
@@ -256,7 +256,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2338.0,
+   "last_sign_minutes_ago": 2338.1,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -343,7 +343,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 42.0,
+   "last_sign_minutes_ago": 42.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -354,7 +354,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1958.5,
+   "last_sign_minutes_ago": 1958.6,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -414,6 +414,6 @@
   "Milo2",
   "Remy"
  ],
- "written": 1797308097.6,
- "written_at": "2026-12-15 04:14:57 UTC"
+ "written": 1797308099.0,
+ "written_at": "2026-12-15 04:14:59 UTC"
 }
