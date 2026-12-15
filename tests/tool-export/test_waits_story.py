@@ -31,7 +31,7 @@ def test_a_tool_with_no_core_asks_the_installed_release(tmp_path):
         return json.loads(subprocess.run(["git", "show", "p8-board:a/state.json"], cwd=a, capture_output=True, text=True, check=True).stdout)
 
     def told(said: str) -> None:
-        for words in (("who", "demo/api", "notes.txt"), ("hear", "--kind", "claim,note", "--last", "2"), ("settings",), ("clauses",)):
+        for words in (("who", "demo/api", "notes.txt"), ("hear", "--kind", "claim,note", "--last", "2"), ("settings",), ("check", "--clauses")):
             theirs = cored(*words, path=False)
             assert (theirs.returncode, theirs.stdout, theirs.stderr) == (0, p8(a, *words), said)
     p8(a, "claim", "store", "--agent", "Ada")

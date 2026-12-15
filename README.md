@@ -68,7 +68,7 @@ An agent that meets something unclear decides, records it with `p8 say note` and
     cd examples/shop
     ../../p8 status --cards
     ../../p8 check
-    ../../p8 clauses
+    ../../p8 check --clauses
     python3 -m pytest tests
 
 The acceptance story for P8 Build itself runs from the top: `python3 -m pytest tests`.

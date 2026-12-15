@@ -44,7 +44,7 @@ def spent(tmp_path, monkeypatch) -> None:
     assert r.returncode == 1 and "STO-1: this message introduces it twice. The next free id is STO-2." in r.stderr and head(a) == before
     r = commit(a, "store: build\n\nClause: TRK-6: the new text\nSupersedes: TRK-6")
     assert r.returncode == 0 and os.path.exists(ran), r.stdout + r.stderr
-    assert "TRK-6   the new text" in p8(a, "clauses") and "the old text" not in p8(a, "clauses")
+    assert "TRK-6   the new text" in p8(a, "check", "--clauses") and "the old text" not in p8(a, "check", "--clauses")
 
 
 def taken_back(tmp_path) -> None:
