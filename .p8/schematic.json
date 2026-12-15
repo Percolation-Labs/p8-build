@@ -1797,11 +1797,24 @@
    "accept": "core/src/cli/waits.ml is gone, and every need and agent the tool reads comes from p8b needs --json or p8b status --json"
   },
   {
-   "id": "release-0-0-22",
-   "module": "ci",
-   "title": "the version is 0.0.22: the core reads the board, twelve settings, five guides, twenty-odd commands",
+   "id": "board-and-roadmap-into-status",
+   "module": "tool-export",
+   "title": "p8 board becomes p8 status --cards and p8 roadmap p8 status --parked",
    "surface": [
-    "ci"
+    "tool-export",
+    "tool-claim",
+    "tool-cli",
+    "tool-delivery",
+    "tool-sync",
+    "tool",
+    "tool-stories",
+    "skills",
+    "ci",
+    "contracts",
+    "core",
+    "process",
+    "schematic",
+    "watch"
    ]
   }
  ]
