@@ -1,5 +1,5 @@
 (** The fault lines of the board: everything that waits on somebody or that nobody can trust, so no flag waits on
-    someone's memory. [p8 status], [p8 board] and the state file print them as they stand here. *)
+    someone's memory. [p8 status] and the state file print them as they stand here. *)
 
 val lines : Moment.t -> Folder.t -> Needs.t list -> string list
 (** One line for each module with files edited in place in the shared folder, each card in hand past [flow.card_minutes],

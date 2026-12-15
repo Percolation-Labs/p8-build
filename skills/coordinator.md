@@ -8,7 +8,7 @@ The coordinator is an agent. It builds nothing. It reads the record, cuts cards,
 - It ends when a message reaches the board for you, from any machine, and prints it. Act on it, answer on the bus with `p8 say note --agent <you> --to <sender> --text "..."`, and start the command again at once. What came in between is handed over at the next start.
 - It also ends on lines that start with `stopped:`. Each names an agent that gave no sign on its card for `flow.quiet_minutes`, and the last thing it said itself. Clear what stood in its way, and wake it or hand the card back with that reason. If the line says that the work is finished, close the card with the command it gives.
 - It also ends on lines that start with `undelivered:`. Each names a done card whose commit has been on no origin trunk for six times `flow.card_minutes`, by the rule of `p8 status`, which says what delivers it. You are told once for each closing.
-- It also ends on lines that start with `idle:`. Each names an open card that nobody took within `flow.card_minutes`, counted from when nothing stood before it, or one that passes them soon, so that cards cut together wake you once. `p8 status` and `p8 board` name the same cards. Put an agent on each, or park it with the reason. You are told once for each time a card becomes free to take.
+- It also ends on lines that start with `idle:`. Each names an open card that nobody took within `flow.card_minutes`, counted from when nothing stood before it, or one that passes them soon, so that cards cut together wake you once. `p8 status` names the same cards. Put an agent on each, or park it with the reason. You are told once for each time a card becomes free to take.
 - What the supervisor writes reaches you whoever it is addressed to, and the line says to whom. If that agent is at work, leave it to them and say so. If nobody has that name, it is yours.
 - The sender sees a receipt on the board that the message arrived. Only your answer says what you did about it.
 - Never end your turn or go idle without it running. If it cannot run, say so to the supervisor, because messages then wait until you look.
@@ -23,13 +23,13 @@ The coordinator is an agent. It builds nothing. It reads the record, cuts cards,
 ## A flag is a need
 
 - Anything that is wrong, missing or unclear is recorded with `p8 need <file> --why "..."`. This holds for agents and for the coordinator. A flag that is only said in a report has not been raised.
-- `p8 needs` lists unclaimed needs grouped by file. A need waits for nobody once its asker opened the file or finished its cards: it leaves this list, and `--all` still shows it. `p8 board` prints a fault line for every card past its minutes and every need unclaimed past them.
+- `p8 needs` lists unclaimed needs grouped by file. A need waits for nobody once its asker opened the file or finished its cards: it leaves this list, and `--all` still shows it. `p8 status` prints a fault line for every card past its minutes and every need unclaimed past them.
 
 ## The loop
 
 Every few minutes, and after every agent reports:
 
-1. Read `p8 needs` and the fault lines of `p8 board`.
+1. Read `p8 needs` and the fault lines of `p8 status`.
 2. Cut the smallest set of cards that covers the needs. This is judgement, so the tool does not do it. Several needs with one root are one card for the root, and one need naming two roots is two cards, one decision each: a card with two decisions in it runs past its minutes and the fault reads as the agent's. A need that is stale, or that a commit on the trunk already answered, gets no card: `p8 close-need <need>... --agent <you> --why "<reason>"`, or `--commit <hash>`. The agent that asked is told.
 3. Take the needs onto their cards with `p8 take`. At 20 open cards or at `flow.max_open_needs` `p8 cut` refuses and names a batch: take that first. The take opens the card for its module, and `--card` puts the needs of other files with the same root on it.
 4. Put an agent on every open card. An open card with no agent is a fault.

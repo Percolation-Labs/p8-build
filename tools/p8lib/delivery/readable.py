@@ -11,7 +11,7 @@ from p8lib.gitio import Args, ENTRY, P8DIR, PREFIX, ROOT, TOP
 from p8lib.record import event
 
 LAUNCHER = "p8"
-ASKS = (["settings"], ["who", ".p8/schematic.json"], ["board"])  # together they read every file of .p8 a command starts with
+ASKS = (["settings"], ["who", ".p8/schematic.json"], ["status"])  # together they read every file of .p8 a command starts with
 
 def last_words(r: subprocess.CompletedProcess[str]) -> str | None:
     """Why a command failed, in its last line, or None when it did not."""

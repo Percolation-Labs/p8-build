@@ -46,7 +46,7 @@ README = '''# {project}
 
 A P8 Build project.
 
-- `p8 board` lists the cards. `p8 claim <card> --agent <you>` takes one and prints what it says: what to do, its rule and what closes it.
+- `p8 status --cards` lists the cards. `p8 claim <card> --agent <you>` takes one and prints what it says: what to do, its rule and what closes it.
 - A file is never edited where it lies. `p8 open <card> <path> --agent <you>` says where its copy is, and `p8 put <card> --agent <you>` puts the finished copies in. A commit takes nothing else.
 - `.p8/schematic.json` is the source: modules, arrows and the cards on the board.
 - `.p8/skills/` holds the rules agents follow.

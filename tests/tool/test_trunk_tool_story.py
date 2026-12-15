@@ -81,12 +81,12 @@ def test_a_broken_put_of_the_tool_stops_nobody_else(tmp_path):
     with open(os.path.join(a, GITIO)) as f:
         whole = f.read()
     put(a, "tool", "Bo", {GITIO: BROKEN + whole})  # what a command that starts in the middle of a put meets, for good
-    assert "SyntaxError" in subprocess.run([sys.executable, os.path.join(a, "tools", "p8.py"), "board"], cwd=a, capture_output=True, text=True).stderr
+    assert "SyntaxError" in subprocess.run([sys.executable, os.path.join(a, "tools", "p8.py"), "status", "--cards"], cwd=a, capture_output=True, text=True).stderr
     ada = launched(a, "progress", "store", "--agent", "Ada", "--step", "1", "--of", "2")
     assert ada.returncode == 0, ada.stderr
-    assert "Ada" in launched(a, "board").stdout
+    assert "Ada" in launched(a, "status", "--cards").stdout
     for own in ("./p8", "p8"):
-        tried = launched(a, "try", "tool", "--agent", "Bo", "--", own, "board")
+        tried = launched(a, "try", "tool", "--agent", "Bo", "--", own, "status", "--cards")
         assert tried.returncode != 0 and "SyntaxError" in tried.stderr, own
     with open(hook) as f:
         moved = f.read()
@@ -97,12 +97,12 @@ def test_a_broken_put_of_the_tool_stops_nobody_else(tmp_path):
     git(a, "commit", "-q", "-m", "past every check", "--", GITIO)
     b = os.path.join(str(tmp_path), "b")
     git(a, "clone", "-q", a, b)
-    started = [subprocess.Popen([os.path.join(b, "p8"), "roadmap"], cwd=b, env=ENV, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) for _ in range(4)]
+    started = [subprocess.Popen([os.path.join(b, "p8"), "status", "--parked"], cwd=b, env=ENV, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) for _ in range(4)]
     assert [s.wait() for s in started] == [0] * 4  # all at once, while there is no copy yet
     for clone in (a, b):  # the one ran a copy that started, the other never ran any
-        r = launched(clone, "roadmap")
+        r = launched(clone, "status", "--parked")
         assert r.returncode == 0 and "does not start" in r.stderr and "P8_TOOL=<commit>" in r.stderr, r.stderr
-    older = launched(b, "roadmap", P8_TOOL="HEAD~1")
+    older = launched(b, "status", "--parked", P8_TOOL="HEAD~1")
     assert older.returncode == 0 and not older.stderr, older.stderr
     git(b, "revert", "--no-edit", "HEAD")
     home = os.path.join(b, ".git", "p8", "tool")
@@ -113,7 +113,7 @@ def test_a_broken_put_of_the_tool_stops_nobody_else(tmp_path):
     os.utime(trunk, (1, 1), follow_symlinks=False)
     with open(hook, "w") as f:
         f.write(moved.replace(os.path.realpath(a), os.path.realpath(b)).replace("tool/p8.py", "tool/trunk/tools/p8.py"))
-    assert launched(b, "roadmap").stderr == ""
+    assert launched(b, "status", "--parked").stderr == ""
     with open(hook) as f:
         assert '"%s"' % os.path.realpath(onward) in f.read()
     assert not [n for n in os.listdir(home) if os.path.islink(os.path.join(home, n))]  # TOOL-19
@@ -122,9 +122,9 @@ def test_a_broken_put_of_the_tool_stops_nobody_else(tmp_path):
     for at in (line, line[:30], ""):  # whole, and as a container can read a file the Mac replaces
         with open(os.path.join(home, "at"), "w") as f:
             f.write(at)
-        through = subprocess.run([sys.executable, onward, "roadmap"], cwd=b, capture_output=True, text=True, env=ENV)
+        through = subprocess.run([sys.executable, onward, "status", "--parked"], cwd=b, capture_output=True, text=True, env=ENV)
         assert through.returncode == 0, through.stderr  # where a hook and p8b call the tool
-        assert launched(b, "roadmap").returncode == 0
+        assert launched(b, "status", "--parked").returncode == 0
 
     os.unlink(os.path.join(b, ".p8", "config.json")); os.mkdir(os.path.join(b, ".p8", "config.json"))  # an error nobody foresaw
     lost = launched(b, "set", "flow.agents", "3")

@@ -66,7 +66,7 @@ An agent that meets something unclear decides, records it with `p8 say note` and
 ## Try it
 
     cd examples/shop
-    ../../p8 board
+    ../../p8 status --cards
     ../../p8 check
     ../../p8 clauses
     python3 -m pytest tests
@@ -75,7 +75,7 @@ The acceptance story for P8 Build itself runs from the top: `python3 -m pytest t
 
 ## A project
 
-- `.p8/schematic.json` is the source. It names the package, the modules, the arrows between them and the cards still to be done. Beside the arrows it draws the rest of the topology: `things`, each shared thing with the one module that owns it (`{"id": "ref p8-board", "owner": "board"}`), and `edges`, a module that reads, writes or runs a thing (`{"from": "tool-record", "to": "ref p8-board", "does": "write"}`) or hands another module a value of a global type (`{"from": "tool-record", "to": "board", "carries": "type Card"}`). An arrow is still a plain import. Finished cards are on the board, `p8 board --all`.
+- `.p8/schematic.json` is the source. It names the package, the modules, the arrows between them and the cards still to be done. Beside the arrows it draws the rest of the topology: `things`, each shared thing with the one module that owns it (`{"id": "ref p8-board", "owner": "board"}`), and `edges`, a module that reads, writes or runs a thing (`{"from": "tool-record", "to": "ref p8-board", "does": "write"}`) or hands another module a value of a global type (`{"from": "tool-record", "to": "board", "carries": "type Card"}`). An arrow is still a plain import. Finished cards are on the board, `p8 status --cards --all`.
 - `.p8/config.json` holds the settings the project changed.
 - `<package>/<module>/interface.py` is a contract. `<package>/<module>/_impl/` is a box that one agent builds.
 - `fakes/` holds in-memory fakes written from the contracts.

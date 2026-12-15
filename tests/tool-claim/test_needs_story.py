@@ -166,19 +166,19 @@ def test_needs_on_a_file_are_taken_once_and_closed_by_an_answer(tmp_path):
     assert "took 2 needs on %s for %s" % (FILE, taker) in won and "opened card needs-contracts" in won
     assert "taken by %s on card needs-contracts" % taker in lost
     assert FILE not in p8(a, "needs") and "[taken by %s on card needs-contracts]" % taker in p8(a, "needs", "--all")
-    assert "[needs 2, answered 0]" in p8(a, "board")
+    assert "[needs 2, answered 0]" in p8(a, "status", "--cards")
     # NEED-2: a taken need is closed by a commit on its card that carries an Answers line naming the agent who asked
     p8(a, "claim", "needs-contracts", "--agent", "Ada")
     assert run(a, "take", FILE, "--agent", "Eve").returncode == 3
     answer(a, "Ada", "orders: an order has a total\n\nAnswers: Ada: a total on an order: taken in")
     everything = p8(a, "needs", "--all")
     assert "a total on an order [answered by %s in" % taker in everything and "the total as text [taken by %s on card needs-contracts]" % taker in everything
-    assert "[needs 2, answered 1]" in p8(a, "board")
+    assert "[needs 2, answered 1]" in p8(a, "status", "--cards")
     apart(a)
-    assert "[needs 4, answered 3]" in p8(a, "board")
+    assert "[needs 4, answered 3]" in p8(a, "status", "--cards")
     unfiled(a, b)
     closed_without_a_commit(a, b)
-    assert "[needs 7, answered 5]" in p8(a, "board")
+    assert "[needs 7, answered 5]" in p8(a, "status", "--cards")
     over(a, b)
     a_waiter_wakes_on_the_release(tmp_path)
     a_wait_sees_what_an_open_sees(tmp_path)

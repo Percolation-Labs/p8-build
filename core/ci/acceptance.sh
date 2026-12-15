@@ -110,7 +110,7 @@ line 1 "one command installs p8 and p8b with no version named, the download is c
 # 2. p8 init in an empty folder gives everything this project runs on, with our defaults.
 mkdir -p "$a"; r A p8 init . --package shop --modules store,orders,money; want "p8 init stopped"
 [ -f "$a/.p8/schematic.json" ] || no "no .p8/schematic.json"
-r A p8 board; for c in store orders money; do has "^$c  *open" "the board has no open card $c from the schematic"; done
+r A p8 status --cards; for c in store orders money; do has "^$c  *open" "the board has no open card $c from the schematic"; done
 A git add -A >/dev/null 2>&1; A git commit -qm "design: the schematic, the contracts and the settings of shop" >/dev/null 2>&1
 design="$(A git rev-parse HEAD)"; holes=""; for f in $(A git ls-files); do r A p8 who "$f"; echo "$o" | grep -q ': module [a-z]' || holes="$holes $f"; done
 [ -z "$holes" ] || no "files in no module:$holes"
@@ -158,10 +158,10 @@ r B p8 claim store --agent Bob; refused "Bob claimed store on the second machine
 r B p8 claim orders --agent Bob; want "Bob could not claim orders"
 both
 # The minutes a card is in hand run on between the two prints, so they are left out of the comparison and nothing else is.
-shown() { "$1" p8 board 2>&1 | sed -E 's/, [0-9.]+ minutes in hand,/, in hand,/'; }
+shown() { "$1" p8 status --cards 2>&1 | sed -E 's/, [0-9.]+ minutes in hand,/, in hand,/'; }
 shown A > "$T/board-a"; shown B > "$T/board-b"
 apart="$(diff "$T/board-a" "$T/board-b")" || no "the two machines show different boards: $(echo "$apart" | grep '^[<>]' | head -4 | tr '\n' ' ')"
-r B p8 board; has "^store  *doing  *Ada" "the second machine does not show store with Ada"; has "^orders  *doing  *Bob" "the board does not show orders with Bob"
+r B p8 status --cards; has "^store  *doing  *Ada" "the second machine does not show store with Ada"; has "^orders  *doing  *Bob" "the board does not show orders with Bob"
 line 4 "two machines claim cards, the second claimer of a card is told who holds it, and both boards agree"
 
 # 5. A commit that cannot stand leaves nothing committed, HEAD where it was and the agent's work as they left
@@ -209,7 +209,7 @@ both; r A p8 needs
 has "^shop/store/interface.py:" "the need is not listed under its file on the other machine"; has "orders needs the store to count its items" "the need's reason is not shown"
 r A p8 take shop/store/interface.py --agent Dex; want "p8 take stopped"
 card="$(echo "$o" | sed -n 's/^opened card \([^ ]*\) .*/\1/p')"; [ -n "$card" ] || { no "taking the needs opened no card: $(said)"; card=needs-contracts; }
-both; r B p8 board; has "^$card " "the card opened for the need is not on the other machine's board"
+both; r B p8 status --cards; has "^$card " "the card opened for the need is not on the other machine's board"
 r A p8 claim "$card" --agent Dex; want "Dex could not claim the card $card"
 py "Contract for Store. The design stage writes this file. Agents read it and never change it." "from typing import Protocol" "" "" \
   "class Store(Protocol):" '    """What the store offers."""' "" "    def count(self) -> int:" '        """How many items are held."""' "        ..." > "$(copy A "$card" Dex shop/store/interface.py)"

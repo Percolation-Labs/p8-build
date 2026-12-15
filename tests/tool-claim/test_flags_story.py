@@ -6,13 +6,13 @@ from story_kit import ENV, clock, designed, git, more, p8, put, run, schematic
 
 
 def test_the_board_raises_every_flag_itself(tmp_path, monkeypatch):
-    """FLAG-2: p8 board and p8 status print a fault line for every card in hand past flow.card_minutes, every need unclaimed past them and every open
+    """FLAG-2: p8 status prints a fault line for every card in hand past flow.card_minutes, every need unclaimed past them and every open
     card free to take past them that nobody has, except a founding card whose turn has not come: of the founding cards only the first that is not done can be one.
     FLAG-9: they print what p8b waits --faults judges, one line also for files edited in place and for a trunk that is slow to verify.
     With FLAG-10 and DONE-3: an event answers the trunk commit whose hash it names, or the one p8 follow made again with the same change,
     never one made in the same second, so p8 done refuses a commit by hand.
     FLAG-5: a board event that moves neither the shared folder nor the trunk reads neither: its state file takes the fault lines of the
-    folder from the last read here at the same trunk commit and index, and p8 status, p8 board or the next event that moves the folder reads it again.
+    folder from the last read here at the same trunk commit and index, and p8 status or the next event that moves the folder reads it again.
     With JOIN-2, merged here because both catch work that waits with nobody on it: a changed contract opens the card of the join, once what it joins is built."""
     a = designed(tmp_path, "store,orders,api", origin=True)
     schematic(a, lambda s: s["arrows"].append(["api", "orders"]))
@@ -21,10 +21,10 @@ def test_the_board_raises_every_flag_itself(tmp_path, monkeypatch):
     p8(a, "need", "demo/orders/interface.py", "--agent", "Ada", "--why", "a total on an order")
     p8(a, "need", "tests/api/__init__.py", "--agent", "Ada", "--why", "a route")
     p8(a, "claim", "api", "--agent", "Bram")
-    now = [l for l in p8(a, "board").splitlines() if l.startswith("fault line")]
+    now = [l for l in p8(a, "status", "--cards").splitlines() if l.startswith("fault line")]
     assert now == []  # nothing is late yet, and a card opened a moment ago waits for nobody
     with clock(30):
-        later = [l for l in p8(a, "board").splitlines() if l.startswith("fault line")]  # the same board, half an hour on
+        later = [l for l in p8(a, "status", "--cards").splitlines() if l.startswith("fault line")]  # the same board, half an hour on
     assert "fault line: the card store has been in the hands of Ada for 30 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need." in later
     assert "fault line: the card orders is open and in nobody's hands. Claim it, or park it on the roadmap with p8 park." in later
     assert ("fault line: 1 need on demo/orders/interface.py, in the module contracts, which nobody holds, unclaimed for 30 minutes, past the 10 of "
@@ -32,13 +32,13 @@ def test_the_board_raises_every_flag_itself(tmp_path, monkeypatch):
     assert any(l.startswith("fault line: 1 need on tests/api/__init__.py, in the module api, where card api (Bram) works, unclaimed for 30 minutes") for l in later)
     p8(a, "take", "tests/api/__init__.py", "--agent", "Bram")  # a need that was taken is no longer a flag
     with clock(30):
-        later = [l for l in p8(a, "board").splitlines() if l.startswith("fault line")]
-    assert len(later) == 4 and not any("tests/api/__init__.py" in l for l in later)
+        later = [l for l in p8(a, "status", "--cards").splitlines() if l.startswith("fault line")]
+    assert len(later) == 5 and not any("tests/api/__init__.py" in l for l in later)
     p8(a, "extend", "store", "contracts", "--agent", "Ada", "--why", "an order gets a total")
     put(a, "store", "Ada", {**more(a, "demo/orders/interface.py", "# changed\n"), **more(a, "demo/store/interface.py", "# changed\n")})
     out = p8(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "orders: an order has a total")
     # JOIN-2: neither orders nor the api that uses it is built, so there is nothing to join and no card nobody could close
-    assert "no join card yet, because these are not built: api, orders." in out and "join-orders" not in p8(a, "board")
+    assert "no join card yet, because these are not built: api, orders." in out and "join-orders" not in p8(a, "status", "--cards")
     p8(a, "claim", "orders", "--agent", "Dov")
     for module, who in (("orders", "Dov"), ("api", "Bram")):
         put(a, module, who, {"demo/%s/_impl/__init__.py" % module: "def build() -> object:\n    return object()\n"})
@@ -46,13 +46,13 @@ def test_the_board_raises_every_flag_itself(tmp_path, monkeypatch):
         assert ("opened card join-orders" in out) == (module == "api"), out  # the commit that built the last of them
     # a commit that changes a contract other modules use finds the card for the module that wires them, or opens it
     assert "opened card join-orders: orders and what uses it are built, and the join app wires them. Put an agent on it: p8 claim join-orders --agent <agent>" in out
-    board = p8(a, "board")
+    board = p8(a, "status", "--cards")
     assert "The app wires a contract to its users: orders is used by api" in board  # store's contract has no user, so it joins nothing
     with clock(11):
-        assert "fault line: the card join-orders is open and in nobody's hands." in p8(a, "board")
+        assert "fault line: the card join-orders is open and in nobody's hands." in p8(a, "status", "--cards")
     put(a, "store", "Ada", more(a, "demo/orders/interface.py", "# changed again\n"))
     out = p8(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "orders: the total is in pence")
-    assert "The join app is on card join-orders, open, so put an agent on it." in out and "join-orders-2" not in p8(a, "board")
+    assert "The join app is on card join-orders, open, so put an agent on it." in out and "join-orders-2" not in p8(a, "status", "--cards")
     # FLAG-10: the record is matched to the trunk by hash: a hand commit in the very second of the p8 commit before it is still unverified
     second = subprocess.run(["git", "log", "-1", "--format=@%ct", "HEAD"], cwd=a, capture_output=True, text=True).stdout.strip()  # orders: built, by p8
     with open(os.path.join(a, "demo", "orders", "_impl", "__init__.py"), "a") as f:

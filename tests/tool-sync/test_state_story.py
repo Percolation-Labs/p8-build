@@ -52,7 +52,7 @@ def test_an_agent_is_working_blocked_or_a_fault(tmp_path):
     a, origin, b = designed(tmp_path, "store,orders", origin=True), str(tmp_path / "origin.git"), str(tmp_path / "b")
     p8(a, "sync")
     git(str(tmp_path), "clone", "-q", origin, b)
-    p8(b, "board")
+    p8(b, "status", "--cards")
     for where, card, who in ((a, "store", "Ada"), (b, "orders", "Bram")):  # each machine moves before either has synced
         assert subprocess.run([sys.executable, P8, "claim", card, "--agent", who], cwd=where, env=dict(ENV, P8_OFFLINE="1"), capture_output=True).returncode == 0
     p8(a, "open", "store", "demo/store/_impl/__init__.py", "--agent", "Ada")
@@ -77,7 +77,7 @@ def test_an_agent_is_working_blocked_or_a_fault(tmp_path):
 
 def test_every_agent_is_in_exactly_one_state(tmp_path):
     """STATE-4: p8 status gives each agent once and in one state: working, blocked, finished, or stopped when it fell silent
-    past flow.quiet_minutes. With STATE-5, p8 board and the state file on origin say the same, and STATE-6, a card queued behind one in play waits for no agent.
+    past flow.quiet_minutes. With STATE-5, p8 status --cards and the state file on origin say the same, and STATE-6, a card queued behind one in play waits for no agent.
     STATE-8: a card waits for an agent once it was free to take for longer than flow.card_minutes, and open_cards in the state file names every open card."""
     a, origin = designed(tmp_path, "store,orders,bills", origin=True), str(tmp_path / "origin.git")
 
@@ -118,6 +118,6 @@ def test_every_agent_is_in_exactly_one_state(tmp_path):
     said = after(11, "status")
     assert "Ada (builder, local) has stopped on store" in said and "Bo (was Bram; builder, local) has stopped on orders" in said
     assert "0 agents working of" in said and "3 stopped, 1 finished" in said and "Toby (was coord2; coordinator, local) has stopped" in said
-    board = p8(a, "board")
+    board = p8(a, "status", "--cards")
     assert "Ada (builder, local) is working on store" in board and "Bo (was Bram; builder, local) is blocked on orders" in board
     assert board.count("coord2") == 1 and "Eve just finished bills" in board

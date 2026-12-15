@@ -44,7 +44,7 @@ def cmd_park(a: Args) -> None:
     c["status"], c["owner"] = "parked", None
     write_card(a.card, c, sha, "parked", why=a.why)
     sync()
-    print("parked %s. p8 roadmap lists it with the reason it waits." % a.card)
+    print("parked %s. p8 status --parked lists it with the reason it waits." % a.card)
 
 def left_open(card: str) -> list[str]:
     """What the former holder left in the card's scratch space. It stays there: nothing of it reached the shared folder,
@@ -142,13 +142,3 @@ def handed_back_line(c: Card) -> list[str]:
     silent = ", silent for %d minutes" % back["silent_minutes"] if back.get("silent_minutes") is not None else ""
     return ["Handed back by %s: %s. %s held it and left it at %s%s." % (
         back["by"], back["why"], back["held_by"], step_of(back), silent)]
-
-def cmd_roadmap(a: Args) -> None:
-    """The cards that wait, each with the reason it waits. The roadmap is read from the board, so no document holds it."""
-    sync()
-    why = {e["card"]: e.get("why") for e in events() if e["kind"] == "parked"}  # the latest reason wins
-    parked = {cid: c for cid, c in all_cards().items() if c["status"] == "parked"}
-    for cid, c in sorted(parked.items()):
-        print("%-18s %s" % (cid, c["title"]))
-        print("    waits: %s" % (why.get(cid) or "no reason was recorded"))
-    print("%d cards on the roadmap" % len(parked))

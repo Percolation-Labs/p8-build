@@ -24,15 +24,15 @@ def said(cwd: str, *args: str) -> str:
 
 
 def test_a_done_card_names_the_commit_nobody_delivered(tmp_path, monkeypatch):
-    """FLAG-6: p8 status and p8 board print a fault line for each card done longer ago than six times flow.card_minutes that has a commit on the
+    """FLAG-6: p8 status prints a fault line for each card done longer ago than six times flow.card_minutes that has a commit on the
     record and whose Card line no commit on origin's trunk carries, with the agents, the commits, the minutes and what delivers it from where it is.
     FLAG-7: a card marked no_commit, one whose commit was taken back, one that landed under another hash, and a project with no
     origin or with a part of its history are not named; it costs one start of Git, two when a card is named, and the state file on the board never holds it."""
     a, host = designed(tmp_path, "store,orders,bills,till,shelf", origin=True), str(tmp_path / "host")
 
-    def named(minutes: int, command: str = "status") -> dict[str, str]:
+    def named(minutes: int, *command: str) -> dict[str, str]:
         with clock(minutes):
-            out = said(a, sys.executable, P8, command)
+            out = said(a, sys.executable, P8, *(command or ("status",)))
         return {l.split()[4]: l for l in out.splitlines() if l.startswith("fault line") and "is done, and no commit on origin's trunk" in l}
 
     p8(a, "claim", "store", "--agent", "Ada")
@@ -46,7 +46,7 @@ def test_a_done_card_names_the_commit_nobody_delivered(tmp_path, monkeypatch):
         said(a, sys.executable, "-c", CLOSED, card, agent, commit, mark)
     assert named(58) == {}  # a short wait is how delivery goes
     late = named(61)
-    assert sorted(late) == ["orders", "shelf", "store"] and late == named(61, "board")
+    assert sorted(late) == ["orders", "shelf", "store"] and late == named(61, "status", "--cards")
     trunk = said(a, "git", "rev-parse", "--short=8", "origin/main").strip()
     assert late["store"].endswith("last seen here at %s, carries it: %s by Ada. It has waited 61 minutes for delivery, past the 60 that are "
                                   "6 times flow.card_minutes. This clone's trunk holds it: deliver it with p8 pr." % (trunk, mine))

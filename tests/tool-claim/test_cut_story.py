@@ -34,6 +34,8 @@ def capped(a: str) -> None:
     assert "the board has 20 open cards and the cap is 20." in said and "the 18 in the module orders" in said and "and 13 more like these" in said
     assert said.index("p8 claim orders-notes") < said.index("p8 claim more-0") and "store-rows" not in said  # oldest first, and only the batch
     p8(a, "park", "more-0", "--why", "covered by orders-notes")  # a parked card is not open
+    assert p8(a, "status", "--parked").splitlines() == ["more-0             More", "    waits: covered by orders-notes", "1 cards on the roadmap"]  # P8-28
+    assert run(a, "roadmap").stderr == "p8: there is no command roadmap any more. Use: p8 status --parked\n"
     assert cut(a, "one-more").returncode == 0
     p8(a, "set", "flow.max_open_needs", "3")
     for path in ("demo/orders/interface.py", "tests/orders/__init__.py", "demo/store/interface.py"):  # the contracts module owns the first and last
@@ -53,7 +55,9 @@ def test_a_card_is_cut_in_one_step_and_the_board_says_what_waits(tmp_path):
     """CUT-1: p8 cut draws a card in the schematic, commits that one change and opens the card on the board, whatever else is uncommitted.
     With CUT-5, the cards that are done leave the drawing with the next cut, and nothing that reads a card loses it.
     With CUT-9, a board at its cap on open cards or needs takes no new card, names the batch to deal with first, and opens again by dealing with it.
-    With CUT-8, a card is queued only behind a card in play holding a contract it was cut with, never behind a shared module."""
+    With CUT-8, a card is queued only behind a card in play holding a contract it was cut with, never behind a shared module.
+    P8-28: p8 status --cards puts the cards on the board before the state, and --all the finished ones too; p8 status --parked
+    gives the parked cards alone, each with why it waits."""
     a = designed(tmp_path, "store,orders")
     p8(a, "claim", "store", "--agent", "Ada")
     put(a, "store", "Ada", more(a, "tests/store/__init__.py", "# Ada's work, not committed\n"))
@@ -73,13 +77,13 @@ def test_a_card_is_cut_in_one_step_and_the_board_says_what_waits(tmp_path):
     assert out.splitlines()[-1].startswith("committed") and "not committed" not in out
     # CUT-8: a card that only shares a module with one in play is free to take, so going unstaffed is its fault line.
     with clock(11):
-        board = p8(a, "board")
+        board = p8(a, "status", "--cards")
     assert "queued behind" not in board and "the card store-totals is open and in nobody's hands" in board
     assert "the card orders-notes is open and in nobody's hands" in board
     p8(a, "claim", "orders", "--agent", "Bram")
     assert run(a, "park", "orders", "--why", "idle").returncode == 1  # a card in hand is parked only as waiting, by its holder
     p8(a, "park", "orders", "--agent", "Bram", "--on", "store", "--why", "needs the store's totals")
-    board = p8(a, "board")
+    board = p8(a, "status", "--cards")
     assert "    waiting on store: needs the store's totals" in board and "the card orders has been in the hands" not in board
     p8(a, "verify", "--agent", "Ada"); p8(a, "done", "store", "--agent", "Ada")  # committed with --no-verify, so verified before it closes
     p8(a, "cut", "store-rows", "--module", "store", "--title", "The store keeps its rows", "--surface", "store", "--after", "store", "--agent", "Cora")

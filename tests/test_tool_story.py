@@ -51,7 +51,7 @@ def test_a_new_project_is_ready_for_an_agent(tmp_path):
     assert settings_written(root) == settings_stated(root)  # SET-15: a setting p8 settings leaves out is a difference too
     again = run(str(tmp_path), "init", root, "--package", "demo", "--modules", "store,orders")
     assert again.returncode != 0 and "is already a project" in again.stderr  # STORY-2: refused by the rule, not by a crash
-    assert "open" in p8(root, "board")
+    assert "open" in p8(root, "status", "--cards")
     p8(root, "check")
     p8(root, "claim", "store", "--agent", "Ada")
     assert "occupied by Ada" in p8(root, "claim", "store", "--agent", "Bram", ok=False)
@@ -116,7 +116,7 @@ def test_a_project_from_a_name_alone_is_founded_by_its_cards(tmp_path, monkeypat
     assert early.returncode == 1 and "p8 claim 4-schematic --agent <you>" in early.stderr and status(root) == ""
     p8(root, "claim", "4-schematic", "--agent", "Ada")
     assert "added 2 modules" in p8(root, "init", ".", "--modules", "store,orders")
-    assert "edited in place" not in p8(root, "board")  # TXN-11: what p8 init writes is put, whoever commits it
+    assert "edited in place" not in p8(root, "status", "--cards")  # TXN-11: what p8 init writes is put, whoever commits it
     assert "Signed off by Ada on" in p8(root, "init", ".", "--accept", "Ada")  # FND-12: the acceptance by name
     assert "Ada accepts the founding of a" in p8(root, "hear", "--agent", "Ada")  # is on the record as a message of its own kind
     git(root, "add", "-A"); git(root, "commit", "-q", "-m", "design")
