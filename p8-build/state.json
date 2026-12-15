@@ -22,27 +22,6 @@
    "worked": 156.0
   },
   {
-   "agent": "Kit",
-   "card": "the-trunk-story-asks-no-installed-release",
-   "claimed": 1797295736.161,
-   "doing": "p8 put",
-   "last_sign_minutes_ago": 0.2,
-   "last_words": null,
-   "machine": 0.4,
-   "minutes_in_hand": 8.7,
-   "module": "tool",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "tool"
-   ],
-   "worked": 8.3
-  },
-  {
    "agent": "Remy",
    "card": "waits-goes",
    "claimed": 1797296090.554,
@@ -67,6 +46,16 @@
    "worked": 2.8
   },
   {
+   "agent": "Kit",
+   "card": "the-trunk-story-asks-no-installed-release",
+   "machine": 0.4,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 8.7,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 8.3
+  },
+  {
    "agent": "Orla",
    "card": "delta-and-events-go",
    "machine": 0.9,
@@ -85,7 +74,7 @@
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1725 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1447 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card waits-goes (Remy) works, unclaimed for 300 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1782 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>"
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1783 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 8,
@@ -140,11 +129,11 @@
    "cards": [
     "the-trunk-story-asks-no-installed-release"
    ],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Lin",
@@ -410,9 +399,8 @@
   "subject": "tool: the trunk tool story finds its core with no release installed"
  },
  "working": [
-  "Kit",
   "Remy"
  ],
- "written": 1797296257.7,
- "written_at": "2026-12-15 00:57:37 UTC"
+ "written": 1797296258.2,
+ "written_at": "2026-12-15 00:57:38 UTC"
 }
