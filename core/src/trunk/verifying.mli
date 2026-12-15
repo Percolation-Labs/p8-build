@@ -24,9 +24,14 @@ val costly : (string * float) list -> string list
 val quote : string -> string
 (** Pure. A word as a POSIX shell reads it, quoted only where it must be. *)
 
-val of_tool : tool:string -> root:string -> ?since:string -> Surface.tier -> string -> verdict
-(** The verdict on one commit of the project at [root], as p8b commit and p8b follow ask it. The tool at [tool] judges
-    where the copy holds no tool of its own. On a pass the content each test ran on is remembered. *)
+val of_tool : tool:string -> root:string -> ?since:string -> ?tests:string list -> Surface.tier -> string -> verdict
+(** The verdict on one commit of the project at [root], as p8b commit, follow and done ask it. The tool at [tool]
+    judges where the copy holds no tool of its own. [tests] are run instead of the plan's, as [--tests] runs them. On
+    a planned pass the content each test ran on is remembered. *)
+
+val standing_of : tool:string -> root:string -> string -> string option
+(** What a module's own tests said when they last passed here on the content they would run on now, as
+    [p8b verify --standing] prints it, or None. *)
 
 val usage : string * string
 

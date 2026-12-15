@@ -11,3 +11,9 @@ val main : string list -> int
 (** [p8b commit <card> --agent A -m MESSAGE [--clauses C] [--no-verify] [--leave-unowned] [--no-cheap] [--tool DIR]
     [--entry P8] [--worked W]]: 0 when the trunk moved onto it; 1 with why on the error stream; 4 for a file it may
     not take and 5 for work that failed, with why on the output stream; 2 for words it cannot read. *)
+
+val held : Taking.ask -> string * Card_types.card
+(** The card, with the blob it was read from, when the agent has it in hand and it is not done; otherwise the command stops. *)
+
+val ask_of : string list -> (Taking.ask, string) result
+(** The words of [p8b commit] or [p8b done], read into what is asked. *)

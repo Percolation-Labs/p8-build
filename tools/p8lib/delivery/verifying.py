@@ -33,10 +33,6 @@ def verdict(words: list[str]) -> Verdict:
     said = json.loads((r.stdout.strip().splitlines() or ["{}"])[-1])
     return Verdict(said.get("failure"), said.get("detail", ""), float(said.get("secs", 0.0)), said.get("summary", ""))
 
-def tested(tests: list[str]) -> Verdict:
-    """These tests run on the last commit in a clean copy of it, as a commit is verified, with no plan."""
-    return verdict(["HEAD", "--tests", ",".join(tests)])
-
 def verified(agent: str, head: str, card: str | None = None, tier: str = "commit", since: str | None = None) -> Verdict:
     """The verdict on one commit: what a clean copy of exactly that commit said, judged by p8b verify. The judgements
     that need no build are made before this, by each command at its own cheapest point. [PHIL-22] A commit that passes
@@ -45,8 +41,3 @@ def verified(agent: str, head: str, card: str | None = None, tier: str = "commit
     if v.failure is None:
         event("verified", agent=agent, card=card or held_now(agent), tree=tree_of(head), commit=head[:8], secs=v.secs, summary=v.summary, mode="surface")
     return v
-
-def standing(module: str) -> str | None:
-    """What the tests of one module said when they last passed here, on exactly the content they would run on now."""
-    r = core_says(["verify", "--standing", module, *tools()[4:]])
-    return r.stdout.strip() if r is not None and r.returncode == 0 else None

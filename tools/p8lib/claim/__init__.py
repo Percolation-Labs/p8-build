@@ -4,18 +4,16 @@ from __future__ import annotations
 import os, sys, time
 
 from p8lib.gitio import Args, ROOT, schematic
-from p8lib.record import all_cards, event, held_card, held_now, read_card, refuse_done, write_card
+from p8lib.record import all_cards, event, held_card, held_now, read_card, refuse_done
 from p8lib.sync import delivered, sync
-from p8lib.delivery.scratch import release
 from p8lib.jurisdiction import box_of, module_of_path, owner_of
 from p8lib.claim.asking import ask, core
-from p8lib.claim.committing import cmd_commit as cmd_commit
+from p8lib.claim.committing import cmd_commit as cmd_commit, cmd_done as cmd_done
 from p8lib.claim.flags import place
 from p8lib.claim.founding import card_lines, drawn, refuse_unfounded
 from p8lib.claim.parking import handed_back_line
-from p8lib.claim.recording import refuse_unverified
-from p8lib.claim.proving import committed_tests, run_tests, say_untested, tests_of, verified_already
-from p8lib.claim.holding import owes_commit, take
+from p8lib.claim.proving import run_tests, tests_of
+from p8lib.claim.holding import take
 
 def no_core(what: str) -> None:
     """Stop where no p8b that knows every ask came with the tool: the lease is the core's one decision, and a tool that
@@ -133,33 +131,3 @@ def cmd_test(a: Args) -> None:
     event("test", agent=a.agent, module=a.module, rc=rc, secs=secs)
     print("\n".join(out.strip().splitlines()[-25:]))
     sys.exit(rc)
-
-def cmd_done(a: Args) -> None:
-    """Close a card. It closes only when a commit carries its Card line, unless the schematic marks the card no_commit
-    with the reason, when the record holds a verification of the card made at or after its last commit on the trunk,
-    and when its contract tests ran and passed on the committed work, in a clean copy of the last commit. A skipped
-    test does not count. What p8 commit has verified on that very tree is not run again."""
-    sha, card = held_card(a.card, a.agent)
-    if owes_commit(a.card, card):
-        sys.exit("p8: no commit carries 'Card: %s', so there is no work to close. Commit it with p8 commit. A card that needs no "
-                 "commit says so in the schematic: \"no_commit\": \"<the reason>\". The card stays open." % a.card)
-    refuse_unverified(a.card, a.agent)
-    known = verified_already(card["module"])
-    rc, secs, out = (0, 0.0, known) if known else committed_tests(card["module"])
-    event("test", agent=a.agent, module=card["module"], rc=rc, secs=secs)
-    if rc:
-        print("\n".join(out.strip().splitlines()[-25:]))
-        sys.exit("p8: contract tests fail, card stays open")
-    summary = out.strip().splitlines()[-1] if out.strip() else ""
-    if "skipped" in summary or "passed" not in summary:
-        sys.exit("p8: contract tests did not all run (%s). A skipped test proves nothing, card stays open" % summary)
-    card["status"] = "done"
-    if not write_card(a.card, card, sha, "done", agent=a.agent):
-        sys.exit("p8: the card changed while the tests ran, try again")
-    gone = release(a.card)
-    delivered()
-    print("card %s done" % a.card)
-    say_untested(a.card)
-    if gone:
-        print("gave up %d open file(s): %s. The trunk holds what their copies held, all but any named above as kept."
-              % (len(gone), ", ".join(gone)))

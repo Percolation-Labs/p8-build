@@ -8,7 +8,6 @@ from p8lib.record import Card, card_path, record
 from p8lib.settings import raw_config
 from p8lib.jurisdiction import Hold
 from p8lib.claim.signs import declared_step, silent_minutes
-from p8lib.claim.recording import landed
 
 def contracts_held_elsewhere(cid: str, contracts: list[str], cards: dict[str, Card]) -> list[Hold]:
     """The modules among these whose contract a card in play other than this one was cut with, each with who holds
@@ -42,7 +41,3 @@ def take(a: Args, card: Card, sha: str | None, kind: str, modules: list[str], **
     new = git("hash-object", "-w", "--stdin", inp=json.dumps(card, sort_keys=True, indent=1) + "\n").stdout.strip()
     path = card_path(a.card)
     return record(kind, _files={path: new}, _unchanged={path: sha}, card=a.card, agent=a.agent, **fields)
-
-def owes_commit(cid: str, card: Card) -> bool:
-    """Whether a card may not close yet: no commit carries its Card line, and the design did not mark it no_commit."""
-    return not card.get("no_commit") and cid not in landed()

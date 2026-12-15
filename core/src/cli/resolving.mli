@@ -13,6 +13,9 @@ val lines : string -> string list
 val short : int -> string -> string
 val sprintf : ('a, unit, string) format -> 'a
 
+val has : string -> string -> bool
+(** [has sub s]: whether [sub] is in [s]. *)
+
 val commit_tree : string -> tree:string -> parent:string -> string -> string
 (** [commit_tree top ~tree ~parent c]: a commit of [tree] on [parent] with the author, time and message of [c]. *)
 

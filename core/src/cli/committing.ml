@@ -129,11 +129,11 @@ let held a =
   | Ok (Some (_, c)) when c.owner = Some a.agent && c.status = Card_types.Done ->
       raise (Stop (sprintf "p8: the card %s is done, closed by %s, and a done card stays done. Cut a follow-up and claim that: p8 cut <new-card> --module %s --title \"...\" --surface %s --agent %s"
                      a.card a.agent c.module_ (String.concat "," c.surface) a.agent))
-  | Ok (Some (_, c)) when c.owner = Some a.agent -> c
+  | Ok (Some (blob, c)) when c.owner = Some a.agent -> (blob, c)
   | Ok _ -> raise (Stop (sprintf "p8: %s does not hold card %s" a.agent a.card))
 
 let commit a =
-  let card = held a in
+  let _, card = held a in
   (match Reusing.reused a.p.repo a.message with
    | [] -> ()
    | found -> raise (Stop (String.concat "\n" found ^ "\np8: nothing was committed, because a clause id is never reused. Your files are as you left them. Change the message and commit again.")));
@@ -158,9 +158,9 @@ let ask_of words =
   let opt k = List.find_map (function `Opt (k', v) when k' = k -> Some v | _ -> None) got in
   let flag k = List.mem (`Flag k) got in
   let* p = Project.load (Option.value (List.find_map (function `Dir d -> Some d | _ -> None) got) ~default:".") in
-  let* card = Option.to_result ~none:"say which card: p8b commit <card> --agent A -m MESSAGE" (List.find_map (function `Card c -> Some c | _ -> None) got) in
+  let* card = Option.to_result ~none:"say which card: p8b commit|done <card> --agent A" (List.find_map (function `Card c -> Some c | _ -> None) got) in
   let* agent = Option.to_result ~none:"say who commits: --agent <name>" (opt "--agent") in
-  let* message = Option.to_result ~none:"say what the commit does: -m MESSAGE" (opt "-m") in
+  let message = Option.value (opt "-m") ~default:"" in
   let* worked = Asking.worked (Option.value (opt "--worked") ~default:"") in
   let rel = if p.root = p.repo then "" else String.sub p.root (String.length p.repo + 1) (String.length p.root - String.length p.repo - 1) ^ "/" in
   Ok { p; prefix = rel; card; agent; message; clauses = Option.value (opt "--clauses") ~default:""; verify = not (flag "--no-verify"); cheap = not (flag "--no-cheap");
@@ -169,4 +169,5 @@ let ask_of words =
 let main words =
   match ask_of words with
   | Error e -> prerr_endline ("p8b: " ^ e); 2
+  | Ok a when a.message = "" -> prerr_endline "p8b: say what the commit does: -m MESSAGE"; 2
   | Ok a -> (try commit a; 0 with Stop said -> prerr_endline said; 1 | Refused rc -> flush stdout; rc)
