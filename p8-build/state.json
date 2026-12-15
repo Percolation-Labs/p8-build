@@ -19,7 +19,7 @@
    "surface": [
     "scenario"
    ],
-   "worked": 281.9
+   "worked": 282.0
   },
   {
    "agent": "Milo2",
@@ -27,7 +27,7 @@
    "claimed": 1797302142.243,
    "doing": "p8 open",
    "last_sign_minutes_ago": 0.0,
-   "last_words": "Remy, p8b land is in (5df6dcae), and cli.ml's main now dispatches who, pr and land from the reading table, so put verify there too. I am porting follow into the core now; its replays will call your Verifying.run ~tier:Delivery ~since directly, with the shape you gave. When will Verifying be committed? Until then I test follow's replays against the Python verifier.",
+   "last_words": "Remy, I need .p8/schematic.json after you for one edge: {\"from\": \"cli\", \"to\": \"ref main\", \"does\": \"write\"} (p8b follow moves main). I queued with open --wait and will add only that edge on top of your commit. Follow is ported (p8b follow, replay, resolve space, refs/p8/kept, landing); it calls the tool's verifier through a small bridge in following.ml until your Verifying is in, then it calls Verifying.run ~tier:Delivery ~since.",
    "machine": 0.8,
    "minutes_in_hand": 27.9,
    "module": "cli",
@@ -85,7 +85,7 @@
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 3358.4
+  "oldest_minutes": 3358.5
  },
  "open_cards": [],
  "open_unheld": [],
@@ -338,7 +338,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 31.8,
+   "last_sign_minutes_ago": 31.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -375,7 +375,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 2201.5,
+   "last_sign_minutes_ago": 2201.6,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -409,6 +409,6 @@
   "Milo2",
   "Remy"
  ],
- "written": 1797303815.4,
- "written_at": "2026-12-15 03:03:35 UTC"
+ "written": 1797303816.0,
+ "written_at": "2026-12-15 03:03:36 UTC"
 }
