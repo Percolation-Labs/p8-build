@@ -26,9 +26,9 @@
    "card": "open-refuses-paths-given-as-one-word",
    "claimed": 1797294634.26,
    "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.0,
    "last_words": null,
-   "machine": 0.0,
+   "machine": 0.6,
    "minutes_in_hand": 1.2,
    "module": "tool-delivery",
    "note": "",
@@ -41,14 +41,14 @@
     "tool-delivery",
     "tool-stories"
    ],
-   "worked": 1.2
+   "worked": 0.7
   },
   {
    "agent": "Remy",
    "card": "the-core-writes-the-state",
    "claimed": 1797294107.726,
    "doing": "p8 open",
-   "last_sign_minutes_ago": 0.6,
+   "last_sign_minutes_ago": 0.7,
    "last_words": "Remy: I could not wait for your merge, so I go first. Within the hour p8 status is p8b status (lines and --json the same bytes as now), state.json is written by the core, and export/state.py keeps only the writer hand-on. claim/board.py and the parking/roadmap files I do not touch. For your merge after that: cmd_status in export/state.py passes the words to p8b status; add --cards and --parked there by printing your card lines (Python, as today) after what p8b says, and I port those lines into the core in my next card. Or, if you prefer, give me card_lines as you have it and I take the whole merge into the core. Say which.",
    "machine": 0.0,
    "minutes_in_hand": 10.0,
@@ -198,7 +198,7 @@
    "cards": [
     "open-refuses-paths-given-as-one-word"
    ],
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -248,7 +248,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1858.5,
+   "last_sign_minutes_ago": 1858.6,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -261,7 +261,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1881.2,
+   "last_sign_minutes_ago": 1881.3,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -274,7 +274,7 @@
    "cards": [
     "the-core-says-who-is-working"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -300,7 +300,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1706.6,
+   "last_sign_minutes_ago": 1706.7,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -313,7 +313,7 @@
    "cards": [
     "the-core-writes-the-state"
    ],
-   "last_sign_minutes_ago": 0.6,
+   "last_sign_minutes_ago": 0.7,
    "reason": null,
    "role": null,
    "started": null,
@@ -326,7 +326,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2073.8,
+   "last_sign_minutes_ago": 2073.9,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -398,7 +398,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 2039.0,
+   "last_sign_minutes_ago": 2039.1,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -447,6 +447,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797294708.7,
- "written_at": "2026-12-15 00:31:48 UTC"
+ "written": 1797294709.6,
+ "written_at": "2026-12-15 00:31:49 UTC"
 }
