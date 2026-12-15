@@ -23,13 +23,24 @@
   },
   {
    "agent": "git-cleanup",
-   "card": "git-native-board-storage",
-   "machine": 1.5,
-   "minutes_ago": 5.4,
-   "minutes_in_hand": 7.9,
+   "card": "git-board-trace-check",
+   "claimed": 1797356171.779,
+   "doing": null,
+   "last_sign_minutes_ago": 0.0,
+   "last_words": null,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "module": "tool-claim",
+   "note": null,
+   "of": null,
+   "reason": null,
    "staffed": 0.0,
-   "state": "finished",
-   "worked": 6.5
+   "state": "working",
+   "step": null,
+   "surface": [
+    "tool-claim"
+   ],
+   "worked": 0.0
   }
  ],
  "faults": [
@@ -39,16 +50,14 @@
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 2635 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 2723 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 2445 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 1299 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card git-board-trace-check (git-cleanup) works, unclaimed for 1299 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 2781 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 8,
   "oldest_minutes": 4231.0
  },
- "open_cards": [
-  "git-board-trace-check"
- ],
+ "open_cards": [],
  "open_unheld": [],
  "processors": 10,
  "project": "p8-build",
@@ -310,7 +319,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 3074.1,
+   "last_sign_minutes_ago": 3074.2,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -334,13 +343,13 @@
    "aliases": [],
    "at": null,
    "cards": [
-    "git-native-board-storage"
+    "git-board-trace-check"
    ],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "finished"
+   "state": "working"
   }
  ],
  "serves": 10,
@@ -353,7 +362,9 @@
   "commit": "38dce6ab2dbc98d18ad0023a7113a49bc56ec53a",
   "subject": "card: Board trace checks distinguish stdin object writes from workspace scans"
  },
- "working": [],
- "written": 1797356171.2,
+ "working": [
+  "git-cleanup"
+ ],
+ "written": 1797356171.8,
  "written_at": "2026-12-15 17:36:11 UTC"
 }
