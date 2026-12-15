@@ -1,5 +1,14 @@
 {
  "accept": "A holder at work in its scratch space is held for p8 wait as for p8 open, a wait with no p8b never says free, and the story fails without each change",
+ "contract": [],
+ "files": [
+  "core/src/cli/cli.ml",
+  "core/src/cli/who.ml",
+  "core/src/cli/who.mli",
+  "tests/tool-claim/test_needs_story.py",
+  "tools/p8lib/claim/asking.py",
+  "tools/p8lib/claim/waiting.py"
+ ],
  "id": "wait-asks-the-rule-open-is-decided-by",
  "module": "tool-claim",
  "owner": "Milo2",
