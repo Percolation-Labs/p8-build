@@ -151,8 +151,8 @@ def stands(where: str, head: str, name: str, why: str) -> None:
 
 
 def hook_moved(here: str, where: str) -> None:
-    """Point a push hook that p8 guard wrote for the tool in the shared folder, or for the link there was, at the script
-    that runs the trunk's copy, word for word as p8 guard writes it now. The hook of anyone else is left alone."""
+    """Point a push hook that p8 init (once p8 guard) wrote for the tool in the shared folder, or for the link there was, at the script
+    that runs the trunk's copy, word for word as p8 init writes it now. The hook of anyone else is left alone."""
     hook = git(where, "rev-parse", "--git-path", "hooks/pre-push").strip()
     home = os.path.join(os.path.realpath(where), "p8", "tool")
     olds = [os.path.join(os.path.realpath(os.path.join(here, "tools")), "p8.py"), os.path.join(home, "trunk", "tools", "p8.py")]

@@ -47,7 +47,7 @@ def test_a_commit_is_judged_by_the_committed_tool(tmp_path, monkeypatch):
     def launched(*args: str) -> "subprocess.CompletedProcess[str]":  # the same through ./p8, which runs the trunk's copy of it
         return subprocess.run([os.path.join(a, "p8"), *args], cwd=a, capture_output=True, text=True, env=ENV)
 
-    own("init-board"); own("claim", "store", "--agent", "Ada"); own("claim", "tool", "--agent", "Bo")
+    own("init"); own("claim", "store", "--agent", "Ada"); own("claim", "tool", "--agent", "Bo")
     check = os.path.join(tools, "p8lib", "check", "__init__.py")
     with open(check) as f:
         body = f.read()

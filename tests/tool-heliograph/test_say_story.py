@@ -14,7 +14,7 @@ def test_say_takes_a_kind_of_words_and_nothing_else(tmp_path):
     words; any other kind is refused with the kinds it takes listed, and nothing is written. Words of many lines are
     heard whole, and the board commit's subject is one line."""
     a = designed(tmp_path)
-    p8(a, "init-board")
+    p8(a, "init")
     before = board_tip(a)
     refused = run(a, "say", "Ada here, local on the Mac", "--agent", "Ada", "--text", "hello")
     assert refused.returncode != 0 and "note, postmortem, roster, seen, steer, verification" in refused.stderr

@@ -14,7 +14,7 @@ def test_a_flash_keeps_every_other_flash(tmp_path):
     git(str(tmp_path), "clone", "-q", origin, two)
     shop = os.path.join(two, "shop")
     for where, card, agent in ((a, "store", "Ada"), (shop, "till", "Sol")):
-        p8(where, "init-board"); p8(where, "claim", card, "--agent", agent)
+        p8(where, "init"); p8(where, "claim", card, "--agent", agent)
 
     def on_origin() -> list[str]:
         r = subprocess.run(["git", "ls-tree", "-r", "--name-only", "p8-now"], cwd=origin, capture_output=True, text=True)

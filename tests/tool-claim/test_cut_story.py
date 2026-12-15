@@ -29,7 +29,7 @@ def capped(a: str) -> None:
     """CUT-9: twenty cards are open, eighteen of them on the orders. Each cap refuses with its count and its batch, the
     batch's own commands make room, and a take puts needs on a new card even with the board at both caps."""
     schematic(a, lambda s: s["cards"].extend({"id": "more-%d" % n, "module": "orders", "title": "More", "surface": ["orders"]} for n in range(17)))
-    git(a, "commit", "-q", "-am", "seventeen more cards"); p8(a, "init-board")
+    git(a, "commit", "-q", "-am", "seventeen more cards"); p8(a, "init")
     said = refused(a, "one-more")
     assert "the board has 20 open cards and the cap is 20." in said and "the 18 in the module orders" in said and "and 13 more like these" in said
     assert said.index("p8 claim orders-notes") < said.index("p8 claim more-0") and "store-rows" not in said  # oldest first, and only the batch

@@ -211,7 +211,7 @@ def a_waiter_wakes_on_the_release(tmp_path) -> None:
     """WAIT-2, part of the first needs story, since a wait is the other answer to a refusal: a refused open offers p8 wait; p8 wait wakes within seconds of the holder's release on another clone,
     watching origin's board ref, while a later waiter is told who was refused first."""
     a = designed(os.path.join(str(tmp_path), "w"), "store,orders,api", origin=True)
-    p8(a, "init-board")
+    p8(a, "init")
     p8(a, "claim", "store", "--agent", "Ada"); p8(a, "open", "store", HELD, "--agent", "Ada")
     b, c = (os.path.join(str(tmp_path), "w", n) for n in ("b", "c"))
     for clone in (b, c):

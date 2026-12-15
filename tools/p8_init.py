@@ -172,7 +172,7 @@ def add_modules(root: str, package: str, pre: dict[str, str]) -> None:
             c["surface"] = ["contracts"] + list(pre)
     put({path: json.dumps(s, indent=2) + "\n", **{p: t for p, t in code_files(root, package, pre).items() if not os.path.exists(p)}})
     print("added %d modules to .p8/schematic.json: %s" % (len(pre), ", ".join(pre)))
-    print("next: add the arrows, run p8 check and p8 init-board, then commit the card 4-schematic with --leave-unowned.")
+    print("next: add the arrows, run p8 check and p8 init, then commit the card 4-schematic with --leave-unowned.")
 
 
 def write_settings(root: str, schematic: dict[str, object]) -> None:
@@ -258,8 +258,7 @@ def start_board(root: str, founding: bool, package: str, before: set[str]) -> No
         subprocess.run(["git", "init", "-q", "-b", "main"], cwd=root, check=True)
     settings_file(root)
     wrote = sorted(files_there(root, package) - before)
-    subprocess.run([sys.executable, os.path.join(HERE, "p8.py"), "init-board"], cwd=root, check=True)
-    subprocess.run([sys.executable, os.path.join(HERE, "p8.py"), "guard"], cwd=root, check=True)
+    subprocess.run([sys.executable, os.path.join(HERE, "p8.py"), "init"], cwd=root, check=True)
     if founding and inside.returncode:
         first_commit(root, wrote)
     elif founding:

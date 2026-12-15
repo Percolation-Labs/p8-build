@@ -1,7 +1,9 @@
 """The board as a whole: opened from the schematic, and printed for whoever asks what there is to do."""
 from __future__ import annotations
 
-from p8lib.gitio import Args, schematic
+import os
+
+from p8lib.gitio import Args, ENTRY, GUARD, HOOK, schematic
 from p8lib.record import Card, all_cards, events, read_card, write_card
 from p8lib.sync import sync
 from p8lib.claim.flags import notes
@@ -26,8 +28,10 @@ def reboxed(c: Card, cur: Card) -> Card | None:
     return {**new, **{k: c[k] for k in ("no_commit", "contract") if c.get(k)}}
 
 def cmd_init_board(a: Args) -> None:
-    """Open a card on the board for each card in the schematic, and give each card the module, the surface and the
-    contracts the schematic gives it."""
+    """p8 init with nothing after it, inside a project: open a card on the board for each card in the schematic, and
+    give each card the module, the surface and the contracts the schematic gives it. Then install the hook that refuses
+    a push to main while pull requests are required, with gitio's text where Git looks for it, so gitio knows the hook
+    as its own and leaves it out of the pushes of the tool's own channels."""
     s = schematic()
     for c in s["cards"]:
         sha, cur = read_card(c["id"])
@@ -37,6 +41,11 @@ def cmd_init_board(a: Args) -> None:
             write_card(c["id"], drawn_now, sha, "rebox")
     sync()
     print("board ready: %d cards" % len(s["cards"]))
+    os.makedirs(os.path.dirname(HOOK), exist_ok=True)
+    with open(HOOK, "w") as f:
+        f.write(GUARD % ENTRY)
+    os.chmod(HOOK, 0o755)
+    print("guard installed: a push to main is refused while delivery.pull_requests is true")
 
 def folded(cards: dict[str, Card], attached: dict[str, tuple[int, int]]) -> list[str]:
     """The one line the finished cards become, with how many of them took a need no commit has answered, since no
