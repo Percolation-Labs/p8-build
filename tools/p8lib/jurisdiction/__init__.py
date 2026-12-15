@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 from p8lib.gitio import Json, PREFIX, git, local, schematic
-from p8lib.record import Card, all_cards, events
+from p8lib.record import Card
 
 MARK = "/.p8/schematic.json"    # a folder that holds this is a project of its own
 
@@ -43,10 +43,6 @@ def derived_of(path: str) -> str | None:
     found = [m.get("derived", {}).get(path) for m in schematic()["modules"] if isinstance(m.get("derived"), dict)]
     return next((str(c) for c in found if c), None)
 
-def declares_jurisdiction(s: Json) -> bool:
-    """Whether the schematic says which module owns which file. One that does not still uses pattern boxes."""
-    return any(m.get("files") or m.get("homes") for m in s["modules"])
-
 def box_of(card: Card) -> list[str]:
     """What a card may touch, for showing to a person: the homes and files of the modules in its surface."""
     if "surface" not in card:
@@ -73,51 +69,12 @@ class Hold:
     holder: str | None
     since: float
 
-@dataclass(frozen=True)
-class FileHold:
-    """One card that holds a file on a lease, and when it leased it. module is the file's module, for the words."""
-    path: str
-    module: str | None
-    card: str
-    holder: str | None
-    since: float
-
 def leased(c: Card) -> list[str]:
     """The files a card holds a file lease on: in hand, the files it has open; handed back open, the files it kept,
     so what was put is never left with no owner. Any other card holds nothing, whatever it lists."""
     if c.get("status") == "doing" or (c.get("status") == "open" and c.get("handed_back")):
         return list(c.get("files") or [])
     return []
-
-@lru_cache(maxsize=1)
-def taken_at() -> dict[tuple[str, str], float]:
-    """When each card was claimed by the agent who has it, under (card, ""), and when it leased each file."""
-    out: dict[tuple[str, str], float] = {}
-    by: dict[str, str | None] = {}
-    for e in events():
-        if e["kind"] == "claim" and by.get(e["card"]) != e.get("agent"):
-            by[e["card"]], out[(e["card"], "")] = e.get("agent"), e["t"]
-        elif e["kind"] == "lease":
-            out.update({(e["card"], p): e["t"] for p in e.get("files") or []})
-    return out
-
-def overlaps(cards: dict[str, Card]) -> dict[str, list[FileHold]]:
-    """Every file that more than one card leases, a fault, with its holds in the order they were taken. The lease
-    decides once, so only a board written apart on two devices, or by hand, can hold one. Two cards in one module on
-    files apart are no fault: a module is where a card may work, and only its files and its contract are held."""
-    by: dict[str, list[tuple[str, Card]]] = {}
-    for cid, c in sorted(cards.items()):
-        for p in dict.fromkeys(leased(c)):
-            by.setdefault(p, []).append((cid, c))
-    shared = {p: cs for p, cs in by.items() if len(cs) > 1}
-    took = taken_at() if shared else {}
-    return {p: sorted((FileHold(p, module_of_path(p), cid, c.get("owner") or (c.get("handed_back") or {}).get("held_by"),
-                            took.get((cid, p), took.get((cid, ""), 0.0))) for cid, c in cs), key=lambda h: (h.since, h.card))
-            for p, cs in shared.items()}
-
-def lost_to(cid: str, cards: dict[str, Card]) -> dict[str, FileHold]:
-    """The files a card leases that another card leased first, each with the hold that has it."""
-    return {p: hs[0] for p, hs in overlaps(cards).items() if hs[0].card != cid and any(h.card == cid for h in hs)}
 
 def owner_of(path: str, cards: dict[str, Card]) -> tuple[str | None, str | None]:
     """The card that holds a file, and who holds it: the card that leases it, or else the first card in someone's
@@ -146,41 +103,8 @@ def changed_paths() -> list[str]:
     """Every changed file of the project."""
     return list(changed())
 
-@dataclass(frozen=True)
-class Change:
-    """One changed file and where it falls: its module, and the card in someone's hands that has that module."""
-    path: str
-    new: bool
-    module: str | None
-    card: str | None
-    holder: str | None
-
 GROUPS: tuple[str, ...] = ("yours", "theirs", "free", "hole", "new")  # inside the agent's surface; inside another card's;
 # inside a module nobody holds; in no module, a hole in the schematic; inside the agent's surface and new to the last commit
-
-def changes(cards: dict[str, Card]) -> list[Change]:
-    """Every changed file with its module and the card in someone's hands that takes it in."""
-    doing = {k: c for k, c in cards.items() if c["status"] == "doing"}
-    return [Change(path, new, module_of_path(path), *owner_of(path, doing)) for path, new in sorted(changed().items())]
-
-def group_of(c: Change, agent: str | None, declared: bool) -> str:
-    """The group a changed file falls in for this agent. A schematic that declares no jurisdiction has only boxes,
-    so a file in no box is its hole."""
-    if declared and c.module is None:
-        return "hole"
-    if c.card and c.holder == agent:
-        return "new" if c.new else "yours"
-    if c.card:
-        return "theirs"
-    return "free" if declared else "hole"
-
-def delta(agent: str | None) -> dict[str, list[Change]]:
-    """Every changed file, under the group it falls in for this agent."""
-    declared = declares_jurisdiction(schematic())
-    out: dict[str, list[Change]] = {g: [] for g in GROUPS}
-    for c in changes(all_cards()):
-        out[group_of(c, agent, declared)].append(c)
-    return out
 
 def tracked() -> list[str]:
     """Every file of the project a commit holds or could take, as a path from the project root: the ones Git tracks

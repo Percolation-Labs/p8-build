@@ -1,12 +1,12 @@
 """One holder for each file and each contract: what a claim, an extension, a commit and a closing card owe to that rule."""
 from __future__ import annotations
 
-import json, sys, time
+import json
 
 from p8lib.gitio import Args, Json, git
-from p8lib.record import Card, all_cards, card_path, record
+from p8lib.record import Card, card_path, record
 from p8lib.settings import raw_config
-from p8lib.jurisdiction import Hold, leased, lost_to
+from p8lib.jurisdiction import Hold
 from p8lib.claim.signs import declared_step, silent_minutes
 from p8lib.claim.recording import landed
 
@@ -42,23 +42,6 @@ def take(a: Args, card: Card, sha: str | None, kind: str, modules: list[str], **
     new = git("hash-object", "-w", "--stdin", inp=json.dumps(card, sort_keys=True, indent=1) + "\n").stdout.strip()
     path = card_path(a.card)
     return record(kind, _files={path: new}, _unchanged={path: sha}, card=a.card, agent=a.agent, **fields)
-
-def solely_held(a: Args, paths: list[str]) -> list[str]:
-    """The files of a card's box that its commit may take: those no other card leases. Two cards work in one module
-    on files apart, so a file another card leases is its work, and this commit leaves it where it is. A file this card
-    leases that another card leased first is named and stops the commit, unless the agent said to leave such files."""
-    cards = all_cards()
-    lost = lost_to(a.card, cards)
-    others = {p for k, c in cards.items() if k != a.card for p in leased(c)}
-    theirs = [p for p in paths if p in lost]
-    for p in theirs:
-        h = lost[p]
-        print("%s: leased first by %s on card %s, not committed" % (p, h.holder, h.card))
-        print('    ask for it: p8 need %s --agent %s --why "..."' % (p, a.agent))
-    if theirs and not a.leave_unowned:
-        print("p8: nothing was committed. A file has one holder at a time. Commit with --leave-unowned if your work does not need these files.")
-        sys.exit(4)
-    return [p for p in paths if p not in theirs and p not in others]
 
 def owes_commit(cid: str, card: Card) -> bool:
     """Whether a card may not close yet: no commit carries its Card line, and the design did not mark it no_commit."""

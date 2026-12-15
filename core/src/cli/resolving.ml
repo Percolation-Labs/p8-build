@@ -3,11 +3,21 @@ exception Stop of string
 
 let sprintf = Printf.sprintf
 
+let has sub s =
+  let n = String.length sub in
+  let rec go i = i + n <= String.length s && (String.sub s i n = sub || go (i + 1)) in
+  go 0
+
+(* Git lets one process at a time write the index: one that finds it held by another agent's waits and tries again. *)
 let run ?stdin ?(env = []) dir args =
   let prog, words = if env = [] then ("git", []) else ("env", env @ [ "git" ]) in
-  match Proc.run ?stdin prog (words @ [ "-C"; dir; "-c"; "core.quotePath=false" ] @ args) with
-  | Ok o -> Ok o.out
-  | Error f -> Error (sprintf "git %s failed in %s: %s" (String.concat " " args) dir (String.trim f.printed.err))
+  let rec go tries =
+    match Proc.run ?stdin prog (words @ [ "-C"; dir; "-c"; "core.quotePath=false" ] @ args) with
+    | Ok o -> Ok o.out
+    | Error f when tries > 1 && has "index.lock" f.printed.err -> Unix.sleepf 0.1; go (tries - 1)
+    | Error f -> Error (sprintf "git %s failed in %s: %s" (String.concat " " args) dir (String.trim f.printed.err))
+  in
+  go 300
 
 let git ?stdin ?env dir args = match run ?stdin ?env dir args with Ok out -> out | Error e -> raise (Stop ("p8: nothing was moved. " ^ e))
 let line ?env dir args = String.trim (git ?env dir args)
