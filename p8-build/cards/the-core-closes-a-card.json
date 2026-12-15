@@ -1,6 +1,11 @@
 {
  "accept": "p8 done answers as before with no commit, unverified work, a failing and a skipped planted test, a card not held, a replayed commit and a clean close; the Python it replaces is gone",
- "contract": [],
+ "contract": [
+  "cli",
+  "tool-claim",
+  "tool-delivery",
+  "trunk"
+ ],
  "files": [
   ".p8/schematic.json",
   "core/src/cli/cli.ml",
