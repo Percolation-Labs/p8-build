@@ -43,14 +43,14 @@ let committed (events : Git.event list) card =
   let same a b = String.starts_with ~prefix:a b || String.starts_with ~prefix:b a in
   List.filter (fun e -> not (List.exists (same (sha e)) back)) (of_kind Git.Commit)
 
-let in_hand ~term ~cap (seen : Lease.seen) cards =
+let in_hand ~term (seen : Lease.seen) cards =
   let hand (c : Card_types.card) =
     match (c.status, c.owner) with
     | Doing, Some holder ->
         let until last =
           let quiet = last +. (float_of_int term *. 60.) in
           match Lease.declared seen ~holder ~card:c.id with
-          | Some s -> Float.max quiet (s.declared +. (Float.min s.minutes (float_of_int cap) *. 60.))
+          | Some s -> Float.max quiet (s.declared +. (Float.min s.minutes Lease.step_cap *. 60.))
           | None -> quiet
         in
         let heard = Lease.last_heard seen ~holder ~card:c.id in
@@ -76,10 +76,7 @@ let rec changed path =
       Array.fold_left (fun t f -> Float.max t (changed (Filename.concat path f))) st_mtime inside
   | s -> s.st_mtime
 
-let flow (p : Project.t) key default =
-  match Jx.int_opt (Jx.field p.config.raw_config "flow") key with Some n when n > 0 -> n | _ -> default
-
-let term p = flow p "quiet_minutes" 10
+let term (p : Project.t) = Settings.number p.config "flow.quiet_minutes"
 
 let read (p : Project.t) ~at ~now cards =
   if not (List.exists (fun (c : Card_types.card) -> c.status = Doing) cards) then Ok []
@@ -89,7 +86,7 @@ let read (p : Project.t) ~at ~now cards =
     let* flashes = Board.latest_flashes p.repo ~project in
     let space (c : Card_types.card) = (c.id, changed (String.concat "/" [ p.git_dir; "p8"; "scratch"; c.id ])) in
     let worked = List.filter (fun (_, t) -> t > 0. && t <= now) (List.map space cards) in
-    Ok (in_hand ~term:(term p) ~cap:(flow p "step_cap_minutes" 100) { Lease.events; flashes; worked; carried = [] } cards)
+    Ok (in_hand ~term:(term p) { Lease.events; flashes; worked; carried = [] } cards)
 
 let trunk = "refs/remotes/origin/main"
 

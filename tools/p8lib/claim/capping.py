@@ -13,6 +13,7 @@ from p8lib.claim.founding import founding
 from p8lib.claim.waits import Need, waits
 
 SHOWN = 5   # the most lines a batch has: enough for one sitting, and the next refusal names the next batch
+OPEN_CARDS = 20   # the most cards open with nobody on them
 
 @dataclass(frozen=True)
 class Step:
@@ -61,10 +62,10 @@ def batch(steps: list[Step]) -> list[Step]:
     most = max(groups.values(), key=lambda g: (sum(s.size for s in g), -min(s.age for s in g)))
     return sorted(most, key=lambda s: s.age)
 
-def refusal(what: str, key: str, steps: list[Step], how: str, loose: str) -> list[str]:
+def refusal(what: str, key: str, cap: int, steps: list[Step], how: str, loose: str) -> list[str]:
     """What a cut is told at one cap: the count, the cap, the batch to deal with first and how, or how for a batch that
     is in no module. Nothing below the cap."""
-    count, cap = sum(s.size for s in steps), setting(key)
+    count = sum(s.size for s in steps)
     if count < cap:
         return []
     first = batch(steps)
@@ -84,8 +85,8 @@ LOOSE = ("No cap stops a take. With --card <card> these needs join one card and 
 
 def at_cap(agent: str) -> list[str]:
     """The refusal of a cut as the board stands here, one part for each cap it is at."""
-    return (refusal("cards", "flow.max_open_cards", card_steps(), CARDS, CARDS)
-            + refusal("needs", "flow.max_open_needs", need_steps(agent), NEEDS, LOOSE))
+    return (refusal("cards", "the cap", OPEN_CARDS, card_steps(), CARDS, CARDS)
+            + refusal("needs", "flow.max_open_needs", setting("flow.max_open_needs"), need_steps(agent), NEEDS, LOOSE))
 
 def refuse_at_cap(agent: str) -> None:
     """Stop a cut while the board is at a cap, before anything is drawn. Only a refusal is worth asking origin for: what

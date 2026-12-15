@@ -6,7 +6,6 @@ from dataclasses import asdict, dataclass
 
 from p8lib.gitio import P8DIR, PREFIX, PROJECT, ROOT, Args, git, tip
 from p8lib.record import Card, event, held_card
-from p8lib.settings import setting
 from p8lib.check import over_the_caps
 from p8lib.jurisdiction import changed_paths, derived_of, in_box, module_of_path, owner_of
 from p8lib.delivery.clearing import clear_all, say_never_opened, set_aside
@@ -77,13 +76,6 @@ def cards() -> dict[str, Card]:
         out[os.path.basename(n)[:-5]], end = read.raw_decode(text, at)
         at = len(text) - len(text[end:].lstrip())
     return out
-
-def in_place() -> str:
-    """The setting edit.in_place. flag: a file changed in the shared folder without a put is a fault line and its
-    holder's commit still takes it. refuse: a commit takes only what was put. The settings module declares it with
-    its default and the values it may take, and stops the tool on any other, so nothing is read or judged here."""
-    found: str = setting("edit.in_place")
-    return found
 
 def not_held(cid: str, card: Card, paths: list[str]) -> list[str]:
     """One line for each file this card may not write: in no module, or in a module outside its surface. Who holds a

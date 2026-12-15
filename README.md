@@ -50,11 +50,10 @@ This writes the schematic, the settings, the skills, a contract stub and a box f
 
 The process is parametric. A team chooses some things and the tool enforces the choice. `p8 settings` lists them and `p8 set <key> <value>` changes one.
 
-- `delivery.merge`, default rebase. A pull request lands as its own commits on one line of history. `p8 follow` brings the workspace in step afterwards without touching a working file.
 - `delivery.pull_requests`, default true. Main on origin moves only through a pull request written as an ADR. A pre-push hook refuses a direct push. `p8 pr` pushes the branch and refuses an ADR with a missing section.
-- `testing.mode`, default after-interfaces. The other value is as-you-go.
 - `testing.local_budget_secs`, default 60. `p8 verify` runs the check and the tests on your own machine inside that budget, and `p8 pr` refuses work that was not verified.
-- `testing.cap_per_surface` and the `quality` limits.
+- `verify.commands` and `verify.mode`: what a commit runs, and how much of it.
+- The `quality` limits on functions and files, and the `flow` limits on time, agents and needs.
 
 ## Supervising
 
@@ -77,7 +76,7 @@ The acceptance story for P8 Build itself runs from the top: `python3 -m pytest t
 ## A project
 
 - `.p8/schematic.json` is the source. It names the package, the modules, the arrows between them and the cards still to be done. Beside the arrows it draws the rest of the topology: `things`, each shared thing with the one module that owns it (`{"id": "ref p8-board", "owner": "board"}`), and `edges`, a module that reads, writes or runs a thing (`{"from": "tool-record", "to": "ref p8-board", "does": "write"}`) or hands another module a value of a global type (`{"from": "tool-record", "to": "board", "carries": "type Card"}`). An arrow is still a plain import. Finished cards are on the board, `p8 board --all`.
-- `.p8/config.json` sets the testing mode and the cap on tests for each surface.
+- `.p8/config.json` holds the settings the project changed.
 - `<package>/<module>/interface.py` is a contract. `<package>/<module>/_impl/` is a box that one agent builds.
 - `fakes/` holds in-memory fakes written from the contracts.
 

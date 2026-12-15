@@ -16,7 +16,7 @@ let schematic =
        "arrows": [["stock", "store"], ["api", "stock"], ["app", "store"]]}|}
 
 let config text = match Schematic.config_of_string text with Ok c -> c | Error e -> failwith e
-let small = {|{"testing": {"cap_per_surface": 2}, "quality": {"max_function_lines": 10, "max_branches": 3, "max_file_lines": 5}}|}
+let small = {|{"quality": {"max_function_lines": 10, "max_branches": 3, "max_file_lines": 5}}|}
 let at = "shop/stock/_impl/__init__.py"
 let import ?(fake = false) ?path name = { Facts.name; path; fake }
 let file ?(path = at) ?unparsed imports = { (Facts.source path) with imports; unparsed }
@@ -74,11 +74,11 @@ let fakes () =
   check "CHK-5 no fake, no violation" (of_files [ file [ import "fakery" ] ]) []
 
 let cap () =
-  let contract, gates = (test_file ~tests:2 "tests/stock/test_contract.py", test_file "tests/stock/test_gates.py") in
-  check "CHK-6 at the cap" (of_files [ contract ]) [];
+  let contract, gates = (test_file ~tests:6 "tests/stock/test_contract.py", test_file "tests/stock/test_gates.py") in
+  check "CHK-35 at the cap of 6" (of_files [ contract ]) [];
   check "CHK-6 over the cap, counted over every test file of the module, the deepest home winning over a listing"
     (of_files [ gates; contract; test_file ~tests:2 "tests/test_story.py"; test_file ~tests:9 "elsewhere/test_x.py" ])
-    [ "tests/stock/test_contract.py, tests/stock/test_gates.py: 3 gating tests on module stock, the cap is 2. Remove or merge one." ]
+    [ "tests/stock/test_contract.py, tests/stock/test_gates.py: 7 gating tests on module stock, the cap is 6. Remove or merge one." ]
 
 let jurisdiction () =
   let of_paths ?(schematic = schematic) paths = said ~schematic { nothing with paths } in
@@ -92,11 +92,10 @@ let jurisdiction () =
     (of_paths ~schematic:(parsed {|{"name":"x","package":"x","modules":[{"id":"a","layer":"domain","prefix":"A"}],"arrows":[]}|}) [ "anything" ]) []
 
 let file_lines () =
-  check "CHK-13 at the cap on lines" (of_text "shop/stock/_impl/long.py" 5) [];
-  check "CHK-13 a text file over the cap, whatever it holds" (of_text "docs/page.html" 6) [ "docs/page.html: 6 lines, the cap is 5. Split it." ];
-  check "CHK-13 the uncapped kinds are left out" (of_text "data.json" 6 @ of_text "poetry.lock" 6 @ of_text "package-lock.json" 6) [];
-  check "CHK-13 a kind is capped once it is taken off the list"
-    (of_text ~settings:{|{"quality": {"max_file_lines": 5, "uncapped_kinds": ["lock"]}}|} "data.json" 6) [ "data.json: 6 lines, the cap is 5. Split it." ]
+  check "CHK-34 at the cap on lines" (of_text "shop/stock/_impl/long.py" 5) [];
+  check "CHK-34 a text file over the cap, whatever it holds" (of_text "docs/page.html" 6) [ "docs/page.html: 6 lines, the cap is 5. Split it." ];
+  check "CHK-34 the files a tool writes as data are left out"
+    (of_text "data.json" 6 @ of_text "poetry.lock" 6 @ of_text "package-lock.json" 6 @ of_text "pnpm-lock.yaml" 6) []
 
 let typing () =
   check "CHK-7 typed" (of_funcs [ func () ]) [];
@@ -121,7 +120,7 @@ let order () =
   let facts = { nothing with sources = [ source; test_file ~tests:9 "tests/stock/test_contract.py" ]; texts = [ { text_path = "a.md"; text_lines = 6 } ];
                 refused = [ ".github/workflows/x.yml: is not a workflow" ] } in
   check "CHK-2 sources, then test caps, then text files, then functions, one function in a fixed order, then workflows" (said facts)
-    [ at ^ ": imports a fake (fakes)"; "tests/stock/test_contract.py: 9 gating tests on module stock, the cap is 2. Remove or merge one.";
+    [ at ^ ": imports a fake (fakes)"; "tests/stock/test_contract.py: 9 gating tests on module stock, the cap is 6. Remove or merge one.";
       "a.md: 6 lines, the cap is 5. Split it."; fn ^ ": no type on x";
       fn ^ ": no return type"; fn ^ ": 99 lines, the limit is 10"; fn ^ ": 99 branches, the limit is 3"; ".github/workflows/x.yml: is not a workflow" ];
   incr checks;
@@ -130,22 +129,23 @@ let order () =
 
 let settings () =
   let of_config text = settings_of_config (config text) in
+  let defaults = { typed = true; max_function_lines = 40; max_branches = 10; max_file_lines = 300 } in
+  (* CHK-36: a setting the project does not give takes the default of the one table, and what it gives stands. *)
   incr checks;
-  assert (of_config "{}" = default_settings && settings_of_config Schematic.no_config = default_settings);
-  incr checks;
-  assert (
-    default_settings
-    = { cap_per_surface = 6; typed = true; max_function_lines = 40; max_branches = 10; max_file_lines = 300; uncapped_kinds = [ "json"; "lock" ] });
+  assert (of_config "{}" = defaults && settings_of_config Schematic.no_config = defaults);
   incr checks;
   assert (
-    of_config {|{"testing": {"cap_per_surface": 3}, "quality": {"typed": false, "max_function_lines": 20, "max_branches": 5,
-                 "max_file_lines": 200, "uncapped_kinds": []}}|}
-    = { cap_per_surface = 3; typed = false; max_function_lines = 20; max_branches = 5; max_file_lines = 200; uncapped_kinds = [] });
-  check "CHK-28 a setting with a value it may not take is named, not passed over"
-    (said ~settings:{|{"testing": {"cap_per_surface": 0}, "quality": {"typed": "no", "uncapped_kinds": ["html"]}}|} nothing)
-    [ ".p8/config.json: setting testing.cap_per_surface is 0. It must be a whole number above zero.";
+    of_config {|{"quality": {"typed": false, "max_function_lines": 20, "max_branches": 5, "max_file_lines": 200}}|}
+    = { typed = false; max_function_lines = 20; max_branches = 5; max_file_lines = 200 });
+  check "CHK-37 every setting with a value it may not take is named, not passed over"
+    (said ~settings:{|{"quality": {"typed": "no", "max_branches": 0}, "verify": {"mode": "fast"}, "flow": {"agents": 0}}|} nothing)
+    [ ".p8/config.json: setting verify.mode is \"fast\". It must be \"strict\" or \"surface\" or \"lucky\".";
       ".p8/config.json: setting quality.typed is \"no\". It must be true or false.";
-      ".p8/config.json: setting quality.uncapped_kinds is [\"html\"]. It must be a list of kinds of file, each one of: json, lock." ]
+      ".p8/config.json: setting quality.max_branches is 0. It must be a whole number above zero.";
+      ".p8/config.json: setting flow.agents is 0. It must be a whole number above zero." ];
+  let old = {|{"testing": {"mode": "as-you-go", "cap_per_surface": 3}, "pack": {"name": "python"}, "quality": {"typed": true}, "watchdog": {"escapes": 1}}|} in
+  check "CHK-38 what is no setting, as one an older p8 had, is named on one line and is no violation" (no_settings (config old) @ said ~settings:old nothing)
+    [ "note: .p8/config.json holds what is no setting, and nothing reads it: testing.mode, testing.cap_per_surface, watchdog.escapes" ]
 
 let reading () =
   let read ?(asked = [ at ]) text = Result.bind (Jx.parse text) (Facts.of_json ~asked) in

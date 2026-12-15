@@ -56,7 +56,7 @@ PLANTED = {  # each file that breaks a rule, and what the check must say of it
 
 def test_each_rule_names_what_breaks_it(tmp_path, monkeypatch):
     """CHK-32: p8 check names each fault planted in a project, one for each rule, and no other file.
-    With CHK-28: a setting with a value it may not take is one of them."""
+    With CHK-37: a setting with a value it may not take is one of them."""
     a = project(tmp_path)
     p8(a, "check")
     (tmp_path / "bin").mkdir()
@@ -71,13 +71,13 @@ def test_each_rule_names_what_breaks_it(tmp_path, monkeypatch):
     with open(config) as f:
         settings = json.load(f)
     with open(config, "w") as f:
-        json.dump({**settings, "testing": {**settings["testing"], "cap_per_surface": 0}}, f)
+        json.dump({**settings, "quality": {**settings["quality"], "max_branches": 0}}, f)
     schematic(a, lambda s: s.update(things=[{"id": "odd", "owner": "store"}]))
     said = p8(a, "check", ok=False).splitlines()
     for path, (_, faults) in PLANTED.items():
         for fault in faults:
             assert any(path in l.split(": ")[0] and fault in l for l in said), "%s%s\n%s" % (path, fault, "\n".join(said))
-    assert ".p8/config.json: setting testing.cap_per_surface is 0. It must be a whole number above zero." in said
+    assert ".p8/config.json: setting quality.max_branches is 0. It must be a whole number above zero." in said
     assert any(l.startswith(".p8/schematic.json: thing odd needs an id") for l in said)
     strange = [l for l in said if not l.startswith((".p8/", "check-workflows: ", "tests/store/test_contract.py, ", *PLANTED))]
     assert strange == []

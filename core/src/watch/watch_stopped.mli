@@ -11,9 +11,9 @@ type hand = {
 }
 (** One card in hand with the agent that holds it. *)
 
-val in_hand : term:int -> cap:int -> Lease.seen -> Card_types.card list -> hand list
-(** Pure. Each card in hand whose holder was heard from on it. [term] is [flow.quiet_minutes] and [cap] is
-    [flow.step_cap_minutes]. *)
+val in_hand : term:int -> Lease.seen -> Card_types.card list -> hand list
+(** Pure. Each card in hand whose holder was heard from on it. [term] is [flow.quiet_minutes], and a declared step
+    holds at most {!Lease.step_cap} minutes. *)
 
 val one_line : string -> string
 (** Pure. Words as one line, whatever they hold: each control character is a space. *)
@@ -27,11 +27,8 @@ val line : landed:bool -> now:float -> hand -> string
 (** Pure. What the coordinator is told: who, on which card, for how long, the last it said and what to do: close the
     card when its work has [landed], else wake the agent or give the card to another. *)
 
-val flow : Project.t -> string -> int -> int
-(** A setting under [flow] that is a whole number above 0, or the default given. *)
-
 val term : Project.t -> int
-(** [flow.quiet_minutes] of the project, 10 when it is not set. *)
+(** [flow.quiet_minutes] of the project. *)
 
 val read : Project.t -> at:string -> now:float -> Card_types.card list -> (hand list, string) result
 (** The cards in hand at the board commit [at], whose cards are given, with the flashes as this clone last fetched

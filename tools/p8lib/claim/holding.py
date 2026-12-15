@@ -22,16 +22,12 @@ def lease_term() -> int:
     found: object = raw_config().get("flow", {}).get("quiet_minutes", 10)
     return found if isinstance(found, int) and found > 0 else 10
 
-def step_cap() -> int:
-    """The longest a declared step holds a lease, in minutes from when it was declared: flow.step_cap_minutes,
-    100 when the project does not set it, so a declared step outlasts many quiet periods."""
-    found: object = raw_config().get("flow", {}).get("step_cap_minutes")
-    return found if isinstance(found, int) and found > 0 else 100
+STEP_CAP = 100  # the longest a declared step holds a lease, in minutes from when it was declared: it outlasts many quiet periods
 
 def stepping(h: Hold, now: float) -> bool:
-    """Whether the holder is inside a step it declared on that card, which holds the lease up to step_cap."""
+    """Whether the holder is inside a step it declared on that card, which holds the lease up to STEP_CAP."""
     step = declared_step(h.holder, h.card)
-    return step is not None and now < step[0] + 60 * min(step[1], step_cap())
+    return step is not None and now < step[0] + 60 * min(step[1], STEP_CAP)
 
 def expired(h: Hold, now: float) -> bool:
     """Whether a lease may be taken: its holder has been silent on that card past flow.quiet_minutes, and the last

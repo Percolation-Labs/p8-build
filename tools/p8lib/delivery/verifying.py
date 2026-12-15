@@ -14,6 +14,7 @@ from p8lib.delivery.surface import planned, remember, told
 from p8lib.delivery.core import built
 from p8lib.delivery.stories import problems
 
+STORY_SECS = 20  # the most processor seconds one test file may cost in a clean copy
 OWED = "P8_OWED"  # the tests a clean copy owes, as a JSON list, when verify.mode is not strict
 
 @dataclass(frozen=True)
@@ -94,18 +95,18 @@ def judged_calls(v: Verdict, out: str) -> Verdict:
             texts[test] = f.read()
     s = schematic()
     v = replace(v, costs={t: float(r["secs"]) for t, r in raw.items() if "secs" in r})
-    bad, slow = problems(raw, texts, s), costly(raw, setting("testing.story_budget_secs", ROOT))
+    bad, slow = problems(raw, texts, s), costly(raw, STORY_SECS)
     if bad and v.failure is None:
         return replace(v, failure="p8: a story declares a module it never calls into, so this is not verified", detail="\n".join(bad))
     if slow and v.failure is None:
-        return replace(v, failure="p8: a test file cost more than testing.story_budget_secs, so this is not verified", detail="\n".join(slow))
+        return replace(v, failure="p8: a test file cost more than %d seconds of processor, so this is not verified" % STORY_SECS, detail="\n".join(slow))
     return v
 
 def costly(raw: dict[str, Json], budget: int) -> list[str]:
     """One line for each test file whose run cost more processor seconds than the budget, the costliest first. Every
     commit that owes a story pays for it, so the commit that made it slow is the one told."""
     over = sorted(((r.get("secs", 0.0), t) for t, r in raw.items() if r.get("secs", 0.0) > budget), reverse=True)
-    return ["%s: %.1fs of processor, past the %ds of testing.story_budget_secs. Make the story cheaper, or split it." % (t, secs, budget) for secs, t in over]
+    return ["%s: %.1fs of processor, past the %ds a story may cost. Make the story cheaper, or split it." % (t, secs, budget) for secs, t in over]
 
 def judge() -> None:
     """Run inside a clean copy, by the tool that judges it: the schematic check, then every command of
@@ -209,7 +210,7 @@ def weighed_for(tier: str, v: Verdict, head: str, before: float | None) -> Verdi
     what it touched, so its run is its own cost, and it is weighed against the cost before it. A delivery owes the
     tests of every verified commit since main, so its sum grows with the backlog and says nothing about any one change:
     each of those commits was weighed when it was made, and every run still has each story file weighed against
-    testing.story_budget_secs, which names the slow one."""
+    STORY_SECS, which names the slow one."""
     return in_budget(v, head, before) if tier == "commit" else v
 
 def verified(agent: str, head: str, card: str | None = None, tier: str = "commit", since: str | None = None) -> Verdict:

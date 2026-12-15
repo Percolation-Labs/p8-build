@@ -1,6 +1,6 @@
 # covers: tool-claim, tool, tool-clauses
 """Stories of the claim module: a box, how it grows, and what a commit takes from it. How a commit reaches the trunk is
-in test_commit_story.py, split off so each file stays well inside testing.story_budget_secs."""
+in test_commit_story.py, split off so each file stays well inside the seconds a story may cost."""
 import os
 
 from story_kit import designed, head, p8, put, run, schematic, status

@@ -178,7 +178,7 @@ let remember w spells =
   git w [ "update-ref"; w.told; blob ]
 
 (* The same limit as the board's own fault lines. *)
-let limit w = Watch_stopped.flow w.project "card_minutes" 10
+let limit w = Settings.number w.project.config "flow.card_minutes"
 
 (* The board is read again only when it moved. Until then time alone makes a card idle, and that costs no process. *)
 let idle_cards w now at hand =

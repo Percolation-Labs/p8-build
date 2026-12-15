@@ -74,12 +74,13 @@ let running (seen : seen) ~(now : float) ~(term : float) ~(cap : float) (h : hol
 let outcome (seen : seen) (h : hold) : outcome =
   match h.by with Kept -> Carried | In_hand -> if closable seen h.card then Closed else Handed_back
 
-let ask ?step_cap_minutes ~(now : float) ~(term_minutes : int) (seen : seen) ~(holds : hold list) ~(card : string)
+let step_cap = 100.
+
+let ask ~(now : float) ~(term_minutes : int) (seen : seen) ~(holds : hold list) ~(card : string)
     ~(things : thing list) : verdict =
   let term = float_of_int term_minutes in
-  let cap = float_of_int (Option.value step_cap_minutes ~default:(4 * term_minutes)) in
   let found = in_the_way holds ~card things in
-  let still = List.filter_map (running seen ~now ~term ~cap) found in
+  let still = List.filter_map (running seen ~now ~term ~cap:step_cap) found in
   if found = [] then Granted
   else if still <> [] then Refused still
   else Taken_over (List.map (fun h -> (h, outcome seen h)) found)

@@ -121,20 +121,13 @@ while read -r key value; do
   echo "$o" | grep -qx -- "$key = $value" || missing="$missing $key=$value"
 done <<'DEFAULTS'
 delivery.pull_requests true
-delivery.merge "rebase"
-testing.mode "after-interfaces"
-testing.cap_per_surface 6
 testing.local_budget_secs 60
-verify.on_commit true
+verify.mode "surface"
 quality.typed true
 quality.max_function_lines 40
 quality.max_branches 10
 quality.max_file_lines 300
-verification.agent true
 flow.card_minutes 10
-process.max_rules 25
-process.max_skills 12
-process.max_skill_lines 60
 DEFAULTS
 [ -z "$missing" ] || no "p8 settings does not show our defaults and caps:$missing"
 python3 -c "import json,sys; sys.exit(not json.load(open('$a/.p8/rules.json'))['rules'])" 2>/dev/null || no "no rules: .p8/rules.json is missing or empty"
@@ -149,7 +142,7 @@ py "Trial." "def build() -> int:" "    total = 0" "    total += 1" "    total +=
 r A p8 check; refused "a function of seven lines passes p8 check after the user set quality.max_function_lines to 5"
 before="$(cksum < "$a/.p8/config.json")"
 r A p8 set quality.max_function_lines many; refused "p8 set took 'many' as a number of lines"
-r A p8 set delivery.merge squash; refused "p8 set took the merge 'squash'"
+r A p8 set verify.mode fast; refused "p8 set took the verify.mode 'fast'"
 [ "$before" = "$(cksum < "$a/.p8/config.json")" ] || no "a refused value changed .p8/config.json"
 r A p8 set quality.max_function_lines 40; r A p8 check; want "back at 40 lines the same function still fails"
 rm -rf "$a/shop/store/_impl"; A git checkout -q -- .p8/config.json

@@ -173,13 +173,8 @@ let trunk_json i =
       ("merges", `Int (List.fold_left (fun n e -> n + covered e) 0 i.trunk_builds));
       ("breaks", `Int (count (fun (e : Git.event) -> Jx.bool e.json "broke") i.trunk_builds)) ]
 
-(* [flow.quiet_minutes] as the settings hold it, 10 when they do not. Asking.term reads it the same way for the tool;
-   the site may not use cli, so the reading belongs in Schematic, where a need asks for it. *)
-let term_minutes (config : Schematic.config) =
-  match Jx.int_opt (Jx.field config.raw_config "flow") "quiet_minutes" with Some n when n > 0 -> n | Some _ | None -> 10
-
 let motifs_json i =
-  let term_minutes = term_minutes i.config in
+  let term_minutes = Settings.number i.config "flow.quiet_minutes" in
   Replay.json ~term_minutes (Motif.find ~term_minutes ~cards:(Motif.cards_of_board i.board) i.events)
 
 let data i =

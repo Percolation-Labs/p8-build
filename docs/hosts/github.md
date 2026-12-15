@@ -18,7 +18,6 @@ Settings, General, Pull Requests.
 
 - Allow rebase merging.
 - Turn off squash merging. A squash destroys the spec commits and their clauses.
-- Merge commits may stay on if `delivery.merge` is set to `merge`.
 
 Plain Git half: `p8 follow` brings a workspace in step with main after a pull request lands, by rebase or by merge commit.
 

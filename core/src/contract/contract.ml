@@ -1,10 +1,8 @@
 type settings = {
-  cap_per_surface : int;
   typed : bool;
   max_function_lines : int;
   max_branches : int;
   max_file_lines : int;
-  uncapped_kinds : string list;
 }
 
 type rule =
@@ -32,39 +30,29 @@ let ( let* ) = Result.bind
 
 (* ---- settings ---- *)
 
-let default_settings =
-  { cap_per_surface = 6; typed = true; max_function_lines = 40; max_branches = 10; max_file_lines = 300;
-    uncapped_kinds = [ "json"; "lock" ] }
-
-let settings_of_config (c : Schematic.config) =
-  let d = default_settings in
-  let quality = Jx.field c.raw_config "quality" in
-  let above_zero given default = match given with Some n when n > 0 -> n | _ -> default in
-  { cap_per_surface = above_zero c.cap_per_surface d.cap_per_surface;
-    typed = Jx.bool ~default:d.typed quality "typed";
-    max_function_lines = above_zero c.max_function_lines d.max_function_lines;
-    max_branches = above_zero c.max_branches d.max_branches;
-    max_file_lines = above_zero (Jx.int_opt quality "max_file_lines") d.max_file_lines;
-    uncapped_kinds = (match Jx.field quality "uncapped_kinds" with `List _ -> Jx.strings quality "uncapped_kinds" | _ -> d.uncapped_kinds) }
-
-let kind_endings = [ ("json", [ ".json" ]); ("lock", [ ".lock"; "-lock.json"; "-lock.yaml" ]) ]
-
-(* What each setting of the check may be, in words and as a test. *)
-let choices =
-  let whole = ("a whole number above zero", function `Int n -> n > 0 | _ -> false) in
-  let kind = function `String k -> List.mem_assoc k kind_endings | _ -> false in
-  [ ("testing", "cap_per_surface", whole); ("quality", "typed", ("true or false", function `Bool _ -> true | _ -> false));
-    ("quality", "max_function_lines", whole); ("quality", "max_branches", whole); ("quality", "max_file_lines", whole);
-    ("quality", "uncapped_kinds", ("a list of kinds of file, each one of: " ^ String.concat ", " (List.map fst kind_endings), function `List ks -> List.for_all kind ks | _ -> false)) ]
+let settings_of_config c =
+  { typed = Settings.read c "quality.typed" = `Bool true; max_function_lines = Settings.number c "quality.max_function_lines";
+    max_branches = Settings.number c "quality.max_branches"; max_file_lines = Settings.number c "quality.max_file_lines" }
 
 (* A setting given a value it may not take. The default stands in for it above, so the check must say it. *)
-let bad_settings (c : Schematic.config) =
-  let judged (group, name, (must_be, good)) =
-    let v = Jx.field (Jx.field c.raw_config group) name in
-    if v = `Null || good v then None
-    else Some { rule = Bad_setting; where = ".p8/config.json"; what = Printf.sprintf "setting %s.%s is %s. It must be %s." group name (Jx.to_line v) must_be }
+let bad_settings c =
+  let given = Settings.given c in
+  let judged (s : Settings.t) =
+    match if List.mem s.key given then Settings.value c s else Ok `Null with
+    | Ok _ -> None
+    | Error what -> Some { rule = Bad_setting; where = ".p8/config.json"; what }
   in
-  List.filter_map judged choices
+  List.filter_map judged Settings.all
+
+(* A key that is no setting, as one an older p8 had. It breaks nothing, so it is a line and no violation. *)
+let no_settings c =
+  match List.filter (fun key -> not (List.exists (fun (s : Settings.t) -> s.key = key) Settings.all)) (Settings.given c) with
+  | [] -> []
+  | keys -> [ "note: .p8/config.json holds what is no setting, and nothing reads it: " ^ String.concat ", " keys ]
+
+(* How many tests may gate one module, and the files that a tool writes as data, which the cap on lines leaves out. *)
+let cap_per_module = 6
+let uncapped = [ ".json"; ".lock"; "-lock.yaml" ]
 
 (* ---- the rules ---- *)
 
@@ -114,22 +102,21 @@ let jurisdiction_violations (s : Schematic.t) paths =
   if not (Ownership.declared s) then []
   else List.concat_map of_path paths @ List.concat_map patterns claims @ List.filter_map boxed (Jx.list s.raw "cards")
 
-let cap_violations s settings (sources : Facts.source list) =
+let cap_violations s (sources : Facts.source list) =
   let tests = List.filter (fun (f : Facts.source) -> f.tests > 0) sources in
   let gated = List.filter_map (fun (t : Facts.source) -> Option.map (fun id -> (id, t)) (Ownership.gated s t.path)) tests in
   let over id =
     let held = List.filter_map (fun (m, t) -> if m = id then Some t else None) gated in
     let n = List.fold_left (fun sum t -> sum + (t : Facts.source).tests) 0 held in
-    if n <= settings.cap_per_surface then []
+    if n <= cap_per_module then []
     else
       [ { rule = Over_cap; where = String.concat ", " (List.sort compare (List.map (fun (t : Facts.source) -> t.path) held));
-          what = Printf.sprintf "%d gating tests on module %s, the cap is %d. Remove or merge one." n id settings.cap_per_surface } ]
+          what = Printf.sprintf "%d gating tests on module %s, the cap is %d. Remove or merge one." n id cap_per_module } ]
   in
   List.concat_map over (List.sort_uniq compare (List.map fst gated))
 
 let text_violations settings (t : Facts.text) =
-  let endings = List.concat_map (fun kind -> Option.value ~default:[] (List.assoc_opt kind kind_endings)) settings.uncapped_kinds in
-  if t.text_lines <= settings.max_file_lines || List.exists (fun e -> String.ends_with ~suffix:e t.text_path) endings then []
+  if t.text_lines <= settings.max_file_lines || List.exists (fun e -> String.ends_with ~suffix:e t.text_path) uncapped then []
   else [ { rule = File_too_long; where = t.text_path; what = Printf.sprintf "%d lines, the cap is %d. Split it." t.text_lines settings.max_file_lines } ]
 
 let func_violations settings path (f : Facts.func) =
@@ -151,11 +138,9 @@ let crossing_violations (s : Schematic.t) settings_known (sources : Facts.source
   @ List.map (fun (where, what) -> { rule = Undrawn; where; what }) (Crossings.undrawn s ~settings:settings_known sources)
 
 (* Every setting a source could name: those the settings file of the project holds and those the schematic draws. *)
-let settings_known (s : Schematic.t) (c : Schematic.config) =
-  let keys = function `Assoc fields -> List.map fst fields | _ -> [] in
-  let given = List.concat_map (fun group -> List.map (fun name -> group ^ "." ^ name) (keys (Jx.field c.raw_config group))) (keys c.raw_config) in
+let settings_known (s : Schematic.t) c =
   let drawn = List.filter_map (fun t -> match String.split_on_char ' ' (Jx.str t "id") with [ "setting"; key ] -> Some key | _ -> None) (Jx.list s.raw "things") in
-  List.sort_uniq compare (given @ drawn)
+  List.sort_uniq compare (Settings.given c @ drawn)
 
 let caps s settings (facts : Facts.t) =
   List.concat_map (text_violations settings) facts.texts @ List.concat_map (built_violations s settings) facts.sources
@@ -166,7 +151,7 @@ let judge s config (facts : Facts.t) =
   @ jurisdiction_violations s facts.paths
   @ List.concat_map (source_violations s) facts.sources
   @ crossing_violations s (settings_known s config) facts.sources
-  @ cap_violations s settings facts.sources
+  @ cap_violations s facts.sources
   @ caps s settings facts
   @ List.map (fun line -> { rule = Refused_by_host; where = ""; what = line }) facts.refused
 
@@ -209,7 +194,7 @@ let check ?pack (p : Project.t) =
     let refused, unjudged = Facts.workflows p paths in
     let violations = judge p.schematic p.config { facts with refused } in
     let holes = if List.exists (fun v -> v.rule = No_module) violations then [ a_hole ] else [] in
-    Ok { violations; notes = unjudged @ unread p @ holes }
+    Ok { violations; notes = no_settings p.config @ unjudged @ unread p @ holes }
 
 let check_caps ?pack (p : Project.t) ~folder paths =
   let* facts = Facts.gather ?pack p ~folder paths in

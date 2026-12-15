@@ -93,11 +93,11 @@ def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
         f.write("# somebody edited the shared file in place\n")
     r = run(a, "put", "store", "--agent", "Ada")
     assert r.returncode == 4 and "changed since you opened it" in r.stdout and "again" not in open(os.path.join(a, words)).read()
-    assert "edited in place in the shared folder and never put: " + words in p8(a, "board")  # TXN-4 has its own story; the board already says it
+    assert "edited in place in the shared folder and never put: " + words in p8(a, "board")  # TXN-32 has its own story; the board already says it
     files = [".p8/config.json", ".p8/schematic.json"]  # TXN-11: one written by p8 set alone, one open while p8 cut writes it
     p8(a, "cut", "setup", "--module", "project", "--title", "Set up", "--surface", "project", "--agent", "Cy")
     p8(a, "claim", "setup", "--agent", "Cy")
-    p8(a, "set", "edit.in_place", "refuse"); p8(a, "set", "flow.agents", "5")
+    p8(a, "set", "testing.local_budget_secs", "90"); p8(a, "set", "flow.agents", "5")
     p8(a, "open", "setup", files[1], "--agent", "Cy")
     with open(scratch(a, "setup", files[1])) as f:
         mine = f.read().replace("draft, not signed off", "nearly")
@@ -148,7 +148,7 @@ def quiet_on_another_clone(tmp_path) -> None:
 
 
 def test_a_commit_takes_what_was_put_and_a_follow_lands_the_trunk(tmp_path):
-    """TXN-3: a commit takes the files its card put, a take-back leaves nothing staged, and a file edited in place is a fault line no commit takes while edit.in_place is refuse.
+    """TXN-3: a commit takes the files its card put, and a take-back leaves nothing staged. With TXN-32, a file edited in place is a fault line on the board that no commit takes.
     With TXN-5, p8 follow puts the trunk's files into the shared folder of any machine in one step and replays what was not delivered.
     With TXN-14, p8 put refuses a file over the caps.
     With TXN-13, it waits for a commit that is being verified.
@@ -159,7 +159,7 @@ def test_a_commit_takes_what_was_put_and_a_follow_lands_the_trunk(tmp_path):
     with open(config) as f:
         settings = json.load(f)
     with open(config, "w") as f:
-        json.dump({**settings, "edit": {"in_place": "refuse"}, "delivery": {"pull_requests": False}}, f)
+        json.dump({**settings, "delivery": {"pull_requests": False}}, f)
     git(a, "commit", "-q", "-am", "settings"); git(a, "push", "-q", "origin", "main")
     git(str(tmp_path), "clone", "-q", str(tmp_path / "origin.git"), two)
     p8(a, "claim", "store", "--agent", "Ada"); p8(a, "claim", "orders", "--agent", "Bob")

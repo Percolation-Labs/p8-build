@@ -1,6 +1,6 @@
 # covers: tool-claim, tool, tool-clauses
 """Stories of the claim module: how a commit reaches the trunk, verified and recorded, and what closes its card. Split
-from test_claim_story.py so each file stays well inside testing.story_budget_secs."""
+from test_claim_story.py so each file stays well inside the seconds a story may cost."""
 import json, os, subprocess, sys
 
 from story_kit import P8, adr, git, head, more, p8, project, put, run

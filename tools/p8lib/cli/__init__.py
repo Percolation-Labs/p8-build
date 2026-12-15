@@ -72,7 +72,7 @@ def board_commands() -> list[Command]:
         ("try", cmd_try, [("card", {}), A]),
         ("drop", cmd_drop, [("card", {}), ("paths", {"nargs": "+"}), A]),
         ("put", cmd_put, [("card", {}), A]),
-        ("commit", cmd_commit, [("card", {}), A, ("-m", {"dest": "message", "required": True}), ("--clauses", {"default": ""}), ("--verify", {"action": argparse.BooleanOptionalAction, "default": None}), ("--leave-unowned", {"action": "store_true"})]),
+        ("commit", cmd_commit, [("card", {}), A, ("-m", {"dest": "message", "required": True}), ("--clauses", {"default": ""}), ("--verify", {"action": argparse.BooleanOptionalAction, "default": True}), ("--leave-unowned", {"action": "store_true"})]),
         ("test", cmd_test, [("module", {}), A]),
         ("done", cmd_done, [("card", {}), A]),
         ("sync", cmd_sync, []),

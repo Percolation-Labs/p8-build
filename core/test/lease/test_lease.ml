@@ -70,7 +70,7 @@ let () =
     event (Printf.sprintf {|"agent": "Joss", "card": %S, "kind": "progress", "minutes": %d|} joss_card minutes) (now -. (ago *. 60.))
   in
   let declaring s = { seen with events = events @ [ s ] } in
-  check "LSE-6 a holder that declared a 40-minute step 30 minutes ago is refused with the 10 left of it; one that declared 500 minutes two hours ago is held only to the cap and taken"
+  check "LSE-6 and LEASE-10 a holder that declared a 40-minute step 30 minutes ago is refused with the 10 left of it; one that declared 500 minutes two hours ago is held only to the cap and taken"
     (ask ~seen:(declaring (step 40 30.)) [ f "ci/run.sh" ] = Lease.Refused [ (joss (f "ci/run.sh"), Some 10.) ]
     && ask ~seen:(declaring (step 500 120.)) [ f "ci/run.sh" ] = Lease.Taken_over [ (joss (f "ci/run.sh"), Lease.Closed) ]);
   let kept = { Lease.thing = f "tools/p8lib/sync/__init__.py"; card = ari_card; holder = "Ari"; by = Lease.Kept } in

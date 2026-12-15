@@ -187,7 +187,7 @@ tagged Event by kind
     agent : string
     text : string
     upto : string
-  # A step declared with how long it will take: the card's lease runs until it has passed, within flow.step_cap_minutes.
+  # A step declared with how long it will take: the card's lease runs until it has passed, within 100 minutes.
   case progress
     agent : string
     card : string

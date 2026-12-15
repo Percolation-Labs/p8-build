@@ -12,7 +12,7 @@ type closed = { by : string; closed : string; ago : float; took : float option; 
 let sprintf = Printf.sprintf
 let tenth x = float_of_string (sprintf "%.1f" x)
 let minutes ~since now = tenth ((now -. since) /. 60.)
-let limit (m : Moment.t) = Watch_stopped.flow m.project "card_minutes" 10
+let limit (m : Moment.t) = Settings.number m.project.config "flow.card_minutes"
 
 let last pick events = List.fold_left (fun found e -> match pick e with Some _ as it -> it | None -> found) None events
 let newest times = List.fold_left (fun best t -> match best with Some b when b >= t -> best | _ -> Some t) None times
