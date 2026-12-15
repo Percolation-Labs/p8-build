@@ -1837,13 +1837,13 @@
    "accept": "A person who cuts two cards whose surfaces overlap sees the suite fail before any agent is staffed, and sees the failure named as work redone rather than as work merely delayed"
   },
   {
-   "id": "git-native-board-storage",
-   "module": "board",
-   "title": "Git owns board object storage and reference lookup",
+   "id": "git-board-trace-check",
+   "module": "tool-claim",
+   "title": "Board trace checks distinguish stdin object writes from workspace scans",
    "surface": [
-    "board"
+    "tool-claim"
    ],
-   "accept": "Board objects, trees and refs use Git plumbing with the same readable history and failure behavior"
+   "accept": "A board note writes through Git without reading working files and the trace check accepts that"
   }
  ]
 }
