@@ -22,32 +22,6 @@
    "worked": 174.0
   },
   {
-   "agent": "Remy",
-   "card": "waits-goes",
-   "claimed": 1797296090.554,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": "Remy: dropped tests/tool-claim/test_one_holder_story.py and tests/tool-export/test_waits_story.py, both free now. Land, and tell me when you are in; I reopen them after you.",
-   "machine": 0.8,
-   "minutes_in_hand": 20.8,
-   "module": "cli",
-   "note": "p8b waits goes; waiting for Orla's board/roadmap commit before put",
-   "of": 2,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 1,
-   "surface": [
-    "cli",
-    "tool-claim",
-    "tool-stories",
-    "process",
-    "watch",
-    "tool-export"
-   ],
-   "worked": 20.0
-  },
-  {
    "agent": "Orla",
    "card": "board-and-roadmap-into-status",
    "machine": 2.2,
@@ -56,17 +30,26 @@
    "staffed": 0.1,
    "state": "finished",
    "worked": 10.3
+  },
+  {
+   "agent": "Remy",
+   "card": "waits-goes",
+   "machine": 0.8,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 20.8,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 20.0
   }
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 174 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card waits-goes has been in the hands of Remy for 20 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 150 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/schematic.json, in the module process, where card waits-goes (Remy) works, unclaimed for 3250 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 3250 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1654 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1743 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1465 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card waits-goes (Remy) works, unclaimed for 318 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 318 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1800 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
@@ -250,11 +233,11 @@
    "cards": [
     "waits-goes"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Rho",
@@ -378,9 +361,7 @@
   "commit": "3db631911b348fe869ce904638449507981b390b",
   "subject": "cli: p8b waits goes"
  },
- "working": [
-  "Remy"
- ],
- "written": 1797297337.5,
+ "working": [],
+ "written": 1797297337.9,
  "written_at": "2026-12-15 01:15:37 UTC"
 }
