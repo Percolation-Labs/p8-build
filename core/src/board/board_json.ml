@@ -75,16 +75,16 @@ let scalar (v : Jx.t) =
   | _ -> ""
 
 (* [indent] is none for one line, else the depth and the step. *)
-let rec value b (indent : (int * int) option) (v : Jx.t) =
+let rec value ?(sort = true) b (indent : (int * int) option) (v : Jx.t) =
   match v with
   | `String s -> string b s
-  | `Assoc kv -> items b indent '{' '}' (List.map (fun (k, x) -> (Some k, x)) (sorted kv))
-  | `List l -> items b indent '[' ']' (List.map (fun x -> (None, x)) l)
+  | `Assoc kv -> items ~sort b indent '{' '}' (List.map (fun (k, x) -> (Some k, x)) (if sort then sorted kv else kv))
+  | `List l -> items ~sort b indent '[' ']' (List.map (fun x -> (None, x)) l)
   | v -> Buffer.add_string b (scalar v)
 
 and sorted kv = List.stable_sort (fun (a, _) (c, _) -> compare a c) kv
 
-and items b indent opening closing xs =
+and items ~sort b indent opening closing xs =
   Buffer.add_char b opening;
   let inner = Option.map (fun (d, n) -> (d + n, n)) indent in
   let break at = Option.iter (fun (d, _) -> Buffer.add_char b '\n'; Buffer.add_string b (String.make d ' ')) at in
@@ -93,15 +93,16 @@ and items b indent opening closing xs =
       if i > 0 then Buffer.add_string b (if indent = None then ", " else ",");
       break inner;
       Option.iter (fun k -> string b k; Buffer.add_string b ": ") k;
-      value b inner x)
+      value ~sort b inner x)
     xs;
   if xs <> [] then break indent;
   Buffer.add_char b closing
 
-let dump indent v =
+let dump ?sort indent v =
   let b = Buffer.create 256 in
-  value b indent v;
+  value ?sort b indent v;
   Buffer.contents b
 
 let line v = dump None v
 let pretty v = dump (Some (0, 1)) v
+let in_order n v = dump ~sort:false (Some (0, n)) v
