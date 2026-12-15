@@ -155,9 +155,12 @@ let vouched a ~since ~later ~made =
     if List.exists (fun (e : Git.event) -> Jx.str_opt e.json "tree" = Some tree) (of_kind Git.Verified) then ("the replayed content passed before", 0.)
     else (
       Printf.printf "the follow replayed %d local commits on the trunk as new content; verifying it before the trunk moves\n%!" (List.length made);
-      match Verdict.verified ~tool:a.tool ~root:a.p.root ?card:(match List.rev cards with c :: _ -> Some c | [] -> None) ~tier:"delivery" ~since head with
-      | { Verdict.failure = Some f; detail; _ } -> print_endline detail; raise (Stop (f ^ ". The replayed commits are not what was verified, so nothing was moved. Fix it with a commit, or in the resolution you made, then: p8 follow --agent " ^ Option.value a.agent ~default:"<you>"))
-      | { Verdict.secs; summary; _ } -> (summary, secs)) in
+      match Verifying.of_tool ~tool:a.tool ~root:a.p.root ~since Surface.Delivery head with
+      | { Verifying.failure = Some f; detail; _ } -> print_endline detail; raise (Stop (f ^ ". The replayed commits are not what was verified, so nothing was moved. Fix it with a commit, or in the resolution you made, then: p8 follow --agent " ^ Option.value a.agent ~default:"<you>"))
+      | { Verifying.secs; summary; _ } ->
+          record a (Event_types.Verified { agent = "p8"; card = (match List.rev cards with c :: _ -> Some c | [] -> None); commit = short 8 head; tree; secs; summary; mode = Some "surface" })
+            (sprintf "p8 verified the work locally in %ss" (short_float secs));
+          (summary, secs)) in
   Printf.printf "the replayed content is verified: %s\n" summary;
   List.iter (fun card -> record a (Event_types.Verified { agent = "p8"; card = Some card; commit = short 8 head; tree; secs; summary; mode = Some "surface" }) (sprintf "p8 verified the work locally in %ss" (short_float secs))) cards;
   heard

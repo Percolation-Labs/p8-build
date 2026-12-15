@@ -151,9 +151,44 @@ let objects_tests () =
        | _ -> false);
   ignore (Proc.run "rm" [ "-rf"; top ])
 
+(* The plan of what a change owes, and the verdict of a clean copy, as p8b verify reads them. *)
+let surface_tests () =
+  let schematic text = Result.get_ok (Jx.parse text) in
+  let g ?(known = fun _ -> false) ?(declared = []) raw files = { Surface.files; raw = schematic raw; known; declared; entry = None } in
+  let abc = {|{"modules": [{"id": "a", "homes": ["a", "tests/a"]}, {"id": "b", "homes": ["b", "tests/b"]}, {"id": "c", "homes": ["c", "tests/c"]}], "arrows": [["a", "b"], ["b", "a"]]}|} in
+  let f = [ ("a/x.py", "1"); ("b/y.py", "2"); ("c/z.py", "5"); ("tests/a/test_a.py", "3"); ("tests/b/test_b.py", "4"); ("tests/c/test_c.py", "6") ] in
+  let w = [ ("tests/c/test_c.py", [ "c"; "b" ]) ] in
+  let p = Surface.decide Surface.Commit [ "a/x.py" ] (g ~declared:w abc f) None and d = Surface.decide Surface.Delivery [ "a/x.py" ] (g ~declared:w abc f) None in
+  let first = List.assoc "tests/a/test_a.py" p.keys in
+  let q = Surface.decide Surface.Commit [ "b/y.py" ] (g ~known:(( = ) first) ~declared:w abc f) None in
+  check "VFY-20 a commit owes its own modules' tests, a delivery their users' too, and one test's pass never stands for another's"
+    (p.tests = [ "tests/a/test_a.py" ] && q.tests = [ "tests/b/test_b.py"; "tests/c/test_c.py" ] && q.known = []);
+  check "VFY-22 a story that declares b on its first line is owed by a commit to b and a delivery of a, b's user, not by a commit to a"
+    (d.tests = [ "tests/a/test_a.py"; "tests/b/test_b.py"; "tests/c/test_c.py" ]);
+  let ab = {|{"modules": [{"id": "a", "homes": ["a", "tests/a"]}, {"id": "b", "homes": ["b", "tests/b"]}], "arrows": [["b", "a"]]}|} in
+  let f = [ ("a/x.py", "1"); ("a/n.md", "5"); ("a/m.ml", "6"); ("a/m.mli", "7"); ("tests/a/test_a.py", "3"); ("tests/b/test_b.py", "4") ] in
+  let faced c = Surface.moved_faces (schematic ab) c ~head:f ~base:f in
+  check "VFY-21 a note and an .ml kept with its .mli move no face, any other file does, and a delivery owes users' stories only behind a moved face"
+    (faced [ "a/n.md"; "a/m.ml" ] = [] && faced [ "a/x.py" ] = [ "a" ] && faced [ "a/m.mli" ] = [ "a" ]
+    && (Surface.decide Surface.Delivery [ "a/n.md" ] (g ab f) (Some [])).tests = [ "tests/a/test_a.py" ]
+    && (Surface.decide Surface.Delivery [ "a/x.py" ] (g ab f) (Some [ "a" ])).tests = [ "tests/a/test_a.py"; "tests/b/test_b.py" ]);
+  let cde = {|{"modules": [{"id": "c", "homes": ["c", "tests/c"]}, {"id": "d", "homes": ["d", "tests/d"]}, {"id": "e", "homes": ["e", "tests/e"]}], "arrows": [["c", "d"]], "things": [{"id": "command cx", "owner": "c"}]}|} in
+  let f = [ ("d/y.py", "1"); ("e/z.py", "2"); ("tests/e/test_e.py", "3"); ("tests/d/test_d.py", "4") ] in
+  let owed declared = (Surface.decide Surface.Commit [ "d/y.py" ] (g ~declared:[ ("tests/e/test_e.py", declared) ] cde f) None).tests in
+  check "VFY-6 a story that runs a command whole is owed by every module its owner reaches"
+    (owed [ "e"; "c" ] = [ "tests/d/test_d.py"; "tests/e/test_e.py" ] && owed [ "e" ] = [ "tests/d/test_d.py" ]);
+  check "VFY-16 a verdict from a newer tool is read, and a field this tool does not know is passed over"
+    (Option.map (fun (v : Verifying.verdict) -> v.summary) (Verifying.verdict_of {|{"failure": null, "detail": "", "secs": 2.5, "summary": "28 passed", "of_a_newer_p8": 1}|}) = Some "28 passed");
+  let slow = Verifying.costly [ ("tests/a/test_a.py", 26.5); ("tests/b/test_b.py", 3.0) ] in
+  check "VFY-19 a test file past its seconds is named with them"
+    (slow = [ "tests/a/test_a.py: 26.5s of processor, past the 20s a story may cost. Make the story cheaper, or split it." ]);
+  check "a word is quoted for the shell as Python's shlex.quote quotes it"
+    (Verifying.quote "tests/a_b.py" = "tests/a_b.py" && Verifying.quote "a b" = "'a b'" && Verifying.quote "it's" = {|'it'"'"'s'|} && Verifying.quote "" = "''")
+
 let () =
   trunk_tests ();
   objects_tests ();
   bisect_tests ();
   unreadable_tests ();
+  surface_tests ();
   finish ()

@@ -1755,6 +1755,26 @@
    "from": "tool-check",
    "to": "command p8b",
    "does": "run"
+  },
+  {
+   "from": "trunk",
+   "to": "command p8b",
+   "does": "run"
+  },
+  {
+   "from": "trunk",
+   "to": "file schematic.json",
+   "does": "read"
+  },
+  {
+   "from": "trunk",
+   "to": "ref main",
+   "does": "read"
+  },
+  {
+   "from": "trunk",
+   "to": "env PATH",
+   "does": "read"
   }
  ],
  "cards": [
