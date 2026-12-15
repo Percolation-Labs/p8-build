@@ -1782,6 +1782,23 @@
     "tool-stories"
    ],
    "accept": "skills/ holds five guides, each within 60 lines; .p8/rules.json holds nine rules and the template eight; no source cites a guide or rule that went; the diff removes far more than it adds"
+  },
+  {
+   "id": "the-core-writes-the-state",
+   "module": "watch",
+   "title": "The core writes state.json and prints p8 status, and state-file, --state-by and p8b waits go",
+   "surface": [
+    "watch",
+    "cli",
+    "tool-export",
+    "tool-claim",
+    "tool-record",
+    "tool-cli",
+    "tool-check",
+    "tool-stories",
+    "process"
+   ],
+   "accept": "state.json is written by the core, byte for byte as the Python wrote it, and 0.0.18 to 0.0.21 read it; p8 status is the core's; tools/p8lib/export/state.py is gone"
   }
  ]
 }
