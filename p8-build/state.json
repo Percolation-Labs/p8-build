@@ -8,7 +8,7 @@
    "last_sign_minutes_ago": 721.7,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
-   "minutes_in_hand": 748.0,
+   "minutes_in_hand": 748.1,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
    "of": 5,
@@ -27,7 +27,7 @@
    "claimed": 1797331745.763,
    "doing": "p8 open",
    "last_sign_minutes_ago": 0.0,
-   "last_words": null,
+   "last_words": "For #187 I need tools/p8lib/check/__init__.py, which you hold on open-try-put-in-the-core: about 40 lines added. core_says gets two small helpers (core_env, unknown), and there is a new core_streams(words) that passes p8b's stdout on line by line. You go first. Say when you release it and I will open it then. I have the other files of my card open: following.py, claim/committing.py and the follow story. Also, for p8 init later: I will ask you by note before I touch cli.ml or the schematic.",
    "machine": 0.0,
    "minutes_in_hand": 0.3,
    "module": "tool-delivery",
@@ -80,7 +80,8 @@
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 2317 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card follow-passes-the-cores-lines-as-they-come (Milo2) works, unclaimed for 2038 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card follow-passes-the-cores-lines-as-they-come (Milo2) works, unclaimed for 892 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card follow-passes-the-cores-lines-as-they-come (Milo2) works, unclaimed for 2374 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>"
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card follow-passes-the-cores-lines-as-they-come (Milo2) works, unclaimed for 2374 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>",
+  "fault line: verifying the trunk takes 74s of processor time, past the 60 of testing.local_budget_secs. Cut a card to make the tests faster."
  ],
  "needs_unclaimed": {
   "count": 8,
@@ -237,7 +238,7 @@
    "cards": [
     "acceptance-reads-status-cards"
    ],
-   "last_sign_minutes_ago": 520.3,
+   "last_sign_minutes_ago": 520.4,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -408,6 +409,6 @@
   "Milo2",
   "Remy"
  ],
- "written": 1797331765.1,
+ "written": 1797331765.9,
  "written_at": "2026-12-15 10:49:25 UTC"
 }
