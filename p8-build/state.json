@@ -45,32 +45,6 @@
    "worked": 2.1
   },
   {
-   "agent": "Kit",
-   "card": "five-guides-and-nine-rules",
-   "claimed": 1797293963.272,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 2.4,
-   "last_words": "Kit: I hold skills/coordinator.md on card five-guides-and-nine-rules (12 guides become 5) and commit within the hour. Its first section names p8b watch --state-by. If your card takes --state-by away, change that line after my commit, or tell me the words now and I write them in mine.",
-   "machine": 2.5,
-   "minutes_in_hand": 9.7,
-   "module": "skills",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "skills",
-    "process",
-    "contracts",
-    "tool",
-    "tool-stories",
-    "schematic"
-   ],
-   "worked": 7.2
-  },
-  {
    "agent": "Remy",
    "card": "the-core-writes-the-state",
    "claimed": 1797294107.726,
@@ -98,11 +72,21 @@
     "process"
    ],
    "worked": 7.3
+  },
+  {
+   "agent": "Kit",
+   "card": "five-guides-and-nine-rules",
+   "machine": 2.5,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 9.7,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 7.2
   }
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 127 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, where card five-guides-and-nine-rules (Kit) works, unclaimed for 104 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 104 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, leased by Remy on card the-core-writes-the-state, unclaimed for 3203 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1608 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1696 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
@@ -112,7 +96,7 @@
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 3203.9
+  "oldest_minutes": 3204.0
  },
  "open_cards": [],
  "open_unheld": [],
@@ -163,11 +147,11 @@
    "cards": [
     "five-guides-and-nine-rules"
    ],
-   "last_sign_minutes_ago": 2.4,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Lin",
@@ -341,7 +325,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1596.6,
+   "last_sign_minutes_ago": 1596.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -415,7 +399,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 2047.0,
+   "last_sign_minutes_ago": 2047.1,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -446,11 +430,10 @@
   "subject": "card: p8 done takes the verification p8 commit or p8 follow kept on a trunk that moved (#171)"
  },
  "working": [
-  "Kit",
   "Milo2",
   "Remy",
   "Toby"
  ],
- "written": 1797294545.7,
- "written_at": "2026-12-15 00:29:05 UTC"
+ "written": 1797294546.3,
+ "written_at": "2026-12-15 00:29:06 UTC"
 }
