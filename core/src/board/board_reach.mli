@@ -29,6 +29,9 @@ val fetch : string -> freshness -> fetched
     pruned. With [Once], a process fetches a repository once. A fetch that lost the lock on a remote-tracking ref to
     another sync of the same clone is tried again, up to ten times over about two seconds, and then is [Locked_out]. *)
 
+val seen : string -> unit
+(** [seen dir]: origin was fetched for this command already, by the tool that asks, so a [Once] fetch is not made again. *)
+
 type pushed = Pushed | Moved  (** origin's board moved since the fetch *)
 
 val push_board : ?tool:string -> string -> string -> (pushed, string) result
