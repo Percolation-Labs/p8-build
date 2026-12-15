@@ -39,10 +39,26 @@ def passed_on(r: "subprocess.CompletedProcess[str]") -> NoReturn:
     sys.stderr.write(r.stderr)
     sys.exit(r.returncode)
 
+OLDER = {("status", "--cards"): "board", ("status", "--parked"): "roadmap", ("needs", "--take"): "take", ("needs", "--close"): "close-need",
+         ("check", "--clauses"): "clauses", ("claim", "--module"): "extend", ("open", "--wait"): "wait", ("open", "--look"): "wait",
+         ("open", "--close"): "drop", ("park", "--open"): "hand-back"}  # a command as a release before its merge knew it: the option goes, but --look stays
+
+def older(command: list[str]) -> list[str] | None:
+    """The words a release that does not know this form of a command knows it by, or None when it has no other."""
+    if command == ["init"]:
+        return ["init-board"]
+    for (name, option), was in OLDER.items():
+        if command[:1] == [name] and option in command:
+            return [was] + [w for w in command[1:] if w != option or w == "--look"]
+    return None
+
 def installed_answers(command: list[str]) -> NoReturn:
     """End a command this tool can ask nobody about: the installed release answers the whole of it in its own words, or
-    one line says what to do."""
+    one line says what to do. A release that refuses the words of a merged command, as argparse does with status 2, is
+    asked again by the name it knew."""
     r = installed(command)
+    if r is not None and r.returncode == 2 and older(command):
+        r = installed(older(command) or [])
     if r is None:
         sys.exit("p8: no p8b that runs here and knows this tool's questions came with it, and no release of p8 is installed to ask instead. " + BUILD_IT)
     print("p8: no p8b came with this tool that runs here, so the installed release answers", file=sys.stderr)
