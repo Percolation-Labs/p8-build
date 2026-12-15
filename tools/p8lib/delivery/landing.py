@@ -21,9 +21,11 @@ class Arrival:
 
 @contextmanager
 def landing(alone: bool = True) -> Iterator[None]:
-    """Hold the folder still. A landing holds it alone, and a reader that wants whole sets holds it with other readers."""
-    with open(os.path.join(P8DIR, "landing.lock"), "w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX if alone else fcntl.LOCK_SH)
+    """Hold the folder still. A landing holds it alone, and a reader that wants whole sets holds it with other readers.
+    Each lock here is a POSIX record lock, the kind p8b takes with Unix.lockf, so the tool and the core wait for each
+    other on one file. Such a lock is the process's: no command holds one of these twice."""
+    with open(os.path.join(P8DIR, "landing.lock"), "a+") as lock:
+        fcntl.lockf(lock, fcntl.LOCK_EX if alone else fcntl.LOCK_SH)
         yield
 
 @contextmanager
@@ -34,12 +36,12 @@ def trunk_still(who: str, what: str) -> Iterator[float]:
     t0 = time.time()
     with open(os.path.join(P8DIR, "commit.lock"), "a+") as lock:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
+            fcntl.lockf(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:  # held: lockf says so with EAGAIN or EACCES
             lock.seek(0)
             print("p8: waiting for %s. A commit is verified before anything else moves the trunk. Then this %s goes on by itself."
                   % (lock.read() or "the command that moves the trunk now", what), flush=True)
-            fcntl.flock(lock, fcntl.LOCK_EX)
+            fcntl.lockf(lock, fcntl.LOCK_EX)
         lock.truncate(0)
         lock.write("the %s of %s" % (what, who))
         lock.flush()

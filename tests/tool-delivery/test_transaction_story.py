@@ -154,7 +154,7 @@ def test_a_commit_takes_what_was_put_and_a_follow_lands_the_trunk(tmp_path):
     """TXN-3: a commit takes the files its card put, and a take-back leaves nothing staged. With TXN-32, a file edited in place is a fault line on the board that no commit takes.
     With TXN-5, p8 follow puts the trunk's files into the shared folder of any machine in one step and replays what was not delivered.
     With TXN-14, p8 put refuses a file over the caps.
-    With TXN-13, it waits for a commit that is being verified.
+    With TXN-13, it waits for a commit that is being verified, and with TXN-35 for one held with the kind of lock p8b takes.
     With LEASE-1, it first gives up the view checkout and the scratch space of every card that has ended, and touches nothing of a card in hand.
     With TXN-23, what the trunk does not hold is moved aside and named when a scratch space is cleared. With DONE-4, a done card opens no file."""
     a, two = designed(tmp_path, "store,orders", origin=True), str(tmp_path / "two")
@@ -222,7 +222,7 @@ def test_a_commit_takes_what_was_put_and_a_follow_lands_the_trunk(tmp_path):
     git(two, "commit", "-q", "-am", "readme: a line")
     with open(readme, "a") as f:
         f.write("not committed\n")
-    held = ("import fcntl, os, time; os.makedirs('.git/p8', exist_ok=True); f = open('.git/p8/commit.lock', 'w'); fcntl.flock(f, fcntl.LOCK_EX); f.write('the commit of Ada'); f.flush(); "
+    held = ("import fcntl, os, time; os.makedirs('.git/p8', exist_ok=True); f = open('.git/p8/commit.lock', 'w'); fcntl.lockf(f, fcntl.LOCK_EX); f.write('the commit of Ada'); f.flush(); "
             "print('held', flush=True); time.sleep(1.5); open('verified', 'w').close()")
     holder = subprocess.Popen([sys.executable, "-c", held], cwd=two, stdout=subprocess.PIPE, text=True)
     assert holder.stdout and holder.stdout.readline() == "held\n"  # TXN-13: a commit is being verified, and may yet be taken back
