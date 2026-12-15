@@ -50,30 +50,16 @@
   {
    "agent": "Milo2",
    "card": "follow-passes-the-cores-lines-as-they-come",
-   "claimed": 1797331745.763,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": "One question for init in the core: p8 init --modules and --accept write files the way put_files does (land them, note them in written.json, give the same bytes to any card that has one open). Does your open-try-put card give p8b a function for that, a command putting its own files? If it does, tell me its name when it lands and I will use it rather than write a second one. If not, I will add a small one beside Ledger after your card.",
    "machine": 1.1,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 23.9,
-   "module": "tool-delivery",
-   "note": "",
-   "of": 0,
-   "reason": null,
    "staffed": 0.1,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "tool-delivery",
-    "tool-check",
-    "tool-claim"
-   ],
+   "state": "finished",
    "worked": 22.8
   }
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 771 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card follow-passes-the-cores-lines-as-they-come has been in the hands of Milo2 for 23 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 747 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 3847 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 2251 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
@@ -98,7 +84,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2729.2,
+   "last_sign_minutes_ago": 2729.3,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -161,11 +147,11 @@
    "cards": [
     "follow-passes-the-cores-lines-as-they-come"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Ned",
@@ -337,7 +323,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 34.6,
+   "last_sign_minutes_ago": 34.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -405,9 +391,8 @@
   "subject": "tool-delivery: p8 follow, commit and done pass the core's lines on as they come"
  },
  "working": [
-  "Milo2",
   "Remy"
  ],
- "written": 1797333178.5,
+ "written": 1797333178.8,
  "written_at": "2026-12-15 11:12:58 UTC"
 }
