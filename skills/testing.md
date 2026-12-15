@@ -27,7 +27,7 @@ Behaviour that an acceptance test already catches is not a risk. Do not test it 
 ## The cap
 
 - Each module may have at most six gating tests. `p8 check` fails over the cap.
-- Adding a test to a full surface means removing or merging another in the same commit.
+- Adding a test to a full module means removing or merging another in the same commit. With no room for a clause's test, grow a story that is there, or record a need on the contract test.
 - A test that proves no clause of its own is the first to go.
 - Every gating test names a live clause at the start of its docstring.
 

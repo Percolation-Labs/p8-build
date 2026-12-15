@@ -1,14 +1,6 @@
 {
- "about": "What the project holds itself to, and who can judge each rule. A machine rule is a command with an expected answer and costs nothing to run. An agent rule needs reading and is judged by the verifier. A rule moves from agent to machine as soon as someone can write its command. Every machine rule says in fails_when the fault it was seen to go red on, because a rule nobody could make fail reads as proof and is worse than no rule.",
+ "about": "What the project holds itself to, and who can judge each rule. A machine rule is a command with an expected answer and costs nothing to run, and says in fails_when the fault it was seen to go red on, because a rule nobody could make fail reads as proof. An agent rule needs reading and is judged by the coordinator, or a verifier it starts. A rule moves from agent to machine as soon as someone can write its command. A rule that only repeats what p8 check, a test, the trunk build or a refusal of the tool already judges is not kept.",
  "rules": [
-  {
-   "id": "R0",
-   "rule": "Every tracked file belongs to exactly one module of the schematic, no pattern is written in it, and the project is inside its caps.",
-   "judge": "machine",
-   "check": "p8 check >/dev/null 2>&1 && echo yes",
-   "expect": "yes",
-   "fails_when": "a tracked file in no module, a pattern in a module's files, or a file over quality.max_file_lines: p8 check refuses and prints no yes."
-  },
   {
    "id": "R1",
    "rule": "There are no decision files.",
@@ -16,30 +8,6 @@
    "check": "test ! -e adr && echo yes",
    "expect": "yes",
    "fails_when": "a folder adr with a decision file in it."
-  },
-  {
-   "id": "R2",
-   "rule": "The signal channel keeps nothing.",
-   "judge": "machine",
-   "check": "for r in origin/p8-now p8-now; do git rev-parse -q --verify $r >/dev/null && git rev-list --count $r; done | grep -vc '^1$'",
-   "expect": "0",
-   "fails_when": "a second commit on p8-now, with or without an origin: the count is 2."
-  },
-  {
-   "id": "R3",
-   "rule": "No card is open and in nobody's hands, apart from a founding card whose turn has not come.",
-   "judge": "machine",
-   "check": "p8 status --json | python3 -c \"import json,sys;d=json.load(sys.stdin);print(sum(any(c in f for c in d['open_unheld']) for f in d['faults']))\"",
-   "expect": "0",
-   "fails_when": "a founding project where 1-brief is open and nobody has claimed it: the board's one fault line names it and the count is 1."
-  },
-  {
-   "id": "R4",
-   "rule": "No file left a box.",
-   "judge": "machine",
-   "check": "p8 export-board | python3 -c \"import json,sys;print(json.load(sys.stdin)['measures']['leaks'])\"",
-   "expect": "0",
-   "fails_when": "a commit carrying a Card trailer that touches a file outside that card's box: the count of leaks is 1."
   },
   {
    "id": "R5",
@@ -50,42 +18,6 @@
    "fails_when": "pull_request added to the on: block of .github/workflows/p8-build.yml."
   },
   {
-   "id": "R7",
-   "rule": "No commit subject is a non-spec such as fix, wip or update.",
-   "judge": "machine",
-   "check": "git log --format=%s -30 | grep -ciE '^(fix|wip|update|changes|misc)\\b'",
-   "expect": "0",
-   "fails_when": "a commit whose subject is 'wip: half of the brief'."
-  },
-  {
-   "id": "R9",
-   "rule": "The settings are valid.",
-   "judge": "machine",
-   "check": "p8 settings >/dev/null && echo yes",
-   "expect": "yes",
-   "fails_when": "flow.card_minutes set to the word ten in .p8/config.json."
-  },
-  {
-   "id": "R9b",
-   "rule": "The tip of the trunk builds and passes from a clean checkout.",
-   "judge": "machine",
-   "check": "p8 verify >/dev/null 2>&1 && echo yes",
-   "expect": "yes",
-   "fails_when": "a failing test committed to the trunk."
-  },
-  {
-   "id": "R10",
-   "rule": "Every pull request delivered a decision into Git.",
-   "judge": "agent",
-   "how": "For each merged pr/* branch on origin, find a Decision block with all four sections among the commits it delivered."
-  },
-  {
-   "id": "R11",
-   "rule": "Nothing was delivered unverified.",
-   "judge": "agent",
-   "how": "On the bus, each pr message follows a verified message for the same work."
-  },
-  {
    "id": "R12",
    "rule": "Each loosened setting is a known debt.",
    "judge": "agent",
@@ -93,9 +25,9 @@
   },
   {
    "id": "R13",
-   "rule": "Skills point at things that exist.",
+   "rule": "Guides point at things that exist, and none says the opposite of a live clause or of the philosophy.",
    "judge": "agent",
-   "how": "Each command and path a skill names is real. Read the skills once per change to .p8/skills/, not every run."
+   "how": "Once per change to .p8/skills/, as coordinator.md says: each command and path a guide names is real, and no line contradicts a clause (p8 clauses) or a statement of the philosophy."
   },
   {
    "id": "R14",
@@ -104,62 +36,24 @@
    "how": "Look for .p8/contracts with a philosophy, a language and a mockup, each marked signed off."
   },
   {
-   "id": "R15",
-   "rule": "Each recorded decision names the contract that should have answered it, and that line is now in a contract.",
-   "judge": "agent",
-   "how": "Read the notes on the bus since the last verification that record a choice."
-  },
-  {
-   "id": "R16",
-   "rule": "No request outside a box was left unanswered.",
-   "judge": "agent",
-   "how": "Read the need messages on the bus since the last verification and look for the commit or message that answered each."
-  },
-  {
    "id": "R17",
-   "rule": "Nothing was built that no clause or decision asked for.",
+   "rule": "Nothing was built that no clause or decision asked for, and every commit subject is a spec.",
    "judge": "agent",
-   "how": "Read commit subjects in range. Open a diff only when a subject names no clause."
+   "how": "Read commit subjects in range. Open a diff only when a subject names no clause. A subject such as fix, wip or update is a finding at once: git log --format=%s -30 | grep -ciE '^(fix|wip|update|changes|misc)\\b' prints 0."
   },
   {
    "id": "R18",
-   "rule": "Every failed build, broken commit, finding and leak has a postmortem whose last why is a contract, the schematic, a rule, a setting or the order of work.",
+   "rule": "Every failed build, broken commit, finding, leak and card past flow.card_minutes has a postmortem whose last why is a contract, the schematic, a rule, a setting or the order of work.",
    "judge": "agent",
-   "how": "List postmortem messages on the bus and the commits they name. Read each commit message once. Check the five numbered whys and where they end."
-  },
-  {
-   "id": "R19",
-   "rule": "Every need addressed to a module is answered in the commit that publishes or changes its contract.",
-   "judge": "agent",
-   "how": "List need messages on the bus. For each, find an Answers line naming that agent in a later commit to the module's interface. A need older than the latest interface commit with no answer is a finding."
-  },
-  {
-   "id": "R20",
-   "rule": "No card stays in hand longer than the target, and one that did has a postmortem.",
-   "judge": "agent",
-   "how": "Read minutes_in_hand and minutes_taken from the board export against flow.card_minutes. For each card over it, look for a postmortem message naming the card."
-  },
-  {
-   "id": "R21",
-   "rule": "The coordinator holds no card that builds something.",
-   "judge": "agent",
-   "how": "List cards in play held by the coordinator. Each must be design, delivery or a postmortem."
+   "how": "List postmortem messages on the bus and the commits they name, and the cards p8 status says were in hand past flow.card_minutes. Read each commit message once. Check the five numbered whys and where they end."
   },
   {
    "id": "R22",
-   "rule": "The process stays inside its own caps: 25 rules, 12 skills, 60 lines per skill and 100 lines of the philosophy.",
+   "rule": "The process stays inside its own caps: 25 rules, 12 guides, 60 lines per guide and 100 lines of the philosophy, and every machine rule names the fault it was seen to go red on.",
    "judge": "machine",
-   "check": "python3 -c \"import json,glob;r=len(json.load(open('.p8/rules.json'))['rules']);k=glob.glob('.p8/skills/*.md');l=max(sum(1 for _ in open(f)) for f in k);p=sum(1 for _ in open('.p8/contracts/philosophy.md'));print('ok' if r<=25 and len(k)<=12 and l<=60 and p<=100 else 'over %d rules %d skills %d lines %d philosophy'%(r,len(k),l,p))\"",
+   "check": "python3 -c \"import json,glob;rs=json.load(open('.p8/rules.json'))['rules'];k=glob.glob('.p8/skills/*.md');l=max(sum(1 for _ in open(f)) for f in k);p=sum(1 for _ in open('.p8/contracts/philosophy.md'));m=sum(1 for r in rs if r.get('judge')=='machine' and not r.get('fails_when'));print('ok' if len(rs)<=25 and len(k)<=12 and l<=60 and p<=100 and m==0 else 'over %d rules %d skills %d lines %d philosophy, %d machine rules that name no fault'%(len(rs),len(k),l,p,m))\"",
    "expect": "ok",
-   "fails_when": "a rule, a skill, a skill line or a philosophy line past its cap: the answer names the count that is over."
-  },
-  {
-   "id": "R23",
-   "rule": "Every machine rule says the fault it was seen to go red on.",
-   "judge": "machine",
-   "check": "python3 -c \"import json;print(sum(1 for r in json.load(open('.p8/rules.json'))['rules'] if r.get('judge') == 'machine' and not r.get('fails_when')))\"",
-   "expect": "0",
-   "fails_when": "a machine rule added with no fails_when: the count goes to 1."
+   "fails_when": "a rule, a guide, a guide line or a philosophy line past its cap, or a machine rule with no fails_when: the answer names the count that is over."
   }
  ]
 }

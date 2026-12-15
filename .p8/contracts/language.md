@@ -139,22 +139,22 @@ One word for one thing, in the page, the code, the skills and the commits. The m
 
 Each entry is two or more words for one thing in the sources as they stand. The first word is the one this draft keeps.
 
-1. supervisor / developer. `README.md` and `skills/supervision.md` ("The developer is a supervisor").
-2. box / surface / boundary. `skills/working-in-a-box.md` uses "your box", "your card's surface" and "grow your surface" for the same set. `skills/postmortem.md` has "a boundary leaks" and "outside its surface". SRF-1 has "grows its box" and "holds that surface" in one clause, and SRF-2 has "boundary".
-3. surface / module, as the unit a test cap applies to. `skills/testing.md` ("each surface may have at most") and `skills/settings.md` (`testing.cap_per_surface`) mean one module. In `skills/working-in-a-box.md` a surface is the list of modules on a card. This is one word for two things.
+1. supervisor / developer. `README.md` uses both.
+2. box / surface / boundary. `skills/working-in-a-box.md` uses "your box", "your card's surface" and "grow your surface" for the same set, and "a leaked boundary". SRF-1 has "grows its box" and "holds that surface" in one clause, and SRF-2 has "boundary".
+3. surface / module. In `skills/working-in-a-box.md` a surface is the list of modules on a card, and the cap on gating tests is per module in `skills/testing.md`. The guides no longer use surface for one module.
 4. workspace / working directory / shared folder. `skills/adr-pull-request.md` and `skills/testing.md` say workspace. `skills/working-in-a-box.md` says "working directory" and "the shared folder". `README.md` uses workspace and working directory.
-5. clean checkout / clean copy / spare checkout. `skills/postmortem.md` and `skills/working-in-a-box.md` say "clean copy". BLD-8 and R9b say "clean checkout". BLD-6 says "spare checkout".
+5. clean checkout / clean copy / spare checkout. `skills/working-in-a-box.md` says "clean copy". BLD-8 says "clean checkout". BLD-6 says "spare checkout".
 6. schematic / drawing. `skills/working-in-a-box.md` ("the drawing is wrong") and `README.md` ("a signed-off drawing").
-7. need / request. `skills/working-in-a-box.md` ("That request"), `skills/heliograph.md` ("requests") and R16.
-8. supersede / retire. `skills/spec-commit.md` ("A later commit retires one with `Supersedes:`").
-9. core / builder / master builder. `skills/heliograph.md` ("the builder"), `README.md` ("the OCaml master builder"), P8-7 ("the builder").
-10. record / board / bus branch / event log. `skills/heliograph.md` calls the branch `p8-board` the record. `skills/working-in-a-box.md` says "the board is the branch `p8-board`". BUS-4 says "the bus branch". P8-4 says "the board and its event log".
-11. bus / Heliograph. Only `skills/heliograph.md` uses the name. `skills/postmortem.md`, `skills/verifier.md` and `skills/working-in-a-box.md` say "the bus".
+7. need / request. `skills/coordinator.md` and `skills/testing.md` say need; the word request is used for pull requests only.
+8. supersede / retire. `skills/adr-pull-request.md` ("a later commit retires it with `Supersedes:`").
+9. core / builder / master builder. `README.md` ("the OCaml master builder"), P8-7 ("the builder"). In the guides a builder is the role of an agent.
+10. record / board / bus branch / event log. `skills/working-in-a-box.md` says "the board is the branch `p8-board`", and `skills/coordinator.md` "the record". BUS-4 says "the bus branch". P8-4 says "the board and its event log".
+11. bus / Heliograph. No guide uses the name any more: `skills/working-in-a-box.md`, `skills/coordinator.md` and `skills/code-quality.md` say "the bus".
 12. contract / interface. `skills/working-in-a-box.md` ("publish or change an interface", "one lean contract") and `skills/code-quality.md` use both for what a holder publishes.
-13. decision / ADR / description. `skills/adr-pull-request.md` uses all three for the text of a pull request. `skills/supervision.md` uses decision also for what an agent records with `p8 say note`.
+13. decision / ADR / description. `skills/adr-pull-request.md` uses all three for the text of a pull request. `skills/working-in-a-box.md` uses decision also for what an agent records with `p8 say note`.
 14. module / part. `skills/code-quality.md` ("What a part needs is passed in to `build`").
-15. the project's tests / the whole suite. `skills/testing.md` uses both. `skills/working-in-a-box.md` says "the whole suite".
+15. the project's tests / the whole suite. The guides now say the project's tests only.
 16. trace / find-break / bisect. `skills/testing.md` (`p8 find-break`), `skills/adr-pull-request.md` ("traced back"), BLD-3 and CORE-29.
 17. trunk / main. `README.md` and `skills/adr-pull-request.md` use "the trunk" and "main on origin" for the same branch.
 18. page / site. CORE-18 to CORE-22 and SITE-9 use both. This draft keeps both with separate meanings: the site is the output, the page is its one HTML file.
-19. hot fix. `skills/postmortem.md` uses the word once, in "Never a hot fix alone", as the name of the thing it refuses. It has no second word there, but it is on the list of words we do not use.
+19. hot fix. No guide uses it any more. It stays on the list of words we do not use.
