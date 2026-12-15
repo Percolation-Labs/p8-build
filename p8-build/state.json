@@ -24,40 +24,23 @@
   {
    "agent": "Remy",
    "card": "verification-in-the-core",
-   "claimed": 1797303456.12,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.2,
-   "last_words": "step 3 of 3, taken back: the trunk's verifier asks the copy's Python judge; a shim that hands it to p8b judge; suite again",
    "machine": 1.3,
-   "minutes_in_hand": 95.8,
-   "module": "trunk",
-   "note": "taken back: the trunk's verifier asks the copy's Python judge; a shim that hands it to p8b judge; suite again",
-   "of": 3,
-   "reason": null,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 95.9,
    "staffed": 33.0,
-   "state": "working",
-   "step": 3,
-   "surface": [
-    "trunk",
-    "cli",
-    "tool-delivery",
-    "tool-claim",
-    "tool",
-    "process"
-   ],
+   "state": "finished",
    "worked": 94.6
   }
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 372 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card verification-in-the-core has been in the hands of Remy for 128 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 348 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/schematic.json, in the module process, where card verification-in-the-core (Remy) works, unclaimed for 3448 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
+  "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 3448 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1852 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1941 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
-  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card verification-in-the-core (Remy) works, unclaimed for 1662 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card verification-in-the-core (Remy) works, unclaimed for 516 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card verification-in-the-core (Remy) works, unclaimed for 1998 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>"
+  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1662 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 516 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1998 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 8,
@@ -112,7 +95,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 2346.3,
+   "last_sign_minutes_ago": 2346.4,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -138,7 +121,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 2181.4,
+   "last_sign_minutes_ago": 2181.5,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -240,11 +223,11 @@
    "cards": [
     "verification-in-the-core"
    ],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Rho",
@@ -368,9 +351,7 @@
   "commit": "ba3b4dc7bb6254f73a82e19f8958bc30b2dadfeb",
   "subject": "trunk, tool-delivery: p8b verify plans, makes the clean copy, builds its core and has the copy's own tool judge it"
  },
- "working": [
-  "Remy"
- ],
- "written": 1797309207.0,
+ "working": [],
+ "written": 1797309207.4,
  "written_at": "2026-12-15 04:33:27 UTC"
 }
