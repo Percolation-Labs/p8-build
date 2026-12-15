@@ -1,9 +1,9 @@
 # covers: tool-delivery, tool-claim
 """Stories of a clone that follows the trunk: what it takes in, and the way out when its own commit disagrees, which loses nothing."""
-import json, os, subprocess
+import json, os, subprocess, sys
 from pathlib import Path
 
-from story_kit import adr, designed, git, head, p8, put, run, schematic, status
+from story_kit import ENV, P8, adr, designed, git, head, p8, put, run, schematic, status
 
 WORDS, MORE, NOTE = "demo/store/_impl/words.py", "demo/store/_impl/more.py", "demo/store/_impl/note.py"
 AS_BO = ("-c", "user.name=Bo", "-c", "user.email=bo@p8.local")
@@ -148,14 +148,21 @@ def a_rebased_pull_request(tmp_path: Path) -> None:
 
 
 def a_verification_that_stands(tmp_path: Path) -> None:
-    """DONE-5: a card whose commit a follow replayed, meeting nothing that landed, closes on the verification its commit had."""
+    """DONE-5: a card whose commit a follow replayed, meeting nothing that landed, closes on the verification its commit had.
+    TXN-38: p8 follow passes on each line p8b prints as it comes: a test the replay owes finds the line said before verifying already out."""
     a, two = two_clones(tmp_path)
+    heard = str(tmp_path / "heard.txt")
+    write(a, "tests/store/test_heard.py", "# covers: app\nimport os\n\n\ndef test_heard() -> None:\n    assert not os.path.exists(%r) or "
+          "'verifying it before the trunk moves' in open(%r).read()\n" % (heard, heard))
+    git(a, "add", "-A"); git(a, "commit", "-q", "-m", "store: what a follow said so far")
     p8(a, "cut", "wire", "--module", "app", "--title", "Wire it", "--surface", "app", "--agent", "Ada"); p8(a, "claim", "wire", "--agent", "Ada")
     git(a, "push", "-q", "--no-verify", "origin", "main")  # the cut is on origin, so only the card's commit is replayed
     put(a, "wire", "Ada", {"demo/app.py": open(os.path.join(a, "demo", "app.py")).read() + "WIRED = True\n"})
     p8(a, "commit", "wire", "--agent", "Ada", "-m", "app: wired")
     lands(two, "README.md", "landed meanwhile\n", "readme: theirs")
-    assert "1 local commits replayed" in p8(a, "follow")
+    with open(heard, "w") as out:  # its own process, as an agent runs it, printing to a file the replay's test reads
+        subprocess.run([sys.executable, "-B", P8, "follow"], cwd=a, stdout=out, stderr=subprocess.STDOUT, env=ENV, check=True)
+    assert "1 local commits replayed" in open(heard).read()
     p8(a, "done", "wire", "--agent", "Ada")
     assert '"secs": 0.0}' in p8(a, "hear", "--kind", "test", "--last", "1")
 
