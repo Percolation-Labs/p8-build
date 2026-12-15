@@ -1793,18 +1793,6 @@
    "accept": "A person who cuts two cards whose surfaces overlap sees the suite fail before any agent is staffed, and sees the failure named as work redone rather than as work merely delayed"
   },
   {
-   "id": "the-tool-reads-events-from-the-core",
-   "module": "tool-record",
-   "title": "The tool reads the record through p8b hear --json, and its own event cache goes",
-   "surface": [
-    "tool-record",
-    "cli",
-    "tool-stories",
-    "process"
-   ],
-   "accept": "record.kept, events_in, shape and the events cache are gone; events() asks p8b hear --json; the same events, in the same order"
-  },
-  {
    "id": "one-lock-for-core-and-tool",
    "module": "tool-delivery",
    "title": "The tool and the core hold one kind of lock on the trunk and the landing",
@@ -1814,12 +1802,14 @@
    "accept": "The core and the tool, racing from two processes and from two containers on one mounted folder, wait for each other on commit.lock and landing.lock; the story that holds the lock from outside fails without the change"
   },
   {
-   "id": "release-0-0-23",
-   "module": "ci",
-   "title": "the version is 0.0.23: one writer of the board, p8b pr, 27 commands",
+   "id": "dead-python-goes",
+   "module": "tool-jurisdiction",
+   "title": "Python nothing calls goes: the leak count, its box at a commit, a founding queue and a module refusal",
    "surface": [
-    "ci"
-   ]
+    "tool-jurisdiction",
+    "tool-claim"
+   ],
+   "accept": "box_leaks, in_box_at, founding_ahead and refuse_held are gone and nothing named them"
   }
  ]
 }
