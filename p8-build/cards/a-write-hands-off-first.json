@@ -1,6 +1,9 @@
 {
  "accept": "on a machine with no p8b that writes the board, p8 cut changes nothing and the installed release cuts the card",
  "contract": [],
+ "extended": [
+  "tool-export"
+ ],
  "files": [
   "core/src/cli/writing.ml",
   "tests/tool-export/test_waits_story.py",
@@ -15,7 +18,8 @@
   "tool-record",
   "tool-claim",
   "cli",
-  "tool-stories"
+  "tool-stories",
+  "tool-export"
  ],
  "title": "A command that writes the board hands off before it changes anything"
 }
