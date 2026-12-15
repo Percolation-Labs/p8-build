@@ -8,19 +8,19 @@
 class P8 < Formula
   desc "Parallel development for many agents on one trunk, with Git as the only record"
   homepage "https://github.com/Percolation-Labs/p8-build"
-  version "0.0.23"
+  version "0.0.24"
 
   on_macos do
     on_arm do
       url "https://github.com/Percolation-Labs/p8-build/releases/download/v#{version}/p8-darwin-arm64.tar.gz"
-      sha256 "d9a3946924c6cfbfa8f19a6d76c897cea0bbbe2c9b2c73d1c0424b3ab0463a4d" # darwin-arm64
+      sha256 "08c956c8b8df1a7ffc5a24401b7dd87a68675687730d0f5e9c1ce6bc2a77fe10" # darwin-arm64
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/Percolation-Labs/p8-build/releases/download/v#{version}/p8-linux-x86_64.tar.gz"
-      sha256 "db8a8c44ea0e7bed5b4772cf1c8b576ae52a4c78c142457b859a7bb6d34476dc" # linux-x86_64
+      sha256 "8bf4593d6b757dbbe601a4efbf0ac15066ed34f6e67ecd87b4655ede4bf630af" # linux-x86_64
     end
   end
 
