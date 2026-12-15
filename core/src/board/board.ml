@@ -66,6 +66,13 @@ let rec attempt (dir : string) ~(guard : asked) ~(follow : follower list) ~(edit
       | Board_git.Swapped -> Ok true
       | Board_git.Lost -> Unix.sleepf 0.01; attempt dir ~guard ~follow ~edits ~ident ~event message (tries - 1)
 
+let given (dir : string) ~(edits : Board_tree.edit list) ~(unchanged : (string * string option) list) ~(follow : follower list)
+    ~(ident : string) ~(event : string) (message : string) : (bool, string) result =
+  let guard tip =
+    List.fold_left (fun acc (path, blob) -> let* ok = acc in if not ok then Ok false else Result.map (( = ) blob) (Board_git.blob_at dir tip path)) (Ok true) unchanged
+  in
+  attempt dir ~guard ~follow ~edits ~ident ~event message 200
+
 let write ?(removed : string list = []) (dir : string) ~(files : file list) ~(guard : asked) ~(follow : follower list) ~(project : string)
     (m : message) : (bool, string) result =
   let* now = Clock.now () in

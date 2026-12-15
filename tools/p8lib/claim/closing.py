@@ -65,7 +65,7 @@ def close(nid: str, agent: str, commit: str | None, why: str | None) -> Need:
         entry = {**held.get(n.key, {"by": agent, "card": None, "at": at}), "closed": mine}
         name = needs_file(n.path)
         if record("note", _files={name: blob({"path": n.path, "taken": {**held, n.key: entry}})},
-                  _guard=lambda t: blob_at(t, name) == sha, agent=agent, to=n.agent, text=words(n, commit, why)):
+                  _unchanged={name: sha}, agent=agent, to=n.agent, text=words(n, commit, why)):
             sync()  # if another device changed the needs of this file first, my closing is dropped here
             if taken_on(n.path)[1].get(n.key, {}).get("closed") == mine:
                 return n

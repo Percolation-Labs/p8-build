@@ -42,6 +42,14 @@ val record :
     the new tip and asks [guard] again, so a guard always holds over the tip the event lands on. [Ok true] when the
     event was written, [Ok false] when [guard] refused, and an error when Git failed or the board kept moving. *)
 
+val given :
+  string -> edits:Board_tree.edit list -> unchanged:(string * string option) list -> follow:follower list -> ident:string ->
+  event:string -> string -> (bool, string) result
+(** [given dir ~edits ~unchanged ~follow ~ident ~event message]: one board commit whose message, [event] its last line,
+    a tool made whole, with the files it changes and each file of [follow], over a tip where each path of [unchanged]
+    is still that blob (none: no such file). A lost race starts again from the new tip, as {!record} does. [Ok false]
+    when a file of [unchanged] changed. The one writer of the commits of tools/p8lib/record. *)
+
 val text : project:string -> now:float -> message -> string
 (** Pure. The message of the board commit that carries [m] written at [now]: [<project>: <say>], a blank line, and the
     event as one line, its [t] rounded to the millisecond as tools/p8lib/record stamps it. What {!record} commits, and

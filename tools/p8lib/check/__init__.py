@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 import os, subprocess, sys
+from typing import NoReturn
 
 from p8lib.gitio import Args, ROOT, RUNNING
-from p8lib.gitio.home import beside, builds, installed
+from p8lib.gitio.home import beside, builds, installed as installed_at
 
 BUILD_IT = "Build it beside the tool with: dune build --root core"
+
+HANDED_ON = "P8_HANDED_ON"  # set for the p8 that was asked in this one's place, so none hands the question on again
 
 def core_says(words: list[str], given: str | None = None, or_installed: bool = False) -> "subprocess.CompletedProcess[str] | None":
     """What the p8b that came with this tool answers to a command about this project. One that is built for another
@@ -14,7 +17,7 @@ def core_says(words: list[str], given: str | None = None, or_installed: bool = F
     question that only reads the board may also go to the p8b installed here. A verdict may not: it is this tool's."""
     env = dict(os.environ)
     env.setdefault("P8_PACKS", os.path.join(beside(RUNNING), "core", "packs"))  # a p8b a verification kept stands beside none
-    for found in builds(RUNNING) + [installed("p8b") or ""] * or_installed:
+    for found in builds(RUNNING) + [installed_at("p8b") or ""] * or_installed:
         if os.access(found, os.X_OK):
             try:
                 r = subprocess.run([found, words[0], "--project", ROOT, *words[1:]], capture_output=True, text=True, env=env, input=given or "")
@@ -23,6 +26,27 @@ def core_says(words: list[str], given: str | None = None, or_installed: bool = F
             if not (r.returncode == 2 and ("unknown or incomplete option --" in r.stderr or "unknown command" in r.stderr)):
                 return r
     return None
+
+def installed(words: list[str], given: str = "") -> "subprocess.CompletedProcess[str] | None":
+    """What the p8 installed on this machine answers to the same command, or None when there is none or it was asked
+    already."""
+    p8 = None if os.environ.get(HANDED_ON) else installed_at("p8")
+    return subprocess.run([p8, *words], cwd=ROOT, capture_output=True, text=True, input=given, env=dict(os.environ, **{HANDED_ON: "1"})) if p8 else None
+
+def passed_on(r: "subprocess.CompletedProcess[str]") -> NoReturn:
+    """End a command with what another program answered to it, word for word."""
+    sys.stdout.write(r.stdout)
+    sys.stderr.write(r.stderr)
+    sys.exit(r.returncode)
+
+def installed_answers(command: list[str]) -> NoReturn:
+    """End a command this tool can ask nobody about: the installed release answers the whole of it in its own words, or
+    one line says what to do."""
+    r = installed(command)
+    if r is None:
+        sys.exit("p8: no p8b that runs here and knows this tool's questions came with it, and no release of p8 is installed to ask instead. " + BUILD_IT)
+    print("p8: no p8b came with this tool that runs here, so the installed release answers", file=sys.stderr)
+    passed_on(r)
 
 def asked(words: list[str]) -> "subprocess.CompletedProcess[str]":
     """What p8b check answers, one line for each problem. With no p8b to ask, the tool stops and says what to do."""

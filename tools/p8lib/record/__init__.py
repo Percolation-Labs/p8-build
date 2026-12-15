@@ -1,10 +1,11 @@
 """The record: the board branch, its messages and its cards. One commit per message."""
 from __future__ import annotations
 
-import hashlib, inspect, json, os, sys, tempfile, time
+import hashlib, inspect, json, os, sys, tempfile
 from typing import Callable
 
-from p8lib.gitio import BOARD, Json, OBJECTS, P8DIR, PROJECT, ZERO, blob_at, git, is_ancestor, line_from, new_commit, now, tip
+from p8lib.gitio import Json, OBJECTS, P8DIR, PROJECT, blob_at, git, is_ancestor, line_from, now, tip
+from p8lib.check import core_says, installed_answers
 from p8lib.types import codec
 from p8lib.types.card import Card as BoardCard
 from p8lib.types.event import Event as BoardEvent, EventBody
@@ -13,27 +14,12 @@ Card = dict[str, Json]          # one card as a reader holds it: what the global
 
 Event = dict[str, Json]         # one event as a reader holds it: what the global type Event writes, read back as JSON
 
-Follower = Callable[[str | None, dict[str, str], Event], str]  # given the commit an event is made on, the files it
-# changes and the event itself, the content of a file that follows the board
-
-FOLLOW: dict[str, Follower] = {}  # the files rewritten in the commit of every event, by path. The state file is the one.
+SEEN: list[Callable[[], str]] = []  # when the scratch space of each card in hand last changed here, as p8b's --worked
+# reads it, for the state file the core writes in every board commit: only the tool can see it, and claim tells it
 
 def card_path(cid: str) -> str:
     """Where a card is kept on the board branch."""
     return "%s/cards/%s.json" % (PROJECT, cid)
-
-def state_path() -> str:
-    """Where the board keeps the whole live state of the project, as one file a reader fetches once."""
-    return "%s/state.json" % PROJECT
-
-def board_commit(parent: str | None, files: dict[str, str], msg: str, who: str, when: int | None = None,
-                 event: Event | None = None) -> str:
-    """The one maker of a commit on the board: the event with the files it changes, and in the same commit every file
-    that follows the board, written from the commit the event is made on and the event itself. One event builds one
-    tree and one commit, so a follower costs a commit no second tree."""
-    kept = {path: git("hash-object", "-w", "--stdin", inp=write(parent, files, event or {})).stdout.strip()
-            for path, write in FOLLOW.items()}
-    return new_commit(parent, {**files, **kept}, msg, who=who, when=when)
 
 def card_text(data: Card) -> str:
     """A card as the global type Card writes it, one file on the board. A card the type refuses stops the tool before
@@ -91,35 +77,44 @@ def typed(kind: str, fields: dict[str, Json]) -> BoardEvent:
     except ValueError as e:
         sys.exit("p8: the event %s cannot go on the record: %s. An event is a case of the type Event of core/types/event.types." % (kind, e))
 
-def publish(body: EventBody, _files: dict[str, str] | None = None, _guard: Callable[[str | None], bool] | None = None) -> bool:
-    """Add one event to the board, with any card files it changes. guard(tip) may refuse. Returns False if refused.
-    The event is the global type Event and is written only as that type writes it."""
+Unchanged = dict[str, str | None]  # files an event was made from, each with the blob it was read as, None for none
+
+def publish(body: EventBody, _files: dict[str, str] | None = None, _unchanged: Unchanged | None = None) -> bool:
+    """Add one event to the board, with any card files it changes, over a board where each file of _unchanged is still
+    what it was read as. Returns False if one is not. The event is the global type Event and is written only as that
+    type writes it."""
     ev = BoardEvent(round(now(), 3), PROJECT, body)
-    return written(codec.encode(ev), codec.line(ev), _files or {}, _guard)
+    return written(codec.encode(ev), codec.line(ev), _files or {}, _unchanged or {})
 
-def record(kind: str, _files: dict[str, str] | None = None, _guard: Callable[[str | None], bool] | None = None, **fields: Json) -> bool:
+def record(kind: str, _files: dict[str, str] | None = None, _unchanged: Unchanged | None = None, **fields: Json) -> bool:
     """Add one event given by its kind and fields, read through the global type Event first. Returns False if refused."""
-    return publish(typed(kind, fields).body, _files, _guard)
+    return publish(typed(kind, fields).body, _files, _unchanged)
 
-def written(rec: Event, line: str, files: dict[str, str], guard: Callable[[str | None], bool] | None) -> bool:
-    """Put one event, written as line by the type Event, on the board with the files it changes, every card among them
-    through the type Card."""
+def subject(rec: Event) -> str:
+    """What a board commit says of its event, in one line: the words stand whole in the event."""
     try:
-        subject = SAY.get(str(rec["kind"]), str(rec["kind"])).format(**rec)
+        said = SAY.get(str(rec["kind"]), str(rec["kind"])).format(**rec)
     except KeyError:
-        subject = str(rec["kind"])
-    said = subject.replace("\r", " ").replace("\n", " ")  # the subject is one line; the words stand whole in the event
-    msg = "%s: %s\n\n%s" % (PROJECT, said, line)
-    typed_in = typed_files(files)
-    for _ in range(200):
-        parent = tip()
-        if guard and not guard(parent):
-            return False
-        new = board_commit(parent, typed_in, msg, str(rec.get("agent") or "p8"), event=rec)
-        if git("update-ref", BOARD, new, parent or ZERO, check=False).returncode == 0:
-            return True
-        time.sleep(0.01)
-    sys.exit("p8: the board kept changing, gave up")
+        said = str(rec["kind"])
+    return said.replace("\r", " ").replace("\n", " ")
+
+def write_words(rec: Event, files: dict[str, str], unchanged: Unchanged) -> list[str]:
+    """What p8b write is told of one event: who writes it, the files it changes and those it was made from."""
+    seen = SEEN[0]() if SEEN else ""
+    return (["write", "--author", str(rec.get("agent") or "p8")] + (["--worked", seen] if seen else [])
+            + [w for f in typed_files(files).items() for w in ("--file", "%s=%s" % f)]
+            + [w for path, blob in unchanged.items() for w in ("--unchanged", "%s=%s" % (path, blob or ""))])
+
+def written(rec: Event, line: str, files: dict[str, str], unchanged: Unchanged) -> bool:
+    """Put one event, written as line by the type Event, on the board with the files it changes, every card among them
+    through the type Card. p8b write makes the commit, with the state file it leaves, as it makes its own. Where no
+    p8b here writes the board, the installed release does the whole command."""
+    r = core_says(write_words(rec, files, unchanged), "%s: %s\n\n%s\n" % (PROJECT, subject(rec), line), or_installed=True)
+    if r is None:
+        installed_answers(sys.argv[1:])
+    if r.returncode > 1:
+        sys.exit("p8: the board was not written: %s" % r.stderr.strip())
+    return r.returncode == 0
 
 def event(kind: str, **fields: Json) -> None:
     """Add one message to the record that changes no card."""
@@ -211,7 +206,7 @@ def held_card(cid: str, agent: str) -> tuple[str | None, Card]:
 def write_card(cid: str, data: Card, old: str | None, kind: str, **fields: Json) -> bool:
     """Change a card only if it still is what the caller read. That is the claim."""
     sha = OBJECTS.write("blob", card_text(data).encode())
-    return record(kind, _files={card_path(cid): sha}, _guard=lambda t: blob_at(t, card_path(cid)) == old, card=cid, **fields)
+    return record(kind, _files={card_path(cid): sha}, _unchanged={card_path(cid): old}, card=cid, **fields)
 
 def all_cards(at: str | None = None, changed: dict[str, str] | None = None) -> dict[str, Card]:
     """Every card of this project on the board, by id, as the board stands now or stood at a commit, with any card
