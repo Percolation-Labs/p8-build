@@ -26,7 +26,7 @@
    "card": "git-board-trace-check",
    "claimed": 1797356171.779,
    "doing": "verifying a commit",
-   "last_sign_minutes_ago": -0.0,
+   "last_sign_minutes_ago": 0.0,
    "last_words": null,
    "machine": 3.1,
    "minutes_in_hand": 25.2,
@@ -51,7 +51,7 @@
   "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 4256 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 2660 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 2749 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
-  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, leased by git-cleanup on card git-board-trace-check, unclaimed for 2470 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
+  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card git-board-trace-check (git-cleanup) works, unclaimed for 2470 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card git-board-trace-check (git-cleanup) works, unclaimed for 1324 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card git-board-trace-check (git-cleanup) works, unclaimed for 2806 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
@@ -321,7 +321,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 3099.3,
+   "last_sign_minutes_ago": 3099.4,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -347,7 +347,7 @@
    "cards": [
     "git-board-trace-check"
    ],
-   "last_sign_minutes_ago": -0.0,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -361,12 +361,12 @@
    "passed": true,
    "t": 1797336994.542419
   },
-  "commit": "38dce6ab2dbc98d18ad0023a7113a49bc56ec53a",
-  "subject": "card: Board trace checks distinguish stdin object writes from workspace scans"
+  "commit": "c5995d2de0d24a17d36706f6505c79a5adbd519e",
+  "subject": "tool-claim: preserve Git storage assertions within story budgets"
  },
  "working": [
   "git-cleanup"
  ],
- "written": 1797357683.4,
+ "written": 1797357683.7,
  "written_at": "2026-12-15 18:01:23 UTC"
 }
