@@ -8,7 +8,7 @@
    "last_sign_minutes_ago": 130.6,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
-   "minutes_in_hand": 156.9,
+   "minutes_in_hand": 157.0,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
    "of": 5,
@@ -80,7 +80,7 @@
    "agent": "Orla",
    "card": "delta-and-events-go",
    "machine": 0.9,
-   "minutes_ago": 7.9,
+   "minutes_ago": 8.0,
    "minutes_in_hand": 1.7,
    "staffed": 0.1,
    "state": "finished",
@@ -92,7 +92,7 @@
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 133 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, in the module process, where card waits-goes (Remy) works, unclaimed for 3233 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1637 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
-  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1725 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
+  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1726 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1447 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card waits-goes (Remy) works, unclaimed for 301 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1783 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>"
@@ -239,7 +239,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1907.7,
+   "last_sign_minutes_ago": 1907.8,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -252,7 +252,7 @@
    "cards": [
     "delta-and-events-go"
    ],
-   "last_sign_minutes_ago": 6.1,
+   "last_sign_minutes_ago": 6.2,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -278,7 +278,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1733.1,
+   "last_sign_minutes_ago": 1733.2,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -425,6 +425,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797296298.6,
- "written_at": "2026-12-15 00:58:18 UTC"
+ "written": 1797296300.7,
+ "written_at": "2026-12-15 00:58:20 UTC"
 }
