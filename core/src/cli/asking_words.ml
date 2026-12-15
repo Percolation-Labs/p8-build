@@ -1,6 +1,6 @@
 type want = Claim | Extend of { module_ : string; why : string } | Lease of Lease.thing list | Release of { files : string list; why : string }
 
-type ask = { card : string; agent : string; want : want; worked : (string * float) list; state_by : string list }
+type ask = { card : string; agent : string; want : want; worked : (string * float) list; tool : string option }
 
 let sprintf = Printf.sprintf
 let listed = Option.value ~default:[]

@@ -61,7 +61,7 @@ let exponent digits exp =
 let float f =
   if not (Float.is_finite f) then Printf.sprintf "%g" f
   else
-    let sign = if f < 0. then "-" else "" in
+    let sign = if Float.sign_bit f then "-" else "" in
     let digits, exp = shortest_digits (Float.abs f) in
     sign ^ if exp >= -4 && exp < 16 then positional digits exp else exponent digits exp
 

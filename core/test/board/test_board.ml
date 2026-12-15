@@ -40,7 +40,9 @@ let shape_tests a =
     && has "\n\nshop: Ida: café\n\n" raw && has (body ^ "\n") raw
     && has {|{"agent": "Ida", "kind": "note", "project": "shop", "t": |} body
     && has {|"text": "caf\u00e9 \"x\"", "to": "all"}|} body
-    && Result.map (fun e -> Board_json.line (Event_types.event_to_json e)) typed = Ok body)
+    && Result.map (fun e -> Board_json.line (Event_types.event_to_json e)) typed = Ok body);
+  check "BRD-14 a float is written as Python writes it, a negative zero too"
+    (Board_json.line (`List [ `Float (-0.); `Float 0.; `Float 1797290717.514; `Float 1e16; `Float (-2.5) ]) = "[-0.0, 0.0, 1797290717.514, 1e+16, -2.5]")
 
 (* Two cards with one module in their surface are claimed at the same moment, each guarded over the tip it lands on. *)
 let guard_tests a =

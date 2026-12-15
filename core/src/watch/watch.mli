@@ -8,11 +8,9 @@
 
 type t
 
-val start : ?state_by:string list -> Project.t -> names:string -> (t, string) result
+val start : Project.t -> names:string -> (t, string) result
 (** [names] is the agent that listens and, after commas, the other names it answers to. Refused for a name that could
-    not be part of a ref. [state_by] is the tool's command, such as its interpreter and its p8.py, whose [state-file]
-    writes the state file every receipt carries, as every other board commit does; with none, a receipt carries the
-    state file of the commit it is made on. *)
+    not be part of a ref. Every receipt carries the state file of its own event, as every other board commit does. *)
 
 val wanted : string list -> Event_types.event -> bool
 (** Pure. Whether a message, read into the global type Event, is for one of these names: a note, a steer or a need,

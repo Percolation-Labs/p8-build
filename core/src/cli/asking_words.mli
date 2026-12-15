@@ -14,10 +14,8 @@ type ask = {
   worked : (string * float) list;
       (** by card, when its scratch space last changed on this machine, as the Python tool measures it; empty when
           p8b is run alone, which then hears a holder by its events and flashes only, as another machine does *)
-  state_by : string list;
-      (** the command of the tool that writes the board's state.json, word for word (its interpreter, then its p8.py),
-          run as [<command> state-file] for every board commit this ask makes so each carries a current one; empty when
-          p8b is run alone, which leaves state.json as its parent holds it *)
+  tool : string option;
+      (** the p8.py of the tool that asked, whose guard a push of the board leaves out; none when p8b is run alone *)
 }
 
 val things : ask -> Card_types.card -> Lease.thing list

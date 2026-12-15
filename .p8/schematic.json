@@ -964,6 +964,10 @@
   [
    "watch",
    "contract"
+  ],
+  [
+   "tool-export",
+   "tool-check"
   ]
  ],
  "things": [
@@ -1542,6 +1546,16 @@
   {
    "from": "watch",
    "to": "setting testing.local_budget_secs",
+   "does": "read"
+  },
+  {
+   "from": "watch",
+   "to": "ref p8-builds",
+   "does": "read"
+  },
+  {
+   "from": "watch",
+   "to": "setting flow.agents",
    "does": "read"
   },
   {

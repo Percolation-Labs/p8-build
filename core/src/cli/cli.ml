@@ -5,8 +5,7 @@ let project_option = ("project", "run against the project at or above DIR (defau
 (* What p8b watch reads. It is not a stage: it never ends by itself, so no build could run it. *)
 let watch_options =
   [ ("for", ("NAMES", "watch: who listens, then the other names it answers to, after commas"));
-    ("every", ("SECONDS", "watch: the time between two looks (default: 20)"));
-    ("state-by", ("WORD", "watch: one word of the tool's command whose state-file writes the state.json a receipt carries, given once for each word")) ]
+    ("every", ("SECONDS", "watch: the time between two looks (default: 20)")) ]
 (* What a long command reads to beat while it runs (ADR M6), so the agent that started it stays heard on its card. *)
 let beat_options =
   [ ("agent", ("NAME", "build, gate and the stages: the agent that runs it, which beats on --card every 45 s while it runs"));
@@ -42,6 +41,8 @@ let usage entries =
     @ List.map command Asking.usage
     @ [ command ("who", "who <path>... [--contract M]...: who holds each file and each module's contract, as the lease decides an open of it, one line of JSON each");
         command Waits.usage;
+        command Status.usage;
+        command Needing.usage;
         String.concat "\n" (List.map command Telling.usage);
         "";
         "options:"; option ("version", "", "print the version of p8b, anywhere: no project is looked for"); "  --project DIR     " ^ snd project_option ]
@@ -120,8 +121,7 @@ let mark project =
 
 let watch (c : command) project =
   let every = match List.assoc_opt "every" c.options with None -> Some 20. | Some s -> float_of_string_opt s in
-  let state_by = List.rev (List.filter_map (fun (k, v) -> if k = "state-by" then Some v else None) c.options) in
-  match (Watch.start ~state_by project ~names:(Option.value (List.assoc_opt "for" c.options) ~default:""), every) with
+  match (Watch.start project ~names:(Option.value (List.assoc_opt "for" c.options) ~default:""), every) with
   | Ok w, Some every when every >= 1. -> Watch.run w ~every ~once:(List.mem "once" c.flags)
   | Error e, _ -> prerr_endline ("p8b: " ^ e); 2
   | Ok _, _ -> prerr_endline "p8b: --every takes a number of seconds, 1 or more"; 2
@@ -180,6 +180,9 @@ let who args =
   | Ok (project, paths) -> Who.run project paths
   | Error e -> prerr_endline ("p8b: " ^ e); 2
 
+(* The commands that read the board and print what they read, each with its own words. *)
+let reading = [ ("waits", Waits.main); ("status", Status.main); ("needs", Needing.main) ]
+
 (* The version is answered before anything is looked for, so it is told anywhere. *)
 let main argv =
   if Array.length argv > 1 && argv.(1) = "--version" then (print_endline (Version.line Sys.executable_name); 0)
@@ -190,7 +193,6 @@ let main argv =
     | _ :: args, entries when help_asked args -> print_string (usage entries); 0
     | _ :: (("claim" | "extend" | "open" | "release") :: _ as args), _ -> ask args
     | _ :: "who" :: args, _ -> who args
-    | _ :: "waits" :: args, _ -> Waits.main args
-    | _ :: "needs" :: args, _ -> Needing.main args
+    | _ :: cmd :: args, _ when List.mem_assoc cmd reading -> (List.assoc cmd reading) args
     | _ :: args, entries -> run entries args
     | [], _ -> 2

@@ -45,9 +45,9 @@ let refusal_tests () =
     (has "not yet heard from on that card" (Asking.refusal { seen with flashes = [] } ~now:600. (hold, None)));
   check "an ask reads its card, its module and who asks, and refuses an extension without a reason"
     (Asking.parse [ "extend"; "orders"; "store"; "--agent"; "Bram"; "--why"; "w"; "--worked"; "store=5";
-                    "--state-by"; "/usr/bin/python3"; "--state-by"; "/opt/p8/tools/p8.py" ]
+                    "--tool"; "/opt/p8/tools/p8.py" ]
      = Ok (".", { Asking_words.card = "orders"; agent = "Bram"; want = Extend { module_ = "store"; why = "w" }; worked = [ ("store", 5.) ];
-                  state_by = [ "/usr/bin/python3"; "/opt/p8/tools/p8.py" ] })
+                  tool = Some "/opt/p8/tools/p8.py" })
     && Result.is_error (Asking.parse [ "extend"; "orders"; "store"; "--agent"; "Bram" ]));
   check "an open reads each file and contract it leases, in order, and refuses one that names none"
     (Result.map (fun (_, (a : Asking.ask)) -> a.want) (Asking.parse [ "open"; "orders"; "--agent"; "Bram"; "--file"; "a.ml"; "--contract"; "store"; "--file"; "b.ml" ])

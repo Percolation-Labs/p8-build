@@ -36,9 +36,7 @@ def ask(p8b: str, a: Args, words: list[str], later: bool = False) -> str:
     ask, and says the verdict. What it says is passed on as it is. A refusal ends here with its status, 3 when a
     module is held on a lease that still runs. With later, what a grant says is answered instead of printed."""
     seen = worked(time.time())
-    # Every board commit p8b makes carries state.json from this tool's one writer: this interpreter running this
-    # p8.py, never a launcher found by a path from the repository root, which an installed p8 does not have.
-    tool = ["--state-by", sys.executable, "--state-by", ENTRY]
+    tool = ["--tool", ENTRY]  # whose guard a push of the board leaves out
     r = subprocess.run([p8b, *words, "--agent", a.agent, "--project", ROOT] + tool + (["--worked", seen] if seen else []),
                        capture_output=True, text=True)
     sys.stderr.write(r.stderr)

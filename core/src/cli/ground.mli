@@ -14,9 +14,9 @@ val board_events : Project.t -> (Git.event list, string) result
 type ground = On_origin | Local_only of string  (** what origin, or Git about it, said *)
 (** Where an ask stands: on origin's board as the sync left it, or on this clone's alone. *)
 
-val sync : Project.t -> state_by:string list -> ground
-(** [sync p ~state_by]: {!Board.sync}, printing the subject of each event origin's board dropped. The push of the
-    board leaves out the guard of the tool [state_by] names (its interpreter, then its p8.py). Origin unreached, a
+val sync : Project.t -> tool:string option -> ground
+(** [sync p ~tool]: {!Board.sync}, printing the subject of each event origin's board dropped. The push of the
+    board leaves out the guard of the tool whose p8.py [tool] names. Origin unreached, a
     lock on origin's board another sync of this clone kept past its retries, or origin that kept moving is
     [Local_only], never a stop. *)
 

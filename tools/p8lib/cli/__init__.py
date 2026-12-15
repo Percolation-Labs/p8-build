@@ -25,7 +25,7 @@ from p8lib.delivery.view import cmd_try
 from p8lib.heliograph import cmd_progress, cmd_say
 from p8lib.heliograph.roster import ROLES, cmd_roster
 from p8lib.export import cmd_events, cmd_export_board
-from p8lib.export.state import cmd_state_file, cmd_status
+from p8lib.export.state import cmd_status
 
 Option = tuple[str, dict[str, Json]]  # one argument of a command, as argparse takes it
 
@@ -78,7 +78,6 @@ def board_commands() -> list[Command]:
         ("sync", cmd_sync, []),
         ("status", cmd_status, [("--json", {"action": "store_true"})]),
         ("export-board", cmd_export_board, []),
-        ("state-file", cmd_state_file, [("--parent", {"default": None}), ("--changed", {"nargs": "*", "default": []})]),
         ("events", cmd_events, []),
     ]
 
