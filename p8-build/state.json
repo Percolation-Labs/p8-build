@@ -40,7 +40,7 @@
    "surface": [
     "tool-claim"
    ],
-   "worked": 3.3
+   "worked": 3.4
   },
   {
    "agent": "Toby",
@@ -59,7 +59,7 @@
   "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 3819 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 2223 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 2312 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
-  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 2033 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
+  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 2034 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card a-story-guards-dones-patch-id-match (Milo2) works, unclaimed for 887 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 2369 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: verifying the trunk takes 74s of processor time, past the 60 of testing.local_budget_secs. Cut a card to make the tests faster."
@@ -193,7 +193,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 2471.2,
+   "last_sign_minutes_ago": 2471.3,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -245,7 +245,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 2319.3,
+   "last_sign_minutes_ago": 2319.4,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -258,7 +258,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2686.5,
+   "last_sign_minutes_ago": 2686.6,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -377,6 +377,6 @@
   "Milo2",
   "Toby"
  ],
- "written": 1797331470.3,
+ "written": 1797331470.7,
  "written_at": "2026-12-15 10:44:30 UTC"
 }
