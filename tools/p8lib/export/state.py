@@ -20,7 +20,7 @@ def cmd_status(a: Args) -> None:
     With --cards the cards on the board come first, and --all lists the finished ones too; --parked gives only the
     cards on the roadmap, each with why it waits."""
     if a.parked:
-        print("\n".join(parked_lines()))  # read off the board alone, so it needs no p8b
+        print("\n".join(parked_lines()))  # read off the record alone
         return
     if a.cards and not a.json:
         sync()  # the cards are what the board says now, as everyone's clone has it
