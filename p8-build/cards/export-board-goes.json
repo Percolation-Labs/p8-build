@@ -1,6 +1,8 @@
 {
  "accept": "tools/p8lib/export holds no export-board and no landed.py, and every story that read it reads p8 status --json or the record",
- "contract": [],
+ "contract": [
+  "tool-export"
+ ],
  "files": [
   "core/ci/acceptance.sh",
   "tests/test_tool_story.py",
