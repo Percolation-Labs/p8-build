@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P8 Build</title>
+<!--
+  The read-only view of one project. p8b writes this page beside data.js and data.json, with the stylesheet and
+  the scripts named below set inside it, so the page written is one file.
+  Everything shown comes from window.P8_DATA, so the page opens from disk and from any static host and runs nothing.
+  Opened from disk it asks no server for anything. Served over http it also reads the live state of the board and
+  the progress agents flash onto the signal branch, and nothing else.
+  The page opens on who is working now, then the schematic, where a recorded motif can be replayed step by step, and the cards in play. Everything that grows with the project is folded to one line.
+-->
+<style>
+/* The styles of the page. The values are those of the design contract, .p8/contracts/design/board.html. */
+:root {
+  --bg: #f6f6f3; --panel: #ffffff; --ink: #1c1d1f; --soft: #5d6066; --line: #cfd1d4;
+  --open: #e4e5e7; --open-ink: #33363b; --doing: #f6d98a; --doing-ink: #4a3600;
+  --done: #b9e3c2; --done-ink: #0d3f1c; --none: #ffffff; --bad: #b3261e; --good: #1b6e33; --pick: #2456c7; --by: #b8560f; --parked: #dddaea; --parked-ink: #2f2a4a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131416; --panel: #1d1f22; --ink: #e9eaec; --soft: #a2a6ad; --line: #3a3d42;
+    --open: #34373c; --open-ink: #e3e4e6; --doing: #6b5210; --doing-ink: #ffeebd;
+    --done: #1f5230; --done-ink: #d5f3dc; --none: #1d1f22; --bad: #ff8a80; --good: #7ddc97; --pick: #8fb0ff; --by: #ffab6b; --parked: #3a3550; --parked-ink: #e2def5;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header, main { max-width: 1500px; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 16px; }
+h1 { font-size: 1.4rem; margin: 0; }
+h2 { font-size: 1.05rem; margin: 0 0 10px; }
+h3 { font-size: 0.95rem; margin: 14px 0 6px; }
+p { margin: 0 0 8px; }
+.soft { color: var(--soft); }
+.small { font-size: 0.85rem; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin: 14px 0; }
+.top { display: grid; gap: 14px; grid-template-columns: 1fr; }
+.top section { margin: 0; }
+@media (min-width: 1000px) { .top { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; } }
+#drawing svg { display: block; width: 100%; height: auto; }
+svg text { fill: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13px; }
+svg .name { font-weight: 600; }
+svg .tier { fill: var(--soft); font-size: 13px; text-transform: capitalize; }
+svg .box .face rect { stroke: var(--soft); stroke-width: 1.2; }
+svg .box, svg .arrow { cursor: pointer; }
+svg .box.open .face rect { fill: var(--open); } svg .box.open text { fill: var(--open-ink); }
+svg .box.doing .face rect { fill: var(--doing); } svg .box.doing text { fill: var(--doing-ink); }
+svg .box.done .face rect { fill: var(--done); } svg .box.done text { fill: var(--done-ink); }
+svg .box.none .face rect, svg .box.parked .face rect { fill: var(--none); stroke-dasharray: 4 3; }
+svg .box.none .who, svg .box.parked .who { fill: var(--soft); }
+/* Arrows are faint until a box is in play. Then its arrows out and in are drawn strong, in two colours. */
+svg .arrow .seen { stroke: var(--soft); stroke-width: 1.2; fill: none; opacity: 0.28; }
+svg .arrow .hit { stroke: transparent; stroke-width: 12; fill: none; }
+svg .arrow .head { fill: var(--soft); opacity: 0.28; }
+svg.focused .arrow .seen, svg.focused .arrow .head { opacity: 0.07; }
+/* A box out of play fades over an opaque back, so no arrow shows through it. */
+svg .box rect.back { fill: var(--panel); stroke: none; }
+svg.focused .box .face { opacity: 0.45; }
+svg.focused .box.picked .face, svg.focused .box.uses .face, svg.focused .box.usedby .face { opacity: 1; }
+svg .arrow.uses .seen, svg .arrow.usedby .seen { stroke-width: 2.4; opacity: 1; }
+svg .arrow.uses .head, svg .arrow.usedby .head { opacity: 1; }
+svg .arrow.uses .seen { stroke: var(--pick); } svg .arrow.uses .head { fill: var(--pick); }
+svg .arrow.usedby .seen { stroke: var(--by); } svg .arrow.usedby .head { fill: var(--by); }
+svg .box.picked .face rect { stroke: var(--ink); stroke-width: 3; stroke-dasharray: none; }
+svg .box.uses .face rect { stroke: var(--pick); stroke-width: 3; stroke-dasharray: none; }
+svg .box.usedby .face rect { stroke: var(--by); stroke-width: 3; stroke-dasharray: none; }
+svg a:focus { outline: none; } svg a:focus-visible .face rect { stroke: var(--ink); stroke-width: 3; }
+.swatch { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 5px; background: var(--pick); }
+.swatch.by { background: var(--by); }
+.uses-line { border-left: 3px solid var(--pick); padding-left: 8px; }
+.usedby-line { border-left: 3px solid var(--by); padding-left: 8px; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; }
+.chip { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--line); }
+.chip.open { background: var(--open); color: var(--open-ink); }
+.chip.doing { background: var(--doing); color: var(--doing-ink); }
+.chip.done { background: var(--done); color: var(--done-ink); }
+.chip.parked { background: var(--parked); color: var(--parked-ink); }
+.chip.none { border-style: dashed; color: var(--soft); }
+.chip.PASS { color: var(--good); border-color: var(--good); }
+.chip.FAIL { color: var(--bad); border-color: var(--bad); }
+.board { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 720px) {
+  .board { grid-template-columns: var(--columns); align-items: start; }
+  .cards { display: grid; gap: 0 12px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); align-items: start; }
+}
+.cap::first-letter { text-transform: uppercase; }
+.column { border: 1px solid var(--line); border-radius: 8px; padding: 10px; min-height: 70px; }
+.card { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 12px; margin-top: 8px; min-height: 48px; cursor: pointer; }
+.card:focus-visible { outline: 3px solid var(--pick); }
+.card b { display: block; margin-bottom: 4px; }
+.card { border-left: 6px solid var(--soft); }
+.card.doing { border-left-color: var(--doing); } .card.done { border-left-color: var(--done); } .card.parked { border-left-color: var(--parked); }
+.card > span, .sys > span, .hand { display: block; }
+.sys { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); }
+.cap { display: block; }
+.card [data-slot], .progress, .progress > span { display: block; }
+.progress { margin-top: 8px; }
+.bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin-bottom: 4px; }
+.bar i { display: block; height: 100%; background: var(--ink); }
+.now li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.now li:last-child { border-bottom: 0; }
+.now .facts { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 2px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.82rem; color: var(--soft); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+.scroll table { min-width: 520px; }
+ul { margin: 0; padding-left: 20px; }
+ul.plain { list-style: none; padding-left: 0; }
+li { margin: 3px 0; }
+/* A clause may hold a long address with no space in it. It breaks and never widens the page. */
+li, p, .card { overflow-wrap: anywhere; }
+code, pre { font: 0.85rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre { margin: 0; overflow-x: auto; }
+del { color: var(--soft); }
+.empty { color: var(--soft); font-style: italic; }
+/* A fold is a section, or the done cards, shut to one line that carries its count. */
+details > summary { cursor: pointer; padding: 6px 0; }
+details > summary:focus-visible { outline: 3px solid var(--pick); }
+summary h2 { display: inline; }
+details[open] > summary { margin-bottom: 8px; }
+.count { color: var(--soft); font-weight: 400; }
+#done-fold { margin-top: 12px; }
+#done-fold > summary { font-weight: 600; }
+#done { display: grid; gap: 0 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); align-items: start; }
+.more { grid-column: 1 / -1; justify-self: start; font: inherit; color: var(--ink); background: var(--panel);
+  border: 1px solid var(--soft); border-radius: 6px; padding: 8px 16px; margin-top: 12px; min-height: 44px; cursor: pointer; }
+.more:focus-visible { outline: 3px solid var(--pick); }
+/* Replay: the modules of the step in play are lit, the rest fade, and its asks are dashed lines over the arrows. */
+.replay { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 4px; }
+.replay select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--soft); border-radius: 6px; padding: 8px; margin: 4px 0; width: 100%; min-height: 44px; }
+.step-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.step-bar .more { margin-top: 6px; }
+.more:disabled { opacity: 0.4; cursor: default; }
+.step-now { border-left: 4px solid var(--pick); padding: 6px 10px; margin: 10px 0; background: var(--bg); }
+.steps { padding-left: 24px; } .steps li { cursor: pointer; } .steps li.now-step { font-weight: 600; color: var(--pick); }
+svg.replaying .box .face { opacity: 0.3; }
+svg.replaying .box.lit .face { opacity: 1; }
+svg .box.lit .face rect { stroke: var(--pick); stroke-width: 3.5; stroke-dasharray: none; }
+svg .ask { fill: none; stroke: var(--bad); stroke-width: 3; stroke-dasharray: 7 5; }
+svg .ask.granted { stroke: var(--good); }
+svg #asks .head { fill: var(--ink); opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">P8 Build</h1>
+  <p class="soft small" id="stamp"></p>
+  <p class="soft small" id="live"></p>
+</header>
+<main id="main">
+  <section>
+    <h2>Working now <span class="count" id="now-count"></span></h2>
+    <p class="soft small" id="now-age"></p>
+    <div id="now"></div>
+  </section>
+  <div class="top">
+    <section>
+      <h2>Schematic</h2>
+      <div id="drawing"></div>
+      <div class="key small" id="key"></div>
+      <div class="replay" id="replay"></div>
+    </section>
+    <section aria-live="polite">
+      <h2 id="detail-title">Details</h2>
+      <div id="detail"><p class="empty">Tap a box to see what it uses and what uses it.</p></div>
+    </section>
+  </div>
+  <section><details><summary><h2>Play an edge <span class="count" id="edges-count"></span></h2></summary><div id="edges"></div></details></section>
+  <section>
+    <h2>Board</h2>
+    <div class="board" id="board"></div>
+    <details id="done-fold"><summary id="done-count"></summary><div id="done"></div></details>
+  </section>
+  <section><h2>Last build</h2><div class="scroll" id="build"></div></section>
+  <section><details><summary><h2>Trunk builds <span class="count" id="trunk-count"></span></h2></summary><div class="scroll" id="trunk"></div></details></section>
+  <section><details><summary><h2>Agents <span class="count" id="agents-count"></span></h2></summary><div class="scroll" id="agents"></div></details></section>
+  <section><details><summary><h2>Acceptance stories <span class="count" id="stories-count"></span></h2></summary><div id="stories"></div></details></section>
+  <section><details><summary><h2>Clauses <span class="count" id="clauses-count"></span></h2></summary><div id="clauses"></div></details></section>
+  <section><details><summary><h2>Events <span class="count" id="events-count"></span></h2></summary><div class="scroll" id="events"></div></details></section>
+  <section><details><summary><h2>Settings <span class="count" id="settings-count"></span></h2></summary><pre id="settings"></pre></details></section>
+</main>
+<script src="data.js"></script>
+<script>
+"use strict";
+// Shared by every script of the page: the data, the lookups and the small helpers. Each script is inlined into
+// index.html by the site stage, and they share one scope. Text always goes in as text, never as markup.
+var D = window.P8_DATA;
+var SVG = "http://www.w3.org/2000/svg";
+function el(tag, attrs, kids) {
+  var e = document.createElement(tag);
+  for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
+  (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+  return e;
+}
+function svg(tag, attrs, kids) {
+  var e = document.createElementNS(SVG, tag);
+  for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
+  (kids || []).forEach(function (c) { if (c) e.appendChild(c); });
+  return e;
+}
+function fill(id, kids) { var e = document.getElementById(id); e.replaceChildren.apply(e, kids.filter(Boolean)); return e; }
+function empty(words) { return el("p", { class: "empty", text: words }); }
+function table(heads, rows) {
+  var numeric = heads.map(function (h) { return h.charAt(0) === "#"; });
+  var head = el("tr", {}, heads.map(function (h, i) { return el("th", numeric[i] ? { class: "num", text: h.slice(1) } : { text: h }); }));
+  var body = rows.map(function (r) {
+    return el("tr", {}, r.map(function (c, i) {
+      var td = el("td", numeric[i] ? { class: "num" } : {});
+      td.appendChild(typeof c === "object" && c !== null ? c : document.createTextNode(c === null || c === undefined ? "-" : String(c)));
+      return td;
+    }));
+  });
+  return el("table", {}, [el("thead", {}, [head]), el("tbody", {}, body)]);
+}
+function chip(word) { return el("span", { class: "chip " + word, text: STATUS[word] || word }); }
+function when(t) { return t ? new Date(t * 1000).toISOString().slice(0, 16).replace("T", " ") + " UTC" : "-"; }
+function secs(s) { return s === null || s === undefined ? "-" : (s < 120 ? s.toFixed(1) + " s" : (s / 60).toFixed(1) + " min"); }
+var STATUS = { open: "open", doing: "in progress", done: "done", parked: "parked", none: "no card" };
+
+
+// A fold says how many things it holds, in its heading, so it need not be opened to know.
+function count(id, n) { document.getElementById(id + "-count").textContent = "(" + n + ")"; }
+
+// The first few of a long list, and one control that shows the rest.
+function recent(host, items, view, limit) {
+  host.replaceChildren.apply(host, items.slice(0, limit).map(view));
+  if (items.length <= limit) return;
+  var more = el("button", { class: "more", type: "button", text: "Show all " + items.length });
+  more.addEventListener("click", function () { recent(host, items, view, items.length); });
+  host.appendChild(more);
+}
+
+var moduleById = {}, cardById = {}, clauseById = {};
+function index() {
+  D.modules.forEach(function (m) { moduleById[m.id] = m; });
+  D.cards.forEach(function (c) { cardById[c.id] = c; });
+  D.clauses.live.forEach(function (g) { g.clauses.forEach(function (c) { clauseById[c.id] = c; }); });
+}
+
+function clauseList(ids) {
+  if (!ids.length) return empty("No live clauses.");
+  return el("ul", {}, ids.map(function (id) {
+    var c = clauseById[id] || { id: id, text: "" };
+    return el("li", {}, [el("b", { text: c.id + " " }), c.text]);
+  }));
+}
+</script>
+<script>
+"use strict";
+// The schematic, drawn from the data. Rows are tiers, in the order the schematic gives them,
+// then layers from the top of the design down. A row too long for the page wraps onto more lines.
+var picked = null; // what was tapped: {kind: "box" | "arrow", key: string}
+var hover = null; // the id of the box under the pointer
+var LAYERS = ["composition", "domain", "utility", "aspect", "group"];
+function rows() {
+  var names = D.project.tiers.concat(LAYERS), byRow = {};
+  D.modules.forEach(function (m) {
+    var row = m.tier || m.layer || "other";
+    if (names.indexOf(row) < 0) names.push(row);
+    (byRow[row] = byRow[row] || []).push(m);
+  });
+  return names.filter(function (n) { return byRow[n]; }).map(function (n) { return { name: n, modules: byRow[n] }; });
+}
+
+// A module may have several cards. Its box takes the most active state among them. A parked card colours nothing.
+function cardsOf(id) { return D.cards.filter(function (c) { return c.module === id; }); }
+function moduleState(id) {
+  var cs = cardsOf(id), n = {};
+  cs.forEach(function (c) { n[c.status] = (n[c.status] || 0) + 1; });
+  var owners = cs.filter(function (c) { return c.status === "doing" && c.owner; }).map(function (c) { return c.owner; });
+  if (!cs.length) return { status: "none", words: "no card" };
+  if (n.doing) return { status: "doing", words: owners.length === 1 ? owners[0] : n.doing + " in progress" };
+  if (n.open) return { status: "open", words: n.open + " open" };
+  if (n.done) return { status: "done", words: cs.length === 1 ? "done" : n.done + " done" };
+  return { status: n.parked ? "parked" : "none", words: n.parked ? "parked" : Object.keys(n).join(", ") };
+}
+
+// What a module uses and what uses it, read off the arrows.
+function uses(id) { return D.arrows.filter(function (a) { return a.from === id; }).map(function (a) { return a.to; }); }
+function usedBy(id) { return D.arrows.filter(function (a) { return a.to === id; }).map(function (a) { return a.from; }); }
+function names(ids) { return ids.length ? ids.map(function (i) { return moduleById[i] ? moduleById[i].name : i; }).join(", ") : "nothing"; }
+// An aspect is open to every module, so an arrow to one says nothing and is not drawn.
+function drawn(ar) { return [ar.from, ar.to].every(function (i) { return moduleById[i] && moduleById[i].layer !== "aspect"; }); }
+
+var BOX = { h: 62, min: 108, max: 176, arc: 34, rowGap: 30, pad: 6 };
+function layout(width) {
+  var W = Math.max(320, width), gapX = W < 520 ? 10 : 18, at = {}, labels = [], y = 0, lineNo = 0;
+  var per = Math.max(1, Math.floor((W - 2 * BOX.pad + gapX) / (BOX.min + gapX)));
+  var widest = Math.min(per, Math.max.apply(null, rows().map(function (r) { return r.modules.length; })));
+  var boxW = Math.min(BOX.max, (W - 2 * BOX.pad - gapX * (widest - 1)) / widest);
+  rows().forEach(function (r) {
+    labels.push({ name: r.name, y: y + 14 });
+    var each = Math.ceil(r.modules.length / Math.ceil(r.modules.length / per)); // wrapped lines are kept even
+    for (var i = 0; i < r.modules.length; i += each) {
+      var some = r.modules.slice(i, i + each), x0 = (W - some.length * boxW - (some.length - 1) * gapX) / 2;
+      y += BOX.arc; // room above each line for the arrows that arc along it
+      some.forEach(function (m, k) { at[m.id] = { x: x0 + k * (boxW + gapX), y: y, w: boxW, h: BOX.h, row: lineNo }; });
+      y += BOX.h; lineNo += 1;
+    }
+    y += BOX.rowGap;
+  });
+  return { W: W, H: y - BOX.rowGap + 8, at: at, labels: labels };
+}
+
+// An arrow leaves the side of a box that faces the other box, a little towards it, so arrows fan out and do not pile up.
+function port(a, b, W) {
+  var lean = Math.max(-1, Math.min(1, (b.x - a.x) / (W / 2)));
+  return { x: a.x + a.w / 2 + lean * a.w * 0.36, y: b.row > a.row ? a.y + a.h : a.y };
+}
+function arrowPath(a, b, W) {
+  var p = port(a, b, W), q = port(b, a, W);
+  if (a.row !== b.row) {
+    var k = Math.max(24, Math.abs(q.y - p.y) / 2), s = q.y > p.y ? 1 : -1, c = { x: q.x, y: q.y - s * k };
+    return { d: "M" + p.x + " " + p.y + " C" + p.x + " " + (p.y + s * k) + " " + c.x + " " + c.y + " " + q.x + " " + q.y, tip: q, from: c };
+  }
+  // Two boxes on one line: the arrow arcs over the line, clear of any box between them.
+  var lift = Math.min(BOX.arc - 4, 12 + Math.abs(q.x - p.x) / 14), m = { x: (p.x + q.x) / 2, y: a.y - lift * 1.3 };
+  return { d: "M" + p.x + " " + a.y + " Q" + m.x + " " + m.y + " " + q.x + " " + a.y, tip: { x: q.x, y: a.y }, from: m };
+}
+
+function head(tip, from) {
+  var ang = Math.atan2(tip.y - from.y, tip.x - from.x), s = 9, w = 0.45;
+  var p1 = [tip.x - s * Math.cos(ang - w), tip.y - s * Math.sin(ang - w)], p2 = [tip.x - s * Math.cos(ang + w), tip.y - s * Math.sin(ang + w)];
+  return svg("polygon", { class: "head", points: tip.x + "," + tip.y + " " + p1.join(",") + " " + p2.join(",") });
+}
+
+function link(kind, key, label, cls, kids) {
+  var a = svg("a", { class: cls, tabindex: "0", role: "button", "aria-label": label, "data-kind": kind, "data-key": key }, kids);
+  function go(e) { e.preventDefault(); e.stopPropagation(); pick(kind, key); }
+  a.addEventListener("click", go);
+  a.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") go(e); });
+  if (kind === "box") {
+    a.addEventListener("mouseenter", function () { hover = key; mark(); });
+    a.addEventListener("mouseleave", function () { hover = null; mark(); });
+  }
+  return a;
+}
+
+// A name is never cut. It is set on one line if it fits, on two if it breaks at a space, and smaller if it must be.
+function fit(words, width) {
+  for (var size = 14; size >= 11; size -= 1) {
+    var max = Math.floor(width / (size * 0.6)), cut = words.lastIndexOf(" ", max);
+    if (words.length <= max) return { size: size, lines: [words] };
+    if (cut > 0 && words.length - cut - 1 <= max) return { size: size, lines: [words.slice(0, cut), words.slice(cut + 1)] };
+  }
+  return { size: 11, lines: [words] };
+}
+function label(words, cx, y, width, cls) {
+  var f = fit(words, width), t = svg("text", { class: cls, "text-anchor": "middle", "font-size": f.size });
+  f.lines.forEach(function (l, i) { t.appendChild(svg("tspan", { x: cx, y: y + (i - (f.lines.length - 1) / 2) * (f.size + 2), text: l })); });
+  return t;
+}
+
+function box(m, b) {
+  var st = moduleState(m.id), cx = b.x + b.w / 2, two = fit(m.name, b.w - 10).lines.length > 1 ? 1 : 0;
+  return link("box", m.id, m.name + ", " + st.words, "box " + (STATUS[st.status] ? st.status : "none"), [
+    svg("rect", { class: "back", x: b.x, y: b.y, width: b.w, height: b.h, rx: 6 }),
+    svg("g", { class: "face" }, [svg("rect", { x: b.x, y: b.y, width: b.w, height: b.h, rx: 6 }),
+      label(m.name, cx, b.y + 27 - 4 * two, b.w - 10, "name"), label(st.words, cx, b.y + 48 + 5 * two, b.w + 14, "who")])]);
+}
+
+// Arrows sit under the boxes, so a strong arrow never crosses a name. mark() puts the ones in play above the faint ones.
+function draw() {
+  var host = document.getElementById("drawing"), L = layout(host.clientWidth || 800);
+  var under = svg("g", { id: "under" }), boxes = svg("g", {});
+  var root = svg("svg", { viewBox: "0 0 " + L.W + " " + L.H, role: "group", "aria-label": "Schematic of " + D.project.name }, [under, boxes]);
+  L.labels.forEach(function (l) { root.insertBefore(svg("text", { class: "tier", x: 2, y: l.y, text: l.name }), under); });
+  D.arrows.filter(drawn).forEach(function (ar) {
+    var p = arrowPath(L.at[ar.from], L.at[ar.to], L.W);
+    under.appendChild(link("arrow", ar.from + ">" + ar.to, ar.from + " uses " + ar.to, "arrow", [
+      svg("path", { class: "seen", d: p.d }), head(p.tip, p.from), svg("path", { class: "hit", d: p.d })]));
+  });
+  D.modules.forEach(function (m) { boxes.appendChild(box(m, L.at[m.id])); });
+  root.addEventListener("click", function () { picked = null; mark(); });
+  host.replaceChildren(root);
+  mark();
+  lightReplay();
+}
+
+// The box in play is the one under the pointer, else the one tapped. Its arrows out are "uses", its arrows in are "used by".
+function mark() {
+  var arrow = !hover && picked && picked.kind === "arrow" ? picked.key.split(">") : null;
+  var me = hover || (picked && picked.kind === "box" ? picked.key : null);
+  var out = me ? uses(me) : arrow ? [arrow[1]] : [], into = me ? usedBy(me) : arrow ? [arrow[0]] : [];
+  var svgRoot = document.querySelector("#drawing svg"), under = document.getElementById("under");
+  svgRoot.classList.toggle("focused", !!(me || arrow));
+  document.querySelectorAll("#drawing a").forEach(function (a) {
+    var key = a.getAttribute("data-key"), ends = key.split(">"), isBox = a.getAttribute("data-kind") === "box";
+    var isOut = isBox ? out.indexOf(key) >= 0 : (me ? ends[0] === me : !!arrow && key === arrow.join(">"));
+    var isIn = isBox ? into.indexOf(key) >= 0 : (!!me && ends[1] === me);
+    a.classList.toggle("picked", isBox && key === me);
+    a.classList.toggle("uses", isOut);
+    a.classList.toggle("usedby", isIn && !isOut);
+    if (!isBox && (isOut || isIn)) under.appendChild(a);
+  });
+}
+</script>
+<script>
+"use strict";
+// The details of the box or the arrow that was tapped.
+function line(name, value) { return el("p", {}, [el("span", { class: "soft", text: name + ": " }), value]); }
+
+function cardLine(card) {
+  return el("li", {}, [chip(card.status), " " + card.title + " ", el("span", { class: "soft small", text: card.id + ", " + (card.owner || "nobody") +
+    (card.claimed ? ", claimed " + when(card.claimed) : "") + (card.secs !== null ? ", took " + secs(card.secs) : "") })]);
+}
+
+function boxDetail(m) {
+  var cards = cardsOf(m.id), runs = m.test_runs || {}, kids = [];
+  kids.push(line("Module", m.id + " (" + m.layer + (m.tier ? ", tier " + m.tier : "") + ")"));
+  kids.push(el("p", { class: "uses-line" }, [el("span", { class: "soft", text: "Uses: " }), names(uses(m.id))]));
+  kids.push(el("p", { class: "usedby-line" }, [el("span", { class: "soft", text: "Used by: " }), names(usedBy(m.id))]));
+  kids.push(el("h3", { text: "Cards" }));
+  kids.push(cards.length ? el("ul", { class: "plain" }, cards.map(cardLine)) : empty("None. This module belongs to the design stage."));
+  kids.push(el("h3", { text: "Clauses" }), clauseList(m.clauses));
+  kids.push(el("h3", { text: "Tests" }));
+  kids.push(line("Recorded runs", runs.runs ? runs.runs + ", last " + (runs.last_rc === 0 ? "passed" : "failed") + " in " + secs(runs.last_secs) : "none"));
+  return { title: m.name, kids: kids };
+}
+
+function arrowDetail(key) {
+  var ids = key.split(">"), a = moduleById[ids[0]], b = moduleById[ids[1]];
+  return { title: a.name + " uses " + b.name, kids: [
+    el("p", { text: a.name + " may import the interface of " + b.name + " and nothing behind it." }),
+    line("From", a.id + " (" + a.layer + ")"), line("To", b.id + " (" + b.layer + ")"),
+    el("h3", { text: "The contract of " + b.name + (b.prefix ? " (" + b.prefix + ")" : "") }), clauseList(b.clauses)] };
+}
+
+function pick(kind, key) {
+  picked = { kind: kind, key: key };
+  var d = kind === "box" ? boxDetail(moduleById[key]) : arrowDetail(key);
+  document.getElementById("detail-title").textContent = d.title;
+  fill("detail", d.kids);
+  mark();
+}
+</script>
+<script>
+"use strict";
+// The board: the cards of the project, each with what the schematic says about it.
+function fact(name, value) { return el("span", { "data-fact": name }, [el("span", { class: "soft", text: name + ": " }), value]); }
+function cardView(c) {
+  var m = moduleById[c.module], surface = c.surface && c.surface.length ? c.surface : [c.module];
+  var b = el("button", { class: "card " + (STATUS[c.status] ? c.status : "none"), type: "button", "data-card": c.id }, [
+    el("b", { text: c.title }),
+    el("span", { class: "small" }, [chip(c.status), el("span", { class: "soft", text: " " + c.id + ", " + (c.owner || "nobody") })]),
+    el("span", { "data-slot": c.id }),
+    c.done ? el("span", { class: "small" }, [el("span", { class: "soft", text: "Closed: " }), when(c.done) + (c.secs !== null ? ", took " + secs(c.secs) : "")]) : null,
+    el("span", { class: "sys small" }, [
+      fact("Module", m ? m.name + ", " + m.layer + (m.tier ? ", tier " + m.tier : "") : c.module + ", not drawn in the schematic"),
+      fact("Uses", names(uses(c.module))), fact("Used by", names(usedBy(c.module))), fact("Surface", names(surface))])]);
+  b.addEventListener("click", function () {
+    pick("box", c.module);
+    document.getElementById("detail-title").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  return b;
+}
+
+// The cards in play are shown in full, a column for each status: open, in progress, then any other the data holds.
+// A column with more cards is given more of the width, so four cards in progress sit side by side on a wide page.
+function board() {
+  var columns = ["open", "doing"], shown = [];
+  D.cards.forEach(function (c) { if (c.status !== "done" && columns.indexOf(c.status) < 0) columns.push(c.status); });
+  var host = fill("board", columns.map(function (status) {
+    var mine = D.cards.filter(function (c) { return c.status === status; });
+    shown.push("minmax(160px, " + Math.max(1, Math.min(4, mine.length)) + "fr)");
+    var title = (STATUS[status] || status) + " (" + mine.length + ")";
+    return el("div", { class: "column", "data-status": status }, [el("b", { class: "cap", text: title }), el("div", { class: "cards" }, mine.map(cardView))]);
+  }));
+  host.style.setProperty("--columns", shown.join(" "));
+  doneCards();
+}
+
+// Done cards only ever grow in number, so they are folded into one line with their count.
+// Opened, the fold shows the ten closed last, newest first, and one control that shows them all.
+var DONE_SHOWN = 10;
+function doneCards() {
+  var done = D.cards.filter(function (c) { return c.status === "done"; });
+  done.sort(function (a, b) { return (b.done || 0) - (a.done || 0); });
+  document.getElementById("done-count").textContent = done.length + " done";
+  if (done.length) recent(document.getElementById("done"), done, cardView, DONE_SHOWN);
+  else fill("done", [empty("No card is done yet.")]);
+}
+</script>
+<script>
+"use strict";
+// Live progress. Agents flash where they are onto the signal branch, one small file each.
+// Served from <owner>.github.io/<repo>/ the page reads the files of the agents the data names, the ones that had
+// flashed when it was built, from the same repository every 30 seconds. It asks for no file that may not be there.
+// ?signal=<base url> points it elsewhere. Opened from disk it asks for nothing and shows the progress the build knew.
+var flashes = {}; // card id -> the latest flash for it: {t, agent, card, step, of, note}
+var live = { base: null, tried: false, at: null, heard: 0 };
+
+function signalBase() {
+  if (!/^https?:$/.test(location.protocol) || !D.signal) return null;
+  var asked = new URLSearchParams(location.search).get("signal");
+  if (asked) return asked.replace(/\/+$/, "");
+  var host = /^([^.]+)\.github\.io$/.exec(location.hostname), repo = location.pathname.split("/")[1];
+  return host && repo ? "https://raw.githubusercontent.com/" + host[1] + "/" + repo + "/" + D.signal.branch : null;
+}
+
+function ago(t) {
+  var s = Math.max(0, Date.now() / 1000 - t);
+  return s < 60 ? "just now" : s < 5400 ? Math.round(s / 60) + " min ago" : s < 172800 ? Math.round(s / 3600) + " h ago" : Math.round(s / 86400) + " days ago";
+}
+
+// A flash is shown on a card in progress, and on a card the build saw waiting if the flash is newer than the build.
+function shows(c) {
+  var f = flashes[c.id];
+  return !!f && (c.status === "doing" || (c.status !== "done" && f.t * 1000 > Date.parse(D.generated)));
+}
+function progressView(c) {
+  var f = flashes[c.id], of = Math.max(1, Number(f.of) || 1), step = Math.max(0, Math.min(of, Number(f.step) || 0));
+  var bar = el("span", { class: "bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(of), "aria-valuenow": String(step) },
+    [el("i", { style: "width:" + (100 * step / of) + "%" })]);
+  return el("span", { class: "progress" }, [bar,
+    el("span", { class: "small" }, [el("b", { text: "Step " + step + " of " + of }), f.note ? " " + f.note : ""]),
+    el("span", { class: "soft small", text: (f.agent || c.owner || "someone") + " flashed " + ago(f.t) })]);
+}
+// How long a card in progress has been held, counted from its claim to now.
+function inHand(c) {
+  if (c.status !== "doing" || !c.claimed) return null;
+  var min = Math.max(0, Math.round((Date.now() / 1000 - c.claimed) / 60));
+  return el("span", { class: "small hand" }, [el("span", { class: "soft", text: "In hand: " }), min < 120 ? min + " min" : Math.floor(min / 60) + " h " + (min % 60) + " min"]);
+}
+function following() { return !!live.base && D.signal.agents.length > 0; }
+function refresh() {
+  document.querySelectorAll("[data-slot]").forEach(function (slot) {
+    var c = cardById[slot.getAttribute("data-slot")];
+    slot.replaceChildren.apply(slot, [inHand(c), shows(c) ? progressView(c) : null].filter(Boolean));
+  });
+  var clock = live.at ? new Date(live.at).toTimeString().slice(0, 8) : null;
+  var words = !live.base ? "Progress is as of that build too. Served from its site, this page follows progress live."
+    : !following() ? "No agent had flashed when this was built, so progress is as of that build too."
+    : clock ? "Progress is live: last read at " + clock + " from " + live.heard + " of " + D.signal.agents.length + " agents, and read again every 30 seconds."
+    : live.tried ? "Progress could not be read from the signal, so it is as of that build too. Trying again every 30 seconds."
+    : "Progress is live: reading now.";
+  if (now.state) words = "The cards, who holds them and their progress are live, from the state of the board. The rest of this page is as of that build.";
+  else if (following()) words += " Everything else on this page is as of that build.";
+  document.getElementById("live").textContent = words;
+}
+
+function hear(agent) {
+  var url = live.base + "/" + encodeURIComponent(D.signal.project) + "/" + encodeURIComponent(agent) + ".json";
+  return fetch(url, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+}
+// A fetch that fails changes nothing: the card keeps the last flash the page has.
+function poll() {
+  Promise.all(D.signal.agents.map(hear)).then(function (heard) {
+    var good = heard.filter(function (f) { return f && typeof f.t === "number" && typeof f.card === "string"; });
+    good.forEach(function (f) { if (cardById[f.card] && (!flashes[f.card] || f.t >= flashes[f.card].t)) flashes[f.card] = f; });
+    live.tried = true;
+    if (good.length) { live.at = Date.now(); live.heard = good.length; }
+    refresh();
+  });
+}
+function follow() {
+  D.cards.forEach(function (c) { if (c.progress) flashes[c.id] = c.progress; });
+  live.base = signalBase();
+  refresh();
+  if (!following()) return;
+  poll();
+  setInterval(poll, 30000);
+}
+</script>
+<script>
+"use strict";
+// Working now: the first thing the page shows. Each active agent, its card, the minutes it has had the card in
+// hand and its latest step, under one plain line that says where this comes from and how old it is.
+// The tool writes the whole live state of the board to <project>/state.json on the board branch with every event.
+// Served from <owner>.github.io/<repo>/ the page reads that file from the same repository every 30 seconds, and
+// ?state=<url> points it at another copy. It asks only when the data says the file was there at the build. When the file cannot be read, and always when the page is opened from
+// disk, the page shows what the build knew and says so.
+var now = { url: null, state: null, tried: false };
+var ACTIVE = { working: "working", blocked: "blocked" };
+
+function stateUrl() {
+  if (!/^https?:$/.test(location.protocol)) return null;
+  var asked = new URLSearchParams(location.search).get("state");
+  if (asked) return asked;
+  var host = /^([^.]+)\.github\.io$/.exec(location.hostname), repo = location.pathname.split("/")[1], st = D.state;
+  if (!host || !repo || !st || !st.written) return null;
+  return "https://raw.githubusercontent.com/" + host[1] + "/" + repo + "/" + st.branch + "/" + encodeURIComponent(st.project) + "/state.json";
+}
+
+// What the build knew: every card in progress with its owner, and the last progress recorded for it.
+function snapshotAgents() {
+  return D.cards.filter(function (c) { return c.status === "doing"; }).map(function (c) {
+    var f = flashes[c.id] || {};
+    return { agent: c.owner, card: c.id, state: "working", claimed: c.claimed, step: f.step, of: f.of, note: f.note || f.doing, signed: f.t };
+  });
+}
+function liveAgents(s) {
+  return s.agents.map(function (a) {
+    var signed = typeof a.last_sign_minutes_ago === "number" ? s.written - a.last_sign_minutes_ago * 60 : null;
+    return { agent: a.agent, card: a.card, state: a.state, reason: a.reason, claimed: a.claimed, step: a.step, of: a.of, note: a.note || a.doing, signed: signed };
+  });
+}
+
+function minutes(t) {
+  var min = Math.max(0, Math.round((Date.now() / 1000 - t) / 60));
+  return min < 120 ? min + " min" : Math.floor(min / 60) + " h " + (min % 60) + " min";
+}
+function agentLine(a) {
+  var card = cardById[a.card], stepped = typeof a.step === "number";
+  var step = (stepped ? "step " + a.step + " of " + a.of + (a.note ? ", " + a.note : "") : "no step flashed yet") + (a.signed ? (stepped ? ", " : ", last sign ") + ago(a.signed) : "");
+  return el("li", { "data-working": a.agent || "" }, [el("b", { text: (a.agent || "Someone") + " " }), el("span", { class: "chip " + (a.state === "blocked" ? "FAIL" : "doing"), text: a.state }), " ",
+    card ? el("span", { text: card.title + " " }) : null, el("span", { class: card ? "soft small" : "", text: a.card }),
+    el("span", { class: "small facts" }, [a.claimed ? fact("In hand", minutes(a.claimed)) : null, fact("Latest", step),
+      a.state === "blocked" && a.reason ? fact("Blocked", a.reason) : null])]);
+}
+
+function ageLine() {
+  var built = "the last build knew, at " + D.generated.replace("T", " ").replace("Z", " UTC") + " (" + ago(Date.parse(D.generated) / 1000) + ")";
+  if (now.state) return "Live from the board: written " + ago(now.state.written) + ", at " + when(now.state.written) + ". Read again every 30 seconds.";
+  if (!now.url) return "Not live. This is what " + built + ". Served from its site, this page reads the board live.";
+  if (now.tried) return "Not live. The board's state could not be read, so this is what " + built + ". Trying again every 30 seconds.";
+  return "Reading the board. Until it answers this is what " + built + ".";
+}
+
+function workingNow() {
+  var all = now.state ? liveAgents(now.state) : snapshotAgents();
+  var active = all.filter(function (a) { return ACTIVE[a.state]; }), silent = all.filter(function (a) { return a.state === "silent"; });
+  document.getElementById("now-count").textContent = "(" + active.length + ")";
+  document.getElementById("now-age").textContent = ageLine();
+  fill("now", [active.length ? el("ul", { class: "plain now" }, active.map(agentLine)) : empty("Nobody is working now."),
+    silent.length ? el("p", { class: "soft small", id: "now-silent", text: "Holding a card with no sign of work: " +
+      silent.map(function (a) { return a.agent + " on " + a.card + (a.signed ? ", last sign " + ago(a.signed) : ""); }).join("; ") + "." }) : null]);
+}
+
+// The live state replaces the build's snapshot of who holds which card. A card the build never saw is added.
+function takeState(s) {
+  var before = JSON.stringify(D.cards.map(function (c) { return [c.id, c.status, c.owner]; }));
+  s.agents.forEach(function (a) {
+    var c = cardById[a.card];
+    if (!c && moduleById[a.module]) {
+      c = { id: a.card, module: a.module, title: a.card, box: [], surface: a.surface || [a.module], claimed: null, done: null, secs: null, commits: 0, progress: null };
+      D.cards.push(c); cardById[c.id] = c;
+    }
+    if (!c) return;
+    c.status = a.state === "finished" ? "done" : "doing"; c.owner = a.agent; c.claimed = a.claimed || c.claimed;
+    if (typeof a.step === "number" && a.state !== "finished") flashes[c.id] = { t: s.written - (a.last_sign_minutes_ago || 0) * 60, agent: a.agent, card: c.id, step: a.step, of: a.of, note: a.note || a.doing };
+  });
+  (s.open_cards || s.open_unheld || []).forEach(function (id) { if (cardById[id]) { cardById[id].status = "open"; cardById[id].owner = null; } });
+  if (before !== JSON.stringify(D.cards.map(function (c) { return [c.id, c.status, c.owner]; }))) { board(); draw(); }
+}
+
+// A read that fails changes nothing: the page keeps the last state it has, and its age keeps counting.
+function readState() {
+  fetch(now.url, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (s) {
+    now.tried = true;
+    if (s && Array.isArray(s.agents) && typeof s.written === "number") { now.state = s; takeState(s); }
+    workingNow(); refresh();
+  });
+}
+function watch() {
+  now.url = stateUrl();
+  workingNow();
+  if (now.url) readState();
+  setInterval(now.url ? readState : workingNow, 30000);
+}
+</script>
+<script>
+"use strict";
+// The sections under the board: tables and lists. Each one that grows with the project is a fold with its count.
+function build() {
+  var st = D.build.stages;
+  if (!st.length) return fill("build", [empty("This site was written on its own, not as part of a build. Run p8b build to see the stages here.")]);
+  var rows = st.map(function (s) { return [s.name, chip(s.result), s.seconds.toFixed(2), s.gates ? "gates" : "reports", s.summary]; });
+  var bad = st.filter(function (s) { return s.detail.length; }).map(function (s) {
+    return el("div", {}, [el("h3", { text: s.name }), el("pre", { text: s.detail.join("\n") })]);
+  });
+  fill("build", [table(["Stage", "Result", "#Seconds", "Role", "Summary"], rows)].concat(bad));
+}
+
+// One build covers every merge since the last clean trunk. Merges per break is read off the recorded builds.
+function trunk() {
+  var t = D.trunk, kids = [];
+  count("trunk", t ? t.builds.length : 0);
+  if (!t) return fill("trunk", [empty("This data has no trunk builds.")]);
+  function culprit(b) { return b.first_bad ? b.first_bad.slice(0, 8) + " " + (b.subject || "") : "-"; }
+  if (t.last) {
+    var l = t.last;
+    kids.push(el("p", {}, [el("span", { class: "soft", text: "This build: " }), chip(l.broke ? "FAIL" : "PASS"),
+      " commit " + l.commit.slice(0, 8) + ", " + (l.covered === null ? "merges not counted, no p8-good to count from" : l.covered + " merges since the last clean trunk")]));
+    if (l.first_bad) kids.push(el("p", {}, [el("span", { class: "soft", text: "Broken by: " }),
+      culprit(l) + ". Card: " + (l.card || "none, the design stage") + ". Agent: " + (l.agent || "none") + "."]));
+  }
+  if (t.builds.length) {
+    kids.push(el("p", { text: t.builds.length + " recorded builds covered " + t.merges + " merges and broke " + t.breaks + " times" +
+      (t.breaks ? ": " + (t.merges / t.breaks).toFixed(1) + " merges per break." : ".") }));
+    kids.push(table(["When", "Commit", "Result", "#Merges covered", "Broken by", "Card", "Agent"], t.builds.slice().reverse().map(function (b) {
+      return [when(b.t), b.commit.slice(0, 8), chip(b.broke ? "FAIL" : "PASS"), b.covered, culprit(b), b.card, b.agent]; })));
+  } else kids.push(empty("No trunk build has been recorded on the p8-builds branch yet."));
+  fill("trunk", kids);
+}
+
+function agents() {
+  var rows = D.agents.map(function (a) { return [a.agent, a.trunk_commits, a.claims, a.closed, a.test_runs, when(a.last_seen)]; });
+  count("agents", rows.length);
+  fill("agents", [table(["Agent", "#Commits on trunk", "#Claims", "#Closed", "#Test runs", "Last seen on the board"], rows)]);
+}
+
+// What was said on the board, counted by kind. The messages themselves are in Git.
+function events() {
+  var kinds = Object.keys(D.events.by_kind).map(function (k) { return [k, D.events.by_kind[k]]; });
+  kinds.sort(function (a, b) { return b[1] - a[1]; });
+  count("events", D.events.count);
+  fill("events", [kinds.length ? table(["Kind", "#Messages"], kinds) : empty("Nothing has been said on the board yet.")]);
+}
+
+// A setting is a leaf of the settings: a group of settings is not counted, each value in it is.
+function leaves(v) {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return 1;
+  return Object.keys(v).reduce(function (n, k) { return n + leaves(v[k]); }, 0);
+}
+function settings() {
+  count("settings", leaves(D.settings || {}));
+  document.getElementById("settings").textContent = JSON.stringify(D.settings, null, 2);
+}
+
+function clauses() {
+  var c = D.clauses, n = 0;
+  c.live.forEach(function (g) { n += g.clauses.length; });
+  count("stories", c.stories.length);
+  count("clauses", n);
+  fill("stories", [c.stories.length ? clauseList(c.stories.map(function (s) { return s.id; })) : empty("No acceptance story has been written yet.")]);
+  var groups = c.live.map(function (g) {
+    var owner = g.module && moduleById[g.module] ? ": " + moduleById[g.module].name : "";
+    return el("div", {}, [el("h3", { text: g.prefix + owner }), clauseList(g.clauses.map(function (x) { return x.id; }))]);
+  });
+  var dead = c.superseded.length ? el("div", {}, [el("h3", { text: "Superseded" }), el("ul", {}, c.superseded.map(function (x) {
+    return el("li", {}, [el("del", { text: x.id + " " + x.text })]); }))]) : null;
+  fill("clauses", groups.length || dead ? groups.concat([dead]) : [empty("No clauses yet.")]);
+}
+</script>
+<script>
+"use strict";
+// Replay: choose a motif and one of its instances, and step through it on the schematic. Each step lights the
+// modules it names and draws the asks it names, and says its time, its agent and what it meant. Every word of what
+// it meant is written by the build from the board's record; this script only shows it.
+var replay = { motif: null, instance: null, at: 0 };
+
+function motifs() { return D.motifs || []; }
+function motifById(id) { return motifs().filter(function (m) { return m.id === id; })[0] || null; }
+function stepNow() { return replay.instance ? replay.instance.steps[replay.at] : null; }
+function stamp(t) { return new Date(t * 1000).toISOString().slice(0, 19).replace("T", " ") + " UTC"; }
+
+function option(value, words, chosen) {
+  var o = el("option", { value: value, text: words });
+  if (chosen) o.setAttribute("selected", "selected");
+  return o;
+}
+
+// The instances of a motif, newest first, so the latest one is where a person starts.
+function instanceChoices(m) {
+  return m.instances.slice().reverse().map(function (i) {
+    return option(i.id, stamp(i.from).slice(0, 16) + " · " + i.title, replay.instance && replay.instance.id === i.id);
+  });
+}
+
+function chooseMotif(id) {
+  replay.motif = motifById(id);
+  var all = replay.motif ? replay.motif.instances : [];
+  replay.instance = all.length ? all[all.length - 1] : null;
+  replay.at = 0;
+  showReplay();
+}
+
+function chooseInstance(id) {
+  replay.instance = replay.motif.instances.filter(function (i) { return i.id === id; })[0] || null;
+  replay.at = 0;
+  showReplay();
+}
+
+function go(by) {
+  if (!replay.instance) return;
+  replay.at = Math.max(0, Math.min(replay.instance.steps.length - 1, replay.at + by));
+  showReplay();
+}
+
+function button(words, label, by, off) {
+  var b = el("button", { type: "button", class: "more step-button", "aria-label": label, text: words });
+  if (off) b.setAttribute("disabled", "disabled");
+  b.addEventListener("click", function () { go(by); });
+  return b;
+}
+
+function stepList(i) {
+  return el("ol", { class: "steps small" }, i.steps.map(function (s, n) {
+    var li = el("li", { class: n === replay.at ? "now-step" : "" }, [el("b", { text: s.act }), " " + stamp(s.t).slice(11) + " " + (s.agent || "")]);
+    li.addEventListener("click", function () { replay.at = n; showReplay(); });
+    return li;
+  }));
+}
+
+function showReplay() {
+  var host = document.getElementById("replay"), all = motifs();
+  if (!all.length) { fill("replay", [empty("This data holds no motifs. Rebuild the site with a newer p8b.")]); return; }
+  var pickMotif = el("select", { id: "replay-motif", "aria-label": "Motif" }, all.map(function (m) {
+    return option(m.id, m.name + " (" + m.instances.length + ")", replay.motif && replay.motif.id === m.id);
+  }));
+  pickMotif.addEventListener("change", function () { chooseMotif(pickMotif.value); });
+  var kids = [el("h3", { text: "Replay a motif" }), pickMotif];
+  if (replay.motif && !replay.instance) kids.push(empty("The board's record holds no instance of this motif."));
+  if (replay.instance) kids = kids.concat(instanceView(replay.instance));
+  host.replaceChildren.apply(host, kids);
+  lightReplay();
+}
+
+function instanceView(i) {
+  var pick = el("select", { id: "replay-instance", "aria-label": "Instance" }, instanceChoices(replay.motif));
+  pick.addEventListener("change", function () { chooseInstance(pick.value); });
+  var s = stepNow(), last = i.steps.length - 1;
+  return [pick,
+    el("div", { class: "step-bar" }, [button("Back", "Step back", -1, replay.at === 0),
+      el("span", { id: "replay-count", text: "Step " + (replay.at + 1) + " of " + i.steps.length }),
+      button("Next", "Next step", 1, replay.at === last)]),
+    el("div", { class: "step-now", id: "replay-step", "aria-live": "polite" }, [
+      el("p", {}, [el("b", { text: stamp(s.t) }), el("span", { class: "soft", text: " · " + (s.agent || "nobody") + " · " + s.act })]),
+      el("p", { text: s.says })]),
+    stepList(i)];
+}
+
+// Light the step in play on the drawing: its modules, and its asks as dashed lines over the arrows.
+function lightReplay() {
+  var root = document.querySelector("#drawing svg"), s = stepNow();
+  if (!root) return;
+  var old = document.getElementById("asks");
+  if (old) old.remove();
+  root.classList.toggle("replaying", !!s);
+  document.querySelectorAll("#drawing a[data-kind=box]").forEach(function (a) {
+    a.classList.toggle("lit", !!s && s.nodes.indexOf(a.getAttribute("data-key")) >= 0);
+  });
+  if (!s || !s.asks.length) return;
+  var L = layout(document.getElementById("drawing").clientWidth || 800), g = svg("g", { id: "asks" });
+  s.asks.forEach(function (k) {
+    if (!L.at[k.from] || !L.at[k.to]) return;
+    var p = arrowPath(L.at[k.from], L.at[k.to], L.W);
+    g.appendChild(svg("path", { class: "ask " + s.act.replace(/ /g, "-"), d: p.d }));
+    g.appendChild(head(p.tip, p.from));
+  });
+  root.appendChild(g);
+}
+
+function startReplay() {
+  var all = motifs();
+  if (all.length) chooseMotif(all[0].id); else showReplay();
+}
+</script>
+<script>
+"use strict";
+// Play an edge: choose an edge of the schematic and see what crosses it. An edge that names a global type shows the
+// type and plays sample values of it, one at a time. The build generates the samples from the type's definition;
+// this script only shows them.
+var played = { edge: null, sample: 0 };
+
+function edgeWords(e) { return e.from + " " + (e.carries ? "hands " + e.carries + " to" : (e.does || "reaches")) + " " + e.to; }
+
+function typeView(t) {
+  if (!t.definition) {
+    return [empty("The types module defines no " + t.name + " the build can read yet, so there are no sample values to play.")];
+  }
+  var kids = [el("pre", { text: JSON.stringify(t.definition, null, 1) })];
+  if (!t.samples.length) return kids.concat([empty("The build generated no sample of " + t.name + ".")]);
+  var shown = el("pre", { id: "edge-sample", text: JSON.stringify(t.samples[played.sample % t.samples.length], null, 1) });
+  var next = el("button", { type: "button", class: "more", text: "Play the next sample (" + (played.sample % t.samples.length + 1) + " of " + t.samples.length + ")" });
+  next.addEventListener("click", function () { played.sample += 1; showEdges(); });
+  return kids.concat([next, shown]);
+}
+
+function edgeView(e) {
+  var kids = [el("p", { text: edgeWords(e) })];
+  if (e.thing) kids.push(line("Thing", e.thing.id + ", owned by " + e.thing.owner + (e.thing.about ? ": " + e.thing.about : "")));
+  kids.push(el("h3", { text: e.type ? "Global type " + e.type.name : "No global type" }));
+  return kids.concat(e.type ? typeView(e.type) : [empty("This edge names no global type, so it has nothing to play.")]);
+}
+
+function showEdges() {
+  var all = D.edges || [], typed = all.filter(function (e) { return e.type; });
+  count("edges", all.length);
+  if (!all.length) { fill("edges", [empty("The schematic draws no edges yet.")]); return; }
+  var list = el("ul", { class: "plain" }, all.map(function (e, n) {
+    var b = el("button", { type: "button", class: "card" + (played.edge === n ? " doing" : ""), text: edgeWords(e) });
+    b.addEventListener("click", function () { played = { edge: n, sample: 0 }; showEdges(); });
+    return el("li", {}, [b]);
+  }));
+  var kids = [typed.length ? null : empty("No edge names a global type yet."), list];
+  if (played.edge !== null && all[played.edge]) kids = kids.concat(edgeView(all[played.edge]));
+  fill("edges", kids);
+}
+</script>
+<script>
+"use strict";
+// The page starts here, once every other script has been read.
+function start() {
+  index();
+  document.title = D.project.name + " · P8 Build";
+  document.getElementById("title").textContent = D.project.name;
+  document.getElementById("stamp").textContent = "Data built " + D.generated.replace("T", " ").replace("Z", " UTC") + " from commit " + (D.commit || "unknown") +
+    (D.project.status ? ". Schematic: " + D.project.status + "." : ".");
+  fill("key", ["open", "doing", "done"].map(chip).concat([el("span", { class: "soft", text: "Dashed: no card, or parked." }),
+    el("span", {}, [el("i", { class: "swatch" }), "uses"]), el("span", {}, [el("i", { class: "swatch by" }), "used by"]),
+    el("span", { class: "soft", text: "An arrow means: may import the interface of. Aspects are open to every module and have no arrows." })]));
+  draw(); board(); build(); trunk(); agents(); clauses(); events(); settings(); startReplay(); showEdges(); follow(); watch();
+  var timer = null;
+  var drawnAt = window.innerWidth; // a phone fires resize when its bars hide; only a new width needs a new drawing
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === drawnAt) return;
+    drawnAt = window.innerWidth; clearTimeout(timer); timer = setTimeout(draw, 120);
+  });
+}
+
+if (D) start();
+else fill("main", [el("section", {}, [el("p", { text: "No data. This page reads data.js from its own folder. Run p8b site, or p8b build, to write it." })])]);
+</script>
+</body>
+</html>
