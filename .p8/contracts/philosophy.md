@@ -4,7 +4,7 @@ Status: Signed off by the supervisor on 2026-12-12. Every tension in the first d
 
 This file says what P8 Build believes and what it refuses. An agent decides from it when no clause answers. Every statement cites the clause, decision, skill or rule it was taken from. Nothing here is new. A statement with no source is a defect in this file.
 
-Sources are written as: a clause id (`BLD-1`), `README` for the bold paragraphs of the README, `Decision: No patterns` for the decision of that title in Git, `skills/<file>` for a skill, and `R<n>` for a rule in `.p8/rules.json`.
+Sources are written as: a clause id (`BLD-1`), `README` for the project overview, `Decision: No patterns` for the decision of that title in Git, `skills/<file>` for a skill, and `R<n>` for a rule in `.p8/rules.json`.
 
 ## First
 
@@ -33,7 +33,7 @@ Done means the thing the user cares about has been seen to work in the real worl
 19. Code quality comes before features. With less time, ship less and ship it clean. [QLT-3, skills/code-quality.md]
 20. Each surface has a cap on gating tests, and each gating test names a live clause. [TST-2, CHK-35, skills/testing.md]
 21. A choice that teams will differ on is a setting with a default and a closed set of values. The tool enforces it. If a skill and a setting disagree, the setting wins. [SET-1, STORY-4, skills/working-in-a-box.md]
-22. The process needs only Git. The system depends on Git features freely and on no host feature, with a static read-only page as the one exception. [ADR-3, DOC-1, README]
+22. Use Git wherever it can do the job. P8 extends the workflow around Git with ownership, coordination, verification and publication rules. Reuse Git commands, plumbing and established integrations before implementing equivalent machinery; a custom replacement must name the missing capability or demonstrate the constraint that requires it. The process remains host-independent, with a static read-only page as the one exception. [PHIL-49, ADR-3, DOC-1]
 23. The core holds no knowledge of any language. It reaches a language only through a pack. [CORE-7]
 24. Small files and small boxes are what let several agents work at once. [Decision: No patterns, QLT-4, skills/code-quality.md]
 25. A supervisor never has to ask where an agent is. Each agent flashes its step, and a flash starts no build and adds nothing to any history. [BUS-5, BUS-8, skills/working-in-a-box.md]
@@ -46,7 +46,7 @@ Done means the thing the user cares about has been seen to work in the real worl
 29. No decision files and no document that restates what Git holds. If something is not in Git or in the code and its interfaces, it is not documented. [R1, TOOL-6, skills/adr-pull-request.md]
 30. No symptom is patched without the root fix or a card for it. "The agent made a mistake" and "be more careful" are never the end of a postmortem. [PM-4, skills/working-in-a-box.md]
 31. No agent edits another agent's files, an interface it does not hold or a setting. It records a need or says it on the bus. [skills/working-in-a-box.md]
-32. No agent runs Git by hand to add, commit, push, check out, stash, reset or clean. A commit goes through the tool and is audited against the box of its card. [skills/working-in-a-box.md, P8-8]
+32. Git inspection is part of normal work. An agent does not bypass the coordinated operations that protect the shared working tree, shared index, trunk or board. Restrictions name the protected state and the guarantee; they are not a blanket ban on Git. In the current shared workspace, commits go through P8 and are audited against the card. [PHIL-49, skills/working-in-a-box.md, P8-8]
 33. No skipped test counts as a pass. [P8-3, P8-6]
 34. No dead code, no commented-out code, no speculative options and nothing a clause or decision did not ask for. [skills/code-quality.md, R17]
 35. No card that builds something a person sees or reads is claimed before the soft contracts are signed off. [skills/code-quality.md, R14]

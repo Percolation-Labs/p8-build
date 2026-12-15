@@ -101,7 +101,7 @@ New projects do not inherit that hosting automation. Set it up separately using 
 
 ## Where the shared state lives
 
-Git holds the code and the coordination history, so projects do not require a separate board service or database.
+Git holds the code and the coordination history, so projects do not require a separate board service or database. P8 uses Git wherever it can and extends the workflow around it: ownership, coordination, verification and controlled publication. Git commands and established integrations are the first choice for version-control machinery.
 
 | Record | What it holds |
 | --- | --- |

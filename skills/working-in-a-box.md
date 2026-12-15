@@ -1,6 +1,6 @@
 # Working in a box
 
-You share one working directory and one trunk with other agents. Nobody has a private copy. You decide and carry on: the default is never to wait.
+You share one working directory and one trunk with other agents. Edits live in card scratch copies until they are put into the shared directory. You decide and carry on: the default is never to wait.
 
 ## Taking a card
 
@@ -42,7 +42,9 @@ A holder that gives no sign on its card for `flow.quiet_minutes` counts as stopp
 
 - Your implementation lives in `<package>/<module>/_impl/` and exposes `build(...)` as the interface says. Dependencies and aspects (clock, log) are passed in to `build`.
 - Run only your own tests: `p8 test <module> --agent <you>`. Scratch tests go in `tests/<module>/scratch_*.py` and gate nothing.
-- Never run `git add`, `commit`, `push`, `checkout`, `stash`, `reset` or `clean` yourself. Other agents' unfinished work is in the same directory.
+- Use Git directly for inspection: `git diff`, `log`, `show`, `blame` and `status` are normal tools.
+- In the shared workspace, use P8 for operations that change the shared index, working tree, trunk or board. Direct `git add`, `commit`, `checkout`, `stash`, `reset` and `clean` bypass coordination; delivery uses `p8 pr` under the project's policy. These restrictions protect shared state, not P8's command names.
+- A card's scratch folder is not an independent Git worktree: do not assume Git commands run there are isolated from the shared repository. Normal Git operations in an independent repository do not need P8 wrappers; changes entering this project still go through its ownership and verification checks.
 - Commit with `p8 commit <card> --agent <you> -m "<spec message>" --clauses "<ids>"`, written as `adr-pull-request.md` says. It takes only the files your card put, and checks them from a clean copy of exactly what was committed.
 - Finish with `p8 done <card> --agent <you>`.
 - The board is the branch `p8-board`, shared through origin. Never check it out or commit to it: only `p8` writes it.
