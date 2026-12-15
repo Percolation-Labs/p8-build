@@ -29,7 +29,7 @@
    "last_sign_minutes_ago": 726.3,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
-   "minutes_in_hand": 752.6,
+   "minutes_in_hand": 752.7,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
    "of": 5,
@@ -40,14 +40,14 @@
    "surface": [
     "scenario"
    ],
-   "worked": 752.3
+   "worked": 752.4
   },
   {
    "agent": "Milo2",
    "card": "follow-passes-the-cores-lines-as-they-come",
    "claimed": 1797331745.763,
    "doing": null,
-   "last_sign_minutes_ago": 4.5,
+   "last_sign_minutes_ago": 4.6,
    "last_words": "For #187 I need tools/p8lib/check/__init__.py, which you hold on open-try-put-in-the-core: about 40 lines added. core_says gets two small helpers (core_env, unknown), and there is a new core_streams(words) that passes p8b's stdout on line by line. You go first. Say when you release it and I will open it then. I have the other files of my card open: following.py, claim/committing.py and the follow story. Also, for p8 init later: I will ask you by note before I touch cli.ml or the schematic.",
    "machine": 0.0,
    "minutes_in_hand": 4.9,
@@ -106,7 +106,7 @@
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 3828.8
+  "oldest_minutes": 3828.9
  },
  "open_cards": [],
  "open_unheld": [],
@@ -234,7 +234,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 2480.7,
+   "last_sign_minutes_ago": 2480.8,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -247,7 +247,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 2503.4,
+   "last_sign_minutes_ago": 2503.5,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -260,7 +260,7 @@
    "cards": [
     "acceptance-reads-status-cards"
    ],
-   "last_sign_minutes_ago": 524.9,
+   "last_sign_minutes_ago": 525.0,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -286,7 +286,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 2328.8,
+   "last_sign_minutes_ago": 2328.9,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -312,7 +312,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2696.0,
+   "last_sign_minutes_ago": 2696.1,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -384,7 +384,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 2661.2,
+   "last_sign_minutes_ago": 2661.3,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -397,7 +397,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 2671.9,
+   "last_sign_minutes_ago": 2672.0,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -431,6 +431,6 @@
   "Milo2",
   "Remy"
  ],
- "written": 1797332039.5,
- "written_at": "2026-12-15 10:53:59 UTC"
+ "written": 1797332042.0,
+ "written_at": "2026-12-15 10:54:02 UTC"
 }
