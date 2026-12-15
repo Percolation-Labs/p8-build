@@ -7,17 +7,11 @@ import json, sys, time
 from p8lib.gitio import Args, Json, PROJECT, git, now as clock, tip
 from p8lib.record import Card, Event, FOLLOW, all_cards, state_path
 from p8lib.settings import cores, setting
-from p8lib.claim.flags import flags
 from p8lib.claim.waits import Waits, installed, waits, waits_now
-from p8lib.delivery.ground import ground
 
 State = dict[str, Json]         # the state as it is written to the board and printed with --json
 
 BUILDS: tuple[str, str] = ("refs/heads/p8-builds", "refs/remotes/origin/p8-builds")  # where a trunk build is recorded
-
-MOVES: tuple[str, ...] = ("put", "commit", "taken_back", "follow", "in_place")  # the events after which the shared folder may
-# differ from what was read before them, so the state they leave reads it again. Any other event is given the read kept
-# at the same trunk commit and index, and starts no git status, ls-files or hash-object.
 
 def trunk() -> State:
     """The commit the trunk is at here, and what the last trunk build recorded for this project says, if there is one."""
@@ -38,11 +32,10 @@ def oversubscribed(working: list[str], serves: int) -> list[str]:
     return ["fault line: %d agents are working and this machine can serve %d. Every wall-clock figure is %d/%d times "
             "its processor time. Park a card or raise flow.agents." % (len(working), serves, len(working), serves)]
 
-def state(at: str | None = None, changed: dict[str, str] | None = None, added: Event | None = None, *, said: Waits) -> State:
-    """The whole state, from the board as it stands now or stood at a commit, with the files and the event of a board
-    commit that is not made yet read on top of it, and the trunk. The shared folder is read again for p8 status and for
-    an event that may have moved it, and otherwise taken as it was last read here.
-    said is what the core says of it: what waits, and every agent in its one state."""
+def state(at: str | None = None, changed: dict[str, str] | None = None, *, said: Waits) -> State:
+    """The whole state, from the board as it stands now or stood at a commit, with the files of a board commit
+    that is not made yet read on top of it, and the trunk.
+    said is what the core says of it: what waits and is at fault, and every agent in its one state."""
     now, at = clock(), at or tip()
     cards = {k: c for k, c in all_cards(at, changed).items() if c.get("status") != "parked"}
     free = [n.t for n in said.needs if n.unclaimed]
@@ -53,7 +46,7 @@ def state(at: str | None = None, changed: dict[str, str] | None = None, added: E
             "agents": said.agents, "roster": said.roster,
             "open_cards": sorted(k for k, c in cards.items() if c.get("status") == "open"), "open_unheld": said.idle,
             "needs_unclaimed": {"count": len(free), "oldest_minutes": round((now - min(free)) / 60, 1) if free else None},
-            "faults": flags(cards, said.needs, now, said.idle, ground(added is None or added.get("kind") in MOVES)) + said.no_sign + oversubscribed(working, serves), "trunk": trunk()}
+            "faults": said.faults + said.no_sign + oversubscribed(working, serves), "trunk": trunk()}
 
 def written(parent: str | None, files: dict[str, str], event: Event) -> str:
     """The state file as the board keeps it: the state the event leaves the board in, worked out from the commit the
@@ -61,7 +54,7 @@ def written(parent: str | None, files: dict[str, str], event: Event) -> str:
     here can say what waits, the installed release writes it, and without one it stays as the commit before has it."""
     said = waits(parent, files, event)
     if said:
-        return json.dumps(state(parent, files, event, said=said), sort_keys=True, indent=1) + "\n"
+        return json.dumps(state(parent, files, said=said), sort_keys=True, indent=1) + "\n"
     r = installed(["state-file"] + (["--parent", parent] if parent else []) + ["--changed"] + ["%s=%s" % f for f in files.items()], json.dumps(event))
     if r and not r.returncode:
         return r.stdout

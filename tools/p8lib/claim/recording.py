@@ -108,23 +108,6 @@ def unheard(cid: str, mine: list[Landed], said: list[Event], trunk: Trunk) -> li
     checked = max((trunk.where(c) for c in named(said, "verified", cid)), default=-1)
     return [l for l in mine if trunk.at.get(l.commit, -1) not in answered and trunk.at.get(l.commit, -1) > checked]
 
-def unheard_lines(cards: dict[str, Card]) -> list[str]:
-    """One fault line for each trunk commit of a card not done that the record holds no event of. A done card closed
-    on a verification, so only one still open can hold such a commit."""
-    found, said = landed(), events()
-    cids = sorted(k for k, c in cards.items() if c.get("status") != "done" and k in found)
-    if not cids:
-        return []
-    trunk = judged(cids, found, said)
-    out: list[str] = []
-    for cid in cids:
-        c = cards[cid]
-        then = ("Its holder verifies it so the record holds it: p8 verify --agent %s" % c.get("owner") if c.get("status") == "doing"
-                else "Claim the card and verify it so the record holds it: p8 verify --agent <you>")
-        out += ["fault line: the trunk commit %s carries Card: %s and the record holds no event of it, so it was made outside p8 "
-                "commit or by one stopped before it was recorded. %s" % (l.short, cid, then) for l in unheard(cid, found[cid], said, trunk)]
-    return out
-
 def refuse_unverified(cid: str, agent: str) -> None:
     """Refuse to close a card whose last commit on the trunk has no verification of the card at it or at a commit after
     it, so a card never closes on work nobody verified."""

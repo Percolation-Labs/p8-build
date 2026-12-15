@@ -1,11 +1,10 @@
-"""Finished files: what a commit takes from the shared folder, what a take-back leaves, and who edited in place."""
+"""Finished files: what a commit takes from the shared folder, what a take-back leaves, and what was edited in place."""
 from __future__ import annotations
 
 import shlex, sys
 
 from p8lib.gitio import Args, ZERO, git
-from p8lib.record import Card, event
-from p8lib.jurisdiction import module_of_path, owner_of
+from p8lib.record import event
 from p8lib.delivery.clearing import clear
 from p8lib.delivery.landing import hashes
 from p8lib.delivery.scratch import GONE, Open, copy_in, keep, ledger, space
@@ -63,17 +62,3 @@ def returned(card: str, paths: list[str], before: str) -> None:
             copy_in(card, p)
     keep(card, book)
     print("p8: nothing is left staged in the shared folder. The files of the commit are open in your scratch space: %s" % space(card))
-
-def in_place_lines(cards: dict[str, Card], edited: dict[str, str | None]) -> list[str]:
-    """One fault line for each module with files that differ from the last commit and were not put by their holder:
-    somebody edited them in place, so the shared folder may hold a file in the middle of an edit. edited is every
-    changed file no command of the tool wrote, with what it holds, as the shared folder was last read."""
-    doing = {k: c for k, c in cards.items() if c.get("status") == "doing"}
-    found: dict[tuple[str, str], list[str]] = {}
-    for p, now in edited.items():
-        cid, holder = owner_of(p, doing)
-        if not (cid and was_put(ledger(cid), p, now)):
-            who = "Its holder %s opens them as they stand: p8 open %s <path>." % (holder, cid) if cid else "Nobody holds it."
-            found.setdefault((module_of_path(p) or "none", who), []).append(p)
-    return ["fault line: %d files of the module %s were edited in place in the shared folder and never put: %s%s. %s" % (
-        len(ps), m, ", ".join(ps[:3]), " and %d more" % (len(ps) - 3) if len(ps) > 3 else "", who) for (m, who), ps in sorted(found.items())]

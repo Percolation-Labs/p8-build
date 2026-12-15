@@ -6,7 +6,7 @@ import json, sys, time
 from p8lib.gitio import Args, Json, blob_at, git
 from p8lib.record import Card, all_cards, card_path, record
 from p8lib.settings import raw_config
-from p8lib.jurisdiction import Hold, leased, lost_to, module_of_path, overlaps
+from p8lib.jurisdiction import Hold, leased, lost_to
 from p8lib.claim.signs import declared_step, silent_minutes
 from p8lib.claim.recording import landed
 
@@ -52,17 +52,6 @@ def take(a: Args, card: Card, sha: str | None, kind: str, modules: list[str], **
     path = card_path(a.card)
     return record(kind, _files={path: new}, card=a.card, agent=a.agent, **fields,
                   _guard=lambda t: blob_at(t, path) == sha)
-
-def fault_lines(cards: dict[str, Card], only: str | None = None) -> list[str]:
-    """One line for each file more than one card leases, or only those that touch one card. The lease decides once,
-    so only a board written apart on two devices can hold such an overlap."""
-    out: list[str] = []
-    for p, hs in sorted(overlaps(cards).items()):
-        if only is None or any(h.card == only for h in hs):
-            rest = ", ".join("%s on card %s" % (h.holder, h.card) for h in hs[1:])
-            out.append("fault line: the file %s has %d holders. %s leased it first on card %s and commits it. %s cannot commit it "
-                       "and asks with p8 need." % (p, len(hs), hs[0].holder, hs[0].card, rest))
-    return out
 
 def solely_held(a: Args, paths: list[str]) -> list[str]:
     """The files of a card's box that its commit may take: those no other card leases. Two cards work in one module

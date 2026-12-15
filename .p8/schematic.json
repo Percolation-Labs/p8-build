@@ -827,10 +827,6 @@
   ],
   [
    "tool-export",
-   "tool-delivery"
-  ],
-  [
-   "tool-export",
    "tool-settings"
   ],
   [
@@ -964,6 +960,10 @@
   [
    "tool-claim",
    "watch"
+  ],
+  [
+   "watch",
+   "contract"
   ]
  ],
  "things": [
@@ -1016,6 +1016,11 @@
    "id": "file state.json",
    "owner": "tool-export",
    "about": "<project>/state.json on p8-board: the live state a page reads, rewritten with every event"
+  },
+  {
+   "id": "file written.json",
+   "owner": "tool-delivery",
+   "about": ".git/p8/written.json: what a command of the tool last put at each path it wrote, by content, so it is no edit in place"
   },
   {
    "id": "env P8_OFFLINE",
@@ -1525,6 +1530,21 @@
    "does": "run"
   },
   {
+   "from": "watch",
+   "to": "file schematic.json",
+   "does": "read"
+  },
+  {
+   "from": "watch",
+   "to": "file written.json",
+   "does": "read"
+  },
+  {
+   "from": "watch",
+   "to": "setting testing.local_budget_secs",
+   "does": "read"
+  },
+  {
    "from": "cli",
    "to": "setting flow.quiet_minutes",
    "does": "read"
@@ -1749,27 +1769,6 @@
     "scenario"
    ],
    "accept": "A person who cuts two cards whose surfaces overlap sees the suite fail before any agent is staffed, and sees the failure named as work redone rather than as work merely delayed"
-  },
-  {
-   "id": "kept-refs-are-cleared-once-delivered",
-   "module": "tool-delivery",
-   "title": "p8 status counts the refs under refs/p8/kept, and p8 clear-kept clears those whose work is wholly on origin's trunk",
-   "surface": [
-    "tool-delivery",
-    "tool-cli",
-    "tool-export"
-   ],
-   "accept": "in a throwaway repository p8 clear-kept clears a ref whose commits origin's trunk holds exactly, and keeps and explains one with undelivered work, one that differs only in indentation and one amended after delivery (#161)"
-  },
-  {
-   "id": "the-event-types-are-split-by-group",
-   "module": "types",
-   "title": "The Event type is declared in groups, and its Python is one generated part for each group with an index that readers import",
-   "surface": [
-    "types",
-    "tool-stories"
-   ],
-   "accept": "Every generated Python file of the types has room under quality.max_file_lines for new cases, readers import p8lib.types.event as before, and the build fails on a part that is edited by hand or left over. Rebuilds generated-types-split-by-group (3160430c), lost with its clone."
   },
   {
    "id": "the-core-reads-the-shared-folder",
