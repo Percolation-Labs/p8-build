@@ -2,6 +2,8 @@
  "accept": "state.json is written by the core, byte for byte as the Python wrote it, and 0.0.18 to 0.0.21 read it; p8 status is the core's; tools/p8lib/export/state.py is gone",
  "contract": [],
  "files": [
+  ".p8/schematic.json",
+  "core/src/board/board_json.ml",
   "core/src/cli/asking.ml",
   "core/src/cli/asking.mli",
   "core/src/cli/asking_words.ml",
@@ -19,6 +21,7 @@
   "core/src/watch/watch.mli",
   "core/src/watch/watch_state.ml",
   "core/src/watch/watch_state.mli",
+  "core/test/board/test_board.ml",
   "core/test/cli/test_cli.ml",
   "core/test/watch/dune",
   "core/test/watch/test_state.ml",
