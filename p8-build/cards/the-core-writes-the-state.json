@@ -1,6 +1,9 @@
 {
  "accept": "state.json is written by the core, byte for byte as the Python wrote it, and 0.0.18 to 0.0.21 read it; p8 status is the core's; tools/p8lib/export/state.py is gone",
  "contract": [],
+ "extended": [
+  "board"
+ ],
  "files": [
   ".p8/schematic.json",
   "core/src/board/board_json.ml",
@@ -44,7 +47,8 @@
   "tool-cli",
   "tool-check",
   "tool-stories",
-  "process"
+  "process",
+  "board"
  ],
  "title": "The core writes state.json and prints p8 status, and state-file, --state-by and p8b waits go"
 }
