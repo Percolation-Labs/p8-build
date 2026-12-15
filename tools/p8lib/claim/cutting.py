@@ -4,7 +4,7 @@ from __future__ import annotations
 import json, sys
 
 from p8lib.gitio import Args, Json, PREFIX, blob_at, commit_at, git, new_commit, schematic
-from p8lib.record import Card, all_cards, write_card
+from p8lib.record import Card, all_cards, write_card, writes_here
 from p8lib.sync import sync
 from p8lib.delivery.drawing import PATH, with_card
 from p8lib.delivery.landing import landing, trunk_still
@@ -62,6 +62,7 @@ def cmd_cut(a: Args) -> None:
     refuses a module that is not drawn, and any card while the board is at 20 open cards or at flow.max_open_needs: it then names the
     batch to answer first, and p8 take, which no cap stops, still puts needs on a card. A card that was cut with a contract a card in play holds is cut all the same and is queued behind it; one that only
     shares a module with a card in play is not."""
+    writes_here()  # the drawing is committed before the card goes on the board
     surface = [m for m in a.surface.split(",") if m]
     refuse_undrawn(a, surface)
     refuse_at_cap(a.agent)

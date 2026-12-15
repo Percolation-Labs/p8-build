@@ -11,6 +11,7 @@ def test_a_tool_with_no_core_asks_the_installed_release(tmp_path):
     """IDLE-2: p8 status and the state file name the open cards that wait as p8b status judges them.
     IDLE-6: where no p8b that runs here came with the tool, p8 status is answered by the p8 installed on this machine.
     BRD-15: so is a command that writes the board, whole, and with none installed it ends with one line that says what to do and writes nothing.
+    BRD-16: such a command is handed off before it changes anything, so p8 cut cuts the card once.
     IDLE-4: the installed p8 is also found where a release puts it, when that folder is not on the PATH.
     CORE-41: who, hear, settings and clauses, which the core answers alone, are answered so too, also beside a p8b too old to know them.
     IDLE-5: an installed p8b that knows what waits answers it for such a tool, and decides no lease and no check for it."""
@@ -45,6 +46,8 @@ def test_a_tool_with_no_core_asks_the_installed_release(tmp_path):
         assert "the card orders is open and in nobody's hands" in cored("status", "--cards").stdout
         said = cored("say", "note", "--agent", "Ada", "--text", "with a release")
         assert (said.returncode, said.stderr) == (0, old) and "with a release" in p8(a, "hear", "--last", "1")  # BRD-15: the release wrote it
+        cut = cored("cut", "shelf", "--module", "store", "--title", "A shelf", "--surface", "store", "--agent", "Ada")
+        assert (cut.returncode, cut.stderr) == (0, old) and "open on the board" in cut.stdout, cut.stdout + cut.stderr  # BRD-16: handed off before it drew anything
     core, asked = os.path.join(os.path.dirname(os.path.dirname(P8)), "core", "_build", "install", "default", "bin", "p8b"), tmp_path / "asked"
     (home / ".local" / "bin" / "p8b").write_text('#!/bin/sh\necho "$1" >> "%s"\nexec "%s" "$@"\n' % (asked, core))
     os.chmod(home / ".local" / "bin" / "p8b", 0o755)

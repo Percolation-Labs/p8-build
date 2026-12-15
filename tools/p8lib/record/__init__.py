@@ -105,6 +105,12 @@ def write_words(rec: Event, files: dict[str, str], unchanged: Unchanged) -> list
             + [w for f in typed_files(files).items() for w in ("--file", "%s=%s" % f)]
             + [w for path, blob in unchanged.items() for w in ("--unchanged", "%s=%s" % (path, blob or ""))])
 
+def writes_here() -> None:
+    """Hand the whole command to the installed release before it changes anything, where no p8b here writes the board.
+    A command that changes something else before its first event asks this first."""
+    if core_says(["write", "--can"], or_installed=True) is None:
+        installed_answers(sys.argv[1:])
+
 def written(rec: Event, line: str, files: dict[str, str], unchanged: Unchanged) -> bool:
     """Put one event, written as line by the type Event, on the board with the files it changes, every card among them
     through the type Card. p8b write makes the commit, with the state file it leaves, as it makes its own. Where no

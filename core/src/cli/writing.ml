@@ -1,7 +1,7 @@
 let ( let* ) = Result.bind
 
 let usage =
-  ("write", "write --author NAME [--file PATH=BLOB]... [--unchanged PATH=BLOB]... [--worked CARD=SECONDS,...]: the board commit whose message is on stdin, with the files it changes (PATH= takes one away) and the state.json it leaves, over a tip where each --unchanged file is still that blob (PATH= for none). Exit 1 when one is not")
+  ("write", "write --author NAME [--file PATH=BLOB]... [--unchanged PATH=BLOB]... [--worked CARD=SECONDS,...]: the board commit whose message is on stdin, with the files it changes (PATH= takes one away) and the state.json it leaves, over a tip where each --unchanged file is still that blob (PATH= for none). Exit 1 when one is not. With --can, only whether this p8b writes the board")
 
 type ask = { dir : string; author : string option; files : (string * string) list; unchanged : (string * string option) list; worked : (string * float) list }
 
@@ -32,8 +32,10 @@ let answer a =
   Board.given p.repo ~edits:(List.map edit a.files) ~unchanged:a.unchanged ~follow:[ State.follower ~worked:a.worked p ]
     ~ident:(Board_obj.ident author now) ~event:(event message) message
 
-let main words =
+let main = function
+  | words when List.mem "--can" words -> 0  (* asked only whether this p8b writes the board: it does *)
+  | words -> (
   match Result.bind (parse { dir = "."; author = None; files = []; unchanged = []; worked = [] } words) answer with
   | Ok true -> 0
   | Ok false -> prerr_endline "p8b: a file the event was made from changed on the board meanwhile, so it was not written"; 1
-  | Error e -> prerr_endline ("p8b: " ^ e); 2
+  | Error e -> prerr_endline ("p8b: " ^ e); 2)
