@@ -33,7 +33,7 @@
    "module": "trunk",
    "note": "tested and ready; waiting on core/src/cli/cli.ml from Milo2 (open --wait), two lines to add",
    "of": 3,
-   "reason": "its need on core/src/cli/cli.ml is unanswered",
+   "reason": null,
    "staffed": 33.0,
    "state": "working",
    "step": 3,
@@ -51,7 +51,7 @@
    "agent": "Milo2",
    "card": "the-core-commits-and-closes",
    "machine": 2.1,
-   "minutes_ago": 1.7,
+   "minutes_ago": 1.8,
    "minutes_in_hand": 42.9,
    "staffed": 0.1,
    "state": "finished",
@@ -64,14 +64,13 @@
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 333 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, leased by Remy on card verification-in-the-core, unclaimed for 3432 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1837 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
-  "fault line: 2 needs on core/src/cli/cli.ml, in the module cli, where card verification-in-the-core (Remy) works, unclaimed for 67 minutes, past the 10 of flow.card_minutes. Asked by Remy. Take it: p8 needs --take core/src/cli/cli.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1925 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card verification-in-the-core (Remy) works, unclaimed for 1647 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card verification-in-the-core (Remy) works, unclaimed for 501 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card verification-in-the-core (Remy) works, unclaimed for 1983 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 10,
+  "count": 8,
   "oldest_minutes": 3433.0
  },
  "open_cards": [],
@@ -199,7 +198,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 2084.8,
+   "last_sign_minutes_ago": 2084.9,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -212,7 +211,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 2107.5,
+   "last_sign_minutes_ago": 2107.6,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -251,7 +250,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1932.9,
+   "last_sign_minutes_ago": 1933.0,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -277,7 +276,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2300.1,
+   "last_sign_minutes_ago": 2300.2,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -349,7 +348,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 2265.3,
+   "last_sign_minutes_ago": 2265.4,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -395,6 +394,6 @@
  "working": [
   "Remy"
  ],
- "written": 1797308286.1,
- "written_at": "2026-12-15 04:18:06 UTC"
+ "written": 1797308287.3,
+ "written_at": "2026-12-15 04:18:07 UTC"
 }
