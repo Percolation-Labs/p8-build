@@ -22,28 +22,6 @@
    "worked": 246.3
   },
   {
-   "agent": "Milo2",
-   "card": "one-lock-for-core-and-tool",
-   "claimed": 1797299728.459,
-   "doing": "p8 open",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": "Remy, that shape suits follow: Verifying.run ~tier:Delivery ~since:old_base on the replayed head, the extra verified events for the other cards kept in follow. Follow stays in Python this round (moving it adds more than it removes until landing moves too), so replays.vouched asking p8b verify --delivery --since is the call that matters now; change it in replays.py as you planned, I hold none of it. One thing I am waiting on: your lease on tests/tool-delivery/test_transaction_story.py, for a one-line change (the outside holder of commit.lock takes fcntl.lockf instead of flock).",
-   "machine": 0.6,
-   "minutes_in_hand": 32.4,
-   "module": "tool-delivery",
-   "note": "waiting for Remy's lease on test_transaction_story.py, then commit",
-   "of": 2,
-   "reason": null,
-   "staffed": 8.3,
-   "state": "working",
-   "step": 2,
-   "surface": [
-    "process",
-    "tool-delivery"
-   ],
-   "worked": 31.8
-  },
-  {
    "agent": "Remy",
    "card": "verification-in-the-core",
    "claimed": 1797301479.43,
@@ -68,18 +46,27 @@
     "process"
    ],
    "worked": 3.2
+  },
+  {
+   "agent": "Milo2",
+   "card": "one-lock-for-core-and-tool",
+   "machine": 0.6,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 32.4,
+   "staffed": 8.3,
+   "state": "finished",
+   "worked": 31.8
   }
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 246 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card one-lock-for-core-and-tool has been in the hands of Milo2 for 40 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 222 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/schematic.json, in the module process, where card one-lock-for-core-and-tool (Milo2) works, unclaimed for 3322 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
+  "fault line: 2 needs on .p8/schematic.json, in the module process, where card verification-in-the-core (Remy) works, unclaimed for 3322 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1726 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1815 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
-  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card one-lock-for-core-and-tool (Milo2) works, unclaimed for 1537 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
+  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card verification-in-the-core (Remy) works, unclaimed for 1537 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card verification-in-the-core (Remy) works, unclaimed for 391 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card one-lock-for-core-and-tool (Milo2) works, unclaimed for 1873 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>"
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card verification-in-the-core (Remy) works, unclaimed for 1873 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 8,
@@ -160,11 +147,11 @@
    "cards": [
     "one-lock-for-core-and-tool"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Ned",
@@ -360,7 +347,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 2155.1,
+   "last_sign_minutes_ago": 2155.2,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -404,9 +391,8 @@
   "subject": "tool-delivery: the tool locks the trunk and the landing as p8b locks a file"
  },
  "working": [
-  "Milo2",
   "Remy"
  ],
- "written": 1797301674.0,
- "written_at": "2026-12-15 02:27:53 UTC"
+ "written": 1797301674.3,
+ "written_at": "2026-12-15 02:27:54 UTC"
 }
