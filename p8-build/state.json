@@ -22,27 +22,6 @@
    "worked": 157.0
   },
   {
-   "agent": "Toby",
-   "card": "release-0-0-22",
-   "claimed": 1797296294.839,
-   "doing": "p8 open",
-   "last_sign_minutes_ago": 0.0,
-   "last_words": null,
-   "machine": 0.2,
-   "minutes_in_hand": 0.4,
-   "module": "ci",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "ci"
-   ],
-   "worked": 0.1
-  },
-  {
    "agent": "Remy",
    "card": "waits-goes",
    "claimed": 1797296090.554,
@@ -85,6 +64,16 @@
    "staffed": 0.1,
    "state": "finished",
    "worked": 0.8
+  },
+  {
+   "agent": "Toby",
+   "card": "release-0-0-22",
+   "machine": 0.2,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 0.4,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 0.1
   }
  ],
  "faults": [
@@ -226,7 +215,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1885.3,
+   "last_sign_minutes_ago": 1885.4,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -304,7 +293,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2100.6,
+   "last_sign_minutes_ago": 2100.7,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -351,9 +340,7 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [
-    "release-0-0-22"
-   ],
+   "cards": [],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
@@ -378,7 +365,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 2065.8,
+   "last_sign_minutes_ago": 2065.9,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -425,6 +412,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797296316.0,
+ "written": 1797296316.6,
  "written_at": "2026-12-15 00:58:36 UTC"
 }
