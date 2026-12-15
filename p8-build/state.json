@@ -5,7 +5,7 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 commit",
-   "last_sign_minutes_ago": 105.3,
+   "last_sign_minutes_ago": 105.4,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
    "minutes_in_hand": 131.7,
@@ -47,7 +47,7 @@
    "card": "the-core-writes-the-state",
    "claimed": 1797294107.726,
    "doing": "p8 open",
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "last_words": "Remy: I could not wait for your merge, so I go first. Within the hour p8 status is p8b status (lines and --json the same bytes as now), state.json is written by the core, and export/state.py keeps only the writer hand-on. claim/board.py and the parking/roadmap files I do not touch. For your merge after that: cmd_status in export/state.py passes the words to p8b status; add --cards and --parked there by printing your card lines (Python, as today) after what p8b says, and I port those lines into the core in my next card. Or, if you prefer, give me card_lines as you have it and I take the whole merge into the core. Say which.",
    "machine": 0.0,
    "minutes_in_hand": 11.3,
@@ -95,9 +95,9 @@
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 131 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-core-writes-the-state has been in the hands of Remy for 11 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, leased by Toby on card statement-60-cites-the-cap, unclaimed for 108 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, where card statement-60-cites-the-cap (Toby) works, unclaimed for 108 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, leased by Remy on card the-core-writes-the-state, unclaimed for 3207 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
-  "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1611 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
+  "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1612 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1700 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1422 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card the-core-writes-the-state (Remy) works, unclaimed for 276 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
@@ -105,7 +105,7 @@
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 3207.9
+  "oldest_minutes": 3208.0
  },
  "open_cards": [],
  "open_unheld": [],
@@ -119,7 +119,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2089.3,
+   "last_sign_minutes_ago": 2089.4,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -143,7 +143,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2113.5,
+   "last_sign_minutes_ago": 2113.6,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -169,7 +169,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 2105.9,
+   "last_sign_minutes_ago": 2106.0,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -182,7 +182,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2140.0,
+   "last_sign_minutes_ago": 2140.1,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -208,7 +208,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1941.0,
+   "last_sign_minutes_ago": 1941.1,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -219,7 +219,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1355.6,
+   "last_sign_minutes_ago": 1355.7,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -232,7 +232,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 105.3,
+   "last_sign_minutes_ago": 105.4,
    "reason": null,
    "role": null,
    "started": null,
@@ -284,7 +284,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2116.1,
+   "last_sign_minutes_ago": 2116.2,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -310,7 +310,7 @@
    "cards": [
     "the-core-writes-the-state"
    ],
-   "last_sign_minutes_ago": 0.4,
+   "last_sign_minutes_ago": 0.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -334,7 +334,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1600.6,
+   "last_sign_minutes_ago": 1600.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -347,7 +347,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2064.8,
+   "last_sign_minutes_ago": 2064.9,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -358,7 +358,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1879.9,
+   "last_sign_minutes_ago": 1880.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -384,7 +384,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1736.6,
+   "last_sign_minutes_ago": 1736.7,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -423,7 +423,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 2032.4,
+   "last_sign_minutes_ago": 2032.5,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -437,13 +437,13 @@
    "passed": true,
    "t": 1797293291.650634
   },
-  "commit": "65e13375f716355b63618a6d8032b0b8a15ad461",
-  "subject": "card: statement 60 of the philosophy cites the clause that holds the board's cap"
+  "commit": "97469647f80077542e2366d2c99ef416987264c5",
+  "subject": "contracts: statement 60 cites the clause that holds the board's cap"
  },
  "working": [
   "Remy",
   "Toby"
  ],
- "written": 1797294784.0,
- "written_at": "2026-12-15 00:33:03 UTC"
+ "written": 1797294786.1,
+ "written_at": "2026-12-15 00:33:06 UTC"
 }
