@@ -157,8 +157,9 @@ r A p8 claim store --agent Ada; want "Ada could not claim store"
 r B p8 claim store --agent Bob; refused "Bob claimed store on the second machine while Ada holds it"; has "Ada" "the second claimer was not told that Ada holds store: $(said)"
 r B p8 claim orders --agent Bob; want "Bob could not claim orders"
 both
-# The minutes a card is in hand run on between the two prints, so they are left out of the comparison and nothing else is.
-shown() { "$1" p8 status --cards 2>&1 | sed -E 's/, [0-9.]+ minutes in hand,/, in hand,/'; }
+# The minutes a card is in hand run on between the two prints, and the state says when it was written, so those are left
+# out of the comparison and nothing else is.
+shown() { "$1" p8 status --cards 2>&1 | sed -E -e 's/, [0-9.]+ minutes in hand,/, in hand,/' -e '/^  [a-z0-9-]+: in hand [0-9.]+ = /d' -e '/^state written /d'; }
 shown A > "$T/board-a"; shown B > "$T/board-b"
 apart="$(diff "$T/board-a" "$T/board-b")" || no "the two machines show different boards: $(echo "$apart" | grep '^[<>]' | head -4 | tr '\n' ' ')"
 r B p8 status --cards; has "^store  *doing  *Ada" "the second machine does not show store with Ada"; has "^orders  *doing  *Bob" "the board does not show orders with Bob"
