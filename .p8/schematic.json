@@ -1830,6 +1830,18 @@
     "process"
    ],
    "accept": "tools/p8lib/sync makes no commit and no push of the board: p8b sync does, with the whole check, the jittered patience and the same words"
+  },
+  {
+   "id": "a-write-hands-off-first",
+   "module": "tool-record",
+   "title": "A command that writes the board hands off before it changes anything",
+   "surface": [
+    "tool-record",
+    "tool-claim",
+    "cli",
+    "tool-stories"
+   ],
+   "accept": "on a machine with no p8b that writes the board, p8 cut changes nothing and the installed release cuts the card"
   }
  ]
 }
