@@ -2,99 +2,21 @@
 landing, scratch, view, finished, following, tidying, cheap, verifying, blame and tracing."""
 from __future__ import annotations
 
-import os, re, sys
+import sys
 
-from p8lib.gitio import Args, commit_at, git, identity_of, tree_of
-from p8lib.record import event, events
+from p8lib.gitio import Args, commit_at, git
 from p8lib.settings import setting
-from p8lib.sync import has_origin, sync
 from p8lib.jurisdiction import changed_paths
+from p8lib.check import core_says
 from p8lib.delivery.cheap import TOOL_FIRST, cheap_findings
 from p8lib.delivery.tracing import trace
 from p8lib.delivery.verifying import judge as judge, verified  # judge is called by name in the tool of the commit that is judged
 
-ADR_SECTIONS = ["## Context", "## Decision", "## Consequences", "## Alternatives rejected"]
-
-def adr_gaps(body: str) -> list[str]:
-    """The ADR sections a description lacks, then the ones it has with no text under them."""
-    missing = [h for h in ADR_SECTIONS if h not in body]
-    empty = [h for h in ADR_SECTIONS if h in body and not body.split(h, 1)[1].split("\n## ", 1)[0].strip()]
-    return missing + empty
-
-def with_decision(msg: str, block: str) -> str:
-    """A commit message with the decision block added, before its trailers if it ends in trailers."""
-    paras = msg.split("\n\n")
-    trailers = len(paras) > 1 and all(re.match(r"^[A-Za-z-]+: ", l) for l in paras[-1].splitlines())
-    paras = paras[:-1] + [block, paras[-1]] if trailers else paras + [block]
-    return "\n\n".join(paras) + "\n"
-
-def decided(commit: str, title: str, body: str) -> str:
-    """The commit a pull request delivers: the verified commit with the decision in its message, as a block that
-    starts "Decision:". It is a commit beside main with the same tree and parents, so what was verified is what is
-    delivered, and main in the workspace is not rewritten under the agents committing on it. p8 follow takes the
-    landed copy in. A commit of its own with no file changed was tried first and the host dropped it on a rebase merge."""
-    msg = git("log", "-1", "--format=%B", commit).stdout.rstrip("\n")
-    if "\nDecision: " in msg:
-        return commit
-    parents = [x for p in git("log", "-1", "--format=%P", commit).stdout.split() for x in ("-p", p)]
-    message = with_decision(msg, "Decision: %s\n\n%s" % (title, body.strip()))
-    return git("commit-tree", tree_of(commit), *parents, "-m", message, env=identity_of(commit)).stdout.strip()
-
-def next_step(origin: str, branch: str) -> str:
-    """What lands a pushed branch: the page that opens the pull request on GitHub, whose address for it is known, or
-    the plain Git steps that land it on any other origin. They need a checkout of their own, since agents work here."""
-    at = re.fullmatch(r"(?:https://(?:[^/@]+@)?|ssh://git@|git@)github\.com[:/](.+?)(?:\.git)?/?", origin)
-    if at:
-        return "open: https://github.com/%s/compare/main...%s?expand=1" % (at[1], branch)
-    return ("This origin has no page p8 knows for a pull request. Open one there if it has them, or land the branch with Git, in "
-            "another clone and never in this folder:\n    git fetch origin\n    git checkout -B landing origin/%s\n"
-            "    git rebase origin/main\n    git push origin HEAD:main\nThen p8 follow here." % branch)
-
-def deliver_branch(branch: str, commit: str) -> None:
-    """Push one commit to origin as a branch, or make the branch locally when there is no origin."""
-    if has_origin():
-        git("push", "-q", "origin", "%s:refs/heads/%s" % (commit, branch))
-        print("pushed %s" % branch)
-        print(next_step(git("remote", "get-url", "origin").stdout.strip(), branch))
-    else:
-        git("update-ref", "refs/heads/" + branch, commit)
-        print("no origin, so the branch %s was made locally" % branch)
-
-def newest_verified() -> tuple[str, int]:
-    """The newest commit on main that passed verification, and how many commits main has gained since. Other agents
-    commit while one verifies, so the trunk is delivered up to what was verified and never waits for a quiet moment."""
-    trees = {e.get("tree") for e in events() if e["kind"] == "verified"}
-    rows = git("log", "--first-parent", "-n", "1000", "--format=%H %T", "HEAD").stdout.split("\n")
-    for later, row in enumerate(r for r in rows if r):
-        if row.split()[1] in trees:
-            return row.split()[0], later
-    sys.exit("p8: this work has not been verified: no commit on main has passed p8 verify. Run p8 verify first. The trunk build is not there to catch what you could have caught.")
-
 def cmd_pr(a: Args) -> None:
-    """Deliver the newest verified commit on main as a pull request branch, with everything before it. The description
-    is written in ADR language and is checked here. It is not kept as a file in the repository: the pull request is
-    where a decision is recorded. Commits made after the verified one wait for the next round, and p8 follow keeps
-    them on top once the branch has landed. The title starts with 'ADR: ', and the
-    description is read from a file. What the trunk build runs on the delivered work is not run again here."""
-    if not a.title.startswith("ADR: "):
-        sys.exit("p8: a pull request title starts with 'ADR: ' and states the decision")
-    if not os.path.isfile(a.body):
-        sys.exit("p8: --body takes the file that holds the description, and there is no file %.80s. Nothing was delivered." % a.body.split("\n")[0])
-    with open(a.body) as f:
-        body = f.read()
-    gaps = adr_gaps(body)
-    if gaps:
-        sys.exit("p8: the description needs text under each of: %s. Missing or empty: %s" % (", ".join(ADR_SECTIONS), ", ".join(gaps)))
-    commit, later = newest_verified()
-    if git("branch", "-r", "--contains", commit).stdout.strip():  # asked first: a landed commit carries a decision already
-        sys.exit("p8: this work has not been verified. The newest verified commit, %s, is already on origin and the %d commits "
-                 "made since have not passed p8 verify, so there is nothing to deliver. Run p8 verify first." % (commit[:8], later))
-    branch = "pr/" + a.name
-    deliver_branch(branch, decided(commit, a.title[5:], body))
-    if later:
-        print("delivered up to %s, the newest verified commit. %d later commits wait for the next round: p8 verify, then p8 pr." % (commit[:8], later))
-    event("pr", name=a.name, title=a.title, branch=branch, commit=commit[:8], waiting=later)
-    sync()
+    """Deliver the newest verified commit on main as a pull request branch, with everything before it, the decision in
+    its message: p8b pr decides and writes it. The title starts with 'ADR: ', and the description is read from a file."""
+    from p8lib.claim.waits import installed_answers, passed_on  # asked here: p8lib.claim imports this package
+    passed_on(core_says(["pr", a.name, "--title", a.title, "--body", a.body]) or installed_answers(sys.argv[1:]))
 
 def cmd_find_break(a: Args) -> None:
     """The local, Python-only tracer: which commit broke the tests. Git bisect does the search in a spare worktree,

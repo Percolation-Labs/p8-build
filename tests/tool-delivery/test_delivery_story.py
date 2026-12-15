@@ -85,16 +85,15 @@ def test_settings_are_enforced(tmp_path):
     assert "took 90s" in said[2] and "owed took 90s, and 61s before this commit" in said[2] and "budget of 60s" in said[2], said
     assert said[3].strip() == "t.py: 90.0s, was 61.0s None" and "took 65s" in said[4] and said[4].endswith("None"), said
     # BLD-13: the same work on a busy machine, where the fixed job slows down too, and a third more work there. A run not traced story by story is weighed whole against the same tests on the parent
-    ask = ("import sys; sys.path.insert(0, %r); import p8lib.delivery as p, p8lib.delivery.verifying as d, p8lib.delivery.budget as b; b.reference = lambda: 1.3; "
+    ask = ("import sys; sys.path.insert(0, %r); import p8lib.delivery.verifying as d, p8lib.delivery.budget as b; b.reference = lambda: 1.3; "
            "d.clean_copy_verdict = lambda *a: d.Verdict(None, '', 118.0, '', 90); "
            "judged = lambda secs: print(d.in_budget(d.Verdict(None, '', secs, '', 90), 'HEAD', 1.3).failure); "
            "b.keep_cost(b.Cost(91.0, 1.0, 1.0)); judged(124.0); judged(161.0); "
-           "print(*{p.next_step(u, 'pr/x') for u in ('git@github.com:o/r.git', 'https://github.com/o/r', 'ssh://git@github.com/o/r.git')}); "
            "d.whole_before = lambda *a: b.Baseline(140.0, 12.0, []); w = d.Verdict(None, '', 161.0, '', 90); "  # BLD-21: a run far over a 12 s trunk refuses a commit, not a delivery
            "print(d.weighed_for('delivery', w, 'HEAD', 1.0).failure); print(d.weighed_for('commit', w, 'HEAD', 1.0).failure)" % os.path.dirname(P8))
     said = [l for l in subprocess.run([sys.executable, "-c", ask], cwd=a, capture_output=True, text=True, env=ENV).stdout.splitlines() if "not refused" not in l and l.strip()]
     assert said[0] == "None" and "took 124s" in said[1] and "owed took 124s, and 91s before" in said[1], said
-    assert "itself took 161s" in said[1] and said[2] == "open: https://github.com/o/r/compare/main...pr/x?expand=1", said
+    assert "itself took 161s" in said[1], said
     assert said[-2] == "None" and "and 12s before this commit" in said[-1], said  # a delivery's backlog is weighed story by story
     # BLD-22: the reference is what the same owed stories cost before, each kept here as it last stood; the parent runs only stories never seen here,
     # an unchanged owed set passes, and a story made twice as slow is refused by name
