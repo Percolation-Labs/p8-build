@@ -1767,23 +1767,18 @@
    "accept": "The core and the tool, racing from two processes and from two containers on one mounted folder, wait for each other on commit.lock and landing.lock; the story that holds the lock from outside fails without the change"
   },
   {
-   "id": "verification-keeps-what-ran",
-   "module": "tool-delivery",
-   "title": "Verification keeps what the record used: surface alone, no whole-run budget, no call check, no Python face reader, no red-trunk rerun",
+   "id": "verification-in-the-core",
+   "module": "trunk",
+   "title": "p8b verify: the surface plan, the clean copy, its core build and the judge of the copy move into the core",
    "surface": [
+    "trunk",
+    "cli",
     "tool-delivery",
     "tool-claim",
-    "tool-settings",
     "tool",
-    "tool-stories",
-    "schematic",
-    "watch",
-    "contract",
-    "process",
-    "skills",
-    "ci"
+    "process"
    ],
-   "accept": "verify.mode, verify.commands and testing.local_budget_secs are gone from every table and file; a commit still owes its surface, the story cap and the schematic check, each test seen failing without its change"
+   "accept": "p8 verify, p8 commit and p8 follow ask p8b verify; old and new verdicts agree on copies of the repository at several moments, with a planted failing test and a planted skipped one"
   }
  ]
 }
