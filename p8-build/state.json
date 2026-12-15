@@ -1,11 +1,32 @@
 {
  "agents": [
   {
+   "agent": "Remy",
+   "card": "a-landing-that-cannot-write-says-so",
+   "claimed": 1797334589.481,
+   "doing": null,
+   "last_sign_minutes_ago": 0.0,
+   "last_words": null,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "module": "cli",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.1,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "cli"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "Nim",
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 commit",
-   "last_sign_minutes_ago": 768.7,
+   "last_sign_minutes_ago": 768.8,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
    "minutes_in_hand": 795.1,
@@ -25,21 +46,11 @@
    "agent": "Milo2",
    "card": "init-in-the-core",
    "machine": 1.1,
-   "minutes_ago": 5.2,
+   "minutes_ago": 5.3,
    "minutes_in_hand": 12.9,
    "staffed": 0.1,
    "state": "finished",
    "worked": 11.8
-  },
-  {
-   "agent": "Remy",
-   "card": "board-life-in-the-core",
-   "machine": 1.0,
-   "minutes_ago": 1.9,
-   "minutes_in_hand": 26.8,
-   "staffed": 0.1,
-   "state": "finished",
-   "worked": 25.8
   }
  ],
  "faults": [
@@ -56,9 +67,7 @@
   "count": 8,
   "oldest_minutes": 3871.3
  },
- "open_cards": [
-  "a-landing-that-cannot-write-says-so"
- ],
+ "open_cards": [],
  "open_unheld": [],
  "processors": 10,
  "project": "p8-build",
@@ -70,7 +79,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2752.7,
+   "last_sign_minutes_ago": 2752.8,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -81,7 +90,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2533.9,
+   "last_sign_minutes_ago": 2534.0,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -94,7 +103,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2776.9,
+   "last_sign_minutes_ago": 2777.0,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -107,7 +116,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 2769.3,
+   "last_sign_minutes_ago": 2769.4,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -120,7 +129,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2803.4,
+   "last_sign_minutes_ago": 2803.5,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -133,7 +142,7 @@
    "cards": [
     "init-in-the-core"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -146,7 +155,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 2604.4,
+   "last_sign_minutes_ago": 2604.5,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -157,7 +166,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2019.0,
+   "last_sign_minutes_ago": 2019.1,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -170,7 +179,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 768.7,
+   "last_sign_minutes_ago": 768.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -222,7 +231,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2779.5,
+   "last_sign_minutes_ago": 2779.6,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -246,13 +255,13 @@
    "aliases": [],
    "at": null,
    "cards": [
-    "board-life-in-the-core"
+    "a-landing-that-cannot-write-says-so"
    ],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "finished"
+   "state": "working"
   },
   {
    "agent": "Rho",
@@ -272,7 +281,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2264.0,
+   "last_sign_minutes_ago": 2264.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -285,7 +294,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2728.2,
+   "last_sign_minutes_ago": 2728.3,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -296,7 +305,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 2543.3,
+   "last_sign_minutes_ago": 2543.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -320,7 +329,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2400.0,
+   "last_sign_minutes_ago": 2400.1,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -359,7 +368,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 2695.8,
+   "last_sign_minutes_ago": 2695.9,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -376,7 +385,9 @@
   "commit": "96f3329ebc0d116150d5768eed278414ad6fe802",
   "subject": "card: A landing that cannot write says so and leaves everything as it was"
  },
- "working": [],
- "written": 1797334585.8,
- "written_at": "2026-12-15 11:36:25 UTC"
+ "working": [
+  "Remy"
+ ],
+ "written": 1797334589.5,
+ "written_at": "2026-12-15 11:36:29 UTC"
 }
