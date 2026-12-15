@@ -12,10 +12,8 @@ Put = Callable[[str, bytes], None]   # given a path and what the file must hold,
 PUT: list[Put] = []   # how a file this module writes reaches the shared folder. The delivery module registers the one
 # way of putting a finished file, because the settings cannot call a module that already reads them [TOOL-11].
 
-NUMBER = "a whole number"
+NUMBER = "a whole number above zero"
 COMMANDS = "a list of shell commands"
-FILE_KINDS: list[str] = ["json", "lock"]  # the closed list of kinds of file that may be left out of the cap on lines
-KINDS = "a list of kinds of file, each one of: " + ", ".join(FILE_KINDS)
 def cores() -> int:
     """How many agents this machine can serve at once: the processors its own process may run on, which is what the
     operating system will actually give the agents, and never fewer than one. Nobody else counts them."""
@@ -26,30 +24,17 @@ def cores() -> int:
 
 PARAMS: dict[str, tuple[Json, Json]] = {  # each default, and the choices: a closed list, or the kind of value in words
     "delivery.pull_requests": (True, [True, False]),
-    "delivery.merge": ("rebase", ["rebase", "merge"]),
-    "testing.mode": ("after-interfaces", ["after-interfaces", "as-you-go"]),
     "testing.local_budget_secs": (60, NUMBER),
-    "testing.story_budget_secs": (20, NUMBER),
-    "testing.cap_per_surface": (6, NUMBER),
     "verify.commands": (["python3 -B -m pytest -q -p no:cacheprovider tests"], COMMANDS),
     "verify.mode": ("surface", ["strict", "surface", "lucky"]),
-    "verify.on_commit": (True, [True, False]),
-    "edit.in_place": ("refuse", ["refuse", "flag"]),
     "quality.typed": (True, [True, False]),
     "quality.max_function_lines": (40, NUMBER),
     "quality.max_branches": (10, NUMBER),
     "quality.max_file_lines": (300, NUMBER),
-    "quality.uncapped_kinds": (["json", "lock"], KINDS),
-    "verification.agent": (True, [True, False]),
     "flow.agents": (cores(), NUMBER),
     "flow.card_minutes": (10, NUMBER),
     "flow.quiet_minutes": (10, NUMBER),
-    "flow.max_open_cards": (20, NUMBER),
     "flow.max_open_needs": (30, NUMBER),
-    "process.max_rules": (25, NUMBER),
-    "process.max_skills": (12, NUMBER),
-    "process.max_philosophy_lines": (100, NUMBER),
-    "process.max_skill_lines": (60, NUMBER),
 }
 
 def config_path(root: str | None = None) -> str:
@@ -62,12 +47,9 @@ def raw_config(root: str | None = None) -> Json:
     return json.load(open(p)) if os.path.exists(p) else {}
 
 def allowed(value: Json, choices: Json) -> bool:
-    """Whether a value is one a setting may take: one of a closed list, a list of kinds of file, a list of commands,
-    or a whole number above zero."""
+    """Whether a value is one a setting may take: one of a closed list, a list of commands, or a whole number above zero."""
     if isinstance(choices, list):
         return value in choices
-    if choices == KINDS:
-        return isinstance(value, list) and all(k in FILE_KINDS for k in value)
     if choices == COMMANDS:
         return isinstance(value, list) and all(isinstance(c, str) and c.strip() for c in value)
     return isinstance(value, int) and not isinstance(value, bool) and value > 0
@@ -100,7 +82,7 @@ def defaults() -> dict[str, dict[str, Json]]:
 def put_config(cfg: Json) -> None:
     """Put the settings file into the shared folder the way every other finished file is put: whole, in one step, and
     recorded against the card that holds it. A setting written in place leaves the one card that asked for it unable
-    to commit it where edit.in_place is refuse, so p8 set would contradict the project it is setting up."""
+    to commit it, since a commit takes only files that were put, so p8 set would contradict the project it is setting up."""
     if not PUT:
         sys.exit("p8: nothing registered how a finished file is put, so no setting was written.")
     PUT[-1](config_path(), (json.dumps(cfg, indent=2) + "\n").encode())

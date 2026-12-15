@@ -1043,11 +1043,6 @@
    "about": "read from .p8/config.json, its default and choices kept by tool-settings"
   },
   {
-   "id": "setting edit.in_place",
-   "owner": "tool-settings",
-   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
-  },
-  {
    "id": "setting flow.agents",
    "owner": "tool-settings",
    "about": "read from .p8/config.json, its default and choices kept by tool-settings"
@@ -1059,16 +1054,6 @@
   },
   {
    "id": "setting flow.quiet_minutes",
-   "owner": "tool-settings",
-   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
-  },
-  {
-   "id": "setting flow.step_cap_minutes",
-   "owner": "tool-settings",
-   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
-  },
-  {
-   "id": "setting flow.max_open_cards",
    "owner": "tool-settings",
    "about": "read from .p8/config.json, its default and choices kept by tool-settings"
   },
@@ -1098,27 +1083,7 @@
    "about": "read from .p8/config.json, its default and choices kept by tool-settings"
   },
   {
-   "id": "setting quality.uncapped_kinds",
-   "owner": "tool-settings",
-   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
-  },
-  {
-   "id": "setting testing.cap_per_surface",
-   "owner": "tool-settings",
-   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
-  },
-  {
    "id": "setting testing.local_budget_secs",
-   "owner": "tool-settings",
-   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
-  },
-  {
-   "id": "setting testing.story_budget_secs",
-   "owner": "tool-settings",
-   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
-  },
-  {
-   "id": "setting testing.mode",
    "owner": "tool-settings",
    "about": "read from .p8/config.json, its default and choices kept by tool-settings"
   },
@@ -1129,11 +1094,6 @@
   },
   {
    "id": "setting verify.mode",
-   "owner": "tool-settings",
-   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
-  },
-  {
-   "id": "setting verify.on_commit",
    "owner": "tool-settings",
    "about": "read from .p8/config.json, its default and choices kept by tool-settings"
   },
@@ -1530,11 +1490,6 @@
    "does": "read"
   },
   {
-   "from": "tool-delivery",
-   "to": "setting edit.in_place",
-   "does": "read"
-  },
-  {
    "from": "tool-export",
    "to": "setting flow.agents",
    "does": "read"
@@ -1552,11 +1507,6 @@
   {
    "from": "watch",
    "to": "setting flow.quiet_minutes",
-   "does": "read"
-  },
-  {
-   "from": "watch",
-   "to": "setting flow.step_cap_minutes",
    "does": "read"
   },
   {
@@ -1582,11 +1532,6 @@
   {
    "from": "tool-claim",
    "to": "setting flow.quiet_minutes",
-   "does": "read"
-  },
-  {
-   "from": "tool-claim",
-   "to": "setting flow.max_open_cards",
    "does": "read"
   },
   {
@@ -1620,28 +1565,8 @@
    "does": "read"
   },
   {
-   "from": "contract",
-   "to": "setting quality.uncapped_kinds",
-   "does": "read"
-  },
-  {
-   "from": "schematic",
-   "to": "setting testing.cap_per_surface",
-   "does": "read"
-  },
-  {
    "from": "tool-delivery",
    "to": "setting testing.local_budget_secs",
-   "does": "read"
-  },
-  {
-   "from": "tool-delivery",
-   "to": "setting testing.story_budget_secs",
-   "does": "read"
-  },
-  {
-   "from": "schematic",
-   "to": "setting testing.mode",
    "does": "read"
   },
   {
@@ -1652,11 +1577,6 @@
   {
    "from": "tool-delivery",
    "to": "setting verify.mode",
-   "does": "read"
-  },
-  {
-   "from": "tool-claim",
-   "to": "setting verify.on_commit",
    "does": "read"
   },
   {
@@ -1810,23 +1730,8 @@
    "does": "read"
   },
   {
-   "from": "contract",
-   "to": "setting testing.cap_per_surface",
-   "does": "read"
-  },
-  {
-   "from": "cli",
-   "to": "setting flow.step_cap_minutes",
-   "does": "read"
-  },
-  {
    "from": "cli",
    "to": "file schematic.json",
-   "does": "read"
-  },
-  {
-   "from": "tool-claim",
-   "to": "setting flow.step_cap_minutes",
    "does": "read"
   },
   {

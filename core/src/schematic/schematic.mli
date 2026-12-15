@@ -16,13 +16,8 @@ type t = {
 }
 
 type config = {
-  testing_mode : string option;
-  cap_per_surface : int option;
-  typed : bool;
-  max_function_lines : int option;
-  max_branches : int option;
   pack : string option;  (** name of the language pack, when the project names one *)
-  raw_config : Jx.t;
+  raw_config : Jx.t;  (** the file as read: {!Settings} gives each value *)
 }
 
 val of_string : default_name:string -> string -> (t, string) result

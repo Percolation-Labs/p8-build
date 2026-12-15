@@ -2,7 +2,7 @@
 """The story of cutting: a card reaches the schematic and the board in one step, and an honest board says what waits."""
 import json, os, subprocess
 
-from story_kit import clock, designed, head, more, p8, put, run, status
+from story_kit import clock, designed, git, head, more, p8, put, run, schematic, status
 
 
 def cut(a: str, card: str) -> "subprocess.CompletedProcess[str]":
@@ -26,31 +26,33 @@ def does(a: str, said: str, start: str) -> str:
 
 
 def capped(a: str) -> None:
-    """CUT-7: three cards are open, two of them on the store. Each cap refuses with its count and its batch, the batch's
-    own commands make room, and a take puts needs on a new card even with the board at both caps."""
-    p8(a, "set", "flow.max_open_cards", "3")
+    """CUT-9: twenty cards are open, eighteen of them on the orders. Each cap refuses with its count and its batch, the
+    batch's own commands make room, and a take puts needs on a new card even with the board at both caps."""
+    schematic(a, lambda s: s["cards"].extend({"id": "more-%d" % n, "module": "orders", "title": "More", "surface": ["orders"]} for n in range(17)))
+    git(a, "commit", "-q", "-am", "seventeen more cards"); p8(a, "init-board")
     said = refused(a, "one-more")
-    assert "the board has 3 open cards and flow.max_open_cards is 3." in said and "the 2 in the module store" in said
-    assert said.index("p8 claim store-totals") < said.index("p8 claim store-rows") and "orders-notes" not in said  # oldest first, and only the batch
-    p8(a, "park", "store-totals", "--why", "covered by store-rows")  # a parked card is not open
+    assert "the board has 20 open cards and the cap is 20." in said and "the 18 in the module orders" in said and "and 13 more like these" in said
+    assert said.index("p8 claim orders-notes") < said.index("p8 claim more-0") and "store-rows" not in said  # oldest first, and only the batch
+    p8(a, "park", "more-0", "--why", "covered by orders-notes")  # a parked card is not open
     assert cut(a, "one-more").returncode == 0
     p8(a, "set", "flow.max_open_needs", "3")
     for path in ("demo/orders/interface.py", "tests/orders/__init__.py", "demo/store/interface.py"):  # the contracts module owns the first and last
         p8(a, "need", path, "--agent", "Ada", "--why", "a word on " + path)
     said = refused(a, "two-more")
-    assert "the board has 3 open cards" in said and "the board has 3 open needs and flow.max_open_needs is 3." in said and "the 2 in the module contracts" in said
+    assert "the board has 20 open cards" in said and "the board has 3 open needs and flow.max_open_needs is 3." in said and "the 2 in the module contracts" in said
     assert "opened card needs-contracts" in does(a, said, "p8 take demo/orders/interface.py")  # at both caps
     assert "attached to card needs-contracts" in does(a, said, "p8 take demo/store/interface.py")  # two needs, one card
     said = refused(a, "two-more")
-    assert "open needs" not in said and "the board has 4 open cards" in said
-    p8(a, "set", "flow.max_open_cards", "5")
+    assert "open needs" not in said and "the board has 21 open cards" in said
+    for n in (1, 2):
+        p8(a, "park", "more-%d" % n, "--why", "covered by orders-notes")
     assert cut(a, "two-more").returncode == 0
 
 
 def test_a_card_is_cut_in_one_step_and_the_board_says_what_waits(tmp_path):
     """CUT-1: p8 cut draws a card in the schematic, commits that one change and opens the card on the board, whatever else is uncommitted.
     With CUT-5, the cards that are done leave the drawing with the next cut, and nothing that reads a card loses it.
-    With CUT-7, a board at its cap on open cards or needs takes no new card, names the batch to deal with first, and opens again by dealing with it.
+    With CUT-9, a board at its cap on open cards or needs takes no new card, names the batch to deal with first, and opens again by dealing with it.
     With CUT-8, a card is queued only behind a card in play holding a contract it was cut with, never behind a shared module."""
     a = designed(tmp_path, "store,orders")
     p8(a, "claim", "store", "--agent", "Ada")

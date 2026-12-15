@@ -8,13 +8,7 @@ from __future__ import annotations
 
 import sys
 
-from p8lib.gitio import Args
 from p8lib.delivery.cheap import findings_about
-from p8lib.settings import setting
-
-def verifying(a: Args) -> bool:
-    """Whether this commit is verified at all: what the command said, or else the setting verify.on_commit."""
-    return bool(setting("verify.on_commit") if a.verify is None else a.verify)
 
 def refuse_cheaply(mine: list[str]) -> None:
     """Refuse the work before a commit is made, when what needs no build already fails on it. The judgement is

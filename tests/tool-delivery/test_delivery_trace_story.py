@@ -1,6 +1,6 @@
 # covers: tool-delivery, tool-claim, tool-settings
 """The story of a break after a commit, traced to its commit.
-Split from test_delivery_story.py, so each file stays inside testing.story_budget_secs."""
+Split from test_delivery_story.py, so each file stays inside the seconds a story may cost."""
 import os, subprocess, sys
 
 from story_kit import designed, ENV, git, P8, p8, put, run

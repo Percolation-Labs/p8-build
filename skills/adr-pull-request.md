@@ -11,7 +11,7 @@ Read the setting `delivery.pull_requests` with `p8 settings`.
 - Nothing is pushed to main on origin. The pre-push hook refuses it.
 - Work is committed in the workspace as usual and delivered with `p8 pr <name> --title "ADR: <the decision>" --body <file>`. That pushes a branch and prints the link to open the pull request.
 - Every pull request is an ADR. For work that stays inside one box and keeps its contract the ADR is short. For a change to an interface, to the schematic or to a clause it is full.
-- The setting `delivery.merge` says how it lands. The default is `rebase`, which keeps one line of history and every spec commit. Never squash. A squash destroys the clauses.
+- It lands by rebase, which keeps one line of history and every spec commit. Never squash. A squash destroys the clauses.
 - No tests run on a pull request or a branch. Merge it as soon as it is pushed. The trunk is built centrally, and a break is traced back to its commit afterwards.
 - **Do not wait for a go. Go.** Verified work is delivered by whoever has it: push the branch, open the pull request, see it land and see the trunk build, then report what landed. That a host merges a pull request the moment it is opened is how delivery works, and no reason to ask first. "Shall I merge?" is a wait with no name on the list of legitimate reasons. A wrong delivery is traced and becomes a postmortem.
 - The reasons that do stop a delivery are on that list, such as a red trunk. An act that cannot be undone, such as deleting, spending or a release, follows its own policy.

@@ -35,7 +35,7 @@ A holder that gives no sign on its card for `flow.quiet_minutes` (10) counts as 
 - Every `p8` command you give is a sign. The long ones (`p8 commit`, `p8 verify`, `p8 pr`, `p8 follow`) beat every 45 seconds while they run, and so does a `p8b` stage you run with `--agent <you> --card <card>`, as `p8b scenarios --agent <you> --card <card>`.
 - Before a long think with no command running (reading, designing, a long edit), declare the step and how long it will take:
   `p8 progress <card> --agent <you> --step K --of N --note "<what>" --minutes M`
-  The declared step holds your leases until those minutes have passed, up to `flow.step_cap_minutes`, however quiet you are. Declare again if it runs longer.
+  The declared step holds your leases until those minutes have passed, up to 100 minutes, however quiet you are. Declare again if it runs longer.
 
 ## Holding a module others depend on
 

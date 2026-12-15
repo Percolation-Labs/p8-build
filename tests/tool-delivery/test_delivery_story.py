@@ -9,7 +9,7 @@ def test_settings_are_enforced(tmp_path):
     """STORY-4: a setting is a choice the team makes and the tool enforces, starting with pull requests.
     With VFY-18: a story is owed by the modules its first line says it proves, and may not name one it never calls.
     With VFY-6: a story that declares the owner of a command runs that program whole, so a change to any module the owner reaches owes it.
-    With VFY-7: a commit fails when one test file cost more processor seconds than testing.story_budget_secs, and names it.
+    With VFY-19: a commit fails when one test file cost more than 20 processor seconds, and names it.
     With BLD-21: testing.local_budget_secs weighs a commit's own run; a delivery, which owes its whole backlog's tests, is weighed story by story only.
     With BLD-22: a commit over the budget is weighed against what the same owed stories cost before it, and a refusal names each story that grew.
     With VFY-4: under verify.mode surface a commit runs only the tests of the modules it touched, a delivery those of their users one arrow away too, and none twice on the same content.
@@ -67,10 +67,10 @@ def test_settings_are_enforced(tmp_path):
            "print(decide('surface', 'commit', ['d/y.py'], f, s, {}, {'tests/e/test_e.py': {'e', 'c'}}).tests, decide('surface', 'commit', ['d/y.py'], f, s, {}, {'tests/e/test_e.py': {'e'}}).tests)" % os.path.dirname(P8))
     said = subprocess.run([sys.executable, "-c", ask], cwd=a, capture_output=True, text=True, env=ENV)
     assert said.stdout.strip() == "['tests/d/test_d.py', 'tests/e/test_e.py'] ['tests/d/test_d.py']", said.stdout + said.stderr
-    ask = ("import sys; sys.path.insert(0, %r); from p8lib.delivery.verifying import costly; "  # VFY-7: a test file past testing.story_budget_secs is named with its seconds
+    ask = ("import sys; sys.path.insert(0, %r); from p8lib.delivery.verifying import costly; "  # VFY-19: a test file past its seconds is named with them
            "print(costly({'tests/a/test_a.py': {'secs': 16.5}, 'tests/b/test_b.py': {'secs': 3.0}, 'tests/c/test_c.py': {}}, 15))" % os.path.dirname(P8))
     said = subprocess.run([sys.executable, "-c", ask], cwd=a, capture_output=True, text=True, env=ENV).stdout
-    assert "tests/a/test_a.py: 16.5s of processor, past the 15s of testing.story_budget_secs" in said and "test_b" not in said and "test_c" not in said, said
+    assert "tests/a/test_a.py: 16.5s of processor, past the 15s a story may cost" in said and "test_b" not in said and "test_c" not in said, said
     ask = ("import sys; sys.path.insert(0, %r); from p8lib.delivery.stories import problems; "  # VFY-18: a declared module the traced run never called into is named
            "s = {'modules': [{'id': 'b', 'homes': ['b']}, {'id': 'c', 'homes': ['c', 'tests/c']}], 'things': [{'id': 'command bx', 'owner': 'b'}]}; "
            "t = {'tests/c/test_c.py': '# covers: c, b\\nx'}; ran = lambda r: problems({'tests/c/test_c.py': r}, t, s); "
@@ -112,8 +112,8 @@ def test_settings_are_enforced(tmp_path):
     assert "tests/n.py: 60.0s, was 0.0s" in said[6] and "parent ran" not in said[5], said  # a story the parent lacks is new, and costs what it adds
     assert said[7] == "[('tests/a.py', 50.0), ('tests/b.py', 52.0), ('tests/c.py', 62.0)]", said  # each story keeps its newest cost that stood
     p8(a, "set", "testing.local_budget_secs", "0", ok=False)  # a budget is a positive whole number
-    p8(a, "set", "testing.mode", "sometimes", ok=False)  # not one of the choices
-    assert 'testing.mode = "after-interfaces"' in p8(a, "settings")  # a refused value never reached the file
+    p8(a, "set", "verify.mode", "sometimes", ok=False)  # not one of the choices
+    assert 'verify.mode = "surface"' in p8(a, "settings")  # a refused value never reached the file
     p8(a, "set", "delivery.pull_requests", "false")
     git(a, "commit", "-q", "-am", "settings")
     git(a, "push", "-q", "origin", "main")

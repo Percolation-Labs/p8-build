@@ -17,3 +17,11 @@ val processors : unit -> int
 
 val value : Schematic.config -> t -> (Jx.t, string) result
 (** What the project set, or the default. An error when the project set a value the setting may not take. *)
+
+val read : Schematic.config -> string -> Jx.t
+(** The same by key, with the default in place of a value the setting may not take, which p8 check reports. *)
+
+val number : Schematic.config -> string -> int
+
+val given : Schematic.config -> string list
+(** Pure. Every key the settings file of the project holds, also one that is no setting, or no longer one. *)

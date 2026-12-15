@@ -1,6 +1,6 @@
 # The verifier
 
-One agent writes no code. Its only job is to check that the project keeps its own rules. It is on by default (`verification.agent` in the settings). It reports what it observes. It never fixes.
+One agent writes no code. Its only job is to check that the project keeps its own rules. It reports what it observes. It never fixes.
 
 Agents forget rules and drift from decisions, and they do not always report on themselves. So the verifier trusts what Git and the tool show, never what an agent says it did.
 

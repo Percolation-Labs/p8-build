@@ -1,7 +1,7 @@
 type answer = Free | Held of { hold : Lease.hold; left : float option } | Lapsed of Lease.hold
 
-let answer ?step_cap_minutes seen ~now ~term_minutes ~holds thing =
-  match Lease.ask ?step_cap_minutes ~now ~term_minutes seen ~holds ~card:"" ~things:[ thing ] with
+let answer seen ~now ~term_minutes ~holds thing =
+  match Lease.ask ~now ~term_minutes seen ~holds ~card:"" ~things:[ thing ] with
   | Lease.Granted -> Free
   | Lease.Refused ((hold, left) :: _) -> Held { hold; left }
   | Lease.Taken_over ((hold, _) :: _) -> Lapsed hold
@@ -25,10 +25,10 @@ let line ~now thing = function
 
 (* Each thing asked about with its answer, and the cards it was read from, in the order of their ids. *)
 let answers (p : Project.t) things =
-  let term_minutes = Asking.term p.config.raw_config and step_cap_minutes = Asking.step_cap p.config.raw_config in
+  let term_minutes = Watch_stopped.term p in
   Result.bind (Clock.now ()) (fun now ->
       Result.map
-        (fun (seen, holds) -> (now, holds, List.map (fun t -> (t, answer ~step_cap_minutes seen ~now ~term_minutes ~holds t)) things))
+        (fun (seen, holds) -> (now, holds, List.map (fun t -> (t, answer seen ~now ~term_minutes ~holds t)) things))
         (Ground.read_board p []))
 
 let run (p : Project.t) things =

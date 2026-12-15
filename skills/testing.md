@@ -1,6 +1,6 @@
 # Testing
 
-Run `p8 settings` first. `testing.mode` says when you may write tests. `testing.cap_per_surface` says how many tests may gate one surface. See `settings.md`.
+Write a gating test only where there is risk, and at most six for one module.
 
 ## Where tests run
 
@@ -10,17 +10,11 @@ Run `p8 settings` first. `testing.mode` says when you may write tests. `testing.
 - Nothing runs on a pull request or a branch. The project's tests run on the agent's machine before a commit stands, and centrally in one place, the build of the trunk.
 - If that build breaks, `p8 find-break` names the commit, the card and the agent. Expect a postmortem, not a queue.
 
-## The two modes
-
-**after-interfaces** (the default)
+## When to write a test
 
 1. Prove the interfaces. The contracts exist, the fakes pass them and the code runs end to end through every arrow on the schematic. The acceptance tests are the proof.
 2. Until that is true, write no gating tests. Scratch tests in `tests/<module>/scratch_*.py` are fine. They help you and gate nothing.
 3. Then harden. Add a gating test only where there is risk.
-
-**as-you-go**
-
-You may add gating tests while you build. The cap below still applies.
 
 ## Where the risk is
 
@@ -32,7 +26,7 @@ Behaviour that an acceptance test already catches is not a risk. Do not test it 
 
 ## The cap
 
-- Each surface may have at most `cap_per_surface` gating tests. `p8 check` fails over the cap.
+- Each module may have at most six gating tests. `p8 check` fails over the cap.
 - Adding a test to a full surface means removing or merging another in the same commit.
 - A test that proves no clause of its own is the first to go.
 - Every gating test names a live clause at the start of its docstring.

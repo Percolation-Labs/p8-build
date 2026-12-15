@@ -80,11 +80,14 @@ val declared : seen -> holder:string -> card:string -> step option
 val closable : seen -> string -> bool
 (** Whether a card's work is in: a trunk commit carries its [Card:] trailer and a [verified] event names it. *)
 
+val step_cap : float
+(** The longest a declared step holds a lease, in minutes from when it was declared: 100. *)
+
 val ask :
-  ?step_cap_minutes:int -> now:float -> term_minutes:int -> seen -> holds:hold list -> card:string -> things:thing list -> verdict
+  now:float -> term_minutes:int -> seen -> holds:hold list -> card:string -> things:thing list -> verdict
 (** [ask ~now ~term_minutes seen ~holds ~card ~things]: the verdict on the card [card] asking for these things.
     Holds of [card] itself never stand in its way. A lease has run out when its holder has been silent on its card
     for more than [term_minutes] minutes at [now], and the newest step it {!declared} there has passed. A step holds
-    the lease for at most [step_cap_minutes] from when it was declared, four times [term_minutes] when not given, so
+    the lease for at most {!step_cap} minutes from when it was declared, so
     a holder that declared a long step and stopped does not hold anything for good. A [Kept] hold is always handed over,
     [Carried], because its holder was already gone when its card was handed back. *)

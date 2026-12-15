@@ -14,18 +14,11 @@ type t = {
 }
 
 type config = {
-  testing_mode : string option;
-  cap_per_surface : int option;
-  typed : bool;
-  max_function_lines : int option;
-  max_branches : int option;
   pack : string option;
   raw_config : Jx.t;
 }
 
-let no_config =
-  { testing_mode = None; cap_per_surface = None; typed = false; max_function_lines = None; max_branches = None;
-    pack = None; raw_config = `Assoc [] }
+let no_config = { pack = None; raw_config = `Assoc [] }
 
 let ( let* ) = Result.bind
 
@@ -66,12 +59,8 @@ let of_string ~default_name text =
 
 let config_of_string text =
   let* j = Result.map_error (fun m -> "config is not JSON: " ^ m) (Jx.parse text) in
-  let testing = Jx.field j "testing" and quality = Jx.field j "quality" in
   let pack = match Jx.field j "pack" with `String s -> Some s | p -> Jx.str_opt p "name" in
-  Ok
-    { testing_mode = Jx.str_opt testing "mode"; cap_per_surface = Jx.int_opt testing "cap_per_surface";
-      typed = Jx.bool quality "typed"; max_function_lines = Jx.int_opt quality "max_function_lines";
-      max_branches = Jx.int_opt quality "max_branches"; pack; raw_config = j }
+  Ok { pack; raw_config = j }
 
 let schematic_path root = Filename.concat (Filename.concat root ".p8") "schematic.json"
 let config_path root = Filename.concat (Filename.concat root ".p8") "config.json"

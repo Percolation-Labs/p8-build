@@ -1,11 +1,8 @@
 {
   "delivery": {
-    "pull_requests": true,
-    "merge": "rebase"
+    "pull_requests": true
   },
   "testing": {
-    "mode": "after-interfaces",
-    "cap_per_surface": 6,
     "local_budget_secs": 90
   },
   "quality": {
@@ -14,19 +11,8 @@
     "max_branches": 10,
     "max_file_lines": 300
   },
-  "verification": {
-    "agent": true
-  },
   "flow": {
     "card_minutes": 10,
     "max_open_needs": 95
-  },
-  "process": {
-    "max_rules": 25,
-    "max_skills": 12,
-    "max_skill_lines": 60
-  },
-  "edit": {
-    "in_place": "refuse"
   }
 }

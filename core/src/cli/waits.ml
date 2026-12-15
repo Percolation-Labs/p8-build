@@ -24,7 +24,7 @@ let answer (p : Project.t) a =
   let* found = if a.needs || a.agents then Needs.read m else Ok [] in
   let needs = if a.needs then [ ("needs", `List (List.map Needs.to_json found)) ] else [] in
   let agents = if a.agents then Roster.to_json m (Roster.read m found) else [] in
-  let limit = Watch_stopped.flow p "card_minutes" 10 and now = m.now in
+  let limit = Standing.limit m and now = m.now in
   let drawn = List.map (fun c -> Jx.str c "id") (Jx.list p.schematic.raw "cards") in
   let late = if a.undelivered then Watch_undelivered.(faults p ~now ~limit (waiting m.events m.cards)) else [] in
   let strings l = `List (List.map (fun s -> `String s) l) in

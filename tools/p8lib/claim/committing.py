@@ -14,7 +14,7 @@ from p8lib.delivery.verifying import Verdict, verified
 from p8lib.delivery.overlap import met
 from p8lib.jurisdiction import Change, delta, in_box, schematic_at
 from p8lib.settings import verify_mode
-from p8lib.claim.cheaply import refuse_cheaply, verifying
+from p8lib.claim.cheaply import refuse_cheaply
 from p8lib.claim.holding import solely_held
 from p8lib.claim.joining import open_join
 from p8lib.heliograph import beating
@@ -100,11 +100,10 @@ def moved_onto(a: Args, new: str, before: str, mine: list[str]) -> None:
 
 def cmd_commit(a: Args) -> None:
     """Commit the files the card put inside its box, and nothing else. A file changed in place and never put is named,
-    and edit.in_place decides whether the commit takes it. It refuses while a changed file sits in no
+    and the commit refuses it. It refuses while a changed file sits in no
     module, in a module nobody holds, or in a module of the box that another card took first, unless --leave-unowned
     is given. A file in no module, in a nested project or in a module the card does not solely hold is never committed. The
-    commit is made beside the trunk and checked from a clean copy of itself, unless verify.on_commit is false or
-    --no-verify is given, with no lock held, so commits of different agents verify side by side. One that fails never
+    commit is made beside the trunk and checked from a clean copy of itself, unless --no-verify is given, with no lock held, so commits of different agents verify side by side. One that fails never
     reaches the trunk. One that passes is recorded on the board and only then becomes the trunk, with the trunk held
     still only to move it. A Clause line whose id an earlier commit introduced is refused before any of this, unless
     the message names that id in a Supersedes line. A commit that changes a contract other modules use opens the card of the join that builds
@@ -123,7 +122,7 @@ def landed_on(a: Args, card: Card, mine: list[str], before: str, new: str) -> No
     """Verify the commit with no lock held, then hold the trunk still only to move it, verifying again when what
     landed meanwhile meets it."""
     while True:
-        if verifying(a):
+        if a.verify:
             v = verified(a.agent, new, a.card)
             if v.failure:
                 refuse_failed(a, new, before, v, mine)
@@ -144,7 +143,7 @@ def taken(a: Args, card: Card) -> list[str]:
     if not mine:
         sys.exit("p8: nothing changed inside your box")
     mine = put_only(a.card, a.agent, mine)
-    if verifying(a):
+    if a.verify:
         refuse_cheaply(mine)  # the cheapest point: a commit that cannot stand is never made [PHIL-22]
     return mine
 
@@ -157,11 +156,11 @@ def rebased(a: Args, mine: list[str], before: str, new: str, now: str) -> tuple[
         given_back(a, new, now, mine, "a clause id was introduced on the trunk while it was verified",
                    "%s\np8: that landed while %s was verified, so %s was not moved onto the trunk. Your files are as you left them. Change the message and commit again." % ("\n".join(found), new[:7], new[:7]))
     moved = built(mine, spec(a), a.agent, now)
-    where = met(before, new, now, schematic_at(now) or {}) if verifying(a) else []
+    where = met(before, new, now, schematic_at(now) or {}) if a.verify else []
     if where:
         print("p8: the trunk moved while %s was verified, and what landed meets it (%s). Verifying it again on the new tip." % (new[:7], "; ".join(where)), flush=True)
         return moved, True
-    if verifying(a):
+    if a.verify:
         event("verified", agent=a.agent, card=a.card, commit=moved[:8], tree=tree_of(moved), secs=0.0, mode=verify_mode(),
               summary="verified as %s on %s; what landed meanwhile meets none of it" % (new[:8], before[:8]))
     return moved, False

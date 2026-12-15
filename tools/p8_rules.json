@@ -147,9 +147,9 @@
   },
   {
    "id": "R22",
-   "rule": "The process stays inside its own caps: rules, skills, lines per skill and lines of the philosophy.",
+   "rule": "The process stays inside its own caps: 25 rules, 12 skills, 60 lines per skill and 100 lines of the philosophy.",
    "judge": "machine",
-   "check": "python3 -c \"import json,glob,subprocess as s;v=dict(l.split(' = ') for l in s.run(['p8','settings'],capture_output=True,text=True).stdout.splitlines() if ' = ' in l and l[0]!=' ');r=len(json.load(open('.p8/rules.json'))['rules']);k=glob.glob('.p8/skills/*.md');l=max(sum(1 for _ in open(f)) for f in k);p=sum(1 for _ in open('.p8/contracts/philosophy.md'));print('ok' if r<=int(v['process.max_rules']) and len(k)<=int(v['process.max_skills']) and l<=int(v['process.max_skill_lines']) and p<=int(v['process.max_philosophy_lines']) else 'over %d rules %d skills %d lines %d philosophy'%(r,len(k),l,p))\"",
+   "check": "python3 -c \"import json,glob;r=len(json.load(open('.p8/rules.json'))['rules']);k=glob.glob('.p8/skills/*.md');l=max(sum(1 for _ in open(f)) for f in k);p=sum(1 for _ in open('.p8/contracts/philosophy.md'));print('ok' if r<=25 and len(k)<=12 and l<=60 and p<=100 else 'over %d rules %d skills %d lines %d philosophy'%(r,len(k),l,p))\"",
    "expect": "ok",
    "fails_when": "a rule, a skill, a skill line or a philosophy line past its cap: the answer names the count that is over."
   },

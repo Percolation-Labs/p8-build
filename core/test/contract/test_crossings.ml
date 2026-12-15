@@ -36,7 +36,7 @@ let ocaml () =
 
 let texts () =
   let lines content = match Facts.text "a" content with Some t -> string_of_int t.text_lines | None -> "not text" in
-  check "CHK-13 lines of a text, with and without a last newline, and what is not text"
+  check "CHK-34 lines of a text, with and without a last newline, and what is not text"
     (List.map lines [ ""; "a"; "a\n"; "a\nb"; "a\000b"; "\xff\xfe" ]) [ "0"; "1"; "1"; "2"; "not text"; "not text" ]
 
 let schematic things edges =

@@ -6,27 +6,25 @@
 (** {1 Settings} *)
 
 type settings = {
-  cap_per_surface : int;
   typed : bool;
   max_function_lines : int;
   max_branches : int;
   max_file_lines : int;
-  uncapped_kinds : string list;  (** kinds of file the cap on lines leaves out: [json], [lock] *)
 }
 
-val default_settings : settings
-(** What holds when a project sets nothing: a cap of 6, typed, 40 lines and 10 branches for a function, 300 lines for a
-    file, and the kinds [json] and [lock] left out of the cap on lines. *)
-
 val settings_of_config : Schematic.config -> settings
-(** Pure. A setting the project does not give takes its default, and so does one whose value it may not take, which
-    [judge] reports as {!Bad_setting}. *)
+(** Pure. A setting the project does not give takes its default from {!Settings}, and so does one whose value it may
+    not take, which [judge] reports as {!Bad_setting}. *)
+
+val no_settings : Schematic.config -> string list
+(** Pure. One line naming every key of the settings file that is no setting, none when there is none. It is no violation:
+    an older p8 wrote such keys, and nothing reads them. *)
 
 (** {1 The judgement} *)
 
 type rule =
   | Nothing_judged  (** Git listed files, and the project's schematic is not among them *)
-  | Bad_setting  (** a setting of the check with a value it may not take *)
+  | Bad_setting  (** a setting with a value it may not take *)
   | No_module  (** a judged file that no module owns, when the schematic says which module owns which file *)
   | Two_modules  (** a judged file that two modules own *)
   | By_hand  (** a pattern in a module's files or homes, or a card with a box written by hand *)
@@ -36,8 +34,8 @@ type rule =
   | Missing_arrow  (** an import of another module with no arrow for it in the schematic *)
   | Behind_interface  (** an import of another module that does not go through its interface *)
   | Undrawn  (** a thing two modules touch that the schematic does not draw, or draws wrongly: see {!Crossings} *)
-  | Over_cap  (** more gating tests on a module than [cap_per_surface], counted over every test file that gates it *)
-  | File_too_long  (** a text file longer than [max_file_lines], of a kind not in [uncapped_kinds] *)
+  | Over_cap  (** more than 6 gating tests on a module, counted over every test file that gates it *)
+  | File_too_long  (** a text file longer than [max_file_lines], and no [.json] or lock file *)
   | Untyped  (** a parameter or a return with no type, when [typed] is set *)
   | Too_long  (** a function longer than [max_function_lines] *)
   | Too_branched  (** a function with more branches than [max_branches] *)

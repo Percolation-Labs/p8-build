@@ -91,10 +91,10 @@ def left_at(holder: str, card: str) -> tuple[float | None, Json]:
 
 def refuse_while_heard(a: Args, holder: str, quiet: float | None) -> None:
     """Refuse a hand-back by anyone but the holder while the holder is still heard from: inside a step it declared
-    and has not finished, within flow.step_cap_minutes, or with a sign inside flow.card_minutes."""
+    and has not finished, within 100 minutes, or with a sign inside flow.card_minutes."""
     if stepping(Hold("", a.card, holder, 0.0), time.time()):
         sys.exit("p8: %s holds %s and declared a step on it that has not passed. A declared step holds the card to its end, "
-                 "within flow.step_cap_minutes: p8 claim of one of its modules says when it runs out." % (holder, a.card))
+                 "within 100 minutes: p8 claim of one of its modules says when it runs out." % (holder, a.card))
     if quiet is not None and quiet <= limit():
         sys.exit("p8: %s holds %s and gave a sign %s minutes ago, inside the %d of flow.card_minutes. A card is handed back by its "
                  "holder, or by anyone once its holder has gone silent past that: p8 status measures it." % (

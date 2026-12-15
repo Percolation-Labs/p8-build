@@ -62,9 +62,7 @@ let refusal_tests () =
   check "HOLD-10 who holds a module's contract is answered as a file's is, under contract, with its holder and when its lease runs out"
     (Jx.to_line line = Jx.to_line (`Assoc [ ("contract", `String "store"); ("card", `String "store"); ("holder", `String "Ada"); ("kept", `Bool false);
                                              ("left", `Float 15.); ("until", `String "00:25") ])
-     && held (Lease.Contract "orders") = Who.Free);
-  check "flow.quiet_minutes is read, 10 when it is not a positive whole number"
-    (Asking.term (`Assoc [ ("flow", `Assoc [ ("quiet_minutes", `Int 1) ]) ]) = 1 && Asking.term (`Assoc []) = 10)
+     && held (Lease.Contract "orders") = Who.Free)
 
 (* CORE-40: what the commands that only read say, and which words are theirs. *)
 let telling_tests () =

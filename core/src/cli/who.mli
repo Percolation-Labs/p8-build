@@ -8,7 +8,7 @@ type answer =
   | Lapsed of Lease.hold  (** a card held it, but its lease ran out: the next open takes it over *)
 
 val answer :
-  ?step_cap_minutes:int -> Lease.seen -> now:float -> term_minutes:int -> holds:Lease.hold list -> Lease.thing -> answer
+  Lease.seen -> now:float -> term_minutes:int -> holds:Lease.hold list -> Lease.thing -> answer
 (** Pure. Who holds the file or the contract, as {!Lease.ask} decides for an open of it by a card that holds nothing:
     the holder of a module's contract is the one a change to its interface goes to, as a delta or a need. *)
 

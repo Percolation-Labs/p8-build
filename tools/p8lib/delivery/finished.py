@@ -8,7 +8,7 @@ from p8lib.record import Card, event
 from p8lib.jurisdiction import module_of_path, owner_of
 from p8lib.delivery.clearing import clear
 from p8lib.delivery.landing import hashes
-from p8lib.delivery.scratch import GONE, Open, copy_in, in_place, keep, ledger, space
+from p8lib.delivery.scratch import GONE, Open, copy_in, keep, ledger, space
 from p8lib.delivery.written import by_command, written
 
 def was_put(book: dict[str, Open], path: str, now: str | None) -> bool:
@@ -17,21 +17,16 @@ def was_put(book: dict[str, Open], path: str, now: str | None) -> bool:
 
 def put_only(card: str, agent: str, paths: list[str]) -> list[str]:
     """The files a commit takes: the ones the card put and the ones a command of the tool wrote. Any other changed file that was never put was edited in place. It
-    is named, and edit.in_place decides: flag lets its holder's commit take it this time, refuse stops the commit."""
+    is named, and the commit stops."""
     book, now, ours = ledger(card), hashes(paths), written()
     loose = [p for p in paths if not was_put(book, p, now[p]) and not by_command(ours, p, now[p])]
     if loose:
-        stop = in_place() == "refuse"
         for p in loose:
-            print("%s: edited in place in the shared folder, never put%s" % (p, ", not committed" if stop else ""))
+            print("%s: edited in place in the shared folder, never put, not committed" % p)
         event("in_place", agent=agent, card=card, paths=loose)
         print("p8: the shared folder holds finished files only. Open a file with p8 open %s <path>, edit the copy and p8 put it." % card)
-        if not stop:
-            print("p8: this is a warning and the commit goes ahead with these files, because edit.in_place is flag. "
-                  "When the project sets it to refuse, a commit takes only files that were put.")
-        if stop:
-            print("p8: nothing was committed, because edit.in_place is refuse. p8 open takes each of these as it stands.")
-            sys.exit(4)
+        print("p8: nothing was committed, because a commit takes only files that were put. p8 open takes each of these as it stands.")
+        sys.exit(4)
     return paths
 
 def closed(card: str, agent: str, paths: list[str]) -> None:

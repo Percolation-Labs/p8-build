@@ -38,7 +38,7 @@ def an_older_board(root: str) -> None:
 def test_a_new_project_is_ready_for_an_agent(tmp_path):
     """STORY-1, STORY-2: after init, which never overwrites a project, an agent can claim a card, build inside its box, commit and close the card.
     SET-10: it starts with every setting at the default its settings skill states.
-    SET-11: so a commit refuses a file edited in place, and takes the same file once it is put.
+    SET-14: so a commit refuses a file edited in place, and takes the same file once it is put.
     SET-12: verify.mode is what the project set, whatever an older p8 left on the board or in .p8/config.json, and p8 status still shows a red trunk.
     TOOL-18: p8 export-board counts the files committed outside the box of the card their commit names.
     P8-25: p8 decide records nothing and names p8 say note, and a decision an older p8 recorded still reads."""
@@ -58,7 +58,7 @@ def test_a_new_project_is_ready_for_an_agent(tmp_path):
         f.write("def build() -> object:\n    return (")  # half an edit, made in the folder everyone shares
     with open(os.path.join(root, "demo", "orders", "interface.py"), "a") as f:
         f.write("# an edit outside the box\n")
-    half = run(root, "commit", "store", "--agent", "Ada", "-m", "store: build", "--leave-unowned")  # SET-11: no setting was changed first
+    half = run(root, "commit", "store", "--agent", "Ada", "-m", "store: build", "--leave-unowned")  # SET-14: no setting was changed first
     assert half.returncode == 4 and "demo/store/_impl/__init__.py: edited in place in the shared folder, never put, not committed" in half.stdout
     os.remove(impl)
     put(root, "store", "Ada", {"demo/store/_impl/__init__.py": "def build() -> object:\n    return object()\n"})
