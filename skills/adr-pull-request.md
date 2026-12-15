@@ -1,6 +1,18 @@
-# Pull requests are written as ADRs
+# Commits are specs, and pull requests are ADRs
 
-A pull request records a decision that shapes the system. A reviewer reads the decision and the specs under it, and does not need the diff to follow it.
+A commit says what the system must now do. A pull request records a decision that shapes the system. A reviewer reads the decision and the specs under it, and does not need the diff to follow it.
+
+## Commits
+
+```
+<module>: <what is now true, in one line>
+
+<Two or three sentences on the behaviour, for a reader who has not seen the diff.>
+```
+
+- Good: `stock: a reservation never exceeds what is available`. Bad: `fix reserve bug`, `update _impl`, `wip`.
+- A clause is one statement of how something must behave, with an id such as `STK-2`. The commit that makes it true introduces it with a line `Clause: STK-2: text`; a later commit retires it with `Supersedes: STK-2`. What a module promises to others is introduced with its interface.
+- An implementation commit names the clauses it satisfies with `--clauses "STK-1, STK-2"`. A rule of the module that must hold from now on becomes a new clause, with a test that names it. It never changes what the interface already promises. `p8 commit` adds the `Card:` and `Agent:` lines.
 
 ## When one is needed
 
@@ -40,13 +52,6 @@ Which boxes are affected and which clauses are added or superseded.
 What else was considered and why it lost.
 ```
 
-`p8 pr` refuses a title that does not start with `ADR: ` and a body with any of the four sections missing or empty.
-
 ## Where a decision lives
 
-Git is the only record. There are no ADR files, no `adr/` folder and no other document that restates what Git holds.
-
-- Commits are written at the grain of a spec. A pull request is written at the grain of a decision: ADR language and the acceptance it serves. The two are the same kind of thing at different grains.
-- `p8 pr` puts the description into Git inside the message of the last commit of the pull request, as a block that starts with `Decision:`. The same text is pasted as the pull request's description on the host. A separate commit with no file changed was tried first and the host dropped it when it rebased.
-- Write the description to a scratch file outside the repository and pass it with `--body`.
-- If something is not in Git or in the code and its interfaces, it is not documented, and that is the intent.
+Git is the only record: no ADR files, no `adr/` folder and no document that restates what Git holds. `p8 pr` puts the description, written to a scratch file outside the repository and passed with `--body`, into the message of the last commit of the pull request, as a block that starts with `Decision:`, and the same text is the pull request's description on the host.

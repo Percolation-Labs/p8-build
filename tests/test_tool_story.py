@@ -13,12 +13,17 @@ def settings_written(root: str) -> dict[str, str]:
 
 
 def settings_stated(root: str) -> dict[str, str]:
-    """Every setting the project's own copy of the settings skill lists, with the default it states as JSON. A value
-    written as a bare word is a string. The number of processors is the one default said in words: it is the machine's."""
-    with open(os.path.join(root, ".p8", "skills", "settings.md")) as f:
-        listed = re.findall(r"`(\w+\.\w+)`, default (?:`([^`]+)`|(the number of processors))", f.read())
-    cores = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count()
-    return {key: str(cores) if words else value if re.match(r"[\[\d]|true$|false$", value) else json.dumps(value) for key, value, words in listed}
+    """Every setting p8 settings lists, with its value as JSON, and the same when the project's settings file is away."""
+    def listed() -> dict[str, str]:
+        return {key: json.dumps(json.loads(value)) for key, value in re.findall(r"^(\S+) = (.*)$", p8(root, "settings"), re.M)}
+    config = os.path.join(root, ".p8", "config.json")
+    shown = listed()
+    os.rename(config, config + ".away")
+    try:
+        assert listed() == shown  # the file holds each default the core states
+    finally:
+        os.rename(config + ".away", config)
+    return shown
 
 
 OLDER = ("import sys; sys.path.insert(0, %r); from p8lib.record import event; "
@@ -37,14 +42,14 @@ def an_older_board(root: str) -> None:
 
 def test_a_new_project_is_ready_for_an_agent(tmp_path):
     """STORY-1, STORY-2: after init, which never overwrites a project, an agent can claim a card, build inside its box, commit and close the card.
-    SET-10: it starts with every setting at the default its settings skill states.
+    SET-15: it starts with every setting at the default p8 settings states.
     SET-14: so a commit refuses a file edited in place, and takes the same file once it is put.
     SET-12: verify.mode is what the project set, whatever an older p8 left on the board or in .p8/config.json, and p8 status still shows a red trunk.
     TOOL-18: p8 export-board counts the files committed outside the box of the card their commit names.
     P8-25: p8 decide records nothing and names p8 say note, and a decision an older p8 recorded still reads."""
     root = designed(tmp_path, "store,orders")
     an_older_board(root)
-    assert settings_written(root) == settings_stated(root)  # SET-10: a setting the skill leaves out is a difference too
+    assert settings_written(root) == settings_stated(root)  # SET-15: a setting p8 settings leaves out is a difference too
     again = run(str(tmp_path), "init", root, "--package", "demo", "--modules", "store,orders")
     assert again.returncode != 0 and "is already a project" in again.stderr  # STORY-2: refused by the rule, not by a crash
     assert "open" in p8(root, "board")

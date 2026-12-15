@@ -1,67 +1,48 @@
 # Working in a box
 
-You share one working directory and one trunk with other agents. Nobody has a private copy.
+You share one working directory and one trunk with other agents. Nobody has a private copy. You decide and carry on: the default is never to wait.
 
-## Before you touch anything
+## Taking a card
 
-0. Read `supervision.md`. You decide and carry on. You do not wait for permission.
-0. Read `postmortem.md`. When something goes wrong you owe five whys, and the fix goes to the root.
-0. Read `heliograph.md`. Report your progress on the bus at every step and read what is addressed to you.
-0. Read `soft-contracts.md` and everything in `.p8/contracts/`. They are contracts like any interface.
-0. Run `p8 settings` and read `settings.md`, `code-quality.md` and the language pack. Code quality comes before features.
-1. Read `.p8/schematic.json`. Find your module and its arrows.
-2. Run `p8 board`, then `p8 claim <card> --agent <you>`. The claim prints your box.
-3. If the claim says the card is occupied, do not work on it. Take other work from the board.
+0. Read everything in `.p8/contracts/`, then `code-quality.md`, `testing.md` and the language pack, and run `p8 settings`.
+1. Say who you are: `p8 roster --agent <you> --role builder --at <local or cloud>`. The place is a label: never a computer's name, a path or an address.
+2. Read `.p8/schematic.json`. Find your module and its arrows.
+3. Run `p8 board`, then `p8 claim <card> --agent <you>`. The claim prints your box. If the card is occupied, take other work from the board.
 
 ## Your box
 
 **No patterns.** Your box is the modules named in your card's surface. The schematic gives every file exactly one module, by its full path or by the folder it sits in. Nobody writes a list of file patterns, in a card, a brief or anywhere else.
 
-- `p8 who <path>` says which module and card a path belongs to. Ask before you create a file.
-- A path that belongs to no module is a hole in the schematic. You cannot commit it. Record a need on `.p8/schematic.json` and say which module should own it.
+- `p8 who <path>` says which module and card a path belongs to. Ask before you create a file. A path in no module is a hole in the schematic that nobody can commit: record a need on `.p8/schematic.json` naming the module that should own it.
 - If your work needs a module you do not hold, grow your surface with `p8 extend`. Never work around it.
-
-- You never edit a file in the shared folder. Open it with `p8 open <card> <path>... --agent <you>`, edit the copy in your scratch space, run it over everyone's finished files with `p8 try <card> --agent <you> -- <command>` (`-- p8 check` judges your copies, which plain `p8 check` does not read), and put every finished file in at once with `p8 put <card> --agent <you>`. Only files inside the paths your claim printed can be opened. `p8 drop` closes a file without putting it. A file you write in the scratch space without opening it is put by nothing: `p8 put` names it and gives the `p8 open` line, which keeps what you wrote. What the trunk does not hold is never deleted: when the space is cleared it moves to `<card>.dropped` beside it, and the command says where.
-- You read other modules through `<package>/<module>/interface.py` only. Never read or import another module's `_impl`.
-- You never edit an `interface.py`, anything in `fakes/`, any `test_contract.py`, `.p8/` or another module's files, unless the module that owns them is in your card's surface. `p8 who <path>` says which one that is.
-- If you believe you need a change outside your box, run
-  `p8 need <path> --agent <you> --why "<one sentence>"`
-  and then work around it or take other work. Do not make the change. That request is how the system learns the drawing is wrong.
+- You never edit a file in the shared folder. Open it with `p8 open <card> <path>... --agent <you>`, edit the copy in your scratch space, run it over everyone's finished files with `p8 try <card> --agent <you> -- <command>` (`-- p8 check` judges your copies, which plain `p8 check` does not read), and put every finished file in at once with `p8 put <card> --agent <you>`. To remove a file, open it and delete the copy. `p8 drop` closes a file without putting it. What the trunk does not hold is never deleted: when the space is cleared it moves to `<card>.dropped` beside it.
+- You read other modules through their interface only. Never read or import another module's `_impl`.
+- You never edit an interface, a fake, a contract test, `.p8/` or another module's files unless their module is in your surface. If you need a change outside your box, run `p8 need <path> --agent <you> --why "<one sentence>"`, then work around it or take other work. That need is how the system learns the drawing is wrong. To ask an agent for something, say it on the bus; never edit their files.
 
 ## Staying heard
 
-A holder that gives no sign on its card for `flow.quiet_minutes` (10) counts as stopped: its file and contract leases free for the next agent that asks, and its put files stay kept under its card.
+A holder that gives no sign on its card for `flow.quiet_minutes` counts as stopped: its leases free for the next agent that asks, and its put files stay kept under its card.
 
-- Every `p8` command you give is a sign. The long ones (`p8 commit`, `p8 verify`, `p8 pr`, `p8 follow`) beat every 45 seconds while they run, and so does a `p8b` stage you run with `--agent <you> --card <card>`, as `p8b scenarios --agent <you> --card <card>`.
-- Before a long think with no command running (reading, designing, a long edit), declare the step and how long it will take:
-  `p8 progress <card> --agent <you> --step K --of N --note "<what>" --minutes M`
-  The declared step holds your leases until those minutes have passed, up to 100 minutes, however quiet you are. Declare again if it runs longer.
+- Every `p8` command is a sign. The long ones (`p8 commit`, `p8 verify`, `p8 pr`, `p8 follow`) beat every 45 seconds while they run, and so does a `p8b` stage run with `--agent <you> --card <card>`.
+- Flash each step: `p8 progress <card> --agent <you> --step K --of N --note "<what>"`. Before a long think with no command running, add `--minutes M`: the step holds your leases until those minutes have passed, up to 100, however quiet you are.
+- Between steps, read what is addressed to you: `p8 hear --to <you> --last 5`. A `steer` from the supervisor is a decision already made. Act on it.
 
-## Holding a module others depend on
+## Deciding
 
-- Before you publish or change an interface, read the needs addressed to your module: `p8 hear --kind need --last 30`. Each one is a requirement from an agent that will build against you.
-- Merge the needs into one lean contract. Several agents usually want the same thing in different words. Find the smallest set of operations that serves all of them. Never add one operation for each agent that asked, and never add an option that only one caller wants when a general one would do.
-- Take every need into the contract that way, or refuse it with a reason. The commit that publishes the contract has one line for each: `Answers: <agent>: <what they needed>: taken in` or `: refused, <reason>`.
-- Say on the bus that the contract is out, to each agent that asked. They pull it and carry on against it.
-- Widen a contract. Do not break it. A change that takes something away needs every agent that uses it to agree first, on the bus.
+- When something is unclear, take the reading that fits the decisions already made, the schematic and the settings, and carry on. Record it with `p8 say note --agent <you> --text "<the choice, and why>"`, naming the contract that should have answered it. Never leave a card idle waiting for an answer; if the work truly cannot go on, record why with `p8 need` and take other work.
+- A setting is a decision too. Where one is unclear, set the sensible value with `p8 set <key> <value>`, commit it with its reasons and flag it for review. One the supervisor decided is theirs: disagree with a need. A setting wins over a guide. Never work around a setting or a cap; report it.
 
-## Building
+## When something goes wrong
 
-- Your implementation lives in `<package>/<module>/_impl/__init__.py` and exposes `build(...)` with the signature given in the interface docstring.
-- Dependencies are passed in to `build`. You do not construct them and you do not import their implementations.
-- Aspects (clock, log) are passed in as well.
-- Run only your own tests: `p8 test <module> --agent <you>`. You do not run the project's tests by hand: `p8 commit` runs them once, over a clean copy of your commit, where half-built work in other boxes is not seen.
-- Scratch tests of your own go in `tests/<module>/scratch_*.py`. They help you and never gate anything.
+- A failed trunk build, a commit that does not build from a clean copy, a finding, a wrong decision, a leaked boundary, a card past `flow.card_minutes` or a result that surprises you is owed a postmortem, by whoever caused it or else whoever found it.
+- Ask why five times, each answer a fact you checked, until you reach one of: a line missing from a contract, the philosophy or the language; a boundary or a home drawn wrong in the schematic; a rule that depended on someone remembering it; a setting with the wrong default; the order of work broken. "The agent made a mistake" and "be more careful" are never the end.
+- The postmortem is the message of the commit that makes the root fix: what happened, the five whys, what was missing, what changes at the root and which check now holds it, what was done at the symptom. Then `p8 say postmortem --agent <you> --text "<root cause>" commit=<fix> card=<card>`. Never patch a symptom without the root fix or a card for it.
 
-## Committing
+## Committing and finishing
 
-- Never run `git add`, `git commit`, `git push`, `git checkout`, `git stash`, `git reset` or `git clean` yourself. Other agents' unfinished work is in the same directory.
-- Commit with `p8 commit <card> --agent <you> -m "<spec message>" --clauses "<ids>"`. It commits only the files in your box.
-- A new file must belong to a module in your surface before you create it. A file outside it is not committed, and the commit you make without it will not build for anyone else.
-- Every commit must build and pass from a clean copy of exactly what was committed, never only in the shared folder.
-- Finish with `p8 done <card> --agent <you>`. It runs your contract tests and closes the card only if they pass.
-
-## The board
-
-- The board is the branch `p8-board`. It holds one file per card and one commit per event, and it is shared through origin so every device sees the same board.
-- Never check that branch out and never commit to it by hand. Only `p8` writes to it.
+- Your implementation lives in `<package>/<module>/_impl/` and exposes `build(...)` as the interface says. Dependencies and aspects (clock, log) are passed in to `build`.
+- Run only your own tests: `p8 test <module> --agent <you>`. Scratch tests go in `tests/<module>/scratch_*.py` and gate nothing.
+- Never run `git add`, `commit`, `push`, `checkout`, `stash`, `reset` or `clean` yourself. Other agents' unfinished work is in the same directory.
+- Commit with `p8 commit <card> --agent <you> -m "<spec message>" --clauses "<ids>"`, written as `adr-pull-request.md` says. It takes only the files your card put, and checks them from a clean copy of exactly what was committed.
+- Finish with `p8 done <card> --agent <you>`.
+- The board is the branch `p8-board`, shared through origin. Never check it out or commit to it: only `p8` writes it.

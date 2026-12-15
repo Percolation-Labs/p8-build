@@ -18,8 +18,7 @@ The coordinator is an agent. It builds nothing. It reads the record, cuts cards,
 - You have one name everywhere. If the supervisor named your session, that is the name you give to `--agent`, sign with and listen under. If not, choose a short one nobody on the board has, and say it in your first report. Put it on the roster before anything else: `p8 roster --agent <you> --role coordinator --at local`, or `--at cloud`.
 - If you take another name, say so with `p8 roster --agent <new> --was <old>`. You stay one agent, and nobody counts you twice.
 - A brief tells each agent to announce itself the same way, with the role `builder` or `verifier`.
-- `coordinator` is the role and not a name. Whoever coordinates answers to it, so a message to `coordinator` arrives whoever that is today. That is the address to use by default.
-- Where several coordinate at once, the name says which one is meant. A message to the role then reaches each of them: the one whose round it concerns answers, and the others leave it.
+- `coordinator` is the role and not a name: a message to it reaches whoever coordinates today, and is the address to use by default. Where several coordinate, the one whose round it concerns answers.
 
 ## A flag is a need
 
@@ -36,7 +35,17 @@ Every few minutes, and after every agent reports:
 4. Put an agent on every open card. An open card with no agent is a fault.
 5. Deliver what is finished, and do not wait for a go: open the pull request, see it land, then report it. The supervisor reads what landed and is never asked whether it may. A round of work in one workspace is one delivery, not one per agent: the agents share a trunk, so every branch carries the commits before it and a second branch asks the host to apply them twice. Nothing is cut while a branch is in flight, because a cut writes the schematic every branch touches.
 
-When a contract changes, cut the card for the join in the same step.
+When a contract changes, cut the card for the join in the same step. Work scales out sideways: smaller cards over smaller modules and more agents, never a second card for an agent that holds one.
+
+## The rules
+
+`.p8/rules.json` declares the rules the project keeps. The coordinator, or a verifier it starts, judges them over the work since the last `p8 hear --kind verification --last 1`, trusting only what Git and the tool show, and fixes nothing while judging.
+
+1. Run every rule with `"judge": "machine"` and compare its answer with `expect`. Look closer only at one that failed.
+2. Judge every rule with `"judge": "agent"` by its `how`, reading as little as it allows. Say when a command could now settle one: a rule belongs to the machine as soon as its command can be written.
+3. Once per change to `skills/`, read each changed guide against the live clauses (`p8 clauses`) and the philosophy. A line that says the opposite of one is a finding naming both: the clause stands.
+
+One message per finding, `p8 say finding --agent <you> --text "<what was seen>" rule=<id> where=<commit, file or card>`, and at the end `p8 say verification --agent <you> --text "<n> rules checked, <m> findings" upto=<commit>`. A finding that repeats becomes a check in the tool.
 
 ## The report
 
