@@ -1,9 +1,18 @@
 {
  "accept": "Old and new behave the same on copies of this repository at several moments: puts, a put racing a commit, and a follow with a real conflict run by the core; each new test fails without its change; the card removes more than it adds",
+ "handed_back": {
+  "by": "Milo2",
+  "held_by": "Milo2",
+  "note": "cut readable.py, p8b land with put as first caller",
+  "of": 5,
+  "silent_minutes": 0.1,
+  "step": 2,
+  "why": "Stopped after the first half: with readable.py kept, moving the landing into the core adds more than it removes (Python -65 +13, OCaml +74 and more). Built and green in a clone, not committed."
+ },
  "id": "the-core-lands-and-follows",
  "module": "cli",
- "owner": "Milo2",
- "status": "doing",
+ "owner": null,
+ "status": "open",
  "surface": [
   "process"
  ],
