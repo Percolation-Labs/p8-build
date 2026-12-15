@@ -37,10 +37,13 @@ def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
     A copy opened before leases were per file holds none, so its put asks for it, and is refused when another card has the file.
     With TXN-17, a drop gives a put file back to the trunk's version and keeps the dropper's copy aside.
     With TXN-11, a file a p8 command wrote counts as put, and with TXN-12, a commit prints the p8 open line for the files it closed.
-    With TXN-22, a put names each file that was never opened, and with TXN-24, opening it keeps what was written by hand."""
+    With TXN-22, a put names each file that was never opened, and with TXN-24, opening it keeps what was written by hand.
+    TXN-33: p8 open refuses a path that is no file while words of it are, as several paths given as one word, and opens nothing."""
     a = designed(tmp_path, "store,orders")
     impl, words, theirs = "demo/store/_impl/__init__.py", "demo/store/_impl/words.py", "demo/orders/_impl/__init__.py"
     p8(a, "claim", "store", "--agent", "Ada"); p8(a, "claim", "orders", "--agent", "Bob")
+    r = run(a, "open", "store", "%s demo/store/interface.py\n" % impl, "--agent", "Ada")  # TXN-33: two paths in one word are no new file
+    assert r.returncode == 1 and "these words of it are: demo/store/interface.py. Give each path as a word of its own." in r.stderr, r.stdout + r.stderr
     assert "new   " in p8(a, "open", "store", impl, words, "--agent", "Ada")
     scratch(a, "store", impl, "from demo.store._impl.words import WORDS\n\ndef build( -> object:\n")  # half an edit
     assert not os.path.exists(os.path.join(a, impl)) and status(a) == ""  # the shared folder holds none of it
