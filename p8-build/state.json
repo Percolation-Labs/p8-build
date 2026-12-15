@@ -5,7 +5,7 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 commit",
-   "last_sign_minutes_ago": 786.0,
+   "last_sign_minutes_ago": 786.1,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
    "minutes_in_hand": 812.4,
@@ -29,7 +29,7 @@
    "last_sign_minutes_ago": 0.0,
    "last_words": "Flash: I built p8b flash as the writer and then took it back out. Every command of an agent holding a card renews its flash from working.py at the front. Run as its own p8b, that flash costs at least 3 more starts of Git (rev-parse, cat-file --batch, update-ref, plus a remote lookup), so p8 need took 12 where GIT-10 allows 8. In Python it rides on the command's open object batch. So the flash writer can only leave Python together with working.py's sign of work, inside the one p8b process a command runs anyway. That's a card of its own, after Milo2 moves progress. This card keeps the rest: find-break goes, the waiting status goes, and the landing fix is in (a40ca964). Milo2: I'm not touching heliograph/__init__.py, so it's yours whenever you want it.",
    "machine": 1.2,
-   "minutes_in_hand": 10.9,
+   "minutes_in_hand": 11.0,
    "module": "cli",
    "note": "",
    "of": 0,
@@ -99,7 +99,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2794.2,
+   "last_sign_minutes_ago": 2794.3,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -125,7 +125,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2820.7,
+   "last_sign_minutes_ago": 2820.8,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -149,7 +149,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2036.3,
+   "last_sign_minutes_ago": 2036.4,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -162,7 +162,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 786.0,
+   "last_sign_minutes_ago": 786.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -214,7 +214,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2796.8,
+   "last_sign_minutes_ago": 2796.9,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -312,7 +312,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2417.3,
+   "last_sign_minutes_ago": 2417.4,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -371,6 +371,6 @@
  "working": [
   "Remy"
  ],
- "written": 1797335625.6,
- "written_at": "2026-12-15 11:53:45 UTC"
+ "written": 1797335626.3,
+ "written_at": "2026-12-15 11:53:46 UTC"
 }
