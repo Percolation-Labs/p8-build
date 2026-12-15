@@ -22,27 +22,6 @@
    "worked": 227.4
   },
   {
-   "agent": "Orla",
-   "card": "acceptance-reads-status-cards",
-   "claimed": 1797300522.474,
-   "doing": "p8 open",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": null,
-   "machine": 0.1,
-   "minutes_in_hand": 0.4,
-   "module": "ci",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "ci"
-   ],
-   "worked": 0.2
-  },
-  {
    "agent": "Milo2",
    "card": "one-lock-for-core-and-tool",
    "claimed": 1797299728.459,
@@ -62,6 +41,16 @@
     "process"
    ],
    "worked": 13.6
+  },
+  {
+   "agent": "Orla",
+   "card": "acceptance-reads-status-cards",
+   "machine": 0.1,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 0.4,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 0.2
   },
   {
    "agent": "Remy",
@@ -241,11 +230,11 @@
    "cards": [
     "acceptance-reads-status-cards"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Pax",
@@ -341,7 +330,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 18.0,
+   "last_sign_minutes_ago": 18.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -408,9 +397,7 @@
   "commit": "135a8a17cf6ba03d3007e820be28822d31aa3024",
   "subject": "ci: the acceptance counts and compares the cards of p8 status --cards, not its state lines"
  },
- "working": [
-  "Orla"
- ],
- "written": 1797300544.3,
+ "working": [],
+ "written": 1797300544.5,
  "written_at": "2026-12-15 02:09:04 UTC"
 }
