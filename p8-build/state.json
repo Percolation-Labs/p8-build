@@ -5,7 +5,7 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 commit",
-   "last_sign_minutes_ago": 176.7,
+   "last_sign_minutes_ago": 176.8,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
    "minutes_in_hand": 203.1,
@@ -19,7 +19,7 @@
    "surface": [
     "scenario"
    ],
-   "worked": 202.8
+   "worked": 202.9
   },
   {
    "agent": "Orla",
@@ -29,7 +29,7 @@
    "last_sign_minutes_ago": 0.7,
    "last_words": null,
    "machine": 1.0,
-   "minutes_in_hand": 2.4,
+   "minutes_in_hand": 2.5,
    "module": "tool-claim",
    "note": "",
    "of": 0,
@@ -57,7 +57,7 @@
    "last_sign_minutes_ago": 22.5,
    "last_words": "step 3 of 4, moving p8 pr into p8b pr",
    "machine": 0.5,
-   "minutes_in_hand": 28.0,
+   "minutes_in_hand": 28.1,
    "module": "tool-delivery",
    "note": "moving p8 pr into p8b pr",
    "of": 4,
@@ -72,17 +72,31 @@
     "tool-stories",
     "process"
    ],
-   "worked": 27.5
+   "worked": 27.6
   },
   {
    "agent": "Remy",
-   "card": "sync-by-the-core",
-   "machine": 0.3,
-   "minutes_ago": 1.7,
-   "minutes_in_hand": 7.9,
-   "staffed": 4.7,
-   "state": "finished",
-   "worked": 7.6
+   "card": "the-tool-reads-events-from-the-core",
+   "claimed": 1797299070.137,
+   "doing": null,
+   "last_sign_minutes_ago": 0.0,
+   "last_words": null,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "module": "tool-record",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.1,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "tool-record",
+    "cli",
+    "tool-stories",
+    "process"
+   ],
+   "worked": 0.0
   }
  ],
  "faults": [
@@ -99,11 +113,9 @@
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 3279.3
+  "oldest_minutes": 3279.4
  },
- "open_cards": [
-  "the-tool-reads-events-from-the-core"
- ],
+ "open_cards": [],
  "open_unheld": [],
  "processors": 10,
  "project": "p8-build",
@@ -115,7 +127,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2160.7,
+   "last_sign_minutes_ago": 2160.8,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -126,7 +138,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1941.9,
+   "last_sign_minutes_ago": 1942.0,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -139,7 +151,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2184.9,
+   "last_sign_minutes_ago": 2185.0,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -152,7 +164,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 2177.3,
+   "last_sign_minutes_ago": 2177.4,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -165,7 +177,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2211.4,
+   "last_sign_minutes_ago": 2211.5,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -191,7 +203,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 2012.4,
+   "last_sign_minutes_ago": 2012.5,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -202,7 +214,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1427.0,
+   "last_sign_minutes_ago": 1427.1,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -215,7 +227,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 176.7,
+   "last_sign_minutes_ago": 176.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -267,7 +279,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2187.5,
+   "last_sign_minutes_ago": 2187.6,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -291,13 +303,13 @@
    "aliases": [],
    "at": null,
    "cards": [
-    "sync-by-the-core"
+    "the-tool-reads-events-from-the-core"
    ],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "finished"
+   "state": "working"
   },
   {
    "agent": "Rho",
@@ -317,7 +329,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1672.0,
+   "last_sign_minutes_ago": 1672.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -330,7 +342,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2136.2,
+   "last_sign_minutes_ago": 2136.3,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -341,7 +353,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1951.3,
+   "last_sign_minutes_ago": 1951.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -365,7 +377,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1808.0,
+   "last_sign_minutes_ago": 1808.1,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -391,7 +403,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 2122.4,
+   "last_sign_minutes_ago": 2122.5,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -404,7 +416,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 2103.8,
+   "last_sign_minutes_ago": 2103.9,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -422,8 +434,9 @@
   "subject": "card: The tool reads the record through p8b hear --json, and its own event cache goes"
  },
  "working": [
-  "Orla"
+  "Orla",
+  "Remy"
  ],
- "written": 1797299066.6,
- "written_at": "2026-12-15 01:44:26 UTC"
+ "written": 1797299070.2,
+ "written_at": "2026-12-15 01:44:30 UTC"
 }
