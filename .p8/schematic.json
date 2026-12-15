@@ -1805,15 +1805,6 @@
    "accept": "record.kept, events_in, shape and the events cache are gone; events() asks p8b hear --json; the same events, in the same order"
   },
   {
-   "id": "an-old-release-answers-a-merged-command",
-   "module": "tool-check",
-   "title": "A release from before a merge is asked by the command's old name (#181)",
-   "surface": [
-    "tool-check",
-    "tool-export"
-   ]
-  },
-  {
    "id": "one-lock-for-core-and-tool",
    "module": "tool-delivery",
    "title": "The tool and the core hold one kind of lock on the trunk and the landing",
@@ -1821,6 +1812,14 @@
     "process"
    ],
    "accept": "The core and the tool, racing from two processes and from two containers on one mounted folder, wait for each other on commit.lock and landing.lock; the story that holds the lock from outside fails without the change"
+  },
+  {
+   "id": "release-0-0-23",
+   "module": "ci",
+   "title": "the version is 0.0.23: one writer of the board, p8b pr, 27 commands",
+   "surface": [
+    "ci"
+   ]
   }
  ]
 }
