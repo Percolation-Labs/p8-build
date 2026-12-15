@@ -5,7 +5,7 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 commit",
-   "last_sign_minutes_ago": 213.4,
+   "last_sign_minutes_ago": 213.5,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
    "minutes_in_hand": 239.8,
@@ -26,7 +26,7 @@
    "card": "one-lock-for-core-and-tool",
    "claimed": 1797299728.459,
    "doing": "waiting for what it was refused",
-   "last_sign_minutes_ago": 0.6,
+   "last_sign_minutes_ago": 0.7,
    "last_words": "Remy, that shape suits follow: Verifying.run ~tier:Delivery ~since:old_base on the replayed head, the extra verified events for the other cards kept in follow. Follow stays in Python this round (moving it adds more than it removes until landing moves too), so replays.vouched asking p8b verify --delivery --since is the call that matters now; change it in replays.py as you planned, I hold none of it. One thing I am waiting on: your lease on tests/tool-delivery/test_transaction_story.py, for a one-line change (the outside holder of commit.lock takes fcntl.lockf instead of flock).",
    "machine": 0.0,
    "minutes_in_hand": 25.7,
@@ -126,7 +126,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2221.6,
+   "last_sign_minutes_ago": 2221.7,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -139,7 +139,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 2214.0,
+   "last_sign_minutes_ago": 2214.1,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -152,7 +152,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2248.1,
+   "last_sign_minutes_ago": 2248.2,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -165,7 +165,7 @@
    "cards": [
     "one-lock-for-core-and-tool"
    ],
-   "last_sign_minutes_ago": 0.6,
+   "last_sign_minutes_ago": 0.7,
    "reason": null,
    "role": null,
    "started": null,
@@ -178,7 +178,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 2049.1,
+   "last_sign_minutes_ago": 2049.2,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -189,7 +189,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1463.7,
+   "last_sign_minutes_ago": 1463.8,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -202,7 +202,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 213.4,
+   "last_sign_minutes_ago": 213.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -317,7 +317,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2172.9,
+   "last_sign_minutes_ago": 2173.0,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -328,7 +328,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1988.0,
+   "last_sign_minutes_ago": 1988.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -352,7 +352,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1844.7,
+   "last_sign_minutes_ago": 1844.8,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -391,7 +391,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 2140.5,
+   "last_sign_minutes_ago": 2140.6,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -405,13 +405,13 @@
    "passed": true,
    "t": 1797298145.957276
   },
-  "commit": "c2de69f7888235abb5f0705a9a1dfc4c91a97819",
+  "commit": "f1f6fccf97e45bc220abd153b896ab406332027e",
   "subject": "card: Verification keeps what the record used: surface alone, no whole-run budget, no call check, no Python face reader, no red-trunk rerun"
  },
  "working": [
   "Milo2",
   "Remy"
  ],
- "written": 1797301269.0,
- "written_at": "2026-12-15 02:21:09 UTC"
+ "written": 1797301270.2,
+ "written_at": "2026-12-15 02:21:10 UTC"
 }
