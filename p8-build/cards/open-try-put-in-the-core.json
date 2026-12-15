@@ -1,6 +1,9 @@
 {
  "accept": "p8 open (--wait, --look, --close), p8 try and p8 put run in p8b and the Python they replace is gone; a wait wakes on a close made offline and on a done, says what it waits for, and names two cards that wait on each other",
  "contract": [],
+ "extended": [
+  "tool-check"
+ ],
  "files": [
   "core/PROTOCOL.md",
   "core/packs/python/pack.py",
@@ -43,7 +46,8 @@
   "tool-cli",
   "pack",
   "contract",
-  "tool"
+  "tool",
+  "tool-check"
  ],
  "title": "p8 open, try and put are the core's, and a wait wakes on what it waits for"
 }
