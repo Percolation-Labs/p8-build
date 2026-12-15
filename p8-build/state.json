@@ -19,7 +19,7 @@
    "surface": [
     "scenario"
    ],
-   "worked": 266.6
+   "worked": 266.7
   },
   {
    "agent": "Milo2",
@@ -27,7 +27,7 @@
    "claimed": 1797302142.243,
    "doing": null,
    "last_sign_minutes_ago": 0.0,
-   "last_words": "step 3 of 5, porting follow into the core: replay, resolve space, kept refs, landing",
+   "last_words": "Remy, p8b land is in (5df6dcae), and cli.ml's main now dispatches who, pr and land from the reading table, so put verify there too. I am porting follow into the core now; its replays will call your Verifying.run ~tier:Delivery ~since directly, with the shape you gave. When will Verifying be committed? Until then I test follow's replays against the Python verifier.",
    "machine": 0.8,
    "minutes_in_hand": 12.6,
    "module": "cli",
@@ -58,7 +58,7 @@
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 3343.1
+  "oldest_minutes": 3343.2
  },
  "open_cards": [
   "verification-in-the-core"
@@ -187,7 +187,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1995.0,
+   "last_sign_minutes_ago": 1995.1,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -252,7 +252,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2210.3,
+   "last_sign_minutes_ago": 2210.4,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -263,7 +263,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1735.8,
+   "last_sign_minutes_ago": 1735.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -300,7 +300,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 16.5,
+   "last_sign_minutes_ago": 16.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -324,7 +324,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 2175.5,
+   "last_sign_minutes_ago": 2175.6,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -337,7 +337,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 2186.2,
+   "last_sign_minutes_ago": 2186.3,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -370,6 +370,6 @@
  "working": [
   "Milo2"
  ],
- "written": 1797302896.9,
- "written_at": "2026-12-15 02:48:16 UTC"
+ "written": 1797302898.6,
+ "written_at": "2026-12-15 02:48:18 UTC"
 }
