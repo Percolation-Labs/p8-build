@@ -57,7 +57,7 @@
    "card": "the-core-follows-and-delivers",
    "claimed": 1797297386.474,
    "doing": null,
-   "last_sign_minutes_ago": 6.4,
+   "last_sign_minutes_ago": 6.5,
    "last_words": "step 3 of 4, moving p8 pr into p8b pr",
    "machine": 0.5,
    "minutes_in_hand": 12.0,
@@ -111,7 +111,7 @@
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 187 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-core-follows-and-delivers has been in the hands of Milo2 for 11 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 163 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/schematic.json, leased by Remy on card one-board-writer, unclaimed for 3263 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 2 needs on .p8/schematic.json, in the module process, where card one-board-writer (Remy) works, unclaimed for 3263 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1667 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1756 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card the-core-follows-and-delivers (Milo2) works, unclaimed for 1477 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
@@ -197,7 +197,7 @@
    "cards": [
     "the-core-follows-and-delivers"
    ],
-   "last_sign_minutes_ago": 6.4,
+   "last_sign_minutes_ago": 6.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -247,7 +247,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1915.1,
+   "last_sign_minutes_ago": 1915.2,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -260,7 +260,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1937.8,
+   "last_sign_minutes_ago": 1937.9,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -299,7 +299,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1763.2,
+   "last_sign_minutes_ago": 1763.3,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -325,7 +325,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2130.4,
+   "last_sign_minutes_ago": 2130.5,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -373,7 +373,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 10.5,
+   "last_sign_minutes_ago": 10.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -397,7 +397,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 2095.6,
+   "last_sign_minutes_ago": 2095.7,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -437,14 +437,14 @@
    "passed": true,
    "t": 1797293291.650634
   },
-  "commit": "8266fce40bd3d3cb98a337e80f993551e62e0884",
-  "subject": "card: p8 wait becomes p8 open --wait (and --look), p8 drop p8 open --close"
+  "commit": "8ec25fba06ce4ad8a797419bccdb89d067832858",
+  "subject": "board: one writer of board commits, p8b write"
  },
  "working": [
   "Milo2",
   "Orla",
   "Remy"
  ],
- "written": 1797298104.0,
- "written_at": "2026-12-15 01:28:24 UTC"
+ "written": 1797298105.2,
+ "written_at": "2026-12-15 01:28:25 UTC"
 }
