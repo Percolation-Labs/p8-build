@@ -70,14 +70,14 @@
     "tool",
     "tool-check"
    ],
-   "worked": 20.0
+   "worked": 20.1
   }
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 764 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card follow-passes-the-cores-lines-as-they-come has been in the hands of Milo2 for 16 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card open-try-put-in-the-core has been in the hands of Remy for 21 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 740 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 741 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 3840 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 2244 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 2333 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
@@ -102,7 +102,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2722.2,
+   "last_sign_minutes_ago": 2722.3,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -304,7 +304,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2233.5,
+   "last_sign_minutes_ago": 2233.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -341,7 +341,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 27.6,
+   "last_sign_minutes_ago": 27.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -405,12 +405,12 @@
    "passed": true,
    "t": 1797302274.199644
   },
-  "commit": "a83d5e7255576fa75cf0e3e939d50b431b00d001",
-  "subject": "tool-claim: a cut that cannot land moves no trunk, and a card the trunk draws already is not cut again"
+  "commit": "1279b72905842e6bc9f829620995cb92f6770ee0",
+  "subject": "cli: p8 open, try and put are the core's, and a wait wakes on what it waits for"
  },
  "working": [
   "Remy"
  ],
- "written": 1797332758.3,
- "written_at": "2026-12-15 11:05:58 UTC"
+ "written": 1797332759.5,
+ "written_at": "2026-12-15 11:05:59 UTC"
 }
