@@ -1771,19 +1771,6 @@
    "accept": "A person who cuts two cards whose surfaces overlap sees the suite fail before any agent is staffed, and sees the failure named as work redone rather than as work merely delayed"
   },
   {
-   "id": "five-guides-and-nine-rules",
-   "module": "skills",
-   "title": "Five guides and nine rules stay",
-   "surface": [
-    "skills",
-    "process",
-    "contracts",
-    "tool",
-    "tool-stories"
-   ],
-   "accept": "skills/ holds five guides, each within 60 lines; .p8/rules.json holds nine rules and the template eight; no source cites a guide or rule that went; the diff removes far more than it adds"
-  },
-  {
    "id": "the-core-writes-the-state",
    "module": "watch",
    "title": "The core writes state.json and prints p8 status, and state-file, --state-by and p8b waits go",
@@ -1801,15 +1788,14 @@
    "accept": "state.json is written by the core, byte for byte as the Python wrote it, and 0.0.18 to 0.0.21 read it; p8 status is the core's; tools/p8lib/export/state.py is gone"
   },
   {
-   "id": "done-takes-the-verification-commit-took",
-   "module": "tool-claim",
-   "title": "p8 done takes the verification p8 commit or p8 follow kept on a trunk that moved (#171)",
+   "id": "open-refuses-paths-given-as-one-word",
+   "module": "tool-delivery",
+   "title": "p8 open refuses several paths given as one word (#178)",
    "surface": [
-    "tool-claim",
     "tool-delivery",
     "tool-stories"
    ],
-   "accept": "A card whose commit landed on a trunk that moved, meeting none of it, closes with no p8 verify, and the story fails without the fix"
+   "accept": "p8 open with two paths joined by a space in one word refuses, names the paths, and leases and makes nothing; the story fails without the fix"
   }
  ]
 }
