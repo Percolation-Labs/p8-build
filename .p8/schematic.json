@@ -1815,22 +1815,19 @@
    "accept": "every board commit the tool makes is made by p8b write, the same bytes as before; the Python writer, its follower and its retry are gone"
   },
   {
-   "id": "extend-into-claim",
-   "module": "tool-claim",
-   "title": "p8 extend becomes p8 claim <card> --module M --why W",
+   "id": "wait-and-drop-into-open",
+   "module": "tool-delivery",
+   "title": "p8 wait becomes p8 open --wait (and --look), p8 drop p8 open --close",
    "surface": [
     "ci",
     "cli",
-    "contracts",
     "scenario",
-    "site",
     "skills",
+    "tool",
     "tool-claim",
     "tool-cli",
     "tool-delivery",
-    "tool-jurisdiction",
-    "tool-sync",
-    "types"
+    "tool-sync"
    ]
   }
  ]
