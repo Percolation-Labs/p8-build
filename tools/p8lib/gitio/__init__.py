@@ -274,11 +274,6 @@ def identity(who: str, mail: str | None = None, when: str | None = None) -> dict
         env["GIT_AUTHOR_DATE"] = env["GIT_COMMITTER_DATE"] = when + " +0000"
     return env
 
-def identity_of(commit: str) -> dict[str, str]:
-    """The identity and the time a commit was written with, so a copy of it reads the same."""
-    who, mail, when = git("log", "-1", "--format=%an|%ae|%at", commit).stdout.strip().split("|")
-    return identity(who, mail, when)
-
 def new_tree(base: str | None, files: dict[str, str | None]) -> str:
     """The tree of base with these files changed, a file whose blob is None taken out. No index takes part, and no
     file of the folder."""

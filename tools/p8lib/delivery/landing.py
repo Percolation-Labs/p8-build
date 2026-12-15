@@ -43,19 +43,18 @@ def trunk_still(who: str, what: str) -> Iterator[float]:
         lock.flush()
         yield round(time.time() - t0, 3)
 
-def hashes(paths: list[str], root: str = ROOT, filters: bool = False) -> dict[str, str | None]:
+def hashes(paths: list[str], root: str = ROOT) -> dict[str, str | None]:
     """What each file holds now, as the name Git would give its content. None for a path that is no file."""
     there = [p for p in paths if os.path.isfile(os.path.join(root, p))]
     out: dict[str, str | None] = {p: None for p in paths}
     if there:
-        args = ["git", "hash-object", "--stdin-paths"] + ([] if filters else ["--no-filters"])
-        r = subprocess.run(args, cwd=root, input="".join(os.path.join(root, p) + "\n" for p in there), capture_output=True, text=True)
+        r = subprocess.run(["git", "hash-object", "--stdin-paths", "--no-filters"], cwd=root, input="".join(os.path.join(root, p) + "\n" for p in there), capture_output=True, text=True)
         if r.returncode:
             sys.exit("p8: git hash-object failed: " + r.stderr.strip())
         out.update(zip(there, r.stdout.split()))
     return out
 
-def land(arrivals: list[Arrival], root: str = ROOT) -> None:
+def land(arrivals: list[Arrival]) -> None:
     """The transaction on the shared folder, while the caller holds landing(): p8b land writes every file whole beside
     its place, then renames each into it, so no reader sees half a file. If any step fails, every file goes back as
     it was and the tool stops."""

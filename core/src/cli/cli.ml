@@ -40,6 +40,7 @@ let usage entries =
         command ("watch", "wait for messages on the board to the names given by --for, print each, and leave a receipt") ]
     @ List.map command Asking.usage
     @ [ command ("pr", "pr <name> --title \"ADR: ...\" --body FILE: deliver the newest verified commit on main as the branch pr/<name>, its message carrying the decision");
+        command ("follow", "follow [--agent A] [--tool DIR]: bring the workspace in step with main on origin, replaying local commits on top, verified, and landing the trunk's files in one step");
         command ("land", "land [--held]: put the files given on standard input, one 'path<TAB>blob|-<TAB>mode' a line, into the shared folder whole or not at all, under landing.lock unless the caller holds it");
         command ("who", "who <path>... [--contract M]... [--worked CARD=SECONDS,...]: who holds each file and each module's contract, as the lease decides an open of it, one line of JSON each");
         command Status.usage;
@@ -188,7 +189,7 @@ let who args =
 (* The commands that read their own words, which no stage declares. *)
 let reading =
   [ ("status", Status.main); ("needs", Needing.main); ("write", Writing.main); ("sync", Syncing.main); ("who", who);
-    ("pr", Pull_request.main); ("land", Landing.main) ]
+    ("pr", Pull_request.main); ("land", Landing.main); ("follow", Following.main) ]
 
 (* The version is answered before anything is looked for, so it is told anywhere. *)
 let main argv =

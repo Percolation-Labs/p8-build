@@ -7,3 +7,7 @@ val line : Jx.t -> string
 
 val pretty : Jx.t -> string
 (** [json.dumps(v, sort_keys=True, indent=1)], with no newline at the end. How a card file is written. *)
+
+val in_order : int -> Jx.t -> string
+(** [json.dumps(v, indent=n)] of an ASCII value: keys in the order they stand, with no newline at the end. How the
+    schematic is written. *)
