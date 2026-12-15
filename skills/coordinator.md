@@ -31,7 +31,7 @@ Every few minutes, and after every agent reports:
 
 1. Read `p8 needs` and the fault lines of `p8 status`.
 2. Cut the smallest set of cards that covers the needs. This is judgement, so the tool does not do it. Several needs with one root are one card for the root, and one need naming two roots is two cards, one decision each: a card with two decisions in it runs past its minutes and the fault reads as the agent's. A need that is stale, or that a commit on the trunk already answered, gets no card: `p8 close-need <need>... --agent <you> --why "<reason>"`, or `--commit <hash>`. The agent that asked is told.
-3. Take the needs onto their cards with `p8 take`. At 20 open cards or at `flow.max_open_needs` `p8 cut` refuses and names a batch: take that first. The take opens the card for its module, and `--card` puts the needs of other files with the same root on it.
+3. Take the needs onto their cards with `p8 needs --take`. At 20 open cards or at `flow.max_open_needs` `p8 cut` refuses and names a batch: take that first. The take opens the card for its module, and `--card` puts the needs of other files with the same root on it.
 4. Put an agent on every open card. An open card with no agent is a fault.
 5. Deliver what is finished, and do not wait for a go: open the pull request, see it land, then report it. The supervisor reads what landed and is never asked whether it may. A round of work in one workspace is one delivery, not one per agent: the agents share a trunk, so every branch carries the commits before it and a second branch asks the host to apply them twice. Nothing is cut while a branch is in flight, because a cut writes the schematic every branch touches.
 

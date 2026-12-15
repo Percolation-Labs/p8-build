@@ -207,7 +207,7 @@ both; r B p8 hear --to Bob --last 5; has "the store answers one now" "Bob did no
 r B p8 need shop/store/interface.py --agent Bob --why "orders needs the store to count its items"; want "p8 need stopped"
 both; r A p8 needs
 has "^shop/store/interface.py:" "the need is not listed under its file on the other machine"; has "orders needs the store to count its items" "the need's reason is not shown"
-r A p8 take shop/store/interface.py --agent Dex; want "p8 take stopped"
+r A p8 needs --take shop/store/interface.py --agent Dex; want "p8 needs --take stopped"
 card="$(echo "$o" | sed -n 's/^opened card \([^ ]*\) .*/\1/p')"; [ -n "$card" ] || { no "taking the needs opened no card: $(said)"; card=needs-contracts; }
 both; r B p8 status --cards; has "^$card " "the card opened for the need is not on the other machine's board"
 r A p8 claim "$card" --agent Dex; want "Dex could not claim the card $card"

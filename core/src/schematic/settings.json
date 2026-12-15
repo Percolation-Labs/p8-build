@@ -34,5 +34,5 @@
   "enforced": "the lease decision of p8b (claim, open, put) frees a quiet holder's leases at the next ask, and a refusal says when they run out"},
  {"key": "flow.max_open_needs", "default": 30, "choices": "a whole number above zero",
   "means": "how many needs may wait with nobody having taken them, the count p8 needs and p8 status print. At the cap nothing new is cut until a batch is answered, refused with its reason, or merged into one card",
-  "enforced": "p8 cut refuses a new card at the cap and names the batch to deal with first. p8 take is never refused for it, so needs can always be put on a card"}
+  "enforced": "p8 cut refuses a new card at the cap and names the batch to deal with first. p8 needs --take is never refused for it, so needs can always be put on a card"}
 ]

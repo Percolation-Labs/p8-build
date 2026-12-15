@@ -93,7 +93,7 @@ let surface_json (s : Schematic.t) (c : Schematic.card) on_board =
   let drawn = List.find_opt (fun j -> Jx.str_opt j "id" = Some c.card_id) (Jx.list s.raw "cards") in
   strs (Option.value ~default:[ c.module_id ] (List.find_map (fun j -> Option.bind j named) [ drawn; on_board ]))
 
-(* The cards the board holds that the schematic does not draw: a card opened on the board, by p8 take or by a
+(* The cards the board holds that the schematic does not draw: a card opened on the board, by p8 needs --take or by a
    contract change, is a card of the project like any other. *)
 let board_only i =
   let drawn id = List.exists (fun (c : Schematic.card) -> c.card_id = id) i.schematic.cards in

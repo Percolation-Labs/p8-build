@@ -82,7 +82,7 @@ let unclaimed (m : Moment.t) nested needs =
       (if path = "" then "no named file" else path)
       (place m nested path) (int_of_float (minutes m oldest)) (limit m)
       (String.concat ", " (List.sort_uniq compare (List.map (fun (n : Needs.t) -> n.agent) needs)))
-      (if path = "" then "" else sprintf " Take it: p8 take %s --agent <you>" path)
+      (if path = "" then "" else sprintf " Take it: p8 needs --take %s --agent <you>" path)
   in
   List.map line (grouped (fun (n : Needs.t) -> Option.value n.path ~default:"") waiting)
 
