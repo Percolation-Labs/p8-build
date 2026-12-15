@@ -8,7 +8,7 @@
    "last_sign_minutes_ago": 121.2,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
-   "minutes_in_hand": 147.5,
+   "minutes_in_hand": 147.6,
    "minutes_left": null,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
@@ -20,14 +20,14 @@
    "surface": [
     "scenario"
    ],
-   "worked": 147.2
+   "worked": 147.3
   },
   {
    "agent": "Orla",
    "card": "delta-and-events-go",
    "claimed": 1797295717.041,
    "doing": "p8 open",
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "last_words": null,
    "machine": 0.0,
    "minutes_in_hand": 0.3,
@@ -52,7 +52,7 @@
    "card": "export-board-goes",
    "claimed": 1797295729.564,
    "doing": "p8 open",
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "last_words": null,
    "machine": 0.0,
    "minutes_in_hand": 0.1,
@@ -76,10 +76,32 @@
    "worked": 0.1
   },
   {
+   "agent": "Kit",
+   "card": "the-trunk-story-asks-no-installed-release",
+   "claimed": 1797295736.161,
+   "doing": null,
+   "last_sign_minutes_ago": 0.0,
+   "last_words": null,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "minutes_left": null,
+   "module": "tool",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.0,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "tool"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "Milo2",
    "card": "wait-asks-the-rule-open-is-decided-by",
    "machine": 0.7,
-   "minutes_ago": 6.6,
+   "minutes_ago": 6.7,
    "minutes_in_hand": 5.0,
    "staffed": 0.0,
    "state": "finished",
@@ -100,7 +122,7 @@
   "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 1839 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 1600 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
   "fault line: 2 needs on tools/p8lib/claim/__init__.py, leased by Orla on card delta-and-events-go, unclaimed for 3231 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card delta-and-events-go (Orla) works, unclaimed for 1873 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card delta-and-events-go (Orla) works, unclaimed for 1874 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/committing.py, leased by Orla on card delta-and-events-go, unclaimed for 1687 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card delta-and-events-go (Orla) works, unclaimed for 292 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card delta-and-events-go (Orla) works, unclaimed for 1839 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
@@ -118,9 +140,7 @@
   "count": 32,
   "oldest_minutes": 3318.2
  },
- "open_cards": [
-  "the-trunk-story-asks-no-installed-release"
- ],
+ "open_cards": [],
  "open_unheld": [],
  "processors": 10,
  "project": "p8-build",
@@ -161,6 +181,19 @@
    "role": "builder",
    "started": 1797167042.154,
    "state": "finished"
+  },
+  {
+   "agent": "Kit",
+   "aliases": [],
+   "at": null,
+   "cards": [
+    "the-trunk-story-asks-no-installed-release"
+   ],
+   "last_sign_minutes_ago": 0.0,
+   "reason": null,
+   "role": null,
+   "started": null,
+   "state": "working"
   },
   {
    "agent": "Lin",
@@ -245,7 +278,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1875.6,
+   "last_sign_minutes_ago": 1875.7,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -258,7 +291,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1898.3,
+   "last_sign_minutes_ago": 1898.4,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -271,7 +304,7 @@
    "cards": [
     "delta-and-events-go"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -297,7 +330,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1723.7,
+   "last_sign_minutes_ago": 1723.8,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -310,7 +343,7 @@
    "cards": [
     "export-board-goes"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": "the file tools/p8lib/export/__init__.py is held by Orla",
    "role": null,
    "started": null,
@@ -323,7 +356,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2090.9,
+   "last_sign_minutes_ago": 2091.0,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -371,7 +404,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 15.7,
+   "last_sign_minutes_ago": 15.8,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -395,7 +428,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 2056.1,
+   "last_sign_minutes_ago": 2056.2,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -439,8 +472,9 @@
   "subject": "card: The trunk tool story finds its core with no release installed"
  },
  "working": [
+  "Kit",
   "Orla"
  ],
- "written": 1797295733.7,
- "written_at": "2026-12-15 00:48:53 UTC"
+ "written": 1797295736.3,
+ "written_at": "2026-12-15 00:48:56 UTC"
 }
