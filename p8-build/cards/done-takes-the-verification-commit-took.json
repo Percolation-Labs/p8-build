@@ -1,6 +1,9 @@
 {
  "accept": "A card whose commit landed on a trunk that moved, meeting none of it, closes with no p8 verify, and the story fails without the fix",
- "contract": [],
+ "contract": [
+  "tool-claim",
+  "tool-delivery"
+ ],
  "files": [
   "tests/tool-claim/test_commit_story.py",
   "tests/tool-delivery/test_following_story.py",
