@@ -137,11 +137,11 @@ def quiet_on_another_clone(tmp_path) -> None:
     b = os.path.join(str(tmp_path), "two", "b")
     git(os.path.dirname(b), "clone", "-q", "origin.git", b)
     p8(b, "claim", "orders", "--agent", "Bram")
-    p8(b, "extend", "orders", "api", "--agent", "Bram", "--why", "orders posts to the api")
+    p8(b, "claim", "orders", "--module", "api", "--agent", "Bram", "--why", "orders posts to the api")
     r = run(b, "open", "orders", "demo/api/_impl/__init__.py", "--agent", "Bram")
     assert r.returncode == 3 and "occupied: the file demo/api/_impl/__init__.py is held by Cy on card api, last heard from 0 minutes ago" in r.stdout
     assert "Its lease runs out in 1 minute, at " in r.stdout or not core
-    assert "demo/store/" in p8(b, "extend", "orders", "store", "--agent", "Bram", "--why", "orders reads the store")
+    assert "demo/store/" in p8(b, "claim", "orders", "--module", "store", "--agent", "Bram", "--why", "orders reads the store")
     out = p8(b, "open", "orders", "demo/store/_impl/__init__.py", "--agent", "Bram")  # granted at once, asked once
     assert ("closed store for Ada: its work is in" in out if core else "took over an expired lease" in out)
     p8(a, "sync")
@@ -159,7 +159,7 @@ def two_clones_one_file(tmp_path) -> None:
     a, origin, b = designed(race, "store,orders", origin=True), os.path.join(race, "origin.git"), os.path.join(race, "b")
     p8(a, "claim", "store", "--agent", "Ada")
     git(race, "clone", "-q", origin, b)
-    p8(b, "claim", "orders", "--agent", "Bram"); p8(b, "extend", "orders", "store", "--agent", "Bram", "--why", "the shelf")
+    p8(b, "claim", "orders", "--agent", "Bram"); p8(b, "claim", "orders", "--module", "store", "--agent", "Bram", "--why", "the shelf")
     p8(a, "sync")
     offline, shelf = dict(ENV, P8_OFFLINE="1"), "demo/store/_impl/__init__.py"
     for where, card, who in ((a, "store", "Ada"), (b, "orders", "Bram")):  # both are granted the file before either has synced

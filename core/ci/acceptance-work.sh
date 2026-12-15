@@ -23,7 +23,7 @@ both; r A p8 needs
 [ "$(echo "$o" | grep -c '^shop/money/interface.py:')" = 1 ] || no "the two needs are not listed together under the one file"
 has "Ada at" "Ada's need is not listed"; has "Bob at" "Bob's need from the other machine is not listed"
 r A p8 take shop/money/interface.py --agent Dex; want "p8 take stopped"
-r A p8 extend "$card" project --agent Dex --why "the arrows from store and from orders to money"; want "Dex could not take the schematic to draw the arrows"
+r A p8 claim "$card" --module project --agent Dex --why "the arrows from store and from orders to money"; want "Dex could not take the schematic to draw the arrows"
 py "Contract for Money. The design stage writes this file. Agents read it and never change it." "from typing import Protocol" "" "" \
   "class Money(Protocol):" '    """Sums of amounts, for every module that needs one."""' "" "    def add(self, a: int, b: int) -> int:" '        """The sum of two amounts."""' "        ..." > "$(copy A "$card" Dex shop/money/interface.py)"
 py "A fake Money, written from the contract." "class FakeMoney:" '    """Adds in memory."""' "" "    def add(self, a: int, b: int) -> int:" '        """The sum of two amounts."""' "        return a + b" > "$(copy A "$card" Dex fakes/money.py)"

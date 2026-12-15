@@ -10,7 +10,7 @@
 
 type card = { id : string; module_ : string; claimed_with : string list }
 (** A card as the board keeps it: its own module, and the modules it held when claimed, which are its surface less
-    those [p8 extend] added since. *)
+    those [p8 claim --module] added since. *)
 
 val cards_of_board : Jx.t list -> card list
 (** Pure. The cards from the card files of the board, as [Git.read_board_cards] reads them. A file with no [id] is no

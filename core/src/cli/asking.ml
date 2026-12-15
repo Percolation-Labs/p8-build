@@ -108,7 +108,7 @@ let rules (p : Project.t) a ((_, (c : Card_types.card)) as read) =
   | _, Some holder, Claim when holder <> a.agent -> Error (3, holder)
   | _, holder, (Extend _ | Lease _ | Release _) when holder <> Some a.agent ->
       Error (1, sprintf "p8b: %s does not hold the card %s, so it cannot ask on it" a.agent a.card)
-  | _, _, Extend { module_ = m; _ } when not (drawn m) -> Error (1, sprintf "p8b: no module %s in the schematic. p8 extend takes a module, never a path." m)
+  | _, _, Extend { module_ = m; _ } when not (drawn m) -> Error (1, sprintf "p8b: no module %s in the schematic. p8 claim --module takes a module, never a path." m)
   | _ -> Ok read
 
 let checked (p : Project.t) a =

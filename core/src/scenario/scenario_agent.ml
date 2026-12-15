@@ -57,7 +57,7 @@ let on_card ~p8 (s : Scenario.step) me =
   match s.verb with
   | Cut { card; surface } -> tool ([ "cut"; card ] @ me @ [ "--module"; List.hd surface; "--title"; card; "--surface"; String.concat "," surface ])
   | Claim c -> tool ([ "claim"; c ] @ me)
-  | Extend { card; module_ } -> tool ([ "extend"; card; module_ ] @ me @ why)
+  | Extend { card; module_ } -> tool ([ "claim"; card; "--module"; module_ ] @ me @ why)
   | Done c -> tool ([ "done"; c ] @ me)
   | Hand_back c -> tool ([ "hand-back"; c ] @ me @ why)
   | Need p -> tool ([ "need"; p ] @ me @ why)

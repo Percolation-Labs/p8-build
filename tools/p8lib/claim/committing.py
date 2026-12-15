@@ -35,7 +35,7 @@ def refuse_unheld(a: Args, groups: dict[str, list[Change]]) -> None:
         return
     for c in groups["free"]:
         print("%s: in the module %s, which no card holds, not committed" % (c.path, c.module))
-        print('    extend your box with: p8 extend %s %s --agent %s --why "..."' % (a.card, c.module, a.agent))
+        print('    extend your box with: p8 claim %s --module %s --agent %s --why "..."' % (a.card, c.module, a.agent))
     for c in groups["hole"]:
         print("%s: in no box, not committed" % c.path)
         print('    a hole in the schematic. Record it: p8 need .p8/schematic.json --agent %s --why "..."' % a.agent)

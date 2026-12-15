@@ -13,7 +13,7 @@ def test_every_file_belongs_to_one_module(tmp_path):
     assert "module store, where card store (Ada) works, nobody has it open" in p8(a, "who", "demo/store/_impl/__init__.py")
     assert "a hole in the schematic" in p8(a, "who", "notes.txt")
     assert "files of the modules contracts, store." in p8(a, "who", "demo/store") and "files of the modules " in p8(a, "who", "demo")  # SRF-16: a folder is answered by its files
-    assert "p8 extend store orders --agent Ada" in p8(a, "need", "demo/orders/_impl/total.py", "--agent", "Ada", "--why", "a total")  # nobody holds it, so Ada may
+    assert "p8 claim store --module orders --agent Ada" in p8(a, "need", "demo/orders/_impl/total.py", "--agent", "Ada", "--why", "a total")  # nobody holds it, so Ada may
     with open(os.path.join(a, "notes.txt"), "w") as f:
         f.write("a file the schematic does not know\n")
     assert "notes.txt: in no module" in p8(a, "check", ok=False)

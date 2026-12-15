@@ -8,24 +8,27 @@ from story_kit import designed, git, head, p8, put, run, schematic, status
 
 def test_a_box_grows_and_a_commit_takes_only_its_own(tmp_path):
     """P8-27: a command that went answers its old name with one line that says what to use instead, and ends with status 1.
-    P8-30: p8 init with nothing after it, inside a project, brings the board in step with the schematic, as p8 init-board did, and installs the push guard, as p8 guard did."""
+    P8-30: p8 init with nothing after it, inside a project, brings the board in step with the schematic, as p8 init-board did, and installs the push guard, as p8 guard did.
+    P8-32: p8 claim <card> --module M --why W grows a card its holder holds by one module, as p8 extend did, and says why it is wanted."""
     a = designed(tmp_path, "store,orders,api")
     p8(a, "claim", "store", "--agent", "Ada")
     p8(a, "claim", "orders", "--agent", "Bram")
-    # SRF-15: an agent grows where it may work only with p8 extend, granted at once, since a module is shared and only files and contracts are held.
-    out = p8(a, "extend", "store", "api", "--agent", "Ada", "--why", "the store needs a route to seed it")
+    # SRF-15: an agent grows where it may work only with p8 claim --module, granted at once, since a module is shared and only files and contracts are held.
+    out = p8(a, "claim", "store", "--module", "api", "--agent", "Ada", "--why", "the store needs a route to seed it")
     assert "demo/api/" in out and "tests/api/" in out  # granted at once, and the box is the modules' homes
     assert "module api, where card store (Ada) works, nobody has it open" in p8(a, "who", "demo/api/_impl/__init__.py")
     p8(a, "open", "orders", "tests/orders/__init__.py", "--agent", "Bram")
-    assert "extended store into the module orders" in p8(a, "extend", "store", "orders", "--agent", "Ada", "--why", "wanted to fix orders")
+    assert "extended store into the module orders" in p8(a, "claim", "store", "--module", "orders", "--agent", "Ada", "--why", "wanted to fix orders")
     r = run(a, "open", "store", "tests/orders/__init__.py", "--agent", "Ada")  # Bram's open file is his: the lease refuses it at once
     assert r.returncode == 3 and "occupied: the file tests/orders/__init__.py is held by Bram on card orders" in r.stdout and "Its lease runs out in" in r.stdout
     # HOLD-8: who and need answer as the open was answered, from the one lease decision
     both = p8(a, "who", "tests/orders/__init__.py", "notes.txt").splitlines()  # one line for each path, in the order asked
     assert "leased by Bram on card orders until " in both[0] and both[1].startswith("notes.txt: a hole") and p8(a, "--version").startswith("p8 0.")
     assert "tests/orders/__init__.py is leased by Bram on card orders" in p8(a, "need", "tests/orders/__init__.py", "--agent", "Ada", "--why", "a word")
-    r = run(a, "extend", "store", "demo/api/x.py", "--agent", "Ada", "--why", "a path is not a module")
+    r = run(a, "claim", "store", "--module", "demo/api/x.py", "--agent", "Ada", "--why", "a path is not a module")
     assert r.returncode == 1 and "takes a module, never a path" in r.stderr  # SRF-9
+    assert run(a, "claim", "store", "--module", "api", "--agent", "Ada").stderr == 'p8: say why the card needs the module: --why "..."\n'
+    assert run(a, "extend", "store", "api", "--agent", "Ada", "--why", "w").stderr.startswith("p8: there is no command extend any more. Use: p8 claim <card> --module")
     schematic(a, lambda s: s["cards"].append({"id": "late", "module": "api", "title": "Drawn late", "surface": ["api"]}))
     git(a, "commit", "-q", "-am", "a card drawn late")
     assert "board ready: 4 cards" in p8(a, "init") and "late               open" in p8(a, "status", "--cards")
@@ -47,7 +50,7 @@ def test_a_box_grows_and_a_commit_takes_only_its_own(tmp_path):
     r = run(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "store: words")
     assert r.returncode == 4, r.stdout + r.stderr
     assert "notes.txt: in no box, not committed" in r.stdout and "p8 need .p8/schematic.json --agent Ada" in r.stdout
-    assert 'extend your box with: p8 extend store contracts --agent Ada --why "..."' in r.stdout
+    assert 'extend your box with: p8 claim store --module contracts --agent Ada --why "..."' in r.stdout
     assert head(a) == before  # nothing was committed
     out = p8(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "store: words", "--leave-unowned")
     assert "left 2 files for other cards" in out and "notes.txt" not in out and out.splitlines()[-1].startswith("committed")

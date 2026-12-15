@@ -63,7 +63,7 @@ def test_an_agent_is_working_blocked_or_a_fault(tmp_path):
     out(b, "read-tree", "p8-board", GIT_INDEX_FILE=idx); out(b, "update-index", "--add", "--cacheinfo", "100644,%s,a/cards/old.json" % blob, GIT_INDEX_FILE=idx)
     old = out(b, "-c", "user.name=x", "-c", "user.email=x@x", "commit-tree", out(b, "write-tree", GIT_INDEX_FILE=idx), "-p", "p8-board", "-m", "a card from before")
     git(b, "update-ref", "refs/heads/p8-board", old)
-    p8(b, "extend", "orders", "store", "--agent", "Bram", "--why", "needs the shelf")  # granted: a module is where a card may work
+    p8(b, "claim", "orders", "--module", "store", "--agent", "Bram", "--why", "needs the shelf")  # granted: a module is where a card may work
     refused = p8(b, "open", "orders", "demo/store/_impl/__init__.py", "--agent", "Bram", ok=False)  # the file Ada has open is hers
     assert "held by Ada on card store" in refused and "Its lease runs out in" in refused
     kept = state(origin)
@@ -103,7 +103,7 @@ def test_every_agent_is_in_exactly_one_state(tmp_path):
         p8(a, "roster", "--agent", who, "--role", role, "--at", "local")
     p8(a, "claim", "store", "--agent", "Ada"); p8(a, "claim", "orders", "--agent", "Bram")
     p8(a, "open", "store", "demo/store/_impl/__init__.py", "--agent", "Ada")
-    p8(a, "extend", "orders", "store", "--agent", "Bram", "--why", "needs the shelf")
+    p8(a, "claim", "orders", "--module", "store", "--agent", "Bram", "--why", "needs the shelf")
     p8(a, "open", "orders", "demo/store/_impl/__init__.py", "--agent", "Bram", ok=False)
     p8(a, "roster", "--agent", "Bo", "--was", "Bram")  # renamed with a card in hand, which stays in the old name
     p8(a, "roster", "--agent", "Toby", "--was", "coord2")

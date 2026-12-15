@@ -20,7 +20,7 @@ Done means the thing the user cares about has been seen to work in the real worl
 6. There is one way to do a thing. If there are two, one of them is a mistake. [skills/code-quality.md]
 7. The order of work is schematic, then contract, then code. Philosophy, language and design mockups are contracts and are signed off before a project starts. [PHIL-19, R14, Decision: No patterns, skills/working-in-a-box.md]
 8. Every tracked file belongs to exactly one module. A card names modules and its box is exactly those modules. [SRF-3, SRF-10]
-9. A box that was too small is grown with `p8 extend`, at once when nobody else holds the module. Every extension is counted as a boundary drawn too small. [SRF-15, SRF-2]
+9. A box that was too small is grown with `p8 claim <card> --module`, at once when nobody else holds the module. Every extension is counted as a boundary drawn too small. [SRF-15, SRF-2]
 10. A contract is shaped by everyone who will use it before it is published. It is the smallest set of operations that serves all recorded needs. It is widened, and narrowed only when every user agrees. [CON-1, CON-2, CON-3, CON-4]
 11. The trunk is built once, centrally. One build covers every merge since the last, and a break is traced to the commit, the card and the agent. [BLD-2, BLD-3, CORE-29]
 12. Local verification is the agent's job. Work is verified on the agent's machine, inside the budget, before it is delivered. [BLD-4, BLD-5, skills/testing.md]
