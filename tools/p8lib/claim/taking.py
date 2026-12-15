@@ -2,12 +2,11 @@
 from __future__ import annotations
 
 import json, sys, time
-from typing import Callable
 from urllib.parse import quote
 
 from p8lib.gitio import Args, Json, PROJECT, blob_at, git, tip
 from p8lib.check import core_says
-from p8lib.record import Card, all_cards, card_path, read_card, record
+from p8lib.record import Card, Unchanged, all_cards, card_path, read_card, record
 from p8lib.sync import sync
 from p8lib.jurisdiction import module_of_path, owner_of
 from p8lib.claim.cutting import draw
@@ -136,10 +135,10 @@ def put(a: Args, sha: str | None, held: Taken, free: list[Need], cid: str | None
     new = card_path(opened["id"]) if opened else None
     if opened and new:
         files[new] = blob(opened)
-    unmoved: Callable[[str | None], bool] = lambda t: blob_at(t, needs_file(a.path)) == sha and (new is None or blob_at(t, new) is None)
+    unmoved: Unchanged = {needs_file(a.path): sha, **({new: None} if new else {})}
     if cid is None:
-        return record("note", _files=files, _guard=unmoved, agent=a.agent, **said_of(a, free))
-    return record("take", _files=files, _guard=unmoved, agent=a.agent, path=a.path, card=cid, needs=len(free), opened=bool(opened))
+        return record("note", _files=files, _unchanged=unmoved, agent=a.agent, **said_of(a, free))
+    return record("take", _files=files, _unchanged=unmoved, agent=a.agent, path=a.path, card=cid, needs=len(free), opened=bool(opened))
 
 def requested(a: Args) -> list[Need]:
     """Read the selected needs again after a board race, never an unrelated need on the same path."""

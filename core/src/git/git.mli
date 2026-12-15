@@ -71,7 +71,13 @@ type place = { top : string; git_dir : string }
 (** Where the repository holding a folder is: its top folder and its absolute Git folder. *)
 
 val place : string -> (place, string) result
-(** Both of {!toplevel} and {!git_dir} from one start of Git. *)
+(** Both of {!toplevel} and {!git_dir} from one start of Git, which also finds the {!paths} of the repository. *)
+
+type paths = { objects : string; hook : string; config : string; common : string }
+(** Where a repository keeps its objects, its pre-push hook and its config, and its common Git folder, each absolute. *)
+
+val paths : string -> paths option
+(** [paths top]: what {!place} found for the repository whose top folder is [top], none before it was asked. *)
 
 val head : string -> (string option, string) result
 (** Short hash of HEAD. None in a repository with no commit yet; an error when Git cannot read HEAD. *)

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json, sys, time
 
-from p8lib.gitio import Args, Json, blob_at, git
+from p8lib.gitio import Args, Json, git
 from p8lib.record import Card, all_cards, card_path, record
 from p8lib.settings import raw_config
 from p8lib.jurisdiction import Hold, leased, lost_to
@@ -50,8 +50,7 @@ def take(a: Args, card: Card, sha: str | None, kind: str, modules: list[str], **
     where a card may work and holds nobody out: only files and contracts are held, and only the core decides them."""
     new = git("hash-object", "-w", "--stdin", inp=json.dumps(card, sort_keys=True, indent=1) + "\n").stdout.strip()
     path = card_path(a.card)
-    return record(kind, _files={path: new}, card=a.card, agent=a.agent, **fields,
-                  _guard=lambda t: blob_at(t, path) == sha)
+    return record(kind, _files={path: new}, _unchanged={path: sha}, card=a.card, agent=a.agent, **fields)
 
 def solely_held(a: Args, paths: list[str]) -> list[str]:
     """The files of a card's box that its commit may take: those no other card leases. Two cards work in one module

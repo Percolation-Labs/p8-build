@@ -42,6 +42,7 @@ let usage entries =
     @ [ command ("who", "who <path>... [--contract M]... [--worked CARD=SECONDS,...]: who holds each file and each module's contract, as the lease decides an open of it, one line of JSON each");
         command Status.usage;
         command Needing.usage;
+        command Writing.usage;
         String.concat "\n" (List.map command Telling.usage);
         "";
         "options:"; option ("version", "", "print the version of p8b, anywhere: no project is looked for"); "  --project DIR     " ^ snd project_option ]
@@ -182,7 +183,7 @@ let who args =
   | Error e -> prerr_endline ("p8b: " ^ e); 2
 
 (* The commands that read the board and print what they read, each with its own words. *)
-let reading = [ ("status", Status.main); ("needs", Needing.main) ]
+let reading = [ ("status", Status.main); ("needs", Needing.main); ("write", Writing.main) ]
 
 (* The version is answered before anything is looked for, so it is told anywhere. *)
 let main argv =

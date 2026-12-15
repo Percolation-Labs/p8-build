@@ -39,11 +39,22 @@ let git_dir dir = one_line dir [ "rev-parse"; "--absolute-git-dir" ]
 
 type place = { top : string; git_dir : string }
 
+type paths = { objects : string; hook : string; config : string; common : string }
+
+let known : (string, paths) Hashtbl.t = Hashtbl.create 4
+let paths top = Hashtbl.find_opt known top
+
+(* One start of Git finds the project and where its repository keeps objects, the push hook and its config, which the
+   board's writer would otherwise ask a second Git for. *)
 let place dir =
-  let* both = one_line dir [ "rev-parse"; "--show-toplevel"; "--absolute-git-dir" ] in
-  match String.split_on_char '\n' both with
-  | [ top; git_dir ] -> Ok { top; git_dir }
-  | _ -> Error ("git rev-parse --show-toplevel --absolute-git-dir in " ^ dir ^ " gave not two lines: " ^ both)
+  let* all = one_line dir [ "rev-parse"; "--show-toplevel"; "--absolute-git-dir"; "--git-path"; "objects"; "--git-path"; "hooks/pre-push"; "--git-path"; "config"; "--git-common-dir" ] in
+  let from = if Filename.is_relative dir then Filename.concat (Sys.getcwd ()) dir else dir in
+  let whole p = if Filename.is_relative p then Filename.concat from p else p in
+  match String.split_on_char '\n' all with
+  | [ top; git_dir; objects; hook; config; common ] ->
+      Hashtbl.replace known top { objects = whole objects; hook = whole hook; config = whole config; common = whole common };
+      Ok { top; git_dir }
+  | _ -> Error ("git rev-parse --show-toplevel --absolute-git-dir in " ^ dir ^ " gave not six lines: " ^ all)
 let log_format = "--format=%H%x1f%an%x1f%at%x1f%B%x1e"
 
 (* Each commit is a record ended by \x1e, its four fields split by \x1f; what follows the last record is only a newline. *)

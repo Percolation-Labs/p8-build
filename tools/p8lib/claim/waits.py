@@ -3,15 +3,12 @@ of every agent, as p8b status gives it. Where this tool has no p8b to ask, the r
 this machine answers for it."""
 from __future__ import annotations
 
-import json, os, subprocess, sys
+import json, sys
 from dataclasses import dataclass, fields
-from typing import NoReturn
 
-from p8lib.gitio import Json, ROOT, home, now
-from p8lib.check import BUILD_IT, core_says
+from p8lib.gitio import Json, now
+from p8lib.check import core_says, installed_answers, passed_on  # here too for whoever asks
 from p8lib.claim.asking import worked
-
-HANDED_ON = "P8_HANDED_ON"  # set for the p8 that was asked in this one's place, so none hands the question on again
 
 @dataclass(frozen=True)
 class Need:
@@ -50,27 +47,6 @@ def agents() -> list[dict[str, Json]]:
     """Each card in hand with its holder, then each agent that just closed one, as p8b status says."""
     said = asked(["status", "--json", "--worked", worked(now())])
     return said["agents"] if said else []
-
-def installed(words: list[str], given: str = "") -> "subprocess.CompletedProcess[str] | None":
-    """What the p8 installed on this machine answers to the same command, or None when there is none or it was asked
-    already."""
-    p8 = None if os.environ.get(HANDED_ON) else home.installed("p8")
-    return subprocess.run([p8, *words], cwd=ROOT, capture_output=True, text=True, input=given, env=dict(os.environ, **{HANDED_ON: "1"})) if p8 else None
-
-def passed_on(r: "subprocess.CompletedProcess[str]") -> NoReturn:
-    """End a command with what another program answered to it, word for word."""
-    sys.stdout.write(r.stdout)
-    sys.stderr.write(r.stderr)
-    sys.exit(r.returncode)
-
-def installed_answers(command: list[str]) -> NoReturn:
-    """End a command this tool can ask nobody about: the installed release answers the whole of it in its own words, or
-    one line says what to do."""
-    r = installed(command)
-    if r is None:
-        sys.exit("p8: no p8b that runs here and knows this tool's questions came with it, and no release of p8 is installed to ask instead. " + BUILD_IT)
-    print("p8: no p8b came with this tool that runs here, so the installed release answers", file=sys.stderr)
-    passed_on(r)
 
 def needs_now() -> list[Need]:
     """Every need on the record, oldest first, for the command that runs."""

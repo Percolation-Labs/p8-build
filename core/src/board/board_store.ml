@@ -9,9 +9,10 @@ let places : (string, where) Hashtbl.t = Hashtbl.create 4
 let absolute (dir : string) (path : string) : string = if Filename.is_relative path then Filename.concat dir path else path
 
 let where (dir : string) : (where, string) result =
-  match Hashtbl.find_opt places dir with
-  | Some w -> Ok w
-  | None -> (
+  match (Hashtbl.find_opt places dir, Git.paths dir) with
+  | Some w, _ -> Ok w
+  | None, Some { objects; hook; config; common } -> Ok { objects; hook; config; common }
+  | None, None -> (
       let args = [ "rev-parse"; "--git-path"; "objects"; "--git-path"; "hooks/pre-push"; "--git-path"; "config"; "--git-common-dir" ] in
       let* printed = Result.map_error Proc.failure_line (Proc.run "git" ("-C" :: dir :: args)) in
       match String.split_on_char '\n' (String.trim printed.Proc.out) with
