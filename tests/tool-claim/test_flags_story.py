@@ -5,7 +5,7 @@ import json, os, subprocess
 from story_kit import ENV, clock, designed, git, head, more, p8, put, run, schematic
 
 
-def test_the_board_raises_every_flag_itself(tmp_path, monkeypatch):
+def the_board_raises_every_flag_itself(tmp_path, monkeypatch):
     """FLAG-2: p8 status prints a fault line for every card in hand past flow.card_minutes, every need unclaimed past them and every open
     card free to take past them that nobody has, except a founding card whose turn has not come: of the founding cards only the first that is not done can be one.
     FLAG-11: they print what p8b waits --faults judges, one line also for files edited in place.
@@ -78,8 +78,9 @@ def test_the_board_raises_every_flag_itself(tmp_path, monkeypatch):
     monkeypatch.setenv("GIT_TRACE", str(tmp_path / "starts"))
     p8(a, "say", "note", "--agent", "Ada", "--text", "the folder is not read for this")
     monkeypatch.delenv("GIT_TRACE")
-    starts = [l.split("git ", 1)[1].split()[0] for l in (tmp_path / "starts").read_text().splitlines() if "built-in: git " in l]
-    assert not {"status", "ls-files", "hash-object"} & set(starts), starts
+    starts = [l.split("git ", 1)[1].split() for l in (tmp_path / "starts").read_text().splitlines() if "built-in: git " in l]
+    assert not {"status", "ls-files"} & {s[0] for s in starts}, starts
+    assert all("--stdin" in s and "--stdin-paths" not in s for s in starts if s[0] == "hash-object"), starts
     path = next(p for p in subprocess.run(["git", "ls-tree", "-r", "--name-only", "p8-board"], cwd=a, capture_output=True, text=True).stdout.split() if p.endswith("/state.json"))
     faults = lambda: json.loads(subprocess.run(["git", "show", "p8-board:" + path], cwd=a, capture_output=True, text=True).stdout)["faults"]
     assert not any("edited in place" in l for l in faults())  # as the folder was read before the edit

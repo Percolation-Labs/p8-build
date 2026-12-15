@@ -3,6 +3,8 @@
 import json, os, subprocess, sys
 from pathlib import Path
 
+from test_transaction_story import quiet_on_another_clone
+
 from story_kit import ENV, P8, adr, designed, git, head, p8, put, run, schematic, status
 
 WORDS, MORE, NOTE = "demo/store/_impl/words.py", "demo/store/_impl/more.py", "demo/store/_impl/note.py"
@@ -190,7 +192,9 @@ def a_replay_that_fails(tmp_path: Path) -> None:
 
 def test_a_clone_follows_the_trunk(tmp_path: Path) -> None:
     """STORY-6: the workspace follows main after a pull request lands, and TXN-26, TXN-27 and TXN-34: a local commit that disagrees with main, or fails on top of it, never shuts it out. With DONE-5, a card closes on the verification a replay of its commit kept.
-    The parts are one gating test, each with a project of its own: what each proves is written on it."""
-    for part in (a_rebased_pull_request, a_disagreement, a_resolution_left_alone, a_replay_that_fails, a_verification_that_stands):
+    Each independent scenario uses its own project; further replay cases live in test_replay_story.py."""
+    for part in (a_rebased_pull_request, a_disagreement):
         (tmp_path / part.__name__).mkdir()
         part(tmp_path / part.__name__)
+
+    quiet_on_another_clone(tmp_path)

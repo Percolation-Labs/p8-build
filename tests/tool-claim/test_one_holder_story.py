@@ -170,3 +170,4 @@ def two_clones_one_file(tmp_path) -> None:
     assert "leased by Ada on card store" in p8(b, "who", shelf)
     r = run(b, "open", "orders", "demo/store/_impl/words.py", "--agent", "Bram")  # and Bram goes on with another file
     assert r.returncode == 0, r.stdout + r.stderr
+
