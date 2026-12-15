@@ -24,35 +24,11 @@
   {
    "agent": "Milo2",
    "card": "record-in-the-core",
-   "claimed": 1797336969.664,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.2,
-   "last_words": null,
    "machine": 1.1,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 1.9,
-   "module": "tool-record",
-   "note": "",
-   "of": 0,
-   "reason": null,
    "staffed": 0.1,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "board",
-    "cli",
-    "git",
-    "watch",
-    "types",
-    "tool-stories",
-    "tool-claim",
-    "tool-delivery",
-    "tool-export",
-    "tool-heliograph",
-    "tool-cli",
-    "tool-gitio",
-    "tool-record",
-    "tool-sync"
-   ],
+   "state": "finished",
    "worked": 0.8
   }
  ],
@@ -62,9 +38,9 @@
   "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 3912 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 2316 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 2405 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
-  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card record-in-the-core (Milo2) works, unclaimed for 2127 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card record-in-the-core (Milo2) works, unclaimed for 981 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card record-in-the-core (Milo2) works, unclaimed for 2463 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>"
+  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 2127 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 981 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 2463 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 8,
@@ -145,11 +121,11 @@
    "cards": [
     "record-in-the-core"
    ],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Ned",
@@ -308,7 +284,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 40.9,
+   "last_sign_minutes_ago": 41.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -375,9 +351,7 @@
   "commit": "b32190b9ca7e91cd77e23629cad1e779e5f98e55",
   "subject": "tool-record: the record's writer, and say, progress and need, are the core's"
  },
- "working": [
-  "Milo2"
- ],
- "written": 1797337082.4,
+ "working": [],
+ "written": 1797337082.7,
  "written_at": "2026-12-15 12:18:02 UTC"
 }
