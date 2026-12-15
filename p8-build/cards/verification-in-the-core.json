@@ -1,6 +1,9 @@
 {
  "accept": "p8 verify, p8 commit and p8 follow ask p8b verify; old and new verdicts agree on copies of the repository at several moments, with a planted failing test and a planted skipped one",
- "contract": [],
+ "contract": [
+  "cli",
+  "tool-delivery"
+ ],
  "files": [
   ".p8/schematic.json",
   "core/src/cli/cli.ml",
