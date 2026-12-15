@@ -16,8 +16,9 @@ val line : now:float -> Lease.thing -> answer -> Jx.t
 (** Pure. One answer as one JSON object: [path] for a file or [contract] for a module's contract, and [card], [holder], [kept] and [left] (minutes) or [until]
     (the time it runs out, HH:MM UTC) when a card holds it, with [lapsed] true when its lease ran out. *)
 
-val run : Project.t -> Lease.thing list -> int
-(** Read the board as this clone holds it, with no sync of its own, so a command that has just written to the board,
+val run : ?worked:(string * float) list -> Project.t -> Lease.thing list -> int
+(** Read the board as this clone holds it, with [worked] as an open is given it (when each card's scratch space last
+    changed on this machine), so a holder at work there is held here as it is for an open, with no sync of its own, so a command that has just written to the board,
     which syncs, asks origin nothing more; then print one line of JSON for each file and contract asked about. 0, or 1 when the board could
     not be read. *)
 

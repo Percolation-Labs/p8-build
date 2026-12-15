@@ -24,15 +24,15 @@ let line ~now thing = function
   | Held { hold; left = Some m } -> `Assoc ((named thing :: held hold) @ [ ("left", `Float m); ("until", `String (until ~now m)) ])
 
 (* Each thing asked about with its answer, and the cards it was read from, in the order of their ids. *)
-let answers (p : Project.t) things =
+let answers ?(worked = []) (p : Project.t) things =
   let term_minutes = Watch_stopped.term p in
   Result.bind (Clock.now ()) (fun now ->
       Result.map
         (fun (seen, holds) -> (now, holds, List.map (fun t -> (t, answer seen ~now ~term_minutes ~holds t)) things))
-        (Ground.read_board p []))
+        (Ground.read_board p worked))
 
-let run (p : Project.t) things =
-  match answers p things with
+let run ?worked (p : Project.t) things =
+  match answers ?worked p things with
   | Error e -> prerr_endline ("p8b: could not read the clock or the board, so nobody's hold is known: " ^ e); 1
   | Ok (now, _, found) -> List.iter (fun (t, a) -> print_endline (Jx.to_line (line ~now t a))) found; 0
 

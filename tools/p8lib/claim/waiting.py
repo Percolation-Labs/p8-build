@@ -9,7 +9,8 @@ from dataclasses import dataclass
 from p8lib.gitio import Args, BOARD, Json, git, now
 from p8lib.record import Card, all_cards, events
 from p8lib.sync import has_origin, sync
-from p8lib.claim.asking import who
+from p8lib.claim.asking import core, who
+from p8lib.claim.waits import installed_answers
 from p8lib.claim.holding import lease_term
 
 WAITING = 3  # the exit of a look that finds the thing still held, as a refused ask exits
@@ -84,7 +85,10 @@ def cmd_wait(a: Args) -> None:
     """Wait for files or cards to free, and wake as soon as they do: when every file is free for this card, or its
     holder's lease ran out, and this agent is first in line, and every card named has left its holder's hands. It
     watches the board's ref on origin every --every seconds, and fetches and looks again only when it moved or a lease
-    ran out. With --look it looks once and exits 0 when the things are free for it, 3 when not, saying why."""
+    ran out. With --look it looks once and exits 0 when the things are free for it, 3 when not, saying why. With no
+    core here nobody's lease can be read, so the release installed on this machine answers, or it is said so."""
+    if not core() and set(a.things) - set(all_cards()):
+        installed_answers(sys.argv[1:])
     started, seen = now(), board_on_origin()
     if seen and seen != git("rev-parse", "--verify", "-q", BOARD, check=False).stdout.strip():
         sync()  # the first look is on the board as origin holds it, never on what this clone saw last
