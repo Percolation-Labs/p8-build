@@ -1799,6 +1799,17 @@
     "process"
    ],
    "accept": "state.json is written by the core, byte for byte as the Python wrote it, and 0.0.18 to 0.0.21 read it; p8 status is the core's; tools/p8lib/export/state.py is gone"
+  },
+  {
+   "id": "done-takes-the-verification-commit-took",
+   "module": "tool-claim",
+   "title": "p8 done takes the verification p8 commit or p8 follow kept on a trunk that moved (#171)",
+   "surface": [
+    "tool-claim",
+    "tool-delivery",
+    "tool-stories"
+   ],
+   "accept": "A card whose commit landed on a trunk that moved, meeting none of it, closes with no p8 verify, and the story fails without the fix"
   }
  ]
 }
