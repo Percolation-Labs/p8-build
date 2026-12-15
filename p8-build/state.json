@@ -52,7 +52,7 @@
    "agent": "Milo2",
    "card": "init-in-the-core",
    "machine": 1.1,
-   "minutes_ago": 3.1,
+   "minutes_ago": 3.2,
    "minutes_in_hand": 12.9,
    "staffed": 0.1,
    "state": "finished",
@@ -60,14 +60,14 @@
   }
  ],
  "faults": [
-  "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 792 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 793 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card board-life-in-the-core has been in the hands of Remy for 26 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 769 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/schematic.json, leased by Remy on card board-life-in-the-core, unclaimed for 3869 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
+  "fault line: 2 needs on .p8/schematic.json, in the module process, where card board-life-in-the-core (Remy) works, unclaimed for 3869 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 2273 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 2362 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card board-life-in-the-core (Remy) works, unclaimed for 2083 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, leased by Remy on card board-life-in-the-core, unclaimed for 937 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card board-life-in-the-core (Remy) works, unclaimed for 937 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card board-life-in-the-core (Remy) works, unclaimed for 2419 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
@@ -86,7 +86,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2750.6,
+   "last_sign_minutes_ago": 2750.7,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -136,7 +136,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2801.3,
+   "last_sign_minutes_ago": 2801.4,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -238,7 +238,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2777.4,
+   "last_sign_minutes_ago": 2777.5,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -389,12 +389,12 @@
    "passed": true,
    "t": 1797302274.199644
   },
-  "commit": "11c5056e4bc576ddc6f81a4157d241545d6d499b",
-  "subject": "cli: p8 init is the core's: the founding, the board's first commit and the guard"
+  "commit": "cc24b3a2a7738e2f6a64d4f953bd62af4bbcc74c",
+  "subject": "cli: p8 cut, claim and park are the core's"
  },
  "working": [
   "Remy"
  ],
- "written": 1797334462.0,
- "written_at": "2026-12-15 11:34:21 UTC"
+ "written": 1797334462.7,
+ "written_at": "2026-12-15 11:34:22 UTC"
 }
