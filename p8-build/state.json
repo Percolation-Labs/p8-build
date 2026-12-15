@@ -8,8 +8,7 @@
    "last_sign_minutes_ago": 101.7,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
-   "minutes_in_hand": 128.0,
-   "minutes_left": null,
+   "minutes_in_hand": 128.1,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
    "of": 5,
@@ -31,7 +30,6 @@
    "last_words": null,
    "machine": 1.2,
    "minutes_in_hand": 2.4,
-   "minutes_left": null,
    "module": "tool-claim",
    "note": "",
    "of": 0,
@@ -54,8 +52,7 @@
    "last_sign_minutes_ago": 1.5,
    "last_words": "Remy: I could not wait for your merge, so I go first. Within the hour p8 status is p8b status (lines and --json the same bytes as now), state.json is written by the core, and export/state.py keeps only the writer hand-on. claim/board.py and the parking/roadmap files I do not touch. For your merge after that: cmd_status in export/state.py passes the words to p8b status; add --cards and --parked there by printing your card lines (Python, as today) after what p8b says, and I port those lines into the core in my next card. Or, if you prefer, give me card_lines as you have it and I take the whole merge into the core. Say which.",
    "machine": 0.0,
-   "minutes_in_hand": 7.6,
-   "minutes_left": null,
+   "minutes_in_hand": 7.7,
    "module": "watch",
    "note": "core/src/watch/state.ml writes state.json, and p8b status prints it",
    "of": 3,
@@ -74,13 +71,13 @@
     "tool-stories",
     "process"
    ],
-   "worked": 7.6
+   "worked": 7.7
   },
   {
    "agent": "Kit",
    "card": "five-guides-and-nine-rules",
    "machine": 2.5,
-   "minutes_ago": 0.3,
+   "minutes_ago": 0.4,
    "minutes_in_hand": 9.7,
    "staffed": 0.0,
    "state": "finished",
@@ -88,36 +85,18 @@
   }
  ],
  "faults": [
-  "fault line: the trunk commit 3a8b476d carries Card: a-scenario-cuts-cards-and-counts-rework and the record holds no event of it, so it was made outside p8 commit or by one stopped before it was recorded. Its holder verifies it so the record holds it: p8 verify --agent Nim",
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 128 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 1 need on .p8/contracts/language.md, in the module contracts, which nobody holds, unclaimed for 16 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take .p8/contracts/language.md --agent <you>",
-  "fault line: 2 needs on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 104 minutes, past the 10 of flow.card_minutes. Asked by Kit, Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 1 need on .p8/rules.json, in the module process, where card the-core-writes-the-state (Remy) works, unclaimed for 3298 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 5 needs on .p8/schematic.json, leased by Remy on card the-core-writes-the-state, unclaimed for 3204 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 104 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 2 needs on .p8/schematic.json, leased by Remy on card the-core-writes-the-state, unclaimed for 3204 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1608 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1697 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
-  "fault line: 1 need on core/src/watch/watch.ml, leased by Remy on card the-core-writes-the-state, unclaimed for 245 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card done-takes-the-verification-commit-took (Milo2) works, unclaimed for 1418 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, where card the-core-writes-the-state (Remy) works, unclaimed for 1820 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, where card the-core-writes-the-state (Remy) works, unclaimed for 1580 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card done-takes-the-verification-commit-took (Milo2) works, unclaimed for 3211 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/asking.py, leased by Remy on card the-core-writes-the-state, unclaimed for 1854 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, where card done-takes-the-verification-commit-took (Milo2) works, unclaimed for 1667 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card done-takes-the-verification-commit-took (Milo2) works, unclaimed for 272 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card done-takes-the-verification-commit-took (Milo2) works, unclaimed for 1820 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/waits.py, in the module tool-claim, where card done-takes-the-verification-commit-took (Milo2) works, unclaimed for 46 minutes, past the 10 of flow.card_minutes. Asked by Orla. Take it: p8 take tools/p8lib/claim/waits.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, where card done-takes-the-verification-commit-took (Milo2) works, unclaimed for 276 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card done-takes-the-verification-commit-took (Milo2) works, unclaimed for 1680 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card done-takes-the-verification-commit-took (Milo2) works, unclaimed for 1754 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/verifying.py, in the module tool-delivery, where card done-takes-the-verification-commit-took (Milo2) works, unclaimed for 91 minutes, past the 10 of flow.card_minutes. Asked by Remy. Take it: p8 take tools/p8lib/delivery/verifying.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/export/state.py, leased by Remy on card the-core-writes-the-state, unclaimed for 46 minutes, past the 10 of flow.card_minutes. Asked by Orla. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 1842 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1549 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1866 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card done-takes-the-verification-commit-took (Milo2) works, unclaimed for 1754 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 32,
-  "oldest_minutes": 3298.7
+  "count": 8,
+  "oldest_minutes": 3204.3
  },
  "open_cards": [],
  "open_unheld": [],
@@ -142,7 +121,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1866.9,
+   "last_sign_minutes_ago": 1867.0,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -455,6 +434,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797294565.0,
- "written_at": "2026-12-15 00:29:24 UTC"
+ "written": 1797294567.3,
+ "written_at": "2026-12-15 00:29:27 UTC"
 }
