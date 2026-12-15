@@ -19,7 +19,7 @@
    "surface": [
     "scenario"
    ],
-   "worked": 138.8
+   "worked": 138.9
   },
   {
    "agent": "Milo2",
@@ -29,7 +29,7 @@
    "last_sign_minutes_ago": 0.0,
    "last_words": "Remy: for #174 (p8 wait says free while p8 open refuses) I need core/src/cli/cli.ml and tools/p8lib/claim/asking.py for a minute each, both small: cli.ml's who takes --worked (as your asks do) and passes it to Who.run; asking.py's who() passes --worked like ask() does. Please drop them when you can, or tell me when you commit and I go after you.",
    "machine": 0.0,
-   "minutes_in_hand": 3.2,
+   "minutes_in_hand": 3.3,
    "module": "tool-claim",
    "note": "",
    "of": 0,
@@ -42,7 +42,7 @@
     "cli",
     "tool-stories"
    ],
-   "worked": 3.2
+   "worked": 3.3
   },
   {
    "agent": "Kit",
@@ -68,7 +68,7 @@
    "agent": "Toby",
    "card": "statement-60-cites-the-cap",
    "machine": 0.2,
-   "minutes_ago": 7.3,
+   "minutes_ago": 7.4,
    "minutes_in_hand": 0.5,
    "staffed": 0.0,
    "state": "finished",
@@ -81,13 +81,13 @@
   "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 3215 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1619 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1708 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
-  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1429 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
+  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1430 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card wait-asks-the-rule-open-is-decided-by (Milo2) works, unclaimed for 283 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1765 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 3215.3
+  "oldest_minutes": 3215.4
  },
  "open_cards": [],
  "open_unheld": [],
@@ -353,7 +353,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 7.3,
+   "last_sign_minutes_ago": 7.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -377,7 +377,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 2047.7,
+   "last_sign_minutes_ago": 2047.8,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -424,6 +424,6 @@
   "Milo2",
   "Toby"
  ],
- "written": 1797295229.5,
- "written_at": "2026-12-15 00:40:29 UTC"
+ "written": 1797295230.5,
+ "written_at": "2026-12-15 00:40:30 UTC"
 }
