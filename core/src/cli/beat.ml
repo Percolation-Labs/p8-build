@@ -29,6 +29,10 @@ let start p w ~doing =
   flush_all ();
   let parent = Unix.getpid () in
   match Unix.fork () with
-  | 0 -> beat p w ~doing ~parent; Unix._exit 0
+  | 0 ->
+      (* the beat prints nothing, and a caller that reads what the command printed does not wait for it *)
+      let null = Unix.openfile "/dev/null" [ Unix.O_RDWR ] 0 in
+      Unix.dup2 null Unix.stdout; Unix.dup2 null Unix.stderr;
+      beat p w ~doing ~parent; Unix._exit 0
   | _child -> Ok ()
   | exception Unix.Unix_error (e, _, _) -> Error ("could not start the beat of " ^ w.agent ^ " on " ^ w.card ^ ": " ^ Unix.error_message e)

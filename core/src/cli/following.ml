@@ -140,18 +140,6 @@ let record a body say = match Board.record ~follow:[ State.follower ~worked:[] a
 
 let trailer top c key = match String.split_on_char ',' (line top [ "log"; "-1"; "--format=%(trailers:key=" ^ key ^ ",valueonly,separator=%x2C)"; c ]) with k :: _ when String.trim k <> "" -> Some (String.trim k) | _ -> None
 
-(* The verdict of the tool's verifier on the replayed head, until the core verifies on its own. *)
-let verified a head ~card ~since =
-  let script = "import sys, json, dataclasses; sys.path.insert(0, sys.argv[1]); from p8lib.delivery.verifying import verified as v; c = sys.argv[3] or None; "
-               ^ "print(); print(json.dumps(dataclasses.asdict(v('p8', sys.argv[2], c, tier='delivery', since=sys.argv[4]))))" in
-  let said = match Proc.run "sh" [ "-c"; "cd \"$1\" && shift && exec python3 -c \"$@\""; "sh"; a.p.root; script; Filename.concat a.tool "tools"; head; Option.value card ~default:""; since ] with
-    | Ok o -> o.out | Error f -> f.printed.out in
-  let body, last = match List.rev (String.split_on_char '\n' (String.trim said)) with l :: rest -> (String.concat "\n" (List.rev rest), l) | [] -> ("", "") in
-  print_string body;
-  match Jx.parse last with
-  | Ok j -> (Jx.str_opt j "failure", Jx.str j "detail", Option.value (Jx.float_opt j "secs") ~default:0., Jx.str j "summary")
-  | Error _ -> (Some "the replayed content could not be verified", said, 0., "")
-
 let short_float f = if Float.is_integer f then sprintf "%.1f" f else sprintf "%g" f
 
 (* Move the trunk only to verified content, and record that verification for every card a replayed commit is of. *)
@@ -167,9 +155,9 @@ let vouched a ~since ~later ~made =
     if List.exists (fun (e : Git.event) -> Jx.str_opt e.json "tree" = Some tree) (of_kind Git.Verified) then ("the replayed content passed before", 0.)
     else (
       Printf.printf "the follow replayed %d local commits on the trunk as new content; verifying it before the trunk moves\n%!" (List.length made);
-      match verified a head ~card:(match List.rev cards with c :: _ -> Some c | [] -> None) ~since with
-      | Some f, detail, _, _ -> print_endline detail; raise (Stop (f ^ ". The replayed commits are not what was verified, so nothing was moved. Fix it with a commit, or in the resolution you made, then: p8 follow --agent " ^ Option.value a.agent ~default:"<you>"))
-      | None, _, secs, summary -> (summary, secs)) in
+      match Verdict.verified ~tool:a.tool ~root:a.p.root ?card:(match List.rev cards with c :: _ -> Some c | [] -> None) ~tier:"delivery" ~since head with
+      | { Verdict.failure = Some f; detail; _ } -> print_endline detail; raise (Stop (f ^ ". The replayed commits are not what was verified, so nothing was moved. Fix it with a commit, or in the resolution you made, then: p8 follow --agent " ^ Option.value a.agent ~default:"<you>"))
+      | { Verdict.secs; summary; _ } -> (summary, secs)) in
   Printf.printf "the replayed content is verified: %s\n" summary;
   List.iter (fun card -> record a (Event_types.Verified { agent = "p8"; card = Some card; commit = short 8 head; tree; secs; summary; mode = Some "surface" }) (sprintf "p8 verified the work locally in %ss" (short_float secs))) cards;
   heard
