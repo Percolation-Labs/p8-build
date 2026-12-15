@@ -29,7 +29,10 @@ def wait(a: Args, sha: str | None, c: Card, on: list[str]) -> None:
 def cmd_park(a: Args) -> None:
     """Take a card off the board. Work that nobody is doing now belongs on the roadmap, not on the board. With --on,
     the card stays on the board as waiting on the cards named: its holder says so with --agent, it keeps the card,
-    and the board counts no minutes against it until it is claimed again."""
+    and the board counts no minutes against it until it is claimed again. With --open the card is handed back to the
+    board instead, as hand_back() says."""
+    if a.open:
+        return hand_back(a)
     sha, c = read_card(a.card)
     if c is None:
         sys.exit("p8: no such card " + a.card)
@@ -37,7 +40,7 @@ def cmd_park(a: Args) -> None:
     if c["status"] == "doing" and not (on and a.agent == c.get("owner")):
         sys.exit("p8: %s holds that card. It is in progress, so it stays on the board. If it waits on other cards, its holder says "
                  "so: p8 park %s --agent %s --on <card,card> --why \"...\". If its holder has stopped, hand the card back: "
-                 "p8 hand-back %s --agent <you> --why \"...\"" % (c.get("owner"), a.card, c.get("owner"), a.card))
+                 "p8 park %s --open --agent <you> --why \"...\"" % (c.get("owner"), a.card, c.get("owner"), a.card))
     if on:
         wait(a, sha, c, on)
         return
@@ -100,10 +103,12 @@ def refuse_while_heard(a: Args, holder: str, quiet: float | None) -> None:
                  "holder, or by anyone once its holder has gone silent past that: p8 status measures it." % (
                      holder, a.card, quiet, limit()))
 
-def cmd_hand_back(a: Args) -> None:
+def hand_back(a: Args) -> None:
     """Hand a card back to the board, by its holder at any time or by anyone once that holder has given no sign past
     flow.card_minutes. The card returns to open and its modules are free, so one stopped agent cannot hold a module for
     good. An agent that said what blocks it and then fell silent is silent too. The next agent to claim it is told who handed it back, why, and the step its holder last flashed."""
+    if not a.agent:
+        sys.exit("p8: say who hands the card back: --agent <you>")
     sha, c = read_card(a.card)
     if c is None:
         sys.exit("p8: no such card " + a.card)

@@ -12,7 +12,7 @@ from p8lib.claim import (
     cmd_claim, cmd_commit, cmd_done, cmd_need, cmd_test)
 from p8lib.claim.board import cmd_init_board
 from p8lib.claim.cutting import cmd_cut
-from p8lib.claim.parking import cmd_park, cmd_hand_back
+from p8lib.claim.parking import cmd_park
 from p8lib.claim.closing import cmd_close_need
 from p8lib.claim.taking import cmd_needs, cmd_take
 from p8lib.claim.waiting import cmd_wait
@@ -56,8 +56,8 @@ def board_commands() -> list[Command]:
     return [
         ("init", cmd_init_board, []),
         ("cut", cmd_cut, [("card", {}), A, ("--module", {"required": True}), ("--title", {"required": True}), ("--surface", {"required": True}), ("--accept", {"default": None}), ("--after", {"default": None})]),
-        ("hand-back", cmd_hand_back, [("card", {}), A, ("--why", {"required": True})]),
-        ("park", cmd_park, [("card", {}), ("--why", {"required": True}), ("--on", {"default": None}), ("--agent", {"default": None})]),
+        ("park", cmd_park, [("card", {}), ("--why", {"required": True}), ("--on", {"default": None}), ("--agent", {"default": None}),
+                             ("--open", {"action": "store_true", "help": "hand the card back to the board, open: its holder at any time, anyone once the holder is silent"})]),
         ("claim", cmd_claim, [("card", {}), A, ("--module", {"default": None}), ("--why", {"default": None})]),
         ("need", cmd_need, [("path", {}), A, ("--why", {"required": True})]),
         ("needs", cmd_needs, [("--all", {"action": "store_true"}), ("--json", {"action": "store_true"})]),
@@ -158,7 +158,7 @@ def words_left(p: argparse.ArgumentParser, a: argparse.Namespace, left: list[str
         p.error("unrecognized arguments: %s" % " ".join(left))
     return a
 
-ACTS = (("claim", "module", "extend"), ("open", "wait", "wait"), ("open", "look", "wait"), ("open", "close", "drop"))  # an option that does what a command that went did, by the name the signs of work know
+ACTS = (("claim", "module", "extend"), ("park", "open", "hand-back"), ("open", "wait", "wait"), ("open", "look", "wait"), ("open", "close", "drop"))  # an option that does what a command that went did, by the name the signs of work know
 
 def acted(a: argparse.Namespace) -> argparse.Namespace:
     """The command as the signs of work know it, where an option of one does what a command that went did."""
@@ -177,7 +177,8 @@ GONE = {"decide": 'p8 say note --agent <you> --text "<the choice, and why>"',
         "guard": "p8 init, inside the project and with nothing after it: it installs the guard too",
         "extend": 'p8 claim <card> --module <module> --agent <you> --why "..."',
         "wait": "p8 open <card> <path>... --agent <you> --wait, and --look to look once",
-        "drop": "p8 open <card> <path>... --agent <you> --close"}  # a command that went, with what does its work now, answered for one release
+        "drop": "p8 open <card> <path>... --agent <you> --close",
+        "hand-back": 'p8 park <card> --open --agent <you> --why "..."'}  # a command that went, with what does its work now, answered for one release
 
 def gone(argv: list[str]) -> None:
     """A command that went ends here, with what to use instead."""
