@@ -1,8 +1,8 @@
 # covers: tool-claim
 """The story of cutting: a card reaches the schematic and the board in one step, and an honest board says what waits."""
-import json, os, subprocess, sys
+import json, os, subprocess
 
-from story_kit import ENV, P8, clock, designed, git, head, more, p8, put, run, schematic, status
+from story_kit import clock, designed, git, head, more, p8, put, run, schematic, status
 
 
 def cut(a: str, card: str) -> "subprocess.CompletedProcess[str]":
@@ -51,26 +51,15 @@ def capped(a: str) -> None:
     assert cut(a, "two-more").returncode == 0
 
 
-NO_LAND = """
-import sys
-sys.path.insert(0, sys.argv[1])
-sys.argv = ["p8"] + sys.argv[2:]
-import p8lib.check
-said = p8lib.check.core_says
-p8lib.check.core_says = lambda words, *more, **opts: None if words[0] == "land" else said(words, *more, **opts)
-from p8lib.cli import main
-main()
-"""
-
-
 def behind(a: str) -> None:
     """CUT-10: a cut that could not land its drawing in the shared folder moves no trunk, and a card the trunk draws
-    already is not cut again, though the folder's drawing is behind it."""
-    was = head(a)
-    r = subprocess.run([sys.executable, "-c", NO_LAND, os.path.dirname(P8), "cut", "late", "--module", "store", "--title", "t", "--surface", "store", "--agent", "Cora"],
-                       cwd=a, env=ENV, capture_output=True, text=True)
-    assert r.returncode == 1 and "Nothing was cut" in r.stderr and head(a) == was, r.stdout + r.stderr
-    path = os.path.join(a, ".p8", "schematic.json")
+    already is not cut again, though the folder's drawing is behind it. With CUT-11, the drawing lands first, so
+    whatever stops it leaves the trunk where it was."""
+    was, path = head(a), os.path.join(a, ".p8", "schematic.json")
+    with open(path + ".p8-old", "w") as f:
+        f.write(open(path).read())  # the place a landing keeps the old file is taken, so the drawing cannot land
+    r = cut(a, "late")
+    assert r.returncode == 1 and "Nothing was cut" in r.stderr and head(a) == was and status(a) == "", r.stdout + r.stderr
     before = open(path).read()
     schematic(a, lambda d: d["cards"].append({"id": "late", "module": "store", "title": "t", "surface": ["store"]}))
     git(a, "commit", "-q", "-m", "card: t", "--", ".p8/schematic.json")  # on the trunk, as the cut of #188 left it, and not on the board
@@ -86,7 +75,9 @@ def test_a_card_is_cut_in_one_step_and_the_board_says_what_waits(tmp_path):
     With CUT-5, the cards that are done leave the drawing with the next cut, and nothing that reads a card loses it.
     With CUT-9, a board at its cap on open cards or needs takes no new card, names the batch to deal with first, and opens again by dealing with it.
     With CUT-8, a card is queued only behind a card in play holding a contract it was cut with, never behind a shared module.
-    With CUT-10, a cut that cannot land moves no trunk, and a card the trunk draws already is not cut twice.
+    With CUT-10, a cut that cannot land moves no trunk, and a card the trunk draws already is not cut twice; with
+    CUT-11 whatever stops the landing. With WAIT-6, p8 park takes no --on: a card in hand stays doing. With TOOL-21,
+    p8 cut, claim and park are p8b's, and the tool passes their words on.
     P8-28: p8 status --cards puts the cards on the board before the state, and --all the finished ones too; p8 status --parked
     gives the parked cards alone, each with why it waits."""
     a = designed(tmp_path, "store,orders")
@@ -113,9 +104,8 @@ def test_a_card_is_cut_in_one_step_and_the_board_says_what_waits(tmp_path):
     assert "the card orders-notes is open and in nobody's hands" in board
     p8(a, "claim", "orders", "--agent", "Bram")
     assert run(a, "park", "orders", "--why", "idle").returncode == 1  # a card in hand is parked only as waiting, by its holder
-    p8(a, "park", "orders", "--agent", "Bram", "--on", "store", "--why", "needs the store's totals")
-    board = p8(a, "status", "--cards")
-    assert "    waiting on store: needs the store's totals" in board and "the card orders has been in the hands" not in board
+    r = run(a, "park", "orders", "--agent", "Bram", "--on", "store", "--why", "needs the store's totals")  # WAIT-6: no card ever waited so
+    assert r.returncode == 2 and "unrecognized arguments: --on store" in r.stderr
     p8(a, "verify", "--agent", "Ada"); p8(a, "done", "store", "--agent", "Ada")  # committed with --no-verify, so verified before it closes
     p8(a, "cut", "store-rows", "--module", "store", "--title", "The store keeps its rows", "--surface", "store", "--after", "store", "--agent", "Cora")
     with open(os.path.join(a, ".p8/schematic.json")) as f:

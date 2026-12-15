@@ -9,17 +9,20 @@ TAKEN = """
 import os, sys, time
 sys.path.insert(0, %r)
 from p8lib.claim import awake
+from p8lib.check import core_says
+from p8lib.claim.asking import worked
 from p8lib.claim.holding import lease_term
-from p8lib.claim.parking import taken_over
 from p8lib.claim.signs import worked_here
 from p8lib.claim.waits import agents
 from p8lib.delivery.scratch import space
 from p8lib.heliograph import signal
-from p8lib.jurisdiction import Hold
 later, copy = time.time() + lease_term() * 60 + 60, os.path.join(space("root"), "examples", "README.md")
 time.time = lambda: later
 with open(os.environ["P8_CLOCK"], "w") as f: f.write("%%.3f" %% later)  # the core reads no time of this Python
-def asked(): print(agents()[0]["state"], taken_over("Ada", Hold("store", "root", "Cy", 0.0), later))
+def asked():  # Ada asks p8b for a file of the module store, which Cy's card root works in, with what this machine saw
+    r = core_says(["open", "store", "--file", "demo/store/_impl/__init__.py", "--agent", "Ada"] + ["--worked", worked(later)] * bool(worked(later)))
+    print(r.stdout.strip().replace("\\n", " ")) if r.returncode == 0 else None
+    print(agents()[0]["state"], r.returncode == 0)
 asked()  # the machine slept the whole time: the time of day went on and the time awake did not
 was_up = awake.uptime(); awake.uptime = lambda: was_up + lease_term() * 60 + 60; os.unlink(awake.KEPT)  # from here on it was awake
 os.utime(space("root") + ".json", (0, 0))
@@ -32,7 +35,7 @@ signal("Cy", card="another", step=1, of=2, note=""); asked()
 """ % os.path.dirname(P8)
 
 EARLIER = ("import os, runpy, sys, time; sys.path.insert(0, %r)\n"
-           "from p8lib.gitio import Args; from p8lib.record import read_card; from p8lib.claim.holding import take; from p8lib.sync import sync\n"
+           "from p8lib.gitio import Args; from p8lib.record import read_card, write_card; from p8lib.sync import sync\n"
            "from p8lib.delivery.scratch import space\n"
            "def tool(*args):\n"
            "    sys.argv = [%r, *args]\n"
@@ -40,13 +43,11 @@ EARLIER = ("import os, runpy, sys, time; sys.path.insert(0, %r)\n"
            "    except SystemExit as stop:\n"
            "        if stop.code: raise\n"
            "sha, c = read_card('store'); c['owner'], c['status'], c['files'] = 'Ada', 'doing', ['demo/store/_impl/__init__.py']\n"
-           "take(Args(card='store', agent='Ada'), c, sha, 'claim', c['surface']); sync()\n"
+           "write_card('store', c, sha, 'claim', agent='Ada'); sync()\n"
            "tool('open', 'store', 'demo/store/_impl/words.py', '--agent', 'Ada')\n"
            "with open(os.path.join(space('store'), 'demo', 'store', '_impl', 'words.py'), 'w') as f: f.write('WORDS = 1\\n')\n"
            "tool('put', 'store', '--agent', 'Ada'); tool('commit', 'store', '--agent', 'Ada', '-m', 'store: built')"
            % (os.path.dirname(P8), P8))  # Ada claims, writes through p8 open and p8 put, commits and is verified, then says nothing
-
-CORE = "import sys; sys.path.insert(0, %r); from p8lib.claim.asking import core; print(bool(core()))" % os.path.dirname(P8)
 
 
 def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
@@ -110,9 +111,9 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     took = subprocess.run([sys.executable, "-c", TAKEN], cwd=a, capture_output=True, text=True, env=dict(ENV, P8_CLOCK=str(tmp_path / "late"))).stdout.splitlines()  # as it stands past the lease
     assert took.pop(0) == "working False"  # LEASE-9: after a sleep past the term Cy holds on, and Ada, the first to ask, takes nothing
     assert took[:3] == ["True", "working False", "working False"]  # only the try is left, then a copy saved a minute before, then only a flash
-    assert "took over an expired lease: its lease ran out: Cy was silent on it" in took[3] and took[-1] == "silent True"
+    assert "took over an expired lease, keeping examples/README.md: its lease ran out: Cy was silent on it" in took[3] and took[-1] == "working True"  # and Ada, granted it now, is heard from
     assert "root               open   -" in p8(a, "status", "--cards")  # the card went back to the board
-    assert "the file demo/store/_impl/__init__.py to store." in p8(a, "open", "store", "demo/store/_impl/__init__.py", "--agent", "Ada")  # and carries the file Ada wanted
+    assert "the file demo/store/_impl/__init__.py to store." in took[3]  # and carries the file Ada wanted
     quiet_on_another_clone(tmp_path)
     two_clones_one_file(tmp_path)
 
@@ -127,7 +128,6 @@ def quiet_on_another_clone(tmp_path) -> None:
     p8(a, "set", "flow.quiet_minutes", "1")
     git(a, "commit", "-q", "-am", "a lease of one minute"); git(a, "push", "-q", "--no-verify", "origin", "main")
     p8(a, "init")
-    core = subprocess.run([sys.executable, "-c", CORE], cwd=a, capture_output=True, text=True, env=ENV).stdout.strip() == "True"
     clock = os.path.join(str(tmp_path), "two", "clock")  # Ada's work, tool and core alike, stands two and a half minutes ago
     with open(clock, "w") as f:
         f.write("%.3f\n" % (time.time() - 150))
@@ -140,13 +140,13 @@ def quiet_on_another_clone(tmp_path) -> None:
     p8(b, "claim", "orders", "--module", "api", "--agent", "Bram", "--why", "orders posts to the api")
     r = run(b, "open", "orders", "demo/api/_impl/__init__.py", "--agent", "Bram")
     assert r.returncode == 3 and "occupied: the file demo/api/_impl/__init__.py is held by Cy on card api, last heard from 0 minutes ago" in r.stdout
-    assert "Its lease runs out in 1 minute, at " in r.stdout or not core
+    assert "Its lease runs out in 1 minute, at " in r.stdout
     assert "demo/store/" in p8(b, "claim", "orders", "--module", "store", "--agent", "Bram", "--why", "orders reads the store")
     out = p8(b, "open", "orders", "demo/store/_impl/__init__.py", "--agent", "Bram")  # granted at once, asked once
-    assert ("closed store for Ada: its work is in" in out if core else "took over an expired lease" in out)
+    assert "closed store for Ada: its work is in" in out
     p8(a, "sync")
     for clone in (a, b):
-        assert ("store              done   Ada" if core else "store              open   -") in p8(clone, "status", "--cards", "--all")
+        assert "store              done   Ada" in p8(clone, "status", "--cards", "--all")
     r = run(a, "try", "store", "--agent", "Ada", "--", "true")  # Ada comes back to the card it no longer holds
     assert r.returncode == 3 and "p8: your card store was" in r.stdout and "for Bram: " in r.stdout and "no copy to lose" in r.stdout
 

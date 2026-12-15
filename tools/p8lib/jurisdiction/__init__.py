@@ -43,14 +43,6 @@ def derived_of(path: str) -> str | None:
     found = [m.get("derived", {}).get(path) for m in schematic()["modules"] if isinstance(m.get("derived"), dict)]
     return next((str(c) for c in found if c), None)
 
-def box_of(card: Card) -> list[str]:
-    """What a card may touch, for showing to a person: the homes and files of the modules in its surface."""
-    if "surface" not in card:
-        by_hand: list[str] = card.get("box", [])
-        return by_hand
-    mods = {m["id"]: m for m in schematic()["modules"]}
-    return [h + "/" for i in card["surface"] for h in mods.get(i, {}).get("homes", [])] + [f for i in card["surface"] for f in mods.get(i, {}).get("files", [])]
-
 def matches(path: str, patterns: list[str]) -> bool:
     """The old rule, kept only for a schematic that still writes boxes as patterns."""
     return any(fnmatch.fnmatch(path, pat) for pat in patterns)

@@ -1541,6 +1541,11 @@
    "does": "read"
   },
   {
+   "from": "cli",
+   "to": "setting flow.card_minutes",
+   "does": "read"
+  },
+  {
    "from": "watch",
    "to": "setting flow.quiet_minutes",
    "does": "read"
@@ -1592,6 +1597,11 @@
   },
   {
    "from": "tool-claim",
+   "to": "setting flow.max_open_needs",
+   "does": "read"
+  },
+  {
+   "from": "cli",
    "to": "setting flow.max_open_needs",
    "does": "read"
   },

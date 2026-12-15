@@ -1,7 +1,7 @@
 """Landing: a set of finished files arrives in the shared folder in one step, each whole or none at all."""
 from __future__ import annotations
 
-import fcntl, os, subprocess, sys, time
+import fcntl, os, subprocess, sys
 from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Iterator
@@ -23,25 +23,6 @@ def landing(alone: bool = True) -> Iterator[None]:
     with open(os.path.join(P8DIR, "landing.lock"), "a+") as lock:
         fcntl.lockf(lock, fcntl.LOCK_EX if alone else fcntl.LOCK_SH)
         yield
-
-@contextmanager
-def trunk_still(who: str, what: str) -> Iterator[float]:
-    """Hold the trunk still: a commit, until it stands or is taken back, a cut and a follow move it one at a time, so
-    what was verified is what stays. It gives the seconds it waited, and says for whom before it waits. Whoever needs
-    this lock and the one of landing() takes this one first, so no two commands can wait for each other."""
-    t0 = time.time()
-    with open(os.path.join(P8DIR, "commit.lock"), "a+") as lock:
-        try:
-            fcntl.lockf(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except OSError:  # held: lockf says so with EAGAIN or EACCES
-            lock.seek(0)
-            print("p8: waiting for %s. A commit is verified before anything else moves the trunk. Then this %s goes on by itself."
-                  % (lock.read() or "the command that moves the trunk now", what), flush=True)
-            fcntl.lockf(lock, fcntl.LOCK_EX)
-        lock.truncate(0)
-        lock.write("the %s of %s" % (what, who))
-        lock.flush()
-        yield round(time.time() - t0, 3)
 
 def hashes(paths: list[str], root: str = ROOT) -> dict[str, str | None]:
     """What each file holds now, as the name Git would give its content. None for a path that is no file."""

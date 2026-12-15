@@ -8,17 +8,15 @@ from p8lib.gitio import ENTRY, RUNNING, Args, Json, REMOTE, tip
 from p8lib.settings import cmd_set
 from p8lib.sync import cmd_sync, delivered, sync
 from p8lib.check import cmd_check, core_says
-from p8lib.claim import (
-    cmd_claim, cmd_commit, cmd_done, cmd_need, cmd_test)
+from p8lib.claim import cmd_commit, cmd_done, cmd_need, cmd_test
 from p8lib.claim.board import cmd_init_board
-from p8lib.claim.cutting import cmd_cut
-from p8lib.claim.parking import cmd_park
 from p8lib.claim.taking import cmd_needs
 from p8lib.claim.waits import installed_answers, passed_on
 from p8lib.claim.asking import worked
 from p8lib.claim.working import at_work
 from p8lib.delivery import cmd_find_break, cmd_pr, cmd_verify
 from p8lib.delivery.following import cmd_follow
+import p8lib.delivery.written  # registers how p8 set puts the config in the shared folder, as p8 cut once did
 from p8lib.heliograph import cmd_progress, cmd_say
 from p8lib.heliograph.roster import ROLES, cmd_roster
 from p8lib.export.state import cmd_status
@@ -45,7 +43,7 @@ def handed(words: list[str], a: Args, after: list[str] = []) -> NoReturn:
     it, the installed release does the command."""
     seen = worked(time.time())
     sys.stdout.flush()
-    r = core_says(words + ["--agent", a.agent, "--tool", os.path.dirname(os.path.dirname(RUNNING)), "--entry", ENTRY]
+    r = core_says(words + ["--agent", a.agent or "", "--tool", os.path.dirname(os.path.dirname(RUNNING)), "--entry", ENTRY]
                   + ["--worked", seen] * bool(seen) + after, stream=True)
     if r is None:
         installed_answers(sys.argv[1:])
@@ -74,12 +72,35 @@ def cmd_put(a: Args) -> None:
     edited in place since it was opened, or a file of .p8 this p8 could not read. p8b does it."""
     handed(["put", a.card], a)
 
+def cmd_cut(a: Args) -> None:
+    """Cut a card in one step: draw it in the schematic, commit that one change with the subject card: <title>, and
+    open it on the board. The cards that are done leave the drawing in the same commit, all but the founding cards.
+    It refuses a module that is not drawn, a card that exists or that the last commit draws already, and any card
+    while the board is at 20 open cards or at flow.max_open_needs: it then names the batch to answer first, and p8
+    needs --take, which no cap stops, still puts needs on a card. A drawing that cannot reach the shared folder moves
+    no trunk. p8b does it."""
+    handed(["cut", a.card, "--module", a.module, "--title", a.title, "--surface", a.surface]
+           + ["--accept", a.accept] * bool(a.accept) + ["--after", a.after] * bool(a.after), a)
+
+def cmd_claim(a: Args) -> None:
+    """Take a card and with it every module in its surface, or with --module and --why grow a card you hold by one
+    module. The first to reach the board holds it and any other is told who does. It is refused when the card is
+    done, while a module is held on a lease that still runs, and while the founding is not accepted. A claim prints
+    the box and what the card says: what to do, its rule and what closes it. p8b does it."""
+    handed(["claim", a.card] + ["--module", a.module, "--why", a.why or ""] * bool(a.module), a)
+
+def cmd_park(a: Args) -> None:
+    """Take a card off the board onto the roadmap: work nobody does now belongs there. A card in hand stays. With
+    --open it is handed back to the board instead, open with no holder: by its holder at any time, by anyone once
+    the holder is past a declared step and silent past flow.card_minutes. p8b does it."""
+    handed(["park", a.card, "--why", a.why] + ["--open"] * a.open, a)
+
 def board_commands() -> list[Command]:
     """The board: cards, boxes and what agents do on them."""
     return [
         ("init", cmd_init_board, []),
         ("cut", cmd_cut, [("card", {}), A, ("--module", {"required": True}), ("--title", {"required": True}), ("--surface", {"required": True}), ("--accept", {"default": None}), ("--after", {"default": None})]),
-        ("park", cmd_park, [("card", {}), ("--why", {"required": True}), ("--on", {"default": None}), ("--agent", {"default": None}),
+        ("park", cmd_park, [("card", {}), ("--why", {"required": True}), ("--agent", {"default": None}),
                              ("--open", {"action": "store_true", "help": "hand the card back to the board, open: its holder at any time, anyone once the holder is silent"})]),
         ("claim", cmd_claim, [("card", {}), A, ("--module", {"default": None}), ("--why", {"default": None})]),
         ("need", cmd_need, [("path", {}), A, ("--why", {"required": True})]),
