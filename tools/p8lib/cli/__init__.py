@@ -18,7 +18,7 @@ from p8lib.claim.taking import cmd_needs, cmd_take
 from p8lib.claim.waiting import cmd_wait
 from p8lib.claim.waits import installed_answers, passed_on
 from p8lib.claim.working import at_work
-from p8lib.delivery import cmd_find_break, cmd_guard, cmd_pr, cmd_verify
+from p8lib.delivery import cmd_find_break, cmd_pr, cmd_verify
 from p8lib.delivery.following import cmd_follow
 from p8lib.delivery.scratch import cmd_drop, cmd_open, cmd_put
 from p8lib.delivery.view import cmd_try
@@ -46,7 +46,7 @@ def told(command: list[str]) -> None:
 def board_commands() -> list[Command]:
     """The board: cards, boxes and what agents do on them."""
     return [
-        ("init-board", cmd_init_board, []),
+        ("init", cmd_init_board, []),
         ("cut", cmd_cut, [("card", {}), A, ("--module", {"required": True}), ("--title", {"required": True}), ("--surface", {"required": True}), ("--accept", {"default": None}), ("--after", {"default": None})]),
         ("hand-back", cmd_hand_back, [("card", {}), A, ("--why", {"required": True})]),
         ("park", cmd_park, [("card", {}), ("--why", {"required": True}), ("--on", {"default": None}), ("--agent", {"default": None})]),
@@ -84,7 +84,6 @@ def trunk_commands() -> list[Command]:
         ("follow", cmd_follow, []),
         ("verify", cmd_verify, [("--agent", {"default": "p8"})]),
         ("set", cmd_set, [("key", {}), ("value", {})]),
-        ("guard", cmd_guard, []),
         ("pr", cmd_pr, [("name", {}), ("--title", {"required": True, "help": "the decision, starting with 'ADR: '"}),
                         ("--body", {"required": True, "metavar": "FILE", "help": "the file that holds the description"})]),
     ]
@@ -158,7 +157,9 @@ GONE = {"decide": 'p8 say note --agent <you> --text "<the choice, and why>"',
         "events": "p8 hear, or p8 status --json",
         "export-board": "p8 status --json, and p8 hear for the record",
         "board": "p8 status --cards, and --all for the finished cards too",
-        "roadmap": "p8 status --parked"}  # a command that went, with what does its work now, answered for one release
+        "roadmap": "p8 status --parked",
+        "init-board": "p8 init, inside the project and with nothing after it",
+        "guard": "p8 init, inside the project and with nothing after it: it installs the guard too"}  # a command that went, with what does its work now, answered for one release
 
 def gone(argv: list[str]) -> None:
     """A command that went ends here, with what to use instead."""

@@ -98,7 +98,7 @@ sums() {
 }
 
 # <prefix>/libexec/p8 holds the tree, <prefix>/bin holds the two commands. <home> is the address the launcher
-# calls the tree by. Homebrew gives one that stays the same across upgrades, because `p8 guard` writes the
+# calls the tree by. Homebrew gives one that stays the same across upgrades, because `p8 init` writes the
 # address of the tool into a Git hook of every project.
 place() {
   tree="$(cd "$1" && pwd)"; prefix="$2"; dest="$prefix/libexec/p8"; home="${3:-$dest}"

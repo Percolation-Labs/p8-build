@@ -68,7 +68,7 @@ def cmd_cut(a: Args) -> None:
     card: Card = {"id": a.card, "module": a.module, "title": a.title, "surface": surface, **({"accept": a.accept} if a.accept else {})}
     commit = draw(card, a.after, a.agent)
     if not write_card(a.card, {**card, "status": "open", "owner": None}, None, "open", agent=a.agent):
-        sys.exit("p8: the card %s is drawn in commit %s, but the board took a card of that name meanwhile. Run p8 init-board." % (a.card, commit))
+        sys.exit("p8: the card %s is drawn in commit %s, but the board took a card of that name meanwhile. Run p8 init." % (a.card, commit))
     sync()
     print("cut %s in commit %s: it is drawn in %s and open on the board. Put an agent on it: p8 claim %s --agent <agent>" % (a.card, commit, PATH, a.card))
     for h in contracts_held_elsewhere(a.card, card.get("contract") or [], all_cards()):

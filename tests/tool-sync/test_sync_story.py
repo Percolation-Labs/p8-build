@@ -46,7 +46,7 @@ def test_two_devices_share_one_board(tmp_path):
     p8(a, "sync")  # the next command delivers what was left on this clone's board, oldest first
     assert "a count of rows" in p8(b, "needs")
     assert "declined" in p8(b, "hear", "--last", "3")
-    p8(a, "guard")
+    p8(a, "init")  # the board as the schematic draws it, and the guard
     trace = tmp_path / "starts"
     r = subprocess.run([sys.executable, P8, "say", "note", "--agent", "Ada", "--text", "one fetch"], cwd=a, env=dict(ENV, GIT_TRACE=str(trace)),
                        capture_output=True, text=True)

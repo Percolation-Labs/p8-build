@@ -108,7 +108,7 @@ def main() -> None:
         print("p8 " + _version())
         sys.exit(0)
     _refuse_old_python()
-    if len(sys.argv) > 1 and sys.argv[1] == "init":
+    if len(sys.argv) > 2 and sys.argv[1] == "init":  # p8 init alone, inside a project, brings its board in step with the schematic
         import p8_init
         p8_init.main(sys.argv[2:])
         sys.exit(0)

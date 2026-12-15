@@ -14,7 +14,7 @@ val origin_in : string -> bool
     when it rewrites addresses ([insteadOf]), since only Git then knows. *)
 
 val guard_hook : entry:string -> string
-(** Pure. The pre-push hook [p8 guard] installs for the tool whose script is [entry], byte for byte. *)
+(** Pure. The pre-push hook [p8 init] installs for the tool whose script is [entry], byte for byte. *)
 
 val is_lock_lost : string -> bool
 (** Pure. Whether what Git said on failing is that another process held the lock on a ref this instant. *)

@@ -127,7 +127,7 @@ def quiet_on_another_clone(tmp_path) -> None:
     a = designed(os.path.join(str(tmp_path), "two"), "store,orders", origin=True)
     p8(a, "set", "flow.quiet_minutes", "1")
     git(a, "commit", "-q", "-am", "a lease of one minute"); git(a, "push", "-q", "--no-verify", "origin", "main")
-    p8(a, "init-board")
+    p8(a, "init")
     subprocess.run([sys.executable, "-c", SILENT], cwd=a, capture_output=True, text=True, env=ENV, check=True)
     b = os.path.join(str(tmp_path), "two", "b")
     git(os.path.dirname(b), "clone", "-q", "origin.git", b)

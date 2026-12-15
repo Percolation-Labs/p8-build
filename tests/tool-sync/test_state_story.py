@@ -96,7 +96,7 @@ def test_every_agent_is_in_exactly_one_state(tmp_path):
         next(c for c in s["cards"] if c["id"] == "store")["contract"] = ["store"]
     schematic(a, contracted)
     p8(a, "set", "flow.card_minutes", "5")  # a card may run past its minutes while its holder is heard from, inside flow.quiet_minutes (10)
-    git(a, "commit", "-q", "-am", "a second card on the store"); p8(a, "init-board")
+    git(a, "commit", "-q", "-am", "a second card on the store"); p8(a, "init")
     assert state(origin)["open_cards"] == ["bills", "orders", "shelf", "store"]
     assert json.loads(after(6, "status", "--json"))["open_unheld"] == state(origin)["open_cards"] and state(origin)["open_unheld"] == []  # STATE-8
     for who, role in (("Ada", "builder"), ("Bram", "builder"), ("coord2", "coordinator"), ("Dee", "builder")):

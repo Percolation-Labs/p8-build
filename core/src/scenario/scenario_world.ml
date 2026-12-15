@@ -114,7 +114,7 @@ let found tool (s : Scenario.t) dir =
   let* _ = run tool ~dir ("git" :: [ "init"; "-q"; "--bare"; "-b"; "main"; "origin.git" ]) in
   let* _ = git [ "remote"; "add"; "origin"; Filename.concat dir "origin.git" ] in
   let* _ = git [ "push"; "-q"; "origin"; "main" ] in
-  let* _ = run tool ~dir:root (tool.p8 @ [ "init-board" ]) in
+  let* _ = run tool ~dir:root (tool.p8 @ [ "init" ]) in
   let* _ = run tool ~dir:root (tool.p8 @ [ "sync" ]) in
   Result.map String.trim (git [ "rev-parse"; "HEAD" ])
 

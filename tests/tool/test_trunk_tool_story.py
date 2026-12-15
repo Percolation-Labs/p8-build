@@ -28,7 +28,7 @@ def self_hosted(tmp_path) -> str:
     with open(os.path.join(a, "core", "main.ml"), "w") as f:
         f.write("let () = ()\n")
     git(a, "add", "-A"); git(a, "commit", "-q", "-m", "the tool lives in the project")
-    p8(a, "init-board"); p8(a, "claim", "tool", "--agent", "Bo"); p8(a, "claim", "store", "--agent", "Ada")
+    p8(a, "init"); p8(a, "claim", "tool", "--agent", "Bo"); p8(a, "claim", "store", "--agent", "Ada")
     return a
 
 
@@ -90,9 +90,9 @@ def test_a_broken_put_of_the_tool_stops_nobody_else(tmp_path):
         assert tried.returncode != 0 and "SyntaxError" in tried.stderr, own
     with open(hook) as f:
         moved = f.read()
-    assert "/.git/p8/tool/p8.py" in moved and launched(a, "guard").returncode == 0
+    assert "/.git/p8/tool/p8.py" in moved and launched(a, "init").returncode == 0
     with open(hook) as f:
-        assert f.read() == moved  # byte for byte what p8 guard writes, or the pushes of the board would run it
+        assert f.read() == moved  # byte for byte what p8 init writes, or the pushes of the board would run it
 
     git(a, "commit", "-q", "-m", "past every check", "--", GITIO)
     b = os.path.join(str(tmp_path), "b")

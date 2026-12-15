@@ -65,7 +65,7 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     with open(os.path.join(a, "examples", "README.md"), "w") as f:
         f.write("examples\n")
     git(a, "add", "-A"); git(a, "commit", "-q", "-m", "design the shop inside")
-    p8(a, "init-board")
+    p8(a, "init")
     p8(a, "claim", "root", "--agent", "Cy")
     p8(a, "open", "root", "demo/store/_impl/__init__.py", "--agent", "Cy")
     assert "claimed store" in p8(a, "claim", "store", "--agent", "Ada")  # HOLD-7: the wide card works in the module, and its own card is taken too
@@ -126,7 +126,7 @@ def quiet_on_another_clone(tmp_path) -> None:
     a = designed(os.path.join(str(tmp_path), "two"), "store,orders,api", origin=True)
     p8(a, "set", "flow.quiet_minutes", "1")
     git(a, "commit", "-q", "-am", "a lease of one minute"); git(a, "push", "-q", "--no-verify", "origin", "main")
-    p8(a, "init-board")
+    p8(a, "init")
     core = subprocess.run([sys.executable, "-c", CORE], cwd=a, capture_output=True, text=True, env=ENV).stdout.strip() == "True"
     clock = os.path.join(str(tmp_path), "two", "clock")  # Ada's work, tool and core alike, stands two and a half minutes ago
     with open(clock, "w") as f:
