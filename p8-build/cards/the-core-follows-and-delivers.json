@@ -1,5 +1,15 @@
 {
  "accept": "Old and new behave the same on copies of this repository at several moments, one follow with a real conflict among them; each new test fails without its change; the diff removes clearly more than it adds",
+ "contract": [],
+ "files": [
+  "core/src/cli/cli.ml",
+  "core/src/cli/pull_request.ml",
+  "core/src/cli/pull_request.mli",
+  "core/test/cli/dune",
+  "core/test/cli/test_pull_request.ml",
+  "tests/tool-delivery/test_delivery_story.py",
+  "tools/p8lib/delivery/__init__.py"
+ ],
  "id": "the-core-follows-and-delivers",
  "module": "tool-delivery",
  "owner": "Milo2",
