@@ -19,7 +19,7 @@
    "surface": [
     "scenario"
    ],
-   "worked": 204.2
+   "worked": 204.3
   },
   {
    "agent": "Milo2",
@@ -29,7 +29,7 @@
    "last_sign_minutes_ago": 0.0,
    "last_words": "step 3 of 4, moving p8 pr into p8b pr",
    "machine": 1.2,
-   "minutes_in_hand": 29.4,
+   "minutes_in_hand": 29.5,
    "module": "tool-delivery",
    "note": "moving p8 pr into p8b pr",
    "of": 4,
@@ -74,7 +74,7 @@
    "agent": "Orla",
    "card": "take-and-close-need-into-needs",
    "machine": 2.1,
-   "minutes_ago": 0.8,
+   "minutes_ago": 0.9,
    "minutes_in_hand": 3.0,
    "staffed": 0.1,
    "state": "finished",
@@ -94,7 +94,7 @@
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 3280.7
+  "oldest_minutes": 3280.8
  },
  "open_cards": [],
  "open_unheld": [],
@@ -247,7 +247,7 @@
    "cards": [
     "take-and-close-need-into-needs"
    ],
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.9,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -310,7 +310,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1673.4,
+   "last_sign_minutes_ago": 1673.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -384,7 +384,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 2123.8,
+   "last_sign_minutes_ago": 2123.9,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -411,13 +411,13 @@
    "passed": true,
    "t": 1797293291.650634
   },
-  "commit": "02729dbc3f03519b8d3734e35dfb7f5147ea2736",
-  "subject": "tool-claim: p8 take and p8 close-need become p8 needs --take and --close"
+  "commit": "707d3d3296bb31adc174584a0dd36de0fe69d788",
+  "subject": "cli: p8b pr delivers the newest verified commit, and p8 pr passes the words on"
  },
  "working": [
   "Milo2",
   "Remy"
  ],
- "written": 1797299153.1,
+ "written": 1797299153.9,
  "written_at": "2026-12-15 01:45:53 UTC"
 }
