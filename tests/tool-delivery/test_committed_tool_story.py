@@ -20,7 +20,7 @@ def dropped_in_a_subfolder(tmp_path) -> None:
     git(top, "add", "-A"); git(top, "commit", "-q", "-m", "design")
     p8(sub, "claim", "store", "--agent", "Ada")
     put(sub, "store", "Ada", {"demo/store/_impl/__init__.py": trunk + "X = 1\n"})
-    p8(sub, "drop", "store", "demo/store/_impl/__init__.py", "--agent", "Ada")
+    p8(sub, "open", "store", "demo/store/_impl/__init__.py", "--agent", "Ada", "--close")
     with open(path) as f:
         assert f.read() == trunk
 

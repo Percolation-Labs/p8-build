@@ -30,7 +30,7 @@ val refusal : Lease.seen -> now:float -> Lease.hold * float option -> string
     not started to run. A contract names its holder, so a change to it goes to the holder as a need. *)
 
 val wait_offer : ask -> (Lease.hold * float option) list -> string option
-(** Pure. The [p8 wait] that a refused ask offers: the files refused, and for a contract the card that holds it,
+(** Pure. The [p8 open --wait] that a refused ask offers: the files refused, and for a contract the card that holds it,
     once each; none when nothing was refused. *)
 
 val back : ask -> Lease.seen -> now:float -> term:int -> Lease.hold -> Lease.outcome -> Card_types.handback

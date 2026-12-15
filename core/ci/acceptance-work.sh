@@ -145,7 +145,7 @@ over() {
   r B p8 commit orders --agent Bob -m "orders: $2" --leave-unowned
   [ "$head" = "$(B git rev-parse HEAD)" ] || no "p8 commit kept $2"
   r B p8 check; refused "p8 check passes $2"; r B p8b check; refused "p8b check, the gate of the build, passes $2"
-  B p8 drop orders "$1" --agent Bob >/dev/null 2>&1; rm -f "$b/$1"; B git reset -q
+  B p8 open orders "$1" --agent Bob --close >/dev/null 2>&1; rm -f "$b/$1"; B git reset -q
   [ "$head" = "$(B git rev-parse HEAD)" ] || B p8 commit orders --agent Bob -m "orders: without $2" --leave-unowned >/dev/null 2>&1
 }
 { echo '"""Seven gating tests on one surface."""'; for i in 1 2 3 4 5 6 7; do printf '\n\ndef test_gate_%s() -> None:\n    """ORD-1: gate %s."""\n    assert True\n' "$i" "$i"; done; } > "$b/tests/orders/test_gates.py"

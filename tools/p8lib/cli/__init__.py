@@ -43,6 +43,14 @@ def told(command: list[str]) -> None:
     words = command[:1] + ["--plain"] * (command[0] == "who") + command[1:]
     passed_on(core_says(words, or_installed=True) or installed_answers(command))
 
+def cmd_open_or(a: Args) -> None:
+    """Open files of a card's modules in its scratch space, as cmd_open says. With --wait, wait for files or cards
+    refused to free, and with --look look once, as cmd_wait says. With --close, close open files without putting them
+    and give their leases back, as cmd_drop says."""
+    if a.wait or a.look:
+        return cmd_wait(Args(**{**vars(a), "things": a.paths}))
+    return cmd_drop(a) if a.close else cmd_open(a)
+
 def board_commands() -> list[Command]:
     """The board: cards, boxes and what agents do on them."""
     return [
@@ -51,14 +59,13 @@ def board_commands() -> list[Command]:
         ("hand-back", cmd_hand_back, [("card", {}), A, ("--why", {"required": True})]),
         ("park", cmd_park, [("card", {}), ("--why", {"required": True}), ("--on", {"default": None}), ("--agent", {"default": None})]),
         ("claim", cmd_claim, [("card", {}), A, ("--module", {"default": None}), ("--why", {"default": None})]),
-        ("wait", cmd_wait, [("card", {}), ("things", {"nargs": "+"}), A, ("--look", {"action": "store_true"}), ("--every", {"type": float, "default": 2.0})]),
         ("need", cmd_need, [("path", {}), A, ("--why", {"required": True})]),
         ("needs", cmd_needs, [("--all", {"action": "store_true"}), ("--json", {"action": "store_true"})]),
         ("take", cmd_take, [("path", {"nargs": "?"}), A, ("--card", {"default": None}), ("--need", {"default": None})]),
         ("close-need", cmd_close_need, [("needs", {"nargs": "+", "metavar": "need"}), A, ("--commit", {"default": None}), ("--why", {"default": None})]),
-        ("open", cmd_open, [("card", {}), ("paths", {"nargs": "+"}), A]),
+        ("open", cmd_open_or, [("card", {}), ("paths", {"nargs": "+"}), A, ("--wait", {"action": "store_true"}), ("--look", {"action": "store_true"}),
+                               ("--every", {"type": float, "default": 2.0}), ("--close", {"action": "store_true"})]),
         ("try", cmd_try, [("card", {}), A]),
-        ("drop", cmd_drop, [("card", {}), ("paths", {"nargs": "+"}), A]),
         ("put", cmd_put, [("card", {}), A]),
         ("commit", cmd_commit, [("card", {}), A, ("-m", {"dest": "message", "required": True}), ("--clauses", {"default": ""}), ("--verify", {"action": argparse.BooleanOptionalAction, "default": True}), ("--leave-unowned", {"action": "store_true"})]),
         ("test", cmd_test, [("module", {}), A]),
@@ -151,7 +158,7 @@ def words_left(p: argparse.ArgumentParser, a: argparse.Namespace, left: list[str
         p.error("unrecognized arguments: %s" % " ".join(left))
     return a
 
-ACTS = (("claim", "module", "extend"),)  # an option that does what a command that went did, by the name the signs of work know
+ACTS = (("claim", "module", "extend"), ("open", "wait", "wait"), ("open", "look", "wait"), ("open", "close", "drop"))  # an option that does what a command that went did, by the name the signs of work know
 
 def acted(a: argparse.Namespace) -> argparse.Namespace:
     """The command as the signs of work know it, where an option of one does what a command that went did."""
@@ -168,7 +175,9 @@ GONE = {"decide": 'p8 say note --agent <you> --text "<the choice, and why>"',
         "roadmap": "p8 status --parked",
         "init-board": "p8 init, inside the project and with nothing after it",
         "guard": "p8 init, inside the project and with nothing after it: it installs the guard too",
-        "extend": 'p8 claim <card> --module <module> --agent <you> --why "..."'}  # a command that went, with what does its work now, answered for one release
+        "extend": 'p8 claim <card> --module <module> --agent <you> --why "..."',
+        "wait": "p8 open <card> <path>... --agent <you> --wait, and --look to look once",
+        "drop": "p8 open <card> <path>... --agent <you> --close"}  # a command that went, with what does its work now, answered for one release
 
 def gone(argv: list[str]) -> None:
     """A command that went ends here, with what to use instead."""

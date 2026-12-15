@@ -156,7 +156,8 @@ def closed_without_a_commit(a: str, b: str) -> None:
 def test_needs_on_a_file_are_taken_once_and_closed_by_an_answer(tmp_path):
     """NEED-1: every need on a file is taken in one step by exactly one taker, and a card is opened for the owning module nobody holds.
     Merged with NEED-2 through NEED-8: each follows a need from asked to answered, including one with no file, and
-    with WAIT-2 and WAIT-3, the other answer to a refusal."""
+    with WAIT-2 and WAIT-3, the other answer to a refusal. P8-33: p8 open --wait, and --look to look once, waits for
+    what was refused as p8 wait did, and p8 open --close closes open files as p8 drop did; both old names answer with what to use."""
     a, b = asked(tmp_path)
     listed = p8(b, "needs")
     assert "%s: module contracts, nobody holds it" % FILE in listed and "(no file named): in no module" in listed
@@ -199,7 +200,7 @@ def over(a: str, b: str) -> None:
     assert said(p8(a, "needs", "--all"), "a shelf of its own") == "[waits for nobody: Cy opened the file since]"
     refused = run(a, "take", HELD, "--agent", "Bram")
     assert refused.returncode == 1 and "nobody waits for the needs on %s any more" % HELD in refused.stderr, refused
-    p8(a, "drop", "store", HELD, "--agent", "Cy")
+    p8(a, "open", "store", HELD, "--agent", "Cy", "--close")
     p8(a, "hand-back", "store", "--agent", "Cy", "--why", "not now")
     p8(a, "park", "store", "--agent", "Cy", "--why", "not now")
     assert others() == had and said(p8(a, "needs", "--all"), "a shelf said aloud") == "[waits for nobody: its card store is parked]"
@@ -208,7 +209,7 @@ def over(a: str, b: str) -> None:
 
 
 def a_waiter_wakes_on_the_release(tmp_path) -> None:
-    """WAIT-2, part of the first needs story, since a wait is the other answer to a refusal: a refused open offers p8 wait; p8 wait wakes within seconds of the holder's release on another clone,
+    """WAIT-2, part of the first needs story, since a wait is the other answer to a refusal: a refused open offers p8 open --wait, which wakes within seconds of the holder's release on another clone,
     watching origin's board ref, while a later waiter is told who was refused first."""
     a = designed(os.path.join(str(tmp_path), "w"), "store,orders,api", origin=True)
     p8(a, "init")
@@ -218,25 +219,27 @@ def a_waiter_wakes_on_the_release(tmp_path) -> None:
         git(os.path.dirname(clone), "clone", "-q", "origin.git", clone)
     p8(b, "claim", "orders", "--agent", "Bram"); p8(c, "claim", "api", "--agent", "Cy")
     refused = run(b, "open", "orders", HELD, "--agent", "Bram")
-    assert refused.returncode == 3 and "Or wait, woken as soon as it frees, in the order asked: p8 wait orders %s --agent Bram" % HELD in refused.stdout
+    assert refused.returncode == 3 and "Or wait, woken as soon as it frees, in the order asked: p8 open orders %s --agent Bram --wait" % HELD in refused.stdout
     assert run(c, "open", "api", HELD, "--agent", "Cy").returncode == 3  # Cy is refused after Bram
-    looked = run(b, "wait", "orders", HELD, "--agent", "Bram", "--look")
+    looked = run(b, "open", "orders", HELD, "--agent", "Bram", "--look")  # P8-33
+    assert run(b, "wait", "orders", HELD, "--agent", "Bram").stderr.startswith("p8: there is no command wait any more. Use: p8 open <card> <path>... --agent <you> --wait")
+    assert run(b, "drop", "orders", HELD, "--agent", "Bram").stderr.startswith("p8: there is no command drop any more. Use: p8 open <card> <path>... --agent <you> --close")
     assert looked.returncode == 3 and "%s is held by Ada on card store" % HELD in looked.stdout
-    waiting = subprocess.Popen([sys.executable, P8, "wait", "orders", HELD, "--agent", "Bram", "--every", "0.5"],
+    waiting = subprocess.Popen([sys.executable, P8, "open", "orders", HELD, "--agent", "Bram", "--wait", "--every", "0.5"],
                                cwd=b, env=ENV, stdout=subprocess.PIPE, text=True)
     time.sleep(1)
-    p8(a, "drop", "store", HELD, "--agent", "Ada")  # the release, on another clone
+    p8(a, "open", "store", HELD, "--agent", "Ada", "--close")  # the release, on another clone
     released = time.time()
     out, _ = waiting.communicate(timeout=60)
     assert waiting.returncode == 0 and out.startswith("free: %s" % HELD)
     assert time.time() - released < 15  # woken by the board moving, not by the end of Ada's lease
-    cy = run(c, "wait", "api", HELD, "--agent", "Cy", "--look")  # free now, but Bram was refused it first
+    cy = run(c, "open", "api", HELD, "--agent", "Cy", "--look")  # free now, but Bram was refused it first
     assert cy.returncode == 3 and "%s is free, and Bram was refused it first" % HELD in cy.stdout
     p8(b, "open", "orders", HELD, "--agent", "Bram")
-    assert "held by Bram on card orders" in run(c, "wait", "api", HELD, "--agent", "Cy", "--look").stdout
+    assert "held by Bram on card orders" in run(c, "open", "api", HELD, "--agent", "Cy", "--look").stdout
 
 
-# p8 wait with no p8b beside the tool, and no release installed to hand the command to
+# p8 open --look with no p8b beside the tool, and no release installed to hand the command to
 NO_CORE = """
 import sys
 sys.path.insert(0, sys.argv[1])
@@ -249,7 +252,7 @@ main()
 
 
 def a_wait_sees_what_an_open_sees(tmp_path) -> None:
-    """WAIT-3, part of the first needs story: p8 wait reads who holds a file by the one rule p8 open is decided by, so a
+    """WAIT-3, part of the first needs story: p8 open --wait reads who holds a file by the one rule p8 open is decided by, so a
     holder that put the file and still works on it in its scratch space holds it for both; and with no p8b to read
     the leases a wait says so, and never that a file is free."""
     a = designed(os.path.join(str(tmp_path), "seen"), "store,orders")
@@ -259,8 +262,8 @@ def a_wait_sees_what_an_open_sees(tmp_path) -> None:
     with open(os.path.join(a, ".git", "p8", "scratch", "store", HELD), "w") as f:
         f.write("SHELF = 2\n")
     assert run(a, "open", "orders", HELD, "--agent", "Bram").returncode == 3
-    looked = run(a, "wait", "orders", HELD, "--agent", "Bram", "--look")
+    looked = run(a, "open", "orders", HELD, "--agent", "Bram", "--look")
     assert looked.returncode == 3 and "%s is held by Ada on card store" % HELD in looked.stdout, looked.stdout + looked.stderr
-    blind = subprocess.run([sys.executable, "-c", NO_CORE, os.path.dirname(P8), "wait", "orders", HELD, "--agent", "Bram", "--look"],
+    blind = subprocess.run([sys.executable, "-c", NO_CORE, os.path.dirname(P8), "open", "orders", HELD, "--agent", "Bram", "--look"],
                            cwd=a, env=dict(ENV, P8_HANDED_ON="1"), capture_output=True, text=True)
     assert blind.returncode == 1 and "free" not in blind.stdout and "no release of p8 is installed to ask instead" in blind.stderr, blind.stdout + blind.stderr

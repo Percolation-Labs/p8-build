@@ -46,7 +46,7 @@ let waited_for ((h : Lease.hold), _) = match h.thing with Lease.File p -> p | Le
 let wait_offer (a : ask) held =
   match List.sort_uniq compare (List.map waited_for held) with
   | [] -> None
-  | things -> Some (sprintf "Or wait, woken as soon as it frees, in the order asked: p8 wait %s %s --agent %s" a.card (String.concat " " things) a.agent)
+  | things -> Some (sprintf "Or wait, woken as soon as it frees, in the order asked: p8 open %s %s --agent %s --wait" a.card (String.concat " " things) a.agent)
 
 let back (a : ask) (seen : Lease.seen) ~now ~term (h : Lease.hold) outcome : Card_types.handback =
   let quiet = Option.map (fun t -> (now -. t) /. 60.) (Lease.last_heard seen ~holder:h.holder ~card:h.card) in

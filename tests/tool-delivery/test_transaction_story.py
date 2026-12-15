@@ -70,17 +70,17 @@ def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
         r = run(a, "put", "orders", "--agent", "Bob")
         assert r.returncode == (3 if wanted else 0) and ("held by Ada on card store" if wanted else "the file %s to orders." % old) in r.stdout
         assert os.path.exists(os.path.join(a, old)) != wanted  # a refused put leaves the shared folder as it was
-        p8(a, "drop", "orders", old, "--agent", "Bob")
-    p8(a, "drop", "store", old, "--agent", "Ada")
+        p8(a, "open", "orders", old, "--agent", "Bob", "--close")
+    p8(a, "open", "store", old, "--agent", "Ada", "--close")
     extra = "demo/store/_impl/extra.py"  # TXN-17: a dropped put goes back to the trunk's version, and the copy is kept aside
     p8(a, "open", "store", extra, "--agent", "Ada"); scratch(a, "store", extra, "EXTRA = 1\n"); p8(a, "put", "store", "--agent", "Ada")
-    out = p8(a, "drop", "store", extra, "--agent", "Ada")
+    out = p8(a, "open", "store", extra, "--agent", "Ada", "--close")
     assert "the trunk's version is back in the shared folder" in out and not os.path.exists(os.path.join(a, extra))  # the trunk has no such file
     assert open(os.path.join(a, ".git", "p8", "scratch", "store.dropped", extra)).read() == "EXTRA = 1\n" and "nobody has it open" in p8(a, "who", extra)
     by_hand = 'WORDS: list[str] = ["by hand"]\n'  # TXN-22: one new file and one the shared folder has, written with no p8 open
-    p8(a, "drop", "store", words, "--agent", "Ada"); scratch(a, "store", extra, "EXTRA = 2\n")
+    p8(a, "open", "store", words, "--agent", "Ada", "--close"); scratch(a, "store", extra, "EXTRA = 2\n")
     p8(a, "open", "store", words, "--agent", "Ada"); scratch(a, "store", words, 'WORDS: list[str] = ["finished"]\n'); p8(a, "put", "store", "--agent", "Ada")
-    git(a, "add", words); git(a, "commit", "-q", "-m", "words"); p8(a, "drop", "store", words, "--agent", "Ada")
+    git(a, "add", words); git(a, "commit", "-q", "-m", "words"); p8(a, "open", "store", words, "--agent", "Ada", "--close")
     scratch(a, "store", words, by_hand); scratch(a, "store", "demo/store/_impl/run.pyc", "a run left this, and Git ignores it")
     r = run(a, "put", "store", "--agent", "Ada")
     line = "p8 open store %s %s --agent Ada" % (extra, words)
@@ -88,7 +88,7 @@ def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
     assert "yours is kept" in p8(a, "open", "store", words, "--agent", "Ada") and open(scratch(a, "store", words)).read() == by_hand  # TXN-24
     out = p8(a, "put", "store", "--agent", "Ada")
     assert open(os.path.join(a, words)).read() == by_hand and "p8 open store %s --agent Ada" % extra in out  # a put that moves files names what it passed over too
-    p8(a, "open", "store", extra, "--agent", "Ada"); p8(a, "drop", "store", extra, "--agent", "Ada")
+    p8(a, "open", "store", extra, "--agent", "Ada"); p8(a, "open", "store", extra, "--agent", "Ada", "--close")
     kept = [open(os.path.join(a, ".git", "p8", "scratch", d, extra)).read() for d in ("store.dropped", "store.dropped.2")]
     assert kept == ["EXTRA = 1\n", "EXTRA = 2\n"]  # a second drop of a file leaves the first one's copy where it was
     scratch(a, "store", words, 'WORDS: list[str] = ["finished", "again"]\n')
