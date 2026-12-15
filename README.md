@@ -1,92 +1,144 @@
 # P8 Build
 
-Parallel development for hyperactive repositories. Many agents build in one workspace and push to one trunk without a queue.
+P8 Build is a command-line tool for coordinating multiple coding agents on one project. It helps you turn a project brief into small pieces of work, gives each agent a defined area to change, and brings their work into a shared code history with local verification and a central build.
 
-**The developer is a supervisor. Agents work on their own, on the basis of decisions already made. The default is never to wait. A wrong decision becomes a postmortem, not a reason to ask permission.**
+You use `p8` to set up a project, manage its work board, edit files and deliver changes. `p8b` runs the build and generates a project page showing agents, cards, dependencies and results. You bring the agents; P8 supplies the workflow and coordination tools.
 
-**Tests never run on a pull request or a branch. Pull requests merge without a build. The trunk is built once, centrally, and a break is traced back to the commit that caused it. That is the hypothesis this project is trying to break.**
+For a hands-on walkthrough, see the [extended CLI guide](docs/cli.md). New projects also get a README with the commands they need.
 
-**No patterns. Who may touch what is never a hand-written list of file patterns. The schematic gives every file exactly one module, by its full path or by the folder it sits in. A card names modules and its box is those modules. A file that belongs to no module is a hole in the schematic and cannot be committed by anyone.**
+## What happens in a project
 
-This is v0. The core is a Python stand-in so the process can be tried today. The real core will not depend on Python.
+A project starts with a brief. You decide what it should do, divide it into modules and define the interfaces between them. P8 records that design in a schematic: a map of the modules, their files and their allowed dependencies. Work is split into cards, each naming the modules it may change.
 
-## What is here
+An agent claims a card and opens the files it needs. P8 gives it scratch copies to edit, so the shared folder contains finished work. The agent can try its changes alongside other agents' finished files before putting them into the workspace.
 
-- `p8` is the command. Run it from inside a project, which is any folder holding `.p8/schematic.json`.
-  In this repository it runs the tool of the last commit, from a copy under `.git/p8/tool`, so an edit to `tools/` changes nothing for other agents until it is committed. Run your own edit with `p8 try`, or with `python3 tools/p8.py`. `P8_TOOL=<commit or folder> ./p8 <command>` runs another tool, when the trunk's is broken.
-- `tools/p8.py` holds the board, claims, boxed commits, the schematic check and the quality check. State lives in Git.
-- The board is the branch `p8-board`: one file per card for each project and one commit per event. `p8 sync` brings it in step with origin, so any clone on any device sees who holds what. A claim that loses a race to another device is dropped and reported.
-- `skills/` holds the guides agents follow: working in a box, code quality, testing, commits and ADR pull requests, and the coordinator's. `skills/packs/` holds the rules for one language. Python is the first.
-- `core/` is the OCaml master builder, `p8b`. One command, `p8b build`, runs the contract checks, the scenarios and the tests, traces a break of the trunk and writes the site, the same way on a laptop and on a runner. Python sits behind a language pack.
-- `docs/hosts/github.md` is a recipe for teams on GitHub. The process itself needs only Git.
-- `examples/shop/` is the first project built under the process. Five agents built its five modules at once in one working directory.
+| Step | What happens |
+| --- | --- |
+| Found the project | `p8 init` creates the project files and board. Founding cards guide the brief, settings, contracts and design through review. |
+| Take work | `p8 claim` assigns a card and its modules. Leases coordinate access to files and contracts. |
+| Edit and try | `p8 open` provides scratch copies. `p8 try` runs them over a view of the latest finished work. |
+| Share and commit | `p8 put` publishes finished edits together. `p8 commit` takes that card's files and verifies the committed work. |
+| Deliver | `p8 verify` checks work locally. `p8 pr` pushes a branch whose decision is recorded as an ADR; it lands by rebase. |
+| Build and inspect | `p8b build` checks the trunk, runs tests, traces breaks and writes a project site. |
+
+Several agents can work on separate modules at once. The board shows who holds each card, what they are doing and what is blocking them. The project can also be explored by one person locally, without a hosting account.
 
 ## Install
 
 With Homebrew:
 
-    brew tap percolation-labs/p8 https://github.com/Percolation-Labs/p8-build
-    brew install p8
+```sh
+brew tap percolation-labs/p8 https://github.com/Percolation-Labs/p8-build
+brew install p8
+p8 --version
+p8b --version
+```
 
-Without Homebrew, fetch the install script and the sums of the newest accepted release, check the script against its sum, then run it. Never pipe it into a shell.
+Without Homebrew, fetch the install script and checksums of the newest accepted release, verify the script, then run it:
 
-    v=$(git ls-remote --tags --refs --sort=v:refname https://github.com/Percolation-Labs/p8-build 'accepted/v*' | tail -1 | sed 's|.*accepted/||')
-    curl -fsSLO "https://github.com/Percolation-Labs/p8-build/releases/download/$v/install.sh"
-    curl -fsSLO "https://github.com/Percolation-Labs/p8-build/releases/download/$v/SHA256SUMS"
-    grep ' install.sh$' SHA256SUMS | shasum -a 256 -c -
-    sh install.sh
+```sh
+v=$(git ls-remote --tags --refs --sort=v:refname https://github.com/Percolation-Labs/p8-build 'accepted/v*' | tail -1 | sed 's|.*accepted/||')
+curl -fsSLO "https://github.com/Percolation-Labs/p8-build/releases/download/$v/install.sh"
+curl -fsSLO "https://github.com/Percolation-Labs/p8-build/releases/download/$v/SHA256SUMS"
+grep ' install.sh$' SHA256SUMS | shasum -a 256 -c -
+sh install.sh
+```
 
-The first line asks Git for the newest release that was accepted on every platform, which carries the tag `accepted/v<version>`. The script finds it the same way and names it before it downloads anything. A release that was published and not accepted is never chosen. To install another one, pass `--version <version>`.
+The `accepted/v<version>` tag selects a release accepted on every supported platform. The installer checks the archive's SHA-256 and installs `p8` and `p8b` under `~/.local/bin`, or under `--prefix`. Add that bin directory to `PATH`. Pass `--version <version>` to select another release.
 
-The script checks the download against its sha256 and installs nothing if they differ. `p8` and `p8b` land in `~/.local/bin`, or under the folder given with `--prefix`. Put that folder on your PATH.
+The Python entry layer needs Python 3.10 or newer. A Python project's tests need pytest in the `python3` on `PATH`; the [CLI guide](docs/cli.md#prepare-your-shell) shows an isolated environment.
 
-## Start a project
+## Start a real project
 
-    p8 init my-project --package myapp --modules store,orders,api
+```sh
+p8 init my-project --package myapp
+cd my-project
+p8 status --cards
+p8 claim 1-brief --agent Ada
+```
 
-This writes the schematic, the settings, the skills, a contract stub and a box for each module, and the board. Fill in the contracts and the arrows, commit the design, then let agents claim cards.
+Starting with a name and no `--modules` creates founding cards for: brief, settings, soft contracts, schematic, interfaces, acceptance and first building cards. Each claim prints its instructions. Add modules while holding `4-schematic` with `p8 init . --modules store,orders,api`.
 
-## Settings
+`p8 init . --accept` displays the founding for review. `p8 init . --accept "Your name"` records acceptance when the person agrees. The [guided founding walkthrough](docs/cli.md#found-a-real-project) explains the sequence and the difference from the quick scaffold.
 
-The process is parametric. A team chooses some things and the tool enforces the choice. `p8 settings` lists them and `p8 set <key> <value>` changes one.
+## Try a local playground
 
-- `delivery.pull_requests`, default true. Main on origin moves only through a pull request written as an ADR. A pre-push hook refuses a direct push. `p8 pr` pushes the branch and refuses an ADR with a missing section.
-- The `quality` limits on functions and files, and the `flow` limits on time, agents and needs.
+Run this outside an existing repository, with the installed commands on `PATH`:
 
-## Supervising
+```sh
+export P8_OFFLINE=1
+p8 init p8-playground --package playground --modules store
+cd p8-playground
+p8 status --cards
+p8 settings
+p8 check
+p8b build
+```
 
-An agent that meets something unclear decides, records it with `p8 say note` and carries on.
+This creates a Git repository, schematic, module contract stubs, tests, skills, settings and board. It does not create a working store. Stub contract tests may be skipped until `build()` exists; a green scaffold build is not evidence that your application is implemented.
 
-## When the tests break
+Open `.p8/site/index.html` to explore the generated project view. Continue with the [first editing cycle](docs/cli.md#try-the-editing-cycle). `P8_OFFLINE=1` keeps this experiment local; unset it when you deliberately connect to origin.
 
-`p8 find-break` uses Git bisect in a spare worktree to name the commit, the card and the agent that broke the tests.
+## What the build tells you
 
-## Try it
+`p8b build` runs five stages in order:
 
-    cd examples/shop
-    ../../p8 status --cards
-    ../../p8 check
-    ../../p8 check --clauses
-    python3 -m pytest tests
+| Stage | Result |
+| --- | --- |
+| `check` | Checks file ownership, allowed dependencies, interfaces and quality limits against the schematic. |
+| `scenarios` | Exercises scripted agents when the project has a scenario catalogue; otherwise skips this stage. |
+| `test` | Runs the project's tests through its language pack. |
+| `trunk` | Reports trunk history and traces a failing gate back to a commit, card and agent. |
+| `site` | Writes the project view into `.p8/site/`. |
 
-The acceptance story for P8 Build itself runs from the top: `python3 -m pytest tests`.
+Checks, scenarios and tests gate the build; trunk and site report. Each stage also runs alone, such as `p8b site`. Open `.p8/site/index.html` to inspect the generated view. See the [core guide](core/README.md) for the stage protocol and implementation.
 
-## A project
+During development, `p8 check` checks shared files, `p8 test <module> --agent <name>` runs a module's tests, and `p8 check --clauses` lists the live behavior clauses. Use `p8 try` when you want a command to see scratch edits.
 
-- `.p8/schematic.json` is the source. It names the package, the modules, the arrows between them and the cards still to be done. Beside the arrows it draws the rest of the topology: `things`, each shared thing with the one module that owns it (`{"id": "ref p8-board", "owner": "board"}`), and `edges`, a module that reads, writes or runs a thing (`{"from": "tool-record", "to": "ref p8-board", "does": "write"}`) or hands another module a value of a global type (`{"from": "tool-record", "to": "board", "carries": "type Card"}`). An arrow is still a plain import. Finished cards are on the board, `p8 status --cards --all`.
-- `.p8/config.json` holds the settings the project changed.
-- `<package>/<module>/interface.py` is a contract. `<package>/<module>/_impl/` is a box that one agent builds.
-- `fakes/` holds in-memory fakes written from the contracts.
+Local verification happens before delivery. Under this process, hosted pull requests merge without a build; the central build tests the resulting trunk. This repository's GitHub workflow builds both the shop example and P8 itself, exercises a packed release, records outcomes and publishes the site. Its configured `trunk-quiet` environment batches merges after five quiet minutes.
 
-## Not here yet
+New projects do not inherit that hosting automation. Set it up separately using the [GitHub recipe](docs/hosts/github.md). `delivery.pull_requests` defaults to true, and the guard refuses a direct push to an existing remote main.
 
-- The schematic as a signed-off drawing.
+## Where the shared state lives
 
-## Later
+Git holds the code and the coordination history, so projects do not require a separate board service or database.
 
-This is the one place for work that is not on the board.
+| Record | What it holds |
+| --- | --- |
+| `.p8/schematic.json` | Modules, file ownership, allowed dependencies and the cards drawn in the design. |
+| `.p8/config.json` | Settings that differ from the defaults; `p8 settings` shows effective values. |
+| `p8-board` branch | Cards, claims and recorded events, synchronized through origin. |
+| Commit messages | Behavior clauses, decisions and the card and agent behind a change. |
+| `p8-builds` branch | The central build's recorded outcomes. |
+| `p8-good` ref | The last clean trunk recorded by the central build. A local passing build does not advance it. |
 
-- A database is an add-on. Everything is built from Git and that is pushed as far as it goes. A database may later make rebuilds fast or hold what Git cannot model. It is never the record.
-- One command starts a new project in a healthy process from the first commit: schematic first, exact jurisdiction, settings, caps, rules, the trunk build and the site.
-- The tool enforces a policy for acts that cannot be undone: a budget for spending and a stated rule for deleting and publishing.
-- The name is P8 Build for now. Rundale is the leading candidate for a product name: the old Irish way of farming one field in common, where each family works its own strips and the strips are recut from time to time. Only a quick search was done, which found one unrelated game on GitHub.
+## What is where
+
+| Path | Responsibility |
+| --- | --- |
+| `p8` | Launcher; in this repository, normally runs a cached copy of the committed tool. |
+| `tools/p8.py`, `tools/p8lib/` | Python entry layer, command parsing and remaining tool behavior; delegates many operations to `p8b`. |
+| `core/src/cli/` | OCaml operations including init, claim, open, try, put, commit, follow and done. |
+| `core/src/board/`, `core/src/lease/` | Git-backed board storage and synchronization; module, file and contract leases. |
+| `core/src/contract/` | Judges ownership, dependencies, crossings and quality rules. |
+| `core/src/registry/`, build stages | Registers and orders the `p8b` build stages. |
+| `core/packs/python/` | Reports Python facts, runs pytest and supplies new-project files through the [pack protocol](core/PROTOCOL.md). |
+| `core/site/`, `core/src/site/` | Read-only project view, schematic, board and build evidence. |
+| `skills/`, `.p8/contracts/` | Agent procedures and the project's philosophy, language and design contracts. |
+| `examples/shop/` | A separate example project exercising the process. |
+| `tests/`, `core/test/`, `core/scenarios/` | Tool stories, core tests and scripted multi-agent scenarios. |
+| `.github/workflows/`, `core/ci/`, `Formula/` | Hosted delivery, central builds, release acceptance and distribution. |
+
+The root schematic also models shared `things` and `edges`: which module owns a resource, who reads, writes or runs it, and where global types cross boundaries. An `arrow` is an allowed import.
+
+## Current implementation
+
+This is v0; [`VERSION`](VERSION) names the current release. The OCaml core owns the master build and much of the operational CLI, including founding, claims, scratch edits, commits and delivery. The Python entry layer still handles command parsing and remaining behavior, and the Python language pack supplies source facts, pytest integration and new-project templates.
+
+The migration into the core is ongoing. The [working-in-a-box guide](skills/working-in-a-box.md) describes the operating rules, and the [pack protocol](core/PROTOCOL.md) describes the boundary for language support.
+
+## Work on this repository
+
+Read [working in a box](skills/working-in-a-box.md) before editing. Build the core with `core/ci/setup.sh` (OCaml 4.14+, dune 3 and yojson); this also runs its tests. The tool stories run with `python3 -m pytest tests` and the shop's tests with `python3 -m pytest tests` from `examples/shop/`. During a card, run the checks owed by its surface.
+
+The launcher uses `.git/p8/tool` so another agent's unfinished edits do not replace the running tool. Use `p8 try <card> --agent <name> -- <command>` to exercise scratch changes. `P8_TOOL=<commit or folder> ./p8 <command>` selects another tool when needed.
