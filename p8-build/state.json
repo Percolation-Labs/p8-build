@@ -8,7 +8,7 @@
    "last_sign_minutes_ago": 110.6,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
-   "minutes_in_hand": 136.9,
+   "minutes_in_hand": 137.0,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
    "of": 5,
@@ -20,36 +20,6 @@
     "scenario"
    ],
    "worked": 136.7
-  },
-  {
-   "agent": "Remy",
-   "card": "the-core-writes-the-state",
-   "claimed": 1797294107.726,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.2,
-   "last_words": "Remy: I could not wait for your merge, so I go first. Within the hour p8 status is p8b status (lines and --json the same bytes as now), state.json is written by the core, and export/state.py keeps only the writer hand-on. claim/board.py and the parking/roadmap files I do not touch. For your merge after that: cmd_status in export/state.py passes the words to p8b status; add --cards and --parked there by printing your card lines (Python, as today) after what p8b says, and I port those lines into the core in my next card. Or, if you prefer, give me card_lines as you have it and I take the whole merge into the core. Say which.",
-   "machine": 1.2,
-   "minutes_in_hand": 16.5,
-   "module": "watch",
-   "note": "core/src/watch/state.ml writes state.json, and p8b status prints it",
-   "of": 3,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 1,
-   "surface": [
-    "watch",
-    "cli",
-    "tool-export",
-    "tool-claim",
-    "tool-record",
-    "tool-cli",
-    "tool-check",
-    "tool-stories",
-    "process",
-    "board"
-   ],
-   "worked": 15.4
   },
   {
    "agent": "Milo2",
@@ -85,6 +55,16 @@
    "worked": 0.8
   },
   {
+   "agent": "Remy",
+   "card": "the-core-writes-the-state",
+   "machine": 1.2,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 16.5,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 15.4
+  },
+  {
    "agent": "Toby",
    "card": "statement-60-cites-the-cap",
    "machine": 0.2,
@@ -97,13 +77,12 @@
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 136 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card the-core-writes-the-state has been in the hands of Remy for 16 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 113 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/schematic.json, leased by Remy on card the-core-writes-the-state, unclaimed for 3213 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 3213 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1617 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
-  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1705 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
+  "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1706 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1427 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card the-core-writes-the-state (Remy) works, unclaimed for 281 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card wait-asks-the-rule-open-is-decided-by (Milo2) works, unclaimed for 281 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1763 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
@@ -313,11 +292,11 @@
    "cards": [
     "the-core-writes-the-state"
    ],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Rho",
@@ -443,9 +422,8 @@
  },
  "working": [
   "Milo2",
-  "Remy",
   "Toby"
  ],
- "written": 1797295099.2,
- "written_at": "2026-12-15 00:38:19 UTC"
+ "written": 1797295100.1,
+ "written_at": "2026-12-15 00:38:20 UTC"
 }
