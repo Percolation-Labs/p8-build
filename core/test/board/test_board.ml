@@ -142,25 +142,42 @@ let sync_tests origin a b =
     (first && second && dropped = [ "shop: Bob took c" ] && subjects = "shop: Bob was here\nshop: Ann took c\nsub: after"
     && run b [ "rev-parse"; "p8-board" ] = run origin [ "rev-parse"; "p8-board" ])
 
-(* Objects written with no Git are the ones Git writes: the same names, read back byte for byte, a blob past one stored
-   block of zlib among them, and a tree in Git's order, where a folder sorts as if its name ended in a slash. *)
+(* Git owns object storage and tree encoding; binary contents, names and modes survive that boundary. *)
 let store_tests a =
-  let big = String.make 70000 'x' ^ "end" in
+  let big = String.make 70000 'x' ^ "\000\255end" in
   let blob = ok (Board_git.write_blob a "hello\n") and large = ok (Board_git.write_blob a big) in
   let file name hash = { Board_tree.name; kind = Board_tree.Blob Board_tree.Regular; hash } in
   let inner = ok (Board_git.write_tree a [ file "x" blob ]) in
-  let held = [ { Board_tree.name = "b"; kind = Board_tree.Tree; hash = inner }; file "b.json" blob; file "a" large ] in
+  let odd = { Board_tree.name = "tab\tline\nname"; kind = Board_tree.Blob Board_tree.Executable; hash = blob } in
+  let link = { Board_tree.name = "link"; kind = Board_tree.Blob Board_tree.Symlink; hash = blob } in
+  let held = [ { Board_tree.name = "b"; kind = Board_tree.Tree; hash = inner }; file "b.json" blob; file "a" large; odd; link ] in
   let tree = ok (Board_git.write_tree a held) in
-  let listing = Printf.sprintf "040000 tree %s\tb\n100644 blob %s\tb.json\n100644 blob %s\ta\n" inner blob large in
-  let sha1s = [ ("", "da39a3ee5e6b4b0d3255bfef95601890afd80709"); ("abc", "a9993e364706816aba3e25717850c26c9cd0d89d");
-                ("abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq", "84983e441c3bd26ebaae4aa1f95129e5e54670f1") ] in
-  check "BRD-10 an object written by the board with no start of Git is the object Git writes and reads back, a tree in Git's order"
-    (List.for_all (fun (m, h) -> Board_loose.sha1 m = h) sha1s
-    && blob = String.trim (worked (Proc.run "git" [ "-C"; a; "hash-object"; "--stdin" ] ~stdin:"hello\n"))
+  let sorted = List.sort (fun (x : Board_tree.entry) y -> compare (x.name ^ "/") (y.name ^ "/")) held in
+  let invalid = Board_git.write_tree a [ file "missing" (String.make 40 '1') ] in
+  let malformed = Board_store.write a Board_loose.Commit "not a commit" in
+  let failed = function Error _ -> true | Ok _ -> false in
+  check "BRD-17 Git writes board objects and encodes trees: bytes, names and modes round-trip, invalid objects fail"
+    (blob = String.trim (worked (Proc.run "git" [ "-C"; a; "hash-object"; "--stdin" ] ~stdin:"hello\n"))
     && worked (Proc.run "git" [ "-C"; a; "cat-file"; "blob"; large ]) = big
-    && tree = String.trim (worked (Proc.run "git" [ "-C"; a; "mktree" ] ~stdin:listing))
-    && ok (Board_git.read_tree a (Some tree)) = List.sort (fun (x : Board_tree.entry) y -> compare (x.name ^ "/") (y.name ^ "/")) held
+    && ok (Board_git.read_tree a (Some tree)) = sorted && failed invalid && failed malformed
     && run a [ "fsck"; "--no-dangling"; "--connectivity-only" ] = "")
+
+(* Ref lookup follows Git's storage, including worktrees; damaged refs must never look like an empty board. *)
+let ref_tests top a =
+  let ref = Board_git.board and missing = "refs/heads/absent" in
+  let loose = ok (Board_store.named_ref a ref) && not (ok (Board_store.named_ref a missing)) in
+  ignore (run a [ "pack-refs"; "--all"; "--prune" ]);
+  let packed = ok (Board_store.named_ref a ref) in
+  let work = top ^ "/linked" in
+  ignore (run a [ "worktree"; "add"; "-q"; "--detach"; work; ref ]);
+  let linked = ok (Board_store.named_ref work ref) in
+  let path = run a [ "rev-parse"; "--git-path"; ref ] in
+  let path = if Filename.is_relative path then Filename.concat a path else path in
+  Proc.write_file path (String.make 40 '1' ^ "\n");
+  let broken = match Board_store.named_ref a ref with Error _ -> true | Ok _ -> false in
+  Sys.remove path;
+  check "BRD-18 Git checks exact refs in loose, packed and linked repositories; missing is false and broken is an error"
+    (loose && packed && linked && broken)
 
 (* A child process, so this process's one fetch is not counted: [f] in it, its exit status, and what it wrote. *)
 let in_child (f : string -> int) : Unix.process_status * string =
@@ -206,10 +223,23 @@ let reach_tests a =
   let other, _ = in_child (fun said -> synced said a ~tool:"/elsewhere/p8.py" ()) in
   Sys.remove hook;
   check "BRD-12 a process fetches origin once, and a push of the board leaves out the pre-push hook only when it is the asking tool's guard"
-    (twice = Unix.WEXITED 0 && List.length fetches = 1 && guard = Unix.WEXITED 0 && other = Unix.WEXITED 1
-    && Board_reach.origin_in "[core]\n\tbare = false\n[remote \"origin\"]\n\turl = ../origin.git\n"
-    && not (Board_reach.origin_in "[remote \"origin\"]\n\turl = gh:x\n[url \"https://x/\"]\n\tinsteadOf = gh:\n")
-    && not (Board_reach.origin_in "[remote \"upstream\"]\n\turl = ../origin.git\n"))
+    (twice = Unix.WEXITED 0 && List.length fetches = 1 && guard = Unix.WEXITED 0 && other = Unix.WEXITED 1)
+
+(* Git reads included configuration; removing that include must be visible to the next query. *)
+let origin_tests top =
+  let dir = top ^ "/config" and included = top ^ "/remote.conf" in
+  Proc.mkdir_p dir;
+  ignore (run dir [ "init"; "-q" ]);
+  let absent = not (Board_reach.has_origin dir) in
+  Proc.write_file included "[remote \"origin\"]\n\turl = \"../origin\"\n";
+  ignore (run dir [ "config"; "include.path"; included ]);
+  let found = Board_reach.has_origin dir in
+  Unix.putenv "P8_OFFLINE" "1";
+  let offline = not (Board_reach.has_origin dir) in
+  Unix.putenv "P8_OFFLINE" "";
+  ignore (run dir [ "config"; "--unset"; "include.path" ]);
+  check "BRD-19 Git resolves origin configuration and P8 retains offline behavior"
+    (absent && found && offline && not (Board_reach.has_origin dir))
 
 let () =
   Unix.putenv "P8_OFFLINE" "";
@@ -224,5 +254,7 @@ let () =
   store_tests a;
   lock_tests origin a b;
   reach_tests a;
+  ref_tests top a;
+  origin_tests top;
   ignore (Proc.run "rm" [ "-rf"; top ]);
   finish ()

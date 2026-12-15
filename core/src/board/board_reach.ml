@@ -6,35 +6,10 @@ let sprintf = Printf.sprintf
 let own = [ "-c"; "maintenance.auto=false"; "-c"; "gc.auto=0"; "-c"; "push.negotiate=false" ]
 let reach (dir : string) (args : string list) : (Proc.output, Proc.failure) result = Proc.run "git" (own @ ("-C" :: dir :: args))
 let says = Board_git.says
-let lower = String.lowercase_ascii
-
-(* "[remote "origin"]" opens origin's section; any other "[...]" closes it. *)
-let section (line : string) : bool option =
-  let l = String.trim line in
-  if String.length l > 0 && l.[0] = '[' then
-    let words = String.split_on_char ' ' (String.sub l 1 (String.length l - 1)) in
-    Some (match List.filter (( <> ) "") words with [ r; o ] -> lower r = "remote" && o = "\"origin\"]" | _ -> false)
-  else None
-
-let url_line (line : string) : bool =
-  match String.index_opt line '=' with
-  | Some at -> lower (String.trim (String.sub line 0 at)) = "url" && String.trim (String.sub line (at + 1) (String.length line - at - 1)) <> ""
-  | None -> false
-
-let origin_in (config : string) : bool =
-  let step (inside, found) line =
-    let inside = Option.value (section line) ~default:inside in
-    (inside, found || (inside && url_line line))
-  in
-  let _, found = List.fold_left step (false, false) (String.split_on_char '\n' config) in
-  found && not (says (lower config) "insteadof")
-
+(* Git resolves includes, quoting and URL rewrites; offline commands never ask about origin. *)
 let has_origin (dir : string) : bool =
   let offline = match Sys.getenv_opt "P8_OFFLINE" with Some s -> s <> "" | None -> false in
-  let configured () =
-    match Board_store.where dir with Ok w -> (try origin_in (Proc.read_file w.config) with Sys_error _ -> false) | Error _ -> false
-  in
-  (not offline) && (configured () || Result.is_ok (Board_git.git dir [ "remote"; "get-url"; "origin" ]))
+  (not offline) && Result.is_ok (Board_git.git dir [ "remote"; "get-url"; "origin" ])
 
 let guard_hook ~(entry : string) : string =
   sprintf "#!/bin/sh\n# Installed by p8 guard. Refuses a push to main while delivery.pull_requests is true.\nexec python3 \"%s\" pre-push \"$@\"\n" entry

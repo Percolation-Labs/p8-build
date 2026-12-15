@@ -1,7 +1,7 @@
 let ( let* ) = Result.bind
 let sprintf = Printf.sprintf
 
-type where = { objects : string; hook : string; config : string; common : string }
+type where = { hook : string; common : string }
 
 (* Kept for the life of the process: where a repository keeps things does not move while one command runs. *)
 let places : (string, where) Hashtbl.t = Hashtbl.create 4
@@ -11,16 +11,16 @@ let absolute (dir : string) (path : string) : string = if Filename.is_relative p
 let where (dir : string) : (where, string) result =
   match (Hashtbl.find_opt places dir, Git.paths dir) with
   | Some w, _ -> Ok w
-  | None, Some { objects; hook; config; common } -> Ok { objects; hook; config; common }
+  | None, Some { hook; common; _ } -> Ok { hook; common }
   | None, None -> (
-      let args = [ "rev-parse"; "--git-path"; "objects"; "--git-path"; "hooks/pre-push"; "--git-path"; "config"; "--git-common-dir" ] in
+      let args = [ "rev-parse"; "--git-path"; "hooks/pre-push"; "--git-common-dir" ] in
       let* printed = Result.map_error Proc.failure_line (Proc.run "git" ("-C" :: dir :: args)) in
       match String.split_on_char '\n' (String.trim printed.Proc.out) with
-      | [ objects; hook; config; common ] ->
-          let w = { objects = absolute dir objects; hook = absolute dir hook; config = absolute dir config; common = absolute dir common } in
+      | [ hook; common ] ->
+          let w = { hook = absolute dir hook; common = absolute dir common } in
           Hashtbl.replace places dir w;
           Ok w
-      | _ -> Error (sprintf "git %s in %s gave not four lines: %s" (String.concat " " args) dir (String.trim printed.Proc.out)))
+      | _ -> Error (sprintf "git %s in %s gave not two lines: %s" (String.concat " " args) dir (String.trim printed.Proc.out)))
 
 (* The one reader of a folder, and the process that started it: a child made by fork never writes to its parent's. *)
 type reader = { owner : int; pid : int; ask : out_channel; answer : in_channel }
@@ -79,35 +79,16 @@ let read (dir : string) (name : string) : (obj option, string) result =
     | Ok found -> Ok found
     | Error e -> drop dir r; Error (sprintf "git cat-file --batch in %s could not answer for %s: %s" dir name e)
 
-(* At the top of a plain clone .git is the folder itself, and Git need not be started to say so. *)
-let common (dir : string) : (string, string) result =
-  let plain = Filename.concat dir ".git" in
-  if Sys.file_exists (Filename.concat plain "HEAD") then Ok plain else Result.map (fun w -> w.common) (where dir)
-
+(* Ask Git rather than assuming loose files or packed-refs. --verify works on the Git supplied by Ubuntu 24.04;
+   a broken ref is an error, not a missing board. *)
 let named_ref (dir : string) (ref : string) : (bool, string) result =
-  let* common = common dir in
-  let packed () =
-    let lines = try String.split_on_char '\n' (Proc.read_file (Filename.concat common "packed-refs")) with Sys_error _ -> [] in
-    List.exists (fun l -> String.length l > 41 && String.sub l 41 (String.length l - 41) = ref) lines
-  in
-  Ok (Sys.file_exists (Filename.concat common ref) || packed ())
+  match Proc.run "git" [ "-C"; dir; "show-ref"; "--verify"; "--quiet"; "--"; ref ] with
+  | Ok _ -> Ok true
+  | Error { Proc.ending = Proc.Exited 1; printed; _ } when String.trim printed.err = "" -> Ok false
+  | Error failure -> Error (Proc.failure_line failure)
 
-let put_file (folder : string) (path : string) (bytes : string) : unit =
-  Proc.mkdir_p folder;
-  let tmp = Filename.temp_file ~temp_dir:folder "tmp_obj_" "" in
-  let oc = open_out_bin tmp in
-  Fun.protect ~finally:(fun () -> close_out_noerr oc) (fun () -> output_string oc bytes);
-  Unix.chmod tmp 0o444;
-  Sys.rename tmp path
-
+(* Git owns object hashing, compression and installation, including its repository storage configuration. *)
 let write (dir : string) (kind : Board_loose.kind) (content : string) : (string, string) result =
-  let* w = where dir in
-  let hash = Board_loose.name kind content in
-  let folder = Filename.concat w.objects (String.sub hash 0 2) in
-  let path = Filename.concat folder (String.sub hash 2 38) in
-  if Sys.file_exists path then Ok hash
-  else
-    match put_file folder path (Board_loose.loose kind content) with
-    | () -> Ok hash
-    | exception Sys_error e -> Error (sprintf "could not write the object %s into %s: %s" hash w.objects e)
-    | exception Unix.Unix_error (e, _, _) -> Error (sprintf "could not write the object %s into %s: %s" hash w.objects (Unix.error_message e))
+  Proc.run "git" [ "-C"; dir; "hash-object"; "-w"; "-t"; Board_loose.kind_to_string kind; "--stdin" ] ~stdin:content
+  |> Result.map (fun (out : Proc.output) -> String.trim out.out)
+  |> Result.map_error Proc.failure_line

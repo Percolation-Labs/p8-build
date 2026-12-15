@@ -1,5 +1,3 @@
-let ( let* ) = Result.bind
-
 type kind = Blob | Tree | Commit | Tag
 
 let kind_of_string (word : string) : (kind, string) result =
@@ -12,7 +10,8 @@ let kind_of_string (word : string) : (kind, string) result =
 
 let kind_to_string (kind : kind) : string = match kind with Blob -> "blob" | Tree -> "tree" | Commit -> "commit" | Tag -> "tag"
 
-(* SHA-1 over 32-bit words held in native ints, each result cut back to 32 bits. *)
+(* Legacy need identifiers depend on this digest; Git itself now handles all object storage.
+   SHA-1 over 32-bit words held in native ints, each result cut back to 32 bits. *)
 let mask = 0xFFFF_FFFF
 let rol (x : int) (n : int) : int = ((x lsl n) lor (x lsr (32 - n))) land mask
 
@@ -52,60 +51,3 @@ let sha1 (s : string) : string =
   let h = [| 0x67452301; 0xEFCDAB89; 0x98BADCFE; 0x10325476; 0xC3D2E1F0 |] in
   for n = 0 to (Bytes.length b / 64) - 1 do block h (schedule b (64 * n)) done;
   String.concat "" (Array.to_list (Array.map (Printf.sprintf "%08x") h))
-
-let framed (kind : kind) (content : string) : string = Printf.sprintf "%s %d\000%s" (kind_to_string kind) (String.length content) content
-let name (kind : kind) (content : string) : string = sha1 (framed kind content)
-
-let adler32 (s : string) : int =
-  let a = ref 1 and b = ref 0 in
-  String.iter (fun ch -> a := (!a + Char.code ch) mod 65521; b := (!b + !a) mod 65521) s;
-  (!b lsl 16) lor !a
-
-(* zlib: a header, deflate blocks stored as they are (at most 65535 bytes each, the last one marked), then Adler-32. *)
-let deflated (s : string) : string =
-  let n = String.length s in
-  let out = Buffer.create (n + 16 + (5 * (n / 65535))) in
-  Buffer.add_string out "\x78\x01";
-  let rec blocks at =
-    let len = min 65535 (n - at) in
-    let last = at + len >= n in
-    Buffer.add_char out (if last then '\001' else '\000');
-    Buffer.add_uint16_le out len;
-    Buffer.add_uint16_le out (len lxor 0xFFFF);
-    Buffer.add_substring out s at len;
-    if not last then blocks (at + len)
-  in
-  blocks 0;
-  Buffer.add_int32_be out (Int32.of_int (adler32 s));
-  Buffer.contents out
-
-let loose (kind : kind) (content : string) : string = deflated (framed kind content)
-
-let hex_to_raw (hex : string) : string = String.init 20 (fun i -> Char.chr (int_of_string ("0x" ^ String.sub hex (2 * i) 2)))
-let raw_to_hex (raw : string) : string = String.concat "" (List.init 20 (fun i -> Printf.sprintf "%02x" (Char.code raw.[i])))
-
-(* Git writes a folder's mode without its leading zero, and sorts a folder as if its name ended in a slash. *)
-let raw_mode (kind : Board_tree.kind) : string = match kind with Board_tree.Tree -> "40000" | Board_tree.Blob _ -> Board_tree.mode_to kind
-let sort_key (e : Board_tree.entry) : string = match e.kind with Board_tree.Tree -> e.name ^ "/" | Board_tree.Blob _ -> e.name
-
-let tree_bytes (entries : Board_tree.entry list) : string =
-  let sorted = List.sort (fun a b -> compare (sort_key a) (sort_key b)) entries in
-  String.concat "" (List.map (fun (e : Board_tree.entry) -> raw_mode e.kind ^ " " ^ e.name ^ "\000" ^ hex_to_raw e.hash) sorted)
-
-(* One entry at [at]: "<mode> <name>\000" and twenty bytes of hash; the entry and where the next one starts. *)
-let entry_at (raw : string) (at : int) : (Board_tree.entry * int, string) result =
-  match (String.index_from_opt raw at ' ', String.index_from_opt raw at '\000') with
-  | Some sp, Some nul when sp < nul && nul + 21 <= String.length raw ->
-      let mode = String.sub raw at (sp - at) in
-      let* kind = Board_tree.mode_of (if mode = "40000" then "040000" else mode) in
-      Ok ({ Board_tree.name = String.sub raw (sp + 1) (nul - sp - 1); kind; hash = raw_to_hex (String.sub raw (nul + 1) 20) }, nul + 21)
-  | _ -> Error (Printf.sprintf "a tree object that breaks off at byte %d" at)
-
-let tree_entries (raw : string) : (Board_tree.entry list, string) result =
-  let rec go at acc =
-    if at >= String.length raw then Ok (List.rev acc)
-    else
-      let* e, next = entry_at raw at in
-      go next (e :: acc)
-  in
-  go 0 []
