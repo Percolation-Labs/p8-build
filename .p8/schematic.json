@@ -1806,20 +1806,6 @@
    "accept": "Old and new behave the same on copies of this repository at several moments, one follow with a real conflict among them; each new test fails without its change; the diff removes clearly more than it adds"
   },
   {
-   "id": "sync-by-the-core",
-   "module": "board",
-   "title": "p8 sync is p8b sync: one fetch, replay and push of the board",
-   "surface": [
-    "board",
-    "cli",
-    "tool-sync",
-    "tool-heliograph",
-    "tool-stories",
-    "process"
-   ],
-   "accept": "tools/p8lib/sync makes no commit and no push of the board: p8b sync does, with the whole check, the jittered patience and the same words"
-  },
-  {
    "id": "take-and-close-need-into-needs",
    "module": "tool-claim",
    "title": "p8 take and p8 close-need become p8 needs --take and p8 needs --close",
@@ -1833,6 +1819,18 @@
     "tool-cli",
     "watch"
    ]
+  },
+  {
+   "id": "the-tool-reads-events-from-the-core",
+   "module": "tool-record",
+   "title": "The tool reads the record through p8b hear --json, and its own event cache goes",
+   "surface": [
+    "tool-record",
+    "cli",
+    "tool-stories",
+    "process"
+   ],
+   "accept": "record.kept, events_in, shape and the events cache are gone; events() asks p8b hear --json; the same events, in the same order"
   }
  ]
 }
