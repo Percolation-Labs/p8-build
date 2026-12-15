@@ -223,7 +223,7 @@ r A p8 needs; has "no unclaimed needs" "a need is still listed as unclaimed afte
 line 6 "a message crosses machines, and a need is listed by file on the other machine, taken, put on a new card and closed by an Answers commit"
 
 # 7. A progress flash is visible from the other machine, and a flash from one project or agent removes no other.
-steps() { "$1" p8 export-board 2>/dev/null | python3 -c "import json,sys; print(' '.join('%s=%s' % (c['id'], (c['progress'] or {}).get('step')) for c in json.load(sys.stdin)['cards']))"; }
+steps() { "$1" p8 status --json 2>/dev/null | python3 -c "import json,sys; print(' '.join('%s=%s' % (h['card'], h.get('step')) for h in json.load(sys.stdin)['agents']))"; }
 r B p8 progress orders --agent Bob --step 2 --of 5 --note "reading the contract"; want "Bob's flash stopped"
 r A p8 progress store --agent Ada --step 1 --of 3 --note "one is answered"; want "Ada's flash stopped"
 both

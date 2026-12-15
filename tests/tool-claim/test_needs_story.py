@@ -174,9 +174,6 @@ def test_needs_on_a_file_are_taken_once_and_closed_by_an_answer(tmp_path):
     everything = p8(a, "needs", "--all")
     assert "a total on an order [answered by %s in" % taker in everything and "the total as text [taken by %s on card needs-contracts]" % taker in everything
     assert "[needs 2, answered 1]" in p8(a, "board")
-    drawn = json.loads(p8(a, "export-board"))
-    assert [c["needs"] for c in drawn["cards"] if c["id"] == "needs-contracts"] == [{"attached": 2, "answered": 1}]
-    assert drawn["measures"]["requests_outside_box"] == 3
     apart(a)
     assert "[needs 4, answered 3]" in p8(a, "board")
     unfiled(a, b)
