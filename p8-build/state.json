@@ -8,7 +8,7 @@
    "last_sign_minutes_ago": 199.2,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
-   "minutes_in_hand": 225.5,
+   "minutes_in_hand": 225.6,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
    "of": 5,
@@ -22,36 +22,14 @@
    "worked": 225.3
   },
   {
-   "agent": "Remy",
-   "card": "dead-python-goes",
-   "claimed": 1797300232.673,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": null,
-   "machine": 0.9,
-   "minutes_in_hand": 3.0,
-   "module": "tool-jurisdiction",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.1,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "tool-jurisdiction",
-    "tool-claim"
-   ],
-   "worked": 2.2
-  },
-  {
    "agent": "Milo2",
    "card": "one-lock-for-core-and-tool",
    "claimed": 1797299728.459,
    "doing": "p8 claim",
-   "last_sign_minutes_ago": 11.4,
+   "last_sign_minutes_ago": 11.5,
    "last_words": "step 1 of 2, flock to lockf, race proof",
    "machine": 0.0,
-   "minutes_in_hand": 11.4,
+   "minutes_in_hand": 11.5,
    "module": "tool-delivery",
    "note": "flock to lockf, race proof",
    "of": 2,
@@ -62,7 +40,17 @@
    "surface": [
     "process"
    ],
-   "worked": 11.4
+   "worked": 11.5
+  },
+  {
+   "agent": "Remy",
+   "card": "dead-python-goes",
+   "machine": 0.9,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 3.0,
+   "staffed": 0.1,
+   "state": "finished",
+   "worked": 2.2
   }
  ],
  "faults": [
@@ -73,7 +61,7 @@
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1705 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1794 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1516 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card dead-python-goes (Remy) works, unclaimed for 370 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 370 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1852 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: the card one-lock-for-core-and-tool is in the hands of Milo2, with no sign from Milo2 for 11 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on."
  ],
@@ -156,7 +144,7 @@
    "cards": [
     "one-lock-for-core-and-tool"
    ],
-   "last_sign_minutes_ago": 11.4,
+   "last_sign_minutes_ago": 11.5,
    "reason": null,
    "role": null,
    "started": null,
@@ -271,11 +259,11 @@
    "cards": [
     "dead-python-goes"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Rho",
@@ -399,9 +387,7 @@
   "commit": "ebbfe80a15c228f06fa68672076f60dac096dc52",
   "subject": "tool-jurisdiction: Python nothing calls goes"
  },
- "working": [
-  "Remy"
- ],
- "written": 1797300415.2,
+ "working": [],
+ "written": 1797300415.6,
  "written_at": "2026-12-15 02:06:55 UTC"
 }
