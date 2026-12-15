@@ -3,7 +3,7 @@
 import json, os, subprocess
 from pathlib import Path
 
-from story_kit import adr, clock, designed, git, head, p8, put, run, schematic, status
+from story_kit import adr, designed, git, head, p8, put, run, schematic, status
 
 WORDS, MORE, NOTE = "demo/store/_impl/words.py", "demo/store/_impl/more.py", "demo/store/_impl/note.py"
 AS_BO = ("-c", "user.name=Bo", "-c", "user.email=bo@p8.local")
@@ -47,7 +47,7 @@ def space(a: str, commit: str) -> str:
 
 def a_disagreement(tmp_path: Path) -> None:
     """TXN-26: p8 follow lays a commit that disagrees with the trunk out in a checkout of its own, and the commit lands as resolved there, with its author, time and trailers.
-    With TXN-27: main as it was is kept on a local ref that is named. With TXN-29: another agent is told who resolves, and works on meanwhile."""
+    With TXN-27: main as it was is kept on a local ref that is named. With TXN-34: a resolution that fails its verification moves nothing, and is fixed where it was made."""
     a, two = two_clones(tmp_path)
     lands(two, WORDS, 'WORDS = ["one", "theirs"]\n', "store: a word of theirs")
     put(a, "store", "Ada", {MORE: "MORE = 1\n"})
@@ -61,8 +61,8 @@ def a_disagreement(tmp_path: Path) -> None:
     assert r.stderr.strip().endswith("Resolve them in %s, then: p8 follow --agent Ada" % there), r.stderr
     marked = open(os.path.join(there, WORDS)).read()
     assert "<<<<<<<" in marked and "theirs" in marked and "ours" in marked
-    other = run(a, "follow", "--agent", "Bob")  # TXN-29
-    assert other.returncode != 0 and "Ada is resolving the local commit %s" % mine[:8] in other.stderr and "every other file as before" in other.stderr
+    other = run(a, "follow", "--agent", "Bob")  # another agent is shown the same resolution, and works on meanwhile
+    assert other.returncode != 0 and "Resolve them in %s" % there in other.stderr
     p8(a, "claim", "orders", "--agent", "Bob")
     put(a, "orders", "Bob", {"demo/orders/_impl/__init__.py": '"""Orders."""\n'})
     p8(a, "commit", "orders", "--agent", "Bob", "-m", "orders: begun")
@@ -71,7 +71,7 @@ def a_disagreement(tmp_path: Path) -> None:
     assert again.returncode != 0 and "to resolve there: %s" % WORDS in again.stdout and head(a).strip() == tip
     write(there, WORDS, "from demo.orders._impl import nothing\n")  # what is resolved wrongly is verified, and does not land
     failed = run(a, "follow", "--agent", "Ada")
-    assert failed.returncode != 0 and "The resolution is open again" in failed.stderr and "then: p8 follow --agent Ada" in failed.stderr, failed.stdout + failed.stderr
+    assert failed.returncode != 0 and "nothing was moved" in failed.stderr and "then: p8 follow --agent Ada" in failed.stderr, failed.stdout + failed.stderr
     assert head(a).strip() == tip and status(a) == ""
     write(there, WORDS, 'WORDS = ["one", "theirs", "ours"]\n')
     out = p8(a, "follow", "--agent", "Ada")
@@ -83,32 +83,8 @@ def a_disagreement(tmp_path: Path) -> None:
     assert not os.path.exists(there) and "resolve" not in said(a, "worktree", "list")
 
 
-def a_commit_in_another_form(tmp_path: Path) -> None:
-    """TXN-28: a commit the trunk holds as it was resolved elsewhere is named and not replayed, and one that changes a file more is never passed over."""
-    a, two = two_clones(tmp_path)
-    lands(two, WORDS, 'WORDS = ["one", "theirs"]\n', "store: a word of theirs")
-    write(a, WORDS, 'WORDS = ["one", "ours"]\n')
-    git(a, "commit", "-q", "-am", "store: a word of ours\n\nClause: STO-9: a word\nCard: store")
-    mine = head(a).strip()
-    git(two, "fetch", "-q", a, "main")
-    subprocess.run(["git", *AS_BO, "cherry-pick", "FETCH_HEAD"], cwd=two, capture_output=True)  # stops on the same lines
-    write(two, WORDS, 'WORDS = ["one", "both"]\n')
-    git(two, "add", "-A"); git(two, *AS_BO, "-c", "core.editor=true", "cherry-pick", "--continue")
-    git(two, "push", "-q", "--no-verify", "origin", "HEAD:main")
-    out = p8(a, "follow")
-    assert "the local commit %s is in main on origin already, resolved and delivered as %s" % (mine[:8], head(two)[:8]) in out
-    assert head(a) == head(two) and status(a) == "" and not os.path.exists(space(a, mine))
-    assert said(a, "rev-parse", "refs/p8/kept/" + mine[:12]).strip() == mine
-    git(a, "reset", "-q", "--hard", mine)  # the same commit with one file more holds work the trunk lacks
-    write(a, MORE, "MORE = 1\n")
-    git(a, "add", "-A"); git(a, "commit", "-q", "--amend", "--no-edit")
-    r = run(a, "follow", "--agent", "Ada")
-    assert r.returncode != 0 and "both changed %s" % WORDS in r.stderr and os.path.exists(os.path.join(space(a, head(a)), MORE))
-
-
 def a_resolution_left_alone(tmp_path: Path) -> None:
-    """TXN-29: a resolution left alone for as long as a lease stands passes to the next agent who follows.
-    With TXN-26: a file changed here and removed there carries no marks, so it is named and waits for a decision; and a trunk that moved again is met from the resolution made before, which is kept."""
+    """TXN-26: a file changed here and removed there carries no marks, so it is named and waits for a decision; and a trunk that moved again is met from the resolution made before, which is kept."""
     a, two = two_clones(tmp_path)
     lands(two, WORDS, None, "store: no words")
     write(a, WORDS, 'WORDS = ["one", "ours"]\n')
@@ -117,9 +93,6 @@ def a_resolution_left_alone(tmp_path: Path) -> None:
     there, note = space(a, mine), os.path.join(space(a, mine), ".p8-undecided")
     assert run(a, "follow", "--agent", "Ada").returncode != 0 and WORDS in open(note).read()
     assert ".p8-undecided" in run(a, "follow", "--agent", "Ada").stdout  # she decided nothing yet
-    with clock(30):
-        r = run(a, "follow", "--agent", "Bob")
-        assert "Ada left this resolution" in r.stdout and "then: p8 follow --agent Bob" in r.stderr, r.stdout + r.stderr
     os.remove(note)
     write(a, NOTE, "NOTE = 1\n")
     lands(two, NOTE, "NOTE = 2\n", "store: a note")
@@ -188,8 +161,7 @@ def a_verification_that_stands(tmp_path: Path) -> None:
 
 
 def a_replay_that_fails(tmp_path: Path) -> None:
-    """TXN-30: a replay without a conflict that fails its verification is laid out at its last commit with the failure printed, and what is fixed there lands in that commit.
-    With TXN-29: another agent is told who fixes it, and the content that failed is not verified again for them, but a trunk that moved is."""
+    """TXN-34: a replay without a conflict that fails its verification prints the failure and moves nothing, and a commit that fixes it lands with it."""
     a, two = two_clones(tmp_path)
     middle = "".join("# line %d\n" % n for n in range(20))
     lands(two, WORDS, middle, "store: lines")
@@ -199,28 +171,19 @@ def a_replay_that_fails(tmp_path: Path) -> None:
     mine, was = head(a).strip(), said(a, "log", "-1", "--format=%an %ae %at %B")
     lands(two, WORDS, "# theirs\n" * 150 + middle, "store: theirs")  # each is inside the cap of a file, and both are not
     r = run(a, "open", "store", WORDS, "--agent", "Ada")
-    there = space(a, mine)
     assert r.returncode != 0 and "lines, the cap is 300" in r.stdout and head(a).strip() == mine and status(a) == "", r.stdout + r.stderr
-    assert "laid out in %s" % there in r.stderr and r.stderr.strip().endswith("Fix it, then: p8 follow --agent Ada"), r.stderr
-    both = open(os.path.join(there, WORDS)).read()
-    assert both == "# theirs\n" * 150 + middle + "# ours\n" * 150
-    other = run(a, "follow", "--agent", "Bob")
-    assert other.returncode != 0 and "Ada is resolving the local commit %s, which fails its verification" % mine[:8] in other.stderr and "verifying it" not in other.stdout
-    lands(two, MORE, "MORE = 1\n", "store: more")
-    other = run(a, "follow", "--agent", "Bob")  # new content, so it is verified, and it fails still
-    assert other.returncode != 0 and "verifying it" in other.stdout and "Ada is resolving" in other.stderr
-    r = run(a, "follow", "--agent", "Ada")  # she changed nothing yet
-    assert r.returncode != 0 and "the cap is 300" in r.stdout and r.stderr.strip().endswith("p8 follow --agent Ada")
-    write(there, WORDS, both.replace("# ours\n" * 150, "# ours\n"))
-    assert "1 local commits replayed on top" in p8(a, "follow", "--agent", "Ada")
-    assert open(os.path.join(a, WORDS)).read() == "# theirs\n" * 150 + middle + "# ours\n" and os.path.exists(os.path.join(a, MORE))
-    assert said(a, "log", "-1", "--format=%an %ae %at %B") == was and status(a) == "" and not os.path.exists(there)
-    assert said(a, "rev-parse", "refs/p8/kept/" + mine[:12]).strip() == mine
-
+    assert "nothing was moved" in r.stderr and r.stderr.strip().endswith("then: p8 follow --agent Ada") and not os.path.exists(space(a, mine)), r.stderr
+    write(a, WORDS, middle + "# ours\n")
+    git(a, "commit", "-q", "-am", "store: fewer of ours\n\nCard: store\nAgent: Ada")
+    fixed = head(a).strip()
+    assert "2 local commits replayed on top" in p8(a, "follow", "--agent", "Ada")
+    assert open(os.path.join(a, WORDS)).read() == "# theirs\n" * 150 + middle + "# ours\n" and status(a) == ""
+    assert said(a, "log", "-1", "--format=%an %ae %at %B", "HEAD~1") == was
+    assert said(a, "rev-parse", "refs/p8/kept/" + fixed[:12]).strip() == fixed
 
 def test_a_clone_follows_the_trunk(tmp_path: Path) -> None:
-    """STORY-6: the workspace follows main after a pull request lands, and TXN-26 to TXN-30: a local commit that disagrees with main, or fails on top of it, never shuts it out. With DONE-5, a card closes on the verification a replay of its commit kept.
+    """STORY-6: the workspace follows main after a pull request lands, and TXN-26, TXN-27 and TXN-34: a local commit that disagrees with main, or fails on top of it, never shuts it out. With DONE-5, a card closes on the verification a replay of its commit kept.
     The parts are one gating test, each with a project of its own: what each proves is written on it."""
-    for part in (a_rebased_pull_request, a_disagreement, a_commit_in_another_form, a_resolution_left_alone, a_replay_that_fails, a_verification_that_stands):
+    for part in (a_rebased_pull_request, a_disagreement, a_resolution_left_alone, a_replay_that_fails, a_verification_that_stands):
         (tmp_path / part.__name__).mkdir()
         part(tmp_path / part.__name__)

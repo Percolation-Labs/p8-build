@@ -6,12 +6,10 @@ import os, re, sys
 
 from p8lib.gitio import Args, commit_at, git, identity_of, tree_of
 from p8lib.record import event, events
-from p8lib.settings import setting, verify_mode
+from p8lib.settings import setting
 from p8lib.sync import has_origin, sync
 from p8lib.jurisdiction import changed_paths
 from p8lib.delivery.cheap import TOOL_FIRST, cheap_findings
-from p8lib.delivery.release import smoked
-from p8lib.delivery.staging import staged
 from p8lib.delivery.tracing import trace
 from p8lib.delivery.verifying import judge as judge, verified  # judge is called by name in the tool of the commit that is judged
 
@@ -76,10 +74,8 @@ def cmd_pr(a: Args) -> None:
     """Deliver the newest verified commit on main as a pull request branch, with everything before it. The description
     is written in ADR language and is checked here. It is not kept as a file in the repository: the pull request is
     where a decision is recorded. Commits made after the verified one wait for the next round, and p8 follow keeps
-    them on top once the branch has landed. The name is bare: a leading pr/ is refused before any work. The title starts
-    with 'ADR: ', and the description is read from a file."""
-    if a.name.startswith("pr/"):
-        sys.exit("p8: pass a bare pull request name without the 'pr/' prefix; p8 adds it. Nothing was delivered.")
+    them on top once the branch has landed. The title starts with 'ADR: ', and the
+    description is read from a file. What the trunk build runs on the delivered work is not run again here."""
     if not a.title.startswith("ADR: "):
         sys.exit("p8: a pull request title starts with 'ADR: ' and states the decision")
     if not os.path.isfile(a.body):
@@ -93,45 +89,12 @@ def cmd_pr(a: Args) -> None:
     if git("branch", "-r", "--contains", commit).stdout.strip():  # asked first: a landed commit carries a decision already
         sys.exit("p8: this work has not been verified. The newest verified commit, %s, is already on origin and the %d commits "
                  "made since have not passed p8 verify, so there is nothing to deliver. Run p8 verify first." % (commit[:8], later))
-    on_tip_for_workflows(commit)  # asked before any test runs: GitHub cannot rebase a workflow change
-    owed(a.agent or "p8", commit)  # pr takes no --agent: its delivery is verified as p8, as p8 verify is by default
-    staged(commit)  # a repository that holds the core delivers only what p8b's gating stages pass
-    smoked(commit)  # a repository that ships a release delivers only what installs, claims and says as a user's does
     branch = "pr/" + a.name
     deliver_branch(branch, decided(commit, a.title[5:], body))
     if later:
         print("delivered up to %s, the newest verified commit. %d later commits wait for the next round: p8 verify, then p8 pr." % (commit[:8], later))
     event("pr", name=a.name, title=a.title, branch=branch, commit=commit[:8], waiting=later)
     sync()
-
-WORKFLOWS = ".github/workflows/"  # a change here lands only from the tip of main: the runner's token may not rebase it
-
-def on_tip_for_workflows(commit: str) -> None:
-    """Refuse a delivery that changes a workflow and does not sit on the tip of origin's main, naming the files,
-    because the host will not let the runner's token rebase a workflow change and it would stop at the merge."""
-    if not has_origin():
-        return
-    git("fetch", "-q", "origin", "main", check=False)
-    main = git("rev-parse", "-q", "--verify", "refs/remotes/origin/main", check=False).stdout.strip()
-    if not main or not git("merge-base", "--is-ancestor", main, commit, check=False).returncode:
-        return
-    base = git("merge-base", main, commit, check=False).stdout.strip()
-    flows = [f for f in git("diff", "--name-only", base, commit).stdout.split() if f.startswith(WORKFLOWS)] if base else []
-    if flows:
-        sys.exit("p8: this delivery changes %s and does not sit on the tip of origin's main, and the host will not let its "
-                 "runner rebase a workflow change. Run p8 follow, then p8 verify and p8 pr again. Nothing was delivered." % ", ".join(flows))
-
-def owed(agent: str, commit: str) -> None:
-    """Run what a delivery owes before it leaves: under verify.mode strict the commit already passed everything, and
-    otherwise the tests of what the delivered commits touched and of the modules that use them, less what passed on
-    the same content. A failure delivers nothing."""
-    if verify_mode() == "strict":
-        return
-    v = verified(agent, commit, tier="delivery")
-    if v.failure:
-        print(v.detail)
-        sys.exit(v.failure + ". Nothing was delivered.")
-    print("delivery verified in %.2fs of processor time: %s" % (v.secs, v.summary))
 
 def cmd_find_break(a: Args) -> None:
     """The local, Python-only tracer: which commit broke the tests. Git bisect does the search in a spare worktree,
