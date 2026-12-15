@@ -8,7 +8,7 @@
    "last_sign_minutes_ago": 721.4,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
-   "minutes_in_hand": 747.7,
+   "minutes_in_hand": 747.8,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
    "of": 5,
@@ -19,24 +19,24 @@
    "surface": [
     "scenario"
    ],
-   "worked": 747.4
+   "worked": 747.5
   },
   {
    "agent": "Milo2",
    "card": "follow-passes-the-cores-lines-as-they-come",
    "claimed": 1797331745.763,
-   "doing": null,
+   "doing": "p8 open",
    "last_sign_minutes_ago": 0.0,
    "last_words": null,
    "machine": 0.0,
    "minutes_in_hand": 0.0,
    "module": "tool-delivery",
-   "note": null,
-   "of": null,
-   "reason": null,
+   "note": "",
+   "of": 0,
+   "reason": "the file tools/p8lib/check/__init__.py is held by Remy",
    "staffed": 0.1,
-   "state": "working",
-   "step": null,
+   "state": "blocked",
+   "step": 0,
    "surface": [
     "tool-delivery",
     "tool-check",
@@ -80,12 +80,11 @@
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 2316 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card follow-passes-the-cores-lines-as-they-come (Milo2) works, unclaimed for 2038 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card follow-passes-the-cores-lines-as-they-come (Milo2) works, unclaimed for 892 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card follow-passes-the-cores-lines-as-they-come (Milo2) works, unclaimed for 2374 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>",
-  "fault line: verifying the trunk takes 74s of processor time, past the 60 of testing.local_budget_secs. Cut a card to make the tests faster."
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card follow-passes-the-cores-lines-as-they-come (Milo2) works, unclaimed for 2374 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 3823.9
+  "oldest_minutes": 3824.0
  },
  "open_cards": [],
  "open_unheld": [],
@@ -163,10 +162,10 @@
     "follow-passes-the-cores-lines-as-they-come"
    ],
    "last_sign_minutes_ago": 0.0,
-   "reason": null,
+   "reason": "the file tools/p8lib/check/__init__.py is held by Remy",
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "blocked"
   },
   {
    "agent": "Ned",
@@ -212,7 +211,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 2475.8,
+   "last_sign_minutes_ago": 2475.9,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -225,7 +224,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 2498.5,
+   "last_sign_minutes_ago": 2498.6,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -238,7 +237,7 @@
    "cards": [
     "acceptance-reads-status-cards"
    ],
-   "last_sign_minutes_ago": 520.0,
+   "last_sign_minutes_ago": 520.1,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -264,7 +263,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 2323.9,
+   "last_sign_minutes_ago": 2324.0,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -290,7 +289,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2691.1,
+   "last_sign_minutes_ago": 2691.2,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -362,7 +361,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 2656.3,
+   "last_sign_minutes_ago": 2656.4,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -406,9 +405,8 @@
   "subject": "card: p8 follow, commit and done pass the core's lines on as they come, not at the end (#187)"
  },
  "working": [
-  "Milo2",
   "Remy"
  ],
- "written": 1797331745.8,
- "written_at": "2026-12-15 10:49:05 UTC"
+ "written": 1797331748.4,
+ "written_at": "2026-12-15 10:49:08 UTC"
 }
