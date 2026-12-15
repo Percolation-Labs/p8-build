@@ -2,11 +2,11 @@
 from __future__ import annotations
 
 from p8lib.gitio import Args, schematic
-from p8lib.record import Card, all_cards, read_card, write_card
+from p8lib.record import Card, all_cards, events, read_card, write_card
 from p8lib.sync import sync
 from p8lib.claim.flags import notes
 from p8lib.claim.founding import drawn
-from p8lib.claim.waits import Waits, tally, waits_now
+from p8lib.claim.waits import Waits, tally
 
 def surface_of(drawn: Card, cur: Card) -> list[str]:
     """The modules a card works on: the ones the schematic gives it, then the ones it was extended into."""
@@ -44,26 +44,24 @@ def folded(cards: dict[str, Card], attached: dict[str, tuple[int, int]]) -> list
     done = [cid for cid, c in cards.items() if c.get("status") == "done"]
     owing = sum(answered < asked for asked, answered in (attached[cid] for cid in done if cid in attached))
     owe = ", %d of them with a need not answered yet" % owing if owing else ""
-    return ["finished cards: %d%s. List them: p8 board --all" % (len(done), owe)] if done else []
+    return ["finished cards: %d%s. List them: p8 status --cards --all" % (len(done), owe)] if done else []
 
-def cmd_board(a: Args) -> Waits:
-    """The cards on the board with their holders, then a fault line for everything that waits on someone: a module
-    with two holders, a card in hand past flow.card_minutes, an open card or a need nobody took in time and a
-    done card whose commit never reached origin's trunk.
-    Finished cards are one line with their count, and --all lists them too. Under a card: what closes it when it is
-    in play, the card it is queued behind, or the cards it waits on."""
-    sync()
-    said = waits_now(["board"] + ["--all"] * bool(a.all))
+def card_lines(said: Waits, every: bool) -> list[str]:
+    """The cards on the board with their holders, the finished ones one line with their count unless every is asked.
+    Under a card: what closes it when it is in play, the card it is queued behind, or the cards it waits on."""
     cards = {k: c for k, c in all_cards().items() if c.get("status") != "parked"}
-    attached = tally(said.needs)
-    s = schematic()
+    attached, s, out = tally(said.needs), schematic(), []
     for cid, c in sorted(cards.items()):
-        if c.get("status") == "done" and not a.all:
+        if c.get("status") == "done" and not every:
             continue
         asked = " [needs %d, answered %d]" % attached[cid] if cid in attached else ""
-        print("%-18s %-6s %-10s %s%s" % (cid, c.get("status"), c.get("owner") or "-", c.get("title"), asked))
-        for note in notes(cid, c, cards, (drawn(cid, s) or c).get("accept")):
-            print("    " + note)
-    for line in ([] if a.all else folded(cards, attached)) + said.faults + said.undelivered:
-        print(line)
-    return said
+        out.append("%-18s %-6s %-10s %s%s" % (cid, c.get("status"), c.get("owner") or "-", c.get("title"), asked))
+        out += ["    " + note for note in notes(cid, c, cards, (drawn(cid, s) or c).get("accept"))]
+    return out + ([] if every else folded(cards, attached))
+
+def parked_lines() -> list[str]:
+    """The cards that wait, each with the reason it waits. The roadmap is read from the board, so no document holds it."""
+    why = {e["card"]: e.get("why") for e in events() if e["kind"] == "parked"}  # the latest reason wins
+    parked = {cid: c for cid, c in all_cards().items() if c["status"] == "parked"}
+    out = [line for cid, c in sorted(parked.items()) for line in ("%-18s %s" % (cid, c["title"]), "    waits: %s" % (why.get(cid) or "no reason was recorded"))]
+    return out + ["%d cards on the roadmap" % len(parked)]

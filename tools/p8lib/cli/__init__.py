@@ -10,9 +10,9 @@ from p8lib.sync import cmd_sync, delivered, sync
 from p8lib.check import cmd_check, core_says
 from p8lib.claim import (
     cmd_claim, cmd_commit, cmd_done, cmd_extend, cmd_need, cmd_test)
-from p8lib.claim.board import cmd_board, cmd_init_board
+from p8lib.claim.board import cmd_init_board
 from p8lib.claim.cutting import cmd_cut
-from p8lib.claim.parking import cmd_park, cmd_hand_back, cmd_roadmap
+from p8lib.claim.parking import cmd_park, cmd_hand_back
 from p8lib.claim.closing import cmd_close_need
 from p8lib.claim.taking import cmd_needs, cmd_take
 from p8lib.claim.waiting import cmd_wait
@@ -32,13 +32,6 @@ Command = tuple[str, Callable[[Args], None], list[Option]]
 
 A: Option = ("--agent", {"required": True})
 
-def cmd_board_and_agents(a: Args) -> None:
-    """The cards on the board with their holders, then a fault line for everything that waits on someone, then every
-    agent as p8 status says it: working, blocked, finished or stopped. Under a card: what closes it when it is in play,
-    the card it is queued behind, or the cards it waits on. Finished cards are one line, and --all lists them too."""
-    for line, _ in cmd_board(a).lines:
-        print(line)
-
 TOLD = {"who": "where each path falls: its module, the card that works in it and who holds the file",
         "hear": "the messages of the record, oldest first",
         "settings": "every setting with its value, what it means and what enforces it",
@@ -54,11 +47,9 @@ def board_commands() -> list[Command]:
     """The board: cards, boxes and what agents do on them."""
     return [
         ("init-board", cmd_init_board, []),
-        ("board", cmd_board_and_agents, [("--all", {"action": "store_true"})]),
         ("cut", cmd_cut, [("card", {}), A, ("--module", {"required": True}), ("--title", {"required": True}), ("--surface", {"required": True}), ("--accept", {"default": None}), ("--after", {"default": None})]),
         ("hand-back", cmd_hand_back, [("card", {}), A, ("--why", {"required": True})]),
         ("park", cmd_park, [("card", {}), ("--why", {"required": True}), ("--on", {"default": None}), ("--agent", {"default": None})]),
-        ("roadmap", cmd_roadmap, []),
         ("claim", cmd_claim, [("card", {}), A]),
         ("extend", cmd_extend, [("card", {}), ("module", {}), A, ("--why", {"required": True})]),
         ("wait", cmd_wait, [("card", {}), ("things", {"nargs": "+"}), A, ("--look", {"action": "store_true"}), ("--every", {"type": float, "default": 2.0})]),
@@ -74,7 +65,7 @@ def board_commands() -> list[Command]:
         ("test", cmd_test, [("module", {}), A]),
         ("done", cmd_done, [("card", {}), A]),
         ("sync", cmd_sync, []),
-        ("status", cmd_status, [("--json", {"action": "store_true"})]),
+        ("status", cmd_status, [("--json", {"action": "store_true"}), ("--cards", {"action": "store_true"}), ("--all", {"action": "store_true"}), ("--parked", {"action": "store_true"})]),
     ]
 
 def bus_commands() -> list[Command]:
@@ -165,7 +156,9 @@ def words_left(p: argparse.ArgumentParser, a: argparse.Namespace, left: list[str
 GONE = {"decide": 'p8 say note --agent <you> --text "<the choice, and why>"',
         "delta": "git status, and p8 who <path>... for where each file falls",
         "events": "p8 hear, or p8 status --json",
-        "export-board": "p8 status --json, and p8 hear for the record"}  # a command that went, with what does its work now, answered for one release
+        "export-board": "p8 status --json, and p8 hear for the record",
+        "board": "p8 status --cards, and --all for the finished cards too",
+        "roadmap": "p8 status --parked"}  # a command that went, with what does its work now, answered for one release
 
 def gone(argv: list[str]) -> None:
     """A command that went ends here, with what to use instead."""

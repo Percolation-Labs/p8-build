@@ -8,8 +8,8 @@ BARE = os.pathsep.join(d for d in os.environ["PATH"].split(os.pathsep) if not an
 
 
 def test_a_tool_with_no_core_asks_the_installed_release(tmp_path):
-    """IDLE-2: p8 status, p8 board and the state file name the open cards that wait as p8b waits judges them.
-    IDLE-3: where no p8b that runs here came with the tool, p8 status and p8 board are answered by the p8 installed on this machine, and a
+    """IDLE-2: p8 status and the state file name the open cards that wait as p8b waits judges them.
+    IDLE-3: where no p8b that runs here came with the tool, p8 status is answered by the p8 installed on this machine, and a
     board event carries the state file that one writes. With none installed, they end with one line that says what to do, and an event
     leaves the state file as it was.
     IDLE-4: the installed p8 is also found where a release puts it, when that folder is not on the PATH.
@@ -39,12 +39,12 @@ def test_a_tool_with_no_core_asks_the_installed_release(tmp_path):
     old = "p8: no p8b came with this tool that runs here, so the installed release answers\n"
     with clock(11):
         told(old)
-        assert "fault line: the card orders is open and in nobody's hands." in p8(a, "board")
+        assert "fault line: the card orders is open and in nobody's hands." in p8(a, "status", "--cards")
         ours, theirs = p8(a, "status"), cored("status")
         assert cored("status", path=False).stdout.splitlines()[:-1] == ours.splitlines()[:-1]  # installed, and not on the PATH
         assert theirs.returncode == 0 and theirs.stdout.splitlines()[:-1] == ours.splitlines()[:-1] and "1 open cards with no agent: orders" in ours
         assert theirs.stderr == "p8: no p8b came with this tool that runs here, so the installed release answers\n"
-        assert "the card orders is open and in nobody's hands" in cored("board").stdout
+        assert "the card orders is open and in nobody's hands" in cored("status", "--cards").stdout
         assert cored("say", "note", "--agent", "Ada", "--text", "with a release").returncode == 0 and kept()["open_unheld"] == ["as a release up to 0.0.21 writes it"]
     core, asked = os.path.join(os.path.dirname(os.path.dirname(P8)), "core", "_build", "install", "default", "bin", "p8b"), tmp_path / "asked"
     (home / ".local" / "bin" / "p8b").write_text('#!/bin/sh\necho "$1" >> "%s"\nexec "%s" "$@"\n' % (asked, core))

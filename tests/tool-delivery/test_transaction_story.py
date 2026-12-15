@@ -96,7 +96,7 @@ def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
         f.write("# somebody edited the shared file in place\n")
     r = run(a, "put", "store", "--agent", "Ada")
     assert r.returncode == 4 and "changed since you opened it" in r.stdout and "again" not in open(os.path.join(a, words)).read()
-    assert "edited in place in the shared folder and never put: " + words in p8(a, "board")  # TXN-32 has its own story; the board already says it
+    assert "edited in place in the shared folder and never put: " + words in p8(a, "status", "--cards")  # TXN-32 has its own story; the board already says it
     files = [".p8/config.json", ".p8/schematic.json"]  # TXN-11: one written by p8 set alone, one open while p8 cut writes it
     p8(a, "cut", "setup", "--module", "project", "--title", "Set up", "--surface", "project", "--agent", "Cy")
     p8(a, "claim", "setup", "--agent", "Cy")
@@ -147,7 +147,7 @@ def quiet_on_another_clone(tmp_path) -> None:
     assert "put 1 files" in out and open(os.path.join(b, theirs)).read() == "WORDS = 2\n"
     p8(a, "sync")
     for clone in (a, b):
-        assert "store              open   -" in p8(clone, "board", "--all")
+        assert "store              open   -" in p8(clone, "status", "--cards", "--all")
 
 
 def test_a_commit_takes_what_was_put_and_a_follow_lands_the_trunk(tmp_path):
@@ -174,7 +174,7 @@ def test_a_commit_takes_what_was_put_and_a_follow_lands_the_trunk(tmp_path):
     os.makedirs(os.path.join(a, "demo", "orders", "_impl"))
     with open(os.path.join(a, "demo", "orders", "_impl", "__init__.py"), "w") as f:
         f.write(BUILD % ("Orders", "orders"))  # Bob edits in place
-    assert "1 files of the module orders were edited in place" in p8(a, "board")
+    assert "1 files of the module orders were edited in place" in p8(a, "status", "--cards")
     r = run(a, "commit", "orders", "--agent", "Bob", "-m", "orders: build")
     assert r.returncode == 4 and "never put, not committed" in r.stdout
     shared = open(os.path.join(a, impl)).read()  # TXN-14: what is over a cap is named before anyone else sees it

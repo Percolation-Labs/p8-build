@@ -7,7 +7,7 @@ You share one working directory and one trunk with other agents. Nobody has a pr
 0. Read everything in `.p8/contracts/`, then `code-quality.md`, `testing.md` and the language pack, and run `p8 settings`.
 1. Say who you are: `p8 roster --agent <you> --role builder --at <local or cloud>`. The place is a label: never a computer's name, a path or an address.
 2. Read `.p8/schematic.json`. Find your module and its arrows.
-3. Run `p8 board`, then `p8 claim <card> --agent <you>`. The claim prints your box. If the card is occupied, take other work from the board.
+3. Run `p8 status --cards`, then `p8 claim <card> --agent <you>`. The claim prints your box. If the card is occupied, take other work from the board.
 
 ## Your box
 

@@ -144,10 +144,13 @@ def test_a_commit_reaches_the_trunk_only_verified_and_recorded(tmp_path, monkeyp
     assert p8(a, "who", "demo/app.py") == "demo/app.py: module app, where no card in hand works, nobody has it open\n"
     said = p8(a, "need", "demo/app.py", "--agent", "Ada", "--why", "a second word")
     assert "demo/app.py is in the module app, which nobody holds." in said
-    # BRD-5: the finished card is a count on the board, and the need it still owes an answer is not lost with it
+    # BRD-5: the finished card is a count on the board, and the need it still owes an answer is not lost with it. P8-28: the cards
+    # come before the state, and p8 board, gone, says so
+    assert run(a, "board").stderr == "p8: there is no command board any more. Use: p8 status --cards, and --all for the finished cards too\n"
     p8(a, "take", "demo/app.py", "--agent", "Cy", "--card", "wire")
-    board, every = p8(a, "board"), p8(a, "board", "--all")
-    assert "finished cards: 1, 1 of them with a need not answered yet. List them: p8 board --all" in board.splitlines() and "Wire it" not in board
+    board, every = p8(a, "status", "--cards"), p8(a, "status", "--cards", "--all")
+    assert "finished cards: 1, 1 of them with a need not answered yet. List them: p8 status --cards --all" in board.splitlines() and "Wire it" not in board
+    assert board.index("finished cards: 1") < board.index(" agents working of ")
     assert "wire               done   Cy         Wire it [needs 1, answered 0]" in every.splitlines() and "finished cards" not in every
     p8(a, "cut", "more", "--module", "app", "--title", "More", "--surface", "app", "--agent", "Cy")
     # TST-5: p8 test runs the folder the schematic gives a module, and p8 done takes the same one

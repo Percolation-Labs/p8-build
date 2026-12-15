@@ -84,9 +84,9 @@ STEPS: list[tuple[str, str, list[str], str]] = [
         "A card that can start only when another is done: add --after <other> to its cut, so it is drawn next to the card it follows, then "
         "p8 park <card> --on <other> --why \"<what it needs from it>\". The board shows it waiting, not as a fault, and says when to "
         "take it up. Cards on the same module need neither: the board queues them.",
-        "p8 board shows the cards you cut, open. Once this card is done agents take them: p8 claim <card> --agent <name>, "
+        "p8 status --cards shows the cards you cut, open. Once this card is done agents take them: p8 claim <card> --agent <name>, "
         "build in <package>/<module>/_impl/__init__.py with a typed build(), through p8 open and p8 put, then p8 commit, p8 done. p8b build builds the trunk."],
-     "p8 board shows building cards that are open, and an agent can claim one"),
+     "p8 status --cards shows building cards that are open, and an agent can claim one"),
 ]
 
 
@@ -189,7 +189,7 @@ def accept(root: str, name: str, tool: str) -> None:
     s = schematic(root)
     if len(s["modules"]) <= 3:
         sys.exit("p8 init: there are no modules yet, so there is nothing to accept. The founding cards before 6-acceptance come first: "
-                 "p8 board lists them, starting with p8 claim 1-brief --agent <you>.")
+                 "p8 status --cards lists them, starting with p8 claim 1-brief --agent <you>.")
     s["status"] = "Signed off by %s on %s" % (name, time.strftime("%Y-%m-%d"))
     said = subprocess.run([sys.executable, tool, "say", "accepted", "--agent", name, "--card", "6-acceptance",
                            "--text", "%s accepts the founding of %s" % (name, s["name"])], cwd=root, capture_output=True, text=True)

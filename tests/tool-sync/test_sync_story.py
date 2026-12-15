@@ -14,18 +14,18 @@ def test_two_devices_share_one_board(tmp_path):
     a, origin, b = designed(tmp_path, "store,orders", origin=True), str(tmp_path / "origin.git"), str(tmp_path / "b")
     p8(a, "sync")
     git(str(tmp_path), "clone", "-q", origin, b)
-    assert "open" in p8(b, "board")  # a fresh clone reads the board with no setup
+    assert "open" in p8(b, "status", "--cards")  # a fresh clone reads the board with no setup
     offline = dict(ENV, P8_OFFLINE="1")
     for where, who in ((a, "Ada"), (b, "Bram")):  # both claim the same card before either has synced
         r = subprocess.run([sys.executable, P8, "claim", "store", "--agent", who], cwd=where, env=offline, capture_output=True, text=True)
         assert r.returncode == 0, r.stdout + r.stderr
     p8(a, "sync")
     assert "dropped" in p8(b, "sync", ok=False)  # the second claim to reach origin loses, is told so, and the sync fails
-    board = p8(b, "board")
+    board = p8(b, "status", "--cards")
     assert "Ada" in board and "Bram" not in board
     assert "occupied by Ada" in p8(b, "claim", "store", "--agent", "Bram", ok=False)
     p8(b, "claim", "orders", "--agent", "Bram")
-    assert "Bram" in p8(a, "board")
+    assert "Bram" in p8(a, "status", "--cards")
     with socket.create_server(("127.0.0.1", 0), backlog=8) as dead:  # SYNC-1: the system accepts each connection and nobody ever answers it
         git(a, "remote", "set-url", "origin", "http://127.0.0.1:%d/origin.git" % dead.getsockname()[1])
         r = subprocess.run([sys.executable, P8, "need", "demo/orders/interface.py", "--agent", "Ada", "--why", "a count of rows"], cwd=a,

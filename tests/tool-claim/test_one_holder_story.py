@@ -74,7 +74,7 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     assert r.returncode == 3 and "occupied: the file demo/store/_impl/__init__.py is held by Cy on card root" in r.stdout
     p8(a, "hand-back", "store", "--agent", "Ada", "--why", "Cy has the file")
     r = run(a, "done", "root", "--agent", "Cy")  # HOLD-3: nothing was committed on the card, so there is nothing to close
-    assert r.returncode == 1 and "no commit carries 'Card: root'" in r.stderr and "root               doing" in p8(a, "board")
+    assert r.returncode == 1 and "no commit carries 'Card: root'" in r.stderr and "root               doing" in p8(a, "status", "--cards")
     p8(shop, "claim", "stock", "--agent", "Dee")  # HOLD-2: the shop's own card holds the shop's files
     put(shop, "stock", "Dee", more(shop, "tests/stock/__init__.py", "# Dee's work, not committed\n"))
     git(a, "add", "examples/shop/tests/stock/__init__.py")
@@ -93,9 +93,9 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
         said = p8(a, "hand-back", "root", "--agent", "Jun", "--why", "Cy was stopped mid-card")
     assert "root is back on the board: open, with no holder, and the modules examples, store free." in said
     with clock(26 + 11):
-        assert "the card root is open and in nobody's hands" in p8(a, "board")  # the hand-back is no fault; going unstaffed is
+        assert "the card root is open and in nobody's hands" in p8(a, "status", "--cards")  # the hand-back is no fault; going unstaffed is
     assert "claimed store" in p8(a, "claim", "store", "--agent", "Ada")  # the stopped card's modules are free at once
-    assert "queued behind" not in p8(a, "board")  # CUT-8: root shares the module store with Ada's card, and no contract
+    assert "queued behind" not in p8(a, "status", "--cards")  # CUT-8: root shares the module store with Ada's card, and no contract
     p8(a, "hand-back", "store", "--agent", "Ada", "--why", "Dov takes it from here")  # a holder hands its own card back
     out = p8(a, "claim", "root", "--agent", "Dov")
     assert ("Handed back by Jun: Cy was stopped mid-card. Cy held it and left it at step 2 of 5: measuring the event log, "
@@ -112,7 +112,7 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     assert took.pop(0) == "working False"  # LEASE-9: after a sleep past the term Cy holds on, and Ada, the first to ask, takes nothing
     assert took[:3] == ["True", "working False", "working False"]  # only the try is left, then a copy saved a minute before, then only a flash
     assert "took over an expired lease: its lease ran out: Cy was silent on it" in took[3] and took[-1] == "silent True"
-    assert "root               open   -" in p8(a, "board")  # the card went back to the board
+    assert "root               open   -" in p8(a, "status", "--cards")  # the card went back to the board
     assert "the file demo/store/_impl/__init__.py to store." in p8(a, "open", "store", "demo/store/_impl/__init__.py", "--agent", "Ada")  # and carries the file Ada wanted
     quiet_on_another_clone(tmp_path)
     two_clones_one_file(tmp_path)
@@ -147,7 +147,7 @@ def quiet_on_another_clone(tmp_path) -> None:
     assert ("closed store for Ada: its work is in" in out if core else "took over an expired lease" in out)
     p8(a, "sync")
     for clone in (a, b):
-        assert ("store              done   Ada" if core else "store              open   -") in p8(clone, "board", "--all")
+        assert ("store              done   Ada" if core else "store              open   -") in p8(clone, "status", "--cards", "--all")
     r = run(a, "try", "store", "--agent", "Ada", "--", "true")  # Ada comes back to the card it no longer holds
     assert r.returncode == 3 and "p8: your card store was" in r.stdout and "for Bram: " in r.stdout and "no copy to lose" in r.stdout
 
