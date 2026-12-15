@@ -121,14 +121,16 @@ def cmd_commit(a: Args) -> None:
 def landed_on(a: Args, card: Card, mine: list[str], before: str, new: str) -> None:
     """Verify the commit with no lock held, then hold the trunk still only to move it, verifying again when what
     landed meanwhile meets it."""
+    said = ""
     while True:
         if a.verify:
             v = verified(a.agent, new, a.card)
             if v.failure:
                 refuse_failed(a, new, before, v, mine)
+            said = v.summary
         with trunk_still("%s on the card %s" % (a.agent, a.card), "commit") as waited:  # held only to move the trunk
             now = tip("HEAD") or ZERO
-            moved, again = rebased(a, mine, before, new, now) if now != before else (new, False)
+            moved, again = rebased(a, mine, before, new, now, said) if now != before else (new, False)
             if not again:
                 landed(a, moved, now, mine, waited)
                 break
@@ -147,10 +149,10 @@ def taken(a: Args, card: Card) -> list[str]:
         refuse_cheaply(mine)  # the cheapest point: a commit that cannot stand is never made [PHIL-22]
     return mine
 
-def rebased(a: Args, mine: list[str], before: str, new: str, now: str) -> tuple[str, bool]:
+def rebased(a: Args, mine: list[str], before: str, new: str, now: str, said: str) -> tuple[str, bool]:
     """The trunk moved while the commit was verified: the commit made again on the new tip, and whether it must be
     verified again because what landed meets it. When it does not, the first verification stands, recorded for the
-    new commit before the trunk moves."""
+    new commit before the trunk moves, with what that verification said, so p8 done takes it as it would the first."""
     found = reused(a.message, TRUNK)  # what landed meanwhile may have introduced the same id
     if found:
         given_back(a, new, now, mine, "a clause id was introduced on the trunk while it was verified",
@@ -162,7 +164,7 @@ def rebased(a: Args, mine: list[str], before: str, new: str, now: str) -> tuple[
         return moved, True
     if a.verify:
         event("verified", agent=a.agent, card=a.card, commit=moved[:8], tree=tree_of(moved), secs=0.0, mode=verify_mode(),
-              summary="verified as %s on %s; what landed meanwhile meets none of it" % (new[:8], before[:8]))
+              summary="verified as %s on %s, and what landed meanwhile meets none of it: %s" % (new[:8], before[:8], said))
     return moved, False
 
 def landed(a: Args, new: str, before: str, mine: list[str], waited: float) -> None:

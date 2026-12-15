@@ -174,6 +174,19 @@ def a_rebased_pull_request(tmp_path: Path) -> None:
     assert status(a).strip() == "?? unfinished.txt"
 
 
+def a_verification_that_stands(tmp_path: Path) -> None:
+    """DONE-5: a card whose commit a follow replayed, meeting nothing that landed, closes on the verification its commit had."""
+    a, two = two_clones(tmp_path)
+    p8(a, "cut", "wire", "--module", "app", "--title", "Wire it", "--surface", "app", "--agent", "Ada"); p8(a, "claim", "wire", "--agent", "Ada")
+    git(a, "push", "-q", "--no-verify", "origin", "main")  # the cut is on origin, so only the card's commit is replayed
+    put(a, "wire", "Ada", {"demo/app.py": open(os.path.join(a, "demo", "app.py")).read() + "WIRED = True\n"})
+    p8(a, "commit", "wire", "--agent", "Ada", "-m", "app: wired")
+    lands(two, "README.md", "landed meanwhile\n", "readme: theirs")
+    assert "1 local commits replayed" in p8(a, "follow")
+    p8(a, "done", "wire", "--agent", "Ada")
+    assert '"secs": 0.0}' in p8(a, "hear", "--kind", "test", "--last", "1")
+
+
 def a_replay_that_fails(tmp_path: Path) -> None:
     """TXN-30: a replay without a conflict that fails its verification is laid out at its last commit with the failure printed, and what is fixed there lands in that commit.
     With TXN-29: another agent is told who fixes it, and the content that failed is not verified again for them, but a trunk that moved is."""
@@ -206,8 +219,8 @@ def a_replay_that_fails(tmp_path: Path) -> None:
 
 
 def test_a_clone_follows_the_trunk(tmp_path: Path) -> None:
-    """STORY-6: the workspace follows main after a pull request lands, and TXN-26 to TXN-30: a local commit that disagrees with main, or fails on top of it, never shuts it out.
+    """STORY-6: the workspace follows main after a pull request lands, and TXN-26 to TXN-30: a local commit that disagrees with main, or fails on top of it, never shuts it out. With DONE-5, a card closes on the verification a replay of its commit kept.
     The parts are one gating test, each with a project of its own: what each proves is written on it."""
-    for part in (a_rebased_pull_request, a_disagreement, a_commit_in_another_form, a_resolution_left_alone, a_replay_that_fails):
+    for part in (a_rebased_pull_request, a_disagreement, a_commit_in_another_form, a_resolution_left_alone, a_replay_that_fails, a_verification_that_stands):
         (tmp_path / part.__name__).mkdir()
         part(tmp_path / part.__name__)
