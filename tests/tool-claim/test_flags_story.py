@@ -8,7 +8,7 @@ from story_kit import ENV, clock, designed, git, more, p8, put, run, schematic
 def test_the_board_raises_every_flag_itself(tmp_path, monkeypatch):
     """FLAG-2: p8 status prints a fault line for every card in hand past flow.card_minutes, every need unclaimed past them and every open
     card free to take past them that nobody has, except a founding card whose turn has not come: of the founding cards only the first that is not done can be one.
-    FLAG-9: they print what p8b waits --faults judges, one line also for files edited in place and for a trunk that is slow to verify.
+    FLAG-11: they print what p8b waits --faults judges, one line also for files edited in place.
     With FLAG-10 and DONE-3: an event answers the trunk commit whose hash it names, or the one p8 follow made again with the same change,
     never one made in the same second, so p8 done refuses a commit by hand.
     FLAG-5: a board event that moves neither the shared folder nor the trunk reads neither: its state file takes the fault lines of the

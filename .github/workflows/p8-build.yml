@@ -76,7 +76,7 @@ jobs:
         run: ../../core/ci/publish.sh
 
       # The tool's own project at the top of the repository: every story of the tool, once. Commits and deliveries
-      # run only what their surface owes (verify.mode), so this build is the net under them. It keeps its own last clean
+      # run only what their surface owes, so this build is the net under them. It keeps its own last clean
       # trunk, p8-good.
       - name: p8b build of the tool (the whole story suite)
         id: tool

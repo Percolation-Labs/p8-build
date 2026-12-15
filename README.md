@@ -51,8 +51,6 @@ This writes the schematic, the settings, the skills, a contract stub and a box f
 The process is parametric. A team chooses some things and the tool enforces the choice. `p8 settings` lists them and `p8 set <key> <value>` changes one.
 
 - `delivery.pull_requests`, default true. Main on origin moves only through a pull request written as an ADR. A pre-push hook refuses a direct push. `p8 pr` pushes the branch and refuses an ADR with a missing section.
-- `testing.local_budget_secs`, default 60. `p8 verify` runs the check and the tests on your own machine inside that budget, and `p8 pr` refuses work that was not verified.
-- `verify.commands` and `verify.mode`: what a commit runs, and how much of it.
 - The `quality` limits on functions and files, and the `flow` limits on time, agents and needs.
 
 ## Supervising

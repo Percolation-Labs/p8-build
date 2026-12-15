@@ -16,7 +16,7 @@ let project use =
   let root = top ^ "/my shop" in
   let write path text = Proc.mkdir_p (Filename.dirname (root ^ "/" ^ path)); Proc.write_file (root ^ "/" ^ path) text in
   List.iter (fun (path, text) -> write path text)
-    [ (".p8/schematic.json", plan); (".p8/config.json", {|{"flow":{"card_minutes":10},"testing":{"local_budget_secs":90}}|});
+    [ (".p8/schematic.json", plan); (".p8/config.json", {|{"flow":{"card_minutes":10}}|});
       ("shop/store/a.ml", "a"); ("shop/store/old.ml", "a file that moves"); ("shop/stock/b.ml", "b"); ("inner/.p8/schematic.json", plan); ("inner/c.ml", "c") ];
   git top [ "init"; "-q" ]; git top [ "add"; "-A" ]; git top [ "commit"; "-q"; "-m"; "found" ];
   use top write (Result.get_ok (Project.load root));
@@ -58,7 +58,7 @@ let in_place_tests _ _ (p : Project.t) =
   let lines edited = Faults.lines (moment p [ hand ] []) { no_folder with edited } [] in
   check "a file that holds what its card last put, or is gone because the card removed it, is finished"
     (lines [ ("shop/store/put.ml", Some "abc"); ("shop/store/gone.ml", None) ] = []);
-  check "FLAG-9 files edited in place are one line for each module and holder, the first three by name, and a leased file is its lessee's"
+  check "FLAG-11 files edited in place are one line for each module and holder, the first three by name, and a leased file is its lessee's"
     (lines [ ("shop/store/put.ml", Some "other"); ("shop/store/2", None); ("shop/stock/b.ml", Some "n"); ("shop/store/3", Some "n"); ("shop/store/4", Some "n"); ("shop/stock/z", Some "n"); ("README", Some "n") ]
     = [ "fault line: 1 files of the module none were edited in place in the shared folder and never put: README. Nobody holds it.";
         "fault line: 1 files of the module stock were edited in place in the shared folder and never put: shop/stock/b.ml. Its holder Ada opens them as they stand: p8 open build-store <path>.";
@@ -93,15 +93,12 @@ let need_tests _ _ p =
         line "2 needs on shop/store/a.ml" "in the module store, where card build-store (Ada) works" "Bo, Cy" 30 ^ " Take it: p8 needs --take shop/store/a.ml --agent <you>";
         line "1 need on shop/store/own/c.ml" "inside the nested project shop/store/own, whose own board holds it" "Cy" 30 ^ " Take it: p8 needs --take shop/store/own/c.ml --agent <you>" ])
 
-let slow_tests _ _ p =
-  let verified secs = Printf.sprintf {|{"t":1,"kind":"verified","project":"shop","agent":"Ada","secs":%f}|} secs in
-  let lines events = Faults.lines (moment p [] events) no_folder [] in
-  check "FLAG-9 a trunk whose newest verification took more than testing.local_budget_secs is a line, and one that took less again is none"
-    (lines [ verified 10.; verified 120.4 ] = [ "fault line: verifying the trunk takes 120s of processor time, past the 90 of testing.local_budget_secs. Cut a card to make the tests faster." ]
-    && lines [ verified 120.; verified 90. ] = [] && lines [] = []);
+let fresh_tests _ _ p =
+  let verified = {|{"t":1,"kind":"verified","project":"shop","agent":"Ada","secs":120.4}|} in
+  check "FLAG-11 how long verifying the trunk took is no fault line" (Faults.lines (moment p [] [ verified ]) no_folder [] = []);
   check "FLAG-5 the folder is read again for a command and after an event that moves it, and for no other"
-    (Faults.fresh None && Faults.fresh (Some (event {|{"t":1,"kind":"put","project":"shop"}|})) && not (Faults.fresh (Some (event (verified 1.)))))
+    (Faults.fresh None && Faults.fresh (Some (event {|{"t":1,"kind":"put","project":"shop"}|})) && not (Faults.fresh (Some (event verified))))
 
 let () =
-  List.iter project [ folder_tests; in_place_tests; card_tests; need_tests; slow_tests ];
+  List.iter project [ folder_tests; in_place_tests; card_tests; need_tests; fresh_tests ];
   finish ()

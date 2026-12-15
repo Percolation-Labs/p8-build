@@ -86,16 +86,7 @@ let unclaimed (m : Moment.t) nested needs =
   in
   List.map line (grouped (fun (n : Needs.t) -> Option.value n.path ~default:"") waiting)
 
-(* It is the fault of no one commit, so it stays on the board until a card makes the tests faster. *)
-let slow (m : Moment.t) =
-  let budget = Settings.number m.project.config "testing.local_budget_secs" in
-  let newest = List.fold_left (fun last (e : Git.event) -> if e.kind = Git.Verified then Jx.float_opt e.json "secs" else last) None m.events in
-  match newest with
-  | Some secs when secs > float_of_int budget ->
-      [ sprintf "fault line: verifying the trunk takes %.0fs of processor time, past the %d of testing.local_budget_secs. Cut a card to make the tests faster." secs budget ]
-  | _ -> []
-
 let lines (m : Moment.t) (folder : Folder.t) needs =
   let by_id (a : Card_types.card) (b : Card_types.card) = compare a.id b.id in
   let m = { m with cards = List.sort by_id m.cards } in
-  in_place m folder @ List.filter_map (late m) m.cards @ idle m @ List.filter_map (over m) m.cards @ unclaimed m folder.nested needs @ slow m
+  in_place m folder @ List.filter_map (late m) m.cards @ idle m @ List.filter_map (over m) m.cards @ unclaimed m folder.nested needs

@@ -29,15 +29,15 @@ let settings_tests () =
   let setting key = List.find (fun (s : Settings.t) -> s.key = key) Settings.all in
   let set key json = match Schematic.config_of_string json with Ok c -> Settings.value c (setting key) | Error e -> Error e in
   check "CORE-40 every setting has a default it may take, and the words a person reads"
-    (List.length Settings.all = 12
+    (List.length Settings.all = 9
     && List.for_all (fun (s : Settings.t) -> Result.is_ok (Settings.value Schematic.no_config s) && s.means <> "" && s.enforced <> "") Settings.all);
   check "CORE-40 what the project set stands before the default"
-    (set "flow.agents" {|{"flow": {"agents": 3}}|} = Ok (`Int 3) && set "verify.mode" {|{"verify": {"mode": "lucky"}}|} = Ok (`String "lucky"));
+    (set "flow.agents" {|{"flow": {"agents": 3}}|} = Ok (`Int 3) && set "delivery.pull_requests" {|{"delivery": {"pull_requests": false}}|} = Ok (`Bool false));
   check "CORE-40 a value the setting may not take is refused with what it may be"
-    (set "verify.mode" {|{"verify": {"mode": "fast"}}|} = Error {|setting verify.mode is "fast". It must be "strict" or "surface" or "lucky".|}
+    (set "delivery.pull_requests" {|{"delivery": {"pull_requests": "yes"}}|} = Error {|setting delivery.pull_requests is "yes". It must be true or false.|}
     && List.for_all Result.is_error
          [ set "flow.agents" {|{"flow": {"agents": 0}}|}; set "flow.quiet_minutes" {|{"flow": {"quiet_minutes": "ten"}}|};
-           set "verify.commands" {|{"verify": {"commands": [" "]}}|}; set "quality.typed" {|{"quality": {"typed": 1}}|} ])
+           set "flow.card_minutes" {|{"flow": {"card_minutes": [" "]}}|}; set "quality.typed" {|{"quality": {"typed": 1}}|} ])
 
 let () =
   schematic_tests ();

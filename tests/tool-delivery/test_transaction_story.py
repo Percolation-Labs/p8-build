@@ -100,7 +100,7 @@ def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
     files = [".p8/config.json", ".p8/schematic.json"]  # TXN-11: one written by p8 set alone, one open while p8 cut writes it
     p8(a, "cut", "setup", "--module", "project", "--title", "Set up", "--surface", "project", "--agent", "Cy")
     p8(a, "claim", "setup", "--agent", "Cy")
-    p8(a, "set", "testing.local_budget_secs", "90"); p8(a, "set", "flow.agents", "5")
+    p8(a, "set", "flow.card_minutes", "20"); p8(a, "set", "flow.agents", "5")
     p8(a, "open", "setup", files[1], "--agent", "Cy")
     with open(scratch(a, "setup", files[1])) as f:
         mine = f.read().replace("draft, not signed off", "nearly")

@@ -13,7 +13,6 @@ from dataclasses import dataclass
 
 from p8lib.gitio import git, tree_of
 from p8lib.record import event, events
-from p8lib.settings import verify_mode
 from p8lib.delivery.verifying import verified
 from p8lib.delivery.overlap import met
 from p8lib.jurisdiction import schematic_at
@@ -78,7 +77,7 @@ def vouched(r: Replays, since: str, mine: str, trunk: str, me: str | None) -> No
         summary, secs = v.summary, v.secs
     print("the replayed content is verified: %s" % summary)
     for card in cards:
-        event("verified", agent="p8", card=card, commit=head[:8], tree=tree_of(head), secs=secs, summary=summary, mode=verify_mode())
+        event("verified", agent="p8", card=card, commit=head[:8], tree=tree_of(head), secs=secs, summary=summary, mode="surface")
 
 def recorded(later: list[str], made: list[str]) -> None:
     """Record each replayed commit that the record named as a commit of its card, as p8 commit records one, now that

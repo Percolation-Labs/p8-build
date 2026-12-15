@@ -5,7 +5,7 @@ Write a gating test only where there is risk, and at most six for one module.
 ## Where tests run
 
 - In your own workspace you run your own box's tests and nothing else.
-- Local verification is your job. `p8 verify` runs the schematic check and the project's tests on your machine. It must finish inside `testing.local_budget_secs`, one minute by default. `p8 pr` refuses work that was not verified.
+- Local verification is your job. `p8 verify` runs the schematic check and the tests the change owes on your machine. A test file may cost 20 seconds of processor. `p8 pr` refuses work that was not verified.
 - A break on the trunk that `p8 verify` would have caught is your failure, not a failed prediction of independence. The trunk build is there to find what could not be seen from one box.
 - Nothing runs on a pull request or a branch. The project's tests run on the agent's machine before a commit stands, and centrally in one place, the build of the trunk.
 - If that build breaks, `p8 find-break` names the commit, the card and the agent. Expect a postmortem, not a queue.
