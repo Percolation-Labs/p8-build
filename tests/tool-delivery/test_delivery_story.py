@@ -18,11 +18,9 @@ def test_settings_are_enforced(tmp_path):
     a = designed(tmp_path, origin=True)  # the first push creates main and is allowed
     assert "delivery.pull_requests = true" in p8(a, "settings")
     before = subprocess.run(["git", "ls-remote", "origin"], cwd=a, capture_output=True, text=True).stdout
-    refused = run(a, "pr", "pr/more", "--title", "ADR: more", "--body", str(tmp_path / "absent.md"))
-    assert refused.returncode != 0 and "bare pull request name" in refused.stderr
-    assert "Nothing was delivered" in refused.stderr  # refused before opening the body or looking for verified work
+    refused = run(a, "pr", "more", "--title", "more", "--body", str(tmp_path / "absent.md"))
+    assert refused.returncode != 0 and "starts with 'ADR: '" in refused.stderr  # refused before opening the body or looking for verified work
     assert subprocess.run(["git", "ls-remote", "origin"], cwd=a, capture_output=True, text=True).stdout == before
-    assert subprocess.run(["git", "show-ref", "--verify", "refs/heads/pr/pr/more"], cwd=a, capture_output=True).returncode != 0
     with open(os.path.join(a, "README.md"), "a") as f:
         f.write("more\n")
     git(a, "commit", "-q", "-am", "more")
@@ -44,7 +42,7 @@ def test_settings_are_enforced(tmp_path):
     assert "1 test files run: 1 passed in" in p8(a, "verify")  # store's test runs, the project's stood on the same content
     assert "0 test files run, 2 passed before on the same content, owed by project, store" in p8(a, "verify")
     out = p8(a, *pr, adr(tmp_path))
-    assert "delivery verified" in out and "0 test files run, 2 passed before on the same content" in out
+    assert "delivery verified" not in out  # what the trunk build runs on the delivered work is not run again
     ask = ("import sys; sys.path.insert(0, %r); from p8lib.delivery.surface import decide; "  # VFY-4: a commit owes its own modules, a delivery their users too; one test's pass never stands for another's
            "s = {'modules': [{'id': 'a', 'homes': ['a', 'tests/a']}, {'id': 'b', 'homes': ['b', 'tests/b']}, {'id': 'c', 'homes': ['c', 'tests/c']}], 'arrows': [['a', 'b'], ['b', 'a']]}; "
            "f = {'a/x.py': '1', 'b/y.py': '2', 'c/z.py': '5', 'tests/a/test_a.py': '3', 'tests/b/test_b.py': '4', 'tests/c/test_c.py': '6'}; w = {'tests/c/test_c.py': {'c', 'b'}}; "

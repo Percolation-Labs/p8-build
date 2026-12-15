@@ -8,7 +8,7 @@ commits, before anything moves. Once the trunk holds the replays, each is record
 """
 from __future__ import annotations
 
-import re, sys
+import sys
 from dataclasses import dataclass
 
 from p8lib.gitio import git, tree_of
@@ -16,50 +16,19 @@ from p8lib.record import event, events
 from p8lib.settings import verify_mode
 from p8lib.delivery.verifying import verified
 from p8lib.delivery.overlap import met
-from p8lib.delivery.resolving import failed_before, failing
 from p8lib.jurisdiction import schematic_at
 
 @dataclass(frozen=True)
 class Replays:
     """What a follow makes of the waiting commits. later are the ones it replays and made what each became, in order.
-    passed are the ones the trunk holds in another form, each with that form. settled says whether a disagreement was
-    settled on the way, so the result is not what the local work was verified as."""
+    settled says whether a disagreement was settled on the way, so the result is not what the local work was verified as."""
     later: list[str]
     made: list[str]
-    passed: list[tuple[str, str]]
     settled: bool
-
-@dataclass(frozen=True)
-class Marks:
-    """What names a commit however often it is made again: who wrote it, when and under which subject, its card, and
-    the clauses it brought."""
-    written: str
-    card: str
-    clauses: frozenset[str]
-
-def marks(which: list[str]) -> dict[str, Marks]:
-    """The marks of the commits that git log answers for these words, newest first."""
-    out: dict[str, Marks] = {}
-    for record in git("log", "--format=%H%x1f%ae %at %s%x1f%B%x1e", *which).stdout.split("\x1e")[:-1]:
-        sha, written, body = record.strip().split("\x1f")
-        cards = re.findall(r"^Card: (.+?)\s*$", body, re.M)
-        out[sha] = Marks(written, cards[-1] if cards else "", frozenset(re.findall(r"^Clause: (.+?)\s*$", body, re.M)))
-    return out
 
 def changed_by(commit: str) -> set[str]:
     """The files one commit changes."""
     return set(git("diff-tree", "-r", "--root", "--name-only", "--no-commit-id", commit).stdout.splitlines())
-
-def another_form(commit: str, since: str, trunk: str) -> str | None:
-    """The trunk's own form of a commit that was replayed, resolved and delivered from elsewhere, or None. It is for the
-    same card, and has the same author, time and subject or brings every clause this one brings. It changes every file
-    this one changes: a commit that changes one more holds work the trunk may lack, so it is never passed over."""
-    mine = marks(["--no-walk", commit])[commit]
-    for sha, m in marks([since + ".." + trunk]).items():
-        same = m.written == mine.written or (mine.clauses and mine.clauses <= m.clauses)
-        if same and m.card == mine.card and changed_by(commit) <= changed_by(sha):
-            return sha
-    return None
 
 def said(commit: str, key: str) -> str | None:
     """A trailer of a commit's message, such as Card or Agent. None when the commit has none."""
@@ -100,13 +69,12 @@ def vouched(r: Replays, since: str, mine: str, trunk: str, me: str | None) -> No
     if alone:
         summary, secs = alone, 0.0
     else:
-        failed_before(later, head, me)
         print("the follow replayed %d local commits on the trunk as new content; verifying it before the trunk moves" % len(made), flush=True)
         v = verified("p8", head, cards[-1] if cards else None, tier="delivery", since=since)
         if v.failure:
             print(v.detail)
-            sys.exit(v.failure + ". The replayed commits are not what was verified, so nothing was moved. "
-                     + failing(later, made, me))
+            sys.exit(v.failure + ". The replayed commits are not what was verified, so nothing was moved. Fix it with a commit, "
+                     "or in the resolution you made, then: p8 follow --agent %s" % (me or "<you>"))
         summary, secs = v.summary, v.secs
     print("the replayed content is verified: %s" % summary)
     for card in cards:
