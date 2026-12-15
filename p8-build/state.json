@@ -5,11 +5,10 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 commit",
-   "last_sign_minutes_ago": 85.6,
+   "last_sign_minutes_ago": 85.8,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
-   "minutes_in_hand": 112.0,
-   "minutes_left": null,
+   "minutes_in_hand": 112.1,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
    "of": 5,
@@ -20,18 +19,17 @@
    "surface": [
     "scenario"
    ],
-   "worked": 111.7
+   "worked": 111.9
   },
   {
    "agent": "Kit",
    "card": "eleven-settings-stay",
    "claimed": 1797292781.183,
    "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.2,
    "last_words": "it asked for .p8/contracts/language.md: Item 3 names skills/settings.md (testing.cap_per_surface) for the unit a test cap applies to. That setting is gone: the cap is a fixed 6 per module, said in skills/testing.md and skills/settings.md.",
    "machine": 1.1,
-   "minutes_in_hand": 13.7,
-   "minutes_left": null,
+   "minutes_in_hand": 13.8,
    "module": "schematic",
    "note": "58 files, +224 -483; 35 stories and the core tests pass on the trunk; putting and committing",
    "of": 4,
@@ -63,18 +61,17 @@
     "lease",
     "tool-cli"
    ],
-   "worked": 12.6
+   "worked": 12.8
   },
   {
    "agent": "Milo2",
    "card": "the-core-reads-the-shared-folder",
    "claimed": 1797291080.508,
    "doing": "waiting for what it was refused",
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.1,
    "last_words": "step 4 of 4, waiting on Kit's leases of four files, then put, commit, done",
    "machine": 0.0,
-   "minutes_in_hand": 42.0,
-   "minutes_left": null,
+   "minutes_in_hand": 42.2,
    "module": "watch",
    "note": "waiting on Kit's leases of four files, then put, commit, done",
    "of": 4,
@@ -92,13 +89,13 @@
     "tool-stories",
     "process"
    ],
-   "worked": 42.0
+   "worked": 42.2
   },
   {
    "agent": "Orla",
    "card": "the-core-says-who-is-working",
    "machine": 3.5,
-   "minutes_ago": 7.1,
+   "minutes_ago": 7.2,
    "minutes_in_hand": 36.6,
    "staffed": 0.1,
    "state": "finished",
@@ -107,36 +104,20 @@
  ],
  "faults": [
   "fault line: the trunk commit 3a8b476d carries Card: a-scenario-cuts-cards-and-counts-rework and the record holds no event of it, so it was made outside p8 commit or by one stopped before it was recorded. Its holder verifies it so the record holds it: p8 verify --agent Nim",
-  "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 111 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 112 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card eleven-settings-stay has been in the hands of Kit for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-core-reads-the-shared-folder has been in the hands of Milo2 for 42 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 88 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 1 need on .p8/rules.json, in the module process, where card eleven-settings-stay (Kit) works, unclaimed for 3282 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 5 needs on .p8/schematic.json, in the module process, where card eleven-settings-stay (Kit) works, unclaimed for 3188 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 2 needs on .p8/schematic.json, in the module process, where card eleven-settings-stay (Kit) works, unclaimed for 3188 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1592 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, where card eleven-settings-stay (Kit) works, unclaimed for 1681 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
-  "fault line: 1 need on core/src/watch/watch.ml, in the module watch, where card eleven-settings-stay (Kit) works, unclaimed for 229 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
-  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card eleven-settings-stay (Kit) works, unclaimed for 1402 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, where card eleven-settings-stay (Kit) works, unclaimed for 1804 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, where card eleven-settings-stay (Kit) works, unclaimed for 1564 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card eleven-settings-stay (Kit) works, unclaimed for 3195 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card eleven-settings-stay (Kit) works, unclaimed for 1838 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, where card eleven-settings-stay (Kit) works, unclaimed for 1651 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
+  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card eleven-settings-stay (Kit) works, unclaimed for 1403 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card eleven-settings-stay (Kit) works, unclaimed for 256 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card eleven-settings-stay (Kit) works, unclaimed for 1804 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/waits.py, in the module tool-claim, where card eleven-settings-stay (Kit) works, unclaimed for 30 minutes, past the 10 of flow.card_minutes. Asked by Orla. Take it: p8 take tools/p8lib/claim/waits.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, where card eleven-settings-stay (Kit) works, unclaimed for 260 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card eleven-settings-stay (Kit) works, unclaimed for 1664 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card eleven-settings-stay (Kit) works, unclaimed for 1738 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/verifying.py, in the module tool-delivery, where card eleven-settings-stay (Kit) works, unclaimed for 75 minutes, past the 10 of flow.card_minutes. Asked by Remy. Take it: p8 take tools/p8lib/delivery/verifying.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, where card eleven-settings-stay (Kit) works, unclaimed for 30 minutes, past the 10 of flow.card_minutes. Asked by Orla. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 1826 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, where card eleven-settings-stay (Kit) works, unclaimed for 1533 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1850 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card eleven-settings-stay (Kit) works, unclaimed for 1738 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 32,
-  "oldest_minutes": 3282.6
+  "count": 10,
+  "oldest_minutes": 3188.4
  },
  "open_cards": [],
  "open_unheld": [],
@@ -150,7 +131,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2069.6,
+   "last_sign_minutes_ago": 2069.8,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -161,7 +142,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1850.9,
+   "last_sign_minutes_ago": 1851.0,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -174,7 +155,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2093.8,
+   "last_sign_minutes_ago": 2094.0,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -187,7 +168,7 @@
    "cards": [
     "eleven-settings-stay"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.2,
    "reason": "its need on .p8/contracts/language.md is unanswered",
    "role": null,
    "started": null,
@@ -200,7 +181,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 2086.2,
+   "last_sign_minutes_ago": 2086.4,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -213,7 +194,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2120.3,
+   "last_sign_minutes_ago": 2120.5,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -226,7 +207,7 @@
    "cards": [
     "the-core-reads-the-shared-folder"
    ],
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -239,7 +220,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1921.3,
+   "last_sign_minutes_ago": 1921.5,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -250,7 +231,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1335.9,
+   "last_sign_minutes_ago": 1336.1,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -263,7 +244,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 85.6,
+   "last_sign_minutes_ago": 85.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -276,7 +257,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1840.1,
+   "last_sign_minutes_ago": 1840.2,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -289,7 +270,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1862.8,
+   "last_sign_minutes_ago": 1862.9,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -302,7 +283,7 @@
    "cards": [
     "the-core-says-who-is-working"
    ],
-   "last_sign_minutes_ago": 2.2,
+   "last_sign_minutes_ago": 2.4,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -315,7 +296,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2096.4,
+   "last_sign_minutes_ago": 2096.6,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -328,7 +309,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1688.2,
+   "last_sign_minutes_ago": 1688.3,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -341,7 +322,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2055.4,
+   "last_sign_minutes_ago": 2055.5,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -352,7 +333,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1580.9,
+   "last_sign_minutes_ago": 1581.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -365,7 +346,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2045.1,
+   "last_sign_minutes_ago": 2045.3,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -376,7 +357,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1860.2,
+   "last_sign_minutes_ago": 1860.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -389,7 +370,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 4.7,
+   "last_sign_minutes_ago": 4.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -400,7 +381,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1716.9,
+   "last_sign_minutes_ago": 1717.1,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -413,7 +394,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 2020.6,
+   "last_sign_minutes_ago": 2020.8,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -426,7 +407,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 2031.3,
+   "last_sign_minutes_ago": 2031.5,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -439,7 +420,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 2012.7,
+   "last_sign_minutes_ago": 2012.9,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -460,6 +441,6 @@
   "Milo2",
   "Toby"
  ],
- "written": 1797293601.0,
- "written_at": "2026-12-15 00:13:20 UTC"
+ "written": 1797293610.8,
+ "written_at": "2026-12-15 00:13:30 UTC"
 }
