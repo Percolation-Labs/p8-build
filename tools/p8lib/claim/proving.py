@@ -1,19 +1,15 @@
-"""What proves a card's work before it closes: its module's tests, or the verification the trunk already has."""
+"""Where a module's tests are, and a run of them in the folder, for p8 test. p8b done finds them the same way."""
 from __future__ import annotations
 
 import subprocess, sys, time
 from typing import Callable
 
-from p8lib.gitio import ROOT, commit_at, git, schematic, tree_of
-from p8lib.record import events
-from p8lib.check import core_says
-from p8lib.clauses import clauses
-from p8lib.delivery.verifying import standing, tested
+from p8lib.gitio import ROOT, schematic
 
 ALL = ["tests"]                  # what judges a module with no tests of its own
 
 def tests_of(module: str, there: Callable[[str], bool]) -> list[str]:
-    """The folders that hold a module's tests, for p8 test and p8 done alike: the homes the schematic gives it under
+    """The folders that hold a module's tests, for p8 test, as p8b done finds them: the homes the schematic gives it under
     tests/ that are there, or all the tests when it has none. A schematic with no homes has them in tests/<module>."""
     found = next((m for m in schematic()["modules"] if m["id"] == module), None)
     if found is None:
@@ -26,32 +22,3 @@ def run_tests(targets: list[str], where: str = ROOT) -> tuple[int, float, str]:
     t0 = time.time()
     r = subprocess.run([sys.executable, "-B", "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", *targets], cwd=where, capture_output=True, text=True)
     return r.returncode, round(time.time() - t0, 2), (r.stdout + r.stderr)
-
-def verified_already(module: str) -> str | None:
-    """What already settles a module's tests on the trunk as it stands, so p8 done does not run them again. A module
-    with tests of its own is settled when each of them passed here on exactly the content it would run on now. One
-    with none is judged by what p8 commit verified on the same tree: the tests the change owed. A run that skipped a
-    test settles nothing."""
-    if tests_of(module, lambda home: bool(git("ls-tree", "HEAD", home).stdout.strip())) != ALL:
-        return standing(module)
-    tree = tree_of(commit_at("HEAD"))
-    last = next((e for e in reversed(events()) if e["kind"] == "verified" and e.get("tree") == tree), {})
-    said = last.get("summary", "")
-    return said if last and "skipped" not in said else None
-
-def say_untested(card: str) -> None:
-    """Name the clauses a card's commits added that no test names. It is information: a builder finds rules worth
-    keeping where the cap leaves no room for a test, and whoever reads this knows what nothing guards yet."""
-    added = {i for i, c in clauses()[0].items() if c["card"] == card}
-    told = core_says(["clauses"], or_installed=True) if added else None
-    bare = [l.split()[0] for l in (told.stdout if told else "").splitlines() if l.endswith("  [no test names it]") and l.split()[0] in added]
-    if bare:
-        print("no test names %d of the clauses this card added: %s. The card is done all the same. A test that names one in "
-              "its docstring guards it." % (len(bare), ", ".join(bare)))
-
-def committed_tests(module: str) -> tuple[int, float, str]:
-    """Run a module's contract tests on the committed work, as p8 commit judges it: p8b verify of the last commit, in
-    a clean copy with the p8b built from that commit's core, so no unfinished file of the shared folder takes part. A
-    module with no tests of its own is judged by all of them."""
-    v = tested(tests_of(module, lambda home: bool(git("ls-tree", "HEAD", home).stdout.strip())))
-    return (1 if v.failure else 0), v.secs, (v.detail + "\n" + v.failure if v.failure else v.summary)

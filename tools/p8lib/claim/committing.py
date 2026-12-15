@@ -1,4 +1,5 @@
-"""The commit: p8b commit makes the files a card put beside the trunk, verifies them, records them and only then moves the trunk."""
+"""The commit and the close: p8b commit makes the files a card put beside the trunk, verifies them, records them and only
+then moves the trunk; p8b done closes the card on that work."""
 from __future__ import annotations
 
 import os, sys, time
@@ -17,6 +18,18 @@ def cmd_commit(a: Args) -> None:
     words = (["commit", a.card, "--agent", a.agent, "-m", a.message, "--tool", os.path.dirname(os.path.dirname(RUNNING)), "--entry", ENTRY]
              + ["--clauses", a.clauses] * bool(a.clauses) + ["--no-verify"] * (not a.verify) + ["--leave-unowned"] * bool(a.leave_unowned)
              + ["--no-cheap"] * (not tool_is_committed()) + ["--worked", seen] * bool(seen))
+    answered(words)
+
+def cmd_done(a: Args) -> None:
+    """Close a card, as p8b done: only when a commit carries its Card line, unless the schematic marks the card
+    no_commit with the reason, when the record holds a verification of the card at or after its last commit on the
+    trunk, and when its contract tests passed on the committed work, none skipped. What already settles them is not
+    run again."""
+    seen = worked(time.time())
+    answered(["done", a.card, "--agent", a.agent, "--tool", os.path.dirname(os.path.dirname(RUNNING)), "--entry", ENTRY] + ["--worked", seen] * bool(seen))
+
+def answered(words: list[str]) -> None:
+    """Have p8b answer, and end as it did. Where no p8b here knows the words, the installed release does the command."""
     r = core_says(words)  # the tool in the folder judges nobody's commit when it is itself uncommitted work
     if r is None:
         installed_answers(sys.argv[1:])

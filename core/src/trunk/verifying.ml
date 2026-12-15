@@ -173,18 +173,22 @@ let verified r a =
       if v.failure = None then Surface.remember r plan v.summary;
       v
 
-(* The verdict on one commit as the core's commit and follow ask it: the tool in [tool] judges where the copy holds
-   none of its own, with the python3 found on PATH. *)
-let of_tool ~tool ~root ?since tier head =
+(* As the core's commit, follow and done ask: [tool] judges where the copy holds no tool, with python3 from PATH. *)
+let asked_of ~tool ~root (r : Surface.repo) head =
+  let tools = try Unix.realpath (Filename.concat tool "tools") with Unix.Unix_error _ -> Filename.concat tool "tools" in
+  let copy = String.starts_with ~prefix:(Filename.concat r.p8dir "tool/") tools in  (* a copy of the trunk's tool stands for tools/ *)
+  let own = if copy then Some "tools" else if String.starts_with ~prefix:(r.top ^ "/") tools then Some (String.sub tools (String.length r.top + 1) (String.length tools - String.length r.top - 1)) else None in
+  let entry = Option.bind own (fun o -> let p = o ^ "/p8.py" in if String.starts_with ~prefix:r.prefix p then Some (String.sub p (String.length r.prefix) (String.length p - String.length r.prefix)) else None) in
+  let python = List.find_opt (fun d -> Sys.file_exists (Filename.concat d "python3")) (String.split_on_char ':' (Option.value (Sys.getenv_opt "PATH") ~default:"")) in
+  { project = root; head; tools; own; python = Option.fold ~none:"python3" ~some:(fun d -> Filename.concat d "python3") python; entry; tier = Surface.Commit; since = None; standing = None; given = None }
+
+let of_tool ~tool ~root ?since ?tests tier head =
   match repo root with
   | Error e -> verdict (Some ("p8: " ^ e))
-  | Ok r ->
-      let tools = try Unix.realpath (Filename.concat tool "tools") with Unix.Unix_error _ -> Filename.concat tool "tools" in
-      let copy = String.starts_with ~prefix:(Filename.concat r.p8dir "tool/") tools in  (* a copy of the trunk's tool stands for tools/ *)
-      let own = if copy then Some "tools" else if String.starts_with ~prefix:(r.top ^ "/") tools then Some (String.sub tools (String.length r.top + 1) (String.length tools - String.length r.top - 1)) else None in
-      let entry = Option.bind own (fun o -> let p = o ^ "/p8.py" in if String.starts_with ~prefix:r.prefix p then Some (String.sub p (String.length r.prefix) (String.length p - String.length r.prefix)) else None) in
-      let python = List.find_opt (fun d -> Sys.file_exists (Filename.concat d "python3")) (String.split_on_char ':' (Option.value (Sys.getenv_opt "PATH") ~default:"")) in
-      verified r { project = root; head; tools; own; python = Option.fold ~none:"python3" ~some:(fun d -> Filename.concat d "python3") python; entry; tier; since; standing = None; given = None }
+  | Ok r -> verified r { (asked_of ~tool ~root r head) with tier; since; given = tests }
+
+let standing_of ~tool ~root m =
+  match repo root with Error _ -> None | Ok r -> Surface.standing r ?entry:(asked_of ~tool ~root r "HEAD").entry m "HEAD"
 
 let usage = ("verify", "verify COMMIT --tools DIR [--own REL] [--python PY] [--entry PATH] [--delivery [--since BASE]] [--tests A,B] [--standing MODULE]: check and test a commit in a clean copy of exactly itself, judged by its own tool, running the tests its surface owes, or those given; the verdict is the last line, as JSON. Exit 0 verified, 1 not, 2 words")
 

@@ -10,7 +10,11 @@ val keep : Project.t -> string -> (string * entry) list -> unit
 val hashes : string -> string list -> (string * string option) list
 val written : Project.t -> (string * string) list
 val copy_in : Project.t -> string -> string -> unit
-val clear : Project.t -> string -> string list -> unit
-(** Out of the scratch space: a copy the trunk holds goes, any other moves to [<card>.dropped] and is named. [TXN-22] *)
+val clear : ?bases:(string * string option) list -> Project.t -> string -> string list -> unit
+(** Out of the scratch space: a copy the trunk holds goes, and so does one still as it was opened from [bases] that
+    an earlier commit holds; any other moves to [<card>.dropped] and is named. [TXN-22] *)
+
+val release : Project.t -> string -> string list
+(** Give up everything a card has open: its copies as {!clear} takes them, its empty folders and its list. The paths it had open. *)
 
 val fresh_dir : string -> string -> string

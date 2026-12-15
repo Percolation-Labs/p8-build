@@ -57,15 +57,35 @@ let set_aside home path =
   in
   if lexists full then next 1 else None
 
-let clear (p : Project.t) card paths =
+let clear ?(bases = []) (p : Project.t) card paths =
   let home = space p card in
   let plain = List.filter (fun f -> let full = Filename.concat home f in not (String.contains f '\n') && not (lexists full && (Unix.lstat full).st_kind = Unix.S_LNK)) paths in
   let tree = String.split_on_char '\000' (if plain = [] then "" else Result.value (run p.root [ "ls-tree"; "-r"; "-z"; "HEAD" ]) ~default:"") in
   let trunk = List.filter_map (fun l -> match String.index_opt l '\t' with Some i -> Some (String.sub l (i + 1) (String.length l - i - 1), List.nth (String.split_on_char ' ' (String.sub l 0 i)) 2) | None -> None) tree in
   let now = hashes home plain in
-  let held f = match List.assoc_opt f now with Some (Some h) -> Some h = List.assoc_opt f trunk | _ -> false in
+  let once f blob = Result.value (run p.root [ "log"; "-1"; "--format=%h"; "--find-object=" ^ blob; "HEAD"; "--"; f ]) ~default:"" <> "" in
+  let held f = match List.assoc_opt f now with
+    | Some (Some h) -> Some h = List.assoc_opt f trunk || (Some (Some h) = List.assoc_opt f bases && once f h)
+    | _ -> false in
   let moved = List.filter_map (fun f -> if held f then (Unix.unlink (Filename.concat home f); None) else Option.map (fun a -> (f, a)) (set_aside home f)) paths in
   if moved <> [] then begin
     printf "kept: %d files in the scratch space of %s hold what the trunk does not, so they were moved and not deleted:\n" (List.length moved) card;
     List.iter (fun (f, a) -> printf "  %s, now at %s\n" f a) moved
   end
+
+(* Every file under a folder, a link to a folder among them, by its path in the folder. *)
+let rec files_in home rel =
+  let here = Filename.concat home rel in
+  List.concat_map (fun n ->
+      let r = if rel = "" then n else Filename.concat rel n in
+      let full = Filename.concat home r in
+      if (Unix.lstat full).st_kind = Unix.S_DIR then files_in home r else [ r ])
+    (List.sort compare (Array.to_list (try Sys.readdir here with Sys_error _ -> [||])))
+
+let release p card =
+  let book = read p card and home = space p card in
+  clear ~bases:(List.map (fun (f, e) -> (f, e.base)) book) p card (List.sort compare (files_in home ""));
+  let rec prune d = List.iter (fun n -> let f = Filename.concat d n in if (Unix.lstat f).st_kind = Unix.S_DIR then prune f) (try Array.to_list (Sys.readdir d) with Sys_error _ -> []); (try Unix.rmdir d with Unix.Unix_error _ -> ()) in
+  prune home;
+  if Sys.file_exists (home ^ ".json") then Sys.remove (home ^ ".json");
+  List.sort compare (List.map fst book)
