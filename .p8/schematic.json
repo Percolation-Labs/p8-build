@@ -1788,12 +1788,15 @@
    "accept": "state.json is written by the core, byte for byte as the Python wrote it, and 0.0.18 to 0.0.21 read it; p8 status is the core's; tools/p8lib/export/state.py is gone"
   },
   {
-   "id": "statement-60-cites-the-cap",
-   "module": "contracts",
-   "title": "statement 60 of the philosophy cites the clause that holds the board's cap",
+   "id": "wait-asks-the-rule-open-is-decided-by",
+   "module": "tool-claim",
+   "title": "p8 wait reads who holds a file by the rule p8 open is decided by, and says it cannot know with no core (#174)",
    "surface": [
-    "contracts"
-   ]
+    "tool-claim",
+    "cli",
+    "tool-stories"
+   ],
+   "accept": "A holder at work in its scratch space is held for p8 wait as for p8 open, a wait with no p8b never says free, and the story fails without each change"
   }
  ]
 }
