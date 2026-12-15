@@ -1,6 +1,9 @@
 {
  "accept": "record.kept, events_in, shape and the events cache are gone; events() asks p8b hear --json; the same events, in the same order",
  "contract": [],
+ "extended": [
+  "tool-heliograph"
+ ],
  "files": [
   "core/src/cli/telling.ml",
   "tests/tool-heliograph/test_say_story.py",
@@ -16,7 +19,8 @@
   "tool-record",
   "cli",
   "tool-stories",
-  "process"
+  "process",
+  "tool-heliograph"
  ],
  "title": "The tool reads the record through p8b hear --json, and its own event cache goes"
 }
