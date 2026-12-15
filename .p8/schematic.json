@@ -667,6 +667,10 @@
   ],
   [
    "tool",
+   "tool-gitio"
+  ],
+  [
+   "tool",
    "tool-delivery"
   ],
   [
@@ -1040,6 +1044,11 @@
    "about": "set: nothing is fetched from or pushed to origin"
   },
   {
+   "id": "env P8_PACKS",
+   "owner": "pack",
+   "about": "the folder that holds the language packs, when they are not beside p8b"
+  },
+  {
    "id": "env P8_NO_RECORD",
    "owner": "tool-delivery",
    "about": "set: a check writes nothing to the board. No check of this version does; a clean copy of an older commit is judged by a tool that did"
@@ -1155,6 +1164,16 @@
    "from": "cli",
    "to": "file schematic.json",
    "does": "read"
+  },
+  {
+   "from": "cli",
+   "to": "file config.json",
+   "does": "write"
+  },
+  {
+   "from": "tool",
+   "to": "command p8b",
+   "does": "run"
   },
   {
    "from": "cli",
@@ -1723,6 +1742,11 @@
   },
   {
    "from": "tool",
+   "to": "env P8_PACKS",
+   "does": "write"
+  },
+  {
+   "from": "tool",
    "to": "env P8_OFFLINE",
    "does": "write"
   },
@@ -1755,6 +1779,16 @@
    "from": "cli",
    "to": "file schematic.json",
    "does": "read"
+  },
+  {
+   "from": "cli",
+   "to": "file config.json",
+   "does": "write"
+  },
+  {
+   "from": "tool",
+   "to": "command p8b",
+   "does": "run"
   },
   {
    "from": "tool-check",

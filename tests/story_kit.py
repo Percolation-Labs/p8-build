@@ -36,7 +36,7 @@ def stale(name: str) -> bool:
     """Whether a module of the tool must be imported again for the next run: every module that finds the project as
     it is imported, or imports one that does. The generated types under p8lib.types import nothing of the tool and
     hold no state, so a run is the same with them kept, and creating their dataclasses again was a third of a run."""
-    if name.split(".")[0] not in ("p8lib", "p8_init"):
+    if name.split(".")[0] not in ("p8lib",):
         return False
     return name not in KEPT or any(stale(m) for m in tool_imports(sys.modules[name]))
 
@@ -46,7 +46,7 @@ def tool_imports(module: object) -> set[str]:
     submodules are its children, not what it imports."""
     me = getattr(module, "__name__", "")
     found = {getattr(v, "__name__", "") if inspect.ismodule(v) else getattr(v, "__module__", "") for v in vars(module).values()}
-    return {m for m in found if isinstance(m, str) and m.split(".")[0] in ("p8lib", "p8_init") and m in sys.modules
+    return {m for m in found if isinstance(m, str) and m.split(".")[0] in ("p8lib",) and m in sys.modules
             and m != me and not m.startswith(me + ".")}
 
 

@@ -50,7 +50,7 @@ Every response may carry `seconds`, the time the pack spent. The core measures t
 Request: may be empty. Response:
 
 ```json
-{"ok": true, "pack": "python", "protocol": 1, "verbs": ["describe", "facts", "test"]}
+{"ok": true, "pack": "python", "protocol": 1, "verbs": ["describe", "facts", "test", "found", "faces"]}
 ```
 
 The core does not call `describe` in v0. It is there for a person to run.
@@ -100,6 +100,24 @@ Run the project's gating tests.
 ```
 
 `failures` holds test ids. `tail` holds the last lines of the runner's output when something failed, for a person to read.
+
+### found
+
+The files a project starts with in this language, for `p8 init`. The request adds `new`, the project's name when the project is new and empty when modules are added to one, and `modules`, each a pair of a module and its clause prefix.
+
+```json
+{"ok": true, "files": {"demo/store/interface.py": "..."}, "missing": []}
+```
+
+`files` maps each path to its text; init writes only those not there yet. `missing` holds a line for each thing the first build would lack, such as a test runner, said when the project is new.
+
+### faces
+
+The operations each module's interface declares, for the founding's acceptance screen. The request adds `modules`.
+
+```json
+{"ok": true, "faces": {"store": ["shelf(n: int) -> list[str]"]}}
+```
 
 ## Where this is going
 
