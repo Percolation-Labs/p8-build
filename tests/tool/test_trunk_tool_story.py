@@ -7,6 +7,7 @@ from story_kit import ENV, P8, designed, git, p8, put, schematic
 HOME = os.path.dirname(os.path.dirname(P8))
 BROKEN = "def half_a_put(\n"
 GITIO = "tools/p8lib/gitio/__init__.py"
+BARE = os.pathsep.join(d for d in os.environ["PATH"].split(os.pathsep) if not any(os.path.exists(os.path.join(d, p)) for p in ("p8", "p8b")))  # no p8 of this machine
 Ran = subprocess.CompletedProcess
 
 
@@ -53,11 +54,12 @@ def finds_its_core(a: str) -> None:
     with open(shared, "wb") as f:
         f.write(b"\x7fELF for another machine")
     os.chmod(shared, 0o755)
-    alone = launched(a, "who", GITIO, P8_HANDED_ON="1")  # as if no release of p8 were installed here
+    none = {"PATH": BARE, "HOME": os.path.dirname(a)}  # no release of p8 installed here, which would answer who itself
+    alone = launched(a, "who", GITIO, **none)
     assert alone.returncode == 1 and alone.stdout == "" and "dune build --root core" in alone.stderr
     mine = [b for b in (os.path.join(HOME, "core", "bin", "p8b"), os.path.join(HOME, "core", "_build", "install", "default", "bin", "p8b")) if os.path.isfile(b)]
     shutil.copy2(mine[0], kept)
-    asked = launched(a, "who", GITIO)
+    asked = launched(a, "who", GITIO, **none)
     assert "nobody has it open" in asked.stdout, asked.stdout + asked.stderr
 
 
