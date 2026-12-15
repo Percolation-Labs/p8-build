@@ -1,0 +1,17 @@
+{
+ "accept": "tools/p8lib/export holds no export-board and no landed.py, and every story that read it reads p8 status --json or the record",
+ "id": "export-board-goes",
+ "module": "tool-export",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "tool-export",
+  "tool-cli",
+  "tool-stories",
+  "tool-claim",
+  "tool-heliograph",
+  "ci",
+  "process"
+ ],
+ "title": "p8 export-board goes, with the Python that drew the board for an interface"
+}
