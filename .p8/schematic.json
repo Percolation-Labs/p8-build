@@ -1809,6 +1809,15 @@
     "process"
    ],
    "accept": "tools/p8lib/export holds no export-board and no landed.py, and every story that read it reads p8 status --json or the record"
+  },
+  {
+   "id": "the-trunk-story-asks-no-installed-release",
+   "module": "tool",
+   "title": "The trunk tool story finds its core with no release installed",
+   "surface": [
+    "tool"
+   ],
+   "accept": "test_trunk_tool_story passes with a p8b installed on the PATH, and fails as before when the copy finds no core of its own."
   }
  ]
 }
