@@ -43,33 +43,6 @@
    "worked": 4.5
   },
   {
-   "agent": "Remy",
-   "card": "the-tool-reads-events-from-the-core",
-   "claimed": 1797299070.137,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": null,
-   "machine": 0.6,
-   "minutes_in_hand": 7.3,
-   "module": "tool-record",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.1,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "tool-record",
-    "cli",
-    "tool-stories",
-    "process",
-    "tool-heliograph",
-    "tool",
-    "tool-export"
-   ],
-   "worked": 6.7
-  },
-  {
    "agent": "Orla",
    "card": "an-old-release-answers-a-merged-command",
    "machine": 0.4,
@@ -78,6 +51,16 @@
    "staffed": 0.0,
    "state": "finished",
    "worked": 0.5
+  },
+  {
+   "agent": "Remy",
+   "card": "the-tool-reads-events-from-the-core",
+   "machine": 0.6,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 7.3,
+   "staffed": 0.1,
+   "state": "finished",
+   "worked": 6.7
   },
   {
    "agent": "Toby",
@@ -116,7 +99,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2168.0,
+   "last_sign_minutes_ago": 2168.1,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -294,11 +277,11 @@
    "cards": [
     "the-tool-reads-events-from-the-core"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Rho",
@@ -424,9 +407,8 @@
  },
  "working": [
   "Milo2",
-  "Remy",
   "Toby"
  ],
- "written": 1797299506.4,
+ "written": 1797299506.8,
  "written_at": "2026-12-15 01:51:46 UTC"
 }
