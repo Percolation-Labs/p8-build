@@ -1,5 +1,21 @@
 {
  "accept": "p8 verify, p8 commit and p8 follow ask p8b verify; old and new verdicts agree on copies of the repository at several moments, with a planted failing test and a planted skipped one",
+ "contract": [],
+ "files": [
+  "core/src/cli/cli.ml",
+  "core/src/trunk/surface.ml",
+  "core/src/trunk/surface.mli",
+  "core/src/trunk/verifying.ml",
+  "core/src/trunk/verifying.mli",
+  "core/test/trunk/test_trunk.ml",
+  "tests/tool-delivery/test_delivery_story.py",
+  "tools/p8lib/claim/proving.py",
+  "tools/p8lib/delivery/__init__.py",
+  "tools/p8lib/delivery/overlap.py",
+  "tools/p8lib/delivery/stories.py",
+  "tools/p8lib/delivery/surface.py",
+  "tools/p8lib/delivery/verifying.py"
+ ],
  "id": "verification-in-the-core",
  "module": "trunk",
  "owner": "Remy",
