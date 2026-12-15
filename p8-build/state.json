@@ -24,31 +24,18 @@
   {
    "agent": "docs-guide",
    "card": "git-first-workflow",
-   "claimed": 1797354941.649,
-   "doing": "p8 open",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": null,
    "machine": 0.0,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 0.8,
-   "module": "contracts",
-   "note": "",
-   "of": 0,
-   "reason": null,
    "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "contracts",
-    "skills",
-    "process"
-   ],
+   "state": "finished",
    "worked": 0.8
   }
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 1135 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, where card git-first-workflow (docs-guide) works, unclaimed for 1111 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/schematic.json, in the module process, where card git-first-workflow (docs-guide) works, unclaimed for 4211 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 1111 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 4211 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 2615 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 2704 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 2425 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
@@ -321,7 +308,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 3054.4,
+   "last_sign_minutes_ago": 3054.5,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -347,11 +334,11 @@
    "cards": [
     "git-first-workflow"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   }
  ],
  "serves": 10,
@@ -364,9 +351,7 @@
   "commit": "6c44d2653cba18925e8db94dade44a6ddc42da36",
   "subject": "contracts: P8 extends Git wherever Git provides the capability"
  },
- "working": [
-  "docs-guide"
- ],
- "written": 1797354989.4,
+ "working": [],
+ "written": 1797354989.6,
  "written_at": "2026-12-15 17:16:29 UTC"
 }
