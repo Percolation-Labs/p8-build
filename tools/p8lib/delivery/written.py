@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json, os, sys
-from typing import Callable
 
 from p8lib.gitio import P8DIR, ROOT
 from p8lib.settings import PUT
@@ -19,10 +18,6 @@ def written() -> dict[str, str]:
     with open(WRITTEN) as f:
         found: dict[str, str] = json.load(f)
     return found
-
-def by_command(ours: dict[str, str], path: str, now: str | None) -> bool:
-    """Whether the shared file is what a command of the tool last wrote there."""
-    return now is not None and ours.get(path) == now
 
 def note(found: dict[str, str | None]) -> None:
     """Write down what a command just put in the shared folder, whole or not at all. The folder is held meanwhile."""
@@ -69,28 +64,3 @@ def put_file(path: str, data: bytes) -> None:
     put_files({path: data})
 
 PUT.append(put_file)  # the one way a file written by a command reaches the shared folder [TXN-1]
-
-def put_change(path: str, change: Callable[[str], str]) -> None:
-    """Make one change in a shared file and the same change in every copy a card has open, while the caller holds the
-    folder. What was finished stays finished, and what was edited in place stays so. An unfinished edit keeps its own
-    lines and takes the change in, so its put is not refused for a file that moved under it. A copy that does not
-    read in the middle of its edit is left as it is."""
-    was = hashes([path])[path]
-    with open(os.path.join(ROOT, path)) as f:
-        land([Arrival(path, change(f.read()).encode())])
-    now = hashes([path])[path]
-    if by_command(written(), path, was):
-        note({path: now})
-    for cid, book in open_books([path]).items():
-        copy = os.path.join(space(cid), path)
-        if book[path].base != was or not os.path.isfile(copy):
-            continue
-        with open(copy) as f:
-            text = f.read()
-        try:
-            text = change(text)
-        except ValueError:
-            continue
-        with open(copy, "w") as f:
-            f.write(text)
-        keep(cid, {**book, path: Open(now, now if book[path].put else None)})

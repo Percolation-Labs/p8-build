@@ -9,7 +9,6 @@ from p8lib.check import core_says
 from p8lib.record import Card, Unchanged, all_cards, card_path, read_card, record
 from p8lib.sync import sync
 from p8lib.jurisdiction import module_of_path, owner_of
-from p8lib.claim.cutting import draw
 from p8lib.claim.waits import Need, installed_answers, needs_now, passed_on
 
 Taken = dict[str, dict[str, Json]]   # the needs taken on one path: the key of each need, with who took it, for which card and when, and how it was closed
@@ -151,6 +150,12 @@ def requested(a: Args) -> list[Need]:
     return [n for n in needs_now() if n.path == a.path and (not a.need or n.id == a.need)]
 
 
+def draw(card: Card, agent: str) -> None:
+    """Draw a card the take opened in the schematic, with its commit, as p8b cut draws one."""
+    r = core_says(["draw", card["id"], "--module", card["module"], "--title", card["title"], "--surface", ",".join(card["surface"]), "--agent", agent])
+    if r is None or r.returncode:
+        sys.exit(r.stderr.strip() if r else "p8: no p8b that draws came with this tool, so the card is on the board and not drawn")
+
 def take(a: Args) -> None:
     """Take the needs on a file, or one need by --need <id> without a path, including a need posted only as words.
     Supplying both a path and an id must name the same need. The first take to reach the board holds it and any
@@ -169,7 +174,7 @@ def take(a: Args) -> None:
             if not held_by_me(a, free):
                 lost(a, requested(a))
             if opened:  # the card is drawn as a cut draws it, so the schematic and the board agree
-                draw({k: opened[k] for k in ("id", "module", "title", "surface")}, None, a.agent)
+                draw(opened, a.agent)
             report(a, free, cid, opened)
             return
         time.sleep(0.05)

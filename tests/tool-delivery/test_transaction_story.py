@@ -8,9 +8,9 @@ BUILD = '"""%s."""\n\n\ndef build() -> object:\n    """The %s."""\n    return ob
 
 
 SILENT = ("import sys, time; sys.path.insert(0, %r); then = time.time() - 150; time.time = lambda: then\n"
-          "from p8lib.gitio import Args; from p8lib.record import read_card; from p8lib.claim.holding import take; from p8lib.sync import sync\n"
+          "from p8lib.gitio import Args; from p8lib.record import read_card, write_card; from p8lib.sync import sync\n"
           "sha, c = read_card('store'); c['owner'], c['status'], c['files'] = 'Ada', 'doing', ['demo/store/_impl/words.py']\n"
-          "take(Args(card='store', agent='Ada'), c, sha, 'claim', c['surface']); sync()"
+          "write_card('store', c, sha, 'claim', agent='Ada'); sync()"
           % os.path.dirname(P8))  # Ada claims store with a file open two and a half minutes ago, then says nothing
 
 DATED = ("import sys; sys.path.insert(0, %r); from p8lib.check import core_says\n"
