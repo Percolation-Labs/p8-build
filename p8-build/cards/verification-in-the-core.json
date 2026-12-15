@@ -3,7 +3,6 @@
  "contract": [],
  "files": [
   ".p8/schematic.json",
-  "core/src/cli/cli.ml",
   "core/src/trunk/surface.ml",
   "core/src/trunk/surface.mli",
   "core/src/trunk/verifying.ml",
@@ -18,10 +17,19 @@
   "tools/p8lib/delivery/surface.py",
   "tools/p8lib/delivery/verifying.py"
  ],
+ "handed_back": {
+  "by": "Milo2",
+  "held_by": "Remy",
+  "note": "p8b verify written; story suite in a clone",
+  "of": 3,
+  "silent_minutes": 10.314748851458232,
+  "step": 2,
+  "why": "its lease ran out: Remy was silent on it for 10 minutes, past the 10 of flow.quiet_minutes, and Milo2 wanted the file core/src/cli/cli.ml"
+ },
  "id": "verification-in-the-core",
  "module": "trunk",
- "owner": "Remy",
- "status": "doing",
+ "owner": null,
+ "status": "open",
  "surface": [
   "trunk",
   "cli",
