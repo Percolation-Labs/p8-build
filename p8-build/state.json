@@ -22,33 +22,11 @@
    "worked": 206.0
   },
   {
-   "agent": "Orla",
-   "card": "an-old-release-answers-a-merged-command",
-   "claimed": 1797299208.962,
-   "doing": "p8 open",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": null,
-   "machine": 0.4,
-   "minutes_in_hand": 0.9,
-   "module": "tool-check",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "tool-check",
-    "tool-export"
-   ],
-   "worked": 0.5
-  },
-  {
    "agent": "Milo2",
    "card": "one-lock-for-core-and-tool",
    "claimed": 1797299235.704,
    "doing": null,
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.4,
    "last_words": "step 1 of 2, flock to lockf, race proof",
    "machine": 0.0,
    "minutes_in_hand": 0.4,
@@ -87,6 +65,16 @@
     "process"
    ],
    "worked": 3.2
+  },
+  {
+   "agent": "Orla",
+   "card": "an-old-release-answers-a-merged-command",
+   "machine": 0.4,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 0.9,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 0.5
   }
  ],
  "faults": [
@@ -115,7 +103,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2163.9,
+   "last_sign_minutes_ago": 2164.0,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -178,7 +166,7 @@
    "cards": [
     "one-lock-for-core-and-tool"
    ],
-   "last_sign_minutes_ago": 0.3,
+   "last_sign_minutes_ago": 0.4,
    "reason": null,
    "role": null,
    "started": null,
@@ -254,11 +242,11 @@
    "cards": [
     "an-old-release-answers-a-merged-command"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Pax",
@@ -423,9 +411,8 @@
  },
  "working": [
   "Milo2",
-  "Orla",
   "Remy"
  ],
- "written": 1797299260.4,
+ "written": 1797299260.8,
  "written_at": "2026-12-15 01:47:40 UTC"
 }
