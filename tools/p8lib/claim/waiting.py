@@ -1,4 +1,4 @@
-"""p8 wait: an agent refused a file or a card waits for it as an event (ADR M9). It looks once, then watches the
+"""p8 open --wait: an agent refused a file or a card waits for it as an event (ADR M9). It looks once, then watches the
 board's ref on origin with git ls-remote, one cheap round-trip that carries no objects, and looks again only when the
 board moved or a holder's lease ran out. Waiters on one file go in the order they were refused."""
 from __future__ import annotations

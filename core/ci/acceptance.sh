@@ -197,7 +197,7 @@ r A p8 test store --agent Ada; want "the store does not pass in the shared folde
 r A p8 commit store --agent Ada -m "store: the count comes from a file of the project" --clauses STO-0 --leave-unowned
 has "not verified" "the tool did not say the committed work was not verified: $(said)"
 left_alone "a fault only a clean copy can find" shop/store/_impl/__init__.py "data/count.txt"
-A p8 drop store shop/store/_impl/__init__.py tests/store/test_count.py --agent Ada >/dev/null 2>&1   # the refused commit left them open
+A p8 open store shop/store/_impl/__init__.py tests/store/test_count.py --agent Ada --close >/dev/null 2>&1   # the refused commit left them open
 rm -rf "$a/data" "$a/tests/store/test_count.py"; A git reset -q; A git checkout -q -- shop/store/_impl/__init__.py
 line 5 "a commit inside the surface stands, and one that cannot stand leaves nothing committed, HEAD where it was and the work intact, whether the fault needed a build to find or not"
 

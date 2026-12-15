@@ -42,7 +42,7 @@ def refuse_unfinished(card: str, book: dict[str, Open], paths: list[str]) -> Non
     for p in both:
         if mine[p] != book[p].base:
             sys.exit("p8: nothing was written. The card %s has %s open with an edit that was never put, and this command writes "
-                     "the same file. Put it or close it first, with p8 put or p8 drop." % (card, p))
+                     "the same file. Put it or close it first, with p8 put or p8 open --close." % (card, p))
 
 def put_files(files: dict[str, bytes]) -> None:
     """Put the files a command wrote into the shared folder: all in one step, each whole, and known from then on as

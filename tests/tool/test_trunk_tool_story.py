@@ -41,7 +41,7 @@ def refused(a: str, path: str, text: str) -> str:
     said = p8(a, "put", "tool", "--agent", "Bo", ok=False)
     with open(os.path.join(a, path)) as f:
         assert f.read() == was
-    p8(a, "drop", "tool", path, "--agent", "Bo")
+    p8(a, "open", "tool", path, "--agent", "Bo", "--close")
     return said
 
 

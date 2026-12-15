@@ -70,7 +70,7 @@ def test_a_replayed_release_takes_the_lease_away(tmp_path):
     p8(a, "claim", "store", "--agent", "Ada")
     p8(a, "open", "store", "demo/store/_impl/__init__.py", "--agent", "Ada")
     p8(b, "say", "note", "--agent", "Bram", "--text", "origin moves")
-    r = subprocess.run([sys.executable, P8, "drop", "store", "demo/store/_impl/__init__.py", "--agent", "Ada"], cwd=a,
+    r = subprocess.run([sys.executable, P8, "open", "store", "demo/store/_impl/__init__.py", "--agent", "Ada", "--close"], cwd=a,
                        env=dict(ENV, P8_OFFLINE="1"), capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
     p8(a, "sync")  # the release is replayed on top of Bram's note

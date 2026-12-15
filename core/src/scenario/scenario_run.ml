@@ -122,9 +122,9 @@ let sleeper_of (a : Agent.t) (step : Scenario.step) =
   | Cut _ | Claim _ | Extend _ | Commit _ | Done _ | Land | Follow | Sync | Step _ | Flash _ | Hand_back _ | Need _
   | Stop | Offline | Online | Rebase_trunk | Kill { during = During_commit; _ } -> None
 
-(* One look by the tool, p8 wait --look, at whether what a sleeper waits for is free for it now and its turn. *)
+(* One look by the tool, p8 open --look, at whether what a sleeper waits for is free for it now and its turn. *)
 let free_for st (a : Agent.t) (z : sleeper) =
-  let argv = st.w.tool.p8 @ [ "wait"; z.card ] @ z.things @ [ "--agent"; a.name; "--look" ] in
+  let argv = st.w.tool.p8 @ [ "open"; z.card ] @ z.things @ [ "--agent"; a.name; "--look" ] in
   match Spawn.run ~dir:a.dir ~env:(Scenario_world.env st.w st.s.clock ~offline:a.offline) argv with
   | Ok { code = Exited 0; _ } -> true
   | Ok _ | Error _ -> false
