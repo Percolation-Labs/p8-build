@@ -193,34 +193,3 @@ def schematic_at(commit: str) -> Json | None:
     """The schematic as it stood at a commit, or None if the project had none there."""
     r = git("show", "%s:%s.p8/schematic.json" % (commit, PREFIX), check=False)
     return json.loads(r.stdout) if r.returncode == 0 else None
-
-def in_box_at(path: str, card: Card, then: Json | None) -> bool:
-    """Whether a card's box took in a file when a commit was made. A file may have moved to another module since,
-    so the commit is judged by the schematic it was made under, with the modules the card was extended into. A card
-    that schematic does not draw, because it was done and out of the drawing before its work landed or was opened on
-    the board alone, is judged by the surface the board gives it."""
-    drawn = next((c for c in (then or {}).get("cards", []) if c["id"] == card["id"]), None)
-    if then is None or (drawn is None and not ("surface" in card and declares_jurisdiction(then))):
-        return in_box(path, card)
-    if drawn is not None and "surface" not in drawn:
-        return matches(path, drawn.get("box", []))
-    found = owners(path, then["modules"])
-    return bool(found) and found[0] in (drawn or card)["surface"] + card.get("extended", [])
-
-def box_leaks() -> int:
-    """How many files were committed outside the box of the card the commit names, as that box stood at the commit.
-    Only commits made through p8 commit carry a Card line, so only those are judged."""
-    cards = all_cards()
-    log = git("log", "--reverse", "--name-only", "--format=@@%h|%(trailers:key=Card,valueonly,separator=%x2C)").stdout
-    leaks = 0
-    card: Card | None = None
-    then: Json | None = None
-    for line in log.splitlines():
-        path = local(line)
-        if line.startswith("@@"):
-            sha, cid = line[2:].split("|", 1)
-            card = cards.get(cid.strip())
-            then = schematic_at(sha) if card else None
-        elif line.strip() and card and path is not None:
-            leaks += not in_box_at(path, card, then)
-    return leaks
