@@ -43,27 +43,6 @@
    "worked": 1.6
   },
   {
-   "agent": "Toby",
-   "card": "release-0-0-23",
-   "claimed": 1797299316.717,
-   "doing": "p8 open",
-   "last_sign_minutes_ago": 0.0,
-   "last_words": null,
-   "machine": 0.2,
-   "minutes_in_hand": 0.3,
-   "module": "ci",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "ci"
-   ],
-   "worked": 0.1
-  },
-  {
    "agent": "Remy",
    "card": "the-tool-reads-events-from-the-core",
    "claimed": 1797299070.137,
@@ -96,6 +75,16 @@
    "staffed": 0.0,
    "state": "finished",
    "worked": 0.5
+  },
+  {
+   "agent": "Toby",
+   "card": "release-0-0-23",
+   "machine": 0.2,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 0.3,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 0.1
   }
  ],
  "faults": [
@@ -362,9 +351,7 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [
-    "release-0-0-23"
-   ],
+   "cards": [],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
@@ -402,7 +389,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 2126.8,
+   "last_sign_minutes_ago": 2126.9,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -437,6 +424,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797299333.4,
+ "written": 1797299333.7,
  "written_at": "2026-12-15 01:48:53 UTC"
 }
