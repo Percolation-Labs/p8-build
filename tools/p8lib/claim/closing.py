@@ -72,7 +72,7 @@ def close(nid: str, agent: str, commit: str | None, why: str | None) -> Need:
         time.sleep(0.05)
     sys.exit("p8: could not close %s, the board kept changing" % nid)
 
-def cmd_close_need(a: Args) -> None:
+def close_needs(a: Args) -> None:
     """Close needs that want no new commit: with --commit, by the commit on the trunk that already answered them, or
     with --why, by the reason they are wanted no more. Give one or the other. The board keeps it, p8 needs --all shows
     it, and each agent that asked is told on the bus. A need on a card in another agent's hands is theirs to answer."""

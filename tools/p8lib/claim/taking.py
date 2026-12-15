@@ -33,7 +33,13 @@ def cmd_needs(a: Args) -> None:
     """Every need nobody took that is still waited for, grouped by the file it asks for, with the module that owns the file
     and who holds it, and each need under the name an Answers line gives it. A need waits for nobody once who asked
     opened the file or finished its cards. With --all, every need on the record and where it stands. With --json, the
-    same as JSON."""
+    same as JSON. With --take [PATH] an agent takes needs, and with --close NEED... it closes them, as their own
+    docstrings below say."""
+    if a.take is not None or a.close:
+        if not a.agent:
+            sys.exit("p8: say who you are: --agent <you>")
+        from p8lib.claim.closing import close_needs  # it builds on this module, so it is read only when asked
+        return take(Args(**{**vars(a), "path": a.take or None})) if a.take is not None else close_needs(Args(**{**vars(a), "needs": a.close}))
     sync()
     r = core_says(["needs"] + ["--all"] * bool(a.all) + ["--json"] * bool(a.json), or_installed=True) or installed_answers(sys.argv[1:])
     passed_on(r)
@@ -74,7 +80,7 @@ def lost(a: Args, on_path: list[Need]) -> None:
         sys.exit("p8: no needs are recorded on %s. p8 needs lists the files that have some." % a.path)
     n = next((n for n in reversed(on_path) if n.taken_by), None)
     if n is None:
-        sys.exit("p8: nobody waits for the needs on %s any more. p8 needs --all says why. Take one all the same with p8 take --need <id>." % a.path)
+        sys.exit("p8: nobody waits for the needs on %s any more. p8 needs --all says why. Take one all the same with p8 needs --take --need <id>." % a.path)
     print("taken by %s%s. They answer these needs, so take other work." % (n.taken_by, " on card %s" % n.card if n.card else ""))
     sys.exit(3)
 
@@ -145,7 +151,7 @@ def requested(a: Args) -> list[Need]:
     return [n for n in needs_now() if n.path == a.path and (not a.need or n.id == a.need)]
 
 
-def cmd_take(a: Args) -> None:
+def take(a: Args) -> None:
     """Take the needs on a file, or one need by --need <id> without a path, including a need posted only as words.
     Supplying both a path and an id must name the same need. The first take to reach the board holds it and any
     other is told who does. With --card it is attached to that card; a named file can choose or open its module's

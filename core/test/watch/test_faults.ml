@@ -87,11 +87,11 @@ let need_tests _ _ p =
     (lines [ need ~path:"shop/store/a.ml" "Cy" 60.; need ~path:"shop/store/a.ml" "Bo" 600.; need ~path:"shop/stock/b.ml" "Cy" 60.; need ~path:"shop/stock/z" "Cy" 60.; need ~path:"shop/store/own/c.ml" "Cy" 60.;
              need ~path:"README" "Cy" 60.; need "Cy" 60.; need ~path:"late" "Cy" 1700.; need ~path:"taken" ~taken_by:"Bo" "Cy" 60. ]
     = [ line "1 need on no named file" "in no module" "Cy" 30;
-        line "1 need on README" "in no module" "Cy" 30 ^ " Take it: p8 take README --agent <you>";
-        line "1 need on shop/stock/b.ml" "leased by Ada on card build-store" "Cy" 30 ^ " Take it: p8 take shop/stock/b.ml --agent <you>";
-        line "1 need on shop/stock/z" "in the module stock, which nobody holds" "Cy" 30 ^ " Take it: p8 take shop/stock/z --agent <you>";
-        line "2 needs on shop/store/a.ml" "in the module store, where card build-store (Ada) works" "Bo, Cy" 30 ^ " Take it: p8 take shop/store/a.ml --agent <you>";
-        line "1 need on shop/store/own/c.ml" "inside the nested project shop/store/own, whose own board holds it" "Cy" 30 ^ " Take it: p8 take shop/store/own/c.ml --agent <you>" ])
+        line "1 need on README" "in no module" "Cy" 30 ^ " Take it: p8 needs --take README --agent <you>";
+        line "1 need on shop/stock/b.ml" "leased by Ada on card build-store" "Cy" 30 ^ " Take it: p8 needs --take shop/stock/b.ml --agent <you>";
+        line "1 need on shop/stock/z" "in the module stock, which nobody holds" "Cy" 30 ^ " Take it: p8 needs --take shop/stock/z --agent <you>";
+        line "2 needs on shop/store/a.ml" "in the module store, where card build-store (Ada) works" "Bo, Cy" 30 ^ " Take it: p8 needs --take shop/store/a.ml --agent <you>";
+        line "1 need on shop/store/own/c.ml" "inside the nested project shop/store/own, whose own board holds it" "Cy" 30 ^ " Take it: p8 needs --take shop/store/own/c.ml --agent <you>" ])
 
 let slow_tests _ _ p =
   let verified secs = Printf.sprintf {|{"t":1,"kind":"verified","project":"shop","agent":"Ada","secs":%f}|} secs in

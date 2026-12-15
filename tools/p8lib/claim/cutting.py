@@ -60,7 +60,7 @@ def cmd_cut(a: Args) -> None:
     """Cut a card in one step: draw it in the schematic, commit that one change with the subject card: <title>, and
     open it on the board. The cards that are done leave the drawing in the same commit, all but the founding cards. Nothing is edited by hand and nothing is left uncommitted, so no other commit meets it. It
     refuses a module that is not drawn, and any card while the board is at 20 open cards or at flow.max_open_needs: it then names the
-    batch to answer first, and p8 take, which no cap stops, still puts needs on a card. A card that was cut with a contract a card in play holds is cut all the same and is queued behind it; one that only
+    batch to answer first, and p8 needs --take, which no cap stops, still puts needs on a card. A card that was cut with a contract a card in play holds is cut all the same and is queued behind it; one that only
     shares a module with a card in play is not."""
     writes_here()  # the drawing is committed before the card goes on the board
     surface = [m for m in a.surface.split(",") if m]

@@ -42,8 +42,8 @@ def capped(a: str) -> None:
         p8(a, "need", path, "--agent", "Ada", "--why", "a word on " + path)
     said = refused(a, "two-more")
     assert "the board has 20 open cards" in said and "the board has 3 open needs and flow.max_open_needs is 3." in said and "the 2 in the module contracts" in said
-    assert "opened card needs-contracts" in does(a, said, "p8 take demo/orders/interface.py")  # at both caps
-    assert "attached to card needs-contracts" in does(a, said, "p8 take demo/store/interface.py")  # two needs, one card
+    assert "opened card needs-contracts" in does(a, said, "p8 needs --take demo/orders/interface.py")  # at both caps
+    assert "attached to card needs-contracts" in does(a, said, "p8 needs --take demo/store/interface.py")  # two needs, one card
     said = refused(a, "two-more")
     assert "open needs" not in said and "the board has 21 open cards" in said
     for n in (1, 2):

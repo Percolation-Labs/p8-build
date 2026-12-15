@@ -37,7 +37,7 @@ def card_steps() -> list[Step]:
 def file_step(path: str, ns: list[Need], agent: str) -> Step:
     """The step that takes every need on one file."""
     ids = "%d need%s: %s" % (len(ns), "" if len(ns) == 1 else "s", ", ".join(n.id for n in ns))
-    return Step(module_of_path(path) or "", len(ns), min(n.t for n in ns), "p8 take %s --agent %s   (%s)" % (shlex.quote(path), agent, ids))
+    return Step(module_of_path(path) or "", len(ns), min(n.t for n in ns), "p8 needs --take %s --agent %s   (%s)" % (shlex.quote(path), agent, ids))
 
 def need_steps(agent: str) -> list[Step]:
     """One step for each file with needs nobody has taken, and one for each such need that names no file. Where no p8b
@@ -50,7 +50,7 @@ def need_steps(agent: str) -> list[Step]:
     for n in said:
         if n.unclaimed:
             found.setdefault(n.path or "", []).append(n)
-    loose = [Step("", 1, n.t, "p8 take --need %s --agent %s" % (n.id, agent)) for n in found.pop("", [])]
+    loose = [Step("", 1, n.t, "p8 needs --take --need %s --agent %s" % (n.id, agent)) for n in found.pop("", [])]
     return [file_step(path, ns, agent) for path, ns in found.items()] + loose
 
 def batch(steps: list[Step]) -> list[Step]:
@@ -77,7 +77,7 @@ def refusal(what: str, key: str, cap: int, steps: list[Step], how: str, loose: s
 
 CARDS = "Claim a card to do it. Park one that is refused, or that another card now covers, and say which in the reason."
 CLOSES = ("'Answers: <who asked> (<need>): <what>: taken in' or ': refused, <reason>'. One that an earlier commit answered, or that "
-          "went stale, needs no take and no commit: p8 close-need <need> --agent <you> --commit <hash>, or --why \"<reason>\".")
+          "went stale, needs no take and no commit: p8 needs --close <need> --agent <you> --commit <hash>, or --why \"<reason>\".")
 NEEDS = ("The take is the cut here, and no cap stops it: it puts the needs on the card that has the module, or opens one. With "
          "--card <card> the needs of any other file join the same card. Each need closes with a line in a commit on that card, " + CLOSES)
 LOOSE = ("No cap stops a take. With --card <card> these needs join one card and a commit on it answers them. Without it a commit of "

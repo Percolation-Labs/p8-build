@@ -13,8 +13,7 @@ from p8lib.claim import (
 from p8lib.claim.board import cmd_init_board
 from p8lib.claim.cutting import cmd_cut
 from p8lib.claim.parking import cmd_park
-from p8lib.claim.closing import cmd_close_need
-from p8lib.claim.taking import cmd_needs, cmd_take
+from p8lib.claim.taking import cmd_needs
 from p8lib.claim.waiting import cmd_wait
 from p8lib.claim.waits import installed_answers, passed_on
 from p8lib.claim.working import at_work
@@ -60,9 +59,9 @@ def board_commands() -> list[Command]:
                              ("--open", {"action": "store_true", "help": "hand the card back to the board, open: its holder at any time, anyone once the holder is silent"})]),
         ("claim", cmd_claim, [("card", {}), A, ("--module", {"default": None}), ("--why", {"default": None})]),
         ("need", cmd_need, [("path", {}), A, ("--why", {"required": True})]),
-        ("needs", cmd_needs, [("--all", {"action": "store_true"}), ("--json", {"action": "store_true"})]),
-        ("take", cmd_take, [("path", {"nargs": "?"}), A, ("--card", {"default": None}), ("--need", {"default": None})]),
-        ("close-need", cmd_close_need, [("needs", {"nargs": "+", "metavar": "need"}), A, ("--commit", {"default": None}), ("--why", {"default": None})]),
+        ("needs", cmd_needs, [("--all", {"action": "store_true"}), ("--json", {"action": "store_true"}), ("--take", {"nargs": "?", "const": "", "default": None, "metavar": "PATH"}),
+                              ("--card", {"default": None}), ("--need", {"default": None}), ("--close", {"nargs": "+", "default": None, "metavar": "NEED"}),
+                              ("--commit", {"default": None}), ("--why", {"default": None}), ("--agent", {"default": None})]),
         ("open", cmd_open_or, [("card", {}), ("paths", {"nargs": "+"}), A, ("--wait", {"action": "store_true"}), ("--look", {"action": "store_true"}),
                                ("--every", {"type": float, "default": 2.0}), ("--close", {"action": "store_true"})]),
         ("try", cmd_try, [("card", {}), A]),
@@ -180,7 +179,9 @@ GONE = {"decide": 'p8 say note --agent <you> --text "<the choice, and why>"',
         "wait": "p8 open <card> <path>... --agent <you> --wait, and --look to look once",
         "drop": "p8 open <card> <path>... --agent <you> --close",
         "hand-back": 'p8 park <card> --open --agent <you> --why "..."',
-        "clauses": "p8 check --clauses [module-or-prefix]"}  # a command that went, with what does its work now, answered for one release
+        "clauses": "p8 check --clauses [module-or-prefix]",
+        "take": "p8 needs --take <path> --agent <you>, or p8 needs --take --need <id> --agent <you>",
+        "close-need": "p8 needs --close <need>... --agent <you> --commit <hash>, or --why \"<reason>\""}  # a command that went, with what does its work now, answered for one release
 
 def gone(argv: list[str]) -> None:
     """A command that went ends here, with what to use instead."""

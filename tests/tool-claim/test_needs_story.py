@@ -35,7 +35,7 @@ def asked(tmp_path) -> tuple[str, str]:
 
 def race(a: str, b: str, *selection: str) -> tuple[str, str, str]:
     """Both machines go for the needs on the file at once: what the taker was told, what the other was told, and who took them."""
-    racers = [subprocess.Popen([sys.executable, P8, "take", *(selection or (FILE,)), "--agent", who], cwd=cwd, stdout=subprocess.PIPE, text=True, env=ENV)
+    racers = [subprocess.Popen([sys.executable, P8, "needs", "--take", *(selection or (FILE,)), "--agent", who], cwd=cwd, stdout=subprocess.PIPE, text=True, env=ENV)
               for cwd, who in ((a, "Cora"), (b, "Dov"))]
     said = [r.communicate()[0] for r in racers]
     assert sorted(r.returncode for r in racers) == [0, 3], said
@@ -65,12 +65,12 @@ def apart(a: str) -> None:
     p8(a, "need", FILE, "--agent", "Eve", "--why", "the total rounded")
     p8(a, "need", FILE, "--agent", "Eve", "--why", "the total in words")
     ids = named(a)
-    took = p8(a, "take", FILE, "--agent", "Ada", "--need", ids["the total rounded"])
+    took = p8(a, "needs", "--take", FILE, "--agent", "Ada", "--need", ids["the total rounded"])
     assert "took 1 needs on %s for Ada: %s" % (FILE, ids["the total rounded"]) in took  # one need, not every need on the file
     left = p8(a, "needs")
     assert ids["the total in words"] in left and ids["the total rounded"] not in left
-    assert run(a, "take", FILE, "--agent", "Ada", "--need", "n-000000").returncode != 0
-    p8(a, "take", FILE, "--agent", "Ada")  # the rest of them, so both of Eve's needs are taken on the one card
+    assert run(a, "needs", "--take", FILE, "--agent", "Ada", "--need", "n-000000").returncode != 0
+    p8(a, "needs", "--take", FILE, "--agent", "Ada")  # the rest of them, so both of Eve's needs are taken on the one card
     answer(a, "Ada", "orders: the total is money\n\nAnswers: Eve (%s): the total in words: refused, words belong to the client"
            % ids["the total in words"])
     everything = p8(a, "needs", "--all")
@@ -87,9 +87,9 @@ def unfiled(a: str, b: str) -> None:
     words_only(a, "a second need with words only")
     ids = named(a)
     first, second = ids["a need with words only"], ids["a second need with words only"]
-    assert run(a, "take", "--agent", "Ada").returncode != 0
-    assert run(a, "take", "--agent", "Ada", "--need", "n-000000").returncode != 0
-    assert run(a, "take", FILE, "--agent", "Ada", "--need", first).returncode != 0
+    assert run(a, "needs", "--take", "--agent", "Ada").returncode != 0
+    assert run(a, "needs", "--take", "--agent", "Ada", "--need", "n-000000").returncode != 0
+    assert run(a, "needs", "--take", FILE, "--agent", "Ada", "--need", first).returncode != 0
     p8(b, "sync")
     won, lost, taker = race(a, b, "--need", first, "--card", "needs-contracts")
     assert first in won and "(no file named)" in won and "taken by %s" % taker in lost
@@ -98,17 +98,17 @@ def unfiled(a: str, b: str) -> None:
     assert said(everything, "a need with words only").endswith(": taken in]")
     assert said(everything, "a second need with words only") == "[unclaimed]"
     p8(a, "need", "in-no-module.txt", "--agent", "Eve", "--why", "a file nobody owns")
-    assert "No card attached." in p8(a, "take", "--need", second, "--agent", "Ada")
-    assert "in no module, so no card was opened" in p8(a, "take", "in-no-module.txt", "--agent", "Ada")
+    assert "No card attached." in p8(a, "needs", "--take", "--need", second, "--agent", "Ada")
+    assert "in no module, so no card was opened" in p8(a, "needs", "--take", "in-no-module.txt", "--agent", "Ada")
     everything = p8(a, "needs", "--all")
     assert said(everything, "a second need with words only") == said(everything, "a file nobody owns") == "[taken by Ada]"
     heard = p8(b, "sync") + p8(b, "hear", "--kind", "note", "--to", "Eve")
     assert "took %s (a second need with words only) on (no file named), asked by Eve, with no card" % second in heard
-    assert run(b, "take", "--need", second, "--agent", "Bram").returncode == 3  # taken once, whoever asks next
+    assert run(b, "needs", "--take", "--need", second, "--agent", "Bram").returncode == 3  # taken once, whoever asks next
     answer(a, "Ada", "orders: both without a card\n\nAnswers: Eve (%s): the word-only need: taken in" % second)
     assert said(p8(a, "needs", "--all"), "a second need with words only").endswith(": taken in]")
     p8(a, "need", "@unfiled", "--agent", "Eve", "--why", "a real path keeps its own claims")
-    p8(a, "take", "@unfiled", "--agent", "Ada", "--card", "needs-contracts")
+    p8(a, "needs", "--take", "@unfiled", "--agent", "Ada", "--card", "needs-contracts")
     left = p8(a, "needs")
     assert second not in left and first not in left and "a real path" not in left
     assert said(p8(a, "needs", "--all"), "a need with words only").endswith(": taken in]")
@@ -126,7 +126,7 @@ def closed_without_a_commit(a: str, b: str) -> None:
     for why in ("an old wish", "a stale wish", "a wish of its time", "a wish in hand"):
         p8(a, "need", FILE, "--agent", "Eve", "--why", why)
     ids = named(a)
-    p8(a, "take", FILE, "--agent", "Ada", "--need", ids["a wish in hand"], "--card", "needs-contracts")
+    p8(a, "needs", "--take", FILE, "--agent", "Ada", "--need", ids["a wish in hand"], "--card", "needs-contracts")
     origin, local = os.path.join(os.path.dirname(a), "origin.git"), at(a, "HEAD")
     landed = subprocess.run(["git", "commit-tree", "main^{tree}", "-p", "main", "-m", "landed since"], cwd=origin, check=True, capture_output=True, text=True).stdout.strip()
     git(origin, "update-ref", "refs/heads/main", landed)  # it landed on origin, and neither clone has fetched it
@@ -134,11 +134,11 @@ def closed_without_a_commit(a: str, b: str) -> None:
     for wrong, said_why in (((old,), "say what closes the need"), ((old, "--commit", landed, "--why", "both"), "and not both"),
                             ((old, "--commit", "0123abc"), "no commit 0123abc"), ((old, "--commit", local), "not on origin's trunk yet"),
                             ((old, "n-000000", "--why", "w"), "no need n-000000"), ((old, hand, "--why", "w"), "in the hands of Ada")):
-        refused = run(a, "close-need", *wrong, "--agent", "Bram")
+        refused = run(a, "needs", "--close", *wrong, "--agent", "Bram")
         assert refused.returncode == 1 and said_why in refused.stderr, refused
     assert said(p8(a, "needs", "--all"), "an old wish") == "[unclaimed]"  # a refusal closed nothing, not even the good one it named
     trunk = at(a, "HEAD")
-    racers = [subprocess.Popen([sys.executable, P8, "close-need", *what, "--agent", "Bram"], cwd=cwd, env=ENV, stderr=subprocess.PIPE, text=True)
+    racers = [subprocess.Popen([sys.executable, P8, "needs", "--close", *what, "--agent", "Bram"], cwd=cwd, env=ENV, stderr=subprocess.PIPE, text=True)
               for cwd, what in ((a, (old, "--commit", landed[:10])), (b, (stale, late, "--why", "the client went another way")))]
     assert [(r.communicate()[1], r.returncode) for r in racers] == [("", 0)] * 2  # two machines on one file: neither closing is lost
     p8(a, "sync")
@@ -148,15 +148,16 @@ def closed_without_a_commit(a: str, b: str) -> None:
     assert not {old, stale, late} & set(named(a).values()) and at(a, "HEAD") == trunk
     told = p8(a, "hear", "--kind", "note", "--to", "Eve")
     assert "your need %s on %s (an old wish) is answered by the commit %s" % (old, FILE, landed[:8]) in told and "closed: the client went another way" in told
-    assert "closed already" in run(a, "close-need", old, "--agent", "Bram", "--why", "again").stderr
-    p8(a, "close-need", hand, "--agent", "Ada", "--why", "no longer asked")  # its own holder closes it, and the card counts it
+    assert "closed already" in run(a, "needs", "--close", old, "--agent", "Bram", "--why", "again").stderr
+    p8(a, "needs", "--close", hand, "--agent", "Ada", "--why", "no longer asked")  # its own holder closes it, and the card counts it
     assert said(p8(a, "needs", "--all"), "a wish in hand") == "[closed by Ada: no longer asked]"
 
 
 def test_needs_on_a_file_are_taken_once_and_closed_by_an_answer(tmp_path):
     """NEED-1: every need on a file is taken in one step by exactly one taker, and a card is opened for the owning module nobody holds.
     Merged with NEED-2 through NEED-8: each follows a need from asked to answered, including one with no file, and
-    with WAIT-2 and WAIT-3, the other answer to a refusal. P8-33: p8 open --wait, and --look to look once, waits for
+    with WAIT-2 and WAIT-3, the other answer to a refusal. P8-29: p8 needs --take and --close take and close needs, and need --agent;
+    the old p8 take and p8 close-need answer with what to use. P8-33: p8 open --wait, and --look to look once, waits for
     what was refused as p8 wait did, and p8 open --close closes open files as p8 drop did; both old names answer with what to use.
     P8-34: p8 park <card> --open hands a card back to the board as p8 hand-back did: its holder at any time, anyone once the
     holder is silent; it says who hands it back with --agent."""
@@ -172,7 +173,10 @@ def test_needs_on_a_file_are_taken_once_and_closed_by_an_answer(tmp_path):
     assert "[needs 2, answered 0]" in p8(a, "status", "--cards")
     # NEED-2: a taken need is closed by a commit on its card that carries an Answers line naming the agent who asked
     p8(a, "claim", "needs-contracts", "--agent", "Ada")
-    assert run(a, "take", FILE, "--agent", "Eve").returncode == 3
+    assert run(a, "needs", "--take", FILE, "--agent", "Eve").returncode == 3
+    assert run(a, "needs", "--take", FILE).stderr == "p8: say who you are: --agent <you>\n"
+    assert run(a, "take", FILE, "--agent", "Eve").stderr.startswith("p8: there is no command take any more. Use: p8 needs --take <path> --agent <you>")
+    assert "Use: p8 needs --close <need>..." in run(a, "close-need", "n-0", "--agent", "Eve").stderr
     answer(a, "Ada", "orders: an order has a total\n\nAnswers: Ada: a total on an order: taken in")
     everything = p8(a, "needs", "--all")
     assert "a total on an order [answered by %s in" % taker in everything and "the total as text [taken by %s on card needs-contracts]" % taker in everything
@@ -200,7 +204,7 @@ def over(a: str, b: str) -> None:
     p8(a, "open", "store", HELD, "--agent", "Cy")
     assert others() == had + 1 and "a shelf of its own" not in p8(a, "needs")
     assert said(p8(a, "needs", "--all"), "a shelf of its own") == "[waits for nobody: Cy opened the file since]"
-    refused = run(a, "take", HELD, "--agent", "Bram")
+    refused = run(a, "needs", "--take", HELD, "--agent", "Bram")
     assert refused.returncode == 1 and "nobody waits for the needs on %s any more" % HELD in refused.stderr, refused
     p8(a, "open", "store", HELD, "--agent", "Cy", "--close")
     assert run(a, "hand-back", "store", "--agent", "Cy", "--why", "w").stderr.startswith("p8: there is no command hand-back any more. Use: p8 park <card> --open")
@@ -209,7 +213,7 @@ def over(a: str, b: str) -> None:
     p8(a, "park", "store", "--agent", "Cy", "--why", "not now")
     assert others() == had and said(p8(a, "needs", "--all"), "a shelf said aloud") == "[waits for nobody: its card store is parked]"
     late = next(n["id"] for g in json.loads(p8(a, "needs", "--all", "--json")) for n in g["needs"] if n["why"] == "a shelf said aloud")
-    assert "took 1 needs on demo/store/interface.py for Bram: %s" % late in p8(a, "take", "--need", late, "--agent", "Bram")
+    assert "took 1 needs on demo/store/interface.py for Bram: %s" % late in p8(a, "needs", "--take", "--need", late, "--agent", "Bram")
 
 
 def a_waiter_wakes_on_the_release(tmp_path) -> None:

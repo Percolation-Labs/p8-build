@@ -43,7 +43,7 @@ let count ~all needs groups =
   | [], false -> "no unclaimed needs"
   | _ ->
       sprintf "%d needs on %d files%s" (List.length needs) (List.length groups)
-        (if all then "" else ", none of them taken. Take a file's needs with p8 take <path> --agent <you>, or one with p8 take --need <id> --agent <you>")
+        (if all then "" else ", none of them taken. Take a file's needs with p8 needs --take <path> --agent <you>, or one with p8 needs --take --need <id> --agent <you>")
 
 let answer a =
   let* p = Project.load a.dir in
