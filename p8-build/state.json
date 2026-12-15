@@ -22,6 +22,27 @@
    "worked": 1141.2
   },
   {
+   "agent": "git-cleanup",
+   "card": "git-native-board-storage",
+   "claimed": 1797355373.803,
+   "doing": null,
+   "last_sign_minutes_ago": 0.0,
+   "last_words": null,
+   "machine": 0.0,
+   "minutes_in_hand": 0.0,
+   "module": "board",
+   "note": null,
+   "of": null,
+   "reason": null,
+   "staffed": 0.0,
+   "state": "working",
+   "step": null,
+   "surface": [
+    "board"
+   ],
+   "worked": 0.0
+  },
+  {
    "agent": "docs-guide",
    "card": "git-first-workflow",
    "machine": 0.0,
@@ -44,11 +65,9 @@
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 4217.7
+  "oldest_minutes": 4217.8
  },
- "open_cards": [
-  "git-native-board-storage"
- ],
+ "open_cards": [],
  "open_unheld": [],
  "processors": 10,
  "project": "p8-build",
@@ -310,7 +329,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 3060.8,
+   "last_sign_minutes_ago": 3060.9,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -341,6 +360,19 @@
    "role": null,
    "started": null,
    "state": "finished"
+  },
+  {
+   "agent": "git-cleanup",
+   "aliases": [],
+   "at": null,
+   "cards": [
+    "git-native-board-storage"
+   ],
+   "last_sign_minutes_ago": 0.0,
+   "reason": null,
+   "role": null,
+   "started": null,
+   "state": "working"
   }
  ],
  "serves": 10,
@@ -353,7 +385,9 @@
   "commit": "3e87f847b34f5e47f04c16c3230872cd2e105a6b",
   "subject": "card: Git owns board object storage and reference lookup"
  },
- "working": [],
- "written": 1797355373.3,
+ "working": [
+  "git-cleanup"
+ ],
+ "written": 1797355373.8,
  "written_at": "2026-12-15 17:22:53 UTC"
 }
