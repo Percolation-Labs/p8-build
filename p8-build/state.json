@@ -19,24 +19,24 @@
    "surface": [
     "scenario"
    ],
-   "worked": 1154.5
+   "worked": 1154.6
   },
   {
    "agent": "git-cleanup",
    "card": "git-board-trace-check",
    "claimed": 1797356171.779,
-   "doing": null,
+   "doing": "p8 open",
    "last_sign_minutes_ago": 0.0,
    "last_words": null,
    "machine": 0.0,
    "minutes_in_hand": 0.0,
    "module": "tool-claim",
-   "note": null,
-   "of": null,
+   "note": "",
+   "of": 0,
    "reason": null,
    "staffed": 0.0,
    "state": "working",
-   "step": null,
+   "step": 0,
    "surface": [
     "tool-claim"
    ],
@@ -55,7 +55,7 @@
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 4231.0
+  "oldest_minutes": 4231.1
  },
  "open_cards": [],
  "open_unheld": [],
@@ -306,7 +306,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 3063.4,
+   "last_sign_minutes_ago": 3063.5,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -365,6 +365,6 @@
  "working": [
   "git-cleanup"
  ],
- "written": 1797356171.8,
- "written_at": "2026-12-15 17:36:11 UTC"
+ "written": 1797356172.4,
+ "written_at": "2026-12-15 17:36:12 UTC"
 }
