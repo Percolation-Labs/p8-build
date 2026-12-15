@@ -60,6 +60,7 @@ jobs:
           fetch-depth: 0   # the clauses and the trace of a break need the whole history
 
       - name: Set up (build p8b, pytest, board branch)
+        timeout-minutes: 8   # half a minute as a rule
         run: core/ci/setup.sh
 
       - name: p8b build

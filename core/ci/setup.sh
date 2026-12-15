@@ -11,8 +11,10 @@ repo="$(cd "$core/.." && pwd)"
 # already there and dune is not.
 if ! command -v dune >/dev/null 2>&1 && ! command -v opam >/dev/null 2>&1 && command -v apt-get >/dev/null 2>&1; then
   sudo="" ; [ "$(id -u)" -eq 0 ] || sudo="sudo"
-  $sudo apt-get update -qq
-  $sudo apt-get install -y -qq --no-install-recommends ocaml-nox ocaml-dune ocaml-findlib libyojson-ocaml-dev python3-pytest
+  # A connection that went dead is given up after 30 seconds and tried again. One took a whole build of the trunk.
+  net="-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30"
+  $sudo apt-get $net update -qq
+  $sudo apt-get $net install -y -qq --no-install-recommends ocaml-nox ocaml-dune ocaml-findlib libyojson-ocaml-dev python3-pytest
 fi
 if command -v dune >/dev/null 2>&1; then
   dune="dune"
