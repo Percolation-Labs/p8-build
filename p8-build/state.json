@@ -29,7 +29,7 @@
    "last_sign_minutes_ago": 74.1,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
-   "minutes_in_hand": 100.4,
+   "minutes_in_hand": 100.5,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
    "of": 5,
@@ -40,14 +40,14 @@
    "surface": [
     "scenario"
    ],
-   "worked": 100.1
+   "worked": 100.2
   },
   {
    "agent": "Kit",
    "card": "eleven-settings-stay",
    "claimed": 1797292781.183,
    "doing": "p8 say",
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "last_words": "Kit: flow.card_minutes and flow.step_cap_minutes become constants (10 and 100) in card eleven-settings-stay. That needs a line or two, and the words 'of flow.card_minutes' in the fault lines, in watch_stopped.ml, standing.ml, roster.mli, cli/waits.ml, watch.ml, watch_undelivered.ml and claim/flags.py, holding.py, parking.py. I take none you hold: tell me when each of you has committed, and I do mine after. If you write such a line now, leave the words out: 'past the 10 minutes'.",
    "machine": 0.0,
    "minutes_in_hand": 2.1,
@@ -135,7 +135,7 @@
     "tool-sync",
     "tool-stories"
    ],
-   "worked": 30.3
+   "worked": 30.4
   }
  ],
  "faults": [
@@ -204,7 +204,7 @@
    "cards": [
     "eleven-settings-stay"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.2,
    "reason": null,
    "role": null,
    "started": null,
@@ -293,7 +293,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1828.5,
+   "last_sign_minutes_ago": 1828.6,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -306,7 +306,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1851.2,
+   "last_sign_minutes_ago": 1851.3,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -345,7 +345,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1676.6,
+   "last_sign_minutes_ago": 1676.7,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -358,7 +358,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2043.8,
+   "last_sign_minutes_ago": 2043.9,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -432,7 +432,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 2009.0,
+   "last_sign_minutes_ago": 2009.1,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -481,6 +481,6 @@
   "Orla",
   "Toby"
  ],
- "written": 1797292907.9,
- "written_at": "2026-12-15 00:01:47 UTC"
+ "written": 1797292910.4,
+ "written_at": "2026-12-15 00:01:50 UTC"
 }
