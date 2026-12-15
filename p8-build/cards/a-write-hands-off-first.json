@@ -1,5 +1,12 @@
 {
  "accept": "on a machine with no p8b that writes the board, p8 cut changes nothing and the installed release cuts the card",
+ "contract": [],
+ "files": [
+  "core/src/cli/writing.ml",
+  "tests/tool-export/test_waits_story.py",
+  "tools/p8lib/claim/cutting.py",
+  "tools/p8lib/record/__init__.py"
+ ],
  "id": "a-write-hands-off-first",
  "module": "tool-record",
  "owner": "Remy",
