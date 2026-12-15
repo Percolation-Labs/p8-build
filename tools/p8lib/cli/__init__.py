@@ -34,14 +34,14 @@ A: Option = ("--agent", {"required": True})
 
 TOLD = {"who": "where each path falls: its module, the card that works in it and who holds the file",
         "hear": "the messages of the record, oldest first",
-        "settings": "every setting with its value, what it means and what enforces it",
-        "clauses": "every live clause with its text, and how many were superseded"}  # what the core answers alone, with its own words
+        "settings": "every setting with its value, what it means and what enforces it"}  # what the core answers alone, with its own words
 
-def told(command: list[str]) -> None:
+def told(command: list[str], asked: list[str]) -> None:
     """A command the core answers alone: its words go to p8b as they came, and what p8b prints, and how it ends, is
-    passed on. who is asked for in words, since p8b answers the tool itself in JSON."""
+    passed on. who is asked for in words, since p8b answers the tool itself in JSON. An installed p8 is asked as
+    this one was."""
     words = command[:1] + ["--plain"] * (command[0] == "who") + command[1:]
-    passed_on(core_says(words, or_installed=True) or installed_answers(command))
+    passed_on(core_says(words, or_installed=True) or installed_answers(asked))
 
 def cmd_open_or(a: Args) -> None:
     """Open files of a card's modules in its scratch space, as cmd_open says. With --wait, wait for files or cards
@@ -85,7 +85,8 @@ def bus_commands() -> list[Command]:
 def trunk_commands() -> list[Command]:
     """The trunk: checks, settings and delivery."""
     return [
-        ("check", cmd_check, []),
+        ("check", cmd_check, [("--clauses", {"nargs": "?", "const": "", "default": None, "metavar": "MODULE",
+                                             "help": "every live clause with its text, or a module's or prefix's, and how many were superseded"})]),
         ("find-break", cmd_find_break, [("--good", {"default": None}), ("--tests", {"default": "tests"})]),
         ("follow", cmd_follow, []),
         ("verify", cmd_verify, [("--agent", {"default": "p8"})]),
@@ -178,19 +179,26 @@ GONE = {"decide": 'p8 say note --agent <you> --text "<the choice, and why>"',
         "extend": 'p8 claim <card> --module <module> --agent <you> --why "..."',
         "wait": "p8 open <card> <path>... --agent <you> --wait, and --look to look once",
         "drop": "p8 open <card> <path>... --agent <you> --close",
-        "hand-back": 'p8 park <card> --open --agent <you> --why "..."'}  # a command that went, with what does its work now, answered for one release
+        "hand-back": 'p8 park <card> --open --agent <you> --why "..."',
+        "clauses": "p8 check --clauses [module-or-prefix]"}  # a command that went, with what does its work now, answered for one release
 
 def gone(argv: list[str]) -> None:
     """A command that went ends here, with what to use instead."""
     if argv[:1] and argv[0] in GONE:
         sys.exit("p8: there is no command %s any more. Use: %s" % (argv[0], GONE[argv[0]]))
 
+def core_words(argv: list[str]) -> list[str] | None:
+    """The words of a command the core answers alone, or None: p8 check --clauses is p8b clauses."""
+    if argv[:2] == ["check", "--clauses"]:
+        return ["clauses"] + argv[2:]
+    return argv if argv and argv[0] in TOLD else None
+
 def run(argv: list[str]) -> None:
     """Parse the command line and run the command it names. A command that went is answered with what to use instead."""
     gone(argv)
-    if argv and argv[0] in TOLD:
-        with at_work(Args(cmd=argv[0], agent=dict(zip(argv, argv[1:])).get("--agent"))):  # a sign of its holder, as every command is
-            told(argv)
+    if (words := core_words(argv)) is not None:
+        with at_work(Args(cmd=words[0], agent=dict(zip(words, words[1:])).get("--agent"))):  # a sign of its holder, as every command is
+            told(words, argv)
     cut = argv.index("--") if "--" in argv else len(argv)  # what follows -- is a command for p8 try, word for word
     p = parser()
     a = acted(words_left(p, *p.parse_known_args(argv[:cut])))

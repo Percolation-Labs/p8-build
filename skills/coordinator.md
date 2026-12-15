@@ -43,7 +43,7 @@ When a contract changes, cut the card for the join in the same step. Work scales
 
 1. Run every rule with `"judge": "machine"` and compare its answer with `expect`. Look closer only at one that failed.
 2. Judge every rule with `"judge": "agent"` by its `how`, reading as little as it allows. Say when a command could now settle one: a rule belongs to the machine as soon as its command can be written.
-3. Once per change to `skills/`, read each changed guide against the live clauses (`p8 clauses`) and the philosophy. A line that says the opposite of one is a finding naming both: the clause stands.
+3. Once per change to `skills/`, read each changed guide against the live clauses (`p8 check --clauses`) and the philosophy. A line that says the opposite of one is a finding naming both: the clause stands.
 
 One message per finding, `p8 say finding --agent <you> --text "<what was seen>" rule=<id> where=<commit, file or card>`, and at the end `p8 say verification --agent <you> --text "<n> rules checked, <m> findings" upto=<commit>`. A finding that repeats becomes a check in the tool.
 
