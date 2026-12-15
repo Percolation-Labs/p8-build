@@ -5,11 +5,13 @@ Called as `pack.py <verb>` with one JSON request on standard input. Answers with
 standard output.
   facts   -> what is true of the Python files it is given, read with ast. It judges nothing
   test    -> pytest
+  found   -> the files a new project or its added modules start with, and what the first build would lack
+  faces   -> the operations each module's interface offers
 """
 import ast, json, os, re, subprocess, sys, time
 
 PROTOCOL = 1
-VERBS = ["describe", "facts", "test"]
+VERBS = ["describe", "facts", "test", "found", "faces"]
 
 
 def run(args: list[str], cwd: str) -> subprocess.CompletedProcess:
@@ -145,9 +147,20 @@ def test(req: dict) -> dict:
     return {"ok": r.returncode == 0, **counts, "failures": failures, "tail": lines[-25:] if r.returncode else []}
 
 
+def found(req: dict) -> dict:
+    import founding  # beside this file
+    project = req["project"]
+    return {"ok": True, "files": founding.files(project["package"], req.get("new", ""), req["modules"]), "missing": founding.missing() if req.get("new") else []}
+
+
+def faces(req: dict) -> dict:
+    import founding
+    return {"ok": True, "faces": founding.faces(req["project"]["root"], req["project"]["package"], req["modules"])}
+
+
 def main() -> int:
     verb = sys.argv[1] if len(sys.argv) > 1 else ""
-    handlers = {"describe": describe, "facts": facts, "test": test}
+    handlers = {"describe": describe, "facts": facts, "test": test, "found": found, "faces": faces}
     t0 = time.time()
     try:
         if verb not in handlers:

@@ -49,6 +49,7 @@ let usage entries =
         command Writing.usage;
         command Syncing.usage;
         command ("done", "done <card> --agent A: close the card once a commit carries it, the record holds its verification and its tests passed on the committed work");
+        command Initing.usage;
         command Verifying.usage;
         String.concat "\n" (List.map command Opening.usage);
         String.concat "\n" (List.map command Telling.usage);
@@ -193,7 +194,7 @@ let who args =
 (* The commands that read their own words, which no stage declares. *)
 let reading =
   [ ("status", Status.main); ("needs", Needing.main); ("write", Writing.main); ("sync", Syncing.main); ("who", who);
-    ("pr", Pull_request.main); ("land", Landing.main); ("follow", Following.main); ("commit", Committing.main); ("done", Finishing.main);
+    ("pr", Pull_request.main); ("land", Landing.main); ("follow", Following.main); ("commit", Committing.main); ("done", Finishing.main); ("init", Initing.main);
     ("verify", Verifying.main); ("judge", Verifying.judge_main); ("open", Waiting.main); ("put", Putting.main); ("try", Trying.main) ]
 
 (* The version is answered before anything is looked for, so it is told anywhere. *)

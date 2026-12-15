@@ -43,10 +43,10 @@ let proof a m events =
 let tail n text = let ls = String.split_on_char '\n' (String.trim text) in String.concat "\n" (List.filteri (fun i _ -> i >= List.length ls - n) ls)
 
 (* Stop: what this command wrote did not reach origin, so it is not done, and the events only this clone holds are named. *)
-let stranded a why =
-  let tip r = Result.to_option (Result.map String.trim (run a.p.repo [ "rev-parse"; "-q"; "--verify"; r ])) in
+let stranded (p : Project.t) why =
+  let tip r = Result.to_option (Result.map String.trim (run p.repo [ "rev-parse"; "-q"; "--verify"; r ])) in
   let span = match (tip "refs/heads/p8-board", tip "refs/remotes/origin/p8-board") with Some m, Some t -> Some (t ^ ".." ^ m) | m, _ -> m in
-  let left = Option.fold ~none:[] ~some:(fun s -> lines (Result.value (run a.p.repo [ "log"; "--reverse"; "--format=%s"; s ]) ~default:"")) span in
+  let left = Option.fold ~none:[] ~some:(fun s -> lines (Result.value (run p.repo [ "log"; "--reverse"; "--format=%s"; s ]) ~default:"")) span in
   raise (Stop (sprintf "p8: %s. %s" why (if left = [] then "Nothing was written." else sprintf "Only this clone's board holds: %s. They are not on origin, so they are not done; the next p8 command that reaches origin delivers them first (p8 sync)." (String.concat "; " left))))
 
 (* Origin holds what this command wrote, or the command says it was not done. *)
@@ -54,7 +54,7 @@ let delivered a =
   match Board.sync ~tool:a.entry a.p.repo with  (* none and nothing to do with no origin, or offline *)
   | Ok [] -> ()
   | Ok dropped -> raise (Stop (sprintf "p8: dropped, the card had changed on origin first, so origin does not hold: %s. That was not done." (String.concat "; " dropped)))
-  | Error why -> stranded a why
+  | Error why -> stranded a.p why
 
 let finish a =
   let blob, card = Committing.held a in

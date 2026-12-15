@@ -97,6 +97,30 @@ def _run() -> None:
         sys.exit("%s\n    To make a project here: p8 init . --package NAME --modules a,b,c" % stop.code)
     run()
 
+def _init(words: list) -> None:
+    """p8 init with words after it, run before a project is looked for, since it makes one: p8b init answers. Where
+    this command's output is a file, p8b writes to it as it goes; where it is text kept in memory, it is passed on."""
+    import importlib.util  # home.py alone: the package p8lib.gitio looks for a project as it is imported
+    spec = importlib.util.spec_from_file_location("p8_home", os.path.join(HERE, "p8lib", "gitio", "home.py"))
+    where = importlib.util.module_from_spec(spec)  # type: ignore[arg-type]
+    spec.loader.exec_module(where)  # type: ignore[union-attr]
+    home = os.path.dirname(HERE)
+    found = [b for b in where.builds(os.path.abspath(__file__)) if os.access(b, os.X_OK)]
+    if not found:
+        sys.exit("p8 init: no p8b came with this tool, so no project can be made. Build it beside the tool with: dune build --root core")
+    def out(f: object) -> object:
+        try:
+            return None if isinstance(f.fileno(), int) else subprocess.PIPE  # type: ignore[attr-defined]
+        except (AttributeError, OSError, ValueError):
+            return subprocess.PIPE
+    packs = os.path.join(home, "core", "packs")  # the packs of the tool that makes the project, not of one that ran it
+    env = dict(os.environ, P8_PACKS=packs) if os.path.isdir(packs) else None
+    r = subprocess.run([found[0], "init", *words, "--tool", home, "--entry", os.path.abspath(__file__)], stdin=subprocess.DEVNULL,
+                       stdout=out(sys.stdout), stderr=out(sys.stderr), env=env, universal_newlines=True)
+    sys.stdout.write(r.stdout or "")
+    sys.stderr.write(r.stderr or "")
+    sys.exit(r.returncode)
+
 def main() -> None:
     """Run the command the command line names. The push hook and init run before a project is looked for,
     because the hook is called from the top of a repository and init is what makes a project. The hook needs nothing
@@ -109,9 +133,7 @@ def main() -> None:
         sys.exit(0)
     _refuse_old_python()
     if len(sys.argv) > 2 and sys.argv[1] == "init":  # p8 init alone, inside a project, brings its board in step with the schematic
-        import p8_init
-        p8_init.main(sys.argv[2:])
-        sys.exit(0)
+        _init(sys.argv[2:])
     _given_project()
     _the_tool()
 
