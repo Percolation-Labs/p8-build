@@ -22,29 +22,6 @@
    "worked": 127.8
   },
   {
-   "agent": "Milo2",
-   "card": "done-takes-the-verification-commit-took",
-   "claimed": 1797294421.095,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": null,
-   "machine": 1.2,
-   "minutes_in_hand": 2.4,
-   "module": "tool-claim",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.1,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "tool-claim",
-    "tool-delivery",
-    "tool-stories"
-   ],
-   "worked": 1.2
-  },
-  {
    "agent": "Remy",
    "card": "the-core-writes-the-state",
    "claimed": 1797294107.726,
@@ -82,6 +59,16 @@
    "staffed": 0.0,
    "state": "finished",
    "worked": 7.2
+  },
+  {
+   "agent": "Milo2",
+   "card": "done-takes-the-verification-commit-took",
+   "machine": 1.2,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 2.4,
+   "staffed": 0.1,
+   "state": "finished",
+   "worked": 1.2
   }
  ],
  "faults": [
@@ -90,9 +77,9 @@
   "fault line: 2 needs on .p8/schematic.json, leased by Remy on card the-core-writes-the-state, unclaimed for 3204 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1608 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1697 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
-  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card done-takes-the-verification-commit-took (Milo2) works, unclaimed for 1418 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card done-takes-the-verification-commit-took (Milo2) works, unclaimed for 272 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card done-takes-the-verification-commit-took (Milo2) works, unclaimed for 1754 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>"
+  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1418 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card the-core-writes-the-state (Remy) works, unclaimed for 272 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1754 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 8,
@@ -160,7 +147,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 2102.3,
+   "last_sign_minutes_ago": 2102.4,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -186,11 +173,11 @@
    "cards": [
     "done-takes-the-verification-commit-took"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Ned",
@@ -199,7 +186,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1937.4,
+   "last_sign_minutes_ago": 1937.5,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -430,10 +417,9 @@
   "subject": "tool-claim: p8 done takes the verification a commit kept on a trunk that moved"
  },
  "working": [
-  "Milo2",
   "Remy",
   "Toby"
  ],
- "written": 1797294567.3,
+ "written": 1797294567.8,
  "written_at": "2026-12-15 00:29:27 UTC"
 }
