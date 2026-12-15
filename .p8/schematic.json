@@ -1788,31 +1788,17 @@
    "accept": "A person who cuts two cards whose surfaces overlap sees the suite fail before any agent is staffed, and sees the failure named as work redone rather than as work merely delayed"
   },
   {
-   "id": "verification-in-the-core",
-   "module": "trunk",
-   "title": "p8b verify: the surface plan, the clean copy, its core build and the judge of the copy move into the core",
+   "id": "the-core-closes-a-card",
+   "module": "cli",
+   "title": "The core closes a card: done's record check, its proof on Verifying, the release of its open files and the clauses no test names; the refusal of a file another card leased first is cut",
    "surface": [
-    "trunk",
     "cli",
-    "tool-delivery",
+    "trunk",
     "tool-claim",
-    "tool",
+    "tool-delivery",
     "process"
    ],
-   "accept": "p8 verify, p8 commit and p8 follow ask p8b verify; old and new verdicts agree on copies of the repository at several moments, with a planted failing test and a planted skipped one"
-  },
-  {
-   "id": "the-core-commits-and-closes",
-   "module": "cli",
-   "title": "The core commits a card's work and closes the card: the box audit, the clause ids, the record before the trunk, done's proof; the join card a commit opened goes",
-   "surface": [
-    "cli",
-    "tool-claim",
-    "tool-delivery",
-    "tool-clauses",
-    "pack"
-   ],
-   "accept": "p8 commit and p8 done answer as before at several moments, with a failing test, a reused clause id, a box violation and a commit racing a follow; the Python they replace is gone"
+   "accept": "p8 done answers as before with no commit, unverified work, a failing and a skipped planted test, a card not held, a replayed commit and a clean close; the Python it replaces is gone"
   }
  ]
 }
