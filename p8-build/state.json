@@ -19,7 +19,7 @@
    "surface": [
     "scenario"
    ],
-   "worked": 764.5
+   "worked": 764.6
   },
   {
    "agent": "Milo2",
@@ -47,36 +47,17 @@
   {
    "agent": "Remy",
    "card": "open-try-put-in-the-core",
-   "claimed": 1797331483.293,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.2,
-   "last_words": "step 5 of 5, put 29 files; p8 commit verifying in the container",
    "machine": 1.2,
+   "minutes_ago": 0.0,
    "minutes_in_hand": 21.5,
-   "module": "cli",
-   "note": "put 29 files; p8 commit verifying in the container",
-   "of": 5,
-   "reason": null,
    "staffed": 0.1,
-   "state": "working",
-   "step": 5,
-   "surface": [
-    "cli",
-    "tool-delivery",
-    "tool-claim",
-    "tool-cli",
-    "pack",
-    "contract",
-    "tool",
-    "tool-check"
-   ],
+   "state": "finished",
    "worked": 20.3
   }
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 764 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card follow-passes-the-cores-lines-as-they-come has been in the hands of Milo2 for 17 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card open-try-put-in-the-core has been in the hands of Remy for 21 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 741 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 3841 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 2245 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
@@ -88,7 +69,7 @@
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 3841.0
+  "oldest_minutes": 3841.1
  },
  "open_cards": [],
  "open_unheld": [],
@@ -280,11 +261,11 @@
    "cards": [
     "open-try-put-in-the-core"
    ],
-   "last_sign_minutes_ago": 0.2,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Rho",
@@ -365,7 +346,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 2673.4,
+   "last_sign_minutes_ago": 2673.5,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -408,9 +389,7 @@
   "commit": "1279b72905842e6bc9f829620995cb92f6770ee0",
   "subject": "cli: p8 open, try and put are the core's, and a wait wakes on what it waits for"
  },
- "working": [
-  "Remy"
- ],
- "written": 1797332771.7,
- "written_at": "2026-12-15 11:06:11 UTC"
+ "working": [],
+ "written": 1797332772.3,
+ "written_at": "2026-12-15 11:06:12 UTC"
 }
