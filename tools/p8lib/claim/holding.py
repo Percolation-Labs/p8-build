@@ -36,15 +36,6 @@ def expired(h: Hold, now: float) -> bool:
     quiet = silent_minutes(h.holder, h.card, now)
     return quiet is not None and quiet > lease_term() and not stepping(h, now)
 
-def refuse_held(a: Args, found: list[Hold]) -> None:
-    """Say who holds each module that was asked for and end with status 3, as a claim does on an occupied card."""
-    for h in found:
-        quiet = silent_minutes(h.holder, h.card, time.time())
-        print("occupied: the module %s is held by %s on card %s, last heard from %s. A module has one holder at a time."
-              % (h.module, h.holder, h.card, "%d minutes ago" % quiet if quiet is not None else "not yet on that card"))
-    print('p8: nothing was taken. Ask for what you need in it: p8 need <path> --agent %s --why "..."' % a.agent)
-    sys.exit(3)
-
 def take(a: Args, card: Card, sha: str | None, kind: str, modules: list[str], **fields: Json) -> bool:
     """Write a card that now works in these modules. It loses if the card is no longer what was read. A module is
     where a card may work and holds nobody out: only files and contracts are held, and only the core decides them."""
