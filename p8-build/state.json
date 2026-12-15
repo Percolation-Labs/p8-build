@@ -84,8 +84,7 @@
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1809 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, leased by Remy on card verification-keeps-what-ran, unclaimed for 1531 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card verification-keeps-what-ran (Remy) works, unclaimed for 385 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card verification-keeps-what-ran (Remy) works, unclaimed for 1867 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>",
-  "fault line: verifying the trunk takes 70s of processor time, past the 60 of testing.local_budget_secs. Cut a card to make the tests faster."
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card verification-keeps-what-ran (Remy) works, unclaimed for 1867 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 8,
@@ -305,7 +304,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1709.6,
+   "last_sign_minutes_ago": 1709.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -413,6 +412,6 @@
   "Milo2",
   "Remy"
  ],
- "written": 1797301324.7,
- "written_at": "2026-12-15 02:22:04 UTC"
+ "written": 1797301325.2,
+ "written_at": "2026-12-15 02:22:05 UTC"
 }
