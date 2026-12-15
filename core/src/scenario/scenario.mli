@@ -29,7 +29,7 @@ type verb =
           the first module of the surface and its title its id, as a [card] line of the header gives them. The header
           declares the cards a scenario starts from; this verb is the act of adding one while the run goes on. *)
   | Claim of string  (** p8 claim; asked again while it is refused *)
-  | Extend of { card : string; module_ : string }  (** p8 extend; asked again while it is refused *)
+  | Extend of { card : string; module_ : string }  (** p8 claim --module; asked again while it is refused *)
   | Write of { card : string; path : string; text : string }
       (** open the file on the card if it is not open, and write the whole text into the scratch copy *)
   | Insert of { card : string; path : string; after : string; text : string }

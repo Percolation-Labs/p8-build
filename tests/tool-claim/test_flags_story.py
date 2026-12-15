@@ -34,7 +34,7 @@ def test_the_board_raises_every_flag_itself(tmp_path, monkeypatch):
     with clock(30):
         later = [l for l in p8(a, "status", "--cards").splitlines() if l.startswith("fault line")]
     assert len(later) == 5 and not any("tests/api/__init__.py" in l for l in later)
-    p8(a, "extend", "store", "contracts", "--agent", "Ada", "--why", "an order gets a total")
+    p8(a, "claim", "store", "--module", "contracts", "--agent", "Ada", "--why", "an order gets a total")
     put(a, "store", "Ada", {**more(a, "demo/orders/interface.py", "# changed\n"), **more(a, "demo/store/interface.py", "# changed\n")})
     out = p8(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "orders: an order has a total")
     # JOIN-2: neither orders nor the api that uses it is built, so there is nothing to join and no card nobody could close

@@ -9,7 +9,7 @@ from p8lib.settings import cmd_set
 from p8lib.sync import cmd_sync, delivered, sync
 from p8lib.check import cmd_check, core_says
 from p8lib.claim import (
-    cmd_claim, cmd_commit, cmd_done, cmd_extend, cmd_need, cmd_test)
+    cmd_claim, cmd_commit, cmd_done, cmd_need, cmd_test)
 from p8lib.claim.board import cmd_init_board
 from p8lib.claim.cutting import cmd_cut
 from p8lib.claim.parking import cmd_park, cmd_hand_back
@@ -50,8 +50,7 @@ def board_commands() -> list[Command]:
         ("cut", cmd_cut, [("card", {}), A, ("--module", {"required": True}), ("--title", {"required": True}), ("--surface", {"required": True}), ("--accept", {"default": None}), ("--after", {"default": None})]),
         ("hand-back", cmd_hand_back, [("card", {}), A, ("--why", {"required": True})]),
         ("park", cmd_park, [("card", {}), ("--why", {"required": True}), ("--on", {"default": None}), ("--agent", {"default": None})]),
-        ("claim", cmd_claim, [("card", {}), A]),
-        ("extend", cmd_extend, [("card", {}), ("module", {}), A, ("--why", {"required": True})]),
+        ("claim", cmd_claim, [("card", {}), A, ("--module", {"default": None}), ("--why", {"default": None})]),
         ("wait", cmd_wait, [("card", {}), ("things", {"nargs": "+"}), A, ("--look", {"action": "store_true"}), ("--every", {"type": float, "default": 2.0})]),
         ("need", cmd_need, [("path", {}), A, ("--why", {"required": True})]),
         ("needs", cmd_needs, [("--all", {"action": "store_true"}), ("--json", {"action": "store_true"})]),
@@ -152,6 +151,15 @@ def words_left(p: argparse.ArgumentParser, a: argparse.Namespace, left: list[str
         p.error("unrecognized arguments: %s" % " ".join(left))
     return a
 
+ACTS = (("claim", "module", "extend"),)  # an option that does what a command that went did, by the name the signs of work know
+
+def acted(a: argparse.Namespace) -> argparse.Namespace:
+    """The command as the signs of work know it, where an option of one does what a command that went did."""
+    for cmd, option, old in ACTS:
+        if a.cmd == cmd and getattr(a, option, None):
+            a.cmd = old
+    return a
+
 GONE = {"decide": 'p8 say note --agent <you> --text "<the choice, and why>"',
         "delta": "git status, and p8 who <path>... for where each file falls",
         "events": "p8 hear, or p8 status --json",
@@ -159,7 +167,8 @@ GONE = {"decide": 'p8 say note --agent <you> --text "<the choice, and why>"',
         "board": "p8 status --cards, and --all for the finished cards too",
         "roadmap": "p8 status --parked",
         "init-board": "p8 init, inside the project and with nothing after it",
-        "guard": "p8 init, inside the project and with nothing after it: it installs the guard too"}  # a command that went, with what does its work now, answered for one release
+        "guard": "p8 init, inside the project and with nothing after it: it installs the guard too",
+        "extend": 'p8 claim <card> --module <module> --agent <you> --why "..."'}  # a command that went, with what does its work now, answered for one release
 
 def gone(argv: list[str]) -> None:
     """A command that went ends here, with what to use instead."""
@@ -174,7 +183,7 @@ def run(argv: list[str]) -> None:
             told(argv)
     cut = argv.index("--") if "--" in argv else len(argv)  # what follows -- is a command for p8 try, word for word
     p = parser()
-    a = words_left(p, *p.parse_known_args(argv[:cut]))
+    a = acted(words_left(p, *p.parse_known_args(argv[:cut])))
     a.command = argv[cut + 1:]
     before = tip()
     try:

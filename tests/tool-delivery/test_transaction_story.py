@@ -60,7 +60,7 @@ def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
     assert "put 2 files into the shared folder in one step" in p8(a, "put", "store", "--agent", "Ada")
     assert passes(a) and not [f for f in os.listdir(os.path.join(a, "demo", "store", "_impl")) if ".p8-" in f]
     old = "demo/orders/_impl/old.py"  # Bob's copy as p8 0.0.14 left it: open, and no file lease
-    p8(a, "extend", "store", "orders", "--agent", "Ada", "--why", "the upgrade")
+    p8(a, "claim", "store", "--module", "orders", "--agent", "Ada", "--why", "the upgrade")
     for wanted in (False, True):
         p8(a, "open", "orders", old, "--agent", "Bob"); scratch(a, "orders", old, "OLD = 1\n")
         subprocess.run([sys.executable, "-c", DATED, old], cwd=a, env=ENV, check=True, capture_output=True)

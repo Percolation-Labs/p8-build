@@ -41,7 +41,7 @@ One word for one thing, in the page, the code, the skills and the commits. The m
 - **park**: to move a card off the board with a reason. A parked card is on the roadmap.
 - **roadmap**: the list of parked cards with their reasons, printed by `p8 status --parked`.
 - **need**: a recorded statement that an agent requires something outside its box, or something from a contract before it is published.
-- **extend**: to add one module to the surface of a card with `p8 extend`. An extension is counted as a boundary drawn too small.
+- **extend**: to add one module to the surface of a card with `p8 claim <card> --module`. An extension is counted as a boundary drawn too small.
 - **leak**: work that needed something outside its surface.
 - **brief**: the numbered steps an agent is given for a card.
 

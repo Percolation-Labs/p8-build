@@ -111,18 +111,18 @@ def say_wanted(card: Card, paths: list[str]) -> None:
             print("%s: in the module %s, which your card does not hold yet (%s). p8 put asks the lease for it." % (p, module_of_path(p), now))
 
 def ask_lease(a: Args, card: Card, book: dict[str, Open]) -> Card:
-    """Before a put, ask for every module the card lacks that a changed file is in, one p8 extend each, through the
+    """Before a put, ask for every module the card lacks that a changed file is in, one p8 claim --module each, through the
     one decision claim and extend go through: granted when no card in hand holds it, taken over at once when its
     holder's lease ran out, refused with when it runs out otherwise. A refusal ends the put with status 3, nothing put.
     The card as it stands after the asks is answered."""
     outside = [p for p in book if module_of_path(p) in wanted(card, [p])]
     mine = hashes(outside, space(a.card)) if outside else {}
     changed = [p for p in outside if mine[p] != book[p].base]
-    from p8lib.claim import cmd_extend  # asked here, not at the top: p8lib.claim imports this module for release
+    from p8lib.claim import extend  # asked here, not at the top: p8lib.claim imports this module for release
     for m in wanted(card, changed):
         files = ", ".join(p for p in changed if module_of_path(p) == m)
         try:
-            cmd_extend(Args(card=a.card, agent=a.agent, module=m, why="p8 put writes %s" % files))
+            extend(Args(card=a.card, agent=a.agent, module=m, why="p8 put writes %s" % files))
         except SystemExit:
             print("p8: nothing was put. The put needed the module %s for %s." % (m, files))
             raise

@@ -40,7 +40,7 @@ class Card:
     status: Status = need("status", choice(Status))
     # The modules the schematic names for the card.
     surface: list[str] = need("surface", listof(STR))
-    # The modules p8 extend added.
+    # The modules p8 claim --module added.
     extended: list[str] | None = optional("extended", listof(STR))
     # The files the card holds a file lease on: opened with p8 open and not yet committed or dropped.
     files: list[str] | None = optional("files", listof(STR))

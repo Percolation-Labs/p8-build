@@ -30,6 +30,10 @@ def occupied(a: Args, holder: str | None) -> None:
     sys.exit(3)
 
 def cmd_claim(a: Args) -> None:
+    """Take a card, as claim() says, or with --module and --why grow a card you hold by that module, as extend() says."""
+    return extend(a) if a.module else claim(a)
+
+def claim(a: Args) -> None:
     """Take a card, and with it every module in its surface. The first claim to reach the board holds it and any other
     is told who does. It is refused when the card is done, while a card in play holds one of its modules, since a module has one holder at a
     time, and while the founding is not accepted and the card is drawn after it. The claim prints what the card says: what to do, its rule and what closes it."""
@@ -84,17 +88,19 @@ def extend_through(p8b: str, a: Args) -> None:
     print("Your box:")
     print("\n".join("  " + line for line in box_of(read_card(a.card)[1] or {})))
 
-def cmd_extend(a: Args) -> None:
+def extend(a: Args) -> None:
     """Grow the surface of a card you hold by one module. It takes a module, never a path. It is granted at once
     when no other card in someone's hands has that module, and refused while one holds it on a lease that still runs,
     with who holds it. It asks through the same decision as a claim, so a holder quiet past flow.quiet_minutes gives
     the module up at once; where the core came with the tool, the core decides and writes. Either way it is recorded:
     an extension is a boundary that was drawn too small."""
+    if not (a.why or "").strip():
+        sys.exit('p8: say why the card needs the module: --why "..."')
     sha, card = held_card(a.card, a.agent)
     if "surface" not in card:
         sys.exit("p8: card %s has no surface. Its schematic still uses pattern boxes, and a box grows by module only." % a.card)
     if a.module not in [m["id"] for m in schematic()["modules"]]:
-        sys.exit("p8: no module %s in the schematic. p8 extend takes a module, never a path. A file that belongs to no module is a hole "
+        sys.exit("p8: no module %s in the schematic. p8 claim --module takes a module, never a path. A file that belongs to no module is a hole "
                  "in the schematic: record it with p8 need .p8/schematic.json --agent %s --why \"...\"" % (a.module, a.agent))
     p8b = core()
     if p8b:
@@ -119,7 +125,7 @@ def cmd_need(a: Args) -> None:
     print("logged. %s is %s. Do not edit it. Work around it or stop and report." % (a.path, where))
     mine, module = held_now(a.agent), module_of_path(a.path)
     if mine and module and cid is None:
-        print('Or take it into your own card, since nobody holds it: p8 extend %s %s --agent %s --why "..."' % (mine, module, a.agent))
+        print('Or take it into your own card, since nobody holds it: p8 claim %s --module %s --agent %s --why "..."' % (mine, module, a.agent))
 
 def cmd_test(a: Args) -> None:
     """Run the tests of one module where the schematic says they are, as p8 done does, and record the run."""
