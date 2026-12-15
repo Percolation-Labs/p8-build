@@ -22,33 +22,6 @@
    "worked": 198.4
   },
   {
-   "agent": "Orla",
-   "card": "clauses-into-check",
-   "claimed": 1797298700.734,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": null,
-   "machine": 0.9,
-   "minutes_in_hand": 1.7,
-   "module": "tool-cli",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 3.7,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "process",
-    "skills",
-    "tool",
-    "tool-claim",
-    "tool-cli",
-    "tool-export",
-    "tool-stories"
-   ],
-   "worked": 0.8
-  },
-  {
    "agent": "Remy",
    "card": "sync-by-the-core",
    "claimed": 1797298488.332,
@@ -56,7 +29,7 @@
    "last_sign_minutes_ago": 1.9,
    "last_words": "step 1 of 2, moving p8 sync to p8b sync",
    "machine": 0.0,
-   "minutes_in_hand": 5.2,
+   "minutes_in_hand": 5.3,
    "module": "board",
    "note": "moving p8 sync to p8b sync",
    "of": 2,
@@ -72,7 +45,7 @@
     "tool-stories",
     "process"
    ],
-   "worked": 5.2
+   "worked": 5.3
   },
   {
    "agent": "Milo2",
@@ -98,6 +71,16 @@
     "process"
    ],
    "worked": 23.1
+  },
+  {
+   "agent": "Orla",
+   "card": "clauses-into-check",
+   "machine": 0.9,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 1.7,
+   "staffed": 3.7,
+   "state": "finished",
+   "worked": 0.8
   }
  ],
  "faults": [
@@ -108,7 +91,7 @@
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1678 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1767 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card the-core-follows-and-delivers (Milo2) works, unclaimed for 1489 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card clauses-into-check (Orla) works, unclaimed for 343 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 343 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card the-core-follows-and-delivers (Milo2) works, unclaimed for 1825 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: the card the-core-follows-and-delivers is in the hands of Milo2, with no sign from Milo2 for 18 minutes, past the 10 of flow.card_minutes. Nothing says it is being worked on. Edits in a scratch space are seen only on the machine they are made on."
  ],
@@ -165,7 +148,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 2172.9,
+   "last_sign_minutes_ago": 2173.0,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -204,7 +187,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 2008.0,
+   "last_sign_minutes_ago": 2008.1,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -267,11 +250,11 @@
    "cards": [
     "clauses-into-check"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Pax",
@@ -435,9 +418,8 @@
   "subject": "tool-cli: p8 clauses becomes p8 check --clauses"
  },
  "working": [
-  "Orla",
   "Remy"
  ],
- "written": 1797298803.0,
- "written_at": "2026-12-15 01:40:02 UTC"
+ "written": 1797298803.5,
+ "written_at": "2026-12-15 01:40:03 UTC"
 }
