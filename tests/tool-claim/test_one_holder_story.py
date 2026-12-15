@@ -80,7 +80,6 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     git(a, "add", "examples/shop/tests/stock/__init__.py")
     put(a, "root", "Cy", more(a, "examples/README.md", "one line\n"))
     assert "inside the nested project examples/shop" in p8(a, "who", "examples/shop/tests/stock/__init__.py")
-    assert "examples/shop" not in p8(a, "delta", "--agent", "Cy")
     assert "1 files" in p8(a, "commit", "root", "--agent", "Cy", "--no-verify", "-m", "examples: one line")
     assert status(a) == "M  examples/shop/tests/stock/__init__.py\n"  # Dee's staged file is still Dee's to commit
     assert "1 files" in p8(shop, "commit", "stock", "--agent", "Dee", "--no-verify", "-m", "stock: Dee's work")

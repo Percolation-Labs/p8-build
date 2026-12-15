@@ -155,12 +155,8 @@ class Change:
     card: str | None
     holder: str | None
 
-GROUPS: dict[str, str] = {
-    "yours": "inside your surface, will be committed",
-    "theirs": "inside another card's surface",
-    "free": "inside a module nobody holds, extend to take it",
-    "hole": "in no module, a hole in the schematic",
-    "new": "inside your surface and new, so the last commit does not have them"}
+GROUPS: tuple[str, ...] = ("yours", "theirs", "free", "hole", "new")  # inside the agent's surface; inside another card's;
+# inside a module nobody holds; in no module, a hole in the schematic; inside the agent's surface and new to the last commit
 
 def changes(cards: dict[str, Card]) -> list[Change]:
     """Every changed file with its module and the card in someone's hands that takes it in."""

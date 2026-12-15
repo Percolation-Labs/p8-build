@@ -6,13 +6,12 @@ import os
 from story_kit import designed, head, p8, put, run, schematic, status
 
 
-def test_delta_shows_where_every_changed_file_falls(tmp_path):
-    """SRF-8: p8 delta shows every changed file with the module and card it falls under."""
+def test_a_box_grows_and_a_commit_takes_only_its_own(tmp_path):
+    """P8-27: a command that went answers its old name with one line that says what to use instead, and ends with status 1."""
     a = designed(tmp_path, "store,orders,api")
     p8(a, "claim", "store", "--agent", "Ada")
     p8(a, "claim", "orders", "--agent", "Bram")
     # SRF-15: an agent grows where it may work only with p8 extend, granted at once, since a module is shared and only files and contracts are held.
-    # Merged here: both stories catch a file taken for the wrong card, the extension by moving a module and delta by showing where each file falls.
     out = p8(a, "extend", "store", "api", "--agent", "Ada", "--why", "the store needs a route to seed it")
     assert "demo/api/" in out and "tests/api/" in out  # granted at once, and the box is the modules' homes
     assert "module api, where card store (Ada) works, nobody has it open" in p8(a, "who", "demo/api/_impl/__init__.py")
@@ -29,24 +28,14 @@ def test_delta_shows_where_every_changed_file_falls(tmp_path):
     p8(a, "init-board")
     assert "where card store (Ada) works" in p8(a, "who", "demo/api/_impl/__init__.py")  # an extension outlives a reading of the schematic
     assert '"surface_extensions": 2' in p8(a, "export-board")  # SRF-2: granted or refused, every extension is counted
-    assert run(a, "delta", "--agent", "Ada").returncode == 0  # nothing changed, nothing in the way
+    r = run(a, "delta", "--agent", "Ada")
+    assert r.returncode == 1 and r.stderr == "p8: there is no command delta any more. Use: git status, and p8 who <path>... for where each file falls\n"
     put(a, "store", "Ada", {"tests/store/__init__.py": "# changed\n", "tests/store/words.txt": "new\n"})
     put(a, "orders", "Bram", {"tests/orders/__init__.py": "# changed\n"})
     for path, text in (("demo/api/interface.py", "# changed\n"), ("notes.txt", "a hole\n")):  # nobody holds these, so nobody can put them
         with open(os.path.join(a, path), "a") as f:
             f.write(text)
-    r = run(a, "delta", "--agent", "Ada")
-    groups = r.stdout.split("\n")
-    assert r.returncode == 1, r.stdout + r.stderr
-    assert groups[groups.index("inside your surface, will be committed: 1") + 1] == "  tests/store/__init__.py  module store, card store (Ada)"
-    assert groups[groups.index("inside another card's surface: 1") + 1] == "  tests/orders/__init__.py  module orders, card orders (Bram)"
-    assert groups[groups.index("inside a module nobody holds, extend to take it: 1") + 1] == "  demo/api/interface.py  module contracts, no card"  # a contract is no builder's
-    assert groups[groups.index("in no module, a hole in the schematic: 1") + 1] == "  notes.txt  module -, no card"
-    assert groups[groups.index("inside your surface and new, so the last commit does not have them: 1") + 1] == "  tests/store/words.txt  module store, card store (Ada)"
-    everyone = run(a, "delta")
-    assert everyone.returncode == 1 and "inside another card's surface: 3" in everyone.stdout
-    # P8-9: p8 commit refuses to commit while changed files sit in no box, unless told to leave them. Merged here: both
-    # stories catch a changed file outside every hold going unseen, delta by showing it and commit by refusing.
+    # P8-9: p8 commit refuses to commit while changed files sit in no box, unless told to leave them.
     before = head(a)
     r = run(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "store: words")
     assert r.returncode == 4, r.stdout + r.stderr

@@ -9,7 +9,7 @@ from p8lib.settings import cmd_set
 from p8lib.sync import cmd_sync, delivered, sync
 from p8lib.check import cmd_check, core_says
 from p8lib.claim import (
-    cmd_claim, cmd_commit, cmd_delta, cmd_done, cmd_extend, cmd_need, cmd_test)
+    cmd_claim, cmd_commit, cmd_done, cmd_extend, cmd_need, cmd_test)
 from p8lib.claim.board import cmd_board, cmd_init_board
 from p8lib.claim.cutting import cmd_cut
 from p8lib.claim.parking import cmd_park, cmd_hand_back, cmd_roadmap
@@ -24,7 +24,7 @@ from p8lib.delivery.scratch import cmd_drop, cmd_open, cmd_put
 from p8lib.delivery.view import cmd_try
 from p8lib.heliograph import cmd_progress, cmd_say
 from p8lib.heliograph.roster import ROLES, cmd_roster
-from p8lib.export import cmd_events, cmd_export_board
+from p8lib.export import cmd_export_board
 from p8lib.export.state import cmd_status
 
 Option = tuple[str, dict[str, Json]]  # one argument of a command, as argparse takes it
@@ -63,7 +63,6 @@ def board_commands() -> list[Command]:
         ("claim", cmd_claim, [("card", {}), A]),
         ("extend", cmd_extend, [("card", {}), ("module", {}), A, ("--why", {"required": True})]),
         ("wait", cmd_wait, [("card", {}), ("things", {"nargs": "+"}), A, ("--look", {"action": "store_true"}), ("--every", {"type": float, "default": 2.0})]),
-        ("delta", cmd_delta, [("--agent", {"default": None})]),
         ("need", cmd_need, [("path", {}), A, ("--why", {"required": True})]),
         ("needs", cmd_needs, [("--all", {"action": "store_true"}), ("--json", {"action": "store_true"})]),
         ("take", cmd_take, [("path", {"nargs": "?"}), A, ("--card", {"default": None}), ("--need", {"default": None})]),
@@ -78,7 +77,6 @@ def board_commands() -> list[Command]:
         ("sync", cmd_sync, []),
         ("status", cmd_status, [("--json", {"action": "store_true"})]),
         ("export-board", cmd_export_board, []),
-        ("events", cmd_events, []),
     ]
 
 def bus_commands() -> list[Command]:
@@ -166,10 +164,18 @@ def words_left(p: argparse.ArgumentParser, a: argparse.Namespace, left: list[str
         p.error("unrecognized arguments: %s" % " ".join(left))
     return a
 
+GONE = {"decide": 'p8 say note --agent <you> --text "<the choice, and why>"',
+        "delta": "git status, and p8 who <path>... for where each file falls",
+        "events": "p8 hear, or p8 status --json"}  # a command that went, with what does its work now, answered for one release
+
+def gone(argv: list[str]) -> None:
+    """A command that went ends here, with what to use instead."""
+    if argv[:1] and argv[0] in GONE:
+        sys.exit("p8: there is no command %s any more. Use: %s" % (argv[0], GONE[argv[0]]))
+
 def run(argv: list[str]) -> None:
-    """Parse the command line and run the command it names."""
-    if argv[:1] == ["decide"]:
-        sys.exit("p8: there is no command decide. Record a choice with: p8 say note --agent <you> --text \"<the choice, and why>\"")
+    """Parse the command line and run the command it names. A command that went is answered with what to use instead."""
+    gone(argv)
     if argv and argv[0] in TOLD:
         with at_work(Args(cmd=argv[0], agent=dict(zip(argv, argv[1:])).get("--agent"))):  # a sign of its holder, as every command is
             told(argv)

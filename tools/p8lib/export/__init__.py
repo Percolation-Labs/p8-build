@@ -15,20 +15,6 @@ from p8lib.heliograph import signals
 from p8lib.export.landed import Work, where_landed
 from p8lib.export.state import cmd_status as cmd_status  # the state file follows the board from the moment the tool is loaded
 
-def cmd_events(a: Args) -> None:
-    """The record counted by kind, with the requests, collisions and commit waits."""
-    ev = events()
-    counts: dict[str, int] = {}
-    for e in ev:
-        counts[e["kind"]] = counts.get(e["kind"], 0) + 1
-    print(json.dumps(counts, sort_keys=True))
-    for e in ev:
-        if e["kind"] in ("need", "occupied", "unowned_dirty"):
-            print(json.dumps(e))
-    waits = [e["waited"] for e in ev if e["kind"] == "commit"]
-    if waits:
-        print("commit lock waits: max %.3fs, total %.3fs over %d commits" % (max(waits), sum(waits), len(waits)))
-
 def box_overlaps(cards: dict[str, Card]) -> dict[str, list[dict[str, Json]]]:
     """For each card still in play, the other such cards whose boxes take in some of the same files. Each one is a
     collision known in advance. Cards with a surface collide on a module. A pattern box also holds files that do not
