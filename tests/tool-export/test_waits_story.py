@@ -4,6 +4,15 @@ import json, os, shutil, subprocess, sys
 
 from story_kit import ENV, P8, clock, designed, git, p8
 
+OLD_RELEASE = """#!%s
+import os, sys
+args, back = sys.argv[1:], {"board": ["status", "--cards"], "clauses": ["check", "--clauses"]}
+if any(w in ("--cards", "--clauses", "--module") for w in args):
+    sys.stderr.write("p8: error: unrecognized arguments\\n"); sys.exit(2)  # as argparse refuses
+args = back.get(args[0], [args[0]]) + args[1:] if args[:1] != ["extend"] else ["claim", args[1], "--module"] + args[2:]
+os.execv(sys.executable, [sys.executable, %r] + args)
+"""  # a release from before the merges: it knows the old names alone, and answers them as the tool does now
+
 BARE = os.pathsep.join(d for d in os.environ["PATH"].split(os.pathsep) if not any(os.path.exists(os.path.join(d, p)) for p in ("p8", "p8b")))  # no p8 of this machine
 
 
@@ -14,7 +23,8 @@ def test_a_tool_with_no_core_asks_the_installed_release(tmp_path):
     BRD-16: such a command is handed off before it changes anything, so p8 cut cuts the card once.
     IDLE-4: the installed p8 is also found where a release puts it, when that folder is not on the PATH.
     CORE-41: who, hear, settings and clauses, which the core answers alone, are answered so too, also beside a p8b too old to know them.
-    IDLE-5: an installed p8b that knows what waits answers it for such a tool, and decides no lease and no check for it."""
+    IDLE-5: an installed p8b that knows what waits answers it for such a tool, and decides no lease and no check for it.
+    P8-35: a release from before a command was merged, which refuses its new form, is asked again by the old name."""
     a, bare, home = designed(tmp_path, "store,orders"), tmp_path / "bare", tmp_path / "home"
     for part in ("tools", os.path.join("core", "packs")):  # a checkout in which nobody built the core
         shutil.copytree(os.path.join(os.path.dirname(os.path.dirname(P8)), part), bare / part, ignore=shutil.ignore_patterns("__pycache__"))
@@ -71,4 +81,10 @@ def test_a_tool_with_no_core_asks_the_installed_release(tmp_path):
         assert none.returncode == 1 and none.stdout == "" and none.stderr.count("\n") == 1 and "dune build --root core" in none.stderr
         none = cored("say", "note", "--agent", "Ada", "--text", "with none", release=False)
         assert none.returncode == 1 and "dune build --root core" in none.stderr and kept() == before and "with none" not in p8(a, "hear", "--last", "1")  # BRD-15
+    (home / ".local" / "bin" / "p8").write_text(OLD_RELEASE % (sys.executable, P8))
+    with clock(13):
+        for new, said in ((("status", "--cards"), "orders"), (("check", "--clauses"), " live"),
+                          (("claim", "store", "--module", "orders", "--agent", "Ada", "--why", "w"), "extended store")):
+            r = cored(*new)
+            assert r.returncode == 0 and said in r.stdout, r.stdout + r.stderr
     git(a, "fsck", "--connectivity-only")
