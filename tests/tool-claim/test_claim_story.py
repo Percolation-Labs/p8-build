@@ -3,6 +3,8 @@
 in test_commit_story.py, split off so each file stays well inside the seconds a story may cost."""
 import os
 
+from test_needs_story import asked, closed_without_a_commit
+
 from story_kit import designed, git, head, p8, put, run, schematic, status
 
 
@@ -64,3 +66,9 @@ def test_a_box_grows_and_a_commit_takes_only_its_own(tmp_path):
     assert "no module store in the schematic" in run(a, "test", "store", "--agent", "Ada").stderr
     p8(a, "init")
     assert "Ada is working on store (module orders)" in p8(a, "status")
+
+    a, b = asked(tmp_path / "close-needs")
+    p8(a, "cut", "needs-contracts", "--module", "contracts", "--surface", "contracts", "--title", "Close needs", "--agent", "Ada")
+    p8(a, "claim", "needs-contracts", "--agent", "Ada")
+    closed_without_a_commit(a, b)
+    assert "[needs 1, answered 1]" in p8(a, "status", "--cards")

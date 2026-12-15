@@ -25,7 +25,7 @@ def dropped_in_a_subfolder(tmp_path) -> None:
         assert f.read() == trunk
 
 
-def test_a_commit_is_judged_by_the_committed_tool(tmp_path, monkeypatch):
+def a_commit_is_judged_by_the_committed_tool(tmp_path, monkeypatch):
     """BLD-7: one agent's uncommitted, stricter check fails nobody's commit, and once committed it judges itself."""
     dropped_in_a_subfolder(tmp_path)
     a = designed(tmp_path, "store")

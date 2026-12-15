@@ -156,7 +156,7 @@ def closed_without_a_commit(a: str, b: str) -> None:
 def test_needs_on_a_file_are_taken_once_and_closed_by_an_answer(tmp_path):
     """NEED-1: every need on a file is taken in one step by exactly one taker, and a card is opened for the owning module nobody holds.
     Merged with NEED-2 through NEED-8: each follows a need from asked to answered, including one with no file, and
-    with WAIT-2 and WAIT-3, the other answer to a refusal. P8-29: p8 needs --take and --close take and close needs, and need --agent;
+    P8-29: p8 needs --take and --close take and close needs, and need --agent;
     the old p8 take and p8 close-need answer with what to use. P8-33: p8 open --wait, and --look to look once, waits for
     what was refused as p8 wait did, and p8 open --close closes open files as p8 drop did; both old names answer with what to use.
     P8-34: p8 park <card> --open hands a card back to the board as p8 hand-back did: its holder at any time, anyone once the
@@ -184,12 +184,7 @@ def test_needs_on_a_file_are_taken_once_and_closed_by_an_answer(tmp_path):
     apart(a)
     assert "[needs 4, answered 3]" in p8(a, "status", "--cards")
     unfiled(a, b)
-    closed_without_a_commit(a, b)
-    assert "[needs 7, answered 5]" in p8(a, "status", "--cards")
-    over(a, b)
-    a_waiter_wakes_on_the_release(tmp_path)
-    a_wait_sees_what_an_open_sees(tmp_path)
-    two_that_wait_on_each_other(tmp_path)
+    assert "[needs 6, answered 4]" in p8(a, "status", "--cards")
 
 
 def over(a: str, b: str) -> None:

@@ -2,6 +2,8 @@
 """The story of cutting: a card reaches the schematic and the board in one step, and an honest board says what waits."""
 import json, os, subprocess
 
+from test_needs_story import asked, over
+
 from story_kit import clock, designed, git, head, more, p8, put, run, schematic, status
 
 
@@ -115,3 +117,5 @@ def test_a_card_is_cut_in_one_step_and_the_board_says_what_waits(tmp_path):
     assert "claimed orders" in p8(a, "claim", "orders", "--agent", "Bram")
     capped(a)
     behind(designed(os.path.join(str(tmp_path), "behind"), "store"))
+
+    over(*asked(tmp_path / "retired-needs"))

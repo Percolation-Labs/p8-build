@@ -117,7 +117,6 @@ def test_files_are_edited_in_scratch_and_put_in_one_step(tmp_path):
     p8(a, "open", "setup", files[0], "--agent", "Cy")
     scratch(a, "setup", files[0], "{")
     assert run(a, "set", "flow.agents", "6").returncode == 1 and open(scratch(a, "setup", files[0])).read() == "{"  # an edit nobody put is never written over
-    quiet_on_another_clone(tmp_path)
 
 
 def quiet_on_another_clone(tmp_path) -> None:

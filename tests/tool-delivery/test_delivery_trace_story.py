@@ -3,6 +3,8 @@
 Split from test_delivery_story.py, so each file stays inside the seconds a story may cost."""
 import os, subprocess, sys
 
+from test_committed_tool_story import a_commit_is_judged_by_the_committed_tool
+
 from story_kit import designed, git, p8, put, run
 
 
@@ -43,3 +45,5 @@ def test_a_break_is_traced_to_its_commit(tmp_path, monkeypatch):
     assert said.returncode == 5 and "already red" not in said.stdout and "Fix them and commit again" in said.stdout, said.stdout
     log = subprocess.run(["git", "log", "-1", "--format=%s|%b"], cwd=a, capture_output=True, text=True).stdout
     assert log.startswith("store: a break forced in|Clause: STO-9")  # refused, so the break is still the last commit, and COM-2: its subject is one line
+
+    a_commit_is_judged_by_the_committed_tool(tmp_path / "committed-tool", monkeypatch)
