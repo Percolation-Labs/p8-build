@@ -67,11 +67,13 @@ def release(a: Args, files: list[str], why: str) -> None:
 
 def who(paths: list[str]) -> dict[str, dict[str, object]]:
     """Who holds each file, as the one lease decision would answer an open of it: the card, its holder, whether the
-    card only keeps it after a hand-back, and when its lease runs out. Empty without the core."""
+    card only keeps it after a hand-back, and when its lease runs out, on the same work in this machine's scratch
+    spaces as that open. Empty without the core."""
     p8b = core()
     if not p8b or not paths:
         return {}
-    r = subprocess.run([p8b, "who", *paths, "--project", ROOT], capture_output=True, text=True)
+    seen = worked(time.time())
+    r = subprocess.run([p8b, "who", *paths, "--project", ROOT] + (["--worked", seen] if seen else []), capture_output=True, text=True)
     if r.returncode:
         sys.exit(r.stderr.strip() or "p8: p8b who failed")
     found = [json.loads(l) for l in r.stdout.splitlines() if l.startswith("{")]

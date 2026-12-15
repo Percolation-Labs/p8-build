@@ -3,7 +3,7 @@
 And the other answer to a refusal, a wait (ADR M9): woken on the release, in the order refused."""
 import json, os, subprocess, sys, time
 
-from story_kit import ENV, P8, designed, git, more, p8, put, run
+from story_kit import ENV, P8, clock, designed, git, more, p8, put, run
 
 FILE = "demo/orders/interface.py"
 HELD = "demo/store/_impl/__init__.py"
@@ -156,7 +156,7 @@ def closed_without_a_commit(a: str, b: str) -> None:
 def test_needs_on_a_file_are_taken_once_and_closed_by_an_answer(tmp_path):
     """NEED-1: every need on a file is taken in one step by exactly one taker, and a card is opened for the owning module nobody holds.
     Merged with NEED-2 through NEED-8: each follows a need from asked to answered, including one with no file, and
-    with WAIT-2, the other answer to a refusal."""
+    with WAIT-2 and WAIT-3, the other answer to a refusal."""
     a, b = asked(tmp_path)
     listed = p8(b, "needs")
     assert "%s: module contracts, nobody holds it" % FILE in listed and "(no file named): in no module" in listed
@@ -184,6 +184,7 @@ def test_needs_on_a_file_are_taken_once_and_closed_by_an_answer(tmp_path):
     assert "[needs 7, answered 5]" in p8(a, "board")
     over(a, b)
     a_waiter_wakes_on_the_release(tmp_path)
+    a_wait_sees_what_an_open_sees(tmp_path)
 
 
 def over(a: str, b: str) -> None:
@@ -236,3 +237,33 @@ def a_waiter_wakes_on_the_release(tmp_path) -> None:
     assert cy.returncode == 3 and "%s is free, and Bram was refused it first" % HELD in cy.stdout
     p8(b, "open", "orders", HELD, "--agent", "Bram")
     assert "held by Bram on card orders" in run(c, "wait", "api", HELD, "--agent", "Cy", "--look").stdout
+
+
+# p8 wait with no p8b beside the tool, and no release installed to hand the command to
+NO_CORE = """
+import sys
+sys.path.insert(0, sys.argv[1])
+sys.argv = ["p8"] + sys.argv[2:]
+from p8lib.claim import waiting
+waiting.core = lambda: None
+from p8lib.cli import main
+main()
+"""
+
+
+def a_wait_sees_what_an_open_sees(tmp_path) -> None:
+    """WAIT-3, part of the first needs story: p8 wait reads who holds a file by the one rule p8 open is decided by, so a
+    holder that put the file and still works on it in its scratch space holds it for both; and with no p8b to read
+    the leases a wait says so, and never that a file is free."""
+    a = designed(os.path.join(str(tmp_path), "seen"), "store,orders")
+    with clock(-30):  # Ada's last event is past her term, and her copy in the scratch space changes now
+        p8(a, "claim", "store", "--agent", "Ada"); p8(a, "claim", "orders", "--agent", "Bram")
+        put(a, "store", "Ada", {HELD: "SHELF = 1\n"})
+    with open(os.path.join(a, ".git", "p8", "scratch", "store", HELD), "w") as f:
+        f.write("SHELF = 2\n")
+    assert run(a, "open", "orders", HELD, "--agent", "Bram").returncode == 3
+    looked = run(a, "wait", "orders", HELD, "--agent", "Bram", "--look")
+    assert looked.returncode == 3 and "%s is held by Ada on card store" % HELD in looked.stdout, looked.stdout + looked.stderr
+    blind = subprocess.run([sys.executable, "-c", NO_CORE, os.path.dirname(P8), "wait", "orders", HELD, "--agent", "Bram", "--look"],
+                           cwd=a, env=dict(ENV, P8_HANDED_ON="1"), capture_output=True, text=True)
+    assert blind.returncode == 1 and "free" not in blind.stdout and "no release of p8 is installed to ask instead" in blind.stderr, blind.stdout + blind.stderr
