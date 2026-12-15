@@ -5,7 +5,7 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 commit",
-   "last_sign_minutes_ago": 734.8,
+   "last_sign_minutes_ago": 734.9,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
    "minutes_in_hand": 761.2,
@@ -19,14 +19,14 @@
    "surface": [
     "scenario"
    ],
-   "worked": 760.9
+   "worked": 761.0
   },
   {
    "agent": "Milo2",
    "card": "follow-passes-the-cores-lines-as-they-come",
    "claimed": 1797331745.763,
    "doing": "p8 hear",
-   "last_sign_minutes_ago": 8.2,
+   "last_sign_minutes_ago": 8.3,
    "last_words": "One question for init in the core: p8 init --modules and --accept write files the way put_files does (land them, note them in written.json, give the same bytes to any card that has one open). Does your open-try-put card give p8b a function for that, a command putting its own files? If it does, tell me its name when it lands and I will use it rather than write a second one. If not, I will add a small one beside Ledger after your card.",
    "machine": 0.0,
    "minutes_in_hand": 13.5,
@@ -52,7 +52,7 @@
    "last_sign_minutes_ago": 0.0,
    "last_words": "Milo2: I open core/src/cli/cli.ml now, for four lines: open, put and try go to Waiting.main, Putting.main and Trying.main in the reading list, open leaves the ask match, and the usage gets Opening.usage. My card does not need .p8/schematic.json: the check agrees without it, so it is yours. To your question: no. My card adds no command that puts the tool's own files. written.py and put_files stay in Python. Landing.land_all, Ledger.keep and Ledger.written are what there is to build on, so add yours beside Ledger. I'll say here when cli.ml, pack.py, cli/__init__.py and check/__init__.py are closed, which is at the commit.",
    "machine": 0.0,
-   "minutes_in_hand": 17.8,
+   "minutes_in_hand": 17.9,
    "module": "cli",
    "note": "core tests, delivery and needs stories pass in a clone; next: the full suite, the new tests run against the old code, old vs new compared at several moments",
    "of": 5,
@@ -69,7 +69,7 @@
     "contract",
     "tool"
    ],
-   "worked": 17.8
+   "worked": 17.9
   }
  ],
  "faults": [
@@ -82,12 +82,11 @@
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 2330 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card follow-passes-the-cores-lines-as-they-come (Milo2) works, unclaimed for 2052 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card follow-passes-the-cores-lines-as-they-come (Milo2) works, unclaimed for 905 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card follow-passes-the-cores-lines-as-they-come (Milo2) works, unclaimed for 2387 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>",
-  "fault line: verifying the trunk takes 66s of processor time, past the 60 of testing.local_budget_secs. Cut a card to make the tests faster."
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card follow-passes-the-cores-lines-as-they-come (Milo2) works, unclaimed for 2387 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 3837.4
+  "oldest_minutes": 3837.5
  },
  "open_cards": [],
  "open_unheld": [],
@@ -101,7 +100,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2718.8,
+   "last_sign_minutes_ago": 2718.9,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -125,7 +124,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2743.0,
+   "last_sign_minutes_ago": 2743.1,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -151,7 +150,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2769.5,
+   "last_sign_minutes_ago": 2769.6,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -164,7 +163,7 @@
    "cards": [
     "follow-passes-the-cores-lines-as-they-come"
    ],
-   "last_sign_minutes_ago": 8.2,
+   "last_sign_minutes_ago": 8.3,
    "reason": null,
    "role": null,
    "started": null,
@@ -188,7 +187,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1985.1,
+   "last_sign_minutes_ago": 1985.2,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -201,7 +200,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 734.8,
+   "last_sign_minutes_ago": 734.9,
    "reason": null,
    "role": null,
    "started": null,
@@ -214,7 +213,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 2489.3,
+   "last_sign_minutes_ago": 2489.4,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -227,7 +226,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 2512.0,
+   "last_sign_minutes_ago": 2512.1,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -253,7 +252,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2745.6,
+   "last_sign_minutes_ago": 2745.7,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -266,7 +265,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 2337.4,
+   "last_sign_minutes_ago": 2337.5,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -292,7 +291,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2704.6,
+   "last_sign_minutes_ago": 2704.7,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -303,7 +302,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2230.1,
+   "last_sign_minutes_ago": 2230.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -316,7 +315,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2694.3,
+   "last_sign_minutes_ago": 2694.4,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -327,7 +326,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 2509.4,
+   "last_sign_minutes_ago": 2509.5,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -340,7 +339,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 24.2,
+   "last_sign_minutes_ago": 24.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -351,7 +350,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2366.1,
+   "last_sign_minutes_ago": 2366.2,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -364,7 +363,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 2669.8,
+   "last_sign_minutes_ago": 2669.9,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -377,7 +376,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 2680.5,
+   "last_sign_minutes_ago": 2680.6,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -390,7 +389,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 2661.9,
+   "last_sign_minutes_ago": 2662.0,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -411,6 +410,6 @@
   "Milo2",
   "Remy"
  ],
- "written": 1797332553.4,
- "written_at": "2026-12-15 11:02:33 UTC"
+ "written": 1797332557.0,
+ "written_at": "2026-12-15 11:02:37 UTC"
 }
