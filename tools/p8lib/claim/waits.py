@@ -1,15 +1,15 @@
-"""What waits on somebody, asked of the core: the open cards nobody took, the finished work that never landed and the last
-words of who holds a card. p8b watch tells the coordinator by the same rules. Where this tool has no p8b to ask, the
-release installed on this machine answers for it."""
+"""What waits on somebody and who is at work, asked of the core: the open cards nobody took, the finished work that never
+landed, the needs and the one state of every agent. p8b watch tells the coordinator by the same rules. Where this tool
+has no p8b to ask, the release installed on this machine answers for it."""
 from __future__ import annotations
 
 import json, os, subprocess, sys
 from dataclasses import dataclass, field, fields
 from typing import NoReturn, Type, TypeVar
 
-from p8lib.gitio import Json, ROOT, tip
-from p8lib.gitio import home
+from p8lib.gitio import Json, ROOT, home, now, tip
 from p8lib.check import BUILD_IT, core_says
+from p8lib.claim.asking import worked
 from p8lib.record import Event
 
 HANDED_ON = "P8_HANDED_ON"  # set for the p8 that was asked in this one's place, so none hands the question on again
@@ -34,9 +34,12 @@ class Need:
 class Waits:
     """What the core said waits, or nothing where nobody could be asked."""
     idle: list[str] = field(default_factory=list)          # the open cards an agent could have taken for longer than flow.card_minutes
-    words: dict[str, str] = field(default_factory=dict)    # by card in hand, the last its holder itself said of it
     undelivered: list[str] = field(default_factory=list)   # the fault lines of done cards that origin's trunk does not hold
     needs: list[Need] = field(default_factory=list)        # every need on the record, oldest first
+    agents: list[dict[str, Json]] = field(default_factory=list)   # each card in hand with its holder, then each agent that just closed one
+    roster: list[dict[str, Json]] = field(default_factory=list)   # each agent once, in its one state
+    lines: list[tuple[str, str | None]] = field(default_factory=list)  # the roster in plain lines, each with where the minutes of its card went
+    no_sign: list[str] = field(default_factory=list)       # the fault lines of cards whose holder gave no sign
 
 Row = TypeVar("Row", Need, Waits)
 
@@ -47,7 +50,7 @@ def row(kind: Type[Row], said: Json) -> Row:
 def waits(at: str | None, changed: dict[str, str] | None = None, added: Event | None = None, undelivered: bool = False) -> Waits | None:
     """What waits at a board commit, with the files and the event of one not made yet read on top of it. None when no p8b
     here can say."""
-    words = ["waits", "--needs"] + (["--at", at] if at else []) + [w for path, sha in (changed or {}).items() for w in ("--changed", "%s=%s" % (path, sha))]
+    words = ["waits", "--needs", "--agents", "--worked", worked(now())] + (["--at", at] if at else []) + [w for path, sha in (changed or {}).items() for w in ("--changed", "%s=%s" % (path, sha))]
     r = core_says(words + ["--event"] * bool(added) + ["--undelivered"] * undelivered, json.dumps(added) if added else None, or_installed=True)
     if r is None or r.returncode:
         sys.stderr.write(r.stderr if r else "")

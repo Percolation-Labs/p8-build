@@ -18,15 +18,6 @@ let rec parse a = function
       parse { a with changed = (String.sub pair 0 cut, String.sub pair (cut + 1) (String.length pair - cut - 1)) :: a.changed } rest
   | word :: _ -> Error ("unknown or incomplete option " ^ word)
 
-let words (m : Moment.t) =
-  let seen = { Lease.events = m.events; flashes = m.flashes; worked = m.worked; carried = [] } in
-  let word (c : Card_types.card) =
-    match (c.status, c.owner) with
-    | Doing, Some holder -> Option.map (fun w -> (c.id, `String w)) (Watch_stopped.words seen ~holder ~card:c.id)
-    | _ -> None
-  in
-  List.filter_map word m.cards
-
 let answer (p : Project.t) a =
   let event = if a.event then Some (In_channel.input_all stdin) else None in
   let* m = Moment.read p ~at:a.at ~changed:a.changed ~event ~worked:a.worked in
@@ -37,7 +28,7 @@ let answer (p : Project.t) a =
   let drawn = List.map (fun c -> Jx.str c "id") (Jx.list p.schematic.raw "cards") in
   let late = if a.undelivered then Watch_undelivered.(faults p ~now ~limit (waiting m.events m.cards)) else [] in
   let strings l = `List (List.map (fun s -> `String s) l) in
-  Ok (`Assoc ([ ("idle", strings Watch_idle.(overdue ~now ~limit (free ~drawn m.events m.cards))); ("words", `Assoc (words m)); ("undelivered", strings late) ] @ needs @ agents))
+  Ok (`Assoc ([ ("idle", strings Watch_idle.(overdue ~now ~limit (free ~drawn m.events m.cards))); ("undelivered", strings late) ] @ needs @ agents))
 
 let main words =
   let asked = parse { dir = "."; at = None; changed = []; event = false; undelivered = false; needs = false; agents = false; worked = [] } words in

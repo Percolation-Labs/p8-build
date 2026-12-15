@@ -3,13 +3,14 @@ from __future__ import annotations
 
 import sys, time
 
-from p8lib.gitio import Args, Json
+from p8lib.gitio import Args, Json, now
 from p8lib.record import Card, all_cards, events, read_card, write_card
 from p8lib.sync import sync
 from p8lib.delivery.scratch import ledger, space
 from p8lib.claim.flags import limit
 from p8lib.claim.holding import expired, lease_term, stepping
 from p8lib.claim.signs import silent_minutes
+from p8lib.heliograph import signals
 from p8lib.jurisdiction import Hold
 
 BACK = "handed_back"            # what a card carries about the hand-back that put it back on the board
@@ -83,31 +84,36 @@ def say_what_stays_open(card: str) -> None:
         print("the card keeps its file leases on %s, so nothing it put is left with no owner. Whoever claims it next commits them; "
               "another card that opens one carries what was put in it." % ", ".join(kept))
 
-def refuse_while_heard(a: Args, holder: str, sign: Json) -> None:
+def left_at(holder: str, card: str) -> tuple[float | None, Json]:
+    """How many minutes ago a holder was last heard from on its card, and its latest flash there."""
+    quiet, flash = silent_minutes(holder, card, now()), signals().get(holder, {})
+    return None if quiet is None else round(quiet, 1), flash if flash.get("card") == card else {}
+
+def refuse_while_heard(a: Args, holder: str, quiet: float | None) -> None:
     """Refuse a hand-back by anyone but the holder while the holder is still heard from: inside a step it declared
     and has not finished, within flow.step_cap_minutes, or with a sign inside flow.card_minutes."""
     if stepping(Hold("", a.card, holder, 0.0), time.time()):
         sys.exit("p8: %s holds %s and declared a step on it that has not passed. A declared step holds the card to its end, "
                  "within flow.step_cap_minutes: p8 claim of one of its modules says when it runs out." % (holder, a.card))
-    if sign.get("state") != "silent" and (sign.get("last_sign_minutes_ago") or 0) <= limit():
+    if quiet is not None and quiet <= limit():
         sys.exit("p8: %s holds %s and gave a sign %s minutes ago, inside the %d of flow.card_minutes. A card is handed back by its "
                  "holder, or by anyone once its holder has gone silent past that: p8 status measures it." % (
-                     holder, a.card, sign.get("last_sign_minutes_ago"), limit()))
+                     holder, a.card, quiet, limit()))
 
-def hand_back(a: Args, sign: Json) -> None:
-    """Give a card back to the board: open, with no holder, and its modules free for the next agent. Its holder may do
-    it at any time, and anyone may once that holder has given no sign past flow.card_minutes, which p8 status measures.
-    An agent that said what blocks it and then fell silent is silent: a reason to wait holds no module for good. The record carries who handed it back, why, who held it and the step that holder last flashed."""
+def cmd_hand_back(a: Args) -> None:
+    """Hand a card back to the board, by its holder at any time or by anyone once that holder has given no sign past
+    flow.card_minutes. The card returns to open and its modules are free, so one stopped agent cannot hold a module for
+    good. An agent that said what blocks it and then fell silent is silent too. The next agent to claim it is told who handed it back, why, and the step its holder last flashed."""
     sha, c = read_card(a.card)
     if c is None:
         sys.exit("p8: no such card " + a.card)
     holder = c.get("owner")
     if c.get("status") != "doing" or not holder:
         sys.exit("p8: nobody holds %s, so there is nothing to hand back. It is %s." % (a.card, c.get("status")))
+    quiet, flash = left_at(holder, a.card)
     if a.agent != holder:
-        refuse_while_heard(a, holder, sign)
-    back = {"held_by": holder, "by": a.agent, "why": a.why, "silent_minutes": sign.get("last_sign_minutes_ago"),
-            "step": sign.get("step"), "of": sign.get("of"), "note": sign.get("note")}
+        refuse_while_heard(a, holder, quiet)
+    back = {"held_by": holder, "by": a.agent, "why": a.why, "silent_minutes": quiet, **{k: flash.get(k) for k in ("step", "of", "note")}}
     c[BACK], c["status"], c["owner"] = back, "open", None
     for gone in ("resumed", "waits_on", "waits_why"):
         c.pop(gone, None)
