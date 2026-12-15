@@ -6,11 +6,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Iterator
 
-from p8lib.gitio import P8DIR, ROOT, git
-
-NEW, OLD = ".p8-new", ".p8-old"    # a file written beside its place, and the one it replaces, kept until the set is in
-
-LINK = 0o120000                    # the mode Git gives a symbolic link
+from p8lib.gitio import OBJECTS, P8DIR, ROOT
 
 @dataclass(frozen=True)
 class Arrival:
@@ -59,64 +55,14 @@ def hashes(paths: list[str], root: str = ROOT, filters: bool = False) -> dict[st
         out.update(zip(there, r.stdout.split()))
     return out
 
-def unseen() -> None:
-    """Git never reports the files a landing writes beside their places, so no commit and no board ever sees one."""
-    path = git("rev-parse", "--git-path", "info/exclude").stdout.strip()
-    path = path if os.path.isabs(path) else os.path.join(ROOT, path)
-    have = open(path).read() if os.path.exists(path) else ""
-    if "*" + NEW not in have:
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "a") as f:
-            f.write("*%s\n*%s\n" % (NEW, OLD))
-
-def beside(root: str, a: Arrival) -> None:
-    """Write one arriving file whole, beside the place it will take."""
-    full = os.path.join(root, a.path)
-    os.makedirs(os.path.dirname(full), exist_ok=True)
-    if os.path.lexists(full + NEW):
-        os.unlink(full + NEW)
-    if a.data is not None and a.mode == LINK:
-        os.symlink(a.data.decode(), full + NEW)
-    elif a.data is not None:
-        with open(full + NEW, "wb") as f:
-            f.write(a.data)
-        os.chmod(full + NEW, a.mode)
-
-def swap(root: str, a: Arrival) -> None:
-    """Put one file in its place by a rename, keeping what was there beside it until the whole set is in."""
-    full = os.path.join(root, a.path)
-    if os.path.lexists(full) and a.data is None:
-        os.rename(full, full + OLD)
-    elif os.path.lexists(full):
-        os.link(full, full + OLD, follow_symlinks=False)
-    if a.data is not None:
-        os.replace(full + NEW, full)
-
-def undo(root: str, done: list[Arrival]) -> None:
-    """Give every file that was already swapped its old content back, or take it away if it was new."""
-    for a in reversed(done):
-        full = os.path.join(root, a.path)
-        if os.path.lexists(full + OLD):
-            os.replace(full + OLD, full)
-        elif os.path.lexists(full):
-            os.unlink(full)
-
 def land(arrivals: list[Arrival], root: str = ROOT) -> None:
-    """The transaction on the shared folder. Every file is first written whole beside its place, then each takes its
-    place by a rename, so no reader sees half a file. If any step fails, every file goes back as it was and the tool stops."""
-    unseen()
-    done: list[Arrival] = []
-    try:
-        for a in arrivals:
-            beside(root, a)
-        for a in arrivals:
-            done.append(a)
-            swap(root, a)
-    except OSError as e:
-        undo(root, done)
-        sys.exit("p8: nothing was put. The shared folder is as it was: %s" % e)
-    finally:
-        for a in arrivals:
-            for left in (os.path.join(root, a.path) + NEW, os.path.join(root, a.path) + OLD):
-                if os.path.lexists(left):
-                    os.unlink(left)
+    """The transaction on the shared folder, while the caller holds landing(): p8b land writes every file whole beside
+    its place, then renames each into it, so no reader sees half a file. If any step fails, every file goes back as
+    it was and the tool stops."""
+    from p8lib.check import BUILD_IT, core_says  # asked here: p8lib.check reads the folder this module lands in
+    given = "".join("%s\t%s\t%o\n" % (a.path, "-" if a.data is None else OBJECTS.write("blob", a.data), a.mode) for a in arrivals)
+    r = core_says(["land", "--held"], given=given)
+    if r is None:
+        sys.exit("p8: nothing was put, because no p8b that runs here and lands files came with the tool. " + BUILD_IT)
+    if r.returncode:
+        sys.exit(r.stderr.strip())

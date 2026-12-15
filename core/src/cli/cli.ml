@@ -40,6 +40,7 @@ let usage entries =
         command ("watch", "wait for messages on the board to the names given by --for, print each, and leave a receipt") ]
     @ List.map command Asking.usage
     @ [ command ("pr", "pr <name> --title \"ADR: ...\" --body FILE: deliver the newest verified commit on main as the branch pr/<name>, its message carrying the decision");
+        command ("land", "land [--held]: put the files given on standard input, one 'path<TAB>blob|-<TAB>mode' a line, into the shared folder whole or not at all, under landing.lock unless the caller holds it");
         command ("who", "who <path>... [--contract M]... [--worked CARD=SECONDS,...]: who holds each file and each module's contract, as the lease decides an open of it, one line of JSON each");
         command Status.usage;
         command Needing.usage;
@@ -184,8 +185,10 @@ let who args =
   | Ok (project, worked, paths) -> Who.run ~worked project paths
   | Error e -> prerr_endline ("p8b: " ^ e); 2
 
-(* The commands that read the board and print what they read, each with its own words. *)
-let reading = [ ("status", Status.main); ("needs", Needing.main); ("write", Writing.main); ("sync", Syncing.main) ]
+(* The commands that read their own words, which no stage declares. *)
+let reading =
+  [ ("status", Status.main); ("needs", Needing.main); ("write", Writing.main); ("sync", Syncing.main); ("who", who);
+    ("pr", Pull_request.main); ("land", Landing.main) ]
 
 (* The version is answered before anything is looked for, so it is told anywhere. *)
 let main argv =
@@ -196,8 +199,6 @@ let main argv =
     | _ :: args, _ when Telling.knows args -> Telling.main args
     | _ :: args, entries when help_asked args -> print_string (usage entries); 0
     | _ :: (("claim" | "extend" | "open" | "release") :: _ as args), _ -> ask args
-    | _ :: "who" :: args, _ -> who args
-    | _ :: "pr" :: args, _ -> Pull_request.main args
     | _ :: cmd :: args, _ when List.mem_assoc cmd reading -> (List.assoc cmd reading) args
     | _ :: args, entries -> run entries args
     | [], _ -> 2
