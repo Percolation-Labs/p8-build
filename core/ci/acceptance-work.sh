@@ -80,7 +80,7 @@ both; r B p8b build; want "p8b build fails on the delivered work: $(echo "$o" | 
 page() { grep -qs '"MON-1"' "$b/.p8/site/data.json" || no "the page $1 has no clause MON-1"; }
 page "of the build"
 modules="$(python3 -c "import json; print(len(json.load(open('$b/.p8/schematic.json'))['modules']))")"
-cards="$(B p8 status --cards --all 2>/dev/null | grep -cE '^[a-z0-9-]+ +(open|doing|done) ')"
+cards="$(B p8 status --cards --all 2>/dev/null | grep -cE '^[a-z0-9-]+ +(open  |doing |done  )')"  # the card column, never "0 open cards"
 cat > "$T/page.js" <<'PAGE'
 const { chromium } = require('playwright');
 (async () => {
