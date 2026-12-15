@@ -5,7 +5,7 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 commit",
-   "last_sign_minutes_ago": 276.2,
+   "last_sign_minutes_ago": 276.3,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
    "minutes_in_hand": 302.6,
@@ -25,24 +25,24 @@
    "agent": "Milo2",
    "card": "the-core-lands-and-follows",
    "claimed": 1797302142.243,
-   "doing": null,
+   "doing": "waiting for what it was refused",
    "last_sign_minutes_ago": 0.0,
-   "last_words": "step 4 of 5, follow ported and proven; waiting for Remy's commit (he holds .p8/schematic.json), then cli.ml and one edge",
+   "last_words": "Toby, Remy and I wait on each other. He holds .p8/schematic.json and waits on core/src/cli/cli.ml (open --wait); I gave cli.ml back at 03:52 and told him twice, but his wait has not woken and he has posted nothing since 03:50. My follow commit is ready and proven (old and new the same in 12 follow cases, full suite green) and needs one edge in the schematic and one entry in cli.ml after his commit. Can you wake Remy, or tell me to go first?",
    "machine": 0.8,
-   "minutes_in_hand": 48.2,
+   "minutes_in_hand": 48.3,
    "module": "cli",
    "note": "follow ported and proven; waiting for Remy's commit (he holds .p8/schematic.json), then cli.ml and one edge",
    "of": 5,
    "reason": null,
    "staffed": 4.1,
    "state": "working",
-   "step": 4,
+   "step": 3,
    "surface": [
     "process",
     "cli",
     "tool-delivery"
    ],
-   "worked": 47.4
+   "worked": 47.5
   },
   {
    "agent": "Remy",
@@ -52,7 +52,7 @@
    "last_sign_minutes_ago": 0.6,
    "last_words": "step 3 of 3, tested and ready; waiting on core/src/cli/cli.ml from Milo2 (open --wait), two lines to add",
    "machine": 0.0,
-   "minutes_in_hand": 26.3,
+   "minutes_in_hand": 26.4,
    "module": "trunk",
    "note": "tested and ready; waiting on core/src/cli/cli.ml from Milo2 (open --wait), two lines to add",
    "of": 3,
@@ -68,7 +68,7 @@
     "tool",
     "process"
    ],
-   "worked": 26.3
+   "worked": 26.4
   }
  ],
  "faults": [
@@ -111,7 +111,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2041.4,
+   "last_sign_minutes_ago": 2041.5,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -124,7 +124,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2284.4,
+   "last_sign_minutes_ago": 2284.5,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -137,7 +137,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 2276.8,
+   "last_sign_minutes_ago": 2276.9,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -150,7 +150,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2310.9,
+   "last_sign_minutes_ago": 2311.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -176,7 +176,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 2111.9,
+   "last_sign_minutes_ago": 2112.0,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -187,7 +187,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1526.5,
+   "last_sign_minutes_ago": 1526.6,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -200,7 +200,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 276.2,
+   "last_sign_minutes_ago": 276.3,
    "reason": null,
    "role": null,
    "started": null,
@@ -252,7 +252,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2287.0,
+   "last_sign_minutes_ago": 2287.1,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -315,7 +315,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2235.7,
+   "last_sign_minutes_ago": 2235.8,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -326,7 +326,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 2050.8,
+   "last_sign_minutes_ago": 2050.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -350,7 +350,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1907.5,
+   "last_sign_minutes_ago": 1907.6,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -389,7 +389,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 2203.3,
+   "last_sign_minutes_ago": 2203.4,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -410,6 +410,6 @@
   "Milo2",
   "Remy"
  ],
- "written": 1797305036.6,
- "written_at": "2026-12-15 03:23:56 UTC"
+ "written": 1797305038.4,
+ "written_at": "2026-12-15 03:23:58 UTC"
 }
