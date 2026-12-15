@@ -1,4 +1,4 @@
 ; The tests of cli, in the module's own test folder.
-(test
- (name test_cli)
+(tests
+ (names test_cli test_pull_request)
  (libraries p8core support yojson unix))

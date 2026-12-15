@@ -39,7 +39,8 @@ let usage entries =
         command ("mark", "record the last build here in Git: one commit on p8-builds, and p8-good moves if it was clean");
         command ("watch", "wait for messages on the board to the names given by --for, print each, and leave a receipt") ]
     @ List.map command Asking.usage
-    @ [ command ("who", "who <path>... [--contract M]... [--worked CARD=SECONDS,...]: who holds each file and each module's contract, as the lease decides an open of it, one line of JSON each");
+    @ [ command ("pr", "pr <name> --title \"ADR: ...\" --body FILE: deliver the newest verified commit on main as the branch pr/<name>, its message carrying the decision");
+        command ("who", "who <path>... [--contract M]... [--worked CARD=SECONDS,...]: who holds each file and each module's contract, as the lease decides an open of it, one line of JSON each");
         command Status.usage;
         command Needing.usage;
         command Writing.usage;
@@ -196,6 +197,7 @@ let main argv =
     | _ :: args, entries when help_asked args -> print_string (usage entries); 0
     | _ :: (("claim" | "extend" | "open" | "release") :: _ as args), _ -> ask args
     | _ :: "who" :: args, _ -> who args
+    | _ :: "pr" :: args, _ -> Pull_request.main args
     | _ :: cmd :: args, _ when List.mem_assoc cmd reading -> (List.assoc cmd reading) args
     | _ :: args, entries -> run entries args
     | [], _ -> 2
