@@ -17,6 +17,14 @@ Run `p8 settings`. The `quality` settings hold the limits that `p8 check` enforc
 - No hidden state. No module-level mutable values and no singletons. What a part needs is passed in to `build`.
 - A comment says why. The code says what.
 
+## Extend Git
+
+Use Git wherever it provides the required capability. Before building storage, hashing, tree manipulation, history, staging, merging, worktree management or transport, check Git's commands and plumbing and established integrations. P8 adds the project's ownership, coordination, verification and publication workflow around those capabilities.
+
+A custom replacement must identify the capability Git lacks or provide measurements showing why the available implementation cannot meet the requirement. Record that evidence and the alternatives in the decision carried by the commit or PR. Prefer batching or an established integration before reproducing Git internals. Existing custom implementations are candidates for review, not precedent for new duplication.
+
+Keep ordinary Git tools usable. Scope a restriction to the shared state it protects and the guarantee that would be lost; preserve the coordination checks when changing how an operation is implemented.
+
 ## Holding a module others depend on
 
 - Everyone who needs a module gets a say in its contract before it is published, with `p8 need`. Before you publish or change an interface, read the needs addressed to it: `p8 hear --kind need --last 30`.
