@@ -1,6 +1,9 @@
 {
  "accept": "a directory at the place a landing writes beside a file gives 'nothing was put' and leaves every file and that directory as they were, with no crash",
  "contract": [],
+ "extended": [
+  "tool-claim"
+ ],
  "files": [
   "core/src/cli/landing.ml",
   "core/test/cli/test_landing.ml",
@@ -11,7 +14,8 @@
  "owner": "Remy",
  "status": "doing",
  "surface": [
-  "cli"
+  "cli",
+  "tool-claim"
  ],
  "title": "A landing that cannot write says so and leaves everything as it was"
 }
