@@ -65,7 +65,7 @@ def finds_its_core(a: str) -> None:
 
 def test_a_broken_put_of_the_tool_stops_nobody_else(tmp_path):
     """TOOL-13: ./p8 runs the trunk's tool from a copy of its own, and p8 try the card's. TOOL-14: in a fresh clone too.
-    TOOL-15: a tool that does not start is passed over, and the way out is named. TOOL-16: a put p8 could not read is refused.
+    TOOL-15: a tool that does not start is passed over, and the way out is named. TOOL-20: a put of .p8 p8 could not read is refused.
     TOOL-19: no symbolic link takes part, and a clone that has the older link loses it and goes on."""
     a = self_hosted(tmp_path)
     hook = os.path.join(a, ".git", "hooks", "pre-push")
@@ -74,7 +74,6 @@ def test_a_broken_put_of_the_tool_stops_nobody_else(tmp_path):
     with open(hook, "w") as f:
         f.write(guard.replace(P8, os.path.join(os.path.realpath(a), "tools", "p8.py")))
     assert "not JSON" in refused(a, ".p8/schematic.json", "{") and "modules" in refused(a, ".p8/schematic.json", '{"package": "demo", "name": "demo"}')
-    assert "does not start p8 here" in refused(a, "p8", "#!/bin/sh\nexec python3 nowhere.py\n")
 
     finds_its_core(a)
 

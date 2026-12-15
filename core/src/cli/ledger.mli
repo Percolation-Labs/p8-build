@@ -14,6 +14,12 @@ val clear : ?bases:(string * string option) list -> Project.t -> string -> strin
 (** Out of the scratch space: a copy the trunk holds goes, and so does one still as it was opened from [bases] that
     an earlier commit holds; any other moves to [<card>.dropped] and is named. [TXN-22] *)
 
+val set_aside : string -> string -> string option
+(** [set_aside home path]: move the copy to [<card>.dropped], or [.dropped.2] and on when another version is there; where it went. *)
+
+val files_in : string -> string -> string list
+(** [files_in home ""]: every file under a scratch space by its path in the project, a link to a folder among them. *)
+
 val release : Project.t -> string -> string list
 (** Give up everything a card has open: its copies as {!clear} takes them, its empty folders and its list. The paths it had open. *)
 

@@ -1,7 +1,7 @@
 """Clearing a scratch space: what the trunk holds goes, and every other file is moved aside and named. [TXN-22]"""
 from __future__ import annotations
 
-import filecmp, os, shlex
+import filecmp, os
 from contextlib import suppress
 from itertools import count
 
@@ -13,21 +13,6 @@ def files_in(home: str) -> list[str]:
     found = [os.path.join(d, n) for d, folders, files in os.walk(home)
              for n in files + [f for f in folders if os.path.islink(os.path.join(d, f))]]
     return sorted(os.path.relpath(p, home) for p in found)
-
-def never_opened(home: str, opened: list[str]) -> list[str]:
-    """The files of a scratch space that are not open, so no put carries them. One that Git ignores is not named:
-    it is what a run left behind, and no commit would take it."""
-    loose = sorted(set(files_in(home)) - set(opened))
-    ignored = set(git("check-ignore", "-z", "--stdin", inp="\0".join(loose), check=False).stdout.split("\0")) if loose else set()
-    return [p for p in loose if p not in ignored]
-
-def say_never_opened(card: str, agent: str, home: str, opened: list[str]) -> None:
-    """After a put, name each file it passed over because it was never opened, with the line that opens them all."""
-    loose = never_opened(home, opened)
-    if loose:
-        print("not put: %d files in your scratch space were never opened, so no put and no commit takes them:" % len(loose))
-        print("\n".join("  " + p for p in loose))
-        print("Open them where they stand, what you wrote is kept, and put again: p8 open %s %s --agent %s" % (card, shlex.join(loose), agent))
 
 def trunk_holds(home: str, paths: list[str], bases: dict[str, str | None]) -> set[str]:
     """Which of these copies may go, because the trunk holds them: what its last commit has at the same path, or a

@@ -6,9 +6,10 @@ import sys, time
 from p8lib.gitio import Args, Json, blob_at, git, is_ancestor, tip
 from p8lib.record import Card, all_cards, record
 from p8lib.sync import has_origin, sync
-from p8lib.delivery.stale import TRUNK
 from p8lib.claim.taking import NO_PATH, blob, needs_file, taken_on
 from p8lib.claim.waits import Need, needs_now
+
+TRUNK = "refs/remotes/origin/main"  # the trunk on origin, as this clone last fetched it
 
 def found_on(said: str) -> tuple[str, str | None]:
     """The full hash a name stands for in this clone, empty for none, and the tip of the trunk that holds it. With an

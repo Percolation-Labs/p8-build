@@ -87,6 +87,7 @@ What is true of the files it is given, with no judgement. The pack reports. The 
 - `literals` has every string literal with its line. Comments and docstrings are none.
 - `env` names the environment variables the file reads or sets by a literal name.
 - `said` is the docstrings of its functions as one text: a clause that a test names there is a tested one. A language that has no docstrings leaves it out, and the whole file is read for it.
+- `promises`, which a pack may leave out, maps each public name the file binds to what it promises, its signature as written. A put that removes or changes one changes the module's contract and asks for its contract lease; one only added breaks nobody. A file that does not parse promises one name, `<unparsed>`, which any change breaks.
 
 The core reads the rest itself: the list of files, the lines of every text file, and the project's OCaml sources, whose types are the compiler's to judge. `core/src/contract/contract.mli` lists the rules it judges with.
 

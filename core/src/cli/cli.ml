@@ -50,6 +50,7 @@ let usage entries =
         command Syncing.usage;
         command ("done", "done <card> --agent A: close the card once a commit carries it, the record holds its verification and its tests passed on the committed work");
         command Verifying.usage;
+        String.concat "\n" (List.map command Opening.usage);
         String.concat "\n" (List.map command Telling.usage);
         "";
         "options:"; option ("version", "", "print the version of p8b, anywhere: no project is looked for"); "  --project DIR     " ^ snd project_option ]
@@ -193,7 +194,7 @@ let who args =
 let reading =
   [ ("status", Status.main); ("needs", Needing.main); ("write", Writing.main); ("sync", Syncing.main); ("who", who);
     ("pr", Pull_request.main); ("land", Landing.main); ("follow", Following.main); ("commit", Committing.main); ("done", Finishing.main);
-    ("verify", Verifying.main); ("judge", Verifying.judge_main) ]
+    ("verify", Verifying.main); ("judge", Verifying.judge_main); ("open", Waiting.main); ("put", Putting.main); ("try", Trying.main) ]
 
 (* The version is answered before anything is looked for, so it is told anywhere. *)
 let main argv =
@@ -203,7 +204,7 @@ let main argv =
     | exception Invalid_argument e -> prerr_endline ("p8b: " ^ e); 2
     | _ :: args, _ when Telling.knows args -> Telling.main args
     | _ :: args, entries when help_asked args -> print_string (usage entries); 0
-    | _ :: (("claim" | "extend" | "open" | "release") :: _ as args), _ -> ask args
+    | _ :: (("claim" | "extend" | "release") :: _ as args), _ -> ask args
     | _ :: cmd :: args, _ when List.mem_assoc cmd reading -> (List.assoc cmd reading) args
     | _ :: args, entries -> run entries args
     | [], _ -> 2
