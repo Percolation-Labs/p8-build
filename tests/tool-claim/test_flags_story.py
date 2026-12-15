@@ -2,15 +2,15 @@
 """The story of flags: the board itself says what waits on someone, so no flag depends on a person remembering it."""
 import json, os, subprocess
 
-from story_kit import ENV, clock, designed, git, more, p8, put, run, schematic
+from story_kit import ENV, clock, designed, git, head, more, p8, put, run, schematic
 
 
 def test_the_board_raises_every_flag_itself(tmp_path, monkeypatch):
     """FLAG-2: p8 status prints a fault line for every card in hand past flow.card_minutes, every need unclaimed past them and every open
     card free to take past them that nobody has, except a founding card whose turn has not come: of the founding cards only the first that is not done can be one.
     FLAG-11: they print what p8b waits --faults judges, one line also for files edited in place.
-    With FLAG-10 and DONE-3: an event answers the trunk commit whose hash it names, or the one p8 follow made again with the same change,
-    never one made in the same second, so p8 done refuses a commit by hand.
+    With FLAG-10 and DONE-3: an event answers the trunk commit whose hash it names, or the one p8 follow or a host that lands a pull request
+    by rebase made again with the same change, matched by Git's patch id, never one made in the same second, so p8 done refuses a commit by hand.
     FLAG-5: a board event that moves neither the shared folder nor the trunk reads neither: its state file takes the fault lines of the
     folder from the last read here at the same trunk commit and index, and p8 status or the next event that moves the folder reads it again."""
     a = designed(tmp_path, "store,orders,api", origin=True)
@@ -60,6 +60,17 @@ def test_the_board_raises_every_flag_itself(tmp_path, monkeypatch):
     r = run(a, "done", "orders", "--agent", "Dov")
     assert again != same and r.returncode == 1 and "holds no verification of %s, the last commit of the card orders" % again in r.stderr, r.stdout + r.stderr
     p8(a, "verify", "--agent", "Dov"); p8(a, "done", "orders", "--agent", "Dov")  # verified after the replay, so the card closes
+    # the host lands a pull request by rebase: the same change under a new hash, which p8 done matches to what p8 commit verified
+    git(a, "push", "-q", "--no-verify", "origin", "main")  # what came before is delivered, so only this commit waits for the host
+    put(a, "store", "Ada", {"demo/store/_impl/rows.py": "ROWS: list[str] = []\n"})
+    p8(a, "commit", "store", "--agent", "Ada", "-m", "store: verified")
+    host = os.path.join(str(tmp_path), "host")
+    git(host, "pull", "-q", "--no-rebase"); git(host, "fetch", "-q", a, "main")
+    git(host, "-c", "user.name=Cy", "-c", "user.email=Cy@p8.local", "cherry-pick", "FETCH_HEAD")
+    git(host, "push", "-q", "--no-verify", "origin", "main")
+    mine = head(a); p8(a, "follow")
+    r = run(a, "done", "store", "--agent", "Ada")
+    assert head(a) != mine and "p8: contract tests did not all run (1 skipped" in r.stderr, r.stdout + r.stderr  # past the record, to its skipped test
     # FLAG-5: an edit by hand is read by p8 status, and a say made before that read is not paid for with one
     p8(a, "status")
     with open(os.path.join(a, "README.md"), "a") as f:
