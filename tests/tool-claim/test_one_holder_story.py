@@ -8,17 +8,19 @@ from story_kit import ENV, P8, clock, designed, git, more, p8, put, run, schemat
 TAKEN = """
 import os, sys, time
 sys.path.insert(0, %r)
+from p8lib.gitio import tip
 from p8lib.claim import awake
 from p8lib.claim.holding import lease_term
 from p8lib.claim.parking import taken_over
 from p8lib.claim.signs import worked_here
+from p8lib.claim.waits import waits
 from p8lib.delivery.scratch import space
-from p8lib.export.state import state
 from p8lib.heliograph import signal
 from p8lib.jurisdiction import Hold
 later, copy = time.time() + lease_term() * 60 + 60, os.path.join(space("root"), "examples", "README.md")
 time.time = lambda: later
-def asked(): print(state()["agents"][0]["state"], taken_over("Ada", Hold("store", "root", "Cy", 0.0), later))
+with open(os.environ["P8_CLOCK"], "w") as f: f.write("%%.3f" %% later)  # the core reads no time of this Python
+def asked(): print(waits(tip()).agents[0]["state"], taken_over("Ada", Hold("store", "root", "Cy", 0.0), later))
 asked()  # the machine slept the whole time: the time of day went on and the time awake did not
 was_up = awake.uptime(); awake.uptime = lambda: was_up + lease_term() * 60 + 60; os.unlink(awake.KEPT)  # from here on it was awake
 os.utime(space("root") + ".json", (0, 0))
@@ -46,10 +48,6 @@ EARLIER = ("import os, runpy, sys, time; sys.path.insert(0, %r)\n"
            % (os.path.dirname(P8), P8))  # Ada claims, writes through p8 open and p8 put, commits and is verified, then says nothing
 
 CORE = "import sys; sys.path.insert(0, %r); from p8lib.claim.asking import core; print(bool(core()))" % os.path.dirname(P8)
-
-SILENT = ("import sys; sys.path.insert(0, %r); from p8lib.gitio import Args; from p8lib.claim.parking import hand_back; "
-          "hand_back(Args(card='root', agent='Jun', why='Cy was stopped mid-card'), {'state': 'blocked', "
-          "'last_sign_minutes_ago': 26, 'step': 2, 'of': 5, 'note': 'measuring the event log'})" % os.path.dirname(P8))
 
 
 def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
@@ -90,7 +88,10 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     # BACK-1: while Cy is being heard from, nobody takes its card from it
     r = run(a, "hand-back", "root", "--agent", "Jun", "--why", "Cy was stopped mid-card")
     assert r.returncode == 1 and "Cy holds root and gave a sign" in r.stderr and "p8 status measures it" in r.stderr
-    said = subprocess.run([sys.executable, "-c", SILENT], cwd=a, capture_output=True, text=True, env=ENV).stdout  # as it stands 26 minutes on
+    p8(a, "progress", "root", "--agent", "Cy", "--step", "2", "--of", "5", "--note", "measuring the event log")
+    p8(a, "need", "demo/orders/interface.py", "--agent", "Cy", "--why", "a total")  # it says what blocks it, and is not heard from again
+    with clock(26.5):
+        said = p8(a, "hand-back", "root", "--agent", "Jun", "--why", "Cy was stopped mid-card")
     assert "root is back on the board: open, with no holder, and the modules examples, store free." in said
     with clock(26 + 11):
         assert "the card root is open and in nobody's hands" in p8(a, "board")  # the hand-back is no fault; going unstaffed is
@@ -108,7 +109,7 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     # LEASE-2: an edit in the scratch space, a flash and a try are signs, so a lease is neither silent nor taken after one
     p8(a, "open", "root", "examples/README.md", "--agent", "Cy")
     p8(a, "try", "root", "--agent", "Cy")
-    took = subprocess.run([sys.executable, "-c", TAKEN], cwd=a, capture_output=True, text=True, env=ENV).stdout.splitlines()  # as it stands past the lease
+    took = subprocess.run([sys.executable, "-c", TAKEN], cwd=a, capture_output=True, text=True, env=dict(ENV, P8_CLOCK=str(tmp_path / "late"))).stdout.splitlines()  # as it stands past the lease
     assert took.pop(0) == "working False"  # LEASE-9: after a sleep past the term Cy holds on, and Ada, the first to ask, takes nothing
     assert took[:3] == ["True", "working False", "working False"]  # only the try is left, then a copy saved a minute before, then only a flash
     assert "took over an expired lease: its lease ran out: Cy was silent on it" in took[3] and took[-1] == "silent True"

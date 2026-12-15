@@ -12,7 +12,7 @@ from p8lib.claim import (
     cmd_claim, cmd_commit, cmd_delta, cmd_done, cmd_extend, cmd_need, cmd_test)
 from p8lib.claim.board import cmd_board, cmd_init_board
 from p8lib.claim.cutting import cmd_cut
-from p8lib.claim.parking import cmd_park, cmd_roadmap, hand_back
+from p8lib.claim.parking import cmd_park, cmd_hand_back, cmd_roadmap
 from p8lib.claim.closing import cmd_close_need
 from p8lib.claim.taking import cmd_needs, cmd_take
 from p8lib.claim.waiting import cmd_wait
@@ -25,8 +25,7 @@ from p8lib.delivery.view import cmd_try
 from p8lib.heliograph import cmd_progress, cmd_say
 from p8lib.heliograph.roster import ROLES, cmd_roster
 from p8lib.export import cmd_events, cmd_export_board
-from p8lib.export.agents import agent_lines
-from p8lib.export.state import cmd_state_file, cmd_status, state
+from p8lib.export.state import cmd_state_file, cmd_status
 
 Option = tuple[str, dict[str, Json]]  # one argument of a command, as argparse takes it
 
@@ -34,18 +33,11 @@ Command = tuple[str, Callable[[Args], None], list[Option]]
 
 A: Option = ("--agent", {"required": True})
 
-def cmd_hand_back(a: Args) -> None:
-    """Hand a card back to the board, by its holder at any time or by anyone once that holder has given no sign past
-    flow.card_minutes. The card returns to open and its modules are free, so one stopped agent cannot hold a module for
-    good. The next agent to claim it is told who handed it back, why, and the step its holder last flashed."""
-    held = [h for h in state()["agents"] if h.get("card") == a.card and h.get("state") != "finished"]
-    hand_back(a, held[0] if held else {})
-
 def cmd_board_and_agents(a: Args) -> None:
     """The cards on the board with their holders, then a fault line for everything that waits on someone, then every
     agent as p8 status says it: working, blocked, finished or stopped. Under a card: what closes it when it is in play,
     the card it is queued behind, or the cards it waits on. Finished cards are one line, and --all lists them too."""
-    for line, _ in agent_lines(state(said=cmd_board(a))):
+    for line, _ in cmd_board(a).lines:
         print(line)
 
 TOLD = {"who": "where each path falls: its module, the card that works in it and who holds the file",
