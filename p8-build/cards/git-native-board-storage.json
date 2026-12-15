@@ -3,6 +3,9 @@
  "contract": [
   "board"
  ],
+ "extended": [
+  "tool-stories"
+ ],
  "files": [
   "core/src/board/board_git.ml",
   "core/src/board/board_git.mli",
@@ -19,7 +22,8 @@
  "owner": "git-cleanup",
  "status": "doing",
  "surface": [
-  "board"
+  "board",
+  "tool-stories"
  ],
  "title": "Git owns board object storage and reference lookup"
 }
