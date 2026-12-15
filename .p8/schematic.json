@@ -1802,23 +1802,6 @@
    "accept": "Old and new behave the same on copies of this repository at several moments, one follow with a real conflict among them; each new test fails without its change; the diff removes clearly more than it adds"
   },
   {
-   "id": "one-board-writer",
-   "module": "board",
-   "title": "One writer of board commits: the tool hands each event to p8b write",
-   "surface": [
-    "board",
-    "cli",
-    "tool-record",
-    "tool-export",
-    "tool-claim",
-    "tool-cli",
-    "tool-stories",
-    "skills",
-    "process"
-   ],
-   "accept": "every board commit the tool makes is made by p8b write, the same bytes as before; the Python writer, its follower and its retry are gone"
-  },
-  {
    "id": "wait-and-drop-into-open",
    "module": "tool-delivery",
    "title": "p8 wait becomes p8 open --wait (and --look), p8 drop p8 open --close",
@@ -1833,6 +1816,20 @@
     "tool-delivery",
     "tool-sync"
    ]
+  },
+  {
+   "id": "sync-by-the-core",
+   "module": "board",
+   "title": "p8 sync is p8b sync: one fetch, replay and push of the board",
+   "surface": [
+    "board",
+    "cli",
+    "tool-sync",
+    "tool-heliograph",
+    "tool-stories",
+    "process"
+   ],
+   "accept": "tools/p8lib/sync makes no commit and no push of the board: p8b sync does, with the whole check, the jittered patience and the same words"
   }
  ]
 }
