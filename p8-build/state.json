@@ -8,7 +8,7 @@
    "last_sign_minutes_ago": 89.5,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
-   "minutes_in_hand": 115.8,
+   "minutes_in_hand": 115.9,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
    "of": 5,
@@ -50,27 +50,6 @@
    "worked": 45.9
   },
   {
-   "agent": "Toby",
-   "card": "the-philosophy-names-fixed-caps",
-   "claimed": 1797293801.188,
-   "doing": "p8 open",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": null,
-   "machine": 0.2,
-   "minutes_in_hand": 0.5,
-   "module": "contracts",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "contracts"
-   ],
-   "worked": 0.4
-  },
-  {
    "agent": "Kit",
    "card": "eleven-settings-stay",
    "machine": 1.1,
@@ -79,13 +58,23 @@
    "staffed": 0.0,
    "state": "finished",
    "worked": 12.8
+  },
+  {
+   "agent": "Toby",
+   "card": "the-philosophy-names-fixed-caps",
+   "machine": 0.2,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 0.5,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 0.4
   }
  ],
  "faults": [
   "fault line: the trunk commit 3a8b476d carries Card: a-scenario-cuts-cards-and-counts-rework and the record holds no event of it, so it was made outside p8 commit or by one stopped before it was recorded. Its holder verifies it so the record holds it: p8 verify --agent Nim",
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 115 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-core-reads-the-shared-folder has been in the hands of Milo2 for 45 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, where card the-philosophy-names-fixed-caps (Toby) works, unclaimed for 92 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 92 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, leased by Milo2 on card the-core-reads-the-shared-folder, unclaimed for 3192 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1596 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1684 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
@@ -261,7 +250,7 @@
    "cards": [
     "the-core-says-who-is-working"
    ],
-   "last_sign_minutes_ago": 0.7,
+   "last_sign_minutes_ago": 0.8,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -347,10 +336,8 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [
-    "the-philosophy-names-fixed-caps"
-   ],
-   "last_sign_minutes_ago": 0.1,
+   "cards": [],
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -421,6 +408,6 @@
   "Milo2",
   "Toby"
  ],
- "written": 1797293833.5,
- "written_at": "2026-12-15 00:17:13 UTC"
+ "written": 1797293834.1,
+ "written_at": "2026-12-15 00:17:14 UTC"
 }
