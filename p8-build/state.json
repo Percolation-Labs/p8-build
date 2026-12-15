@@ -5,7 +5,7 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 commit",
-   "last_sign_minutes_ago": 345.5,
+   "last_sign_minutes_ago": 345.6,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
    "minutes_in_hand": 371.9,
@@ -52,7 +52,7 @@
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 371 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card verification-in-the-core has been in the hands of Remy for 128 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 348 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/schematic.json, leased by Remy on card verification-in-the-core, unclaimed for 3448 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
+  "fault line: 2 needs on .p8/schematic.json, in the module process, where card verification-in-the-core (Remy) works, unclaimed for 3448 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1852 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1940 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card verification-in-the-core (Remy) works, unclaimed for 1662 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
@@ -75,7 +75,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2329.5,
+   "last_sign_minutes_ago": 2329.6,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -99,7 +99,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2353.7,
+   "last_sign_minutes_ago": 2353.8,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -125,7 +125,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2380.2,
+   "last_sign_minutes_ago": 2380.3,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -162,7 +162,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 345.5,
+   "last_sign_minutes_ago": 345.6,
    "reason": null,
    "role": null,
    "started": null,
@@ -214,7 +214,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2356.3,
+   "last_sign_minutes_ago": 2356.4,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -301,7 +301,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 60.3,
+   "last_sign_minutes_ago": 60.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -365,12 +365,12 @@
    "passed": true,
    "t": 1797302274.199644
   },
-  "commit": "fdfb113931d46b46c9b4d2201e4fd84bc5d05494",
-  "subject": "cli: p8b commit makes, verifies, records and moves a card's commit; the Python commit goes"
+  "commit": "ba3b4dc7bb6254f73a82e19f8958bc30b2dadfeb",
+  "subject": "trunk, tool-delivery: p8b verify plans, makes the clean copy, builds its core and has the copy's own tool judge it"
  },
  "working": [
   "Remy"
  ],
- "written": 1797309195.7,
- "written_at": "2026-12-15 04:33:15 UTC"
+ "written": 1797309196.7,
+ "written_at": "2026-12-15 04:33:16 UTC"
 }
