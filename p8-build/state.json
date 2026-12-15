@@ -1,27 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Milo2",
-   "card": "a-cut-that-cannot-land-moves-nothing",
-   "claimed": 1797331967.386,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": null,
-   "machine": 1.1,
-   "minutes_in_hand": 1.5,
-   "module": "tool-claim",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.1,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "tool-claim"
-   ],
-   "worked": 0.4
-  },
-  {
    "agent": "Nim",
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
@@ -100,7 +79,7 @@
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 2233 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 2321 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card follow-passes-the-cores-lines-as-they-come (Milo2) works, unclaimed for 2043 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card a-cut-that-cannot-land-moves-nothing (Milo2) works, unclaimed for 897 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card follow-passes-the-cores-lines-as-they-come (Milo2) works, unclaimed for 897 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card follow-passes-the-cores-lines-as-they-come (Milo2) works, unclaimed for 2379 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
@@ -156,7 +135,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 2727.1,
+   "last_sign_minutes_ago": 2727.2,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -180,10 +159,9 @@
    "aliases": [],
    "at": null,
    "cards": [
-    "a-cut-that-cannot-land-moves-nothing",
     "follow-passes-the-cores-lines-as-they-come"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 4.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -196,7 +174,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 2562.2,
+   "last_sign_minutes_ago": 2562.3,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -430,6 +408,6 @@
   "Milo2",
   "Remy"
  ],
- "written": 1797332055.1,
+ "written": 1797332055.4,
  "written_at": "2026-12-15 10:54:15 UTC"
 }
