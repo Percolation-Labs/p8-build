@@ -13,7 +13,6 @@ PUT: list[Put] = []   # how a file this module writes reaches the shared folder.
 # way of putting a finished file, because the settings cannot call a module that already reads them [TOOL-11].
 
 NUMBER = "a whole number above zero"
-COMMANDS = "a list of shell commands"
 def cores() -> int:
     """How many agents this machine can serve at once: the processors its own process may run on, which is what the
     operating system will actually give the agents, and never fewer than one. Nobody else counts them."""
@@ -24,9 +23,6 @@ def cores() -> int:
 
 PARAMS: dict[str, tuple[Json, Json]] = {  # each default, and the choices: a closed list, or the kind of value in words
     "delivery.pull_requests": (True, [True, False]),
-    "testing.local_budget_secs": (60, NUMBER),
-    "verify.commands": (["python3 -B -m pytest -q -p no:cacheprovider tests"], COMMANDS),
-    "verify.mode": ("surface", ["strict", "surface", "lucky"]),
     "quality.typed": (True, [True, False]),
     "quality.max_function_lines": (40, NUMBER),
     "quality.max_branches": (10, NUMBER),
@@ -47,11 +43,9 @@ def raw_config(root: str | None = None) -> Json:
     return json.load(open(p)) if os.path.exists(p) else {}
 
 def allowed(value: Json, choices: Json) -> bool:
-    """Whether a value is one a setting may take: one of a closed list, a list of commands, or a whole number above zero."""
+    """Whether a value is one a setting may take: one of a closed list, or a whole number above zero."""
     if isinstance(choices, list):
         return value in choices
-    if choices == COMMANDS:
-        return isinstance(value, list) and all(isinstance(c, str) and c.strip() for c in value)
     return isinstance(value, int) and not isinstance(value, bool) and value > 0
 
 def require_allowed(key: str, value: Json) -> None:
@@ -66,10 +60,6 @@ def setting(key: str, root: str | None = None) -> Json:
     value = raw_config(root).get(group, {}).get(name, PARAMS[key][0])
     require_allowed(key, value)
     return value
-
-def verify_mode() -> str:
-    """The verify.mode the project set."""
-    return setting("verify.mode")
 
 def defaults() -> dict[str, dict[str, Json]]:
     """The settings file of a new project: every setting at its default, grouped as .p8/config.json is written."""

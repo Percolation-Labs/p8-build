@@ -1,11 +1,10 @@
 """Delivery: verify locally, deliver as a pull request written as an ADR, trace a break. Its other parts are
-landing, scratch, view, finished, following, tidying, cheap, verifying, blame and tracing."""
+landing, scratch, view, finished, following, tidying, cheap, verifying and tracing."""
 from __future__ import annotations
 
 import sys
 
 from p8lib.gitio import Args, commit_at, git
-from p8lib.settings import setting
 from p8lib.jurisdiction import changed_paths
 from p8lib.check import core_says
 from p8lib.delivery.cheap import TOOL_FIRST, cheap_findings
@@ -25,9 +24,9 @@ def cmd_find_break(a: Args) -> None:
     trace(a.good, a.tests)
 
 def cmd_verify(a: Args) -> None:
-    """What a contributor owes before delivering: the schematic check and every command of verify.commands, on their
-    own machine, inside the time budget. It tests the committed work in a spare checkout, never the working directory,
-    so what is verified is exactly what will be delivered. Nothing here runs on a pull request or a branch."""
+    """What a contributor owes before delivering: the schematic check and the tests the delivery owes, on their own
+    machine. It tests the committed work in a spare checkout, never the working directory, so what is verified is
+    exactly what will be delivered. Nothing here runs on a pull request or a branch."""
     head = commit_at("HEAD")
     found = cheap_findings(head)  # the cheapest point of this command: nothing is built over a cap or a boundary
     if found:
@@ -38,6 +37,6 @@ def cmd_verify(a: Args) -> None:
         print(v.detail)
         sys.exit(v.failure)
     left = [p for p in changed_paths() if not git("ls-files", "--error-unmatch", "--", p, check=False).returncode]
-    print("verified in %.2fs of processor time (budget %ds): %s" % (v.secs, setting("testing.local_budget_secs"), v.summary))
+    print("verified in %.2fs of processor time: %s" % (v.secs, v.summary))
     if left:
         print("note: %d changed files are not committed and were not part of this. They will not be delivered." % len(left))

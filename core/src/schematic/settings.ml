@@ -5,12 +5,11 @@ let of_json j =
 
 let all = match Jx.parse Settings_table.text with Ok (`List l) -> List.map of_json l | Ok _ | Error _ -> []
 
-(* A value that is not one of a list is a whole number above zero or a list of shell commands. *)
+(* A value that is not one of a list is a whole number above zero. *)
 let allowed value choices =
   match (choices, value) with
   | `List choices, _ -> List.mem value choices
   | _, `Int n -> choices = `String "a whole number above zero" && n > 0
-  | _, `List l -> choices = `String "a list of shell commands" && List.for_all (function `String s -> String.trim s <> "" | _ -> false) l
   | _ -> false
 
 (* How many agents this machine can serve at once: the processors this process may run on, as the system counts them. *)

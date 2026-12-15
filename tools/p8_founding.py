@@ -125,7 +125,7 @@ FINDS_PYTEST = "import importlib.util, sys; sys.exit(importlib.util.find_spec('p
 
 def missing_on_this_machine(carried: bool) -> list[str]:
     """What the first build would fail on, said now: the philosophy the package should carry, and pytest in the
-    python3 that verify.commands and the build run the project's tests with."""
+    python3 that p8 commit and the build run the project's tests with."""
     out: list[str] = []
     if not carried:
         out.append("p8 init: this copy of p8 does not carry the philosophy of P8 Build. .p8/contracts/philosophy.md says so and is not signed off.")

@@ -31,15 +31,14 @@ def run_tests(targets: list[str], where: str = ROOT) -> tuple[int, float, str]:
 def verified_already(module: str) -> str | None:
     """What already settles a module's tests on the trunk as it stands, so p8 done does not run them again. A module
     with tests of its own is settled when each of them passed here on exactly the content it would run on now. One
-    with none is judged by everything p8 commit verified on the same tree: every test under verify.mode strict, what
-    the change owed otherwise. A run that skipped a test settles nothing, and under strict neither does one that ran none."""
+    with none is judged by what p8 commit verified on the same tree: the tests the change owed. A run that skipped a
+    test settles nothing."""
     if tests_of(module, lambda home: bool(git("ls-tree", "HEAD", home).stdout.strip())) != ALL:
         return standing(module, commit_at("HEAD"))
     tree = tree_of(commit_at("HEAD"))
     last = next((e for e in reversed(events()) if e["kind"] == "verified" and e.get("tree") == tree), {})
     said = last.get("summary", "")
-    owed = last.get("mode") in ("surface", "lucky")
-    return said if (owed or "passed" in said) and "skipped" not in said else None
+    return said if last and "skipped" not in said else None
 
 def say_untested(card: str) -> None:
     """Name the clauses a card's commits added that no test names. It is information: a builder finds rules worth

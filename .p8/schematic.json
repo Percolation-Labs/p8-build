@@ -1100,21 +1100,6 @@
    "about": "read from .p8/config.json, its default and choices kept by tool-settings"
   },
   {
-   "id": "setting testing.local_budget_secs",
-   "owner": "tool-settings",
-   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
-  },
-  {
-   "id": "setting verify.commands",
-   "owner": "tool-settings",
-   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
-  },
-  {
-   "id": "setting verify.mode",
-   "owner": "tool-settings",
-   "about": "read from .p8/config.json, its default and choices kept by tool-settings"
-  },
-  {
    "id": "command p8 state-file",
    "owner": "tool-export",
    "about": "the one writer of the board's state.json, which p8b runs for every board commit it makes"
@@ -1553,11 +1538,6 @@
   },
   {
    "from": "watch",
-   "to": "setting testing.local_budget_secs",
-   "does": "read"
-  },
-  {
-   "from": "watch",
    "to": "ref p8-builds",
    "does": "read"
   },
@@ -1604,21 +1584,6 @@
   {
    "from": "schematic",
    "to": "setting quality.typed",
-   "does": "read"
-  },
-  {
-   "from": "tool-delivery",
-   "to": "setting testing.local_budget_secs",
-   "does": "read"
-  },
-  {
-   "from": "tool-delivery",
-   "to": "setting verify.commands",
-   "does": "read"
-  },
-  {
-   "from": "tool-delivery",
-   "to": "setting verify.mode",
    "does": "read"
   },
   {

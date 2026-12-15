@@ -138,8 +138,8 @@ let settings () =
     of_config {|{"quality": {"typed": false, "max_function_lines": 20, "max_branches": 5, "max_file_lines": 200}}|}
     = { typed = false; max_function_lines = 20; max_branches = 5; max_file_lines = 200 });
   check "CHK-37 every setting with a value it may not take is named, not passed over"
-    (said ~settings:{|{"quality": {"typed": "no", "max_branches": 0}, "verify": {"mode": "fast"}, "flow": {"agents": 0}}|} nothing)
-    [ ".p8/config.json: setting verify.mode is \"fast\". It must be \"strict\" or \"surface\" or \"lucky\".";
+    (said ~settings:{|{"quality": {"typed": "no", "max_branches": 0}, "delivery": {"pull_requests": "yes"}, "flow": {"agents": 0}}|} nothing)
+    [ ".p8/config.json: setting delivery.pull_requests is \"yes\". It must be true or false.";
       ".p8/config.json: setting quality.typed is \"no\". It must be true or false.";
       ".p8/config.json: setting quality.max_branches is 0. It must be a whole number above zero.";
       ".p8/config.json: setting flow.agents is 0. It must be a whole number above zero." ];

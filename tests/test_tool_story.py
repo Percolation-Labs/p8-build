@@ -44,7 +44,7 @@ def test_a_new_project_is_ready_for_an_agent(tmp_path):
     """STORY-1, STORY-2: after init, which never overwrites a project, an agent can claim a card, build inside its box, commit and close the card.
     SET-15: it starts with every setting at the default p8 settings states.
     SET-14: so a commit refuses a file edited in place, and takes the same file once it is put.
-    SET-12: verify.mode is what the project set, whatever an older p8 left on the board or in .p8/config.json, and p8 status still shows a red trunk.
+    SET-16: a commit owes its surface whatever an older p8 left on the board or in .p8/config.json, verify.mode and verify.commands among them, and p8 status still shows a red trunk.
     P8-25: p8 decide records nothing and names p8 say note, and a decision an older p8 recorded still reads."""
     root = designed(tmp_path, "store,orders")
     an_older_board(root)
@@ -69,9 +69,9 @@ def test_a_new_project_is_ready_for_an_agent(tmp_path):
     with open(os.path.join(root, ".p8", "config.json")) as f:
         kept = json.load(f)
     with open(os.path.join(root, ".p8", "config.json"), "w") as f:
-        json.dump(dict(kept, watchdog={"escapes": 1, "window_hours": 24, "red_minutes": 1}), f)  # SET-12: settings an older p8 wrote are passed over
+        json.dump(dict(kept, watchdog={"escapes": 1, "window_hours": 24, "red_minutes": 1}, verify={"mode": "strict", "commands": ["false"]}), f)  # SET-16: settings an older p8 wrote are passed over
     p8(root, "commit", "store", "--agent", "Ada", "-m", "store: build", "--leave-unowned")
-    assert '"mode": "surface"' in p8(root, "hear", "--kind", "verified", "--last", "1")  # SET-12: the mode the project set, not the one a board event names
+    assert '"mode": "surface"' in p8(root, "hear", "--kind", "verified", "--last", "1")  # SET-16: the surface, not the mode a board event or an old setting names
     said = p8(root, "status")
     assert "the last trunk build, of 0123abcd, failed" in said and "escape" not in said and "watchdog" not in said
     p8(root, "done", "store", "--agent", "Ada")

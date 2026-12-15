@@ -6,14 +6,12 @@ import os, re, sys, tempfile
 from p8lib.gitio import Args, P8DIR, ZERO, git, identity, tip, tree_of
 from p8lib.record import Card, event, held_card
 from p8lib.clauses import in_order, reused
-from p8lib.delivery.blame import red_before
 from p8lib.delivery.finished import closed, put_only, returned
 from p8lib.delivery.landing import trunk_still
 from p8lib.delivery.stale import TRUNK
 from p8lib.delivery.verifying import Verdict, verified
 from p8lib.delivery.overlap import met
 from p8lib.jurisdiction import Change, delta, in_box, schematic_at
-from p8lib.settings import verify_mode
 from p8lib.claim.cheaply import refuse_cheaply
 from p8lib.claim.holding import solely_held
 from p8lib.claim.joining import open_join
@@ -49,10 +47,7 @@ def refuse_failed(a: Args, new: str, before: str, v: Verdict, mine: list[str]) -
     event("taken_back", agent=a.agent, card=a.card, commit=new[:7], why=v.failure)
     print(v.detail)
     print(v.failure)
-    red = red_before(before, v)
-    if red:
-        print("\n".join(red))
-    print("p8: the commit %s was taken back before it reached the trunk. Your files are as you left them.%s" % (new[:7], "" if red else " Fix them and commit again."))
+    print("p8: the commit %s was taken back before it reached the trunk. Your files are as you left them. Fix them and commit again." % new[:7])
     returned(a.card, mine, before)
     sys.exit(5)
 
@@ -163,7 +158,7 @@ def rebased(a: Args, mine: list[str], before: str, new: str, now: str, said: str
         print("p8: the trunk moved while %s was verified, and what landed meets it (%s). Verifying it again on the new tip." % (new[:7], "; ".join(where)), flush=True)
         return moved, True
     if a.verify:
-        event("verified", agent=a.agent, card=a.card, commit=moved[:8], tree=tree_of(moved), secs=0.0, mode=verify_mode(),
+        event("verified", agent=a.agent, card=a.card, commit=moved[:8], tree=tree_of(moved), secs=0.0, mode="surface",
               summary="verified as %s on %s, and what landed meanwhile meets none of it: %s" % (new[:8], before[:8], said))
     return moved, False
 

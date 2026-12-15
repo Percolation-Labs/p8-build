@@ -1,7 +1,7 @@
 # covers: tool-claim, tool, tool-clauses
 """Stories of the claim module: how a commit reaches the trunk, verified and recorded, and what closes its card. Split
 from test_claim_story.py so each file stays well inside the seconds a story may cost."""
-import json, os, subprocess, sys
+import os, subprocess, sys
 
 from story_kit import P8, adr, git, head, more, p8, project, put, run
 
@@ -21,13 +21,25 @@ def commit(a: str, message: str) -> "subprocess.CompletedProcess[str]":
     return run(a, "commit", "store", "--agent", "Ada", "-m", message)
 
 
+def hook(a: str, command: str) -> None:
+    """A command a clean copy runs whenever a commit owes the tests of store, or of app, which the first line of the
+    test that runs it declares. The test is on the trunk once, and the command is read from beside the project."""
+    path = os.path.realpath(os.path.join(a, "..", "hook"))
+    with open(path, "w") as f:
+        f.write(command)
+    test = os.path.join(a, "tests", "store", "test_hook.py")
+    if not os.path.exists(test):
+        with open(test, "w") as f:
+            f.write("# covers: app\nimport subprocess\n\n\ndef test_hook() -> None:\n    assert subprocess.run(open(%r).read(), shell=True).returncode == 0\n" % path)
+        git(a, "add", test); git(a, "commit", "-q", "-m", "store: a hook", "--", test)
+
+
 def spent(tmp_path, monkeypatch) -> None:
     """COM-4: a Clause line whose id an earlier commit introduced is refused before anything is verified, with that commit and the next free id,
     unless the message supersedes the id. COM-5: the Supersedes line is written above the clause it makes room for, so the new text is the live one."""
     a = ready(tmp_path, "store: one\n\nClause: TRK-6: the old text\nClause: TRK-9: rows are sorted", "store: two\n\nSupersedes: TRK-9")
     ran = os.path.join(str(tmp_path), "ran")
-    p8(a, "set", "verify.commands", json.dumps(["touch " + ran])); p8(a, "set", "verify.mode", '"strict"')
-    git(a, "commit", "-q", "-m", "settings", ".p8/config.json")
+    hook(a, "touch " + ran)
     first = subprocess.run(["git", "log", "--format=%h", "--abbrev=8", "--grep=Clause: TRK-6"], cwd=a, capture_output=True, text=True).stdout.strip()
     before, starts = head(a), str(tmp_path / "starts")
     monkeypatch.setenv("GIT_TRACE", starts)
@@ -51,16 +63,15 @@ def taken_back(tmp_path) -> None:
     """COM-6: a commit that failed never introduced its clauses, so the same message is taken once the work is fixed, and
     an id that reached the trunk while a commit was verified refuses that commit."""
     a = ready(tmp_path)
-    p8(a, "set", "verify.mode", '"strict"'); p8(a, "set", "verify.commands", '["false"]')
-    git(a, "commit", "-q", "-m", "settings", ".p8/config.json")
+    hook(a, "false")
     said = "store: build\n\nClause: STO-1: a row is read back"
     assert "was taken back" in commit(a, said).stdout
     other = "cd %s && git commit -q --allow-empty -m 'store: theirs' -m 'Clause: STO-1: theirs'" % a
-    p8(a, "set", "verify.commands", json.dumps([other])); git(a, "commit", "-q", "-m", "settings", ".p8/config.json")
+    hook(a, other)
     r = commit(a, said)
     assert r.returncode == 1 and "already introduced it: theirs" in r.stderr and "that landed while" in r.stderr, r.stdout + r.stderr
     assert subprocess.run(["git", "log", "-1", "--format=%s"], cwd=a, capture_output=True, text=True).stdout == "store: theirs\n"
-    p8(a, "set", "verify.commands", '["true"]'); git(a, "commit", "-q", "-m", "settings", ".p8/config.json")
+    hook(a, "true")
     assert commit(a, said.replace("STO-1", "STO-2")).returncode == 0
     git(a, "update-ref", "refs/remotes/origin/main", "HEAD"); git(a, "reset", "-q", "--soft", "HEAD~1"); git(a, "reset", "-q")
     r = commit(a, said.replace("STO-1", "STO-2"))  # origin's trunk, as last fetched, spends an id too
@@ -162,20 +173,16 @@ def test_a_commit_reaches_the_trunk_only_verified_and_recorded(tmp_path, monkeyp
     r = run(a, "done", "more", "--agent", "Cy")  # DONE-3: a card never closes on work the record holds no verification of
     assert r.returncode == 1 and "holds no verification of" in r.stderr and "p8 verify --agent Cy" in r.stderr, r.stdout + r.stderr
     p8(a, "verify", "--agent", "Cy"); p8(a, "done", "more", "--agent", "Cy")  # the verification is on the record now, and done takes it
-    p8(a, "set", "verify.commands", '["false"]'); p8(a, "set", "verify.mode", '"strict"')  # strict runs every command of verify.commands
-    git(a, "commit", "-q", "-m", "settings", ".p8/config.json")
-    assert "`false` fails on the committed work" in run(a, "verify").stderr
     seen = os.path.join(str(tmp_path), "trunk-while-verified")
-    p8(a, "set", "verify.commands", '["git rev-parse main > %s"]' % seen)
-    git(a, "commit", "-q", "-m", "settings", ".p8/config.json")
+    hook(a, "git rev-parse main > %s" % seen)
     before = head(a)
     put(a, "store", "Ada", more(a, "demo/store/_impl/__init__.py", "# once more\n"))
     p8(a, "commit", "store", "--agent", "Ada", "-m", "store: once more")
     assert open(seen).read() == before != head(a)  # while the commit was verified the trunk had not moved
     # DONE-5: a commit that landed on a trunk that moved while it was verified, meeting none of it, is recorded with what that verification said
-    p8(a, "set", "verify.commands", json.dumps(["git -C %s commit -q --allow-empty -m theirs" % a, "echo '1 passed'"]))
-    git(a, "commit", "-q", "-m", "settings", ".p8/config.json")
+    hook(a, "git -C %s commit -q --allow-empty -m theirs" % a)
     p8(a, "cut", "again", "--module", "app", "--title", "Again", "--surface", "app", "--agent", "Cy"); p8(a, "claim", "again", "--agent", "Cy")
     put(a, "again", "Cy", more(a, "demo/app.py", "AGAIN = True\n"))
-    assert "meets none of it: 1 passed" in p8(a, "commit", "again", "--agent", "Cy", "-m", "app: again") + p8(a, "hear", "--kind", "verified", "--last", "1")
+    said = p8(a, "commit", "again", "--agent", "Cy", "-m", "app: again") + p8(a, "hear", "--kind", "verified", "--last", "1")
+    assert "meets none of it: 2 test files run: 2 passed" in said and "owed by app" in said, said
     p8(a, "done", "again", "--agent", "Cy")

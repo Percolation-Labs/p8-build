@@ -121,8 +121,6 @@ while read -r key value; do
   echo "$o" | grep -qx -- "$key = $value" || missing="$missing $key=$value"
 done <<'DEFAULTS'
 delivery.pull_requests true
-testing.local_budget_secs 60
-verify.mode "surface"
 quality.typed true
 quality.max_function_lines 40
 quality.max_branches 10
@@ -142,7 +140,7 @@ py "Trial." "def build() -> int:" "    total = 0" "    total += 1" "    total +=
 r A p8 check; refused "a function of seven lines passes p8 check after the user set quality.max_function_lines to 5"
 before="$(cksum < "$a/.p8/config.json")"
 r A p8 set quality.max_function_lines many; refused "p8 set took 'many' as a number of lines"
-r A p8 set verify.mode fast; refused "p8 set took the verify.mode 'fast'"
+r A p8 set delivery.pull_requests maybe; refused "p8 set took the delivery.pull_requests 'maybe'"
 [ "$before" = "$(cksum < "$a/.p8/config.json")" ] || no "a refused value changed .p8/config.json"
 r A p8 set quality.max_function_lines 40; r A p8 check; want "back at 40 lines the same function still fails"
 rm -rf "$a/shop/store/_impl"; A git checkout -q -- .p8/config.json
