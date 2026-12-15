@@ -97,6 +97,9 @@ def test_a_broken_put_of_the_tool_stops_nobody_else(tmp_path):
     git(a, "commit", "-q", "-m", "past every check", "--", GITIO)
     b = os.path.join(str(tmp_path), "b")
     git(a, "clone", "-q", a, b)
+    tree = subprocess.run(["git", "rev-parse", "HEAD:core"], cwd=a, capture_output=True, text=True).stdout.strip()
+    os.makedirs(os.path.join(b, ".git", "p8", "core", tree))  # the record is read by the core, so this machine has the trunk's
+    shutil.copy2(os.path.join(a, ".git", "p8", "core", tree, "p8b"), os.path.join(b, ".git", "p8", "core", tree, "p8b"))
     started = [subprocess.Popen([os.path.join(b, "p8"), "status", "--parked"], cwd=b, env=ENV, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) for _ in range(4)]
     assert [s.wait() for s in started] == [0] * 4  # all at once, while there is no copy yet
     for clone in (a, b):  # the one ran a copy that started, the other never ran any

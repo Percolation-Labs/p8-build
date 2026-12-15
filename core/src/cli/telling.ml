@@ -3,7 +3,7 @@ let sprintf = Printf.sprintf
 
 let usage =
   [ ("who", "who <path>...: where each path falls: its module, the card that works in it and who holds the file. p8b who says so with --plain");
-    ("hear", "hear [--kind KIND,KIND] [--to NAME] [--last N]: the messages of the record, oldest first, those to all among those to NAME, the last 20 when no N is given");
+    ("hear", "hear [--kind KIND,KIND] [--to NAME] [--last N] [--json]: the messages of the record, oldest first, those to all among those to NAME, the last 20 when no N is given; with --json every one, or the last N, each as its event, one line of JSON");
     ("settings", "settings: every setting with its value, what it means and what enforces it");
     ("clauses", "clauses [module-or-prefix]: every live clause with its text, those no test names marked, and how many were superseded") ]
 
@@ -28,8 +28,8 @@ let message (e : Git.event) =
   sprintf "%02d:%02d:%02d %-9s %-9s %s %s" at.tm_hour at.tm_min at.tm_sec (Git.kind_name e.kind) agent (Jx.str e.json "text")
     (if rest = [] then "" else Board_json.line (`Assoc rest))
 
-let hear (p : Project.t) opts =
-  let* last = match List.assoc_opt "--last" opts with None -> Ok 20 | Some n -> (
+let hear (p : Project.t) ~json opts =
+  let* last = match List.assoc_opt "--last" opts with None -> Ok (if json then max_int else 20) | Some n -> (
       match int_of_string_opt n with Some n when n > 0 -> Ok n | _ -> Error "--last takes a number of messages, 1 or more")
   in
   let of_kind (e : Git.event) = match List.assoc_opt "--kind" opts with None -> true | Some kinds -> List.mem (Git.kind_name e.kind) (String.split_on_char ',' kinds) in
@@ -37,7 +37,8 @@ let hear (p : Project.t) opts =
   let* events = Ground.board_events p in
   let heard = List.filter (fun e -> of_kind e && to_them e) events in
   let skip = List.length heard - last in
-  Ok (List.map message (List.filteri (fun i _ -> i >= skip) heard))
+  let show (e : Git.event) = if json then Board_json.line e.json else message e in
+  Ok (List.map show (List.filteri (fun i _ -> i >= skip) heard))
 
 (* ---- settings ---- *)
 
@@ -93,11 +94,12 @@ let clauses (p : Project.t) name =
 
 let asked name words =
   let options = if name = "hear" then [ "--kind"; "--to"; "--last" ] else [] in
-  let* opts, rest = read name ~options (List.filter (( <> ) "--plain") words) in
+  let json = name = "hear" && List.mem "--json" words in
+  let* opts, rest = read name ~options (List.filter (fun w -> w <> "--plain" && not (json && w = "--json")) words) in
   let on answer = Ok (fun () -> Result.bind (Project.load (Option.value (List.assoc_opt "--project" opts) ~default:".")) answer) in
   match (name, rest) with
   | "who", _ :: _ -> on (fun p -> Who.falls p rest)
-  | "hear", [] -> on (fun p -> hear p opts)
+  | "hear", [] -> on (fun p -> hear p ~json opts)
   | "settings", [] -> on settings
   | "clauses", ([] | [ _ ]) -> on (fun p -> clauses p (List.nth_opt rest 0))
   | _ -> Error ("say: " ^ List.assoc name usage)

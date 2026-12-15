@@ -1,10 +1,10 @@
 """The record: the board branch, its messages and its cards. One commit per message."""
 from __future__ import annotations
 
-import hashlib, inspect, json, os, sys, tempfile
+import json, os, sys
 from typing import Callable
 
-from p8lib.gitio import Json, OBJECTS, P8DIR, PROJECT, blob_at, git, is_ancestor, line_from, now, tip
+from p8lib.gitio import Json, OBJECTS, PROJECT, blob_at, git, now, tip
 from p8lib.check import core_says, installed_answers
 from p8lib.types import codec
 from p8lib.types.card import Card as BoardCard
@@ -126,60 +126,20 @@ def event(kind: str, **fields: Json) -> None:
     """Add one message to the record that changes no card."""
     record(kind, **fields)
 
-def shape(read: Callable[[str], list[Json]]) -> str:
-    """What the rows kept for a reader were made by: the file that reader is written in, as it stands. Rows made by
-    an older reading are read again instead of being trusted, so a change in what a row holds is never missed."""
-    try:
-        with open(inspect.getfile(read), "rb") as f:
-            return hashlib.sha1(f.read()).hexdigest()[:12]
-    except OSError:
-        return "unknown"
+READ: list[tuple[str | None, list[Event]]] = []  # the record as this command last read it, with the tip it read
 
-def kept(name: str, at: str, keep: bool, read: Callable[[str], list[Json]]) -> list[Json]:
-    """The rows a history holds up to a commit, read through a range of it. What was read is kept beside the repository
-    with the commit it reached and what read it, so the next reader reads only what was added since, and the cost of a
-    command does not grow with the age of the project. A history that was rewritten, or rows an older reading made, are
-    read whole again. Nothing kept here is a record."""
-    path = os.path.join(P8DIR, "%s-%s.json" % (PROJECT.replace("/", "-"), name))
-    made = shape(read)
-    try:
-        with open(path) as f:
-            had: Json = json.load(f)
-    except (OSError, ValueError):
-        had = {"at": None, "rows": [], "shape": made}
-    if had.get("shape") != made:
-        had = {"at": None, "rows": [], "shape": made}
-    if had["at"] == at:
-        return list(had["rows"])
-    rows: list[Json] = had["rows"] + read("%s..%s" % (had["at"], at)) if had["at"] and is_ancestor(had["at"], at) else read(at)
-    if keep:
-        with tempfile.NamedTemporaryFile("w", dir=os.path.dirname(path), delete=False) as f:  # no process id: two containers share them
-            json.dump({"at": at, "rows": rows, "shape": made}, f)
-        os.replace(f.name, path)
-    return rows
-
-def events_in(commits: str) -> list[Event]:
-    """The messages for this project in a range of the board's history, oldest first. The event is the last line of a
-    commit's message that begins an object, whatever words stand above it."""
-    out: list[Event] = []
-    old, _, new = commits.partition("..")
-    line = line_from(old, new) if new else None  # since the last event there are a few commits at most
-    for message in git("log", "--reverse", "--format=%B%x00", commits).stdout.split("\x00") if line is None else line:
-        found = [l for l in message.split("\n") if l.startswith("{")]
-        if found:
-            e = json.loads(found[-1])
-            if e.get("project") == PROJECT:
-                out.append(e)
-    return out
-
-def events(at: str | None = None, added: Event | None = None) -> list[Event]:
-    """Every message on the record for this project, oldest first, as the board stands now or stood at a commit, with
-    one more after them that no commit carries yet. Only the board as it stands is kept for the next reader: a commit
-    that is not on the board yet may never be."""
-    now = tip()
-    at = at or now
-    had: list[Event] = kept("events", at, at == now, events_in) if at else []
-    return had + [added] if added else had
+def events() -> list[Event]:
+    """Every message on the record for this project, oldest first, as p8b hear reads the board now. Read once for each
+    tip of the board a command sees."""
+    at = tip()
+    if not (READ and READ[0][0] == at):
+        r = core_says(["hear", "--json"], or_installed=True)
+        if r is None or (r.returncode and "--json" in r.stderr):
+            installed_answers(sys.argv[1:])  # no p8b here reads the record: the installed release does the whole command
+        if r.returncode:
+            sys.exit("p8: the record could not be read: %s" % r.stderr.strip())
+        READ[:] = [(at, [json.loads(line) for line in r.stdout.splitlines()])]
+    return list(READ[0][1])
 
 def held_now(agent: str) -> str | None:
     """The card this agent holds now. A run of the tool spends its processor seconds on the card its agent is on, so
