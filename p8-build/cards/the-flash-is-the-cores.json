@@ -1,6 +1,9 @@
 {
  "accept": "p8b flash is the one writer of p8-now and the tool asks it; p8 find-break says to use git bisect run; no reader of the board knows a waiting card; old and new flash alike",
- "contract": [],
+ "contract": [
+  "tool-claim",
+  "tool-delivery"
+ ],
  "files": [
   "core/src/cli/asking_words.ml",
   "core/src/cli/parking.ml",
