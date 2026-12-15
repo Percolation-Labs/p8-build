@@ -2,7 +2,7 @@
 
 `p8b` is the master builder. One command runs everything a build means, the same way on a laptop and on a GitHub runner. It is written in OCaml and knows nothing about any language: language work goes to a language pack through a small JSON protocol (`PROTOCOL.md`).
 
-This is v0. It works end to end on `examples/shop`. The section "Real and stub" says what is finished and what is not.
+This is v0. It works end to end on `examples/shop` and also supplies the operational core behind `p8`. For a hands-on introduction, see the [extended CLI guide](../docs/cli.md). The section "Current implementation" describes the division of work.
 
 ## Build it
 
@@ -33,9 +33,9 @@ Each stage gives two times: the seconds on the clock, and after them, marked `c`
 
 Every stage runs even when an earlier one fails, so one build shows everything that is wrong. The exit code is 0 when every gating stage passed, 1 when one failed, 2 when the command could not start. A failed stage prints its details under its line.
 
-Each stage also runs alone: `p8b check`, `p8b test`, `p8b trunk`, `p8b site`. Three more commands are not stages: `p8b gate` runs only the gating stages, `p8b mark` records a build of the trunk in Git, and `p8b watch` waits for messages. Options: `--project DIR`, `--pack NAME`, `--site-dir DIR`. `p8b --help` lists them, and so does `--help` after any command, as in `p8b build --help`. The stage commands and every option except `--project` are read from the stages themselves, so the help is always the list of what is built in.
+Each stage also runs alone: `p8b check`, `p8b test`, `p8b trunk`, `p8b site`. Among the commands that are not stages: `p8b gate` runs only the gating stages, `p8b mark` records a build of the trunk in Git, and `p8b watch` waits for messages. Options: `--project DIR`, `--pack NAME`, `--site-dir DIR`. `p8b --help` lists them, and so does `--help` after any command, as in `p8b build --help`. The stage commands and every option except `--project` are read from the stages themselves, so the help is always the list of what is built in.
 
-`P8_OFFLINE=1` is read by the Python tool under the pack. It stops that tool from talking to origin. A build by the core never uses the network. `p8b watch` does, and with `P8_OFFLINE` set it watches the board of this clone alone.
+`P8_OFFLINE=1` is read by the Python tool under the pack. It stops that tool from talking to origin. The build stages run locally; use `P8_OFFLINE=1` to suppress origin synchronization in tool operations. `p8b watch` does, and with `P8_OFFLINE` set it watches the board of this clone alone.
 
 ## Wait for messages
 
@@ -185,9 +185,11 @@ What the trace cannot see: the builder is held still while the project's history
 2. Runs `core/ci/setup.sh`, the script a developer runs. It installs OCaml, dune and pytest from the system's package manager when they are missing, builds `p8b`, runs the core's tests, makes sure the `p8-board` branch exists locally, and puts `p8b` on the path. No compiler is built on the runner.
 3. Runs `p8b build` in `examples/shop` with `P8_OFFLINE=1`. This is the command a developer runs.
 4. Runs `core/ci/publish.sh`, also when the build failed: `p8b mark`, then a push of `p8-builds` and `p8-good`.
-5. Uploads what the trunk stage found and the site as build artifacts.
+5. Builds the tool project at the repository root, records its outcome, exercises a packed release, publishes the site and uploads build artifacts.
 
-What differs from a local run is installation and step 4. The stage table is printed in the job log because `p8b` prints it everywhere. It also appears in the job summary because `p8b` appends the same table as Markdown to the file named by `GITHUB_STEP_SUMMARY` whenever that variable is set. Set it on a laptop and the same file is written.
+Push-triggered builds pass through the `trunk-quiet` environment; when its five-minute wait timer is configured, newer merges reset the wait without cancelling the build already running. A manual build can skip this wait.
+
+The runner also records and publishes the central outcomes; ordinary local runs do not publish them. The stage table is printed in the job log because `p8b` prints it everywhere. It also appears in the job summary because `p8b` appends the same table as Markdown to the file named by `GITHUB_STEP_SUMMARY` whenever that variable is set. Set it on a laptop and the same file is written.
 
 Verified on a laptop, in a temporary repository with a bare repository as its origin: a clean build moves `p8-good` and pushes it, a trunk with one breaking commit among harmless ones is traced to that commit with its card and agent, the record lands on `p8-builds`, and the next build reads it into the site. First exercised on GitHub: the push trigger with its ignored paths, the concurrency group, the checkout of `main`, the push of the two branches with the runner's token, and the artifact upload.
 
@@ -211,7 +213,9 @@ Verified on a laptop, in a temporary repository with a bare repository as its or
         test/             the test stage
         trunk/            merges since the last clean trunk, the trace of a break, the record of a build, and the trunk stage
         site/             the data of the site (pure), writing it, the site stage, and the rule that compiles the page in
-        cli/              arguments read against the registry, build, job summary
+        board/            board storage, writes and synchronization
+        lease/            module, file and contract leases
+        cli/              project founding, card operations, scratch edits, delivery and stage dispatch
       test/               one folder for each module that has tests, each with its own dune file
         support/          what the test programs share. It holds no test
       site/               the page of the site: index.html, the shell, and its parts
@@ -222,23 +226,22 @@ Verified on a laptop, in a temporary repository with a bare repository as its or
 
 The folders under `src/` are not namespaces. `src/dune` says `(include_subdirs unqualified)`, so a module keeps its plain name wherever its folder is, and `Site` is still `Site`. A folder is there so that the schematic can give a module its files by naming one folder, with no file listed one by one.
 
-## Real and stub
+## Current implementation
 
 Real, in OCaml:
 
 - Finding the project, reading the schematic and the settings, refusing a schematic whose arrows or cards name a module that is not drawn.
 - Reading clauses from `git log` with supersession. The rules match `tools/p8.py`.
-- Reading board events from the `p8-board` branch. The core only reads the board. The branches it writes are `p8-builds` and `p8-good`, and only through `p8b mark`. It uses the local branch, or `origin/p8-board` when there is no local one.
+- Reading and writing the `p8-board` branch, including storage and synchronization in `core/src/board/`. Build records and the last clean trunk are written through `p8b mark`.
+- Operational commands behind the `p8` wrappers: init, cut, claim, park, open, try, put, commit, follow and done, plus leases, verification and guarded landing. See `core/src/cli/cli.ml` for dispatch.
 - `site` and `trunk`, with the trace by bisect.
 - Running stages, timing them, gating, the exit code and the job summary.
 - The check. The core lists the project's files from Git and reads their lines and the OCaml sources itself. For every other language a pack reports plain facts about the files it is given, through its `facts` verb: imports, tests, functions, string literals and environment variables. `Contract` judges all of it against the schematic and the settings, so every rule is written once for every language. What holds when a project sets nothing: six gating tests for a module, counted over every test file in its homes; 300 lines for any text file, except the kinds `json` and `lock`; 40 lines and 10 branches for a function; typed parameters and returns. `p8b check --plain` prints one line for each problem and nothing else, which is what `p8 check` passes on, and `--caps-in DIR --only PATHS` judges the caps alone, on files that are not shared yet.
 
-Thin, to be replaced:
+Python and remaining limits:
 
 - The Python pack hands `test` to pytest.
 - There is no linter in the `test` stage.
-- The pack is found beside the executable. There is no installed layout yet.
-
-Not here:
-
-- Board writes of any kind: claims, commits, sync. They stay in `tools/p8.py`.
+- Installed releases include the core and packs. Packs are found through `$P8_PACKS`, or the nearest `packs` folder at or above the executable.
+- `tools/p8.py` and `tools/p8lib/` still provide the Python entry layer and remaining behavior. Many commands delegate directly to the core; this migration is ongoing.
+- The Python pack supplies the README, contract stubs and tests generated by `p8 init`. Those files are a starting point for founding, not implemented application behavior.

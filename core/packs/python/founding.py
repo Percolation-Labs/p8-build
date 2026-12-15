@@ -47,17 +47,86 @@ def test_{mod}_is_built():
 
 README = '''# {project}
 
-A P8 Build project.
+A P8 Build project. Replace this paragraph with what you are building and who it is for.
 
-- `p8 status --cards` lists the cards. `p8 claim <card> --agent <you>` takes one and prints what it says: what to do, its rule and what closes it.
-- A file is never edited where it lies. `p8 open <card> <path> --agent <you>` says where its copy is, and `p8 put <card> --agent <you>` puts the finished copies in. A commit takes nothing else.
-- `.p8/schematic.json` is the source: modules, arrows and the cards on the board.
-- `.p8/skills/` holds the rules agents follow.
-- `{pkg}/<module>/interface.py` is a contract. `{pkg}/<module>/_impl/` is what one agent builds.
-- A built module owns `{pkg}/<module>/_impl/` and `tests/<module>/`, and nothing else. A card names the modules it works on.
-- Every `interface.py` and every `test_contract.py` belongs to the module `contracts`, so a builder cannot change its own contract.
+## Start here
 
-Order of work: fill in the contracts and the arrows, write the fakes, then let agents claim cards.
+Run these commands from this folder, with the installed `p8` and `p8b` on PATH:
+
+```sh
+p8 --version
+p8b --version
+p8 status --cards
+p8 settings
+p8 check
+```
+
+The Python entry layer needs Python 3.10+. Tests need pytest in the `python3` on PATH. Use a virtual environment outside this repository and install pytest there with `python3 -m pip install pytest`.
+
+For local experiments without origin, set `export P8_OFFLINE=1`. Unset it when deliberately connecting to a remote. A local experiment needs no hosting account.
+
+## Finish the founding
+
+If you started with `p8 init DIR` and no modules, the board lists the founding cards. Start with `p8 claim 1-brief --agent Ada`; each claim prints what to do and what closes the card. Work through brief, settings, soft contracts, schematic, interfaces, acceptance and first building cards.
+
+While holding `4-schematic`, add your chosen modules with `p8 init . --modules store,orders`. Add the arrows, check the schematic and follow the card's commit instructions. At `6-acceptance`, `p8 init . --accept` shows the design; `p8 init . --accept "Your name"` records acceptance when the person agrees.
+
+If you supplied `--modules` at creation, the board starts with module cards instead. Complete the design and make its initial commit before sharing the workspace. This shortcut does not create the first code commit. The generated interfaces and tests are stubs, not a working application.
+
+## Read the map
+
+- `.p8/schematic.json` names modules, ownership, dependencies and cards.
+- `.p8/config.json` holds changed settings; use `p8 settings` to see effective values.
+- `.p8/contracts/` holds project beliefs, vocabulary and design contracts.
+- `.p8/skills/` holds the operating rules for agents.
+- `{pkg}/<module>/interface.py` declares a contract; `{pkg}/<module>/_impl/` holds its implementation.
+- `fakes/` holds contract-based substitutes; `tests/` holds the tests.
+- Every `interface.py` and `test_contract.py` belongs to `contracts`. Implementation cards cannot change their own contracts unless their surface includes that module.
+
+## Work on a card
+
+Replace `CARD`, `MODULE` and `PATH` with names from your project. Use your own agent name consistently.
+
+```sh
+p8 roster --agent Ada --role builder --at local
+p8 claim CARD --agent Ada
+p8 who PATH
+p8 open CARD PATH --agent Ada
+```
+
+Edit the scratch copy whose path `open` prints, never the shared file. Then:
+
+```sh
+p8 try CARD --agent Ada -- python3 -m pytest tests/MODULE -q
+p8 try CARD --agent Ada -- p8 check
+p8 progress CARD --agent Ada --step 1 --of 1 --note "Behavior demonstrated"
+p8 put CARD --agent Ada
+p8 commit CARD --agent Ada -m "module: what is now true"
+p8 test MODULE --agent Ada
+p8 done CARD --agent Ada
+```
+
+`try` overlays your copies on finished work; `put` publishes finished files together; `commit` verifies the committed work. `done` requires a card commit and passing evidence. Stub tests can skip unimplemented modules: inspect the counts, not just the exit code.
+
+Need more scope? Use `p8 claim CARD --module MODULE --why "..." --agent Ada`. If another holder blocks it, record a need with `p8 need PATH --why "..." --agent Ada`. Read messages with `p8 hear --to Ada --last 5`. Hand work back with `p8 park CARD --open --why "..." --agent Ada`.
+
+## Build and inspect
+
+```sh
+p8b build
+p8b site
+p8 status --cards --all
+```
+
+Open `.p8/site/index.html` in a browser. A full build runs checks, tests, scenarios when a catalogue exists, trunk reporting and site generation. A green scaffold with skipped tests does not prove the application is built.
+
+## Deliver
+
+When origin is configured, unset `P8_OFFLINE` and run `p8 sync`. `p8 verify --agent Ada` verifies work locally. `p8 pr NAME --title "ADR: the decision" --body FILE` pushes a decision-bearing branch; FILE is an ADR outside the repository with Context, Decision, Consequences and Alternatives rejected sections. Merge by rebase on your host, then run `p8 follow`.
+
+The default guard refuses direct pushes to an existing main. No tests run on hosted pull requests under this process: local verification precedes delivery, and the central build tests the trunk. Hosting workflows require separate setup; init does not install this repository's GitHub automation.
+
+Use `p8 <command> --help` for arguments and `p8b --help` for build stages. The extended walkthrough is at https://github.com/Percolation-Labs/p8-build/blob/main/docs/cli.md.
 '''
 
 
