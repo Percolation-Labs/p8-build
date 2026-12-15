@@ -117,7 +117,7 @@ def follow_main(mine: str, theirs: str, a: Args) -> None:
         if bad:
             print("\n".join(bad))
             sys.exit("p8: nothing was moved. Commit or put what is in hand, then follow. The trunk's files arrive all together or "
-                     "not at all. A card whose agent has stopped is handed back with p8 hand-back, which gives up what it held.")
+                     "not at all. A card whose agent has stopped is handed back with p8 park <card> --open, which gives up what it held.")
         say_kept(mine, theirs)
         land([Arrival(path, content(blob) if blob else None, mode) for path, mode, _, blob in found], TOP)
         git("update-ref", "-m", "p8 follow", "HEAD", new, mine)

@@ -120,7 +120,7 @@ def test_a_project_from_a_name_alone_is_founded_by_its_cards(tmp_path, monkeypat
     assert "Signed off by Ada on" in p8(root, "init", ".", "--accept", "Ada")  # FND-12: the acceptance by name
     assert "Ada accepts the founding of a" in p8(root, "hear", "--agent", "Ada")  # is on the record as a message of its own kind
     git(root, "add", "-A"); git(root, "commit", "-q", "-m", "design")
-    p8(root, "hand-back", "4-schematic", "--agent", "Ada", "--why", "drawn")
+    p8(root, "park", "4-schematic", "--open", "--agent", "Ada", "--why", "drawn")
     last = p8(root, "claim", "7-first-cards", "--agent", "Ada")
     assert "p8 cut <card>" in last and "--after <other>" in last and "p8 park <card> --on <other>" in last  # FND-11
     p8(root, "cut", "shelf", "--module", "store", "--title", "A shelf", "--surface", "store", "--agent", "Ada")

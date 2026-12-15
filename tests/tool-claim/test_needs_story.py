@@ -157,7 +157,9 @@ def test_needs_on_a_file_are_taken_once_and_closed_by_an_answer(tmp_path):
     """NEED-1: every need on a file is taken in one step by exactly one taker, and a card is opened for the owning module nobody holds.
     Merged with NEED-2 through NEED-8: each follows a need from asked to answered, including one with no file, and
     with WAIT-2 and WAIT-3, the other answer to a refusal. P8-33: p8 open --wait, and --look to look once, waits for
-    what was refused as p8 wait did, and p8 open --close closes open files as p8 drop did; both old names answer with what to use."""
+    what was refused as p8 wait did, and p8 open --close closes open files as p8 drop did; both old names answer with what to use.
+    P8-34: p8 park <card> --open hands a card back to the board as p8 hand-back did: its holder at any time, anyone once the
+    holder is silent; it says who hands it back with --agent."""
     a, b = asked(tmp_path)
     listed = p8(b, "needs")
     assert "%s: module contracts, nobody holds it" % FILE in listed and "(no file named): in no module" in listed
@@ -201,7 +203,9 @@ def over(a: str, b: str) -> None:
     refused = run(a, "take", HELD, "--agent", "Bram")
     assert refused.returncode == 1 and "nobody waits for the needs on %s any more" % HELD in refused.stderr, refused
     p8(a, "open", "store", HELD, "--agent", "Cy", "--close")
-    p8(a, "hand-back", "store", "--agent", "Cy", "--why", "not now")
+    assert run(a, "hand-back", "store", "--agent", "Cy", "--why", "w").stderr.startswith("p8: there is no command hand-back any more. Use: p8 park <card> --open")
+    assert run(a, "park", "store", "--open", "--why", "not now").stderr == "p8: say who hands the card back: --agent <you>\n"
+    assert "store is back on the board: open, with no holder" in p8(a, "park", "store", "--open", "--agent", "Cy", "--why", "not now")  # P8-34
     p8(a, "park", "store", "--agent", "Cy", "--why", "not now")
     assert others() == had and said(p8(a, "needs", "--all"), "a shelf said aloud") == "[waits for nobody: its card store is parked]"
     late = next(n["id"] for g in json.loads(p8(a, "needs", "--all", "--json")) for n in g["needs"] if n["why"] == "a shelf said aloud")

@@ -187,7 +187,7 @@ let stopped_tests origin here phone =
   let before = board () in
   check "WCH-16 an agent that gave no sign on its card past flow.quiet_minutes is told of to the coordinator once, and to no other listener"
     (look 10 = [] && look ~who:(start "joe") 12 = [] && look ~who:(start "joe") 12 = []
-    && (match look 12 with [ l ] -> has "stopped: sup on the card c, with no sign for 11 minutes. It left no word why." l && has "p8 hand-back c" l | _ -> false)
+    && (match look 12 with [ l ] -> has "stopped: sup on the card c, with no sign for 11 minutes. It left no word why." l && has "p8 park c --open" l | _ -> false)
     && look 13 = [] && board () = before);
   flash phone 1200 "the put broke the tool";
   put phone 1210 "note" ~fields:{|"agent":"sup","to":"joe","card":"other","text":"of another card"|} [];
@@ -235,7 +235,7 @@ let finished_tests origin here phone =
   let both = look 80 in
   put phone 6000 "progress" ~fields:{|"agent":"sup","card":"c","step":1,"of":1,"note":"more","minutes":1|} (held {|"x"|});
   check "WCH-25 a stopped agent whose commits are all on origin's trunk and that has no file open is told of as finished work, with the command that closes the card"
-    (says "p8 hand-back c" before && says "p8 hand-back c" one_of_two && says finished both && says "p8 hand-back c" (look 120))
+    (says "p8 park c --open" before && says "p8 park c --open" one_of_two && says finished both && says "p8 park c --open" (look 120))
 
 let undelivered_tests origin here phone =
   let listener () = Result.get_ok (Watch.start (Result.get_ok (Project.load here)) ~names:"ida,coordinator") in

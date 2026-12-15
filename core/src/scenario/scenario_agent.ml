@@ -59,7 +59,7 @@ let on_card ~p8 (s : Scenario.step) me =
   | Claim c -> tool ([ "claim"; c ] @ me)
   | Extend { card; module_ } -> tool ([ "claim"; card; "--module"; module_ ] @ me @ why)
   | Done c -> tool ([ "done"; c ] @ me)
-  | Hand_back c -> tool ([ "hand-back"; c ] @ me @ why)
+  | Hand_back c -> tool ([ "park"; c; "--open" ] @ me @ why)
   | Need p -> tool ([ "need"; p ] @ me @ why)
   | Write _ | Insert _ | Put _ | Commit _ | Kill _ | Land | Follow | Rebase_trunk | Sync | Step _ | Flash _ | Stop | Offline | Online -> Nothing
 

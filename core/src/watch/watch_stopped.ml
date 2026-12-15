@@ -64,7 +64,7 @@ let line ~landed ~now h =
   let said = match h.words with Some w -> "The last it said: " ^ w | None -> "It left no word why" in
   let next =
     if landed then sprintf "The work is finished: origin's trunk holds its commit, and the card waits to be closed, in a clone that followed the trunk: p8 done %s --agent %s" h.card h.holder
-    else sprintf "Wake it, or give the card to another and say why: p8 hand-back %s --agent <you> --why \"...\"" h.card in
+    else sprintf "Wake it, or give the card to another and say why: p8 park %s --open --agent <you> --why \"...\"" h.card in
   sprintf "stopped: %s on the card %s, with no sign for %.0f minutes. %s. %s" h.holder h.card (Float.trunc ((now -. h.last) /. 60.)) said next
 
 (* When a scratch space last changed. A copy saved by an agent of this machine is a sign of it that no branch holds. *)

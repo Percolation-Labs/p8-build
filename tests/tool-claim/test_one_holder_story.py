@@ -71,7 +71,7 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     assert "claimed store" in p8(a, "claim", "store", "--agent", "Ada")  # HOLD-7: the wide card works in the module, and its own card is taken too
     r = run(a, "open", "store", "demo/store/_impl/__init__.py", "--agent", "Ada")  # but the file Cy has open is Cy's
     assert r.returncode == 3 and "occupied: the file demo/store/_impl/__init__.py is held by Cy on card root" in r.stdout
-    p8(a, "hand-back", "store", "--agent", "Ada", "--why", "Cy has the file")
+    p8(a, "park", "store", "--open", "--agent", "Ada", "--why", "Cy has the file")
     r = run(a, "done", "root", "--agent", "Cy")  # HOLD-3: nothing was committed on the card, so there is nothing to close
     assert r.returncode == 1 and "no commit carries 'Card: root'" in r.stderr and "root               doing" in p8(a, "status", "--cards")
     p8(shop, "claim", "stock", "--agent", "Dee")  # HOLD-2: the shop's own card holds the shop's files
@@ -84,23 +84,23 @@ def test_a_module_has_one_holder_so_a_commit_carries_one_agents_work(tmp_path):
     assert "1 files" in p8(shop, "commit", "stock", "--agent", "Dee", "--no-verify", "-m", "stock: Dee's work")
     assert "no commit carries" not in run(a, "done", "root", "--agent", "Cy").stderr  # the card has its commit now
     # BACK-1: while Cy is being heard from, nobody takes its card from it
-    r = run(a, "hand-back", "root", "--agent", "Jun", "--why", "Cy was stopped mid-card")
+    r = run(a, "park", "root", "--open", "--agent", "Jun", "--why", "Cy was stopped mid-card")
     assert r.returncode == 1 and "Cy holds root and gave a sign" in r.stderr and "p8 status measures it" in r.stderr
     p8(a, "progress", "root", "--agent", "Cy", "--step", "2", "--of", "5", "--note", "measuring the event log")
     p8(a, "need", "demo/orders/interface.py", "--agent", "Cy", "--why", "a total")  # it says what blocks it, and is not heard from again
     with clock(26.5):
-        said = p8(a, "hand-back", "root", "--agent", "Jun", "--why", "Cy was stopped mid-card")
+        said = p8(a, "park", "root", "--open", "--agent", "Jun", "--why", "Cy was stopped mid-card")
     assert "root is back on the board: open, with no holder, and the modules examples, store free." in said
     with clock(26 + 11):
         assert "the card root is open and in nobody's hands" in p8(a, "status", "--cards")  # the hand-back is no fault; going unstaffed is
     assert "claimed store" in p8(a, "claim", "store", "--agent", "Ada")  # the stopped card's modules are free at once
     assert "queued behind" not in p8(a, "status", "--cards")  # CUT-8: root shares the module store with Ada's card, and no contract
-    p8(a, "hand-back", "store", "--agent", "Ada", "--why", "Dov takes it from here")  # a holder hands its own card back
+    p8(a, "park", "store", "--open", "--agent", "Ada", "--why", "Dov takes it from here")  # a holder hands its own card back
     out = p8(a, "claim", "root", "--agent", "Dov")
     assert ("Handed back by Jun: Cy was stopped mid-card. Cy held it and left it at step 2 of 5: measuring the event log, "
             "silent for 26 minutes.") in out
     # LEASE-2: a lease runs out on silence alone, and is taken when the next agent wants the module, never on a timer
-    p8(a, "hand-back", "root", "--agent", "Dov", "--why", "Cy picks it up again")
+    p8(a, "park", "root", "--open", "--agent", "Dov", "--why", "Cy picks it up again")
     p8(a, "claim", "root", "--agent", "Cy"); p8(a, "claim", "store", "--agent", "Ada")
     r = run(a, "open", "store", "demo/store/_impl/__init__.py", "--agent", "Ada")  # Cy has just been heard from, so its lease holds and the file is its own
     assert r.returncode == 3 and "occupied: the file demo/store/_impl/__init__.py is held by Cy on card root, last heard from" in r.stdout
