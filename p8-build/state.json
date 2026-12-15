@@ -5,7 +5,7 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 commit",
-   "last_sign_minutes_ago": 288.7,
+   "last_sign_minutes_ago": 288.8,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
    "minutes_in_hand": 315.1,
@@ -79,7 +79,7 @@
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 291 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, in the module process, where card verification-in-the-core (Remy) works, unclaimed for 3391 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1795 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
-  "fault line: 2 needs on core/src/cli/cli.ml, in the module cli, where card the-core-commits-and-closes (Milo2) works, unclaimed for 25 minutes, past the 10 of flow.card_minutes. Asked by Remy. Take it: p8 needs --take core/src/cli/cli.ml --agent <you>",
+  "fault line: 2 needs on core/src/cli/cli.ml, in the module cli, where card the-core-commits-and-closes (Milo2) works, unclaimed for 26 minutes, past the 10 of flow.card_minutes. Asked by Remy. Take it: p8 needs --take core/src/cli/cli.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1884 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card the-core-commits-and-closes (Milo2) works, unclaimed for 1605 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card the-core-commits-and-closes (Milo2) works, unclaimed for 459 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
@@ -125,7 +125,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2296.9,
+   "last_sign_minutes_ago": 2297.0,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -188,7 +188,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1539.0,
+   "last_sign_minutes_ago": 1539.1,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -201,7 +201,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 288.7,
+   "last_sign_minutes_ago": 288.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -316,7 +316,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2248.2,
+   "last_sign_minutes_ago": 2248.3,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -327,7 +327,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 2063.3,
+   "last_sign_minutes_ago": 2063.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -340,7 +340,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 3.5,
+   "last_sign_minutes_ago": 3.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -351,7 +351,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1920.0,
+   "last_sign_minutes_ago": 1920.1,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -390,7 +390,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 2215.8,
+   "last_sign_minutes_ago": 2215.9,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -404,14 +404,14 @@
    "passed": true,
    "t": 1797298145.957276
   },
-  "commit": "9868d92e0facb926abbfc2ac5344cbca892411b5",
-  "subject": "card: The core commits a card's work and closes the card: the box audit, the clause ids, the record before the trunk, done's proof; the join card a commit opened goes"
+  "commit": "8e20992e3838826231494290a591acd53953e0f9",
+  "subject": "tool-claim: a commit no longer opens the card of the join"
  },
  "working": [
   "Milo2",
   "Remy",
   "Toby"
  ],
- "written": 1797305787.5,
+ "written": 1797305788.0,
  "written_at": "2026-12-15 03:36:27 UTC"
 }
