@@ -1,6 +1,9 @@
 {
  "accept": "every board commit the tool makes is made by p8b write, the same bytes as before; the Python writer, its follower and its retry are gone",
  "contract": [],
+ "extended": [
+  "git"
+ ],
  "files": [
   ".p8/schematic.json",
   "core/src/board/board.ml",
@@ -34,7 +37,8 @@
   "tool-cli",
   "tool-stories",
   "skills",
-  "process"
+  "process",
+  "git"
  ],
  "title": "One writer of board commits: the tool hands each event to p8b write"
 }
