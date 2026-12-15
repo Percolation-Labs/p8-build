@@ -98,7 +98,9 @@ val latest_flashes : string -> project:string -> (Flash_types.flash list, string
 val sync : ?tool:string -> string -> (string list, string) result
 (** Bring the board in step with origin: fetch origin's board and its signal branch, once for the whole process
     unless a push finds origin moved, take origin's board when this
-    clone has nothing of its own, replay on top of it each event only this clone has, and push. An event is dropped
+    clone has nothing of its own, replay on top of it each event only this clone has, and push, once every object of
+    the board can be read, and tally the rounds it took in the clone's [p8/board-rounds]. A push origin refuses because
+    it moved first is tried again after a wait that grows at random, for up to 30 seconds. An event is dropped
     when a file it changes is no longer what it started from on origin; [Ok] lists the subjects of those dropped.
     With no origin, or with [P8_OFFLINE] set, it does nothing and gives [Ok []]. [tool] is the p8.py of the tool
     that asked, whose guard a push of the board may leave out ({!Board_reach.push_board}). An error when origin

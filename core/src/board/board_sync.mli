@@ -1,5 +1,4 @@
-(** The board in step with origin, as tools/p8lib/sync keeps it: fetch once, take in, replay, push. {!Board.sync} is
-    this. *)
+(** The board in step with origin: fetch once, take in, replay, push. {!Board.sync} is this, and p8 sync asks it. *)
 
 val sync : ?tool:string -> string -> (string list, string) result
 (** As {!Board.sync}. *)

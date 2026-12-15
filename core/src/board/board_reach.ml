@@ -60,6 +60,8 @@ let rec fetching (dir : string) (n : int) : fetched =
       else if n + 1 < tries then (Unix.sleepf (0.05 *. float_of_int (n + 1)); fetching dir (n + 1))
       else Locked_out (sprintf "origin answered, but another sync of this clone held the lock on its copy of origin's board through %d tries: %s" tries said)
 
+let seen (dir : string) : unit = Hashtbl.replace done_ (dir, Unix.getpid ()) ()
+
 let fetch (dir : string) (how : freshness) : fetched =
   let key = (dir, Unix.getpid ()) in
   match how with
@@ -89,4 +91,7 @@ let push_board ?(tool : string option) (dir : string) (mine : string) : (pushed,
   | Ok _ -> follow_remote dir mine
   | Error (f : Proc.failure) ->
       let said = f.printed.Proc.err in
-      if says said "rejected" || says said "fetch first" then Ok Moved else Error ("could not push the board: " ^ String.trim said)
+      if List.exists (says said) [ "fetch first"; "non-fast-forward"; "stale info"; "cannot lock ref" ] then Ok Moved
+      else
+        let last = List.rev (List.filter (( <> ) "") (String.split_on_char '\n' said)) in
+        Error ("origin did not take the board's push: " ^ match last with l :: _ -> l | [] -> "git gave no reason")
