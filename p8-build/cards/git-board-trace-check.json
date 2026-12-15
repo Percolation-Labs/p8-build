@@ -1,6 +1,9 @@
 {
  "accept": "A board note writes through Git without reading working files and the trace check accepts that",
  "contract": [],
+ "extended": [
+  "tool-delivery"
+ ],
  "files": [
   "tests/tool-claim/test_flags_story.py"
  ],
@@ -9,7 +12,8 @@
  "owner": "git-cleanup",
  "status": "doing",
  "surface": [
-  "tool-claim"
+  "tool-claim",
+  "tool-delivery"
  ],
  "title": "Board trace checks distinguish stdin object writes from workspace scans"
 }
