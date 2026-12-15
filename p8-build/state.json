@@ -22,27 +22,6 @@
    "worked": 131.5
   },
   {
-   "agent": "Toby",
-   "card": "statement-60-cites-the-cap",
-   "claimed": 1797294759.649,
-   "doing": "p8 open",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": null,
-   "machine": 0.2,
-   "minutes_in_hand": 0.5,
-   "module": "contracts",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "contracts"
-   ],
-   "worked": 0.3
-  },
-  {
    "agent": "Remy",
    "card": "the-core-writes-the-state",
    "claimed": 1797294107.726,
@@ -50,7 +29,7 @@
    "last_sign_minutes_ago": 0.5,
    "last_words": "Remy: I could not wait for your merge, so I go first. Within the hour p8 status is p8b status (lines and --json the same bytes as now), state.json is written by the core, and export/state.py keeps only the writer hand-on. claim/board.py and the parking/roadmap files I do not touch. For your merge after that: cmd_status in export/state.py passes the words to p8b status; add --cards and --parked there by printing your card lines (Python, as today) after what p8b says, and I port those lines into the core in my next card. Or, if you prefer, give me card_lines as you have it and I take the whole merge into the core. Say which.",
    "machine": 0.0,
-   "minutes_in_hand": 11.3,
+   "minutes_in_hand": 11.4,
    "module": "watch",
    "note": "core/src/watch/state.ml writes state.json, and p8b status prints it",
    "of": 3,
@@ -69,7 +48,7 @@
     "tool-stories",
     "process"
    ],
-   "worked": 11.3
+   "worked": 11.4
   },
   {
    "agent": "Kit",
@@ -90,13 +69,23 @@
    "staffed": 0.1,
    "state": "finished",
    "worked": 0.8
+  },
+  {
+   "agent": "Toby",
+   "card": "statement-60-cites-the-cap",
+   "machine": 0.2,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 0.5,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 0.3
   }
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 131 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-core-writes-the-state has been in the hands of Remy for 11 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, where card statement-60-cites-the-cap (Toby) works, unclaimed for 108 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/schematic.json, leased by Remy on card the-core-writes-the-state, unclaimed for 3207 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 108 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 2 needs on .p8/schematic.json, leased by Remy on card the-core-writes-the-state, unclaimed for 3208 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1612 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1700 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1422 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
@@ -130,7 +119,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1870.6,
+   "last_sign_minutes_ago": 1870.7,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -169,7 +158,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 2106.0,
+   "last_sign_minutes_ago": 2106.1,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -370,10 +359,8 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [
-    "statement-60-cites-the-cap"
-   ],
-   "last_sign_minutes_ago": 0.1,
+   "cards": [],
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -444,6 +431,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797294789.2,
+ "written": 1797294789.7,
  "written_at": "2026-12-15 00:33:09 UTC"
 }
