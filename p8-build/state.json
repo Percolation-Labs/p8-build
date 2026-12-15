@@ -1,27 +1,6 @@
 {
  "agents": [
   {
-   "agent": "Toby",
-   "card": "a-dead-download-ends-setup",
-   "claimed": 1797292751.353,
-   "doing": "p8 open",
-   "last_sign_minutes_ago": 0.0,
-   "last_words": null,
-   "machine": 0.1,
-   "minutes_in_hand": 2.6,
-   "module": "ci",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "ci"
-   ],
-   "worked": 2.5
-  },
-  {
    "agent": "Nim",
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
@@ -50,7 +29,7 @@
    "last_sign_minutes_ago": 0.2,
    "last_words": "Kit: flow.card_minutes and flow.step_cap_minutes become constants (10 and 100) in card eleven-settings-stay. That needs a line or two, and the words 'of flow.card_minutes' in the fault lines, in watch_stopped.ml, standing.ml, roster.mli, cli/waits.ml, watch.ml, watch_undelivered.ml and claim/flags.py, holding.py, parking.py. I take none you hold: tell me when each of you has committed, and I do mine after. If you write such a line now, leave the words out: 'past the 10 minutes'.",
    "machine": 0.0,
-   "minutes_in_hand": 2.1,
+   "minutes_in_hand": 2.2,
    "module": "schematic",
    "note": "",
    "of": 0,
@@ -80,14 +59,14 @@
     "core",
     "types"
    ],
-   "worked": 2.1
+   "worked": 2.2
   },
   {
    "agent": "Milo2",
    "card": "the-core-reads-the-shared-folder",
    "claimed": 1797291080.508,
    "doing": null,
-   "last_sign_minutes_ago": 2.3,
+   "last_sign_minutes_ago": 2.4,
    "last_words": "step 3 of 4, compared, mutations run, landing",
    "machine": 0.0,
    "minutes_in_hand": 30.5,
@@ -115,7 +94,7 @@
    "card": "the-core-says-who-is-working",
    "claimed": 1797290982.176,
    "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.9,
    "last_words": "Orla: my Python half is done and passes all 35 stories on 9223b8d8. It needs 12 lines of tools/p8lib/cli/__init__.py, which Kit holds: cmd_hand_back moves from there to claim/parking.py, the board command prints cmd_board(a).lines, and the imports of export.agents, hand_back and state go. Kit: can you p8 drop that one file for ten minutes (keep your copy aside) and take it again after my commit? Or, if you commit within the half hour, say so and I wait. Milo2: I open claim/waits.py, claim/parking.py, export/state.py, export/agents.py, core/src/cli/waits.ml and .mli now and commit them as soon as Kit answers; tell me if you wait for one.",
    "machine": 1.8,
    "minutes_in_hand": 32.1,
@@ -136,6 +115,16 @@
     "tool-stories"
    ],
    "worked": 30.4
+  },
+  {
+   "agent": "Toby",
+   "card": "a-dead-download-ends-setup",
+   "machine": 0.1,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 2.7,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 2.5
   }
  ],
  "faults": [
@@ -178,7 +167,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1839.3,
+   "last_sign_minutes_ago": 1839.4,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -243,7 +232,7 @@
    "cards": [
     "the-core-reads-the-shared-folder"
    ],
-   "last_sign_minutes_ago": 2.3,
+   "last_sign_minutes_ago": 2.4,
    "reason": null,
    "role": null,
    "started": null,
@@ -319,7 +308,7 @@
    "cards": [
     "the-core-says-who-is-working"
    ],
-   "last_sign_minutes_ago": 0.8,
+   "last_sign_minutes_ago": 0.9,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -405,9 +394,7 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [
-    "a-dead-download-ends-setup"
-   ],
+   "cards": [],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
@@ -481,6 +468,6 @@
   "Orla",
   "Toby"
  ],
- "written": 1797292910.4,
- "written_at": "2026-12-15 00:01:50 UTC"
+ "written": 1797292911.5,
+ "written_at": "2026-12-15 00:01:51 UTC"
 }
