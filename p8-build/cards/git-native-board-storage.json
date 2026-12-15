@@ -1,5 +1,15 @@
 {
  "accept": "Board objects, trees and refs use Git plumbing with the same readable history and failure behavior",
+ "contract": [],
+ "files": [
+  "core/src/board/board_git.ml",
+  "core/src/board/board_git.mli",
+  "core/src/board/board_loose.ml",
+  "core/src/board/board_loose.mli",
+  "core/src/board/board_store.ml",
+  "core/src/board/board_store.mli",
+  "core/test/board/test_board.ml"
+ ],
  "id": "git-native-board-storage",
  "module": "board",
  "owner": "git-cleanup",
