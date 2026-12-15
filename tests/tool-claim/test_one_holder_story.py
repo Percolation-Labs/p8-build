@@ -8,19 +8,18 @@ from story_kit import ENV, P8, clock, designed, git, more, p8, put, run, schemat
 TAKEN = """
 import os, sys, time
 sys.path.insert(0, %r)
-from p8lib.gitio import tip
 from p8lib.claim import awake
 from p8lib.claim.holding import lease_term
 from p8lib.claim.parking import taken_over
 from p8lib.claim.signs import worked_here
-from p8lib.claim.waits import waits
+from p8lib.claim.waits import agents
 from p8lib.delivery.scratch import space
 from p8lib.heliograph import signal
 from p8lib.jurisdiction import Hold
 later, copy = time.time() + lease_term() * 60 + 60, os.path.join(space("root"), "examples", "README.md")
 time.time = lambda: later
 with open(os.environ["P8_CLOCK"], "w") as f: f.write("%%.3f" %% later)  # the core reads no time of this Python
-def asked(): print(waits(tip()).agents[0]["state"], taken_over("Ada", Hold("store", "root", "Cy", 0.0), later))
+def asked(): print(agents()[0]["state"], taken_over("Ada", Hold("store", "root", "Cy", 0.0), later))
 asked()  # the machine slept the whole time: the time of day went on and the time awake did not
 was_up = awake.uptime(); awake.uptime = lambda: was_up + lease_term() * 60 + 60; os.unlink(awake.KEPT)  # from here on it was awake
 os.utime(space("root") + ".json", (0, 0))

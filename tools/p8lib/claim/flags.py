@@ -1,4 +1,4 @@
-"""What the board says under a card, and where a file that is asked for falls. Its fault lines are the core's: p8b waits."""
+"""What the board says under a card, and where a file that is asked for falls. Its fault lines are the core's: p8b status."""
 from __future__ import annotations
 
 import os

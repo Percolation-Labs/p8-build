@@ -4,13 +4,13 @@ from __future__ import annotations
 import shlex, sys
 from dataclasses import dataclass
 
-from p8lib.gitio import schematic, tip
+from p8lib.gitio import schematic
 from p8lib.record import all_cards, events
 from p8lib.sync import sync
 from p8lib.settings import setting
 from p8lib.jurisdiction import module_of_path
 from p8lib.claim.founding import founding
-from p8lib.claim.waits import Need, waits
+from p8lib.claim.waits import Need, needs
 
 SHOWN = 5   # the most lines a batch has: enough for one sitting, and the next refusal names the next batch
 OPEN_CARDS = 20   # the most cards open with nobody on them
@@ -42,12 +42,12 @@ def file_step(path: str, ns: list[Need], agent: str) -> Step:
 def need_steps(agent: str) -> list[Step]:
     """One step for each file with needs nobody has taken, and one for each such need that names no file. Where no p8b
     here can read the needs, the cut goes on and says that this cap was not judged."""
-    said = waits(tip())
+    said = needs()
     if said is None:
         print("p8: flow.max_open_needs was not judged, because no p8b that runs here and reads needs came with this tool", file=sys.stderr)
         return []
     found: dict[str, list[Need]] = {}
-    for n in said.needs:
+    for n in said:
         if n.unclaimed:
             found.setdefault(n.path or "", []).append(n)
     loose = [Step("", 1, n.t, "p8 take --need %s --agent %s" % (n.id, agent)) for n in found.pop("", [])]

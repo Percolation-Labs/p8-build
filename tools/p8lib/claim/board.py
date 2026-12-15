@@ -6,7 +6,7 @@ from p8lib.record import Card, all_cards, events, read_card, write_card
 from p8lib.sync import sync
 from p8lib.claim.flags import notes
 from p8lib.claim.founding import drawn
-from p8lib.claim.waits import Waits, tally
+from p8lib.claim.waits import Need, tally
 
 def surface_of(drawn: Card, cur: Card) -> list[str]:
     """The modules a card works on: the ones the schematic gives it, then the ones it was extended into."""
@@ -46,11 +46,11 @@ def folded(cards: dict[str, Card], attached: dict[str, tuple[int, int]]) -> list
     owe = ", %d of them with a need not answered yet" % owing if owing else ""
     return ["finished cards: %d%s. List them: p8 status --cards --all" % (len(done), owe)] if done else []
 
-def card_lines(said: Waits, every: bool) -> list[str]:
+def card_lines(needs: list[Need], every: bool) -> list[str]:
     """The cards on the board with their holders, the finished ones one line with their count unless every is asked.
     Under a card: what closes it when it is in play, the card it is queued behind, or the cards it waits on."""
     cards = {k: c for k, c in all_cards().items() if c.get("status") != "parked"}
-    attached, s, out = tally(said.needs), schematic(), []
+    attached, s, out = tally(needs), schematic(), []
     for cid, c in sorted(cards.items()):
         if c.get("status") == "done" and not every:
             continue

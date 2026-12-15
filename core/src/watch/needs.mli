@@ -1,6 +1,6 @@
 (** Needs on the record: who asked for which file and why, who took each, which were answered or closed, and which
     wait for nobody any more: the one rule of each. [p8 needs], [p8 status], the fault lines, the cap on open needs and
-    the commands that take and close a need all ask here, through [p8b waits --needs]. *)
+    the commands that take and close a need all ask here, through [p8b needs --json]. *)
 
 type t = {
   id : string;  (** its short name, [n-] and six digits, worked out from when it was asked and by whom *)

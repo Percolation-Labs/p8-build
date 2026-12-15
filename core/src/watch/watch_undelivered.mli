@@ -1,5 +1,5 @@
 (** Finished work that origin's trunk does not hold: a card that is done, with a commit on the record that no commit on
-    that trunk carries: the one rule of it. {!Watch} tells the coordinator by it, and [p8b waits] gives [p8 status] and
+    that trunk carries: the one rule of it. {!Watch} tells the coordinator by it, and [p8b status] gives [p8 status] and
     [p8 board] their fault lines by it. A card is matched by its [Card:] line and not by a hash, since a delivery by
     rebase and a follow make a commit again under another one. *)
 

@@ -1,4 +1,4 @@
-(** What one board commit holds, read once: what every rule of {!Watch} and of [p8b waits] is a pure function of. *)
+(** What one board commit holds, read once: what every rule of {!Watch} and of [p8b status] is a pure function of. *)
 
 type t = {
   project : Project.t;

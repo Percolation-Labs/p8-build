@@ -40,7 +40,6 @@ let usage entries =
         command ("watch", "wait for messages on the board to the names given by --for, print each, and leave a receipt") ]
     @ List.map command Asking.usage
     @ [ command ("who", "who <path>... [--contract M]... [--worked CARD=SECONDS,...]: who holds each file and each module's contract, as the lease decides an open of it, one line of JSON each");
-        command Waits.usage;
         command Status.usage;
         command Needing.usage;
         String.concat "\n" (List.map command Telling.usage);
@@ -183,7 +182,7 @@ let who args =
   | Error e -> prerr_endline ("p8b: " ^ e); 2
 
 (* The commands that read the board and print what they read, each with its own words. *)
-let reading = [ ("waits", Waits.main); ("status", Status.main); ("needs", Needing.main) ]
+let reading = [ ("status", Status.main); ("needs", Needing.main) ]
 
 (* The version is answered before anything is looked for, so it is told anywhere. *)
 let main argv =
