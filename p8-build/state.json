@@ -5,7 +5,7 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 commit",
-   "last_sign_minutes_ago": 712.2,
+   "last_sign_minutes_ago": 712.3,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
    "minutes_in_hand": 738.6,
@@ -25,18 +25,18 @@
    "agent": "Milo2",
    "card": "a-story-guards-dones-patch-id-match",
    "claimed": 1797331196.118,
-   "doing": null,
+   "doing": "p8 open",
    "last_sign_minutes_ago": 0.0,
    "last_words": null,
    "machine": 0.0,
    "minutes_in_hand": 0.0,
    "module": "tool-claim",
-   "note": null,
-   "of": null,
+   "note": "",
+   "of": 0,
    "reason": null,
    "staffed": 0.1,
    "state": "working",
-   "step": null,
+   "step": 0,
    "surface": [
     "tool-claim"
    ],
@@ -46,7 +46,7 @@
    "agent": "Toby",
    "card": "release-0-0-24",
    "machine": 0.2,
-   "minutes_ago": 1.6,
+   "minutes_ago": 1.7,
    "minutes_in_hand": 1.0,
    "staffed": 0.1,
    "state": "finished",
@@ -55,7 +55,7 @@
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 738 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 714 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 715 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 3814 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 2218 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 2307 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
@@ -79,7 +79,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2696.2,
+   "last_sign_minutes_ago": 2696.3,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -90,7 +90,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2477.4,
+   "last_sign_minutes_ago": 2477.5,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -103,7 +103,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2720.4,
+   "last_sign_minutes_ago": 2720.5,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -116,7 +116,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 2712.8,
+   "last_sign_minutes_ago": 2712.9,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -129,7 +129,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2746.9,
+   "last_sign_minutes_ago": 2747.0,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -155,7 +155,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 2547.9,
+   "last_sign_minutes_ago": 2548.0,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -166,7 +166,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1962.5,
+   "last_sign_minutes_ago": 1962.6,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -179,7 +179,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 712.2,
+   "last_sign_minutes_ago": 712.3,
    "reason": null,
    "role": null,
    "started": null,
@@ -231,7 +231,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2723.0,
+   "last_sign_minutes_ago": 2723.1,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -281,7 +281,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2671.7,
+   "last_sign_minutes_ago": 2671.8,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -292,7 +292,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 2486.8,
+   "last_sign_minutes_ago": 2486.9,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -305,7 +305,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1.6,
+   "last_sign_minutes_ago": 1.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -316,7 +316,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2343.5,
+   "last_sign_minutes_ago": 2343.6,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -355,7 +355,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 2639.3,
+   "last_sign_minutes_ago": 2639.4,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -376,6 +376,6 @@
   "Milo2",
   "Toby"
  ],
- "written": 1797331196.1,
- "written_at": "2026-12-15 10:39:56 UTC"
+ "written": 1797331199.0,
+ "written_at": "2026-12-15 10:39:59 UTC"
 }
