@@ -14,7 +14,6 @@ from p8lib.delivery.overlap import met
 from p8lib.jurisdiction import Change, delta, in_box, schematic_at
 from p8lib.claim.cheaply import refuse_cheaply
 from p8lib.claim.holding import solely_held
-from p8lib.claim.joining import open_join
 from p8lib.heliograph import beating
 
 def changed_in(groups: dict[str, list[Change]]) -> list[str]:
@@ -101,8 +100,7 @@ def cmd_commit(a: Args) -> None:
     commit is made beside the trunk and checked from a clean copy of itself, unless --no-verify is given, with no lock held, so commits of different agents verify side by side. One that fails never
     reaches the trunk. One that passes is recorded on the board and only then becomes the trunk, with the trunk held
     still only to move it. A Clause line whose id an earlier commit introduced is refused before any of this, unless
-    the message names that id in a Supersedes line. A commit that changes a contract other modules use opens the card of the join that builds
-    them, once all of them are built."""
+    the message names that id in a Supersedes line."""
     _, card = held_card(a.card, a.agent)
     refuse_reused(a)  # the message alone settles it, so it costs one read of the history and no verification
     a.message = in_order(a.message)
@@ -111,7 +109,6 @@ def cmd_commit(a: Args) -> None:
     new = built(mine, spec(a), a.agent, before)  # the trunk does not move until the record names what moves it
     with beating(a.agent, a.card, "verifying a commit"):  # a verification takes minutes, and the holder is not quiet
         landed_on(a, card, mine, before, new)
-    open_join(a, mine)
 
 def landed_on(a: Args, card: Card, mine: list[str], before: str, new: str) -> None:
     """Verify the commit with no lock held, then hold the trunk still only to move it, verifying again when what
