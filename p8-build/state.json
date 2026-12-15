@@ -27,7 +27,7 @@
    "claimed": 1797302142.243,
    "doing": "waiting for what it was refused",
    "last_sign_minutes_ago": 0.0,
-   "last_words": "Remy, I need .p8/schematic.json after you for one edge: {\"from\": \"cli\", \"to\": \"ref main\", \"does\": \"write\"} (p8b follow moves main). I queued with open --wait and will add only that edge on top of your commit. Follow is ported (p8b follow, replay, resolve space, refs/p8/kept, landing); it calls the tool's verifier through a small bridge in following.ml until your Verifying is in, then it calls Verifying.run ~tier:Delivery ~since.",
+   "last_words": "Remy, we were waiting on each other: you on cli.ml from me, me on .p8/schematic.json from you. I gave cli.ml back just now; commit your card first, then I reopen both and add my one follow entry and one edge on top of yours.",
    "machine": 0.8,
    "minutes_in_hand": 36.5,
    "module": "cli",
@@ -225,7 +225,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 2041.6,
+   "last_sign_minutes_ago": 2041.7,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -264,7 +264,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1867.0,
+   "last_sign_minutes_ago": 1867.1,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -409,6 +409,6 @@
   "Milo2",
   "Remy"
  ],
- "written": 1797304332.6,
- "written_at": "2026-12-15 03:12:12 UTC"
+ "written": 1797304333.2,
+ "written_at": "2026-12-15 03:12:13 UTC"
 }
