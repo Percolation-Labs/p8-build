@@ -101,16 +101,21 @@ let rebased a mine ~before ~new_ ~now ~said =
           (sprintf "%s verified the work locally in 0.0s" a.agent);
       (moved, false)
 
+let short_float f = if Float.is_integer f then sprintf "%.1f" f else sprintf "%g" f
+
 (* Verify with no lock held, then hold the trunk still only to move it, verifying again when what landed meets it. *)
 let rec landed_on a mine before new_ =
   let said =
     if not a.verify then ""
-    else match Verdict.verified ~tool:a.tool ~root:a.p.root ~agent:a.agent ~card:a.card new_ with
-      | { Verdict.failure = Some f; detail; _ } ->
+    else match Verifying.of_tool ~tool:a.tool ~root:a.p.root Surface.Commit new_ with
+      | { Verifying.failure = Some f; detail; _ } ->
           taken_back a new_ f; print_endline detail; print_endline f;
           printf "p8: the commit %s was taken back before it reached the trunk. Your files are as you left them. Fix them and commit again.\n" (short 7 new_);
           returned a mine before; raise (Refused 5)
-      | { Verdict.summary; _ } -> summary in
+      | { Verifying.summary; secs; _ } ->
+          record a (Event_types.Verified { agent = a.agent; card = Some a.card; commit = short 8 new_; tree = line a.p.repo [ "rev-parse"; new_ ^ "^{tree}" ]; secs; mode = Some "surface"; summary })
+            (sprintf "%s verified the work locally in %ss" a.agent (short_float secs));
+          summary in
   let t0 = Unix.gettimeofday () in
   let again = Landing.holding ~say:("commit", sprintf "%s on the card %s" a.agent a.card) a.p "commit.lock" (fun () ->
       let waited = Float.round ((Unix.gettimeofday () -. t0) *. 1000.) /. 1000. and now = head a in

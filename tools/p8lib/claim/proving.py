@@ -1,15 +1,14 @@
 """What proves a card's work before it closes: its module's tests, or the verification the trunk already has."""
 from __future__ import annotations
 
-import os, subprocess, sys, tempfile, time
+import subprocess, sys, time
 from typing import Callable
 
-from p8lib.gitio import PREFIX, ROOT, commit_at, git, schematic, tree_of
+from p8lib.gitio import ROOT, commit_at, git, schematic, tree_of
 from p8lib.record import events
 from p8lib.check import core_says
 from p8lib.clauses import clauses
-from p8lib.delivery.core import built
-from p8lib.delivery.surface import standing
+from p8lib.delivery.verifying import standing, tested
 
 ALL = ["tests"]                  # what judges a module with no tests of its own
 
@@ -34,7 +33,7 @@ def verified_already(module: str) -> str | None:
     with none is judged by what p8 commit verified on the same tree: the tests the change owed. A run that skipped a
     test settles nothing."""
     if tests_of(module, lambda home: bool(git("ls-tree", "HEAD", home).stdout.strip())) != ALL:
-        return standing(module, commit_at("HEAD"))
+        return standing(module)
     tree = tree_of(commit_at("HEAD"))
     last = next((e for e in reversed(events()) if e["kind"] == "verified" and e.get("tree") == tree), {})
     said = last.get("summary", "")
@@ -51,18 +50,8 @@ def say_untested(card: str) -> None:
               "its docstring guards it." % (len(bare), ", ".join(bare)))
 
 def committed_tests(module: str) -> tuple[int, float, str]:
-    """Run a module's contract tests on the committed work: in a spare checkout of the last commit, as p8 commit
-    judges, so no unfinished file that lies in the shared folder takes part, and with the p8b built from that commit's
-    core, as p8 commit gives its copy. A module with no tests of its own is judged by all of them."""
-    work = tempfile.mkdtemp(prefix="p8-done-")
-    os.rmdir(work)
-    head = commit_at("HEAD")
-    git("worktree", "add", "-q", "--detach", work, head)
-    try:
-        why, _ = built(work, head)  # the stories run the p8b a user runs, as p8 commit's do, never only the Python path
-        if why:
-            return 1, 0.0, why
-        where = os.path.join(work, PREFIX)
-        return run_tests(tests_of(module, lambda home: os.path.isdir(os.path.join(where, home))), where)
-    finally:
-        git("worktree", "remove", "--force", work, check=False)
+    """Run a module's contract tests on the committed work, as p8 commit judges it: p8b verify of the last commit, in
+    a clean copy with the p8b built from that commit's core, so no unfinished file of the shared folder takes part. A
+    module with no tests of its own is judged by all of them."""
+    v = tested(tests_of(module, lambda home: bool(git("ls-tree", "HEAD", home).stdout.strip())))
+    return (1 if v.failure else 0), v.secs, (v.detail + "\n" + v.failure if v.failure else v.summary)

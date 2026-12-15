@@ -48,6 +48,7 @@ let usage entries =
         command Needing.usage;
         command Writing.usage;
         command Syncing.usage;
+        command Verifying.usage;
         String.concat "\n" (List.map command Telling.usage);
         "";
         "options:"; option ("version", "", "print the version of p8b, anywhere: no project is looked for"); "  --project DIR     " ^ snd project_option ]
@@ -190,7 +191,8 @@ let who args =
 (* The commands that read their own words, which no stage declares. *)
 let reading =
   [ ("status", Status.main); ("needs", Needing.main); ("write", Writing.main); ("sync", Syncing.main); ("who", who);
-    ("pr", Pull_request.main); ("land", Landing.main); ("follow", Following.main); ("commit", Committing.main) ]
+    ("pr", Pull_request.main); ("land", Landing.main); ("follow", Following.main); ("commit", Committing.main);
+    ("verify", Verifying.main); ("judge", Verifying.judge_main) ]
 
 (* The version is answered before anything is looked for, so it is told anywhere. *)
 let main argv =

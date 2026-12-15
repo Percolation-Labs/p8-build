@@ -2,14 +2,19 @@
 landing, scratch, view, finished, following, tidying, cheap, verifying and tracing."""
 from __future__ import annotations
 
-import sys
+import os, sys
 
-from p8lib.gitio import Args, commit_at, git
+from p8lib.gitio import ENTRY, Args, commit_at, git
 from p8lib.jurisdiction import changed_paths
 from p8lib.check import core_says
 from p8lib.delivery.cheap import TOOL_FIRST, cheap_findings
 from p8lib.delivery.tracing import trace
-from p8lib.delivery.verifying import judge as judge, verified  # judge is called by name in the tool of the commit that is judged
+from p8lib.delivery.verifying import verified
+
+def judge() -> None:
+    """What a verifier older than p8b verify asks of a clean copy, by this name: the copy's own p8b judges it."""
+    r = core_says(["judge", "--tools", os.path.dirname(os.path.realpath(ENTRY)), "--python", sys.executable])
+    print(r.stdout if r else "")
 
 def cmd_pr(a: Args) -> None:
     """Deliver the newest verified commit on main as a pull request branch, with everything before it, the decision in
