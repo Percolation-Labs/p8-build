@@ -31,6 +31,8 @@ def draw(card: Card, after: str | None, agent: str) -> str:
         if was is None:
             sys.exit("p8: the last commit has no %s, so there is nothing to draw a card in. Commit the design first." % PATH)
         text = git("cat-file", "-p", was).stdout
+        if card["id"] in [c["id"] for c in json.loads(text)["cards"]]:  # the folder's drawing is behind the trunk's [#188]
+            sys.exit("p8: the card %s is drawn in the last commit already, and the shared folder's %s is behind it. Nothing was cut." % (card["id"], PATH))
         gone = finished(json.loads(text))
         new = git("hash-object", "-w", "--stdin", inp=with_card(text, card, after, gone)).stdout.strip()
         done = "Done, and out of the drawing: %s.\n\n" % ", ".join(c["id"] for c in gone) if gone else ""
@@ -41,6 +43,13 @@ def draw(card: Card, after: str | None, agent: str) -> str:
                 git("update-index", "--cacheinfo", "100644,%s,%s" % (new, PREFIX + PATH))
             put_change(PATH, lambda text: with_card(text, card, after, gone))
     return commit[:7]
+
+def refuse_unlandable() -> None:
+    """Stop a cut whose drawing could not reach the shared folder, before it moves the trunk: no p8b here lands files."""
+    from p8lib.check import BUILD_IT, core_says  # asked here: p8lib.check reads the folder the drawing lands in
+    if core_says(["land", "--held"], given="") is None:
+        sys.exit("p8: no p8b that runs here and lands files came with the tool, so the drawing could not reach the shared folder. "
+                 "Nothing was cut. " + BUILD_IT)
 
 def refuse_undrawn(a: Args, surface: list[str]) -> None:
     """Stop a cut that names a module the schematic does not draw, a card that exists, or a card to follow that does not."""
@@ -66,6 +75,7 @@ def cmd_cut(a: Args) -> None:
     surface = [m for m in a.surface.split(",") if m]
     refuse_undrawn(a, surface)
     refuse_at_cap(a.agent)
+    refuse_unlandable()
     card: Card = {"id": a.card, "module": a.module, "title": a.title, "surface": surface, **({"accept": a.accept} if a.accept else {})}
     commit = draw(card, a.after, a.agent)
     if not write_card(a.card, {**card, "status": "open", "owner": None}, None, "open", agent=a.agent):
