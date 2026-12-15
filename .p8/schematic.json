@@ -1777,13 +1777,17 @@
    "accept": "p8 verify, p8 commit and p8 follow ask p8b verify; old and new verdicts agree on copies of the repository at several moments, with a planted failing test and a planted skipped one"
   },
   {
-   "id": "the-core-lands-and-follows",
+   "id": "the-core-commits-and-closes",
    "module": "cli",
-   "title": "The core lands files for put and follows the trunk: one landing, one lock",
+   "title": "The core commits a card's work and closes the card: the box audit, the clause ids, the record before the trunk, done's proof; the join card a commit opened goes",
    "surface": [
-    "process"
+    "cli",
+    "tool-claim",
+    "tool-delivery",
+    "tool-clauses",
+    "pack"
    ],
-   "accept": "Old and new behave the same on copies of this repository at several moments: puts, a put racing a commit, and a follow with a real conflict run by the core; each new test fails without its change; the card removes more than it adds"
+   "accept": "p8 commit and p8 done answer as before at several moments, with a failing test, a reused clause id, a box violation and a commit racing a follow; the Python they replace is gone"
   }
  ]
 }
