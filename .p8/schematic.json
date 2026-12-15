@@ -1796,6 +1796,22 @@
     "process"
    ],
    "accept": "Old and new behave the same on copies of this repository at several moments, one follow with a real conflict among them; each new test fails without its change; the diff removes clearly more than it adds"
+  },
+  {
+   "id": "init-board-and-guard-into-init",
+   "module": "tool-cli",
+   "title": "p8 init-board and p8 guard go into p8 init, run inside a project with nothing after it",
+   "surface": [
+    "tool-cli",
+    "tool-claim",
+    "tool-delivery",
+    "tool-heliograph",
+    "tool-sync",
+    "tool",
+    "board",
+    "ci",
+    "scenario"
+   ]
   }
  ]
 }
