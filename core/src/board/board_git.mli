@@ -1,9 +1,6 @@
-(** The one place the board talks to the repository on this machine, by plumbing alone: no working file, index or
-    checkout takes part. Objects and refs are read through the one reader of {!Board_store} and written by it with no
-    start of Git; only a move of a ref, and the history questions a replay asks, start Git. Each value parses what came
-    back, where it comes in, into {!Board_tree} values and the records below, and decides nothing. An error says what
-    was asked and what came back. Every path is from the top of the repository, whichever folder of it [dir] is.
-    Talking to origin is {!Board_reach}'s. *)
+(** Git plumbing for the board: object reads use {!Board_store}'s persistent reader, writes use Git's object
+    commands, and trees use [ls-tree -z] and [mktree -z]. Each answer is parsed at this boundary into typed values.
+    Errors retain Git's diagnostics. Paths are relative to the repository root. Origin is {!Board_reach}'s. *)
 
 val board : string
 (** [refs/heads/p8-board], the record. *)

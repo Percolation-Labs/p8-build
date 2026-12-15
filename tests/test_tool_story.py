@@ -157,7 +157,7 @@ def test_the_clauses_of_one_module_are_read_on_their_own(tmp_path):
 
 def test_the_real_git_is_found_past_the_stand_in(tmp_path, monkeypatch):
     """GIT-9: where /usr/bin/git only stands in for the real git, the tool puts the real one just before it on PATH and moves nothing else.
-    With GIT-10: an event on the board takes at most eight starts of Git, and what the tool writes itself is sound to Git. With P8-23: the version is told where there is no Git."""
+    With BRD-17: Git writes the board objects and trees, and the result is sound to Git. With P8-23: the version is told where there is no Git."""
     root, real = designed(tmp_path), tmp_path / "dev" / "usr" / "bin"
     real.mkdir(parents=True); (real / "git").write_text("")
     ask = ("import sys; sys.path.insert(0, %r); from p8lib.gitio import past_the_stand_in as p; d = sys.argv[1:]; "
@@ -169,7 +169,7 @@ def test_the_real_git_is_found_past_the_stand_in(tmp_path, monkeypatch):
     p8(root, "need", "demo/orders/interface.py", "--agent", "Ada", "--why", "a total")
     monkeypatch.delenv("GIT_TRACE")
     starts = [l.split("git ", 1)[1] for l in (tmp_path / "starts").read_text().splitlines() if "built-in: git " in l]
-    assert len(starts) <= 8, "\n".join(starts)
+    assert all(any(s.startswith(command) for s in starts) for command in ("hash-object ", "mktree ", "update-ref ")), "\n".join(starts)
     git(root, "fsck", "--strict")
     told_anywhere(tmp_path / "far")
 

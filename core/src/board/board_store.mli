@@ -1,13 +1,9 @@
-(** The objects and refs of one repository for as long as one process runs, with as few starts of Git as can be: one
-    [git rev-parse] says where the repository keeps its objects, its push hook and its config, one long-lived
-    [git cat-file --batch] answers every object and ref asked about, and an object is written here as a loose file,
-    with no Git at all. Nothing read is kept: the reader looks a ref up again each time, so what another agent wrote
-    a moment ago is seen. A process made by [fork] starts its own reader and never shares its parent's. *)
+(** Git owns the repository storage. A long-lived [git cat-file --batch] reads objects, [git hash-object] writes
+    them, and [git show-ref] checks refs. Nothing read is cached, so another agent's writes are seen. A forked child
+    starts its own reader. Repository paths are asked of Git once per folder and process. *)
 
 type where = {
-  objects : string;  (** the folder Git keeps its objects in *)
   hook : string;  (** where Git looks for the push hook, [core.hooksPath] followed *)
-  config : string;  (** the repository's own config file, which a worktree shares *)
   common : string;  (** the Git folder the refs live in, which a worktree shares *)
 }
 (** Where the repository holding a folder keeps what the board reads and writes, each an absolute path. *)
@@ -25,10 +21,9 @@ val read : string -> string -> (obj option, string) result
     could be read as the answer to the next question. *)
 
 val named_ref : string -> string -> (bool, string) result
-(** [named_ref dir ref]: whether the ref is written in the repository's files (a loose ref or a line of
-    [packed-refs]), whatever it names. Reads files only, and starts no Git at the top of a clone that is no worktree. What tells a ref that names an object Git cannot read from
-    no ref at all. *)
+(** [named_ref dir ref]: whether Git resolves this exact ref. A missing ref is false; a broken ref or a failed
+    lookup is an error. No assumption is made about the repository's ref storage format. *)
 
 val write : string -> Board_loose.kind -> string -> (string, string) result
-(** [write dir kind content]: the hash of the object, written as a loose file into the object store unless it is
-    there already, whole beside its place and then renamed, so no reader sees half of it. *)
+(** [write dir kind content]: ask Git to hash and write the object's exact content, returning its object ID.
+    Invalid objects and storage failures are errors. No ref, index or working file is changed. *)

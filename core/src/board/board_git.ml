@@ -36,7 +36,7 @@ let of_kind (dir : string) (kind : Board_loose.kind) (name : string) : (Board_st
   | None -> Error (Printf.sprintf "no object %s in %s" name dir)
 
 (* A ref that exists but names a commit Git cannot read is an error, never no ref: the reader says only that nothing
-   readable has the name, so the ref's own file is looked at to tell the two apart. *)
+   readable has the name, so Git is asked about the exact ref to tell the two apart. *)
 let tip (dir : string) (ref : string) : (string option, string) result =
   let* found = Board_store.read dir ref in
   match found with
@@ -71,19 +71,42 @@ let cat (dir : string) (hash : string) : (string, string) result =
 
 let write_blob (dir : string) (contents : string) : (string, string) result = Board_store.write dir Board_loose.Blob contents
 
+(* ls-tree -z is Git's machine-readable interface: the first tab ends metadata, NUL ends each name. *)
+let tree_entry (row : string) : (Board_tree.entry, string) result =
+  match String.index_opt row '\t' with
+  | Some at -> (
+      match String.split_on_char ' ' (String.sub row 0 at) with
+      | [ mode; word; hash ] ->
+          let* kind = Board_tree.mode_of mode in
+          let expected = match kind with Board_tree.Tree -> "tree" | Board_tree.Blob _ -> "blob" in
+          if word <> expected then Error ("git ls-tree gave an unexpected kind: " ^ row)
+          else Ok { Board_tree.name = String.sub row (at + 1) (String.length row - at - 1); kind; hash }
+      | _ -> Error ("git ls-tree gave an invalid entry: " ^ row))
+  | None -> Error ("git ls-tree gave an entry without a name: " ^ row)
+
 let read_tree (dir : string) (tree : string option) : (Board_tree.entry list, string) result =
   match tree with
   | None -> Ok []
-  | Some t -> Result.bind (of_kind dir Board_loose.Tree t) (fun o -> Board_loose.tree_entries o.data)
+  | Some t ->
+      let* _ = of_kind dir Board_loose.Tree t in
+      let* out = answer dir [ "ls-tree"; "--full-tree"; "-z"; t ] in
+      let rows = List.filter (( <> ) "") (String.split_on_char '\000' out) in
+      List.fold_left (fun acc row -> let* held = acc in let* entry = tree_entry row in Ok (entry :: held)) (Ok []) rows
+      |> Result.map List.rev
 
 let folder_at (dir : string) (commit : string) (folder : string) : (Board_tree.entry list, string) result =
   let* found = Board_store.read dir (commit ^ ":" ^ folder) in
   match found with
-  | Some { kind = Board_loose.Tree; data; _ } -> Board_loose.tree_entries data
+  | Some { kind = Board_loose.Tree; hash; _ } -> read_tree dir (Some hash)
   | Some _ | None -> Ok []
 
 let write_tree (dir : string) (held : Board_tree.entry list) : (string, string) result =
-  Board_store.write dir Board_loose.Tree (Board_loose.tree_bytes held)
+  let row (e : Board_tree.entry) =
+    let word = match e.kind with Board_tree.Tree -> "tree" | Board_tree.Blob _ -> "blob" in
+    Printf.sprintf "%s %s %s\t%s\000" (Board_tree.mode_to e.kind) word e.hash e.name in
+  Proc.run "git" [ "-C"; dir; "mktree"; "-z" ] ~stdin:(String.concat "" (List.map row held))
+  |> Result.map (fun (out : Proc.output) -> String.trim out.out)
+  |> Result.map_error Proc.failure_line
 
 type commit = { tree : string; parent : string option; ident : string; message : string }
 

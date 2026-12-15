@@ -6,12 +6,8 @@
     number of times and is never taken for an origin that could not be reached. *)
 
 val has_origin : string -> bool
-(** Whether the repository has a remote named origin and [P8_OFFLINE] is not set to anything. Read from the
-    repository's config file where it gives origin a plain url and rewrites no address; Git is asked otherwise. *)
-
-val origin_in : string -> bool
-(** Pure. Whether the text of a config file gives the remote origin a url, where Git would use it as written: false
-    when it rewrites addresses ([insteadOf]), since only Git then knows. *)
+(** Whether Git resolves a remote named origin and [P8_OFFLINE] is not set to anything. Git reads its own
+    configuration, including includes and URL rewrites. This lookup does not contact the remote. *)
 
 val guard_hook : entry:string -> string
 (** Pure. The pre-push hook [p8 init] installs for the tool whose script is [entry], byte for byte. *)
