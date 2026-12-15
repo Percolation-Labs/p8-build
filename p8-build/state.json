@@ -54,7 +54,7 @@
    "last_sign_minutes_ago": 0.7,
    "last_words": "Milo2: .p8/schematic.json is closed and yours. My edit is three edges, trunk to command p8b (run), trunk to file schematic.json (read) and trunk to ref main (read); I lay them onto yours once your card is done. My wait on cli.ml stays running.",
    "machine": 0.0,
-   "minutes_in_hand": 30.2,
+   "minutes_in_hand": 30.3,
    "module": "trunk",
    "note": "tested and ready; waiting on core/src/cli/cli.ml from Milo2 (open --wait), two lines to add",
    "of": 3,
@@ -70,7 +70,7 @@
     "tool",
     "process"
    ],
-   "worked": 30.2
+   "worked": 30.3
   }
  ],
  "faults": [
@@ -78,9 +78,9 @@
   "fault line: the card the-core-lands-and-follows has been in the hands of Milo2 for 56 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card verification-in-the-core has been in the hands of Remy for 63 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 282 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/schematic.json, leased by Milo2 on card the-core-lands-and-follows, unclaimed for 3382 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
+  "fault line: 2 needs on .p8/schematic.json, in the module process, where card the-core-lands-and-follows (Milo2) works, unclaimed for 3382 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1786 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
-  "fault line: 2 needs on core/src/cli/cli.ml, leased by Milo2 on card the-core-lands-and-follows, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by Remy. Take it: p8 needs --take core/src/cli/cli.ml --agent <you>",
+  "fault line: 2 needs on core/src/cli/cli.ml, in the module cli, where card the-core-lands-and-follows (Milo2) works, unclaimed for 17 minutes, past the 10 of flow.card_minutes. Asked by Remy. Take it: p8 needs --take core/src/cli/cli.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1875 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card the-core-lands-and-follows (Milo2) works, unclaimed for 1597 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card verification-in-the-core (Remy) works, unclaimed for 451 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
@@ -113,7 +113,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2045.3,
+   "last_sign_minutes_ago": 2045.4,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -405,14 +405,14 @@
    "passed": true,
    "t": 1797298145.957276
   },
-  "commit": "5df6dcae5e9064ea589301c113a6085e44b272d8",
-  "subject": "cli: p8b land puts every file the tool lands, whole or none"
+  "commit": "4cafa65c7253de8207e3610959d7a771b4428ff3",
+  "subject": "cli: p8b follow replays, verifies and lands the trunk; the Python follow goes"
  },
  "working": [
   "Milo2",
   "Remy",
   "Toby"
  ],
- "written": 1797305270.6,
- "written_at": "2026-12-15 03:27:50 UTC"
+ "written": 1797305271.1,
+ "written_at": "2026-12-15 03:27:51 UTC"
 }
