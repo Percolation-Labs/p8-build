@@ -29,10 +29,11 @@ def cmd_done(a: Args) -> None:
     answered(["done", a.card, "--agent", a.agent, "--tool", os.path.dirname(os.path.dirname(RUNNING)), "--entry", ENTRY] + ["--worked", seen] * bool(seen))
 
 def answered(words: list[str]) -> None:
-    """Have p8b answer, and end as it did. Where no p8b here knows the words, the installed release does the command."""
-    r = core_says(words)  # the tool in the folder judges nobody's commit when it is itself uncommitted work
+    """Have p8b answer, each line it prints going out as it comes, and end as it did. Where no p8b here knows the
+    words, the installed release does the command."""
+    r = core_says(words, stream=True)  # the tool in the folder judges nobody's commit when it is itself uncommitted work
     if r is None:
         installed_answers(sys.argv[1:])
-    sys.stdout.write(r.stdout)
-    sys.stderr.write(r.stderr)
+    sys.stdout.write(r.stdout or "")
+    sys.stderr.write(r.stderr or "")
     sys.exit(r.returncode)
