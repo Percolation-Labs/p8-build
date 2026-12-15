@@ -1793,17 +1793,6 @@
    "accept": "A person who cuts two cards whose surfaces overlap sees the suite fail before any agent is staffed, and sees the failure named as work redone rather than as work merely delayed"
   },
   {
-   "id": "follow-passes-the-cores-lines-as-they-come",
-   "module": "tool-delivery",
-   "title": "p8 follow, commit and done pass the core's lines on as they come, not at the end (#187)",
-   "surface": [
-    "tool-delivery",
-    "tool-check",
-    "tool-claim"
-   ],
-   "accept": "a test a follow's replay owes finds the line said before verifying already printed; it fails on the trunk's tool"
-  },
-  {
    "id": "board-life-in-the-core",
    "module": "cli",
    "title": "p8 cut, claim and park are the core's",
@@ -1816,6 +1805,19 @@
     "tool"
    ],
    "accept": "p8 cut, p8 claim (with --module) and p8 park (with --open) run in p8b, the Python they replace is gone, and old and new agree on a claim refused over a cap, a park --open of a silent holder and a cut of two overlapping surfaces"
+  },
+  {
+   "id": "init-in-the-core",
+   "module": "cli",
+   "title": "p8 init is the core's: the founding, the board's first commit and the guard",
+   "surface": [
+    "cli",
+    "pack",
+    "tool",
+    "tool-claim",
+    "tool-stories",
+    "process"
+   ]
   }
  ]
 }
