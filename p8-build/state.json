@@ -5,7 +5,7 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 commit",
-   "last_sign_minutes_ago": 108.6,
+   "last_sign_minutes_ago": 108.7,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
    "minutes_in_hand": 135.0,
@@ -29,7 +29,7 @@
    "last_sign_minutes_ago": 0.0,
    "last_words": "Remy: I could not wait for your merge, so I go first. Within the hour p8 status is p8b status (lines and --json the same bytes as now), state.json is written by the core, and export/state.py keeps only the writer hand-on. claim/board.py and the parking/roadmap files I do not touch. For your merge after that: cmd_status in export/state.py passes the words to p8b status; add --cards and --parked there by printing your card lines (Python, as today) after what p8b says, and I port those lines into the core in my next card. Or, if you prefer, give me card_lines as you have it and I take the whole merge into the core. Say which.",
    "machine": 0.0,
-   "minutes_in_hand": 14.5,
+   "minutes_in_hand": 14.6,
    "module": "watch",
    "note": "core/src/watch/state.ml writes state.json, and p8b status prints it",
    "of": 3,
@@ -49,7 +49,7 @@
     "process",
     "board"
    ],
-   "worked": 14.5
+   "worked": 14.6
   },
   {
    "agent": "Kit",
@@ -83,7 +83,7 @@
   }
  ],
  "faults": [
-  "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 134 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 135 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-core-writes-the-state has been in the hands of Remy for 14 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 111 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, leased by Remy on card the-core-writes-the-state, unclaimed for 3211 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
@@ -95,7 +95,7 @@
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 3211.2
+  "oldest_minutes": 3211.3
  },
  "open_cards": [],
  "open_unheld": [],
@@ -109,7 +109,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2092.6,
+   "last_sign_minutes_ago": 2092.7,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -120,7 +120,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1873.8,
+   "last_sign_minutes_ago": 1873.9,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -133,7 +133,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2116.8,
+   "last_sign_minutes_ago": 2116.9,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -159,7 +159,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 2109.2,
+   "last_sign_minutes_ago": 2109.3,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -172,7 +172,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2143.3,
+   "last_sign_minutes_ago": 2143.4,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -198,7 +198,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1944.3,
+   "last_sign_minutes_ago": 1944.4,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -209,7 +209,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1358.9,
+   "last_sign_minutes_ago": 1359.0,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -222,7 +222,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 108.6,
+   "last_sign_minutes_ago": 108.7,
    "reason": null,
    "role": null,
    "started": null,
@@ -274,7 +274,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2119.4,
+   "last_sign_minutes_ago": 2119.5,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -324,7 +324,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1603.9,
+   "last_sign_minutes_ago": 1604.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -337,7 +337,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2068.1,
+   "last_sign_minutes_ago": 2068.2,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -348,7 +348,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1883.2,
+   "last_sign_minutes_ago": 1883.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -372,7 +372,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1739.9,
+   "last_sign_minutes_ago": 1740.0,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -411,7 +411,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 2035.7,
+   "last_sign_minutes_ago": 2035.8,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -432,6 +432,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797294981.1,
- "written_at": "2026-12-15 00:36:21 UTC"
+ "written": 1797294984.1,
+ "written_at": "2026-12-15 00:36:24 UTC"
 }
