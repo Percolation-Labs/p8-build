@@ -52,7 +52,7 @@
    "card": "sync-by-the-core",
    "claimed": 1797298488.332,
    "doing": null,
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "last_words": "step 1 of 2, moving p8 sync to p8b sync",
    "machine": 0.0,
    "minutes_in_hand": 1.6,
@@ -101,7 +101,7 @@
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 195 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card the-core-follows-and-delivers has been in the hands of Milo2 for 19 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card the-core-follows-and-delivers has been in the hands of Milo2 for 20 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 171 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, leased by Remy on card sync-by-the-core, unclaimed for 3271 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1675 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
@@ -140,7 +140,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1933.9,
+   "last_sign_minutes_ago": 1934.0,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -166,7 +166,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 2169.3,
+   "last_sign_minutes_ago": 2169.4,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -307,7 +307,7 @@
    "cards": [
     "sync-by-the-core"
    ],
-   "last_sign_minutes_ago": 0.0,
+   "last_sign_minutes_ago": 0.1,
    "reason": null,
    "role": null,
    "started": null,
@@ -432,13 +432,13 @@
    "passed": true,
    "t": 1797293291.650634
   },
-  "commit": "a77bffd828976e79be0b99be086146081519923a",
-  "subject": "tool-record: a command that writes the board hands off before it changes anything"
+  "commit": "10abc9e4de210e419d4a2be98210927ad7da91d3",
+  "subject": "tool-claim: p8 hand-back becomes p8 park <card> --open"
  },
  "working": [
   "Orla",
   "Remy"
  ],
- "written": 1797298586.1,
- "written_at": "2026-12-15 01:36:26 UTC"
+ "written": 1797298587.2,
+ "written_at": "2026-12-15 01:36:27 UTC"
 }
