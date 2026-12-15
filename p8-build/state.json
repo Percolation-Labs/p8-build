@@ -9,7 +9,6 @@
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
    "minutes_in_hand": 176.3,
-   "minutes_left": null,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
    "of": 5,
@@ -20,25 +19,24 @@
    "surface": [
     "scenario"
    ],
-   "worked": 176.0
+   "worked": 176.1
   },
   {
    "agent": "Orla",
    "card": "init-board-and-guard-into-init",
    "claimed": 1797297459.814,
-   "doing": null,
+   "doing": "p8 open",
    "last_sign_minutes_ago": 0.0,
    "last_words": null,
    "machine": 0.0,
    "minutes_in_hand": 0.0,
-   "minutes_left": null,
    "module": "tool-cli",
-   "note": null,
-   "of": null,
+   "note": "",
+   "of": 0,
    "reason": null,
    "staffed": 0.0,
    "state": "working",
-   "step": null,
+   "step": 0,
    "surface": [
     "tool-cli",
     "tool-claim",
@@ -60,8 +58,7 @@
    "last_sign_minutes_ago": 1.2,
    "last_words": "step 1 of 4, reading follow, pr, guard and the record of what they did",
    "machine": 0.0,
-   "minutes_in_hand": 1.2,
-   "minutes_left": null,
+   "minutes_in_hand": 1.3,
    "module": "tool-delivery",
    "note": "reading follow, pr, guard and the record of what they did",
    "of": 4,
@@ -76,13 +73,13 @@
     "tool-stories",
     "process"
    ],
-   "worked": 1.2
+   "worked": 1.3
   },
   {
    "agent": "Remy",
    "card": "waits-goes",
    "machine": 0.8,
-   "minutes_ago": 2.0,
+   "minutes_ago": 2.1,
    "minutes_in_hand": 20.8,
    "staffed": 0.0,
    "state": "finished",
@@ -90,36 +87,18 @@
   }
  ],
  "faults": [
-  "fault line: the trunk commit 3a8b476d carries Card: a-scenario-cuts-cards-and-counts-rework and the record holds no event of it, so it was made outside p8 commit or by one stopped before it was recorded. Its holder verifies it so the record holds it: p8 verify --agent Nim",
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 176 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 1 need on .p8/contracts/language.md, in the module contracts, which nobody holds, unclaimed for 64 minutes, past the 10 of flow.card_minutes. Asked by Kit. Take it: p8 take .p8/contracts/language.md --agent <you>",
-  "fault line: 2 needs on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 152 minutes, past the 10 of flow.card_minutes. Asked by Kit, Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 1 need on .p8/rules.json, in the module process, where card the-core-follows-and-delivers (Milo2) works, unclaimed for 3346 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
-  "fault line: 5 needs on .p8/schematic.json, in the module process, where card the-core-follows-and-delivers (Milo2) works, unclaimed for 3252 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 152 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 2 needs on .p8/schematic.json, in the module process, where card the-core-follows-and-delivers (Milo2) works, unclaimed for 3252 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1656 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1745 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
-  "fault line: 1 need on core/src/watch/watch.ml, in the module watch, which nobody holds, unclaimed for 293 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card init-board-and-guard-into-init (Orla) works, unclaimed for 1467 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, which nobody holds, unclaimed for 1868 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, which nobody holds, unclaimed for 1628 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
-  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card init-board-and-guard-into-init (Orla) works, unclaimed for 3259 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card init-board-and-guard-into-init (Orla) works, unclaimed for 1902 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/committing.py, in the module tool-claim, where card init-board-and-guard-into-init (Orla) works, unclaimed for 1716 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card init-board-and-guard-into-init (Orla) works, unclaimed for 320 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card init-board-and-guard-into-init (Orla) works, unclaimed for 1868 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/waits.py, in the module tool-claim, where card init-board-and-guard-into-init (Orla) works, unclaimed for 95 minutes, past the 10 of flow.card_minutes. Asked by Orla. Take it: p8 take tools/p8lib/claim/waits.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, where card init-board-and-guard-into-init (Orla) works, unclaimed for 324 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
-  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, in the module tool-delivery, where card init-board-and-guard-into-init (Orla) works, unclaimed for 1729 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card init-board-and-guard-into-init (Orla) works, unclaimed for 1803 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/verifying.py, in the module tool-delivery, where card init-board-and-guard-into-init (Orla) works, unclaimed for 139 minutes, past the 10 of flow.card_minutes. Asked by Remy. Take it: p8 take tools/p8lib/delivery/verifying.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, which nobody holds, unclaimed for 95 minutes, past the 10 of flow.card_minutes. Asked by Orla. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 1890 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, where card init-board-and-guard-into-init (Orla) works, unclaimed for 1597 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1915 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, leased by Orla on card init-board-and-guard-into-init, unclaimed for 321 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card init-board-and-guard-into-init (Orla) works, unclaimed for 1803 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 32,
-  "oldest_minutes": 3347.0
+  "count": 8,
+  "oldest_minutes": 3252.6
  },
  "open_cards": [],
  "open_unheld": [],
@@ -133,7 +112,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2133.9,
+   "last_sign_minutes_ago": 2134.0,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -183,7 +162,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 2184.6,
+   "last_sign_minutes_ago": 2184.7,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -285,7 +264,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2160.7,
+   "last_sign_minutes_ago": 2160.8,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -311,7 +290,7 @@
    "cards": [
     "waits-goes"
    ],
-   "last_sign_minutes_ago": 1.9,
+   "last_sign_minutes_ago": 2.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -335,7 +314,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1645.2,
+   "last_sign_minutes_ago": 1645.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -396,7 +375,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 2084.9,
+   "last_sign_minutes_ago": 2085.0,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -409,7 +388,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 2095.6,
+   "last_sign_minutes_ago": 2095.7,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -443,6 +422,6 @@
   "Milo2",
   "Orla"
  ],
- "written": 1797297459.9,
- "written_at": "2026-12-15 01:17:39 UTC"
+ "written": 1797297462.4,
+ "written_at": "2026-12-15 01:17:42 UTC"
 }
