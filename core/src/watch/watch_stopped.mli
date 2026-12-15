@@ -21,7 +21,7 @@ val one_line : string -> string
 val words : Lease.seen -> holder:string -> card:string -> string option
 (** Pure. The last thing, as {!one_line}, that the holder itself said of its work on the card: its progress or a note there, its flash, or a
     note that names no card and a need, made since it took the card. Never what the tool flashes by itself. [p8 status]
-    quotes them too, through [p8b waits]. *)
+    quotes them too, through [p8b status]. *)
 
 val line : landed:bool -> now:float -> hand -> string
 (** Pure. What the coordinator is told: who, on which card, for how long, the last it said and what to do: close the

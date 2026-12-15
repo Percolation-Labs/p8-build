@@ -10,7 +10,7 @@ from p8lib.check import core_says
 from p8lib.claim.asking import worked
 from p8lib.sync import sync
 from p8lib.claim.board import card_lines, parked_lines
-from p8lib.claim.waits import installed, installed_answers, passed_on, waits_now
+from p8lib.claim.waits import installed, installed_answers, needs_now, passed_on
 
 def by_the_core(parent: str | None, files: dict[str, str], event: Event) -> str | None:
     """The state file as the p8b that came with this tool, or else the installed one, writes it; None when none can."""
@@ -43,7 +43,7 @@ def cmd_status(a: Args) -> None:
         return
     if a.cards and not a.json:
         sync()  # the cards are what the board says now, as everyone's clone has it
-        print("\n".join(card_lines(waits_now(["status", "--cards"] + ["--all"] * bool(a.all)), a.all)), flush=True)
+        print("\n".join(card_lines(needs_now(), a.all)), flush=True)
     seen = worked(time.time())
     words = ["status"] + ["--json"] * bool(a.json)
     r = core_says(words + (["--worked", seen] if seen else []), or_installed=True)

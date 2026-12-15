@@ -1,5 +1,5 @@
 (** Which open cards wait for an agent, and since when: the one rule of it. {!Watch} tells the coordinator by
-    it, and [p8b waits] answers [p8 status], the fault lines of [p8 board] and the board's state file by it. *)
+    it, and [p8b status] answers [p8 status], the fault lines of [p8 board] and the board's state file by it. *)
 
 type spell = {
   card : string;

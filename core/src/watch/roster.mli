@@ -1,5 +1,5 @@
 (** Every agent once, in exactly one state: working, blocked, finished or stopped. A silence is one of them, so nobody has
-    to guess what it means. [p8b waits --agents] gives it to [p8 status], [p8 board] and the state file. *)
+    to guess what it means. [p8b status] gives it to [p8 status], [p8 board] and the state file. *)
 
 type state = Working | Blocked | Stopped | Finished
 
@@ -33,4 +33,4 @@ val lines : t -> (string * string option) list
     longer ago share one line, so the list does not grow with the age of the project. *)
 
 val to_json : Moment.t -> t -> (string * Jx.t) list
-(** Pure. [agents], [roster], [lines] and [no_sign], as the answer of [p8b waits --agents] carries them. *)
+(** Pure. [agents], [roster], [lines] and [no_sign], as [p8b status --json] and the state file carry them. *)

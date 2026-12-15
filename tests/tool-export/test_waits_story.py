@@ -8,7 +8,7 @@ BARE = os.pathsep.join(d for d in os.environ["PATH"].split(os.pathsep) if not an
 
 
 def test_a_tool_with_no_core_asks_the_installed_release(tmp_path):
-    """IDLE-2: p8 status and the state file name the open cards that wait as p8b waits judges them.
+    """IDLE-2: p8 status and the state file name the open cards that wait as p8b status judges them.
     IDLE-3: where no p8b that runs here came with the tool, p8 status is answered by the p8 installed on this machine, and a
     board event carries the state file that one writes. With none installed, they end with one line that says what to do, and an event
     leaves the state file as it was.
