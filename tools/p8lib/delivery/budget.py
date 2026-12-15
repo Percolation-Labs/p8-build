@@ -11,8 +11,6 @@ from dataclasses import asdict, dataclass, field, replace
 from typing import Callable
 
 from p8lib.gitio import P8DIR, identity
-from p8lib.record import events
-from p8lib.settings import setting
 
 ROOM = 1.2       # a run may cost a fifth more than the one before it: that is the spread of one unchanged suite, load taken out
 
@@ -126,13 +124,3 @@ def after_run(secs: float, budget: float, before: float | None) -> Cost:
         return Cost(secs, None, known.rest)
     ends = [reference()] + ([] if before is None else [before])
     return Cost(secs, sum(ends) / len(ends), min(ends + ([known.rest] if known.rest else [])))
-
-def slow_trunk() -> list[str]:
-    """One fault line when the newest verified commit cost more than the budget. It is nobody's commit that is at
-    fault, so it belongs on the board, where it stays until a card makes the tests faster."""
-    last = next((e for e in reversed(events()) if e["kind"] == "verified"), None)
-    budget = setting("testing.local_budget_secs")
-    if last is None or last.get("secs", 0) <= budget:
-        return []
-    return ["fault line: verifying the trunk takes %.0fs of processor time, past the %d of testing.local_budget_secs. Cut a card to make the tests faster."
-            % (last["secs"], budget)]

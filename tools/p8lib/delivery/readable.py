@@ -36,7 +36,8 @@ def project_fault(space: str, moving: list[str]) -> str | None:
             why = last_words(subprocess.run([sys.executable, ENTRY, *ask], cwd=root, env=env, capture_output=True, text=True))
             if why:
                 return "p8 %s: %s" % (ask[0], why)
-    return None
+        with open(os.path.join(root, ".p8", "schematic.json"), encoding="utf-8") as f:  # no ask reads these, and every commit does
+            return None if "modules" in json.load(f) else "It draws no modules."
 
 def launcher_fault(space: str) -> str | None:
     """Why the launcher in a scratch space would not start p8 from the shared folder, or None. It runs in a folder

@@ -10,5 +10,6 @@ val main : string list -> int
     commit not made yet leaves it. Printed: [idle], the cards that wait for an agent; and [undelivered], the fault lines
     of done cards that never reached origin's trunk, only when asked with [--undelivered]. With [--needs], [needs] holds
     every need as {!Needs.to_json} writes it. With [--agents], the one state of every agent as {!Roster.to_json} gives
-    it, by what [--worked] says of the scratch spaces of this machine. The exit code is 2 when the words or the board
-    cannot be read, with the reason. *)
+    it, by what [--worked] says of the scratch spaces of this machine. With [--faults],
+    [faults] holds every other fault line of the board, the shared folder and the trunk as {!Faults.lines} gives them.
+    The exit code is 2 when the words or the board cannot be read, with the reason. *)

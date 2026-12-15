@@ -2,15 +2,15 @@
 """The story of flags: the board itself says what waits on someone, so no flag depends on a person remembering it."""
 import json, os, subprocess
 
-from story_kit import ENV, P8, clock, designed, git, more, p8, put, run, schematic
+from story_kit import ENV, clock, designed, git, more, p8, put, run, schematic
 
 
 def test_the_board_raises_every_flag_itself(tmp_path, monkeypatch):
     """FLAG-2: p8 board and p8 status print a fault line for every card in hand past flow.card_minutes, every need unclaimed past them and every open
     card free to take past them that nobody has, except a founding card whose turn has not come: of the founding cards only the first that is not done can be one.
-    FLAG-3: they print one for each trunk commit of a card not done that the record holds no event of.
-    With FLAG-4 and DONE-3: an event answers the trunk commit whose hash it names, or the one p8 follow made again with the same change,
-    never one made in the same second, so a commit by hand is named and p8 done refuses it.
+    FLAG-9: they print what p8b waits --faults judges, one line also for files edited in place and for a trunk that is slow to verify.
+    With FLAG-10 and DONE-3: an event answers the trunk commit whose hash it names, or the one p8 follow made again with the same change,
+    never one made in the same second, so p8 done refuses a commit by hand.
     FLAG-5: a board event that moves neither the shared folder nor the trunk reads neither: its state file takes the fault lines of the
     folder from the last read here at the same trunk commit and index, and p8 status, p8 board or the next event that moves the folder reads it again.
     With JOIN-2, merged here because both catch work that waits with nobody on it: a changed contract opens the card of the join, once what it joins is built."""
@@ -53,26 +53,16 @@ def test_the_board_raises_every_flag_itself(tmp_path, monkeypatch):
     put(a, "store", "Ada", more(a, "demo/orders/interface.py", "# changed again\n"))
     out = p8(a, "commit", "store", "--agent", "Ada", "--no-verify", "-m", "orders: the total is in pence")
     assert "The join app is on card join-orders, open, so put an agent on it." in out and "join-orders-2" not in p8(a, "board")
-    # FLAG-3: a commit on the trunk that the record never heard of, made outside p8 commit, is a fault line until the record holds it
-    with open(os.path.join(a, "demo", "orders", "_impl", "__init__.py"), "a") as f:
-        f.write("# by hand\n")
-    git(a, "commit", "-q", "-am", "orders: by hand\n\nCard: orders")
-    hand = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=a, capture_output=True, text=True).stdout.strip()
-    assert ("fault line: the trunk commit %s carries Card: orders and the record holds no event of it, so it was made outside p8 commit or by one "
-            "stopped before it was recorded. Its holder verifies it so the record holds it: p8 verify --agent Dov" % hand) in p8(a, "status")
-    # the record is matched to the trunk by hash: a hand commit in the very second of the p8 commit before it is still unrecorded and unverified
-    p8(a, "verify", "--agent", "Dov")
-    assert "fault line: the trunk commit" not in p8(a, "status")  # the verification holds every commit up to it, the hand commit too
-    second = subprocess.run(["git", "log", "-1", "--format=@%ct", "HEAD~1"], cwd=a, capture_output=True, text=True).stdout.strip()  # orders: built, by p8
+    # FLAG-10: the record is matched to the trunk by hash: a hand commit in the very second of the p8 commit before it is still unverified
+    second = subprocess.run(["git", "log", "-1", "--format=@%ct", "HEAD"], cwd=a, capture_output=True, text=True).stdout.strip()  # orders: built, by p8
     with open(os.path.join(a, "demo", "orders", "_impl", "__init__.py"), "a") as f:
         f.write("# by hand, in the same second\n")
     subprocess.run(["git", "-c", "user.name=Dov", "-c", "user.email=Dov@p8.local", "commit", "-q", "-am", "orders: by hand again\n\nCard: orders"],
                    cwd=a, check=True, env=dict(ENV, GIT_COMMITTER_DATE=second, GIT_AUTHOR_DATE=second))
     same = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=a, capture_output=True, text=True).stdout.strip()
-    assert "fault line: the trunk commit %s carries Card: orders" % same in p8(a, "status")
     r = run(a, "done", "orders", "--agent", "Dov")
     assert r.returncode == 1 and "holds no verification of %s, the last commit of the card orders" % same in r.stderr, r.stdout + r.stderr
-    # p8 follow replays every local commit under a new hash: each is still matched to its event, and the one by hand still is not
+    # p8 follow replays every local commit under a new hash: the one by hand is named by its new one, and by nothing else
     git(str(tmp_path), "clone", "-q", os.path.join(str(tmp_path), "origin.git"), "host")
     with open(os.path.join(str(tmp_path), "host", "README.md"), "a") as f:
         f.write("landed on origin meanwhile\n")
@@ -80,9 +70,8 @@ def test_the_board_raises_every_flag_itself(tmp_path, monkeypatch):
     git(os.path.join(str(tmp_path), "host"), "push", "-q", "--no-verify", "origin", "main")
     assert "local commits replayed" in p8(a, "follow")
     again = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=a, capture_output=True, text=True).stdout.strip()
-    assert again != same and [l for l in p8(a, "status").splitlines() if l.startswith("fault line: the trunk commit")] == [
-        "fault line: the trunk commit %s carries Card: orders and the record holds no event of it, so it was made outside p8 commit or by one "
-        "stopped before it was recorded. Its holder verifies it so the record holds it: p8 verify --agent Dov" % again]
+    r = run(a, "done", "orders", "--agent", "Dov")
+    assert again != same and r.returncode == 1 and "holds no verification of %s, the last commit of the card orders" % again in r.stderr, r.stdout + r.stderr
     p8(a, "verify", "--agent", "Dov"); p8(a, "done", "orders", "--agent", "Dov")  # verified after the replay, so the card closes
     # FLAG-5: an edit by hand is read by p8 status, and a say made before that read is not paid for with one
     p8(a, "status")

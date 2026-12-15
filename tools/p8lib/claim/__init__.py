@@ -7,7 +7,6 @@ from p8lib.gitio import Args, ROOT, schematic
 from p8lib.record import all_cards, event, held_card, held_now, read_card, refuse_done, write_card
 from p8lib.sync import delivered, sync
 from p8lib.delivery.scratch import release
-from p8lib.delivery.ground import ground
 from p8lib.jurisdiction import GROUPS, box_of, delta, module_of_path, owner_of
 from p8lib.claim.asking import ask, core
 from p8lib.claim.committing import cmd_commit as cmd_commit
@@ -16,7 +15,7 @@ from p8lib.claim.founding import card_lines, drawn, refuse_unfounded
 from p8lib.claim.parking import handed_back_line
 from p8lib.claim.recording import refuse_unverified
 from p8lib.claim.proving import committed_tests, run_tests, say_untested, tests_of, verified_already
-from p8lib.claim.holding import fault_lines, owes_commit, take
+from p8lib.claim.holding import owes_commit, take
 
 def no_core(what: str) -> None:
     """Stop where no p8b that knows every ask came with the tool: the lease is the core's one decision, and a tool that
@@ -63,11 +62,11 @@ def cmd_claim(a: Args) -> None:
     sys.exit("p8: could not claim, the card kept changing")
 
 def your_box(a: Args, said: str = "") -> None:
-    """What a claim tells its agent once it is granted: the box, the fault lines on it, and what the card says. The
+    """What a claim tells its agent once it is granted: the box and what the card says. The
     core says the verdict itself, so after it the box follows alone."""
     c = read_card(a.card)[1] or {}
     print("%s. Your box:" % said if said else "Your box:")
-    print("\n".join(["  " + pat for pat in box_of(c) + fault_lines(all_cards(), a.card)]
+    print("\n".join(["  " + pat for pat in box_of(c)]
                     + handed_back_line(c) + card_lines(drawn(a.card, schematic()) or c)))
 
 def claim_through(p8b: str, a: Args) -> None:
@@ -116,7 +115,7 @@ def cmd_need(a: Args) -> None:
     cid, owner = owner_of(a.path, all_cards())
     event("need", agent=a.agent, path=a.path, why=a.why, card=cid, holder=owner)
     delivered()  # said done only once origin holds it
-    where = place(a.path, all_cards(), ground(fresh=False).nested)  # the folder as the event's own state read it, its leases from the board's cards
+    where = place(a.path, all_cards())
     print("logged. %s is %s. Do not edit it. Work around it or stop and report." % (a.path, where))
     mine, module = held_now(a.agent), module_of_path(a.path)
     if mine and module and cid is None:

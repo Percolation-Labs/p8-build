@@ -34,6 +34,7 @@ class Need:
 class Waits:
     """What the core said waits, or nothing where nobody could be asked."""
     idle: list[str] = field(default_factory=list)          # the open cards an agent could have taken for longer than flow.card_minutes
+    faults: list[str] = field(default_factory=list)        # every other fault line of the board, the shared folder and the trunk
     undelivered: list[str] = field(default_factory=list)   # the fault lines of done cards that origin's trunk does not hold
     needs: list[Need] = field(default_factory=list)        # every need on the record, oldest first
     agents: list[dict[str, Json]] = field(default_factory=list)   # each card in hand with its holder, then each agent that just closed one
@@ -50,7 +51,7 @@ def row(kind: Type[Row], said: Json) -> Row:
 def waits(at: str | None, changed: dict[str, str] | None = None, added: Event | None = None, undelivered: bool = False) -> Waits | None:
     """What waits at a board commit, with the files and the event of one not made yet read on top of it. None when no p8b
     here can say."""
-    words = ["waits", "--needs", "--agents", "--worked", worked(now())] + (["--at", at] if at else []) + [w for path, sha in (changed or {}).items() for w in ("--changed", "%s=%s" % (path, sha))]
+    words = ["waits", "--needs", "--faults", "--agents", "--worked", worked(now())] + (["--at", at] if at else []) + [w for path, sha in (changed or {}).items() for w in ("--changed", "%s=%s" % (path, sha))]
     r = core_says(words + ["--event"] * bool(added) + ["--undelivered"] * undelivered, json.dumps(added) if added else None, or_installed=True)
     if r is None or r.returncode:
         sys.stderr.write(r.stderr if r else "")
