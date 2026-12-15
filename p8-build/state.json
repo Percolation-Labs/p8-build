@@ -25,7 +25,7 @@
    "agent": "Milo2",
    "card": "init-in-the-core",
    "machine": 1.1,
-   "minutes_ago": 5.1,
+   "minutes_ago": 5.2,
    "minutes_in_hand": 12.9,
    "staffed": 0.1,
    "state": "finished",
@@ -43,7 +43,7 @@
   }
  ],
  "faults": [
-  "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 794 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 795 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 771 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 3871 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 2275 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
@@ -68,7 +68,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2752.6,
+   "last_sign_minutes_ago": 2752.7,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -131,7 +131,7 @@
    "cards": [
     "init-in-the-core"
    ],
-   "last_sign_minutes_ago": 1.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
@@ -371,10 +371,10 @@
    "passed": true,
    "t": 1797332788.030221
   },
-  "commit": "cc24b3a2a7738e2f6a64d4f953bd62af4bbcc74c",
+  "commit": "2b30adeaa8c00e1eba21b387d7d552b5200477cb",
   "subject": "cli: p8 cut, claim and park are the core's"
  },
  "working": [],
- "written": 1797334582.3,
+ "written": 1797334582.9,
  "written_at": "2026-12-15 11:36:22 UTC"
 }
