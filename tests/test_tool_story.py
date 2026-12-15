@@ -45,7 +45,6 @@ def test_a_new_project_is_ready_for_an_agent(tmp_path):
     SET-15: it starts with every setting at the default p8 settings states.
     SET-14: so a commit refuses a file edited in place, and takes the same file once it is put.
     SET-12: verify.mode is what the project set, whatever an older p8 left on the board or in .p8/config.json, and p8 status still shows a red trunk.
-    TOOL-18: p8 export-board counts the files committed outside the box of the card their commit names.
     P8-25: p8 decide records nothing and names p8 say note, and a decision an older p8 recorded still reads."""
     root = designed(tmp_path, "store,orders")
     an_older_board(root)
@@ -78,10 +77,7 @@ def test_a_new_project_is_ready_for_an_agent(tmp_path):
     p8(root, "done", "store", "--agent", "Ada")
     old = run(root, "decide", "--agent", "Ada", "--what", "a shelf is a list", "--why", "it is the simplest")
     assert old.returncode == 1 and "p8 say note" in old.stderr and "a shelf is a list" in p8(root, "hear", "--kind", "decision")  # P8-25: the one an older p8 recorded still reads
-    assert '"leaks": 0' in p8(root, "export-board")
     assert "demo/orders/interface.py" in status(root)
-    git(root, "commit", "-q", "demo/orders/interface.py", "-m", "orders: by hand", "-m", "Card: store")
-    assert '"leaks": 1' in p8(root, "export-board")  # TOOL-18: the file is outside the box of the card its commit names
 
 
 def test_a_project_from_a_name_alone_is_founded_by_its_cards(tmp_path, monkeypatch):

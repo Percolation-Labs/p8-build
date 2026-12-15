@@ -24,7 +24,6 @@ from p8lib.delivery.scratch import cmd_drop, cmd_open, cmd_put
 from p8lib.delivery.view import cmd_try
 from p8lib.heliograph import cmd_progress, cmd_say
 from p8lib.heliograph.roster import ROLES, cmd_roster
-from p8lib.export import cmd_export_board
 from p8lib.export.state import cmd_status
 
 Option = tuple[str, dict[str, Json]]  # one argument of a command, as argparse takes it
@@ -76,7 +75,6 @@ def board_commands() -> list[Command]:
         ("done", cmd_done, [("card", {}), A]),
         ("sync", cmd_sync, []),
         ("status", cmd_status, [("--json", {"action": "store_true"})]),
-        ("export-board", cmd_export_board, []),
     ]
 
 def bus_commands() -> list[Command]:
@@ -166,7 +164,8 @@ def words_left(p: argparse.ArgumentParser, a: argparse.Namespace, left: list[str
 
 GONE = {"decide": 'p8 say note --agent <you> --text "<the choice, and why>"',
         "delta": "git status, and p8 who <path>... for where each file falls",
-        "events": "p8 hear, or p8 status --json"}  # a command that went, with what does its work now, answered for one release
+        "events": "p8 hear, or p8 status --json",
+        "export-board": "p8 status --json, and p8 hear for the record"}  # a command that went, with what does its work now, answered for one release
 
 def gone(argv: list[str]) -> None:
     """A command that went ends here, with what to use instead."""

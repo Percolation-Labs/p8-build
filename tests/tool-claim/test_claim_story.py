@@ -27,7 +27,7 @@ def test_a_box_grows_and_a_commit_takes_only_its_own(tmp_path):
     assert r.returncode == 1 and "takes a module, never a path" in r.stderr  # SRF-9
     p8(a, "init-board")
     assert "where card store (Ada) works" in p8(a, "who", "demo/api/_impl/__init__.py")  # an extension outlives a reading of the schematic
-    assert '"surface_extensions": 2' in p8(a, "export-board")  # SRF-2: granted or refused, every extension is counted
+    assert len(p8(a, "hear", "--kind", "extend").splitlines()) == 2  # SRF-2: granted or refused, every extension is recorded
     r = run(a, "delta", "--agent", "Ada")
     assert r.returncode == 1 and r.stderr == "p8: there is no command delta any more. Use: git status, and p8 who <path>... for where each file falls\n"
     put(a, "store", "Ada", {"tests/store/__init__.py": "# changed\n", "tests/store/words.txt": "new\n"})
