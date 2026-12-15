@@ -19,34 +19,7 @@
    "surface": [
     "scenario"
    ],
-   "worked": 151.8
-  },
-  {
-   "agent": "Remy",
-   "card": "export-board-goes",
-   "claimed": 1797295729.564,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": null,
-   "machine": 1.0,
-   "minutes_in_hand": 4.7,
-   "module": "tool-export",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.0,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "tool-export",
-    "tool-cli",
-    "tool-stories",
-    "tool-claim",
-    "tool-heliograph",
-    "ci",
-    "process"
-   ],
-   "worked": 3.6
+   "worked": 151.9
   },
   {
    "agent": "Kit",
@@ -78,21 +51,31 @@
    "staffed": 0.1,
    "state": "finished",
    "worked": 0.8
+  },
+  {
+   "agent": "Remy",
+   "card": "export-board-goes",
+   "machine": 1.0,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 4.7,
+   "staffed": 0.0,
+   "state": "finished",
+   "worked": 3.6
   }
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 152 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 128 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/schematic.json, in the module process, where card export-board-goes (Remy) works, unclaimed for 3228 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 3228 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1632 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1721 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
-  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1442 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card export-board-goes (Remy) works, unclaimed for 296 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1443 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 296 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1778 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 3228.3
+  "oldest_minutes": 3228.4
  },
  "open_cards": [],
  "open_unheld": [],
@@ -284,11 +267,11 @@
    "cards": [
     "export-board-goes"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": null,
    "started": null,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Rho",
@@ -345,7 +328,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 20.3,
+   "last_sign_minutes_ago": 20.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -369,7 +352,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 2060.7,
+   "last_sign_minutes_ago": 2060.8,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -413,9 +396,8 @@
   "subject": "tool-export: p8 export-board goes"
  },
  "working": [
-  "Kit",
-  "Remy"
+  "Kit"
  ],
- "written": 1797296009.7,
- "written_at": "2026-12-15 00:53:29 UTC"
+ "written": 1797296010.3,
+ "written_at": "2026-12-15 00:53:30 UTC"
 }
