@@ -8,7 +8,7 @@
    "last_sign_minutes_ago": 768.7,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
-   "minutes_in_hand": 795.0,
+   "minutes_in_hand": 795.1,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
    "of": 5,
@@ -56,7 +56,9 @@
   "count": 8,
   "oldest_minutes": 3871.3
  },
- "open_cards": [],
+ "open_cards": [
+  "a-landing-that-cannot-write-says-so"
+ ],
  "open_unheld": [],
  "processors": 10,
  "project": "p8-build",
@@ -207,7 +209,7 @@
    "cards": [
     "acceptance-reads-status-cards"
    ],
-   "last_sign_minutes_ago": 567.3,
+   "last_sign_minutes_ago": 567.4,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
@@ -371,10 +373,10 @@
    "passed": true,
    "t": 1797332788.030221
   },
-  "commit": "2b30adeaa8c00e1eba21b387d7d552b5200477cb",
-  "subject": "cli: p8 cut, claim and park are the core's"
+  "commit": "96f3329ebc0d116150d5768eed278414ad6fe802",
+  "subject": "card: A landing that cannot write says so and leaves everything as it was"
  },
  "working": [],
- "written": 1797334585.3,
+ "written": 1797334585.8,
  "written_at": "2026-12-15 11:36:25 UTC"
 }
