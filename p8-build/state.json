@@ -19,7 +19,7 @@
    "surface": [
     "scenario"
    ],
-   "worked": 352.8
+   "worked": 352.9
   },
   {
    "agent": "Milo2",
@@ -43,7 +43,8 @@
     "tool-delivery",
     "tool-clauses",
     "pack",
-    "tool-jurisdiction"
+    "tool-jurisdiction",
+    "process"
    ],
    "worked": 40.0
   },
@@ -52,7 +53,7 @@
    "card": "verification-in-the-core",
    "claimed": 1797303456.12,
    "doing": "waiting for what it was refused",
-   "last_sign_minutes_ago": 0.6,
+   "last_sign_minutes_ago": 0.7,
    "last_words": "Milo2: .p8/schematic.json is closed and yours. My edit is three edges, trunk to command p8b (run), trunk to file schematic.json (read) and trunk to ref main (read); I lay them onto yours once your card is done. My wait on cli.ml stays running.",
    "machine": 0.0,
    "minutes_in_hand": 76.9,
@@ -76,20 +77,20 @@
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 353 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card the-core-commits-and-closes has been in the hands of Milo2 for 40 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
+  "fault line: the card the-core-commits-and-closes has been in the hands of Milo2 for 41 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card verification-in-the-core has been in the hands of Remy for 109 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 329 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/schematic.json, in the module process, where card verification-in-the-core (Remy) works, unclaimed for 3429 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
+  "fault line: 2 needs on .p8/schematic.json, in the module process, where card the-core-commits-and-closes (Milo2) works, unclaimed for 3429 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1833 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 2 needs on core/src/cli/cli.ml, in the module cli, where card the-core-commits-and-closes (Milo2) works, unclaimed for 64 minutes, past the 10 of flow.card_minutes. Asked by Remy. Take it: p8 needs --take core/src/cli/cli.ml --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1922 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
-  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card the-core-commits-and-closes (Milo2) works, unclaimed for 1643 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
+  "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card the-core-commits-and-closes (Milo2) works, unclaimed for 1644 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card the-core-commits-and-closes (Milo2) works, unclaimed for 497 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card the-core-commits-and-closes (Milo2) works, unclaimed for 1979 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 10,
-  "oldest_minutes": 3429.3
+  "oldest_minutes": 3429.4
  },
  "open_cards": [],
  "open_unheld": [],
@@ -103,7 +104,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2310.7,
+   "last_sign_minutes_ago": 2310.8,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -216,7 +217,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 2081.2,
+   "last_sign_minutes_ago": 2081.3,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -255,7 +256,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2337.5,
+   "last_sign_minutes_ago": 2337.6,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -268,7 +269,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1929.3,
+   "last_sign_minutes_ago": 1929.4,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -281,7 +282,7 @@
    "cards": [
     "verification-in-the-core"
    ],
-   "last_sign_minutes_ago": 0.6,
+   "last_sign_minutes_ago": 0.7,
    "reason": null,
    "role": null,
    "started": null,
@@ -294,7 +295,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2296.5,
+   "last_sign_minutes_ago": 2296.6,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -305,7 +306,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1822.0,
+   "last_sign_minutes_ago": 1822.1,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -366,7 +367,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 2261.7,
+   "last_sign_minutes_ago": 2261.8,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -379,7 +380,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 2272.4,
+   "last_sign_minutes_ago": 2272.5,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -413,6 +414,6 @@
   "Milo2",
   "Remy"
  ],
- "written": 1797308068.1,
- "written_at": "2026-12-15 04:14:28 UTC"
+ "written": 1797308070.8,
+ "written_at": "2026-12-15 04:14:30 UTC"
 }
