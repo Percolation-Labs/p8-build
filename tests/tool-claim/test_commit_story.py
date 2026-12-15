@@ -101,7 +101,7 @@ def test_a_commit_reaches_the_trunk_only_verified_and_recorded(tmp_path, monkeyp
     """BLD-17: every commit made through the tool is made beside the trunk, built and tested from a clean copy of itself, recorded on
     the board and only then made the trunk, so one that fails never reaches it and one stopped at any point leaves no commit there that the record does not name.
     With what closes a card and what follows: DONE-2, a done card is not claimed again, BRD-5, the board folds it, TST-5, its tests
-    are the ones the schematic gives its module, and LIST-3, the clauses it added that no test names are said.
+    are the ones the schematic gives its module, DONE-5, a verification its commit kept on a trunk that moved says what it ran, and LIST-3, the clauses it added that no test names are said.
     With COM-4, COM-5 and COM-6, a clause id that was introduced once is not introduced again in silence. With TXN-31, two commits made at once share nothing."""
     side_by_side(tmp_path / "both")
     spent(tmp_path / "spent", monkeypatch); taken_back(tmp_path / "back")  # merged here: both stories catch a commit that may not reach the trunk
@@ -169,3 +169,10 @@ def test_a_commit_reaches_the_trunk_only_verified_and_recorded(tmp_path, monkeyp
     put(a, "store", "Ada", more(a, "demo/store/_impl/__init__.py", "# once more\n"))
     p8(a, "commit", "store", "--agent", "Ada", "-m", "store: once more")
     assert open(seen).read() == before != head(a)  # while the commit was verified the trunk had not moved
+    # DONE-5: a commit that landed on a trunk that moved while it was verified, meeting none of it, is recorded with what that verification said
+    p8(a, "set", "verify.commands", json.dumps(["git -C %s commit -q --allow-empty -m theirs" % a, "echo '1 passed'"]))
+    git(a, "commit", "-q", "-m", "settings", ".p8/config.json")
+    p8(a, "cut", "again", "--module", "app", "--title", "Again", "--surface", "app", "--agent", "Cy"); p8(a, "claim", "again", "--agent", "Cy")
+    put(a, "again", "Cy", more(a, "demo/app.py", "AGAIN = True\n"))
+    assert "meets none of it: 1 passed" in p8(a, "commit", "again", "--agent", "Cy", "-m", "app: again") + p8(a, "hear", "--kind", "verified", "--last", "1")
+    p8(a, "done", "again", "--agent", "Cy")

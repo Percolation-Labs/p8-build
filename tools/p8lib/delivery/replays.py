@@ -72,18 +72,18 @@ def heard(later: list[str]) -> list[str]:
     named = [e.get("commit", "") for e in events() if e["kind"] == "commit"]
     return [c for c in later if any(n and c.startswith(n) for n in named)]
 
-def stands(trees: set[str], since: str, mine: str, trunk: str) -> str | None:
+def stands(trees: dict[str, str], since: str, mine: str, trunk: str) -> str | None:
     """Why the local work's own verification stands for the replay, or None: it was verified as it was made, and
-    nothing the trunk gained since the merge-base meets it."""
+    nothing the trunk gained since the merge-base meets it. What that verification said is carried, so p8 done takes it."""
     if tree_of(mine) not in trees:
         return None
     where = met(since, mine, trunk, schematic_at(trunk) or {})
-    return None if where else "verified as %s, and what landed meanwhile meets none of it" % mine[:8]
+    return None if where else "verified as %s, and what landed meanwhile meets none of it: %s" % (mine[:8], trees[tree_of(mine)])
 
 def standing(r: Replays, since: str, mine: str, trunk: str) -> str | None:
     """What verification already stands for the replayed head, or None when it must be verified here. The local work's
     own never stands for a replay in which a disagreement was settled: nobody verified what came of it."""
-    trees = {e.get("tree") for e in events() if e["kind"] == "verified"}
+    trees = {str(e.get("tree")): str(e.get("summary", "")) for e in events() if e["kind"] == "verified"}
     if tree_of(r.made[-1]) in trees:
         return "the replayed content passed before"
     return None if r.settled else stands(trees, since, mine, trunk)
