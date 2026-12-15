@@ -19,14 +19,14 @@
    "surface": [
     "scenario"
    ],
-   "worked": 207.0
+   "worked": 207.1
   },
   {
    "agent": "Milo2",
    "card": "one-lock-for-core-and-tool",
    "claimed": 1797299235.704,
    "doing": null,
-   "last_sign_minutes_ago": 1.3,
+   "last_sign_minutes_ago": 1.4,
    "last_words": "step 1 of 2, flock to lockf, race proof",
    "machine": 0.0,
    "minutes_in_hand": 1.4,
@@ -105,12 +105,12 @@
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1687 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1776 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1498 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 needs --take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 351 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, which nobody holds, unclaimed for 352 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 needs --take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1834 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 needs --take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 3283.5
+  "oldest_minutes": 3283.6
  },
  "open_cards": [],
  "open_unheld": [],
@@ -124,7 +124,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2164.9,
+   "last_sign_minutes_ago": 2165.0,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -187,7 +187,7 @@
    "cards": [
     "one-lock-for-core-and-tool"
    ],
-   "last_sign_minutes_ago": 1.3,
+   "last_sign_minutes_ago": 1.4,
    "reason": null,
    "role": null,
    "started": null,
@@ -326,7 +326,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1676.2,
+   "last_sign_minutes_ago": 1676.3,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -402,7 +402,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 2126.6,
+   "last_sign_minutes_ago": 2126.7,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -437,6 +437,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797299320.3,
- "written_at": "2026-12-15 01:48:40 UTC"
+ "written": 1797299322.0,
+ "written_at": "2026-12-15 01:48:41 UTC"
 }
