@@ -1788,24 +1788,12 @@
    "accept": "state.json is written by the core, byte for byte as the Python wrote it, and 0.0.18 to 0.0.21 read it; p8 status is the core's; tools/p8lib/export/state.py is gone"
   },
   {
-   "id": "open-refuses-paths-given-as-one-word",
-   "module": "tool-delivery",
-   "title": "p8 open refuses several paths given as one word (#178)",
-   "surface": [
-    "tool-delivery",
-    "tool-stories"
-   ],
-   "accept": "p8 open with two paths joined by a space in one word refuses, names the paths, and leases and makes nothing; the story fails without the fix"
-  },
-  {
-   "id": "the-philosophy-cites-live-clauses",
+   "id": "statement-60-cites-the-cap",
    "module": "contracts",
-   "title": "The philosophy cites live clauses",
+   "title": "statement 60 of the philosophy cites the clause that holds the board's cap",
    "surface": [
-    "contracts",
-    "skills"
-   ],
-   "accept": "Every clause id the philosophy cites is a live clause; working-in-a-box.md says how a file is removed."
+    "contracts"
+   ]
   }
  ]
 }
