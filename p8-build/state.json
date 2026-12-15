@@ -5,7 +5,7 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 commit",
-   "last_sign_minutes_ago": 122.6,
+   "last_sign_minutes_ago": 122.7,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
    "minutes_in_hand": 149.0,
@@ -20,30 +20,6 @@
     "scenario"
    ],
    "worked": 148.7
-  },
-  {
-   "agent": "Orla",
-   "card": "delta-and-events-go",
-   "claimed": 1797295717.041,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": null,
-   "machine": 0.9,
-   "minutes_in_hand": 1.7,
-   "module": "tool-cli",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.1,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "tool-cli",
-    "tool-claim",
-    "tool-export",
-    "tool-jurisdiction"
-   ],
-   "worked": 0.8
   },
   {
    "agent": "Remy",
@@ -102,6 +78,16 @@
    "staffed": 0.0,
    "state": "finished",
    "worked": 4.3
+  },
+  {
+   "agent": "Orla",
+   "card": "delta-and-events-go",
+   "machine": 0.9,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 1.7,
+   "staffed": 0.1,
+   "state": "finished",
+   "worked": 0.8
   }
  ],
  "faults": [
@@ -111,7 +97,7 @@
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1629 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 1718 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, which nobody holds, unclaimed for 1439 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card delta-and-events-go (Orla) works, unclaimed for 293 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/cutting.py, in the module tool-claim, where card export-board-goes (Remy) works, unclaimed for 293 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1775 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>"
  ],
  "needs_unclaimed": {
@@ -154,7 +140,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 2130.8,
+   "last_sign_minutes_ago": 2130.9,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -230,7 +216,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1372.9,
+   "last_sign_minutes_ago": 1373.0,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -243,7 +229,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 122.6,
+   "last_sign_minutes_ago": 122.7,
    "reason": null,
    "role": null,
    "started": null,
@@ -282,11 +268,11 @@
    "cards": [
     "delta-and-events-go"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Pax",
@@ -393,7 +379,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1753.9,
+   "last_sign_minutes_ago": 1754.0,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -451,9 +437,8 @@
  },
  "working": [
   "Kit",
-  "Orla",
   "Remy"
  ],
- "written": 1797295821.6,
+ "written": 1797295822.0,
  "written_at": "2026-12-15 00:50:21 UTC"
 }
