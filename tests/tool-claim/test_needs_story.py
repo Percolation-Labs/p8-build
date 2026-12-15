@@ -189,6 +189,7 @@ def test_needs_on_a_file_are_taken_once_and_closed_by_an_answer(tmp_path):
     over(a, b)
     a_waiter_wakes_on_the_release(tmp_path)
     a_wait_sees_what_an_open_sees(tmp_path)
+    two_that_wait_on_each_other(tmp_path)
 
 
 def over(a: str, b: str) -> None:
@@ -247,13 +248,33 @@ def a_waiter_wakes_on_the_release(tmp_path) -> None:
     assert "held by Bram on card orders" in run(c, "open", "api", HELD, "--agent", "Cy", "--look").stdout
 
 
+def two_that_wait_on_each_other(tmp_path) -> None:
+    """WAIT-4, part of the first needs story: a wait looks again whenever this clone's board moves, so a close made on this
+    clone, with no origin, wakes it. WAIT-5: a wait says what it waits for, another card's open copy or a card in hand, and
+    names two cards that wait on each other, with the one that gives way."""
+    a, mine = designed(os.path.join(str(tmp_path), "here"), "store,orders"), "demo/orders/_impl/more.py"
+    p8(a, "claim", "store", "--agent", "Ada"); p8(a, "claim", "orders", "--agent", "Bram")
+    p8(a, "open", "orders", mine, "--agent", "Bram"); p8(a, "open", "store", HELD, "--agent", "Ada")
+    assert run(a, "open", "orders", HELD, "--agent", "Bram").returncode == 3 and run(a, "open", "store", mine, "--agent", "Ada").returncode == 3
+    looked = run(a, "open", "orders", HELD, "--agent", "Bram", "--look").stdout
+    assert "%s is held by Ada on card store" % HELD in looked and "an open copy, so this waits for it to be closed" in looked, looked
+    assert "card orders and card store wait on each other" in looked and "store gives way: its holder closes %s" % HELD in looked, looked
+    waiting = subprocess.Popen([sys.executable, P8, "open", "orders", HELD, "--agent", "Bram", "--wait", "--every", "0.3"], cwd=a, env=ENV, stdout=subprocess.PIPE, text=True)
+    time.sleep(1.5)
+    p8(a, "open", "store", HELD, "--agent", "Ada", "--close")
+    out, _ = waiting.communicate(timeout=30)
+    assert waiting.returncode == 0 and "free: %s" % HELD in out and "wait on each other" in out, out
+    held = run(a, "open", "orders", "store", "--agent", "Bram", "--look")
+    assert held.returncode == 3 and "card store is in the hands of Ada" in held.stdout, held.stdout
+
+
 # p8 open --look with no p8b beside the tool, and no release installed to hand the command to
 NO_CORE = """
 import sys
 sys.path.insert(0, sys.argv[1])
 sys.argv = ["p8"] + sys.argv[2:]
-from p8lib.claim import waiting
-waiting.core = lambda: None
+from p8lib import check
+check.builds = lambda _: []
 from p8lib.cli import main
 main()
 """

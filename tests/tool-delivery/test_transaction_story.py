@@ -13,8 +13,8 @@ SILENT = ("import sys, time; sys.path.insert(0, %r); then = time.time() - 150; t
           "take(Args(card='store', agent='Ada'), c, sha, 'claim', c['surface']); sync()"
           % os.path.dirname(P8))  # Ada claims store with a file open two and a half minutes ago, then says nothing
 
-DATED = ("import sys; sys.path.insert(0, %r); from p8lib.gitio import Args; from p8lib.claim.asking import release\n"
-         "release(Args(card='orders', agent='Bob'), [sys.argv[1]], 'opened by an earlier p8')" % os.path.dirname(P8))
+DATED = ("import sys; sys.path.insert(0, %r); from p8lib.check import core_says\n"
+         "core_says(['release', 'orders', '--agent', 'Bob', '--file', sys.argv[1], '--why', 'opened by an earlier p8'])" % os.path.dirname(P8))
 
 
 def scratch(a: str, card: str, path: str, text: str | None = None) -> str:

@@ -61,6 +61,24 @@ def function(f: FunctionNode) -> dict[str, object]:
             "branches": sum(isinstance(n, BRANCHES) for n in ast.walk(f))}
 
 
+def signature(node: ast.AST) -> str:
+    """What a public name promises: a function's arguments and return, a class's bases, a name's kind."""
+    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+        return "def(%s)%s" % (ast.unparse(node.args), " -> " + ast.unparse(node.returns) if node.returns else "")
+    return "class(%s)" % ", ".join(ast.unparse(b) for b in node.bases) if isinstance(node, ast.ClassDef) else "name"
+
+
+def promises(tree: ast.Module) -> dict[str, str]:
+    """Every public top-level name the file binds, with its signature: a contract, which a change may break."""
+    out: dict[str, str] = {}
+    for node in tree.body:
+        named = [node.name] if isinstance(node, FUNCTIONS + (ast.ClassDef,)) else (
+            [t.id for t in node.targets if isinstance(t, ast.Name)] if isinstance(node, ast.Assign) else
+            [node.target.id] if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) else [])
+        out.update({n: signature(node) for n in named if not n.startswith("_")})
+    return out
+
+
 def tests(path: str, tree: ast.Module) -> int:
     """How many tests pytest finds in a file: none when its name is not one pytest collects, and otherwise its
     top-level test functions and the test methods of its test classes."""
@@ -96,12 +114,13 @@ def file_facts(root: str, package: str, path: str) -> dict[str, object]:
     fact: dict[str, object] = {"path": path, "unparsed": None, "imports": [], "tests": 0, "functions": [], "literals": [], "env": [], "said": ""}
     try:
         with open(os.path.join(root, path), "rb") as f:
-            tree = ast.parse(f.read())
-    except (SyntaxError, ValueError) as e:
-        return {**fact, "unparsed": getattr(e, "msg", str(e))}
+            data = f.read()
+        tree = ast.parse(data)
+    except (SyntaxError, ValueError) as e:  # a file that does not parse promises nothing readable: any change breaks it
+        return {**fact, "unparsed": getattr(e, "msg", str(e)), "promises": {"<unparsed>": data.decode("utf-8", "replace")}}
     functions = sorted((n for n in ast.walk(tree) if isinstance(n, FUNCTIONS)), key=lambda f: (f.lineno, f.col_offset))
     return {**fact, "imports": imports(tree, root, package), "tests": tests(path, tree), "functions": [function(f) for f in functions],
-            "literals": literals(tree), "env": [e for n in ast.walk(tree) for e in environment(n)],
+            "literals": literals(tree), "promises": promises(tree), "env": [e for n in ast.walk(tree) for e in environment(n)],
             "said": "\n".join(ast.get_docstring(f) or "" for f in functions).encode("utf-8", "replace").decode()}
 
 

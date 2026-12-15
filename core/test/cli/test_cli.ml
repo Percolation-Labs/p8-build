@@ -135,7 +135,19 @@ let version_tests () =
   Proc.write_file (under [ "p8"; "VERSION" ]) "9.8.7\n";
   check "CLI-5 p8b tells the version of the tool it belongs to, through a link" (Version.line linked = "p8b 9.8.7")
 
+(* TXN-37: a put that removes or changes a name an interface declares asks for the module's contract lease; one that only adds, or changes a comment, asks nothing. *)
+let contract_tests () =
+  let was = "(** The store. *)\ntype 'a t\nval take : 'a t -> int -> 'a option\n(* a note *)\nval size : 'a t -> int\n" in
+  let names = Putting.mli_names was in
+  check "TXN-37 an interface's names are read by kind and name, with their declarations, comments left out"
+    (List.map fst names = [ "type t"; "val take"; "val size" ] && List.assoc "val size" names = "val size : 'a t -> int");
+  let broken now = Putting.broken names (Putting.mli_names now) in
+  check "TXN-37 a name removed or changed breaks the contract; one added, or a comment changed, does not"
+    (broken "type 'a t\nval take : 'a t -> int -> 'a option\n" && broken "type 'a t\nval take : 'a t -> string -> 'a option\nval size : 'a t -> int\n"
+     && not (broken (was ^ "val empty : unit -> 'a t\n")) && not (broken ("(* new words *)" ^ was)))
+
 let () =
+  contract_tests ();
   cli_tests ();
   version_tests ();
   refusal_tests ();

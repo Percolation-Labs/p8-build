@@ -1,10 +1,10 @@
 """The command line: every command with its arguments, and the one place they are parsed."""
 from __future__ import annotations
 
-import argparse, os, signal, sys
-from typing import Callable, TextIO
+import argparse, os, signal, sys, time
+from typing import Callable, NoReturn, TextIO
 
-from p8lib.gitio import Args, Json, REMOTE, tip
+from p8lib.gitio import ENTRY, RUNNING, Args, Json, REMOTE, tip
 from p8lib.settings import cmd_set
 from p8lib.sync import cmd_sync, delivered, sync
 from p8lib.check import cmd_check, core_says
@@ -14,13 +14,11 @@ from p8lib.claim.board import cmd_init_board
 from p8lib.claim.cutting import cmd_cut
 from p8lib.claim.parking import cmd_park
 from p8lib.claim.taking import cmd_needs
-from p8lib.claim.waiting import cmd_wait
 from p8lib.claim.waits import installed_answers, passed_on
+from p8lib.claim.asking import worked
 from p8lib.claim.working import at_work
 from p8lib.delivery import cmd_find_break, cmd_pr, cmd_verify
 from p8lib.delivery.following import cmd_follow
-from p8lib.delivery.scratch import cmd_drop, cmd_open, cmd_put
-from p8lib.delivery.view import cmd_try
 from p8lib.heliograph import cmd_progress, cmd_say
 from p8lib.heliograph.roster import ROLES, cmd_roster
 from p8lib.export.state import cmd_status
@@ -42,13 +40,39 @@ def told(command: list[str], asked: list[str]) -> None:
     words = command[:1] + ["--plain"] * (command[0] == "who") + command[1:]
     passed_on(core_says(words, or_installed=True) or installed_answers(asked))
 
-def cmd_open_or(a: Args) -> None:
-    """Open files of a card's modules in its scratch space, as cmd_open says. With --wait, wait for files or cards
-    refused to free, and with --look look once, as cmd_wait says. With --close, close open files without putting them
-    and give their leases back, as cmd_drop says."""
-    if a.wait or a.look:
-        return cmd_wait(Args(**{**vars(a), "things": a.paths}))
-    return cmd_drop(a) if a.close else cmd_open(a)
+def handed(words: list[str], a: Args, after: list[str] = []) -> NoReturn:
+    """Have p8b do a command on a card, its output passed on as it comes, and end as it ends. Where no p8b here knows
+    it, the installed release does the command."""
+    seen = worked(time.time())
+    sys.stdout.flush()
+    r = core_says(words + ["--agent", a.agent, "--tool", os.path.dirname(os.path.dirname(RUNNING)), "--entry", ENTRY]
+                  + ["--worked", seen] * bool(seen) + after, stream=True)
+    if r is None:
+        installed_answers(sys.argv[1:])
+    sys.stdout.write(r.stdout or "")
+    sys.stderr.write(r.stderr or "")
+    sys.exit(r.returncode)
+
+def cmd_open(a: Args) -> None:
+    """Open files of a card's modules in its scratch space, once the lease grants each: a copy of the shared file at
+    the same path, or a new file. With --close, close them without putting them and give their leases back; one the
+    card put goes back to the trunk's version, and the copy is kept aside. With --wait, wait for files or cards
+    refused, woken when they free, and with --look look once: either says what it waits for, an open copy or a card
+    in hand, and names two cards that wait on each other. p8b does it."""
+    handed(["open", a.card, *a.paths] + ["--wait"] * a.wait + ["--look"] * a.look + ["--close"] * a.close + ["--every", str(a.every)], a)
+
+def cmd_try(a: Args) -> None:
+    """Run a command over the card's scratch files and everyone else's finished files, without putting anything:
+    p8 try <card> --agent <you> -- <command>. It runs in a view outside the shared folder, the last commit with the
+    finished files others put and this card's copies laid over it, and ends as the command ends. Where the project
+    holds the tool, p8 in the view is the view's own. With no command it prints where the view is. p8b does it."""
+    handed(["try", a.card], a, ["--", *a.command] if a.command else [])
+
+def cmd_put(a: Args) -> None:
+    """Put every open file of the card that differs from the shared one into the shared folder in one step, all or
+    nothing, once the lease grants each module, file and contract it changes; refused whole for a file over a cap, one
+    edited in place since it was opened, or a file of .p8 this p8 could not read. p8b does it."""
+    handed(["put", a.card], a)
 
 def board_commands() -> list[Command]:
     """The board: cards, boxes and what agents do on them."""
@@ -62,7 +86,7 @@ def board_commands() -> list[Command]:
         ("needs", cmd_needs, [("--all", {"action": "store_true"}), ("--json", {"action": "store_true"}), ("--take", {"nargs": "?", "const": "", "default": None, "metavar": "PATH"}),
                               ("--card", {"default": None}), ("--need", {"default": None}), ("--close", {"nargs": "+", "default": None, "metavar": "NEED"}),
                               ("--commit", {"default": None}), ("--why", {"default": None}), ("--agent", {"default": None})]),
-        ("open", cmd_open_or, [("card", {}), ("paths", {"nargs": "+"}), A, ("--wait", {"action": "store_true"}), ("--look", {"action": "store_true"}),
+        ("open", cmd_open, [("card", {}), ("paths", {"nargs": "+"}), A, ("--wait", {"action": "store_true"}), ("--look", {"action": "store_true"}),
                                ("--every", {"type": float, "default": 2.0}), ("--close", {"action": "store_true"})]),
         ("try", cmd_try, [("card", {}), A]),
         ("put", cmd_put, [("card", {}), A]),

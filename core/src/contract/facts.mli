@@ -22,6 +22,8 @@ type source = {
   literals : Ocaml_text.literal list;  (** its string literals with their lines. Comments and docstrings are none *)
   env : string list;  (** the environment variables it reads or sets by a literal name *)
   said : string option;  (** the docstrings of its functions, none for a language that has none *)
+  promises : (string * string) list option;
+      (** each public name the file binds, with what it promises: its signature as written; none from a pack that does not say *)
 }
 
 type text = { text_path : string; text_lines : int }
