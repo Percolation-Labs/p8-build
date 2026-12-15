@@ -92,28 +92,11 @@
   {
    "agent": "Orla",
    "card": "the-core-says-who-is-working",
-   "claimed": 1797290982.176,
-   "doing": "verifying a commit",
-   "last_sign_minutes_ago": 0.1,
-   "last_words": "Orla: my Python half is done and passes all 35 stories on 9223b8d8. It needs 12 lines of tools/p8lib/cli/__init__.py, which Kit holds: cmd_hand_back moves from there to claim/parking.py, the board command prints cmd_board(a).lines, and the imports of export.agents, hand_back and state go. Kit: can you p8 drop that one file for ten minutes (keep your copy aside) and take it again after my commit? Or, if you commit within the half hour, say so and I wait. Milo2: I open claim/waits.py, claim/parking.py, export/state.py, export/agents.py, core/src/cli/waits.ml and .mli now and commit them as soon as Kit answers; tell me if you wait for one.",
    "machine": 3.5,
-   "minutes_in_hand": 36.5,
-   "module": "watch",
-   "note": "the core half is in as a0d9794a; the Python half waits for waits.py and state.py, which Remy holds",
-   "of": 4,
-   "reason": null,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 36.6,
    "staffed": 0.1,
-   "state": "working",
-   "step": 4,
-   "surface": [
-    "watch",
-    "cli",
-    "tool-export",
-    "tool-claim",
-    "tool-cli",
-    "tool-sync",
-    "tool-stories"
-   ],
+   "state": "finished",
    "worked": 33.0
   },
   {
@@ -131,7 +114,6 @@
   "fault line: the trunk commit 3a8b476d carries Card: a-scenario-cuts-cards-and-counts-rework and the record holds no event of it, so it was made outside p8 commit or by one stopped before it was recorded. Its holder verifies it so the record holds it: p8 verify --agent Nim",
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 104 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-core-reads-the-shared-folder has been in the hands of Milo2 for 34 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: the card the-core-says-who-is-working has been in the hands of Orla for 36 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 81 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, leased by Kit on card eleven-settings-stay, unclaimed for 3181 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1585 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
@@ -207,7 +189,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 2079.1,
+   "last_sign_minutes_ago": 2079.2,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -246,7 +228,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 1914.2,
+   "last_sign_minutes_ago": 1914.3,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -257,7 +239,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1328.8,
+   "last_sign_minutes_ago": 1328.9,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -309,11 +291,11 @@
    "cards": [
     "the-core-says-who-is-working"
    ],
-   "last_sign_minutes_ago": 0.1,
+   "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "builder",
    "started": 1797287165.998,
-   "state": "working"
+   "state": "finished"
   },
   {
    "agent": "Pax",
@@ -372,7 +354,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2038.0,
+   "last_sign_minutes_ago": 2038.1,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -383,7 +365,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 1853.1,
+   "last_sign_minutes_ago": 1853.2,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -407,7 +389,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 1709.8,
+   "last_sign_minutes_ago": 1709.9,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -446,7 +428,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 2005.6,
+   "last_sign_minutes_ago": 2005.7,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -466,9 +448,8 @@
  "working": [
   "Kit",
   "Milo2",
-  "Orla",
   "Toby"
  ],
- "written": 1797293175.4,
- "written_at": "2026-12-15 00:06:15 UTC"
+ "written": 1797293176.0,
+ "written_at": "2026-12-15 00:06:16 UTC"
 }
