@@ -9,6 +9,7 @@
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
    "minutes_in_hand": 100.8,
+   "minutes_left": null,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
    "of": 5,
@@ -27,9 +28,10 @@
    "claimed": 1797292781.183,
    "doing": "p8 say",
    "last_sign_minutes_ago": 0.0,
-   "last_words": "Kit: flow.card_minutes and flow.step_cap_minutes become constants (10 and 100) in card eleven-settings-stay. That needs a line or two, and the words 'of flow.card_minutes' in the fault lines, in watch_stopped.ml, standing.ml, roster.mli, cli/waits.ml, watch.ml, watch_undelivered.ml and claim/flags.py, holding.py, parking.py. I take none you hold: tell me when each of you has committed, and I do mine after. If you write such a line now, leave the words out: 'past the 10 minutes'.",
+   "last_words": "Kit asks: may I change tools/p8lib/claim/flags.py? Four lines: limit() becomes a constant of 10, and two fault lines lose the words 'of flow.card_minutes'. I do not hold it and wait for your word. I have opened standing.ml, roster.ml, watch.ml, watch_idle.ml, watch_stopped.ml and watch_undelivered.ml for the same few words, about an hour: say so if you need one and I give it back at once.",
    "machine": 0.0,
    "minutes_in_hand": 2.5,
+   "minutes_left": null,
    "module": "schematic",
    "note": "",
    "of": 0,
@@ -70,6 +72,7 @@
    "last_words": "step 3 of 4, compared, mutations run, landing",
    "machine": 0.0,
    "minutes_in_hand": 30.9,
+   "minutes_left": null,
    "module": "watch",
    "note": "compared, mutations run, landing",
    "of": 4,
@@ -98,10 +101,11 @@
    "last_words": "Orla: my Python half is done and passes all 35 stories on 9223b8d8. It needs 12 lines of tools/p8lib/cli/__init__.py, which Kit holds: cmd_hand_back moves from there to claim/parking.py, the board command prints cmd_board(a).lines, and the imports of export.agents, hand_back and state go. Kit: can you p8 drop that one file for ten minutes (keep your copy aside) and take it again after my commit? Or, if you commit within the half hour, say so and I wait. Milo2: I open claim/waits.py, claim/parking.py, export/state.py, export/agents.py, core/src/cli/waits.ml and .mli now and commit them as soon as Kit answers; tell me if you wait for one.",
    "machine": 1.8,
    "minutes_in_hand": 32.5,
+   "minutes_left": null,
    "module": "watch",
    "note": "the core half is in as a0d9794a; the Python half waits for waits.py and state.py, which Remy holds",
    "of": 4,
-   "reason": null,
+   "reason": "its need on tools/p8lib/export/state.py is unanswered",
    "staffed": 0.1,
    "state": "working",
    "step": 4,
@@ -114,7 +118,7 @@
     "tool-sync",
     "tool-stories"
    ],
-   "worked": 30.7
+   "worked": 30.8
   },
   {
    "agent": "Toby",
@@ -133,16 +137,32 @@
   "fault line: the card the-core-reads-the-shared-folder has been in the hands of Milo2 for 30 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card the-core-says-who-is-working has been in the hands of Orla for 32 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 77 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 take .p8/contracts/philosophy.md --agent <you>",
-  "fault line: 2 needs on .p8/schematic.json, leased by Kit on card eleven-settings-stay, unclaimed for 3177 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
+  "fault line: 1 need on .p8/rules.json, leased by Kit on card eleven-settings-stay, unclaimed for 3271 minutes, past the 10 of flow.card_minutes. Asked by Fay. Take it: p8 take .p8/rules.json --agent <you>",
+  "fault line: 5 needs on .p8/schematic.json, leased by Kit on card eleven-settings-stay, unclaimed for 3177 minutes, past the 10 of flow.card_minutes. Asked by Cy, Esk, Fay, Lux, Nia. Take it: p8 take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 1581 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, where card eleven-settings-stay (Kit) works, unclaimed for 1669 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 take core/src/scenario --agent <you>",
+  "fault line: 1 need on core/src/watch/watch.ml, leased by Kit on card eleven-settings-stay, unclaimed for 217 minutes, past the 10 of flow.card_minutes. Asked by Bly. Take it: p8 take core/src/watch/watch.ml --agent <you>",
   "fault line: 1 need on tests/tool-delivery/test_delivery_trace_story.py, in the module tool-delivery, where card eleven-settings-stay (Kit) works, unclaimed for 1391 minutes, past the 10 of flow.card_minutes. Asked by Ula. Take it: p8 take tests/tool-delivery/test_delivery_trace_story.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/check/__init__.py, in the module tool-check, where card eleven-settings-stay (Kit) works, unclaimed for 1793 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/check/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/check/caps.py, in the module tool-check, where card eleven-settings-stay (Kit) works, unclaimed for 1553 minutes, past the 10 of flow.card_minutes. Asked by Pell. Take it: p8 take tools/p8lib/check/caps.py --agent <you>",
+  "fault line: 2 needs on tools/p8lib/claim/__init__.py, in the module tool-claim, where card eleven-settings-stay (Kit) works, unclaimed for 3184 minutes, past the 10 of flow.card_minutes. Asked by Fay, Wren. Take it: p8 take tools/p8lib/claim/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/asking.py, in the module tool-claim, where card eleven-settings-stay (Kit) works, unclaimed for 1827 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/asking.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/committing.py, leased by Kit on card eleven-settings-stay, unclaimed for 1640 minutes, past the 10 of flow.card_minutes. Asked by Moss. Take it: p8 take tools/p8lib/claim/committing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/claim/cutting.py, leased by Kit on card eleven-settings-stay, unclaimed for 245 minutes, past the 10 of flow.card_minutes. Asked by Wren. Take it: p8 take tools/p8lib/claim/cutting.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card eleven-settings-stay (Kit) works, unclaimed for 1727 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>"
+  "fault line: 1 need on tools/p8lib/claim/recording.py, in the module tool-claim, where card eleven-settings-stay (Kit) works, unclaimed for 1793 minutes, past the 10 of flow.card_minutes. Asked by Quin. Take it: p8 take tools/p8lib/claim/recording.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/claim/waits.py, in the module tool-claim, where card eleven-settings-stay (Kit) works, unclaimed for 19 minutes, past the 10 of flow.card_minutes. Asked by Orla. Take it: p8 take tools/p8lib/claim/waits.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/interface.py, in the module tool-delivery, where card eleven-settings-stay (Kit) works, unclaimed for 249 minutes, past the 10 of flow.card_minutes. Asked by Esk. Take it: p8 take tools/p8lib/delivery/interface.py --agent <you>",
+  "fault line: 3 needs on tools/p8lib/delivery/scratch.py, leased by Kit on card eleven-settings-stay, unclaimed for 1653 minutes, past the 10 of flow.card_minutes. Asked by Esk, Moss, Wren. Take it: p8 take tools/p8lib/delivery/scratch.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, where card eleven-settings-stay (Kit) works, unclaimed for 1727 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/delivery/verifying.py, leased by Kit on card eleven-settings-stay, unclaimed for 64 minutes, past the 10 of flow.card_minutes. Asked by Remy. Take it: p8 take tools/p8lib/delivery/verifying.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, where card eleven-settings-stay (Kit) works, unclaimed for 19 minutes, past the 10 of flow.card_minutes. Asked by Orla. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 1815 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/heliograph/__init__.py, leased by Kit on card eleven-settings-stay, unclaimed for 1522 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1839 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
  "needs_unclaimed": {
-  "count": 8,
-  "oldest_minutes": 3177.1
+  "count": 30,
+  "oldest_minutes": 3271.5
  },
  "open_cards": [],
  "open_unheld": [],
@@ -282,7 +302,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 1828.9,
+   "last_sign_minutes_ago": 1829.0,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -295,7 +315,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1851.6,
+   "last_sign_minutes_ago": 1851.7,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -334,7 +354,7 @@
    "cards": [
     "nightly-scenarios"
    ],
-   "last_sign_minutes_ago": 1677.0,
+   "last_sign_minutes_ago": 1677.1,
    "reason": null,
    "role": "builder",
    "started": 1797182714.635,
@@ -347,7 +367,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2044.2,
+   "last_sign_minutes_ago": 2044.3,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -468,6 +488,6 @@
   "Orla",
   "Toby"
  ],
- "written": 1797292932.6,
- "written_at": "2026-12-15 00:02:12 UTC"
+ "written": 1797292933.4,
+ "written_at": "2026-12-15 00:02:13 UTC"
 }
