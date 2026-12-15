@@ -164,6 +164,13 @@ def leased_for_open(a: Args, paths: list[str]) -> str:
     granted = lease(a, [p for p in paths if p not in rebuilt], later=True)
     return granted + "".join("%s: derived, so nobody holds it; a landing rebuilds it with: %s\n" % (p, derived_of(p)) for p in rebuilt)
 
+def joined(paths: list[str]) -> list[str]:
+    """A line for each path that is no file while words of it are: several paths given as one word, as a shell that
+    does not split a variable gives them."""
+    there = lambda p: os.path.isfile(os.path.join(ROOT, p))
+    words = {p: [w for w in p.split() if there(w)] for p in paths if len(p.split()) > 1 and not os.path.exists(os.path.join(ROOT, p))}
+    return ["p8: %r is no file, and these words of it are: %s. Give each path as a word of its own." % (p, ", ".join(ws)) for p, ws in words.items() if ws]
+
 def cmd_open(a: Args) -> None:
     """Open files of a card's modules for editing in the card's scratch space. Each is copied there from the shared
     folder as it stands, at the same path, once the clone has followed the trunk on origin wherever it changed one, and a path that does not exist yet is marked as a new file. Nothing in
@@ -173,6 +180,8 @@ def cmd_open(a: Args) -> None:
     To remove a file, open it and delete the copy. A file written by hand where the copy would go is kept as it is."""
     _, card = held_card(a.card, a.agent)
     paths = list(dict.fromkeys(os.path.normpath(p) for p in a.paths))
+    if joined(paths):
+        sys.exit("\n".join(joined(paths)))
     bad = not_held(a.card, widened(card, wanted(card, paths)), paths)
     if bad:
         refuse(a, bad, "opened")
