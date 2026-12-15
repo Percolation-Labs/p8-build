@@ -43,27 +43,6 @@
    "worked": 795.4
   },
   {
-   "agent": "Toby",
-   "card": "release-0-0-25",
-   "claimed": 1797334607.472,
-   "doing": "p8 open",
-   "last_sign_minutes_ago": 0.0,
-   "last_words": null,
-   "machine": 0.2,
-   "minutes_in_hand": 0.3,
-   "module": "ci",
-   "note": "",
-   "of": 0,
-   "reason": null,
-   "staffed": 0.1,
-   "state": "working",
-   "step": 0,
-   "surface": [
-    "ci"
-   ],
-   "worked": 0.1
-  },
-  {
    "agent": "Milo2",
    "card": "init-in-the-core",
    "machine": 1.1,
@@ -72,6 +51,16 @@
    "staffed": 0.1,
    "state": "finished",
    "worked": 11.8
+  },
+  {
+   "agent": "Toby",
+   "card": "release-0-0-25",
+   "machine": 0.2,
+   "minutes_ago": 0.0,
+   "minutes_in_hand": 0.3,
+   "staffed": 0.1,
+   "state": "finished",
+   "worked": 0.1
   }
  ],
  "faults": [
@@ -338,9 +327,7 @@
     "coord2"
    ],
    "at": "local",
-   "cards": [
-    "release-0-0-25"
-   ],
+   "cards": [],
    "last_sign_minutes_ago": 0.0,
    "reason": null,
    "role": "coordinator",
@@ -378,7 +365,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 2715.0,
+   "last_sign_minutes_ago": 2715.1,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -412,6 +399,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797334625.3,
+ "written": 1797334625.6,
  "written_at": "2026-12-15 11:37:05 UTC"
 }
