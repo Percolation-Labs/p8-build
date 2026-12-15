@@ -8,7 +8,7 @@
    "last_sign_minutes_ago": 94.4,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
-   "minutes_in_hand": 120.7,
+   "minutes_in_hand": 120.8,
    "minutes_left": null,
    "module": "scenario",
    "note": "re-measuring the trunk set with the reworked count",
@@ -30,7 +30,7 @@
    "last_sign_minutes_ago": 0.0,
    "last_words": "Kit: I hold skills/coordinator.md on card five-guides-and-nine-rules (12 guides become 5) and commit within the hour. Its first section names p8b watch --state-by. If your card takes --state-by away, change that line after my commit, or tell me the words now and I write them in mine.",
    "machine": 0.0,
-   "minutes_in_hand": 2.7,
+   "minutes_in_hand": 2.8,
    "minutes_left": null,
    "module": "skills",
    "note": "",
@@ -44,9 +44,10 @@
     "process",
     "contracts",
     "tool",
-    "tool-stories"
+    "tool-stories",
+    "schematic"
    ],
-   "worked": 2.7
+   "worked": 2.8
   },
   {
    "agent": "Remy",
@@ -82,7 +83,7 @@
    "agent": "Milo2",
    "card": "the-core-reads-the-shared-folder",
    "machine": 1.3,
-   "minutes_ago": 2.8,
+   "minutes_ago": 2.9,
    "minutes_in_hand": 47.9,
    "staffed": 0.0,
    "state": "finished",
@@ -122,7 +123,7 @@
   "fault line: 1 need on tools/p8lib/delivery/tracing.py, in the module tool-delivery, which nobody holds, unclaimed for 1747 minutes, past the 10 of flow.card_minutes. Asked by Lux. Take it: p8 take tools/p8lib/delivery/tracing.py --agent <you>",
   "fault line: 1 need on tools/p8lib/delivery/verifying.py, in the module tool-delivery, which nobody holds, unclaimed for 84 minutes, past the 10 of flow.card_minutes. Asked by Remy. Take it: p8 take tools/p8lib/delivery/verifying.py --agent <you>",
   "fault line: 1 need on tools/p8lib/export/state.py, in the module tool-export, where card the-core-writes-the-state (Remy) works, unclaimed for 39 minutes, past the 10 of flow.card_minutes. Asked by Orla. Take it: p8 take tools/p8lib/export/state.py --agent <you>",
-  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 1834 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
+  "fault line: 1 need on tools/p8lib/gitio/__init__.py, in the module tool-gitio, which nobody holds, unclaimed for 1835 minutes, past the 10 of flow.card_minutes. Asked by Ivo. Take it: p8 take tools/p8lib/gitio/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/heliograph/__init__.py, in the module tool-heliograph, which nobody holds, unclaimed for 1541 minutes, past the 10 of flow.card_minutes. Asked by Rhea. Take it: p8 take tools/p8lib/heliograph/__init__.py --agent <you>",
   "fault line: 1 need on tools/p8lib/jurisdiction/__init__.py, in the module tool-jurisdiction, which nobody holds, unclaimed for 1859 minutes, past the 10 of flow.card_minutes. Asked by Cleo. Take it: p8 take tools/p8lib/jurisdiction/__init__.py --agent <you>"
  ],
@@ -281,7 +282,7 @@
    "cards": [
     "core-reads-every-card-as-a-card"
    ],
-   "last_sign_minutes_ago": 1871.5,
+   "last_sign_minutes_ago": 1871.6,
    "reason": null,
    "role": "builder",
    "started": 1797179703.361,
@@ -394,7 +395,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 2.9,
+   "last_sign_minutes_ago": 3.0,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -466,6 +467,6 @@
   "Remy",
   "Toby"
  ],
- "written": 1797294126.8,
- "written_at": "2026-12-15 00:22:06 UTC"
+ "written": 1797294128.7,
+ "written_at": "2026-12-15 00:22:08 UTC"
 }
