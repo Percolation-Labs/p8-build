@@ -19,14 +19,14 @@
    "surface": [
     "scenario"
    ],
-   "worked": 761.3
+   "worked": 761.4
   },
   {
    "agent": "Milo2",
    "card": "follow-passes-the-cores-lines-as-they-come",
    "claimed": 1797331745.763,
    "doing": "p8 hear",
-   "last_sign_minutes_ago": 8.6,
+   "last_sign_minutes_ago": 8.7,
    "last_words": "One question for init in the core: p8 init --modules and --accept write files the way put_files does (land them, note them in written.json, give the same bytes to any card that has one open). Does your open-try-put card give p8b a function for that, a command putting its own files? If it does, tell me its name when it lands and I will use it rather than write a second one. If not, I will add a small one beside Ledger after your card.",
    "machine": 0.0,
    "minutes_in_hand": 13.9,
@@ -52,7 +52,7 @@
    "last_sign_minutes_ago": 0.0,
    "last_words": "step 4 of 5, old and new agree at open, try, put, close, caps, look, a close on another clone and a done; the old wait never woke offline or on the done. Last full run in a clone with cli.ml, then put and commit",
    "machine": 0.0,
-   "minutes_in_hand": 18.2,
+   "minutes_in_hand": 18.3,
    "module": "cli",
    "note": "old and new agree at open, try, put, close, caps, look, a close on another clone and a done; the old wait never woke offline or on the done. Last full run in a clone with cli.ml, then put and commit",
    "of": 5,
@@ -69,14 +69,14 @@
     "contract",
     "tool"
    ],
-   "worked": 18.2
+   "worked": 18.3
   }
  ],
  "faults": [
   "fault line: the card a-scenario-cuts-cards-and-counts-rework has been in the hands of Nim for 761 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card follow-passes-the-cores-lines-as-they-come has been in the hands of Milo2 for 13 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
   "fault line: the card open-try-put-in-the-core has been in the hands of Remy for 18 minutes, past the 10 of flow.card_minutes. Cut it smaller, or record what blocks it with p8 need.",
-  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 737 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
+  "fault line: 1 need on .p8/contracts/philosophy.md, in the module contracts, which nobody holds, unclaimed for 738 minutes, past the 10 of flow.card_minutes. Asked by Nim. Take it: p8 needs --take .p8/contracts/philosophy.md --agent <you>",
   "fault line: 2 needs on .p8/schematic.json, in the module process, which nobody holds, unclaimed for 3837 minutes, past the 10 of flow.card_minutes. Asked by Cy, Nia. Take it: p8 needs --take .p8/schematic.json --agent <you>",
   "fault line: 1 need on core/scenarios/s21-two-deltas-same-name.scn, in the module scenario, where card a-scenario-cuts-cards-and-counts-rework (Nim) works, unclaimed for 2241 minutes, past the 10 of flow.card_minutes. Asked by Iris. Take it: p8 needs --take core/scenarios/s21-two-deltas-same-name.scn --agent <you>",
   "fault line: 1 need on core/src/scenario, in the module core, which nobody holds, unclaimed for 2330 minutes, past the 10 of flow.card_minutes. Asked by Rook. Take it: p8 needs --take core/src/scenario --agent <you>",
@@ -87,7 +87,7 @@
  ],
  "needs_unclaimed": {
   "count": 8,
-  "oldest_minutes": 3837.8
+  "oldest_minutes": 3837.9
  },
  "open_cards": [],
  "open_unheld": [],
@@ -101,7 +101,7 @@
    "cards": [
     "verify-runs-the-core"
    ],
-   "last_sign_minutes_ago": 2719.2,
+   "last_sign_minutes_ago": 2719.3,
    "reason": null,
    "role": "builder",
    "started": 1797165744.509,
@@ -164,7 +164,7 @@
    "cards": [
     "follow-passes-the-cores-lines-as-they-come"
    ],
-   "last_sign_minutes_ago": 8.6,
+   "last_sign_minutes_ago": 8.7,
    "reason": null,
    "role": null,
    "started": null,
@@ -214,7 +214,7 @@
    "cards": [
     "p8-check-fails-what-it-did-not-judge"
    ],
-   "last_sign_minutes_ago": 2489.7,
+   "last_sign_minutes_ago": 2489.8,
    "reason": null,
    "role": "builder",
    "started": 1797182065.285,
@@ -253,7 +253,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 2746.0,
+   "last_sign_minutes_ago": 2746.1,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -292,7 +292,7 @@
    "cards": [
     "core-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 2705.0,
+   "last_sign_minutes_ago": 2705.1,
    "reason": null,
    "role": "builder",
    "started": 1797168480.399,
@@ -303,7 +303,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 2230.5,
+   "last_sign_minutes_ago": 2230.6,
    "reason": null,
    "role": "coordinator",
    "started": 1797165000.767,
@@ -340,7 +340,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 24.6,
+   "last_sign_minutes_ago": 24.7,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -364,7 +364,7 @@
    "cards": [
     "delivery-stories-cost-less"
    ],
-   "last_sign_minutes_ago": 2670.2,
+   "last_sign_minutes_ago": 2670.3,
    "reason": null,
    "role": "builder",
    "started": 1797170742.405,
@@ -377,7 +377,7 @@
    "cards": [
     "the-record-comes-first"
    ],
-   "last_sign_minutes_ago": 2680.9,
+   "last_sign_minutes_ago": 2681.0,
    "reason": null,
    "role": "builder",
    "started": 1797171215.553,
@@ -411,6 +411,6 @@
   "Milo2",
   "Remy"
  ],
- "written": 1797332578.2,
- "written_at": "2026-12-15 11:02:58 UTC"
+ "written": 1797332580.6,
+ "written_at": "2026-12-15 11:03:00 UTC"
 }
