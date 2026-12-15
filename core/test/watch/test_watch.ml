@@ -60,8 +60,6 @@ let wake_tests origin here phone =
   ignore (Watch.look ~now:1. coordinator (fun l -> told := l :: !told));
   check "WCH-15 a board commit that holds no event is told to the coordinator by name, and to no other listener"
     (look () = (Ok 0, []) && match !told with [ l ] -> has "holds no event" l && has "are you there" l | _ -> false);
-  (* A stand-in for the tool's state-file: it writes the parent it was given and the event it read. *)
-  let tool = [ "sh"; "-c"; {|printf '{"parent": "%s", "event": %s}' "$3" "$(cat)"|}; "p8" ] in
   let mark = here ^ "/.git/refs/p8/watch/shop/ida" in
   let place = Proc.read_file mark in
   say phone "kept";
@@ -77,10 +75,11 @@ let wake_tests origin here phone =
     && look () = (Ok 1, [ "00:00:01 note from sup to ida: kept" ]));
   say phone "four";
   let before = run origin [ "rev-parse"; "p8-board" ] in
-  let n = Watch.look (Result.get_ok (Watch.start ~state_by:tool (Result.get_ok (Project.load here)) ~names:"ida")) ignore in
+  let n = Watch.look (Result.get_ok (Watch.start (Result.get_ok (Project.load here)) ~names:"ida")) ignore in
   let state = run origin [ "show"; "p8-board:shop/state.json" ] in
-  check "WCH-12 a receipt carries the state file the tool's state-file writes for it, as every other board commit does"
-    (n = Ok 1 && has (Printf.sprintf {|"parent": "%s"|} before) state && has {|"kind":"seen"|} (String.concat "" (String.split_on_char ' ' state))
+  let field key = Result.map (fun j -> Jx.field j key) (Jx.parse state) in
+  check "WCH-12 WCH-29 a receipt carries the state file of its own event, as every other board commit does"
+    (n = Ok 1 && has {|"project": "shop"|} state && field "open_cards" = Ok (`List []) && Result.is_ok (Result.bind (field "written") (function `Float _ -> Ok () | _ -> Error ""))
     && run origin [ "rev-parse"; "p8-board^" ] = before)
 
 let card ?(surface = "x") ?(contract = "") id status =

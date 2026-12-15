@@ -5,7 +5,6 @@ type t = {
   me : string;
   mark : string;
   told : string;
-  state_by : string list;
   mutable unsaid : string * Watch_idle.spell list;
   mutable undelivered : string * Watch_undelivered.late list;  (** the done cards that origin's trunk lacks and that are not told of yet, likewise *)
   mutable hands : string * Watch_stopped.hand list;  (** the cards in hand whose holder is not told of as stopped, at the commit beside them *)
@@ -17,13 +16,13 @@ type t = {
 let ( let* ) = Result.bind
 let board = "refs/heads/p8-board"
 
-let start ?(state_by = []) (project : Project.t) ~names =
+let start (project : Project.t) ~names =
   let names = List.filter (( <> ) "") (List.map String.trim (String.split_on_char ',' names)) in
   let plain = String.for_all (function 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '-' | '_' -> true | _ -> false) in
   match names with
   | me :: _ when List.for_all plain names ->
       let ref_ kind = Printf.sprintf "refs/p8/%s/%s/%s" kind project.schematic.name me in
-      Ok { project; names; me; mark = ref_ "watch"; told = ref_ "idle"; state_by; unsaid = ("", []); undelivered = ("", []); hands = ("", []); looked = 0.; woke = 0.; unknown = [] }
+      Ok { project; names; me; mark = ref_ "watch"; told = ref_ "idle"; unsaid = ("", []); undelivered = ("", []); hands = ("", []); looked = 0.; woke = 0.; unknown = [] }
   | _ -> Error "say who listens: --for <name>[,<name>...], in letters, digits, - and _"
 
 (* A message a person sends, as the global type Event has it: its kind, who wrote it, whom to and its words. *)
@@ -95,7 +94,7 @@ let rec receipt ?(tries = 5) w (s : said) =
   let project = w.project.schematic.name in
   let text = Board.text ~project ~now:(Unix.gettimeofday ()) message in
   let event = List.fold_left (fun _ l -> l) "" (String.split_on_char '\n' (String.trim text)) in
-  let* tree = Watch_state.tree ~repo:w.project.repo ~project ~state_by:w.state_by ~at ~event in
+  let* tree = Watch_state.tree w.project ~at ~event in
   let* made = git ~stdin:text w [ "-c"; "user.name=" ^ w.me; "-c"; "user.email=" ^ w.me ^ "@p8.local"; "commit-tree"; tree; "-p"; at ] in
   match if shared w then git w [ "push"; "-q"; "origin"; made ^ ":" ^ board ] else git w [ "update-ref"; board; made; at ] with
   | Ok _ -> Ok ()

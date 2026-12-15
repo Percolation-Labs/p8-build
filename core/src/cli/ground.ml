@@ -25,15 +25,12 @@ let read_board (p : Project.t) worked =
   let* carried = carried p in
   Ok ({ Lease.events; flashes; worked; carried }, Lease.holds cards)
 
-(* The p8.py of the tool that asked, named as the second word of its state writer: its guard is the push hook a push
-   of the board may leave out. *)
-let tool_of (state_by : string list) = match state_by with [ _; entry ] when Filename.basename entry = "p8.py" -> Some entry | _ -> None
 
 (* Where an ask stands: on origin's board as this sync left it, or on this clone's alone, with what origin said. *)
 type ground = On_origin | Local_only of string
 
-let sync (p : Project.t) ~state_by =
-  match Board.sync ?tool:(tool_of state_by) p.repo with
+let sync (p : Project.t) ~tool =
+  match Board.sync ?tool p.repo with
   | Ok dropped -> List.iter (fun s -> print_endline ("dropped on sync, origin had changed what it wrote first: " ^ s)) dropped; On_origin
   | Error e -> Local_only e
 

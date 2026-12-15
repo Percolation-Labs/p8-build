@@ -12,7 +12,7 @@ type ask = Asking_words.ask
 val parse : string list -> (string * ask, string) result
 (** Pure. Reads [claim <card> --agent A], [extend <card> <module> --agent A --why W], [open <card> --agent A] with
     [--file P] or [--contract M] once for each thing, or [release <card> --agent A --file P... --why W], each with
-    [--worked <card>=<seconds>,...], [--state-by WORD] once for each word of the state writer's command, and
+    [--worked <card>=<seconds>,...], [--tool P8PY], the p8.py of the tool that asks, and
     [--project DIR], into the project folder and the ask. *)
 
 val usage : (string * string) list

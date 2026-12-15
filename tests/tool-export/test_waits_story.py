@@ -19,7 +19,8 @@ def test_a_tool_with_no_core_asks_the_installed_release(tmp_path):
     for part in ("tools", os.path.join("core", "packs")):  # a checkout in which nobody built the core
         shutil.copytree(os.path.join(os.path.dirname(os.path.dirname(P8)), part), bare / part, ignore=shutil.ignore_patterns("__pycache__"))
     (home / ".local" / "bin").mkdir(parents=True)
-    (home / ".local" / "bin" / "p8").write_text('#!/bin/sh\nexec "%s" "%s" "$@"\n' % (sys.executable, P8))
+    release = '#!/bin/sh\nif [ "$1" = state-file ]; then cat >/dev/null; echo \'{"open_unheld": ["as a release up to 0.0.21 writes it"]}\'; exit 0; fi\n'
+    (home / ".local" / "bin" / "p8").write_text(release + 'exec "%s" "%s" "$@"\n' % (sys.executable, P8))  # a release that writes the state file itself
     os.chmod(home / ".local" / "bin" / "p8", 0o755)
 
     def cored(*args: str, release: bool = True, path: bool = True) -> "subprocess.CompletedProcess[str]":
@@ -44,7 +45,7 @@ def test_a_tool_with_no_core_asks_the_installed_release(tmp_path):
         assert theirs.returncode == 0 and theirs.stdout.splitlines()[:-1] == ours.splitlines()[:-1] and "1 open cards with no agent: orders" in ours
         assert theirs.stderr == "p8: no p8b came with this tool that runs here, so the installed release answers\n"
         assert "the card orders is open and in nobody's hands" in cored("board").stdout
-        assert cored("say", "note", "--agent", "Ada", "--text", "with a release").returncode == 0 and kept()["open_unheld"] == ["orders"]
+        assert cored("say", "note", "--agent", "Ada", "--text", "with a release").returncode == 0 and kept()["open_unheld"] == ["as a release up to 0.0.21 writes it"]
     core, asked = os.path.join(os.path.dirname(os.path.dirname(P8)), "core", "_build", "install", "default", "bin", "p8b"), tmp_path / "asked"
     (home / ".local" / "bin" / "p8b").write_text('#!/bin/sh\necho "$1" >> "%s"\nexec "%s" "$@"\n' % (asked, core))
     os.chmod(home / ".local" / "bin" / "p8b", 0o755)
@@ -56,7 +57,7 @@ def test_a_tool_with_no_core_asks_the_installed_release(tmp_path):
         assert cored("say", "note", "--agent", "Ada", "--text", "by the core").returncode == 0 and kept()["open_unheld"] == ["orders"]
         assert cored("check").returncode == 1 and "nothing was checked" in cored("check").stderr
         cored("claim", "orders", "--agent", "Bo")
-        assert set(asked.read_text().split()) == {"waits"}
+        assert set(asked.read_text().split()) == {"status"}
     (home / ".local" / "bin" / "p8b").write_text('#!/bin/sh\necho "p8b: unknown command $1" >&2\nexit 2\n')
     with clock(11):
         told(old)

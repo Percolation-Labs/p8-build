@@ -12,7 +12,7 @@ let usage =
     ("release", "release <card> --agent A --file P... --why W: give the leases on these files back, on a commit or a drop") ]
 
 let split args =
-  let named = [ "--agent"; "--why"; "--worked"; "--project"; "--state-by"; "--file"; "--contract" ] in
+  let named = [ "--agent"; "--why"; "--worked"; "--project"; "--tool"; "--file"; "--contract" ] in
   let rec go opts pos = function
     | [] -> Ok (List.rev opts, List.rev pos)
     | k :: v :: rest when List.mem k named -> go ((String.sub k 2 (String.length k - 2), v) :: opts) pos rest
@@ -48,26 +48,14 @@ let parse args =
   let* worked = worked (get "worked") in
   let* card, want = want_of opts pos in
   if get "agent" = "" then Error "say who asks: --agent <name>"
-  else Ok ((if get "project" = "" then "." else get "project"), { card; agent = get "agent"; want; worked; state_by = every "state-by" opts })
+  else Ok ((if get "project" = "" then "." else get "project"), { card; agent = get "agent"; want; worked; tool = List.assoc_opt "tool" opts })
 
 let refusal = Asking_words.refusal
 
 let message (a : ask) (body, say) = { Board.author = a.agent; body; say }
 
-(* The state file every board commit carries, written by the tool that asked, its one writer: [<tool> state-file]. *)
-let state_file (tool : string) (words : string list) ~parent ~files ~event =
-  let changed = List.map (fun (path, blob) -> path ^ "=" ^ blob) files in
-  let args = ("state-file" :: Option.fold ~none:[] ~some:(fun c -> [ "--parent"; c ]) parent) @ ("--changed" :: changed) in
-  let named = String.concat " " (tool :: words) in
-  match Proc.run ~stdin:event tool (words @ args) with
-  | Ok printed -> Ok printed.Proc.out
-  | Error (f : Proc.failure) ->
-      Error (sprintf "%s state-file could not write the board's state.json: %s" named (String.trim f.printed.Proc.err))
-
-let follow (p : Project.t) (a : ask) =
-  match a.state_by with
-  | [] -> []
-  | tool :: words -> [ { Board.path = p.schematic.name ^ "/state.json"; write = state_file tool words } ]
+(* Every board commit carries the state it leaves, with the scratch work of this machine. *)
+let follow (p : Project.t) (a : ask) = [ State.follower ~worked:a.worked p ]
 
 let warn = function Ok _ -> () | Error e -> prerr_endline ("p8b: " ^ e)
 
@@ -101,7 +89,7 @@ let occupied (p : Project.t) a holder =
 
 let refuse (p : Project.t) a seen ~now held =
   (match held with first :: _ -> warn (Board.record ~follow:(follow p a) p.repo ~project:p.schematic.name (message a (refused_event a first))) | [] -> ());
-  let ground = Ground.sync p ~state_by:a.state_by in
+  let ground = Ground.sync p ~tool:a.tool in
   List.iter (fun x -> print_endline (refusal seen ~now x)) held;
   Ground.written_on ground;
   print_endline (sprintf "nothing was taken. Ask for what you need in it: p8 need <path> --agent %s --why \"...\"" a.agent);
@@ -181,7 +169,7 @@ and written p a ~tries = function
    lease another clone was granted first is asked for again on the board the sync brought, so the one refusal names that
    holder and when its lease runs out, and is queued for, as a refusal before any write is. *)
 and settle (p : Project.t) a ~tries =
-  let ground = Ground.sync p ~state_by:a.state_by in
+  let ground = Ground.sync p ~tool:a.tool in
   Ground.written_on ground;
   match (a.want, Board.read_card p.repo ~project:p.schematic.name a.card) with
   | _, Error e -> prerr_endline ("p8b: the ask was written, but the board could not be read back to confirm it: " ^ e); 1
@@ -199,7 +187,7 @@ and settle (p : Project.t) a ~tries =
           attempt p a ~tries:(tries - 1))
 
 let run p a =
-  let ground = Ground.sync p ~state_by:a.state_by in
+  let ground = Ground.sync p ~tool:a.tool in
   let code = attempt p a ~tries:20 in
   Ground.decided_on ground;
   code
