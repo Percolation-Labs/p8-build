@@ -1812,6 +1812,15 @@
     "tool-check",
     "tool-export"
    ]
+  },
+  {
+   "id": "one-lock-for-core-and-tool",
+   "module": "tool-delivery",
+   "title": "The tool and the core hold one kind of lock on the trunk and the landing",
+   "surface": [
+    "process"
+   ],
+   "accept": "The core and the tool, racing from two processes and from two containers on one mounted folder, wait for each other on commit.lock and landing.lock; the story that holds the lock from outside fails without the change"
   }
  ]
 }
