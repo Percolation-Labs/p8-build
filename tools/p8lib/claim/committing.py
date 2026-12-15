@@ -31,7 +31,7 @@ def refuse_unheld(a: Args, groups: dict[str, list[Change]]) -> None:
         return
     event("unowned_dirty", agent=a.agent, paths=[c.path for c in groups["hole"] + groups["free"]])
     if a.leave_unowned:  # the agent has said these are not its own, so it is not told how to take them
-        print("left %d files for other cards. p8 delta names them." % len(groups["hole"] + groups["free"]))
+        print("left %d files for other cards. p8 who names where each falls." % len(groups["hole"] + groups["free"]))
         return
     for c in groups["free"]:
         print("%s: in the module %s, which no card holds, not committed" % (c.path, c.module))

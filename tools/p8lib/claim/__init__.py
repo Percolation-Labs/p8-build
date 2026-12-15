@@ -7,7 +7,7 @@ from p8lib.gitio import Args, ROOT, schematic
 from p8lib.record import all_cards, event, held_card, held_now, read_card, refuse_done, write_card
 from p8lib.sync import delivered, sync
 from p8lib.delivery.scratch import release
-from p8lib.jurisdiction import GROUPS, box_of, delta, module_of_path, owner_of
+from p8lib.jurisdiction import box_of, module_of_path, owner_of
 from p8lib.claim.asking import ask, core
 from p8lib.claim.committing import cmd_commit as cmd_commit
 from p8lib.claim.flags import place
@@ -120,18 +120,6 @@ def cmd_need(a: Args) -> None:
     mine, module = held_now(a.agent), module_of_path(a.path)
     if mine and module and cid is None:
         print('Or take it into your own card, since nobody holds it: p8 extend %s %s --agent %s --why "..."' % (mine, module, a.agent))
-
-def cmd_delta(a: Args) -> None:
-    """What Git sees against what the board says: every changed file with the module and the card it falls under,
-    in groups. With --agent the groups are that agent's. It ends with status 0 only when no changed file sits in a
-    module nobody holds or in no module, and no new file in the agent's surface is missing from the last commit."""
-    groups = delta(a.agent)
-    for g, title in GROUPS.items():
-        print("%s: %d" % (title, len(groups[g])))
-        for c in groups[g]:
-            held = "card %s (%s)" % (c.card, c.holder) if c.card else "no card"
-            print("  %s  module %s, %s" % (c.path, c.module or "-", held))
-    sys.exit(1 if groups["free"] or groups["hole"] or groups["new"] else 0)
 
 def cmd_test(a: Args) -> None:
     """Run the tests of one module where the schematic says they are, as p8 done does, and record the run."""
