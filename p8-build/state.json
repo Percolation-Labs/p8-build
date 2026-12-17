@@ -5,7 +5,7 @@
    "card": "a-scenario-cuts-cards-and-counts-rework",
    "claimed": 1797286882.435,
    "doing": "p8 commit",
-   "last_sign_minutes_ago": 3552.7,
+   "last_sign_minutes_ago": 3552.8,
    "last_words": "a-scenario-cuts-cards-and-counts-rework is delivered as pr/scenario-cuts-cards-and-counts-rework: the scenario language has a cut verb and a redone-at-most expectation, and s28 (nightly) cuts two cards whose surfaces overlap and reads 4/5 not met: redone-at-most Bo 0. p8 cut is untouched; its need stands. A need is recorded on .p8/contracts/philosophy.md: expectations gate nothing and 10 of 28 targets are unmet, so PHIL-25 is unanswered for targets. The card stays in hand until the branch lands.",
    "machine": 0.3,
    "minutes_in_hand": 3579.1,
@@ -36,7 +36,9 @@
   "count": 8,
   "oldest_minutes": 6655.3
  },
- "open_cards": [],
+ "open_cards": [
+  "optional-try"
+ ],
  "open_unheld": [],
  "processors": 10,
  "project": "p8-build",
@@ -59,7 +61,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 5317.9,
+   "last_sign_minutes_ago": 5318.0,
    "reason": null,
    "role": "builder",
    "started": 1797181292.01,
@@ -72,7 +74,7 @@
    "cards": [
     "dynamics-are-claims"
    ],
-   "last_sign_minutes_ago": 5560.9,
+   "last_sign_minutes_ago": 5561.0,
    "reason": null,
    "role": "builder",
    "started": 1797167042.154,
@@ -85,7 +87,7 @@
    "cards": [
     "working-renews-the-lease"
    ],
-   "last_sign_minutes_ago": 5553.3,
+   "last_sign_minutes_ago": 5553.4,
    "reason": null,
    "role": "builder",
    "started": 1797165804.141,
@@ -98,7 +100,7 @@
    "cards": [
     "refuse-is-the-default"
    ],
-   "last_sign_minutes_ago": 5587.4,
+   "last_sign_minutes_ago": 5587.5,
    "reason": null,
    "role": "builder",
    "started": 1797165129.86,
@@ -111,7 +113,7 @@
    "cards": [
     "the-board-has-a-cap"
    ],
-   "last_sign_minutes_ago": 5388.4,
+   "last_sign_minutes_ago": 5388.5,
    "reason": null,
    "role": "builder",
    "started": 1797178112.509,
@@ -122,7 +124,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 4803.0,
+   "last_sign_minutes_ago": 4803.1,
    "reason": null,
    "role": "builder",
    "started": 1797209479.997,
@@ -135,7 +137,7 @@
    "cards": [
     "a-scenario-cuts-cards-and-counts-rework"
    ],
-   "last_sign_minutes_ago": 3552.7,
+   "last_sign_minutes_ago": 3552.8,
    "reason": null,
    "role": null,
    "started": null,
@@ -187,7 +189,7 @@
    "cards": [
     "surfaces-can-be-played"
    ],
-   "last_sign_minutes_ago": 5563.5,
+   "last_sign_minutes_ago": 5563.6,
    "reason": null,
    "role": "builder",
    "started": 1797166749.042,
@@ -250,7 +252,7 @@
    "cards": [
     "python-writes-the-global-types"
    ],
-   "last_sign_minutes_ago": 5512.2,
+   "last_sign_minutes_ago": 5512.3,
    "reason": null,
    "role": "builder",
    "started": 1797168478.431,
@@ -261,7 +263,7 @@
    "aliases": [],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 5327.3,
+   "last_sign_minutes_ago": 5327.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797181296.681,
@@ -274,7 +276,7 @@
    ],
    "at": "local",
    "cards": [],
-   "last_sign_minutes_ago": 2783.3,
+   "last_sign_minutes_ago": 2783.4,
    "reason": null,
    "role": "coordinator",
    "started": 1797164545.598,
@@ -285,7 +287,7 @@
    "aliases": [],
    "at": "cloud",
    "cards": [],
-   "last_sign_minutes_ago": 5184.0,
+   "last_sign_minutes_ago": 5184.1,
    "reason": null,
    "role": "builder",
    "started": 1797181895.703,
@@ -324,7 +326,7 @@
    "cards": [
     "installed-p8-claims"
    ],
-   "last_sign_minutes_ago": 5479.8,
+   "last_sign_minutes_ago": 5479.9,
    "reason": null,
    "role": "builder",
    "started": 1797171077.34,
@@ -338,10 +340,10 @@
    "passed": true,
    "t": 1797336994.542419
   },
-  "commit": "08d21531adf2c96c8c4e822639d1ed2293abc7ff",
-  "subject": "tool-claim: preserve Git storage assertions within story budgets"
+  "commit": "a9baa91a0595d8ed7dcc3e557fd4374a0a48f7ad",
+  "subject": "card: Try is an optional scratch experiment"
  },
  "working": [],
- "written": 1797501626.1,
- "written_at": "2026-12-17 10:00:26 UTC"
+ "written": 1797501628.5,
+ "written_at": "2026-12-17 10:00:28 UTC"
 }
