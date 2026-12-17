@@ -1,0 +1,13 @@
+{
+ "accept": "An agent checkpoints a card and hands it back; another agent in a fresh clone claims it and restores its unfinished files into a small local scratch space without a per-agent worktree or a try run. The hand-back board commit carries both the recovery checkpoint and ownership transition. Draft bytes, relevant base and published-but-uncommitted bytes, deletions and evidence are reachable Git objects, not only hashes in JSON. Recovery distinguishes local checkpoints from checkpoints accepted by origin and promises only the latest completed checkpoint. Restoring rechecks ownership and changed shared files without overwriting newer work. Tests cover fresh-clone recovery, concurrent claims, stale holders, interrupted checkpoint publication and rejected synchronization. Keep the shared working tree and existing claim/put/commit flow; start with checkpoint-on-hand-back and restore-on-claim, not continuous autosave or a separate handoff service.",
+ "id": "board-checkpoint-handoff",
+ "module": "board",
+ "owner": null,
+ "status": "open",
+ "surface": [
+  "board",
+  "cli",
+  "lease"
+ ],
+ "title": "Card handoff preserves unfinished work on p8-board"
+}
